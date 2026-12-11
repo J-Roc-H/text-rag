@@ -878,7 +878,6 @@ body.work-mode p {
 <script id="db-pet-talk" type="application/json">{{__DATA_DB_PET_TALK__}}</script>
 <script id="db-gathering" type="application/json">{{__DATA_DB_GATHERING__}}</script>
 <script id="db-maps"       type="application/json">{{__DATA_DB_MAPS__}}</script>
-<script id="db-map-groups" type="application/json">{{__DATA_DB_MAP_GROUPS__}}</script>
 <script id="db-map-spawns" type="application/json">{{__DATA_DB_MAP_SPAWNS__}}</script>
 <script id="db-prt-pilot" type="application/json">{{__DATA_DB_PRT_PILOT__}}</script>
 <script id="db-map-connections" type="application/json">{{__DATA_DB_MAP_CONNECTIONS__}}</script>
@@ -1328,10 +1327,9 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 베인스 필드·토르 화산(2026-12-12): 옛 압축 묶음 → 1층(베인스 필드 03의 입구)
   "토르 화산":"thor_v01",
   // 베인스 필드: 옛 지역의 토르 화산 입구가 있는 맵(ve_fild03)
-  "베인스 필드":"ve_fild03"
-});
-const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "게페니아":"gefenia"
+  "베인스 필드":"ve_fild03",
+  // 게페니아(2026-12-12): 마지막 옛 압축 묶음 → 1층(원작 게펜 분수는 1~4층 중 무작위, 입장 잠금은 묶음 이름으로)
+  "게페니아":"gefenia01"
 });
 
 function rebuildMapIndex(){
@@ -1367,36 +1365,12 @@ function isSafeMap(ref){ let map=getMap(ref); return !!(map&&map.safe); }
 function resolveLegacyMapRef(ref){
   if(ref == null || ref === '') return {kind:'unknown'};
   let key=String(ref);
-  if(COMPRESSED_MAP_GROUPS[key]) return {kind:'split-group', groupId:COMPRESSED_MAP_GROUPS[key]};
   let map=getMap(key), resolved=mapKey(key);
   return map&&resolved ? {kind:'direct', mapId:resolved} : {kind:'unknown'};
 }
 function mapConnections(ref){
   let map=getMap(ref);
   return map ? (map.connected||[]).map(mapKey).filter(Boolean) : [];
-}
-function installMapGroups(){
-  (DB.mapGroups&&DB.mapGroups.groups||[]).forEach(group=>{
-    let legacy=DB.maps[group.legacyKey];
-    if(!legacy || legacy.kind==='group') return;
-    let template={
-      level:legacy.level, type:legacy.type, emoji:legacy.emoji, desc:legacy.desc
-    };
-    legacy.kind='group';
-    legacy.groupId=group.groupId;
-    legacy.displayName=group.legacyKey;
-    legacy.members=group.maps.map(([mapId])=>mapId);
-    legacy.monsters=[];
-    delete legacy.hasMvp;
-    group.maps.forEach(([mapId, displayName])=>{
-      DB.maps[mapId]={
-        mapId, displayName, groupId:group.groupId, kind:'map', structureOnly:true,
-        level:template.level, type:template.type, emoji:template.emoji,
-        desc:`${template.desc||displayName} (스폰 편성 대기)`,
-        connected:[], monsters:[], safe:false
-      };
-    });
-  });
 }
 
 // P3: 한국 Pre-RE로 확정된 출현군만 실맵에 결속한다. 이 단계는 존재 여부만
@@ -1523,14 +1497,7 @@ function unmetMapMoveRequirement(fromRef, toRef, player){
   return items.find(item=>!player||!(player.inventory&&player.inventory[item]>0))||null;
 }
 function validateMapRestorationLedger(){
-  let ledger=DB.mapRestorationLedger||{}, errors=[], groups=ledger.groups||[], approvedSpawn=new Set(), controlledMaps=new Set();
-  groups.forEach(group=>{
-    let legacy=Object.values(DB.maps||{}).find(map=>map&&map.kind==='group'&&map.groupId===group.groupId);
-    if(!legacy) errors.push(`ledger group missing:${group.groupId}`);
-    else if(JSON.stringify(legacy.members||[])!==JSON.stringify(group.mapIds||[])) errors.push(`ledger members mismatch:${group.groupId}`);
-    (group.mapIds||[]).forEach(mapId=>controlledMaps.add(mapId));
-    (group.spawnApproved||[]).forEach(mapId=>approvedSpawn.add(mapId));
-  });
+  let ledger=DB.mapRestorationLedger||{}, errors=[], approvedSpawn=new Set(), controlledMaps=new Set();
   (ledger.directMaps||[]).forEach(entry=>{ controlledMaps.add(entry.mapId); if(entry.spawnApproved) approvedSpawn.add(entry.mapId); });
   controlledMaps.forEach(mapId=>{
     let map=getMap(mapId);
@@ -1566,12 +1533,10 @@ function loadDB(){
   DB.petTalk      = j('db-pet-talk');
   DB.gathering    = j('db-gathering');
   DB.maps         = j('db-maps');
-  DB.mapGroups    = j('db-map-groups');
   DB.mapSpawns    = j('db-map-spawns');
   DB.mapConnections = j('db-map-connections');
   DB.mapRestorationLedger = j('db-map-restoration-ledger');
   DB.prtPilot     = j('db-prt-pilot');
-  installMapGroups();
   rebuildMapIndex();
   installMapSpawns();
   rebuildMapIndex();
@@ -3664,8 +3629,7 @@ function migrateSave(p){
     }
     p.unlockedMaps = renamedUnlocked;
   }
-  // 근거가 확정된 1:1 지도만 기존 한국어 키에서 원작 mapId로 정규화한다.
-  // 압축 지도는 아래 P4 보류 경로를 타므로 특정 내부 층으로 변환되지 않는다.
+  // 기존 한국어 키를 원작 mapId로 정규화한다(옛 압축 묶음은 2026-12-12 모두 원작 맵으로 바뀌어 대표 층으로 간다).
   const directMapId=(ref)=>{
     let resolved=resolveLegacyMapRef(ref);
     return resolved.kind==='direct' ? resolved.mapId : ref;
@@ -3682,42 +3646,6 @@ function migrateSave(p){
   if(p.visitedMaps) p.visitedMaps=remapDirectFlags(p.visitedMaps);
   if(p.records&&p.records.mapTime) p.records.mapTime=remapDirectTime(p.records.mapTime);
   if(p.offlineHunt&&p.offlineHunt.map) p.offlineHunt.map=directMapId(p.offlineHunt.map);
-  // [P4] 압축 지도는 특정 원작 층으로 자동 이관하지 않는다.
-  // 해금·방문·체류 시간은 UI 그룹 기록으로 그대로 남기고, 현재 위치·오프라인 사냥만
-  // 안전 도시로 되돌린다. 새 실맵의 개별 기록은 여기서 절대 만들지 않는다.
-  if(!p.mapGroupState || typeof p.mapGroupState!=='object') p.mapGroupState={};
-  ['unlocked','visited','mapTime'].forEach(k=>{ if(!p.mapGroupState[k] || typeof p.mapGroupState[k]!=='object') p.mapGroupState[k]={}; });
-  const holdGroup=(ref, bucket, value)=>{
-    let resolved=resolveLegacyMapRef(ref);
-    if(resolved.kind!=='split-group') return false;
-    if(bucket==='mapTime') p.mapGroupState[bucket][resolved.groupId]=Math.max(p.mapGroupState[bucket][resolved.groupId]||0, Number(value)||0);
-    else if(value) p.mapGroupState[bucket][resolved.groupId]=true;
-    return true;
-  };
-  Object.entries(p.unlockedMaps||{}).forEach(([ref, value])=>holdGroup(ref,'unlocked',value));
-  Object.entries(p.visitedMaps||{}).forEach(([ref, value])=>holdGroup(ref,'visited',value));
-  if(p.records&&p.records.mapTime) Object.entries(p.records.mapTime).forEach(([ref, value])=>holdGroup(ref,'mapTime',value));
-
-  let savedRef=resolveLegacyMapRef(p.savedMap);
-  if(savedRef.kind==='split-group'){
-    p.mapGroupState.lastSavedGroup=savedRef.groupId;
-    p.savedMap='프론테라';
-    p._mapMigrationNotice={savedGroup:savedRef.groupId};
-  }
-  if(p.currentMap){
-    let currentRef=resolveLegacyMapRef(p.currentMap);
-    if(currentRef.kind==='split-group'){
-      p.mapGroupState.lastCurrentGroup=currentRef.groupId;
-      delete p.currentMap;
-      p._mapMigrationNotice=Object.assign(p._mapMigrationNotice||{}, {currentGroup:currentRef.groupId});
-    }
-  }
-  let offlineRef=p.offlineHunt&&resolveLegacyMapRef(p.offlineHunt.map);
-  if(offlineRef&&offlineRef.kind==='split-group'){
-    let groupId=offlineRef.groupId;
-    delete p.offlineHunt;
-    p._mapMigrationNotice=Object.assign(p._mapMigrationNotice||{}, {offlineCancelled:groupId});
-  }
   // [데이터 마이그레이션] 이전 버전의 배열형 스킬을 객체형(레벨 1)으로 변환
   if(Array.isArray(p.skills)) {
       let newSkills = {};
@@ -3846,12 +3774,6 @@ function loadCharacter(i){
   checkMobile(); updateUI(); startRegenTimer(); if(typeof startZoneHudTimer==='function')startZoneHudTimer(); // [UI-②]
   if(G.player.options&&G.player.options.workMode&&!G.stealthOn&&typeof toggleStealth==='function')toggleStealth(); // [3-10] 위장 모드 저장 상태 복원
   logSep();
-  if(p._mapMigrationNotice){
-    let note=p._mapMigrationNotice;
-    if(note.savedGroup||note.currentGroup) log(`🗺️ <b>[지도 구조 이관]</b> 압축 지도 위치를 특정 층으로 배정하지 않고 프론테라 귀환 지점으로 보존했습니다.`, 'warning');
-    if(note.offlineCancelled) log(`🌙 <b>[오프라인 사냥 취소]</b> 압축 지도 사냥 기록은 보상 없이 종료했습니다.`, 'warning');
-    delete p._mapMigrationNotice;
-  }
   
   if((p.baseExp||0) === 0 && (p.totalKills||0) === 0 && p.baseLv === 1 && p.job === "노비스") {
       log(`✨ <b>[새로운 연대기의 시작]</b>`,'level-up');
@@ -7999,7 +7921,10 @@ window.tryMove = function(nm){
   }
 
   // ── 던전 잠금 체크 ──
-  const lockKey = mapKey(nm), lock = DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(nm)];
+  // 원작 맵 묶음 전체 잠금(게페니아 1~4층, 원작은 분수에서 무작위 층): 묶음 바깥에서 들어올 때만 검사, 해금 키는 묶음 이름의 대표 맵
+  const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
+  const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(nm),
+        lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(nm)]);
   if (lock) {
     let p = G.player;
     if (!p) return;
@@ -8008,12 +7933,6 @@ window.tryMove = function(nm){
       log(lock.msg, 'warning');
       return;
     }
-  }
-
-  // 압축 지명은 이동 가능한 사냥터가 아니라 실맵 목록을 여는 UI 그룹이다.
-  if(t.kind === 'group'){
-    showMapGroupModal(mapKey(nm));
-    return;
   }
 
   if(G.battles.length > 0){
@@ -9338,26 +9257,6 @@ function shopSellSelected(){
 </script>
 
 <script id="block-ui-modal">
-function showMapGroupModal(groupRef){
-  let group=getMap(groupRef);
-  if(!group || group.kind!=='group') return;
-  let cards=(group.members||[]).map(mapId=>{
-    let map=getMap(mapId); if(!map) return '';
-    let monsters=(map.monsters||[]).map(id=>DB.monsters[String(id)]).filter(Boolean);
-    let spawnState=map.spawnVerified
-      ? `출현군 확인 · ${monsters.map(mon=>mon.name).join(', ')||'기록 없음'}`
-      : '한국 Pre-RE 출현군 근거 보류';
-    return `<div style="padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg-deep);">
-      <div style="font-weight:700;">${map.emoji||'🗺️'} ${mapLabel(mapId)}</div>
-      <div style="margin-top:3px;font-size:10px;color:${map.spawnVerified?'var(--green)':'var(--text-dim)'};">${map.type} · 권장 Lv.${map.level||'?'} · ${spawnState}</div>
-    </div>`;
-  }).join('');
-  openModal(`🗺️ ${mapLabel(groupRef)}`, `
-    <div style="font-size:11px;line-height:1.6;color:var(--text-dim);margin-bottom:10px;">원작 실맵 구조를 표시합니다. 이동은 확정 연결만 사용하며, 근거 보류 지도는 스폰·연결을 추가하지 않습니다.</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;">${cards}</div>
-  `, [{label:'닫기',action:()=>{}}]);
-}
-
 function showMapModal(){
   let c=getMap(G.currentMap);
 
@@ -17544,17 +17443,6 @@ async function runValidationGate(){
     });
     add('①','mapId 유일성', duplicateMapId.length===0, duplicateMapId);
 
-    let badMapGroup = [], groupMembers=0;
-    Object.entries(DB.maps).forEach(([key, md])=>{
-      if(!md || md.kind!=='group') return;
-      if((md.monsters||[]).length || md.hasMvp) badMapGroup.push(`${key}→그룹에 전투 데이터 존재`);
-      (md.members||[]).forEach(mapId=>{
-        groupMembers++;
-        let child=getMap(mapId);
-        if(!child || child.kind!=='map' || child.groupId!==md.groupId) badMapGroup.push(`${key}→${mapId}`);
-      });
-    });
-    add('①','압축 지도 그룹·실맵 구조', badMapGroup.length===0, badMapGroup.concat([`groups:${Object.values(DB.maps).filter(m=>m&&m.kind==='group').length}`,`members:${groupMembers}`]));
 
     let ledgerErrors=validateMapRestorationLedger();
     add('①','지도·스폰·연결 정본 원장 게이트', ledgerErrors.length===0, ledgerErrors);

@@ -2,9 +2,6 @@
   "schemaVersion": "P8.1",
   "canon": "한국 서비스 Renewal 직전 Pre-Renewal",
   "policy": ["실체 키는 원작 mapId, 한국어 지명은 UI 그룹 라벨이다.","스폰은 한국 Pre-RE 출현군과 TextRag 몬스터 결속이 모두 확정된 mapId에만 허용한다.","연결은 한국 Pre-RE로 확정된 방향 연결만 허용한다.","수량·좌표·리젠·랜덤 워프·MVP는 별도 근거 없이는 허용하지 않는다."],
-  "groups": [
-    {"groupId":"gefenia","mapIds":["gefenia01","gefenia02","gefenia03","gefenia04"],"spawnApproved":[]}
-  ],
   "directMaps": [],
   "approvedEdges":["c_tower3>c_tower4"]
 }

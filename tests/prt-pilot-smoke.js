@@ -32,7 +32,7 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10
 // + 생체연구소 3 + 타나토스 타워 12 + 마그마 던전 2·휘겔 필드 7·리히타르젠 필드 3
 // + 어비스 호수 3·오딘 신전 3 + 라헬 필드 13·얼음 동굴 3·아루나펠츠 신전 성역 5 + 베인스 필드 7·토르 화산 3)
-assert.strictEqual(pilotIds.length, 239);
+assert.strictEqual(pilotIds.length, 243);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -186,6 +186,21 @@ for (const [a, b] of [['라헬', 've_fild02'], ['ve_fild01', 've_fild02'], ['ve_
 for (const [old, id] of [['베인스 필드', 've_fild03'], ['토르 화산', 'thor_v01']]) assert.strictEqual(api.mapKey(old), id, old);
 assert(!api.mapConnections('ve_fild02').some((k) => /aru_gld/.test(k)), '공성 필드 없음');
 assert(linked('이름없는 섬', 've_fild03') && linked('ve_fild03', '이름없는 섬'), '미변환 이웃(이름없는 섬)은 대표 맵으로');
+// 게페니아(2026-12-12): 게펜 분수 → 1~4층 무작위(원작 스크립트) = 게펜 ↔ 네 층 모두, 층끼리 1↔2·4, 2↔3, 3↔4
+for (const [a, b] of [['게펜', 'gefenia01'], ['게펜', 'gefenia02'], ['게펜', 'gefenia03'], ['게펜', 'gefenia04'],
+  ['gefenia01', 'gefenia02'], ['gefenia01', 'gefenia04'], ['gefenia02', 'gefenia03'], ['gefenia03', 'gefenia04']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+assert.strictEqual(api.mapKey('게페니아'), 'gefenia01', '옛 지명 게페니아 -> 1층');
+assert(['gefenia01', 'gefenia02', 'gefenia03', 'gefenia04'].every((m) => api.getMap(m).groupLabel === '게페니아'), '네 층이 한 묶음 이름(잠금 단위)');
+assert(!['게펜', 'gef_fild07', 'gefenia01'].some((m) => api.mapConnections(m).some((k) => /que_sign/.test(k))), '더 사인 퀘스트 맵 없음');
+{
+  const locks = html.slice(html.indexOf('const DUNGEON_LOCKS = {'), html.indexOf('};', html.indexOf('const DUNGEON_LOCKS = {')));
+  assert(locks.includes('"게페니아"'), '게페니아 잠금은 묶음 이름으로');
+  const tm = extractFunction(html, 'window.tryMove = function(nm){');
+  assert(/groupLock = t\.groupLabel && DUNGEON_LOCKS\[t\.groupLabel\] && !\(c && c\.groupLabel===t\.groupLabel\)/.test(tm), '묶음 잠금: 바깥에서 들어올 때만');
+  assert(tm.includes('mapKey(t.groupLabel)'), '묶음 잠금 해금 키 = 옛 지명의 대표 맵(gefenia01)');
+}
 for (const [old, id] of [['마그마 던전', 'mag_dun01'], ['휘겔 필드', 'hu_fild06'], ['리히타르젠 필드', 'lhz_fild01']]) assert.strictEqual(api.mapKey(old), id, old);
 // 아인브로크 필드: 마을 ↔ 04·08, 아인베흐(아인브로크로 접음) ↔ 09, 03·08 ↔ 리히타르젠 필드 02·03
 for (const [a, b] of [['아인브로크', 'ein_fild04'], ['아인브로크', 'ein_fild08'], ['아인브로크', 'ein_fild09'], ['ein_fild03', 'lhz_fild02'],
@@ -214,7 +229,7 @@ const seen = new Set([api.mapKey('프론테라')]), q = [...seen];
 while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { if (!seen.has(n)) { seen.add(n); q.push(n); } }); }
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
-  'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
+  'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아', 'gefenia03',
   'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', 'mag_dun02', 'hu_fild03', 'lhz_fild03', 'abyss_03', 'odin_tem03', 'ra_fild10', 'ice_dun03', 'ra_san05', '베인스', 've_fild07', 'thor_v03', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
@@ -243,7 +258,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
   const c3 = install();
   vm.runInContext([
     "var STAT_KEYS=['str','agi','vit','int','dex','luk']; function totalStatPointsAt(){ return 0; } var SAVE_SCHEMA_VERSION=2;",  // 스탯 이관부는 이 시험 밖
-    constBlock('COMPRESSED_MAP_GROUPS'), extractFunction(html, 'function resolveLegacyMapRef(ref){'),
+    extractFunction(html, 'function resolveLegacyMapRef(ref){'),
     extractFunction(html, 'function migrateSave(p){'), extractFunction(html, 'function giveQuestReward(q) {'),
     'this.mig={migrateSave,giveQuestReward};',
   ].join('\n'), c3);

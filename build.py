@@ -27,6 +27,7 @@ calcStats()는 window.onload=doLoading 이후에만 호출되므로(스크립트
 import json
 import os
 import re
+import subprocess
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE_PATH = os.path.join(BASE, "source", "template.html")
@@ -63,7 +64,6 @@ BLOCKS = {
     "DB_MONSTER_AI_PROFILES": "db-monster-ai-profiles.json",
     "DB_MAPS": "db-maps.json",
     "DB_AIRSHIPS": "db-airships.json",
-    "DB_MAP_GROUPS": "db-map-groups.json",
     "DB_MAP_SPAWNS": "db-map-spawns.json",
     "DB_MAP_CONNECTIONS": "db-map-connections.json",
     "DB_MAP_RESTORATION_LEDGER": "db-map-restoration-ledger.json",
@@ -947,6 +947,14 @@ def main():
             print(f"  - {warning}")
     else:
         print("OK - map audit")
+
+    # 세계지도 던전 입구 밀림(2026-12-12): 자동 배치 입구가 기준 지역에서 2칸 넘게 밀리면 경고만 — 화면을 열기 전에 잡는다
+    try:
+        audit = subprocess.run(["node", os.path.join(BASE, "tools", "world_map_audit.js")], capture_output=True,
+                               encoding="utf-8", timeout=120)
+        print(audit.stdout.rstrip() if audit.returncode == 0 else f"WARN - world map entrance audit failed: {audit.stderr.strip()[-300:]}")
+    except FileNotFoundError:
+        print("SKIP - world map entrance audit (node 없음)")
 
     npc_errors, npc_warnings = audit_npcs(
         parsed["DB_NPCS"],
