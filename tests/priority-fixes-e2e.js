@@ -92,7 +92,7 @@ const {chromium}=require('playwright');
     assert.equal(result.inactive.physicalDamagePct,0);assert.equal(result.inactive.defRatioAttack,0);
     console.log('PASS real card data, DEF scaling, crit exclusion, SP floor, stacking, physical skill bonus, 3% threshold, Lv10 proc, unequip');
     const splash=await page.evaluate(()=>{
-      const p=G.player;p.equip={'무기':'검증검 [4] <바포메트>'};p.str=99;p.dex=99;p.skills={};p.hotbar={};p.statusEffects={};p.hp=100000;p.options.huntStyle='immediate';
+      const p=G.player;p.equip={'무기':'검증검 [4] <바포메트>'};p.str=99;p.dex=99;p.skills={};p.hotbar={};p.statusEffects={};p.hp=100000;p.options=p.options||{};p.options.huntStyle='immediate';
       G.autoHunt=false;G.currentMap='프론테라 남쪽 평원';
       const mon=Object.values(DB.monsters).find(m=>m.name==='포링')||Object.values(DB.monsters)[0];
       const mk=(name,hp,distance)=>({...structuredClone(mon),name,hp,maxHp:hp,currentHp:hp,distance,def:0,softDef:0,flee:0,lv:1,element:'무속성',size:'중형',exp:1,jexp:1,zeny:[1,1],drops:{},statusEffects:{}});
