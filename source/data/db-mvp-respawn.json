@@ -28,7 +28,7 @@
   "239": {"name": "로드나이트 세이렌", "originalId": 1640, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "249": {"name": "디타르테우르스", "originalId": 1719, "status": "verified", "delayMs": 10800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/abyss.txt abyss_03 Detardeurus"},
   "295": {"name": "발키리 란드그리스", "originalId": 1751, "status": "verified", "delayMs": 28800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/odin.txt odin_tem03 Valkyrie Randgris"},
-  "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster 스폰은 ra_fild/ve_fild 필드뿐 — 게임 맵 「타나토스 타워 상층」과 대응 불가"},
+  "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster는 라헬 필드 02·03·04(npc/pre-re/mobs/fields/rachel.txt)에 있으나 주기가 맵마다 다름(4h·3h·5h) — 한 값으로 정하지 않는다 (2026-12-11)"},
   "270": {"name": "글룸 언더 나이트", "originalId": 1768, "status": "verified", "delayMs": 18000000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ra_san.txt ra_san05 Gloom Under Night"},
   "271": {"name": "크툴라눅스", "originalId": 1779, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "274": {"name": "이프리트", "originalId": 1832, "status": "verified", "delayMs": 39600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/thor_v.txt thor_v03 Ifrit"},

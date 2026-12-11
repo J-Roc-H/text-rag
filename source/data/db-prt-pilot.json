@@ -1,5 +1,5 @@
 {
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san) + npc/**/warps — 사실값만 추출",
  "maps": {
   "abyss_01": {
    "group": "어비스 호수",
@@ -2558,6 +2558,82 @@
     "hu_fild05",
     "yuno_fild02",
     "yuno_fild09"
+   ]
+  },
+  "ice_dun01": {
+   "group": "얼음 동굴",
+   "displayName": "얼음 동굴 1층",
+   "spawns": [
+    [
+     380,
+     75
+    ],
+    [
+     258,
+     5
+    ],
+    [
+     417,
+     5
+    ],
+    [
+     248,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun02",
+    "ra_fild01"
+   ]
+  },
+  "ice_dun02": {
+   "group": "얼음 동굴",
+   "displayName": "얼음 동굴 2층",
+   "spawns": [
+    [
+     247,
+     70
+    ],
+    [
+     380,
+     30
+    ],
+    [
+     248,
+     15
+    ],
+    [
+     246,
+     7
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun01",
+    "ice_dun03"
+   ]
+  },
+  "ice_dun03": {
+   "group": "얼음 동굴",
+   "displayName": "얼음 동굴 3층",
+   "spawns": [
+    [
+     246,
+     70
+    ],
+    [
+     248,
+     42
+    ],
+    [
+     247,
+     15
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun02"
    ]
   },
   "in_sphinx1": {
@@ -5632,6 +5708,477 @@
     "prt_sewb3"
    ]
   },
+  "ra_fild01": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 01",
+   "spawns": [
+    [
+     417,
+     60
+    ],
+    [
+     459,
+     30
+    ],
+    [
+     261,
+     20
+    ],
+    [
+     259,
+     5
+    ],
+    [
+     238,
+     3
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun01",
+    "ra_fild04"
+   ]
+  },
+  "ra_fild02": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 02",
+   "spawns": [
+    [
+     417,
+     60
+    ],
+    [
+     261,
+     20
+    ],
+    [
+     259,
+     15
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild03",
+    "ra_fild07"
+   ]
+  },
+  "ra_fild03": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 03",
+   "spawns": [
+    [
+     259,
+     35
+    ],
+    [
+     261,
+     10
+    ],
+    [
+     258,
+     10
+    ],
+    [
+     260,
+     10
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild02",
+    "ra_fild04"
+   ]
+  },
+  "ra_fild04": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 04",
+   "spawns": [
+    [
+     258,
+     60
+    ],
+    [
+     260,
+     20
+    ],
+    [
+     403,
+     10
+    ],
+    [
+     259,
+     3
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild01",
+    "ra_fild03",
+    "ra_fild05",
+    "ra_fild08"
+   ]
+  },
+  "ra_fild05": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 05",
+   "spawns": [
+    [
+     261,
+     20
+    ],
+    [
+     459,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild04",
+    "ra_fild06",
+    "ra_fild09"
+   ]
+  },
+  "ra_fild06": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 06",
+   "spawns": [
+    [
+     522,
+     20
+    ],
+    [
+     261,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "lhz_fild01",
+    "ra_fild05"
+   ]
+  },
+  "ra_fild07": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 07",
+   "spawns": [
+    [
+     258,
+     50
+    ],
+    [
+     259,
+     20
+    ],
+    [
+     260,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild02",
+    "ra_fild11"
+   ]
+  },
+  "ra_fild08": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 08",
+   "spawns": [
+    [
+     260,
+     100
+    ],
+    [
+     5,
+     40
+    ],
+    [
+     261,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild04",
+    "ra_fild09",
+    "ra_fild12"
+   ]
+  },
+  "ra_fild09": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 09",
+   "spawns": [
+    [
+     261,
+     60
+    ],
+    [
+     301,
+     20
+    ],
+    [
+     188,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild05",
+    "ra_fild08"
+   ]
+  },
+  "ra_fild10": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 10",
+   "spawns": [
+    [
+     260,
+     30
+    ],
+    [
+     259,
+     20
+    ],
+    [
+     258,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild11"
+   ]
+  },
+  "ra_fild11": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 11",
+   "spawns": [
+    [
+     5,
+     100
+    ],
+    [
+     260,
+     40
+    ],
+    [
+     258,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild07",
+    "ra_fild10",
+    "rachel",
+    "ve_fild01"
+   ]
+  },
+  "ra_fild12": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 12",
+   "spawns": [
+    [
+     5,
+     100
+    ],
+    [
+     260,
+     40
+    ],
+    [
+     20,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild08",
+    "ra_fild13",
+    "rachel"
+   ]
+  },
+  "ra_fild13": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 13",
+   "spawns": [
+    [
+     260,
+     60
+    ],
+    [
+     5,
+     40
+    ],
+    [
+     258,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild12",
+    "ve_fild02"
+   ]
+  },
+  "ra_san01": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 북쪽 구역",
+   "spawns": [
+    [
+     233,
+     82
+    ],
+    [
+     267,
+     36
+    ],
+    [
+     268,
+     10
+    ],
+    [
+     425,
+     6
+    ],
+    [
+     269,
+     6
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san02",
+    "ra_san03",
+    "ra_san04",
+    "ra_temin"
+   ]
+  },
+  "ra_san02": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 서쪽 구역",
+   "spawns": [
+    [
+     267,
+     85
+    ],
+    [
+     233,
+     30
+    ],
+    [
+     268,
+     10
+    ],
+    [
+     269,
+     10
+    ],
+    [
+     425,
+     3
+    ],
+    [
+     237,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san01",
+    "ra_san03",
+    "ra_san04",
+    "ra_san05"
+   ]
+  },
+  "ra_san03": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 동쪽 구역",
+   "spawns": [
+    [
+     425,
+     60
+    ],
+    [
+     237,
+     40
+    ],
+    [
+     269,
+     5
+    ],
+    [
+     268,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san01",
+    "ra_san02",
+    "ra_san04",
+    "ra_san05"
+   ]
+  },
+  "ra_san04": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 남쪽 구역",
+   "spawns": [
+    [
+     235,
+     60
+    ],
+    [
+     234,
+     20
+    ],
+    [
+     237,
+     10
+    ],
+    [
+     425,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san01",
+    "ra_san02",
+    "ra_san03",
+    "ra_san05"
+   ]
+  },
+  "ra_san05": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 2층 중앙 구역",
+   "spawns": [
+    [
+     234,
+     80
+    ],
+    [
+     235,
+     30
+    ],
+    [
+     237,
+     20
+    ],
+    [
+     425,
+     20
+    ],
+    [
+     267,
+     10
+    ]
+   ],
+   "mvp": 270,
+   "warps": [
+    "ra_temple"
+   ]
+  },
   "tha_t01": {
    "group": "타나토스 타워",
    "displayName": "타나토스 타워 1층",
@@ -6906,13 +7453,17 @@
   "izlu2dun": "이즈루드",
   "izlude": "이즈루드",
   "lighthalzen": "리히타르젠",
-  "ra_fild06": "라헬 필드",
   "morocc": "모로크",
   "moc_ruins": "모로크",
   "niflheim": "니플헤임",
   "pay_arche": "페이욘",
   "payon": "페이욘",
   "prontera": "프론테라",
+  "rachel": "라헬",
+  "ve_fild01": "베인스 필드",
+  "ve_fild02": "베인스 필드",
+  "ra_temin": "라헬",
+  "ra_temple": "라헬",
   "umbala": "움발라",
   "yggdrasil01": "이그드라실 줄기",
   "yuno": "유노"
@@ -6921,6 +7472,16 @@
   [
    "yggdrasil01",
    "nif_fild01"
+  ]
+ ],
+ "bridgeOut": [
+  [
+   "ra_san05",
+   "ra_temple"
+  ],
+  [
+   "um_dun02",
+   "yggdrasil01"
   ]
  ],
  "unmapped": [
@@ -7509,6 +8070,37 @@
   "odin_tem03 Frus(1762)x1",
   "odin_tem03 Valkyrie(1765)x2",
   "odin_tem03 Blue Plant(1079)x15",
-  "odin_tem03 Shining Plant(1083)x15"
+  "odin_tem03 Shining Plant(1083)x15",
+  "ra_fild05 Hill Wind(1680)x70",
+  "ra_fild06 Hill Wind(1680)x50",
+  "ra_fild09 Hill Wind(1680)x10",
+  "ra_fild11 Yellow Plant(1081)x15",
+  "ra_fild11 Red Plant(1078)x5",
+  "ra_fild12 Yellow Plant(1081)x15",
+  "ra_fild12 Red Plant(1078)x5",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x2",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x2",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x2",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun03 Iceicle(1789)x2",
+  "ice_dun03 Iceicle(1789)x5",
+  "ice_dun03 Iceicle(1789)x3",
+  "ice_dun03 Iceicle(1789)x3",
+  "ice_dun03 Iceicle(1789)x3",
+  "ice_dun03 Iceicle(1789)x7",
+  "ice_dun03 Iceicle(1789)x6",
+  "ice_dun03 Iceicle(1789)x3"
  ]
 }

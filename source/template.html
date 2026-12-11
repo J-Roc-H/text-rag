@@ -1320,10 +1320,13 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 마그마 던전·휘겔/리히타르젠 필드(2026-12-11): 던전은 1층, 필드는 마을과 맞닿은 맵
   "마그마 던전":"mag_dun01", "휘겔 필드":"hu_fild06", "리히타르젠 필드":"lhz_fild01",
   // 어비스 호수·오딘 신전(2026-12-11): 옛 압축 묶음 → 입구 층(어비스는 휘겔 필드 05, 오딘은 휘겔 뱃사공이 닿는 곳)
-  "어비스 호수 심층":"abyss_01", "오딘 신전":"odin_tem01"
+  "어비스 호수 심층":"abyss_01", "오딘 신전":"odin_tem01",
+  // 라헬 권역(2026-12-11): 옛 압축 묶음 → 입구 층(성역은 신전 안 스크립트가 닿는 곳, 얼음 동굴은 라헬 필드 01)
+  "아루나펠츠 신전 성역":"ra_san01", "얼음 동굴":"ice_dun01",
+  // 라헬 필드: 원작 비공정 공항이 있는 맵(npc/airports/rachel.txt toairplane#rachel)
+  "라헬 필드":"ra_fild12"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "아루나펠츠 신전 성역":"ra_sanctuary", "얼음 동굴":"ice_dungeon",
   "토르 화산":"thor_volcano", "게페니아":"gefenia"
 });
 
@@ -1448,9 +1451,11 @@ function installPilotMaps(){
   let link=(a,b)=>{ let A=DB.maps[a]; if(A && b!==a && !(A.connected||(A.connected=[])).includes(b)) A.connected.push(b); };
   // 원작 워프: 시범 맵끼리 + 아직 변환 안 된 이웃은 임시 다리(그 권역이 변환되면 다리 대신 원작 워프로)
   let bridgeTargets=new Set(Object.values(spec.bridges||{}));
+  // 다리로 나가기만 하는 원작 출구(성역 2층 → 라헬 신전)는 거꾸로 잇지 않는다 — 생성기가 바깥에서 닿는 맵이 줄지 않을 때만 고른다
+  let outOnly=new Set((spec.bridgeOut||[]).map(([a,b])=>a+'>'+b));
   ids.forEach(id=>(spec.maps[id].warps||[]).forEach(t=>{
     if(spec.maps[t]) link(id,t);
-    else if(spec.bridges&&spec.bridges[t] && DB.maps[spec.bridges[t]]){ link(id,spec.bridges[t]); link(spec.bridges[t],id); }
+    else if(spec.bridges&&spec.bridges[t] && DB.maps[spec.bridges[t]]){ link(id,spec.bridges[t]); if(!outOnly.has(id+'>'+t)) link(spec.bridges[t],id); }
   }));
   // 다리 쪽에서만 들어오는 원작 한 방향 워프(이그드라실 줄기 → 니플헤임 필드 01)
   (spec.bridgeIn||[]).forEach(([src,id])=>{ let b=spec.bridges&&spec.bridges[src]; if(b && DB.maps[b] && spec.maps[id]) link(b,id); });
@@ -1566,6 +1571,9 @@ function loadDB(){
   installMapConnections();
   rebuildMapIndex();
   DB.npcs         = j('db-npcs');
+  // 옛 지명에 서 있던 NPC는 대표 원작 맵으로 옮긴다(비공정 안내원(라헬 필드) → 원작 공항 맵 라헬 필드 12).
+  // 자료(db-npcs)는 옛 지명 그대로 둔다 — build.py 비공정 감사가 정박지 이름으로 대조한다
+  Object.values(DB.npcs||{}).forEach(n=>{ if(n && PILOT_LEGACY_MAP[n.map]) n.map=PILOT_LEGACY_MAP[n.map]; });
   DB.skills       = (typeof DB_SKILLS !== 'undefined') ? DB_SKILLS : {};
   DB.elementMatrix= j('db-element');
   DB.sizeMatrix   = j('db-size');
@@ -7957,7 +7965,7 @@ const DUNGEON_LOCKS = {
   "treasure01":             { msg:"⚠️ 침몰선 주변에 차갑고 음산한 기운이 가득합니다. 피스크에게 입장료를 내야 합니다." },
   "iz_dun00":               { msg:"⚠️ 바이란 섬으로 가는 뱃길이 없습니다. 이즈루드 부두 선원에게 승선료를 내야 합니다." },
   "odin_tem01":             { msg:"⚠️ 신들의 강렬한 기운이 발을 묶어 놓습니다. 휘겔의 발굴 안내인에게 탐사 지원금을 내야 합니다." },
-  "아루나펠츠 신전 성역":    { msg:"⚠️ 여신 프레이야의 성스러운 빛이 강하게 가로막습니다. 네마에게 성역 입장 의식을 먼저 거쳐야 합니다." },
+  "ra_san01":               { msg:"⚠️ 여신 프레이야의 성스러운 빛이 강하게 가로막습니다. 네마에게 성역 입장 의식을 먼저 거쳐야 합니다." },
   "lhz_dun01":              { msg:"⚠️ 중무장한 레켄버 경비원들이 입구를 굳게 지키고 있습니다. 피쉬본에게 비밀 통로를 물어보세요." },
   "게페니아":               { msg:"⚠️ 어둠의 기운이 강하게 막아섭니다. '더 사인' 퀘스트를 완료하고 루시퍼의 비탄을 획득해야 입장할 수 있습니다." },
   "발할라":                 { msg:"⚠️ 하늘로 이어진 길이 보이지 않습니다. 유노의 <b>이미르의 책</b>에 몸을 맡긴 자만이 신들의 뜰에 닿을 수 있습니다." }

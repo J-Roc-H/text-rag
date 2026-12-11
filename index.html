@@ -6380,6 +6380,32 @@ body.work-mode p {
    ],
    "monsters": 186
   },
+  "ra_fild11": {
+   "gather": [
+    [
+     1081,
+     15
+    ],
+    [
+     1078,
+     5
+    ]
+   ],
+   "monsters": 142
+  },
+  "ra_fild12": {
+   "gather": [
+    [
+     1081,
+     15
+    ],
+    [
+     1078,
+     5
+    ]
+   ],
+   "monsters": 145
+  },
   "um_dun01": {
    "gather": [
     [
@@ -6769,8 +6795,6 @@ body.work-mode p {
 }</script>
 <script id="db-map-groups" type="application/json">{
   "groups": [
-    {"legacyKey":"아루나펠츠 신전 성역","groupId":"ra_sanctuary","maps":[["ra_san01","1층 북쪽 구역"],["ra_san02","1층 서쪽 구역"],["ra_san03","1층 동쪽 구역"],["ra_san04","1층 남쪽 구역"],["ra_san05","2층 중앙 구역"]]},
-    {"legacyKey":"얼음 동굴","groupId":"ice_dungeon","maps":[["ice_dun01","라헬 얼음 동굴 1층"],["ice_dun02","라헬 얼음 동굴 2층"],["ice_dun03","라헬 얼음 동굴 3층"]]},
     {"legacyKey":"토르 화산","groupId":"thor_volcano","maps":[["thor_v01","화산 던전 1층"],["thor_v02","화산 던전 2층"],["thor_v03","화산 던전 3층"]]},
     {"legacyKey":"게페니아","groupId":"gefenia","maps":[["gefenia01","게페니아 1층"],["gefenia02","게페니아 2층"],["gefenia03","게페니아 3층"],["gefenia04","게페니아 4층"]]}
   ]
@@ -6788,7 +6812,7 @@ body.work-mode p {
   "blocked": {}
 }</script>
 <script id="db-prt-pilot" type="application/json">{
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san) + npc/**/warps — 사실값만 추출",
  "maps": {
   "abyss_01": {
    "group": "어비스 호수",
@@ -9347,6 +9371,82 @@ body.work-mode p {
     "hu_fild05",
     "yuno_fild02",
     "yuno_fild09"
+   ]
+  },
+  "ice_dun01": {
+   "group": "얼음 동굴",
+   "displayName": "얼음 동굴 1층",
+   "spawns": [
+    [
+     380,
+     75
+    ],
+    [
+     258,
+     5
+    ],
+    [
+     417,
+     5
+    ],
+    [
+     248,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun02",
+    "ra_fild01"
+   ]
+  },
+  "ice_dun02": {
+   "group": "얼음 동굴",
+   "displayName": "얼음 동굴 2층",
+   "spawns": [
+    [
+     247,
+     70
+    ],
+    [
+     380,
+     30
+    ],
+    [
+     248,
+     15
+    ],
+    [
+     246,
+     7
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun01",
+    "ice_dun03"
+   ]
+  },
+  "ice_dun03": {
+   "group": "얼음 동굴",
+   "displayName": "얼음 동굴 3층",
+   "spawns": [
+    [
+     246,
+     70
+    ],
+    [
+     248,
+     42
+    ],
+    [
+     247,
+     15
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun02"
    ]
   },
   "in_sphinx1": {
@@ -12421,6 +12521,477 @@ body.work-mode p {
     "prt_sewb3"
    ]
   },
+  "ra_fild01": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 01",
+   "spawns": [
+    [
+     417,
+     60
+    ],
+    [
+     459,
+     30
+    ],
+    [
+     261,
+     20
+    ],
+    [
+     259,
+     5
+    ],
+    [
+     238,
+     3
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ice_dun01",
+    "ra_fild04"
+   ]
+  },
+  "ra_fild02": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 02",
+   "spawns": [
+    [
+     417,
+     60
+    ],
+    [
+     261,
+     20
+    ],
+    [
+     259,
+     15
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild03",
+    "ra_fild07"
+   ]
+  },
+  "ra_fild03": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 03",
+   "spawns": [
+    [
+     259,
+     35
+    ],
+    [
+     261,
+     10
+    ],
+    [
+     258,
+     10
+    ],
+    [
+     260,
+     10
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild02",
+    "ra_fild04"
+   ]
+  },
+  "ra_fild04": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 04",
+   "spawns": [
+    [
+     258,
+     60
+    ],
+    [
+     260,
+     20
+    ],
+    [
+     403,
+     10
+    ],
+    [
+     259,
+     3
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild01",
+    "ra_fild03",
+    "ra_fild05",
+    "ra_fild08"
+   ]
+  },
+  "ra_fild05": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 05",
+   "spawns": [
+    [
+     261,
+     20
+    ],
+    [
+     459,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild04",
+    "ra_fild06",
+    "ra_fild09"
+   ]
+  },
+  "ra_fild06": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 06",
+   "spawns": [
+    [
+     522,
+     20
+    ],
+    [
+     261,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "lhz_fild01",
+    "ra_fild05"
+   ]
+  },
+  "ra_fild07": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 07",
+   "spawns": [
+    [
+     258,
+     50
+    ],
+    [
+     259,
+     20
+    ],
+    [
+     260,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild02",
+    "ra_fild11"
+   ]
+  },
+  "ra_fild08": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 08",
+   "spawns": [
+    [
+     260,
+     100
+    ],
+    [
+     5,
+     40
+    ],
+    [
+     261,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild04",
+    "ra_fild09",
+    "ra_fild12"
+   ]
+  },
+  "ra_fild09": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 09",
+   "spawns": [
+    [
+     261,
+     60
+    ],
+    [
+     301,
+     20
+    ],
+    [
+     188,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild05",
+    "ra_fild08"
+   ]
+  },
+  "ra_fild10": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 10",
+   "spawns": [
+    [
+     260,
+     30
+    ],
+    [
+     259,
+     20
+    ],
+    [
+     258,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild11"
+   ]
+  },
+  "ra_fild11": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 11",
+   "spawns": [
+    [
+     5,
+     100
+    ],
+    [
+     260,
+     40
+    ],
+    [
+     258,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild07",
+    "ra_fild10",
+    "rachel",
+    "ve_fild01"
+   ]
+  },
+  "ra_fild12": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 12",
+   "spawns": [
+    [
+     5,
+     100
+    ],
+    [
+     260,
+     40
+    ],
+    [
+     20,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild08",
+    "ra_fild13",
+    "rachel"
+   ]
+  },
+  "ra_fild13": {
+   "group": "라헬 필드",
+   "displayName": "라헬 필드 13",
+   "spawns": [
+    [
+     260,
+     60
+    ],
+    [
+     5,
+     40
+    ],
+    [
+     258,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_fild12",
+    "ve_fild02"
+   ]
+  },
+  "ra_san01": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 북쪽 구역",
+   "spawns": [
+    [
+     233,
+     82
+    ],
+    [
+     267,
+     36
+    ],
+    [
+     268,
+     10
+    ],
+    [
+     425,
+     6
+    ],
+    [
+     269,
+     6
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san02",
+    "ra_san03",
+    "ra_san04",
+    "ra_temin"
+   ]
+  },
+  "ra_san02": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 서쪽 구역",
+   "spawns": [
+    [
+     267,
+     85
+    ],
+    [
+     233,
+     30
+    ],
+    [
+     268,
+     10
+    ],
+    [
+     269,
+     10
+    ],
+    [
+     425,
+     3
+    ],
+    [
+     237,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san01",
+    "ra_san03",
+    "ra_san04",
+    "ra_san05"
+   ]
+  },
+  "ra_san03": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 동쪽 구역",
+   "spawns": [
+    [
+     425,
+     60
+    ],
+    [
+     237,
+     40
+    ],
+    [
+     269,
+     5
+    ],
+    [
+     268,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san01",
+    "ra_san02",
+    "ra_san04",
+    "ra_san05"
+   ]
+  },
+  "ra_san04": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 1층 남쪽 구역",
+   "spawns": [
+    [
+     235,
+     60
+    ],
+    [
+     234,
+     20
+    ],
+    [
+     237,
+     10
+    ],
+    [
+     425,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ra_san01",
+    "ra_san02",
+    "ra_san03",
+    "ra_san05"
+   ]
+  },
+  "ra_san05": {
+   "group": "아루나펠츠 신전 성역",
+   "displayName": "아루나펠츠 신전 성역 2층 중앙 구역",
+   "spawns": [
+    [
+     234,
+     80
+    ],
+    [
+     235,
+     30
+    ],
+    [
+     237,
+     20
+    ],
+    [
+     425,
+     20
+    ],
+    [
+     267,
+     10
+    ]
+   ],
+   "mvp": 270,
+   "warps": [
+    "ra_temple"
+   ]
+  },
   "tha_t01": {
    "group": "타나토스 타워",
    "displayName": "타나토스 타워 1층",
@@ -13695,13 +14266,17 @@ body.work-mode p {
   "izlu2dun": "이즈루드",
   "izlude": "이즈루드",
   "lighthalzen": "리히타르젠",
-  "ra_fild06": "라헬 필드",
   "morocc": "모로크",
   "moc_ruins": "모로크",
   "niflheim": "니플헤임",
   "pay_arche": "페이욘",
   "payon": "페이욘",
   "prontera": "프론테라",
+  "rachel": "라헬",
+  "ve_fild01": "베인스 필드",
+  "ve_fild02": "베인스 필드",
+  "ra_temin": "라헬",
+  "ra_temple": "라헬",
   "umbala": "움발라",
   "yggdrasil01": "이그드라실 줄기",
   "yuno": "유노"
@@ -13710,6 +14285,16 @@ body.work-mode p {
   [
    "yggdrasil01",
    "nif_fild01"
+  ]
+ ],
+ "bridgeOut": [
+  [
+   "ra_san05",
+   "ra_temple"
+  ],
+  [
+   "um_dun02",
+   "yggdrasil01"
   ]
  ],
  "unmapped": [
@@ -14298,7 +14883,38 @@ body.work-mode p {
   "odin_tem03 Frus(1762)x1",
   "odin_tem03 Valkyrie(1765)x2",
   "odin_tem03 Blue Plant(1079)x15",
-  "odin_tem03 Shining Plant(1083)x15"
+  "odin_tem03 Shining Plant(1083)x15",
+  "ra_fild05 Hill Wind(1680)x70",
+  "ra_fild06 Hill Wind(1680)x50",
+  "ra_fild09 Hill Wind(1680)x10",
+  "ra_fild11 Yellow Plant(1081)x15",
+  "ra_fild11 Red Plant(1078)x5",
+  "ra_fild12 Yellow Plant(1081)x15",
+  "ra_fild12 Red Plant(1078)x5",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x2",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x2",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x2",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun02 Iceicle(1789)x1",
+  "ice_dun03 Iceicle(1789)x2",
+  "ice_dun03 Iceicle(1789)x5",
+  "ice_dun03 Iceicle(1789)x3",
+  "ice_dun03 Iceicle(1789)x3",
+  "ice_dun03 Iceicle(1789)x3",
+  "ice_dun03 Iceicle(1789)x7",
+  "ice_dun03 Iceicle(1789)x6",
+  "ice_dun03 Iceicle(1789)x3"
  ]
 }</script>
 <script id="db-map-connections" type="application/json">{
@@ -14327,8 +14943,6 @@ body.work-mode p {
   "canon": "한국 서비스 Renewal 직전 Pre-Renewal",
   "policy": ["실체 키는 원작 mapId, 한국어 지명은 UI 그룹 라벨이다.","스폰은 한국 Pre-RE 출현군과 TextRag 몬스터 결속이 모두 확정된 mapId에만 허용한다.","연결은 한국 Pre-RE로 확정된 방향 연결만 허용한다.","수량·좌표·리젠·랜덤 워프·MVP는 별도 근거 없이는 허용하지 않는다."],
   "groups": [
-    {"groupId":"ra_sanctuary","mapIds":["ra_san01","ra_san02","ra_san03","ra_san04","ra_san05"],"spawnApproved":[]},
-    {"groupId":"ice_dungeon","mapIds":["ice_dun01","ice_dun02","ice_dun03"],"spawnApproved":[]},
     {"groupId":"thor_volcano","mapIds":["thor_v01","thor_v02","thor_v03"],"spawnApproved":[]},
     {"groupId":"gefenia","mapIds":["gefenia01","gefenia02","gefenia03","gefenia04"],"spawnApproved":[]}
   ],
@@ -57865,7 +58479,7 @@ body.work-mode p {
   "239": {"name": "로드나이트 세이렌", "originalId": 1640, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "249": {"name": "디타르테우르스", "originalId": 1719, "status": "verified", "delayMs": 10800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/abyss.txt abyss_03 Detardeurus"},
   "295": {"name": "발키리 란드그리스", "originalId": 1751, "status": "verified", "delayMs": 28800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/odin.txt odin_tem03 Valkyrie Randgris"},
-  "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster 스폰은 ra_fild/ve_fild 필드뿐 — 게임 맵 「타나토스 타워 상층」과 대응 불가"},
+  "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster는 라헬 필드 02·03·04(npc/pre-re/mobs/fields/rachel.txt)에 있으나 주기가 맵마다 다름(4h·3h·5h) — 한 값으로 정하지 않는다 (2026-12-11)"},
   "270": {"name": "글룸 언더 나이트", "originalId": 1768, "status": "verified", "delayMs": 18000000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ra_san.txt ra_san05 Gloom Under Night"},
   "271": {"name": "크툴라눅스", "originalId": 1779, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "274": {"name": "이프리트", "originalId": 1832, "status": "verified", "delayMs": 39600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/thor_v.txt thor_v03 Ifrit"},
@@ -58204,10 +58818,13 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 마그마 던전·휘겔/리히타르젠 필드(2026-12-11): 던전은 1층, 필드는 마을과 맞닿은 맵
   "마그마 던전":"mag_dun01", "휘겔 필드":"hu_fild06", "리히타르젠 필드":"lhz_fild01",
   // 어비스 호수·오딘 신전(2026-12-11): 옛 압축 묶음 → 입구 층(어비스는 휘겔 필드 05, 오딘은 휘겔 뱃사공이 닿는 곳)
-  "어비스 호수 심층":"abyss_01", "오딘 신전":"odin_tem01"
+  "어비스 호수 심층":"abyss_01", "오딘 신전":"odin_tem01",
+  // 라헬 권역(2026-12-11): 옛 압축 묶음 → 입구 층(성역은 신전 안 스크립트가 닿는 곳, 얼음 동굴은 라헬 필드 01)
+  "아루나펠츠 신전 성역":"ra_san01", "얼음 동굴":"ice_dun01",
+  // 라헬 필드: 원작 비공정 공항이 있는 맵(npc/airports/rachel.txt toairplane#rachel)
+  "라헬 필드":"ra_fild12"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "아루나펠츠 신전 성역":"ra_sanctuary", "얼음 동굴":"ice_dungeon",
   "토르 화산":"thor_volcano", "게페니아":"gefenia"
 });
 
@@ -58332,9 +58949,11 @@ function installPilotMaps(){
   let link=(a,b)=>{ let A=DB.maps[a]; if(A && b!==a && !(A.connected||(A.connected=[])).includes(b)) A.connected.push(b); };
   // 원작 워프: 시범 맵끼리 + 아직 변환 안 된 이웃은 임시 다리(그 권역이 변환되면 다리 대신 원작 워프로)
   let bridgeTargets=new Set(Object.values(spec.bridges||{}));
+  // 다리로 나가기만 하는 원작 출구(성역 2층 → 라헬 신전)는 거꾸로 잇지 않는다 — 생성기가 바깥에서 닿는 맵이 줄지 않을 때만 고른다
+  let outOnly=new Set((spec.bridgeOut||[]).map(([a,b])=>a+'>'+b));
   ids.forEach(id=>(spec.maps[id].warps||[]).forEach(t=>{
     if(spec.maps[t]) link(id,t);
-    else if(spec.bridges&&spec.bridges[t] && DB.maps[spec.bridges[t]]){ link(id,spec.bridges[t]); link(spec.bridges[t],id); }
+    else if(spec.bridges&&spec.bridges[t] && DB.maps[spec.bridges[t]]){ link(id,spec.bridges[t]); if(!outOnly.has(id+'>'+t)) link(spec.bridges[t],id); }
   }));
   // 다리 쪽에서만 들어오는 원작 한 방향 워프(이그드라실 줄기 → 니플헤임 필드 01)
   (spec.bridgeIn||[]).forEach(([src,id])=>{ let b=spec.bridges&&spec.bridges[src]; if(b && DB.maps[b] && spec.maps[id]) link(b,id); });
@@ -58450,6 +59069,9 @@ function loadDB(){
   installMapConnections();
   rebuildMapIndex();
   DB.npcs         = j('db-npcs');
+  // 옛 지명에 서 있던 NPC는 대표 원작 맵으로 옮긴다(비공정 안내원(라헬 필드) → 원작 공항 맵 라헬 필드 12).
+  // 자료(db-npcs)는 옛 지명 그대로 둔다 — build.py 비공정 감사가 정박지 이름으로 대조한다
+  Object.values(DB.npcs||{}).forEach(n=>{ if(n && PILOT_LEGACY_MAP[n.map]) n.map=PILOT_LEGACY_MAP[n.map]; });
   DB.skills       = (typeof DB_SKILLS !== 'undefined') ? DB_SKILLS : {};
   DB.elementMatrix= j('db-element');
   DB.sizeMatrix   = j('db-size');
@@ -64841,7 +65463,7 @@ const DUNGEON_LOCKS = {
   "treasure01":             { msg:"⚠️ 침몰선 주변에 차갑고 음산한 기운이 가득합니다. 피스크에게 입장료를 내야 합니다." },
   "iz_dun00":               { msg:"⚠️ 바이란 섬으로 가는 뱃길이 없습니다. 이즈루드 부두 선원에게 승선료를 내야 합니다." },
   "odin_tem01":             { msg:"⚠️ 신들의 강렬한 기운이 발을 묶어 놓습니다. 휘겔의 발굴 안내인에게 탐사 지원금을 내야 합니다." },
-  "아루나펠츠 신전 성역":    { msg:"⚠️ 여신 프레이야의 성스러운 빛이 강하게 가로막습니다. 네마에게 성역 입장 의식을 먼저 거쳐야 합니다." },
+  "ra_san01":               { msg:"⚠️ 여신 프레이야의 성스러운 빛이 강하게 가로막습니다. 네마에게 성역 입장 의식을 먼저 거쳐야 합니다." },
   "lhz_dun01":              { msg:"⚠️ 중무장한 레켄버 경비원들이 입구를 굳게 지키고 있습니다. 피쉬본에게 비밀 통로를 물어보세요." },
   "게페니아":               { msg:"⚠️ 어둠의 기운이 강하게 막아섭니다. '더 사인' 퀘스트를 완료하고 루시퍼의 비탄을 획득해야 입장할 수 있습니다." },
   "발할라":                 { msg:"⚠️ 하늘로 이어진 길이 보이지 않습니다. 유노의 <b>이미르의 책</b>에 몸을 맡긴 자만이 신들의 뜰에 닿을 수 있습니다." }
@@ -75615,13 +76237,17 @@ function applyComboEffects(p, DB, fx, parseItem) {
     '아인브로크':[1065,85], 'ein_fild07':[1255,85],
     'ein_fild08':[1065,175], 'ein_fild09':[1160,175], 'ein_fild10':[1255,175],
     // 리히타르젠 필드 3장(2026-12-11): 03은 아인브로크 필드 08 남쪽, 02는 그 서쪽(북쪽 아인브로크 필드 03과 이어짐),
-    // 01은 02 남쪽이고 마을·라헬 필드와 맞닿는다. 라헬·베인스 줄은 한 칸씩 아래로
+    // 01은 02 남쪽이고 마을과 맞닿는다
     'lhz_fild02':[970,265], 'lhz_fild03':[1065,265],
     'lhz_fild01':[970,355], '리히타르젠':[1065,355],
-    '라헬 필드':[970,445],
-    '라헬':[1065,445],
-    '베인스 필드':[970,535],
-    '베인스':[1065,535],
+    // 라헬 필드 13장(2026-12-11): tools/world_grid_from_warps.py --ignore-layout 격자 그대로(필드끼리 상대 위치 유지).
+    // 원작은 필드 06이 리히타르젠 필드 01과 이어지지만 그 서쪽은 프론테라 필드가 차지해, 리히타르젠 동쪽 빈 칸에 둔다.
+    // 라헬 마을은 필드 11(서)·12(동) 사이, 베인스 필드(아직 변환 전)는 필드 11·마을 남쪽
+    'ra_fild01':[1350,175],
+    'ra_fild02':[1160,265], 'ra_fild03':[1255,265], 'ra_fild04':[1350,265], 'ra_fild05':[1445,265], 'ra_fild06':[1540,265],
+    'ra_fild07':[1160,355], 'ra_fild08':[1350,355], 'ra_fild09':[1445,355],
+    'ra_fild10':[1065,445], 'ra_fild11':[1160,445], '라헬':[1255,445], 'ra_fild12':[1350,445],
+    '베인스':[1065,535], '베인스 필드':[1255,535], 'ra_fild13':[1350,535],
 
     // 묘르닐 산맥 원작 필드 12장(2026-12-11): tools/world_grid_from_warps.py 제안 그대로(필드끼리 겹침·갈림 없음).
     'mjolnir_12':[650,25],
@@ -75685,7 +76311,7 @@ function applyComboEffects(p, DB, fx, parseItem) {
 
   const WM_REGION_LABELS = [
     {x:700,y:-575,text:'룬 미드가츠 · 슈발츠발드'},
-    {x:1180,y:445,text:'아루나펠츠'},
+    {x:1450,y:140,text:'아루나펠츠'},
     {x:1325,y:610,text:'이세계'}
   ];
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
@@ -76095,17 +76721,20 @@ function applyComboEffects(p, DB, fx, parseItem) {
     // Flight links are presentation only: never insert them in the walking graph.
     const flights=[];
     const routes=(typeof DB!=='undefined' && DB.airships && DB.airships.routes)||{};
-    const selectedPort=(mapData(selected)||{}).transport
+    // 정박지는 옛 지명일 수 있다(라헬 필드 → 원작 공항 맵 ra_fild12) — 원작 맵 키로 맞춘다
+    const portKey=s=>(typeof mapKey==='function' && mapKey(s)) || s;
+    const at=s=>layout[s]||layout[portKey(s)];
+    const selectedPort=portKey((mapData(selected)||{}).transport
       ? ((typeof G!=='undefined' && G.player && G.player.airshipTrip && G.player.airshipTrip.origin)||'유노')
-      : displayNameFor(selected);
+      : selected);
     Object.entries(routes).forEach(([id,r])=>{
-      if(!r.stops.includes(selectedPort)) return;
+      if(!r.stops.some(s=>portKey(s)===selectedPort)) return;
       const seenFlights=new Set();
       r.stops.forEach((a,i)=>{
         const b=r.stops[(i+1)%r.stops.length],key=edgeKey(a,b);
-        if(!layout[a]||!layout[b]||seenFlights.has(key)) return;
+        if(!at(a)||!at(b)||seenFlights.has(key)) return;
         seenFlights.add(key);
-        const [x1,y1]=layout[a],[x2,y2]=layout[b];
+        const [x1,y1]=at(a),[x2,y2]=at(b);
         flights.push(`<line class="wm-flight ${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>${esc(r.name)} · ${esc(a)} — ${esc(b)}</title></line>`);
       });
     });
