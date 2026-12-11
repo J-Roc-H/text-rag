@@ -29,8 +29,9 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // 131 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
 // + 알베르타 침몰선 2·거북섬 5 + 소그라트 사막 필드 11·개미 지옥 2·피라미드 6·스핑크스 5
 // + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8
-// + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10)
-assert.strictEqual(pilotIds.length, 175);
+// + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10
+// + 생체연구소 3 + 타나토스 타워 12)
+assert.strictEqual(pilotIds.length, 190);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -158,6 +159,17 @@ for (const [a, b] of [['아인브로크', 'ein_fild04'], ['아인브로크', 'ei
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
 assert.strictEqual(api.mapKey('아인브로크 필드'), 'ein_fild08');
+// 생체연구소: 리히타르젠 ↔ 1층(레켄버 건물 접음) ↔ 2층 ↔ 3층. 큐브 방은 잇지 않음. 입구 잠금은 원작 1층 id로
+// 타나토스 타워: 휘겔 필드 ↔ 1층 ↔ … ↔ 6층 ↔ 상층부 방 07~12(계단 접음). 2→3층·6층→계단은 퀘스트 스크립트 워프
+for (const [a, b] of [['리히타르젠', 'lhz_dun01'], ['lhz_dun01', 'lhz_dun02'], ['lhz_dun02', 'lhz_dun03'], ['휘겔 필드', 'tha_t01'],
+  ['tha_t02', 'tha_t03'], ['tha_t07', 'tha_t12']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+// 원작은 5층부터 내려가는 워프가 없다(날개로 귀환). 날개 없이 갇히지 않게 생성기가 들어온 길을 거꾸로도 잇는다
+for (const [a, b] of [['tha_t04', 'tha_t05'], ['tha_t05', 'tha_t06'], ['tha_t06', 'tha_t07']]) assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+assert(!api.mapConnections('lhz_dun02').some((k) => /cube/.test(k)), '큐브 방 없음');
+for (const [old, id] of [['생체연구소 1층', 'lhz_dun01'], ['생체연구소 3층(위험)', 'lhz_dun03'], ['생체연구소 4층(극악)', 'lhz_dun03'],
+  ['타나토스 타워 1층', 'tha_t01'], ['타나토스 타워 상층', 'tha_t07']]) assert.strictEqual(api.mapKey(old), id, old);
 assert(!api.mapConnections('yuno_fild07').some((k) => /jupe/.test(k)), '주피로스 동굴 워프 없음');
 assert(linked('유노', '기계인형 던전(킬 하이르)'), '미변환 이웃(킬 하이르)은 그대로');
 for (const [old, id] of [['슈발츠발드 국경', 'yuno_fild01'], ['유노 필드', 'yuno_fild04']]) assert.strictEqual(api.mapKey(old), id, old);
@@ -169,7 +181,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
-  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', '마그마 던전', 'ein_fild01', 'ein_fild10', '리히타르젠', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', '마그마 던전', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────

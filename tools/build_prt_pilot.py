@@ -43,12 +43,14 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 유노 필드 확대 (2026-12-11) — 마을(yuno)·이웃 휘겔 필드·아인브로크 필드·마그마 던전은 기존 TextRag 지역으로 다리
                "npc/pre-re/mobs/fields/yuno.txt",
                # 아인브로크 필드 확대 (2026-12-11) — 마을(einbroch)·리히타르젠 필드는 기존 TextRag 지역으로 다리
-               "npc/pre-re/mobs/fields/einbroch.txt"]
+               "npc/pre-re/mobs/fields/einbroch.txt",
+               # 생체연구소·타나토스 타워 확대 (2026-12-11) — 리히타르젠·휘겔 필드는 기존 TextRag 지역으로 다리
+               "npc/pre-re/mobs/dungeons/lhz_dun.txt", "npc/pre-re/mobs/dungeons/tha_t.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
-                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d)$")
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step)$")
 
 
 def group_of(map_id):
@@ -126,6 +128,12 @@ def group_of(map_id):
         return "유노 필드", f"유노 필드 {map_id[-2:]}"
     if map_id.startswith("ein_fild"):
         return "아인브로크 필드", f"아인브로크 필드 {map_id[-2:]}"
+    if map_id.startswith("lhz_dun"):
+        return "생체연구소", f"생체연구소 {int(map_id[-2:])}층"
+    if map_id.startswith("tha_t"):
+        return "타나토스 타워", f"타나토스 타워 {int(map_id[-2:])}층"
+    if map_id == "thana_step":
+        return "타나토스 타워", "타나토스 타워 계단"
     raise ValueError(map_id)
 
 
@@ -151,6 +159,7 @@ BRIDGE_RULES = [
     (r"^hu_fild\d\d$", "휘겔 필드"),
     (r"^einbroch$", "아인브로크"),
     (r"^lhz_fild\d\d$", "리히타르젠 필드"),
+    (r"^lighthalzen$", "리히타르젠"),
     (r"^mag_dun0\d$", "마그마 던전"),
     (r"^einbech$", "아인브로크"),      # 아인베흐(광산 마을, TextRag에 없음) — 광산 입구를 아인브로크에 바로 잇는다
     (r"^niflheim$", "니플헤임"),       # 마을은 TextRag 마을(안전 지역)로 둔다 — 원작 마을 안 출현(큐브·룻더 등)은 필드에도 있다
@@ -160,15 +169,19 @@ BRIDGE_RULES = [
 # 오크 마을 집 안(in_orcs01, 게펜 필드 10의 오크 던전 입구 건물)도 몬스터 없는 통로라 접는다
 # 로그 길드 건물(in_rogue, 코모도 필드 07 안, 몬스터 없음)은 필드 07하고만 이어져 접으면 연결이 남지 않는다
 # 움발라 나무 안 건물(um_in, 몬스터 없음)은 마을 <-> 던전 1층 통로라 접는다
-PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in"}
+# 레켄버 건물(lhz_in01, 몬스터 없음)은 리히타르젠 <-> 생체연구소 1층 통로라 접는다
+# 타나토스 타워 계단(thana_step, 몬스터 없음)은 상층부 방 07~12를 잇는 통로라 접는다
+PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "thana_step"}
 # 변환하지 않는 원작 맵: 모로크 파괴 이벤트 맵(출현이 모로크의 현신·상처받은 모로크뿐, TextRag 몬스터로 못 맞춤)
 # 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
 # 주피로스 입구 동굴(jupe_cave)은 TextRag에 대응 지역이 없어 유노 필드 07의 그 워프를 잇지 않는다(2026-12-11)
-EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03", "jupe_cave"}
+# 생체연구소 큐브(lhz_cube, 퀘스트 퍼즐 방)·타나토스의 사념체 방(thana_boss, 스크립트 소환 MVP 방)은 출현 파일에 없어 잇지 않는다
+EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03", "jupe_cave", "lhz_cube", "thana_boss"}
 # 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
 # Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
 EXCLUDE_MOBS = {"1918", "1919", "1920", "1921"}
 
+QUEST_WARP_FILES = ["npc/quests/thana_quest.txt"]
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
 SCRIPT_HEAD = re.compile(r"^([a-z0-9_]+),\d+,\d+,\d+\tscript\t")
 WARP_CMD = re.compile(r'warp\s+"([a-z0-9_]+)"')
@@ -270,6 +283,8 @@ def main():
             e["spawns"][tr] = e["spawns"].get(tr, 0) + count
 
     warp_files = [p for p in gh_tree() if re.match(r"^npc/(pre-re/)?warps/.*\.txt$", p)]
+    # 퀘스트 스크립트 안에만 있는 층 이동(타나토스 타워 2층 -> 3층, 6층 -> 상층부 계단)
+    warp_files += QUEST_WARP_FILES
     edges = set()
     for f in warp_files:
         src = None  # 스크립트 워프(예: pay_dun03 -> pay_dun04 무작위 착지)는 블록 머리의 맵이 출발지
@@ -298,6 +313,23 @@ def main():
     # 반대로 들어오는 워프가 없는 맵(원작은 NPC 대화로 들어감, 예: tur_dun05)은 나가는 곳에서 들어온다 — 못 가는 맵이 없게
     for x in [k for k in maps if not any(b == k for _, b in edges)]:
         edges |= {(b, x) for a, b in list(edges) if a == x}
+    # 출구는 있어도 시범 밖(다리)으로 다시 나갈 길이 없는 맵(원작은 날개로 내려감, 예: 타나토스 타워 5층 이후)은
+    # 들어온 워프를 거꾸로도 잇는다 — 날개 없이도 갇히지 않게(2026-12-11). 바깥에 닿는 맵이 늘지 않을 때까지 반복
+    while True:
+        out_ok = {b for a, b in edges if b not in maps} | {a for a, b in edges if b not in maps}
+        grew = True
+        while grew:
+            grew = False
+            for a, b in edges:
+                if a not in out_ok and b in out_ok:
+                    out_ok.add(a); grew = True
+        stuck = [k for k in maps if k not in out_ok]
+        if not stuck:
+            break
+        add = {(x, a) for a, x in edges if x in stuck and (x, a) not in edges}
+        if not add:
+            break
+        edges |= add
     bridges = {}
     for a_, b_ in sorted(edges):
         for x in (a_, b_):
@@ -314,7 +346,7 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
