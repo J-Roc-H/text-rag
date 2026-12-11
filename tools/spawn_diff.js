@@ -37,7 +37,8 @@ function expand(read) {
   const fns = ['function rebuildMapIndex(){', 'function getMap(ref){', 'function mapKey(ref){', 'function installMapGroups(){',
     'function installMapSpawns(){', 'function installMapConnections(){', 'function pilotLevel(ids, weights){', 'function installPilotMaps(){'];
   vm.runInContext([constBlock(html, 'MAP_LEGACY_ALIASES'), constBlock(html, 'PILOT_LEGACY_MAP'), ...fns.map((f) => extractFunction(html, f)),
-    'installMapGroups(); rebuildMapIndex(); installMapSpawns(); rebuildMapIndex(); installMapConnections(); rebuildMapIndex(); installPilotMaps(); rebuildMapIndex();',
+    // loadDB와 같은 순서로(기준 참조가 예전 순서여도 출현 결과는 같다 — 연결 규칙은 출현에 영향 없음)
+    'installMapGroups(); rebuildMapIndex(); installMapSpawns(); rebuildMapIndex(); installPilotMaps(); rebuildMapIndex(); installMapConnections(); rebuildMapIndex();',
   ].join('\n'), ctx);
   const where = {};
   Object.entries(ctx.DB.maps).forEach(([k, m]) => {

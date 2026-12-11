@@ -26,10 +26,10 @@ function install() {
 const ctx = install(), DB = ctx.DB, api = ctx.api;
 const pilotIds = Object.keys(DB.prtPilot.maps);
 
-// 106 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
+// 131 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
 // + 알베르타 침몰선 2·거북섬 5 + 소그라트 사막 필드 11·개미 지옥 2·피라미드 6·스핑크스 5
-// + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3)
-assert.strictEqual(pilotIds.length, 106);
+// + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8)
+assert.strictEqual(pilotIds.length, 131);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -102,6 +102,18 @@ assert.strictEqual(api.getMap('mjolnir_04').hasMvp, 434);          // 미스트�
 assert.strictEqual(api.getMap('mjolnir_09').type, '필드');
 assert.strictEqual(api.getMap('mjo_dun03').type, '던전');
 for (const [old, id] of [['묘르닐 산맥', 'mjolnir_04'], ['폐광 던전 1층', 'mjo_dun01']]) assert.strictEqual(api.mapKey(old), id, old);
+// 글래스트 헤임·알데바란 시계탑 확대: glast_01은 이제 원작 맵(게펜 필드 06 ↔ 입구 ↔ 성·수도원·기사단·계단 던전),
+// 다크 로드는 묘지(gl_chyard)의 MVP, 시계탑은 알데바란 ↔ 지상 1층, 무작위 워프는 갈 수 있는 목적지 모두와 잇는다
+for (const [a, b] of [['gef_fild06', 'glast_01'], ['glast_01', 'gl_cas01'], ['glast_01', 'gl_knt01'], ['gl_knt01', 'gl_knt02'], ['gl_church', 'gl_chyard'],
+  ['gl_chyard', 'gl_sew02'], ['gl_sew03', 'gl_sew04'], ['gl_sew04', 'gl_dun01'], ['gl_dun01', 'gl_dun02'], ['gl_cas01', 'gl_prison'], ['gl_prison', 'gl_prison1'],
+  ['알데바란', 'c_tower1'], ['c_tower1', 'c_tower2'], ['c_tower1', 'alde_dun01'], ['alde_dun01', 'alde_dun02'], ['alde_dun02', 'alde_dun03']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+assert(linked('c_tower3', 'c_tower4'), '시계탑 3층 -> 4층(열쇠 NPC)');
+assert.strictEqual(api.getMap('gl_chyard').hasMvp, 178);           // 다크 로드
+assert.strictEqual(api.getMap('glast_01').type, '던전');
+for (const [old, id] of [['글래스트 헤임 입구', 'glast_01'], ['글래스트 헤임 기사단', 'gl_knt01'], ['글래스트 헤임 지하수로', 'gl_sew01'],
+  ['알데바란 시계탑 1층', 'c_tower1'], ['알데바란 시계탑 심층', 'alde_dun01']]) assert.strictEqual(api.mapKey(old), id, old);
 for (const [old, id] of [['게펜 필드', 'gef_fild00'], ['오크 마을', 'gef_fild10'], ['오크 던전 1층', 'orcsdun01'], ['게펜 지하 던전 최하층', 'gef_dun02']]) assert.strictEqual(api.mapKey(old), id, old);
 
 // every map stays reachable from 프론테라 (아무 지역도 끊기지 않음)
@@ -110,7 +122,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
-  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노']
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────

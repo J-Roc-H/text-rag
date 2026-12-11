@@ -1,6 +1,121 @@
 {
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun) + npc/**/warps — 사실값만 추출",
  "maps": {
+  "alde_dun01": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지하 1층",
+   "spawns": [
+    [
+     418,
+     50
+    ],
+    [
+     133,
+     40
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun02",
+    "c_tower1",
+    "c_tower2",
+    "c_tower4"
+   ]
+  },
+  "alde_dun02": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지하 2층",
+   "spawns": [
+    [
+     129,
+     50
+    ],
+    [
+     130,
+     20
+    ],
+    [
+     454,
+     20
+    ],
+    [
+     418,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun01",
+    "alde_dun03",
+    "alde_dun04",
+    "c_tower3",
+    "c_tower4"
+   ]
+  },
+  "alde_dun03": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지하 3층",
+   "spawns": [
+    [
+     149,
+     85
+    ],
+    [
+     147,
+     56
+    ],
+    [
+     133,
+     55
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun02",
+    "alde_dun04",
+    "c_tower1",
+    "c_tower2",
+    "c_tower3",
+    "c_tower4"
+   ]
+  },
+  "alde_dun04": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지하 4층",
+   "spawns": [
+    [
+     486,
+     50
+    ],
+    [
+     142,
+     10
+    ],
+    [
+     80,
+     10
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun02",
+    "alde_dun03",
+    "c_tower2",
+    "c_tower3"
+   ]
+  },
   "anthell01": {
    "group": "개미 지옥",
    "displayName": "개미 지옥 1층",
@@ -81,6 +196,154 @@
    "warps": [
     "anthell01",
     "cmd_fild08"
+   ]
+  },
+  "c_tower1": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지상 1층",
+   "spawns": [
+    [
+     97,
+     70
+    ],
+    [
+     152,
+     70
+    ],
+    [
+     148,
+     1
+    ],
+    [
+     486,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun01",
+    "aldebaran",
+    "c_tower2"
+   ]
+  },
+  "c_tower2": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지상 2층",
+   "spawns": [
+    [
+     97,
+     40
+    ],
+    [
+     96,
+     40
+    ],
+    [
+     152,
+     12
+    ],
+    [
+     86,
+     3
+    ],
+    [
+     144,
+     2
+    ],
+    [
+     148,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun03",
+    "alde_dun04",
+    "c_tower1",
+    "c_tower3",
+    "c_tower4"
+   ]
+  },
+  "c_tower3": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지상 3층",
+   "spawns": [
+    [
+     95,
+     80
+    ],
+    [
+     86,
+     7
+    ],
+    [
+     152,
+     6
+    ],
+    [
+     148,
+     3
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun01",
+    "alde_dun02",
+    "alde_dun03",
+    "alde_dun04",
+    "c_tower1",
+    "c_tower2",
+    "c_tower4"
+   ]
+  },
+  "c_tower4": {
+   "group": "알데바란 시계탑",
+   "displayName": "시계탑 지상 4층",
+   "spawns": [
+    [
+     96,
+     35
+    ],
+    [
+     95,
+     30
+    ],
+    [
+     145,
+     30
+    ],
+    [
+     152,
+     15
+    ],
+    [
+     86,
+     12
+    ],
+    [
+     80,
+     5
+    ],
+    [
+     148,
+     3
+    ],
+    [
+     144,
+     2
+    ],
+    [
+     420,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "alde_dun01",
+    "alde_dun02",
+    "alde_dun03",
+    "c_tower2",
+    "c_tower3"
    ]
   },
   "gef_dun00": {
@@ -626,6 +889,509 @@
    "warps": [
     "gef_fild10",
     "gef_fild13"
+   ]
+  },
+  "gl_cas01": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 성 1층",
+   "spawns": [
+    [
+     430,
+     50
+    ],
+    [
+     473,
+     20
+    ],
+    [
+     145,
+     20
+    ],
+    [
+     152,
+     15
+    ],
+    [
+     511,
+     10
+    ],
+    [
+     80,
+     10
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": 146,
+   "warps": [
+    "gl_cas02",
+    "gl_prison",
+    "glast_01"
+   ]
+  },
+  "gl_cas02": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 성 2층",
+   "spawns": [
+    [
+     404,
+     41
+    ],
+    [
+     83,
+     36
+    ],
+    [
+     152,
+     29
+    ],
+    [
+     84,
+     20
+    ],
+    [
+     87,
+     9
+    ],
+    [
+     89,
+     7
+    ],
+    [
+     85,
+     6
+    ],
+    [
+     400,
+     3
+    ],
+    [
+     80,
+     2
+    ],
+    [
+     86,
+     2
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_cas01",
+    "glast_01"
+   ]
+  },
+  "gl_church": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 수도원",
+   "spawns": [
+    [
+     87,
+     60
+    ],
+    [
+     53,
+     50
+    ],
+    [
+     86,
+     9
+    ],
+    [
+     88,
+     5
+    ],
+    [
+     140,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_chyard",
+    "glast_01"
+   ]
+  },
+  "gl_chyard": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 묘지",
+   "spawns": [
+    [
+     88,
+     45
+    ],
+    [
+     53,
+     35
+    ],
+    [
+     51,
+     20
+    ],
+    [
+     87,
+     10
+    ],
+    [
+     79,
+     3
+    ],
+    [
+     86,
+     3
+    ]
+   ],
+   "mvp": 178,
+   "warps": [
+    "gl_church",
+    "gl_sew02"
+   ]
+  },
+  "gl_dun01": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 지하 동굴 1층",
+   "spawns": [
+    [
+     418,
+     50
+    ],
+    [
+     180,
+     40
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_dun02",
+    "gl_sew04"
+   ]
+  },
+  "gl_dun02": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 지하 동굴 2층",
+   "spawns": [
+    [
+     514,
+     45
+    ],
+    [
+     81,
+     15
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_dun01"
+   ]
+  },
+  "gl_in01": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 성 내부",
+   "spawns": [
+    [
+     202,
+     20
+    ],
+    [
+     511,
+     14
+    ],
+    [
+     473,
+     10
+    ],
+    [
+     152,
+     8
+    ],
+    [
+     404,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "glast_01"
+   ]
+  },
+  "gl_knt01": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 기사단 1층",
+   "spawns": [
+    [
+     83,
+     60
+    ],
+    [
+     152,
+     21
+    ],
+    [
+     84,
+     20
+    ],
+    [
+     85,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     393,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_knt02",
+    "gl_sew02",
+    "glast_01"
+   ]
+  },
+  "gl_knt02": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 기사단 2층",
+   "spawns": [
+    [
+     83,
+     50
+    ],
+    [
+     85,
+     40
+    ],
+    [
+     84,
+     20
+    ],
+    [
+     89,
+     6
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_knt01"
+   ]
+  },
+  "gl_prison": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 감옥 1층",
+   "spawns": [
+    [
+     354,
+     30
+    ],
+    [
+     355,
+     20
+    ],
+    [
+     174,
+     15
+    ],
+    [
+     79,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_cas01",
+    "gl_prison1"
+   ]
+  },
+  "gl_prison1": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 감옥 2층",
+   "spawns": [
+    [
+     355,
+     40
+    ],
+    [
+     353,
+     30
+    ],
+    [
+     79,
+     10
+    ],
+    [
+     174,
+     10
+    ],
+    [
+     513,
+     10
+    ],
+    [
+     147,
+     5
+    ],
+    [
+     512,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_prison",
+    "gl_sew01"
+   ]
+  },
+  "gl_sew01": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 지하수로 1층",
+   "spawns": [
+    [
+     80,
+     40
+    ],
+    [
+     81,
+     30
+    ],
+    [
+     418,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_prison1",
+    "gl_sew02"
+   ]
+  },
+  "gl_sew02": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 지하수로 2층",
+   "spawns": [
+    [
+     81,
+     55
+    ],
+    [
+     147,
+     15
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_chyard",
+    "gl_knt01",
+    "gl_prison1",
+    "gl_sew01",
+    "gl_sew03",
+    "gl_step"
+   ]
+  },
+  "gl_sew03": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 지하수로 3층",
+   "spawns": [
+    [
+     180,
+     70
+    ],
+    [
+     81,
+     40
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_sew02",
+    "gl_sew04"
+   ]
+  },
+  "gl_sew04": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 지하수로 4층",
+   "spawns": [
+    [
+     179,
+     100
+    ],
+    [
+     81,
+     20
+    ],
+    [
+     133,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_dun01",
+    "gl_sew03"
+   ]
+  },
+  "gl_step": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 계단 던전",
+   "spawns": [
+    [
+     156,
+     100
+    ],
+    [
+     84,
+     10
+    ],
+    [
+     86,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gl_sew02",
+    "glast_01"
+   ]
+  },
+  "glast_01": {
+   "group": "글래스트 헤임",
+   "displayName": "글래스트 헤임 입구",
+   "spawns": [
+    [
+     81,
+     10
+    ],
+    [
+     89,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild06",
+    "gl_cas01",
+    "gl_cas02",
+    "gl_church",
+    "gl_in01",
+    "gl_knt01",
+    "gl_step"
    ]
   },
   "in_sphinx1": {
@@ -3484,7 +4250,6 @@
   "cmd_fild09": "코모도 필드",
   "gef_tower": "게펜",
   "geffen": "게펜",
-  "glast_01": "글래스트 헤임 입구",
   "moc_fild19": "모로크",
   "izlu2dun": "이즈루드",
   "izlude": "이즈루드",
@@ -3912,6 +4677,26 @@
   "mjolnir_11 Green Plant(1080)x1",
   "mjolnir_11 Blue Plant(1079)x1",
   "mjolnir_11 Green Plant(1080)x1",
-  "mjolnir_11 Green Plant(1080)x1"
+  "mjolnir_11 Green Plant(1080)x1",
+  "gl_cas01 Alice(1275)x1",
+  "gl_cas02 Alice(1275)x1",
+  "gl_in01 Alice(1275)x1",
+  "glast_01 Green Plant(1080)x8",
+  "glast_01 Blue Plant(1079)x2",
+  "glast_01 Shining Plant(1083)x1",
+  "gl_knt01 Alice(1275)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt01 Black Mushroom(1084)x1",
+  "gl_knt02 Alice(1275)x1"
  ]
 }

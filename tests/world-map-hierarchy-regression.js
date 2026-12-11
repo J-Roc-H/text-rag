@@ -107,14 +107,18 @@ const live=new Function(`
   const STAT_KEYS=[];
   function totalStatPointsAt(){ return 0; }
   ${resolver}
-  return {DB,installMapGroups,installMapSpawns,installMapConnections,rebuildMapIndex,getMap,mapKey};
+  return {DB,installMapGroups,installMapSpawns,installMapConnections,installPilotMaps,rebuildMapIndex,getMap,mapKey};
 `)();
 live.DB.maps=JSON.parse(read('source','data','db-maps.json'));
 live.DB.mapGroups=JSON.parse(read('source','data','db-map-groups.json'));
 live.DB.mapSpawns=JSON.parse(read('source','data','db-map-spawns.json'));
 live.DB.mapConnections=JSON.parse(read('source','data','db-map-connections.json'));
+live.DB.prtPilot=JSON.parse(read('source','data','db-prt-pilot.json'));
+live.DB.monsters=JSON.parse(read('source','data','db-monsters.json'));
+// loadDB와 같은 순서: 묶음 → 출현 결속 → 원작 맵 → 연결 규칙(시계탑 열쇠)
 live.installMapGroups(); live.rebuildMapIndex();
 live.installMapSpawns(); live.rebuildMapIndex();
+live.installPilotMaps(); live.rebuildMapIndex();
 live.installMapConnections(); live.rebuildMapIndex();
 
 let fullHtml='';
@@ -130,7 +134,7 @@ const liveNodes=globalNodeNames(fullHtml);
 const liveLabels=worldLabels(fullHtml);
 const liveGroups=Object.entries(live.DB.maps).filter(([,map])=>map && map.kind==='group');
 
-['루티에 장난감 공장','페이욘 동굴 1층'].forEach(name=>assert(liveNodes.includes(name), `${name}: independent dungeon entrance remains visible in production data`));
+['루티에 장난감 공장','페이욘 동굴 1층','알데바란 시계탑 1층','글래스트 헤임 입구'].forEach(name=>assert(liveNodes.includes(live.mapKey(name)), `${name}: independent dungeon entrance remains visible in production data`));
 liveGroups.forEach(([name])=>{
   assert(!liveNodes.includes(name), `${name}: compression group is not a world-map node`);
   assert(!liveLabels.includes(name), `${name}: compression group is not a world-map label`);
@@ -153,7 +157,7 @@ for(const [groupName, group] of liveGroups){
 const points=Array.from(fullHtml.matchAll(/data-name="([^"]+)" transform="translate\(([^,]+),([^\)]+)\)"/g), match=>[match[1],Number(match[2]),Number(match[3])]);
 for(const [name,x,y] of points){
   const map=live.getMap(name);
-  if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=35 && y<=880, `${name}: dungeon entrance stays inside overview bounds`);
+  if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=-215 && y<=1080, `${name}: dungeon entrance stays inside overview bounds (world-map.js WM_BOUNDS)`);
 }
 for(let i=0;i<points.length;i++) for(let j=i+1;j<points.length;j++) {
   const [a,ax,ay]=points[i], [b,bx,by]=points[j];

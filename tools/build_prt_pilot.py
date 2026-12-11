@@ -31,11 +31,14 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 게펜 권역 확대 (2026-12-11)
                "npc/pre-re/mobs/fields/geffen.txt", "npc/pre-re/mobs/dungeons/gef_dun.txt", "npc/pre-re/mobs/dungeons/orcsdun.txt",
                # 묘르닐 권역 확대 (2026-12-11)
-               "npc/pre-re/mobs/fields/mjolnir.txt", "npc/pre-re/mobs/dungeons/mjo_dun.txt"]
+               "npc/pre-re/mobs/fields/mjolnir.txt", "npc/pre-re/mobs/dungeons/mjo_dun.txt",
+               # 글래스트 헤임·알데바란 시계탑 확대 (2026-12-11)
+               "npc/pre-re/mobs/dungeons/glastheim.txt", "npc/pre-re/mobs/dungeons/c_tower.txt", "npc/pre-re/mobs/dungeons/alde_dun.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
-                   r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d)$")
+                   r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d)$")
 
 
 def group_of(map_id):
@@ -78,6 +81,21 @@ def group_of(map_id):
         return "묘르닐 산맥 필드", f"묘르닐 산맥 {map_id[-2:]}"
     if map_id.startswith("mjo_dun"):
         return "폐광 던전", f"폐광 던전 {int(map_id[-2:])}층"
+    # 글래스트 헤임: 한 묶음, 맵 이름은 한국 서비스 지명(성·수도원·묘지·지하 동굴·기사단·감옥·지하수로·계단 던전)
+    gh = {"glast_01": "글래스트 헤임 입구", "gl_cas01": "글래스트 헤임 성 1층", "gl_cas02": "글래스트 헤임 성 2층",
+          "gl_church": "글래스트 헤임 수도원", "gl_chyard": "글래스트 헤임 묘지", "gl_dun01": "글래스트 헤임 지하 동굴 1층",
+          "gl_dun02": "글래스트 헤임 지하 동굴 2층", "gl_in01": "글래스트 헤임 성 내부", "gl_knt01": "글래스트 헤임 기사단 1층",
+          "gl_knt02": "글래스트 헤임 기사단 2층", "gl_prison": "글래스트 헤임 감옥 1층", "gl_prison1": "글래스트 헤임 감옥 2층",
+          "gl_step": "글래스트 헤임 계단 던전"}
+    if map_id in gh:
+        return "글래스트 헤임", gh[map_id]
+    if map_id.startswith("gl_sew"):
+        return "글래스트 헤임", f"글래스트 헤임 지하수로 {map_id[-1]}층"
+    # 알데바란 시계탑: 지상 c_tower1~4, 지하 alde_dun01~04 (기존 분리 맵 이름 그대로)
+    if map_id.startswith("c_tower"):
+        return "알데바란 시계탑", f"시계탑 지상 {map_id[-1]}층"
+    if map_id.startswith("alde_dun"):
+        return "알데바란 시계탑", f"시계탑 지하 {int(map_id[-2:])}층"
     raise ValueError(map_id)
 
 
@@ -92,7 +110,6 @@ BRIDGE_RULES = [
     (r"^alberta$", "알베르타"),
     (r"^geffen$", "게펜"),
     (r"^gef_tower$", "게펜"),         # 게펜 탑(마을 안 건물) — 게펜 지하 던전 입구를 게펜에 바로 잇는다
-    (r"^glast_01$", "글래스트 헤임 입구"),
     (r"^aldebaran$", "알데바란"),
     (r"^morocc$", "모로크"),
     (r"^moc_ruins$", "모로크"),       # 모로크 폐허(몬스터 없음, 마을 바로 옆) — 피라미드 입구
@@ -253,7 +270,7 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
