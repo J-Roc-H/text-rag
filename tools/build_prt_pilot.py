@@ -33,12 +33,14 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 묘르닐 권역 확대 (2026-12-11)
                "npc/pre-re/mobs/fields/mjolnir.txt", "npc/pre-re/mobs/dungeons/mjo_dun.txt",
                # 글래스트 헤임·알데바란 시계탑 확대 (2026-12-11)
-               "npc/pre-re/mobs/dungeons/glastheim.txt", "npc/pre-re/mobs/dungeons/c_tower.txt", "npc/pre-re/mobs/dungeons/alde_dun.txt"]
+               "npc/pre-re/mobs/dungeons/glastheim.txt", "npc/pre-re/mobs/dungeons/c_tower.txt", "npc/pre-re/mobs/dungeons/alde_dun.txt",
+               # 아인베흐 광산·니플헤임 필드 확대 (2026-12-11) — 마을(einbech·niflheim)은 기존 TextRag 마을로 다리
+               "npc/pre-re/mobs/dungeons/ein_dun.txt", "npc/pre-re/mobs/fields/niflheim.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
-                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d)$")
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d)$")
 
 
 def group_of(map_id):
@@ -96,6 +98,11 @@ def group_of(map_id):
         return "알데바란 시계탑", f"시계탑 지상 {map_id[-1]}층"
     if map_id.startswith("alde_dun"):
         return "알데바란 시계탑", f"시계탑 지하 {int(map_id[-2:])}층"
+    # 아인베흐 광산: 기존 분리 맵 이름(아인베흐 광산 n층), 니플헤임 필드: 번호는 원작 맵 번호 기계식
+    if map_id.startswith("ein_dun"):
+        return "아인베흐 광산", f"아인베흐 광산 {int(map_id[-2:])}층"
+    if map_id.startswith("nif_fild"):
+        return "니플헤임 필드", f"니플헤임 필드 {map_id[-2:]}"
     raise ValueError(map_id)
 
 
@@ -116,6 +123,9 @@ BRIDGE_RULES = [
     (r"^moc_fild19$", "모로크"),      # 몬스터 없는 마을 앞 사막 — 스핑크스 입구
     (r"^alb2trea$", "알베르타"),      # 몬스터 없는 통로 — 침몰선 입구
     (r"^cmd_fild\d\d$", "코모도 필드"),
+    (r"^einbech$", "아인브로크"),      # 아인베흐(광산 마을, TextRag에 없음) — 광산 입구를 아인브로크에 바로 잇는다
+    (r"^niflheim$", "니플헤임"),       # 마을은 TextRag 마을(안전 지역)로 둔다 — 원작 마을 안 출현(큐브·룻더 등)은 필드에도 있다
+    (r"^yggdrasil01$", "이그드라실 줄기"),
 ]
 # 몬스터 없는 통로 맵(다리 대상도 아님): 양쪽 이웃을 바로 잇는다. 피라미드 지하 연결 통로(1층 <-> 5층)
 # 오크 마을 집 안(in_orcs01, 게펜 필드 10의 오크 던전 입구 건물)도 몬스터 없는 통로라 접는다
@@ -267,15 +277,18 @@ def main():
                     break
         if a_ in maps:
             maps[a_]["warps"].add(b_)
+    # 다리 쪽에서만 들어오는 한 방향 워프(예: 이그드라실 줄기 -> 니플헤임 필드 01, 원작은 나무에서 떨어져 내려감)
+    bridge_in = sorted([a_, b_] for a_, b_ in edges if a_ in bridges and b_ in maps and (b_, a_) not in edges)
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
                      "warps": sorted(v["warps"])} for k, v in sorted(maps.items())},
         "bridges": bridges,
+        "bridgeIn": bridge_in,
         "unmapped": unmapped,
     }
     p = os.path.join(DATA, "db-prt-pilot.json")

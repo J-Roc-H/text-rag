@@ -61,9 +61,9 @@ const groups = Object.values(runtime.DB.maps).filter(map => map && map.kind === 
 const physicalMaps = Object.values(runtime.DB.maps).filter(map => map && map.kind === 'map');
 
 assert.strictEqual(runtime.SAVE_SCHEMA_VERSION, 2, 'P4 schema version');
-assert.strictEqual(groups.length, 8, 'compressed UI group count (기사단·지하수로·시계탑은 원작 맵으로)');
+assert.strictEqual(groups.length, 7, 'compressed UI group count (기사단·지하수로·시계탑·광산은 원작 맵으로)');
 const pilotCount = Object.keys(prtPilot.maps).length;
-assert.strictEqual(physicalMaps.length, 31 + pilotCount, 'split-group floors (31) + original pilot maps');
+assert.strictEqual(physicalMaps.length, 29 + pilotCount, 'split-group floors (29) + original pilot maps');
 assert(groups.every(group => !(group.monsters || []).length && !group.hasMvp), 'groups must not retain combat data');
 assert(physicalMaps.every(map => map.mapId && map.displayName), 'physical map schema');
 
@@ -94,11 +94,11 @@ assert.strictEqual(runtime.unmetMapMoveRequirement('c_tower3', 'c_tower4', {inve
 assert.strictEqual(runtime.unmetMapMoveRequirement('c_tower3', 'c_tower4', {inventory:{'시계탑의 열쇠':1}}), null, 'key route opens with item');
 assert.strictEqual(runtime.getMapMoveRule('c_tower2', 'alde_dun03'), null, 'random warp destination carries no move rule');
 
-assert.strictEqual(restorationLedger.groups.length, 8, 'ledger covers every split map group');
+assert.strictEqual(restorationLedger.groups.length, 7, 'ledger covers every split map group');
 assert.deepStrictEqual(runtime.validateMapRestorationLedger(), [], 'ledger permits only confirmed current map/spawn/connection data');
-runtime.getMap('ein_dun01').monsters.push(80);
-assert(runtime.validateMapRestorationLedger().includes('unapproved spawn:ein_dun01'), 'ledger fails closed on an unsupported spawn');
-runtime.getMap('ein_dun01').monsters.pop();
+runtime.getMap('abyss_01').monsters.push(80);
+assert(runtime.validateMapRestorationLedger().includes('unapproved spawn:abyss_01'), 'ledger fails closed on an unsupported spawn');
+runtime.getMap('abyss_01').monsters.pop();
 
 const legacyMonsterIds = new Set([141, 151]);
 const legacyRefs = Object.entries(runtime.DB.maps).flatMap(([mapKey, map]) =>
