@@ -30,8 +30,9 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // + 알베르타 침몰선 2·거북섬 5 + 소그라트 사막 필드 11·개미 지옥 2·피라미드 6·스핑크스 5
 // + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8
 // + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10
-// + 생체연구소 3 + 타나토스 타워 12 + 마그마 던전 2·휘겔 필드 7·리히타르젠 필드 3)
-assert.strictEqual(pilotIds.length, 202);
+// + 생체연구소 3 + 타나토스 타워 12 + 마그마 던전 2·휘겔 필드 7·리히타르젠 필드 3
+// + 어비스 호수 3·오딘 신전 3)
+assert.strictEqual(pilotIds.length, 208);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -152,16 +153,19 @@ for (const [a, b] of [['알데바란', 'yuno_fild01'], ['유노', 'yuno_fild04']
   ['yuno_fild04', 'ein_fild02'], ['yuno_fild05', 'ein_fild01'], ['yuno_fild09', 'yuno_fild10'], ['yuno_fild11', 'yuno_fild12']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
-// 마그마 던전 1층 ↔ 2층. 휘겔 필드: 마을 ↔ 06, 01 ↔ 타나토스 1층(연출 맵 접음), 05 ↔ 어비스 호수(옛 묶음), 07 ↔ 유노 필드 09.
+// 마그마 던전 1층 ↔ 2층. 휘겔 필드: 마을 ↔ 06, 01 ↔ 타나토스 1층(연출 맵 접음), 05 ↔ 어비스 호수 1층 ↔ 2층 ↔ 3층, 07 ↔ 유노 필드 09.
+// 오딘 신전: 휘겔 ↔ 서쪽 지역(뱃사공 스크립트) ↔ 남쪽 ↔ 북쪽. 북쪽의 퀘스트 맵(que_hugel)은 잇지 않음
 // 리히타르젠 필드: 마을 ↔ 01 ↔ 라헬 필드, 02 ↔ 아인브로크 필드 03, 03 ↔ 아인브로크 필드 08
-for (const [a, b] of [['mag_dun01', 'mag_dun02'], ['휘겔', 'hu_fild06'], ['hu_fild01', 'tha_t01'], ['hu_fild05', '어비스 호수 심층'],
+for (const [a, b] of [['mag_dun01', 'mag_dun02'], ['휘겔', 'hu_fild06'], ['hu_fild01', 'tha_t01'], ['hu_fild05', 'abyss_01'], ['abyss_01', 'abyss_02'], ['abyss_02', 'abyss_03'], ['휘겔', 'odin_tem01'],
+  ['odin_tem01', 'odin_tem02'], ['odin_tem02', 'odin_tem03'],
   ['hu_fild07', 'yuno_fild09'], ['hu_fild04', 'yuno_fild06'], ['리히타르젠', 'lhz_fild01'], ['lhz_fild01', '라헬 필드'],
   ['lhz_fild02', 'ein_fild03'], ['lhz_fild03', 'ein_fild08']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
 // 옛 지름길(휘겔 ↔ 타나토스 1층·어비스 호수, 유노 ↔ 휘겔 필드)은 원작 다리 지역끼리 원작 맵으로 이어져 없어진다
-for (const [a, b] of [['휘겔', 'tha_t01'], ['휘겔', '어비스 호수 심층'], ['유노', 'hu_fild06']]) assert(!linked(a, b) && !linked(b, a), `옛 지름길 ${a} <-> ${b} 없음`);
-assert(linked('휘겔', '오딘 신전'), '미변환 이웃(오딘 신전)은 그대로');
+for (const [a, b] of [['휘겔', 'tha_t01'], ['휘겔', 'abyss_01'], ['유노', 'hu_fild06']]) assert(!linked(a, b) && !linked(b, a), `옛 지름길 ${a} <-> ${b} 없음`);
+assert(!api.mapConnections('odin_tem03').some((k) => /que_/.test(k)), '퀘스트 맵 없음');
+for (const [old, id] of [['어비스 호수 심층', 'abyss_01'], ['오딘 신전', 'odin_tem01']]) assert.strictEqual(api.mapKey(old), id, old);
 for (const [old, id] of [['마그마 던전', 'mag_dun01'], ['휘겔 필드', 'hu_fild06'], ['리히타르젠 필드', 'lhz_fild01']]) assert.strictEqual(api.mapKey(old), id, old);
 // 아인브로크 필드: 마을 ↔ 04·08, 아인베흐(아인브로크로 접음) ↔ 09, 03·08 ↔ 리히타르젠 필드 02·03
 for (const [a, b] of [['아인브로크', 'ein_fild04'], ['아인브로크', 'ein_fild08'], ['아인브로크', 'ein_fild09'], ['ein_fild03', 'lhz_fild02'],
@@ -191,7 +195,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
-  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', 'mag_dun02', 'hu_fild03', 'lhz_fild03', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', 'mag_dun02', 'hu_fild03', 'lhz_fild03', 'abyss_03', 'odin_tem03', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────

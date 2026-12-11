@@ -98,7 +98,10 @@ ALIGN = {"440": "1280", "61": "1178", "149": "1216", "428": "1289", "409": "1130
          # 생체연구소·타나토스 타워 (2026-12-11): 카드 이름·볼트 매핑 CSV 짝(329~333 ↔ 1635~1638)과 같은 이름
          "320": "1706", "330": "1639", "406": "1656", "465": "1682",
          # 마그마 던전 (2026-12-11): 블레이저, 딜리터 — 원작 드롭 카드로 구분(1384 Flying_Deleter_Card = 공중, 1385 Deleter_Card = 지상)
-         "223": "1367", "224": "1385", "225": "1384"}
+         "223": "1367", "224": "1385", "225": "1384",
+         # 어비스 호수·오딘 신전 (2026-12-11): 어시더스는 원작 속성·카드로 구분(1713 Acidus_Card 성 = 골드, 1716 Acidus__Card 바람 = 블루),
+         # 그린 페러스 = 1717(땅). 스케골트 두 색은 카드가 같아 색 근거가 없음 — 291(청)이 1755에 묶여 있어 남은 짝 292 -> 1754
+         "297": "1716", "298": "1713", "477": "1717", "292": "1754"}
 ELEMENT = {"무": "무속성", "무속성": "무속성", "물": "수속성", "불": "화속성", "땅": "지속성", "바람": "풍속성",
            "독": "독속성", "성": "성속성", "어둠": "암속성", "염": "염속성", "불사": "불사속성", "고스트": "유령속성", "유령": "유령속성"}
 
@@ -141,7 +144,8 @@ def build_en2kr(mons, items, info, drops):
             en2kr[en] = top
     # 관측이 없어 짝짓지 못한 것 중 게임 아이템 이름이 원작 이름을 그대로 옮긴 것이 분명한 경우만 손으로 둔다
     for en, kr in {"Acorn": "도토리", "Tsurugi_": "츠루기", "Hood_": "후드", "Guisarme_": "귀삼", "Chrysalis": "번데기",
-                    "Live_Coal": "불씨"}.items():
+                    "Live_Coal": "불씨", "Inverse_Scale": "인버스스케일", "Stone_Buckler": "스톤버클러",
+                    "Angelic_Chain": "엔젤릭 체인", "Divine_Cross": "디바인크로스", "Odin's_Blessing": "오딘의축복"}.items():
         if kr in items:
             en2kr.setdefault(en, kr)
     return en2kr
@@ -166,6 +170,12 @@ def main():
         for cand in cands:
             if cand in items:
                 return cand
+        # 띄어쓰기만 다른 카드 아이템(스프링 래빗 -> 스프링래빗 카드) — build.py audit_monster_cards와 같은 기준
+        flat = lambda x: re.sub(r"[\s()]", "", x)
+        want = {flat(c) for c in cands}
+        hits = [k for k in items if k.endswith("카드") and flat(k) in want]
+        if len(hits) == 1:
+            return hits[0]
         cards = [k for k in (old_drops or {}) if k.endswith("카드")]
         return cards[0] if len(cards) == 1 else None
 
