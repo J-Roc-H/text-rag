@@ -9,7 +9,8 @@
 제니: 원작 자료에 없다 -> 같은 레벨 게임 몬스터 제니 범위의 중앙값(없으면 가장 가까운 레벨).
 같은 이름이 이미 있으면 건드리지 않는다(멱등). 사용: python tools/add_pilot_monsters.py
 """
-import csv, json, os, statistics
+import csv
+import re, json, os, statistics
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "source", "data")
@@ -75,7 +76,11 @@ NEW = {
     "1697": ("플라즈마(물)", "🔵"),
     "1700": ("데임 오브 센티넬", "🛡️"),   # 카드 없음 — 잠정
     "1701": ("미스트리스 오브 셸터", "🏛️"),  # 카드 없음 — 잠정
+    # 마그마 던전·휘겔/리히타르젠 필드 확대 (2026-12-11)
+    "1687": ("그로브", "🌳"),              # 그로브 카드
+    "1721": ("드래곤의알", "🥚"),          # 드래곤의알 카드
 }
+SHARED_CARDS = {"Plasma_Card"}  # 여러 원작 형태가 같은 카드를 드롭 — 괄호 뗀 이름의 카드로 잇는다
 PENDING = {"1097", "1392", "1200", "1202", "1310", "1254", "1317", "1494", "1627", "1657", "1700", "1701"}
 # 게임에 원작 이름으로 이미 있으나 수치가 원작과 다른 몬스터 -> 원작 수치로 맞춤.
 # 440 고블린스팀라이더 = 원작 1280 Goblin Steamrider(STEAM_GOBLIN, 한국 원작명 고블린 스팀라이더 — 사용자 확인 2026-11-21).
@@ -91,7 +96,9 @@ ALIGN = {"440": "1280", "61": "1178", "149": "1216", "428": "1289", "409": "1130
          # 432 홀덴 = 원작 1628 Holden(홀덴 카드, 어느 맵에도 쓰이지 않던 Lv72 항목, 2026-12-11)
          "432": "1628",
          # 생체연구소·타나토스 타워 (2026-12-11): 카드 이름·볼트 매핑 CSV 짝(329~333 ↔ 1635~1638)과 같은 이름
-         "320": "1706", "330": "1639", "406": "1656", "465": "1682"}
+         "320": "1706", "330": "1639", "406": "1656", "465": "1682",
+         # 마그마 던전 (2026-12-11): 블레이저, 딜리터 — 원작 드롭 카드로 구분(1384 Flying_Deleter_Card = 공중, 1385 Deleter_Card = 지상)
+         "223": "1367", "224": "1385", "225": "1384"}
 ELEMENT = {"무": "무속성", "무속성": "무속성", "물": "수속성", "불": "화속성", "땅": "지속성", "바람": "풍속성",
            "독": "독속성", "성": "성속성", "어둠": "암속성", "염": "염속성", "불사": "불사속성", "고스트": "유령속성", "유령": "유령속성"}
 
@@ -133,7 +140,8 @@ def build_en2kr(mons, items, info, drops):
         if en not in en2kr and cnt >= 2 and cnt / len(ks) >= 0.8:  # 두 번 이상, 8할 이상 같은 이름일 때만
             en2kr[en] = top
     # 관측이 없어 짝짓지 못한 것 중 게임 아이템 이름이 원작 이름을 그대로 옮긴 것이 분명한 경우만 손으로 둔다
-    for en, kr in {"Acorn": "도토리", "Tsurugi_": "츠루기", "Hood_": "후드", "Guisarme_": "귀삼", "Chrysalis": "번데기"}.items():
+    for en, kr in {"Acorn": "도토리", "Tsurugi_": "츠루기", "Hood_": "후드", "Guisarme_": "귀삼", "Chrysalis": "번데기",
+                    "Live_Coal": "불씨"}.items():
         if kr in items:
             en2kr.setdefault(en, kr)
     return en2kr
@@ -149,7 +157,19 @@ def main():
 
     en2kr = build_en2kr(mons, items, info, drops)
 
-    def make_entry(cid, name, emoji):
+    def card_for(name, en, old_drops=None):
+        # 카드: ① 「이름 카드」 ② 괄호 뗀 이름 — 원작 다섯 형태가 같은 Plasma_Card를 드롭하는 플라즈마만(SHARED_CARDS).
+        #   픽키(알)의 Picky__Card는 픽키 카드와 다른 카드라 잇지 않는다 ③ ALIGN이면 원래 게임 항목이 드롭하던 카드 하나
+        cands = [name + " 카드"]
+        if en in SHARED_CARDS:
+            cands.append(re.sub(r"\(.*?\)$", "", name).strip() + " 카드")
+        for cand in cands:
+            if cand in items:
+                return cand
+        cards = [k for k in (old_drops or {}) if k.endswith("카드")]
+        return cards[0] if len(cards) == 1 else None
+
+    def make_entry(cid, name, emoji, old_drops=None):
         r = info[cid]
         lv = int(r["레벨"])
         n = lambda k: int(r[k])
@@ -157,8 +177,7 @@ def main():
         for en, p in drop_list(drops.get(cid, {})):
             kr = en2kr.get(en)
             if not kr and en.endswith("_Card"):
-                cand = name + " 카드"
-                kr = cand if cand in items else None
+                kr = card_for(name, en, old_drops)
             if kr and kr in items:
                 dl[kr] = p  # 원작 표에 같은 아이템이 두 번이면 뒤의 값(기존 몬스터들과 같은 방식)
             else:
@@ -181,7 +200,7 @@ def main():
     # ① 이미 있는 게임 몬스터를 원작 수치로 맞춘다(이름·이모지는 게임 것 유지). 줄 단위로만 바꾼다.
     for gid, cid in ALIGN.items():
         cur = mons[gid]
-        entry, missing, total = make_entry(cid, cur["name"], cur["emoji"])
+        entry, missing, total = make_entry(cid, cur["name"], cur["emoji"], cur.get("drops"))
         if cur.get("lv") == entry["lv"] and cur.get("hp") == entry["hp"]:
             continue
         head = b"  " + json.dumps(gid).encode() + b": "
@@ -192,6 +211,24 @@ def main():
         mons[gid] = entry
         changed = True
         print(f"align {gid} {cur['name']} <- original {cid} drops {len(entry['drops'])}/{total} missing={missing}")
+
+    # ② 이미 추가된 NEW 항목에 카드 연결 규칙이 나중에 생긴 경우 빠진 카드만 덧붙인다(다른 값은 그대로)
+    for cid, (name, emoji) in NEW.items():
+        gids = [k for k, m in mons.items() if m.get("name") == name]
+        card_en = [(en, p) for en, p in drop_list(drops.get(cid, {})) if en.endswith("_Card") and not en2kr.get(en)]
+        if len(gids) != 1 or not card_en:
+            continue
+        gid, card = gids[0], card_for(name, card_en[0][0])
+        if not card or card in (mons[gid].get("drops") or {}):
+            continue
+        mons[gid].setdefault("drops", {})[card] = card_en[0][1]
+        head = b"  " + json.dumps(gid).encode() + b": "
+        i = raw.index(nl + head) + len(nl)
+        j = raw.index(nl, i)
+        tail = b"," if raw[i:j].rstrip().endswith(b",") else b""
+        raw = raw[:i] + head + json.dumps(mons[gid], ensure_ascii=False, separators=(",", ":")).encode() + tail + raw[j:]
+        changed = True
+        print(f"card {gid} {name} + {card}")
 
     names = {m["name"] for m in mons.values()}
     next_id = max(int(k) for k in mons) + 1

@@ -13,8 +13,11 @@
     'yuno_fild11':[460,-155], 'yuno_fild12':[555,-155], 'yuno_fild01':[650,-155],
     '알데바란':[650,-65],
     '루티에':[800,-65],
-    '휘겔 필드':[860,45],
-    '휘겔':[770,45],
+    // 휘겔 필드 7장(2026-12-11): 원작 워프대로 유노 필드 06·02·09 북동쪽에 맞물린다(04는 06의 동쪽·02의 북쪽, 07은 02의 동쪽·09의 북쪽).
+    // 한 줄(y=-515) 위로 넓혔다. 휘겔 마을은 필드 06 동쪽
+    'hu_fild01':[460,-515], 'hu_fild02':[555,-515], 'hu_fild03':[650,-515],
+    'hu_fild04':[555,-425], 'hu_fild05':[650,-425], 'hu_fild06':[745,-425], '휘겔':[840,-425],
+    'hu_fild07':[650,-335],
     // 아인브로크 필드 10장(2026-12-11): tools/world_grid_from_warps.py 격자를 리히타르젠과 안 겹치게 한 줄 위로.
     // 마을은 필드 04(서)·08(남) 사이
     'ein_fild01':[1160,-185],
@@ -22,12 +25,14 @@
     'ein_fild03':[970,-5], 'ein_fild04':[1065,-5], 'ein_fild05':[1160,-5], 'ein_fild06':[1255,-5],
     '아인브로크':[1065,85], 'ein_fild07':[1255,85],
     'ein_fild08':[1065,175], 'ein_fild09':[1160,175], 'ein_fild10':[1255,175],
-    '리히타르젠 필드':[1030,290],
-    '리히타르젠':[1160,290],
-    '라헬 필드':[1030,405],
-    '라헬':[1160,405],
-    '베인스 필드':[1030,520],
-    '베인스':[1160,520],
+    // 리히타르젠 필드 3장(2026-12-11): 03은 아인브로크 필드 08 남쪽, 02는 그 서쪽(북쪽 아인브로크 필드 03과 이어짐),
+    // 01은 02 남쪽이고 마을·라헬 필드와 맞닿는다. 라헬·베인스 줄은 한 칸씩 아래로
+    'lhz_fild02':[970,265], 'lhz_fild03':[1065,265],
+    'lhz_fild01':[970,355], '리히타르젠':[1065,355],
+    '라헬 필드':[970,445],
+    '라헬':[1065,445],
+    '베인스 필드':[970,535],
+    '베인스':[1065,535],
 
     // 묘르닐 산맥 원작 필드 12장(2026-12-11): tools/world_grid_from_warps.py 제안 그대로(필드끼리 겹침·갈림 없음).
     'mjolnir_12':[650,25],
@@ -90,15 +95,15 @@
   };
 
   const WM_REGION_LABELS = [
-    {x:800,y:-425,text:'룬 미드가츠 · 슈발츠발드'},
-    {x:1095,y:470,text:'아루나펠츠'},
+    {x:700,y:-575,text:'룬 미드가츠 · 슈발츠발드'},
+    {x:1180,y:445,text:'아루나펠츠'},
     {x:1325,y:610,text:'이세계'}
   ];
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.
   // 던전 입구 자동 배치 범위. 게펜 서쪽 끝 열(x=80)은 고정 배치라 이 범위와 무관하고, 화면(viewBox)만 왼쪽으로 넓혔다 —
   // 입구까지 왼쪽 끝으로 밀려나지 않게 자동 배치 범위는 그대로 둔다(2026-12-11). 움발라 필드(x=-110)까지 보이게 화면을 x=-160부터.
-  const WM_BOUNDS = {minX:100,maxX:1600,minY:-455,maxY:1080};
+  const WM_BOUNDS = {minX:100,maxX:1600,minY:-595,maxY:1080};
 
   // Keep every original dungeon entrance available, while allowing the player
   // to temporarily read the geographic backbone without 40+ entrance labels.
@@ -533,7 +538,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="-160 -470 1760 1570" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="-160 -610 1760 1710" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }
@@ -589,10 +594,10 @@
     const x=Number(node.getAttribute('data-x'));
     const y=Number(node.getAttribute('data-y'));
     if(!Number.isFinite(x) || !Number.isFinite(y)) return;
-    // ViewBox is 1760×1570 from x=-160/y=-470 (svg viewBox above). Convert that stable map coordinate
+    // ViewBox is 1760×1710 from x=-160/y=-610 (svg viewBox above). Convert that stable map coordinate
     // to the scrollable SVG width so the same focus works on desktop and mobile.
     canvas.scrollLeft=Math.max(0,((x+160)/1760)*canvas.scrollWidth-canvas.clientWidth/2);
-    canvas.scrollTop=Math.max(0,((y+470)/1570)*canvas.scrollHeight-canvas.clientHeight/2);
+    canvas.scrollTop=Math.max(0,((y+610)/1710)*canvas.scrollHeight-canvas.clientHeight/2);
   }
 
   window.worldMapSelect=function(name){
