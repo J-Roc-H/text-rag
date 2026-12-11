@@ -65,8 +65,10 @@
     'cmd_fild02':[80,835], 'cmd_fild04':[175,835], 'cmd_fild06':[270,835], 'cmd_fild08':[365,835],
     'cmd_fild07':[270,925], 'cmd_fild09':[365,925],
     '코모도':[260,1005],
-    '움발라 필드':[475,995],
-    '움발라':[585,995],
+    // 움발라 원작 필드 4장(2026-12-11): 워프 격자 그대로 코모도 필드 01 북쪽·서쪽, 마을은 필드 04 북쪽
+    'um_fild01':[-110,655], 'um_fild02':[-15,655], 'um_fild03':[80,655],
+    'um_fild04':[-15,565],
+    '움발라':[-15,475],
     '이그드라실 줄기':[690,1020],
     // 원작 순서: 이그드라실 줄기 → 니플헤임 필드 01 → 02 → 니플헤임 마을 (2026-12-11 원작 맵)
     'nif_fild01':[805,1020],
@@ -87,7 +89,7 @@
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.
   // 던전 입구 자동 배치 범위. 게펜 서쪽 끝 열(x=80)은 고정 배치라 이 범위와 무관하고, 화면(viewBox)만 왼쪽으로 넓혔다 —
-  // 입구까지 왼쪽 끝으로 밀려나지 않게 자동 배치 범위는 그대로 둔다(2026-12-11).
+  // 입구까지 왼쪽 끝으로 밀려나지 않게 자동 배치 범위는 그대로 둔다(2026-12-11). 움발라 필드(x=-110)까지 보이게 화면을 x=-160부터.
   const WM_BOUNDS = {minX:100,maxX:1600,minY:-215,maxY:1080};
 
   // Keep every original dungeon entrance available, while allowing the player
@@ -523,7 +525,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="30 -230 1570 1330" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="-160 -230 1760 1330" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }
@@ -579,9 +581,9 @@
     const x=Number(node.getAttribute('data-x'));
     const y=Number(node.getAttribute('data-y'));
     if(!Number.isFinite(x) || !Number.isFinite(y)) return;
-    // ViewBox is 1570×1330 from x=30/y=-230 (svg viewBox above). Convert that stable map coordinate
+    // ViewBox is 1760×1330 from x=-160/y=-230 (svg viewBox above). Convert that stable map coordinate
     // to the scrollable SVG width so the same focus works on desktop and mobile.
-    canvas.scrollLeft=Math.max(0,((x-30)/1570)*canvas.scrollWidth-canvas.clientWidth/2);
+    canvas.scrollLeft=Math.max(0,((x+160)/1760)*canvas.scrollWidth-canvas.clientWidth/2);
     canvas.scrollTop=Math.max(0,((y+230)/1330)*canvas.scrollHeight-canvas.clientHeight/2);
   }
 

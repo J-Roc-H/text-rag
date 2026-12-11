@@ -1,5 +1,5 @@
 {
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun) + npc/**/warps — 사실값만 추출",
  "maps": {
   "alde_dun01": {
    "group": "알데바란 시계탑",
@@ -207,6 +207,10 @@
      60
     ],
     [
+     391,
+     20
+    ],
+    [
      360,
      20
     ],
@@ -237,6 +241,10 @@
      15
     ],
     [
+     391,
+     10
+    ],
+    [
      41,
      10
     ]
@@ -262,6 +270,10 @@
     [
      150,
      30
+    ],
+    [
+     391,
+     1
     ]
    ],
    "mvp": null,
@@ -4748,6 +4760,181 @@
     "tur_dun01",
     "tur_dun02"
    ]
+  },
+  "um_dun01": {
+   "group": "움발라 던전",
+   "displayName": "움발라 던전 1층",
+   "spawns": [
+    [
+     435,
+     70
+    ],
+    [
+     191,
+     10
+    ],
+    [
+     192,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "um_dun02",
+    "umbala"
+   ]
+  },
+  "um_dun02": {
+   "group": "움발라 던전",
+   "displayName": "움발라 던전 2층",
+   "spawns": [
+    [
+     457,
+     82
+    ],
+    [
+     487,
+     25
+    ],
+    [
+     192,
+     20
+    ],
+    [
+     447,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "um_dun01",
+    "yggdrasil01"
+   ]
+  },
+  "um_fild01": {
+   "group": "움발라 필드",
+   "displayName": "움발라 필드 01",
+   "spawns": [
+    [
+     487,
+     65
+    ],
+    [
+     478,
+     15
+    ],
+    [
+     191,
+     10
+    ],
+    [
+     111,
+     10
+    ],
+    [
+     188,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "beach_dun2",
+    "um_fild02"
+   ]
+  },
+  "um_fild02": {
+   "group": "움발라 필드",
+   "displayName": "움발라 필드 02",
+   "spawns": [
+    [
+     191,
+     50
+    ],
+    [
+     520,
+     30
+    ],
+    [
+     435,
+     25
+    ],
+    [
+     111,
+     20
+    ],
+    [
+     491,
+     10
+    ],
+    [
+     105,
+     5
+    ],
+    [
+     40,
+     3
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "um_fild01",
+    "um_fild03",
+    "um_fild04"
+   ]
+  },
+  "um_fild03": {
+   "group": "움발라 필드",
+   "displayName": "움발라 필드 03",
+   "spawns": [
+    [
+     413,
+     95
+    ],
+    [
+     410,
+     20
+    ],
+    [
+     362,
+     10
+    ],
+    [
+     238,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "cmd_fild01",
+    "um_fild02"
+   ]
+  },
+  "um_fild04": {
+   "group": "움발라 필드",
+   "displayName": "움발라 필드 04",
+   "spawns": [
+    [
+     520,
+     50
+    ],
+    [
+     492,
+     21
+    ],
+    [
+     192,
+     10
+    ],
+    [
+     105,
+     2
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "um_fild02",
+    "umbala"
+   ]
   }
  },
  "bridges": {
@@ -4755,8 +4942,6 @@
   "alberta": "알베르타",
   "aldebaran": "알데바란",
   "comodo": "코모도",
-  "um_fild01": "움발라 필드",
-  "um_fild03": "움발라 필드",
   "einbech": "아인브로크",
   "gef_tower": "게펜",
   "geffen": "게펜",
@@ -4769,6 +4954,7 @@
   "pay_arche": "페이욘",
   "payon": "페이욘",
   "prontera": "프론테라",
+  "umbala": "움발라",
   "yggdrasil01": "이그드라실 줄기"
  },
  "bridgeIn": [
@@ -5233,8 +5419,20 @@
   "cmd_fild06 Yellow Plant(1081)x3",
   "cmd_fild08 Yellow Plant(1081)x4",
   "cmd_fild08 Yellow Plant(1081)x4",
-  "beach_dun Nereid(1255)x20",
-  "beach_dun2 Nereid(1255)x10",
-  "beach_dun3 Nereid(1255)x1"
+  "um_fild01 Green Plant(1080)x10",
+  "um_fild01 Yellow Plant(1081)x10",
+  "um_fild01 Shining Plant(1083)x6",
+  "um_fild02 Red Plant(1078)x5",
+  "um_fild02 Yellow Plant(1081)x5",
+  "um_fild03 Blue Plant(1079)x5",
+  "um_fild03 Green Plant(1080)x10",
+  "um_fild03 Shining Plant(1083)x2",
+  "um_fild04 Red Plant(1078)x5",
+  "um_fild04 Yellow Plant(1081)x5",
+  "um_dun01 Yellow Plant(1081)x5",
+  "um_dun01 Green Plant(1080)x5",
+  "um_dun02 Yellow Plant(1081)x5",
+  "um_dun02 Red Plant(1078)x5",
+  "um_dun02 Shining Plant(1083)x6"
  ]
 }
