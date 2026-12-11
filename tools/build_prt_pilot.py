@@ -53,12 +53,13 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                "npc/pre-re/mobs/dungeons/abyss.txt", "npc/pre-re/mobs/dungeons/odin.txt",
                # 라헬 권역 확대 (2026-12-11) — 라헬 마을·신전(ra_temple·ra_temin)·베인스 필드는 기존 TextRag 지역으로 다리
                "npc/pre-re/mobs/fields/rachel.txt", "npc/pre-re/mobs/dungeons/ice_dun.txt",
-               "npc/pre-re/mobs/dungeons/ra_san.txt"]
+               "npc/pre-re/mobs/dungeons/ra_san.txt", "npc/pre-re/mobs/fields/veins.txt",
+               "npc/pre-re/mobs/dungeons/thor_v.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
-                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d)$")
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d)$")
 
 
 def group_of(map_id):
@@ -161,6 +162,10 @@ def group_of(map_id):
         # 옛 묶음의 층 이름(1층 북쪽 구역 …)을 그대로
         return "아루나펠츠 신전 성역", "아루나펠츠 신전 성역 " + {"01": "1층 북쪽", "02": "1층 서쪽", "03": "1층 동쪽",
                                                      "04": "1층 남쪽", "05": "2층 중앙"}[map_id[-2:]] + " 구역"
+    if map_id.startswith("ve_fild"):
+        return "베인스 필드", f"베인스 필드 {map_id[-2:]}"
+    if map_id.startswith("thor_v"):
+        return "토르 화산", f"토르 화산 {int(map_id[-2:])}층"
     raise ValueError(map_id)
 
 
@@ -186,7 +191,7 @@ BRIDGE_RULES = [
     (r"^hugel$", "휘겔"),
     (r"^rachel$", "라헬"),
     (r"^ra_tem(?:ple|in)$", "라헬"),   # 라헬 신전(마을 안 건물, 몬스터 없음) — 성역 입구는 신전 안 스크립트라 라헬에 바로 잇는다
-    (r"^ve_fild\d\d$", "베인스 필드"),  # 베인스 필드(아직 변환 전) — 라헬 필드 11·13·라헬 마을의 남쪽 출구
+    (r"^veins$", "베인스"),
     (r"^einbroch$", "아인브로크"),
     (r"^lighthalzen$", "리히타르젠"),
     (r"^einbech$", "아인브로크"),      # 아인베흐(광산 마을, TextRag에 없음) — 광산 입구를 아인브로크에 바로 잇는다
@@ -208,10 +213,14 @@ PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "than
 # 휘겔 퀘스트 맵(que_hugel, 오딘 신전 북쪽의 퀘스트 이동)도 잇지 않는다
 # 라헬 퀘스트 맵 — 얼음 동굴 4층(ice_dun04, 퀘스트로만 가는 방, 원작 pre-re 출현 없음)·성역 이미르 방(que_san04)
 EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03", "jupe_cave", "lhz_cube", "thana_boss", "que_hugel",
-           "ice_dun04", "que_san04"}
+           "ice_dun04", "que_san04",
+           "aru_gld"}  # 아루나펠츠 공성 영지(베인스 필드 02 출구, 2026-12-12) — TextRag에 공성전 없음
 # 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
 # Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
 EXCLUDE_MOBS = {"1918", "1919", "1920", "1921"}
+# 스크립트가 여럿 중 하나를 무작위로 부르는 MVP(출현 파일의 boss_monster 줄이 없다) — 맵의 mvpPool로 둔다(2026-12-12).
+# 생체연구소 3층: summon_boss_lt가 100~130분마다 rand(1646,1651) 하나를 소환, 죽으면 타이머 재시작(npc/pre-re/mobs/dungeons/lhz_dun.txt)
+MVP_POOLS = {"lhz_dun03": ["1646", "1647", "1648", "1649", "1650", "1651"]}
 
 # 오딘 신전은 휘겔 뱃사공(800z) 스크립트로만 오간다(npc/quests/quests_hugel.txt)
 # 아루나펠츠 신전 성역은 신전 안 스크립트로만 들어간다(npc/quests/quests_rachel.txt)
@@ -317,6 +326,13 @@ def main():
                 continue
             e["spawns"][tr] = e["spawns"].get(tr, 0) + count
 
+    for map_id, pool in MVP_POOLS.items():
+        if map_id in maps:
+            gids = [int(ro_to_tr[o]) for o in pool if o in ro_to_tr]
+            if len(gids) != len(pool):
+                raise SystemExit(f"{map_id} MVP 교대 원작 결속 누락: {[o for o in pool if o not in ro_to_tr]}")
+            maps[map_id]["mvpPool"] = gids
+            maps[map_id]["mvp"] = str(gids[0])
     warp_files = [p for p in gh_tree() if re.match(r"^npc/(pre-re/)?warps/.*\.txt$", p)]
     # 퀘스트 스크립트 안에만 있는 층 이동(타나토스 타워 2층 -> 3층, 6층 -> 상층부 계단)
     warp_files += QUEST_WARP_FILES
@@ -412,10 +428,11 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
+                     **({"mvpPool": v["mvpPool"]} if v.get("mvpPool") else {}),
                      "warps": sorted(v["warps"])} for k, v in sorted(maps.items())},
         "bridges": bridges,
         "bridgeIn": bridge_in,

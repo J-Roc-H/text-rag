@@ -43,7 +43,7 @@ function expand(read) {
   const where = {};
   Object.entries(ctx.DB.maps).forEach(([k, m]) => {
     if (!m || typeof m !== 'object') return;
-    (m.monsters || []).concat(m.hasMvp ? [m.hasMvp] : []).forEach((id) => { (where[id] = where[id] || new Set()).add(m.displayName || k); });
+    (m.monsters || []).concat(m.mvpPool || (m.hasMvp ? [m.hasMvp] : [])).forEach((id) => { (where[id] = where[id] || new Set()).add(m.displayName || k); });
   });
   const sources = {};   // 아이템 -> 출현하는 몬스터 이름들
   Object.keys(where).forEach((id) => {

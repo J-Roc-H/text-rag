@@ -11,7 +11,7 @@ const respawn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', 
 function makeApi(G, DB) {
   const logs = [];
   const api = (new Function('G', 'DB', 'logEvent', 'notify', 'openModal', 'toggleHunt', 'updateContextActions', 'log',
-    src + '\nreturn { BOSS_CHARGE_CAP, MVP_RESPAWN_DEFAULT_MS, normalizeBossMode, getBossRecord, ensureBossRecord, mvpRespawnMs, isBossAlive, recordBossSighting, noteBossDefeat };'))(
+    src + '\nreturn { BOSS_CHARGE_CAP, MVP_RESPAWN_DEFAULT_MS, normalizeBossMode, getBossRecord, ensureBossRecord, mvpRespawnMs, isBossAlive, recordBossSighting, noteBossDefeat, currentPoolMvp, allMapMvpIds };'))(
     G, DB, (c, lines, t) => logs.push({ c, lines, t }), () => {}, () => {}, () => {}, () => {}, () => {});
   api.logs = logs;
   return api;
@@ -65,6 +65,32 @@ const DB = { mvpRespawn: respawn, monsters: { '138': { name: '오시리스', emo
   assert(sn, 'source-needed 행 존재');
   assert.strictEqual(respawn[sn].delayMs, null);
   assert.strictEqual(a.mvpRespawnMs(sn), a.MVP_RESPAWN_DEFAULT_MS);
+}
+
+// 5. MVP 교대(생체연구소 3층, 원작 summon_boss_lt): 지금 나와 있는 하나를 기억, 처치하면 무작위로 다음 하나 + 리젠 대기 이어받기
+{
+  const pool = [239, 240, 241, 242, 243, 244];
+  const pilot = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', 'data', 'db-prt-pilot.json'), 'utf8'));
+  assert.deepStrictEqual(pilot.maps.lhz_dun03.mvpPool, pool, '생성기가 원작 1646~1651을 게임 239~244로');
+  pool.forEach((g) => assert.strictEqual(respawn[String(g)].status, 'verified', `${g} 원작 리젠(100~130분)`));
+  const DB2 = { mvpRespawn: respawn, monsters: {}, maps: { lhz_dun03: { mvpPool: pool }, moc_pryd04: { hasMvp: 138 } } };
+  const G = { player: {}, currentMap: 'lhz_dun03' };
+  const a = makeApi(G, DB2);
+  const first = a.currentPoolMvp(G.player, 'lhz_dun03', pool);
+  assert(pool.includes(first) && a.currentPoolMvp(G.player, 'lhz_dun03', pool) === first, '처치 전까지 같은 MVP');
+  assert.strictEqual(a.currentPoolMvp(null, 'lhz_dun03', pool), 239, '플레이어 없으면 첫 번째');
+  const t0 = Date.now();
+  a.noteBossDefeat({ isMvp: true, sourceId: String(first) });
+  const next = G.player.mvpPools.lhz_dun03;
+  assert(pool.includes(next), '다음 MVP도 풀 안에서');
+  const wait = a.getBossRecord(G.player, next).respawnAt - t0;
+  assert(wait >= 6000000 && wait <= 7800000 + 1000, `다음 MVP는 원작 타이머 뒤 ${wait}`);
+  assert.strictEqual(a.isBossAlive(G.player, next, t0 + 60000), false);
+  const ids = a.allMapMvpIds();
+  assert(pool.every((g) => ids.has(String(g))) && ids.has('138'), 'MVP 판정·외삽 제외에 교대 MVP 전부');
+  // 옛 저장(풀 밖 값)은 풀 안의 값으로 바로잡는다
+  G.player.mvpPools.lhz_dun03 = 999;
+  assert(pool.includes(a.currentPoolMvp(G.player, 'lhz_dun03', pool)));
 }
 
 console.log('boss-sighting-smoke: PASS');

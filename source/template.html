@@ -1324,10 +1324,14 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 라헬 권역(2026-12-11): 옛 압축 묶음 → 입구 층(성역은 신전 안 스크립트가 닿는 곳, 얼음 동굴은 라헬 필드 01)
   "아루나펠츠 신전 성역":"ra_san01", "얼음 동굴":"ice_dun01",
   // 라헬 필드: 원작 비공정 공항이 있는 맵(npc/airports/rachel.txt toairplane#rachel)
-  "라헬 필드":"ra_fild12"
+  "라헬 필드":"ra_fild12",
+  // 베인스 필드·토르 화산(2026-12-12): 옛 압축 묶음 → 1층(베인스 필드 03의 입구)
+  "토르 화산":"thor_v01",
+  // 베인스 필드: 옛 지역의 토르 화산 입구가 있는 맵(ve_fild03)
+  "베인스 필드":"ve_fild03"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "토르 화산":"thor_volcano", "게페니아":"gefenia"
+  "게페니아":"gefenia"
 });
 
 function rebuildMapIndex(){
@@ -1440,7 +1444,13 @@ function installPilotMaps(){
     DB.maps[id]={ mapId:id, displayName:m.displayName, groupLabel:m.group, kind:'map', spawnSource:'rathena-pre-re',
       type:dungeon?'던전':'필드', emoji:dungeon?'🕳':'🌿', desc:`${m.group} — 원작 ${id}`, safe:false,
       monsters, spawnWeights:weights, level:pilotLevel(monsters, weights), connected:[] };
-    if(m.mvp) DB.maps[id].hasMvp=m.mvp;
+    if(m.mvpPool && m.mvpPool.length){
+      // 교대 MVP(생체연구소 3층): 지금 나와 있는 하나를 플레이어별로 기억 — hasMvp를 읽는 모든 곳이 그 하나를 본다
+      let pool=m.mvpPool.slice();
+      DB.maps[id].mvpPool=pool;
+      Object.defineProperty(DB.maps[id],'hasMvp',{configurable:true, enumerable:true,
+        get(){ return typeof currentPoolMvp==='function' ? currentPoolMvp((typeof G!=='undefined'&&G.player)||null, id, pool) : pool[0]; }});
+    } else if(m.mvp) DB.maps[id].hasMvp=m.mvp;
   });
   // 옛 지명: 진입 묘사만 대표 맵으로 옮기고 지운다(세이브·문자열은 PILOT_LEGACY_MAP 별칭으로 계속 열린다)
   Object.entries(PILOT_LEGACY_MAP).forEach(([old,id])=>{
@@ -7616,7 +7626,7 @@ function useItem(n,auto=false){
     let initDist=getInitialDistance?getInitialDistance(p):10;
     G.battles=[];
     // [FIX 1-6] hasMvp 맵 목록 기준 MVP ID Set으로 판정
-    const _mvpIds=new Set(Object.values(DB.maps).filter(m=>m.hasMvp).map(m=>String(m.hasMvp)));
+    const _mvpIds=allMapMvpIds();
     let isMvp=!!(mon.slaves&&mon.slaves.length)||_mvpIds.has(mid);
     G.battles.push(Object.assign({},mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:isMvp}));
     if(isMvp) spawnMvpSlaves(mon,initDist);
@@ -11860,6 +11870,32 @@ function recordBossSighting(p, gid, mapName){
     : [`${mapName}에서 다시 <b>${mon.emoji}${mon.name}</b>의 기척을 느꼈다.`, `흔적을 쫓을 수 있다. (기척 ${r.charges}/${BOSS_CHARGE_CAP})`], '보스 기척');
   if(typeof updateContextActions === 'function' && !G.silentMode) updateContextActions();
 }
+// [MVP 교대] 원작 생체연구소 3층은 스크립트가 MVP 여섯 중 하나를 무작위로 부르고, 죽으면 타이머를 다시 돈다
+// (npc/pre-re/mobs/dungeons/lhz_dun.txt summon_boss_lt). 맵의 mvpPool 중 지금 나와 있는 하나를 플레이어별로 기억한다(p.mvpPools)
+function currentPoolMvp(p, mapId, pool){
+  if(!pool || !pool.length) return null;
+  if(!p) return pool[0];
+  if(!p.mvpPools || typeof p.mvpPools !== 'object') p.mvpPools = {};
+  let cur = p.mvpPools[mapId];
+  if(!pool.some(g=>String(g)===String(cur))) cur = p.mvpPools[mapId] = pool[Math.floor(Math.random()*pool.length)];
+  return cur;
+}
+// 교대 MVP를 처치하면 다음 하나를 무작위로 고르고(같은 MVP가 다시 나올 수 있음 — 원작 rand) 리젠 대기를 넘겨준다
+function rotatePoolMvp(p, gid, respawnAt){
+  Object.entries((DB && DB.maps) || {}).forEach(([id, md])=>{
+    let pool = md && md.mvpPool; if(!pool || !pool.some(g=>String(g)===String(gid))) return;
+    if(!p.mvpPools || typeof p.mvpPools !== 'object') p.mvpPools = {};
+    let next = pool[Math.floor(Math.random()*pool.length)];
+    p.mvpPools[id] = next;
+    let r = ensureBossRecord(p, next); r.respawnAt = Math.max(r.respawnAt||0, respawnAt||0);
+  });
+}
+// 맵에 나오는 MVP 전부(교대 MVP 포함) — MVP 판정·오프라인 외삽 제외용
+function allMapMvpIds(){
+  let ids = new Set();
+  Object.values((DB && DB.maps) || {}).forEach(m=>{ if(!m) return; (m.mvpPool || (m.hasMvp ? [m.hasMvp] : [])).forEach(g=>ids.add(String(g))); });
+  return ids;
+}
 // 처치 경로 3곳(awardKillReward·광역·스킬 단일)이 공통으로 부른다. isMvp 전투 개체만 대상.
 function noteBossDefeat(mon){
   if(!mon || !mon.isMvp || !mon.sourceId) return;
@@ -11867,6 +11903,7 @@ function noteBossDefeat(mon){
   let r = ensureBossRecord(p, mon.sourceId), now = Date.now();
   if(G.currentMap && !r.maps.includes(G.currentMap)) r.maps.push(G.currentMap);
   r.defeats++; r.lastDefeatAt = now; r.respawnAt = now + mvpRespawnMs(mon.sourceId); r.priorityPending = true;
+  rotatePoolMvp(p, mon.sourceId, r.respawnAt);
 }
 function spawnBossEncounter(gid, initDist){
   let p = G.player, mvpMon = DB.monsters[String(gid)]; if(!mvpMon) return false;
@@ -13163,7 +13200,7 @@ function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
   if(restMs <= 0 || sampleMs <= 0 || summary.huntStopped) return;
   let dist = [], sampleKills = 0;   // 표본 처치 분포 (AOE 경로도 killCount는 올리므로 전 경로 포괄)
   // [보스 기척] MVP는 원작 리젠 주기가 있어 표본 비율로 늘리면 안 된다 — 외삽 분포에서 제외
-  let mvpNames = new Set(Object.values(DB.maps||{}).filter(m=>m&&m.hasMvp).map(m=>(DB.monsters[String(m.hasMvp)]||{}).name).filter(Boolean));
+  let mvpNames = new Set([...allMapMvpIds()].map(g=>(DB.monsters[g]||{}).name).filter(Boolean));
   for(let n in (p.killCount||{})){
     if(mvpNames.has(n)) continue;
     let d = (p.killCount[n]||0) - (kc0[n]||0);

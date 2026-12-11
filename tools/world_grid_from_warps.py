@@ -9,13 +9,19 @@
 
 검산(2026-12-11, --ignore-layout): 게펜 필드 15/15·프론테라 필드 12/12가 손 배치와 같다. 마을이 사방으로 이어진 권역
 (페이욘·소그라트)은 필드끼리 관계는 맞지만 마을 둘레 칸이 겹쳐 「같은 칸」 경고가 남는다 — 그런 권역은 경고를 보고 손으로 반 칸씩 띄운다.
+--relocate 검산(2026-12-12): 라헬 필드 변환 전 배치(#51 이전)에서 돌리면 라헬 필드 13장 + 라헬 마을이 #51에서 손으로 옮긴 칸과 14/14 같다.
+빈 자리는 세계지도 화면(svg viewBox) 안에서만 찾는다. 가장 가까운 빈 자리가 원작 방향과 반대쪽(예: 베인스가 라헬 북쪽)이면
+그대로 쓰지 말고 길을 막는 노드를 먼저 옮긴 뒤 다시 돌린다(베인스: 새 세계 묶음을 남쪽으로 내리고 +1칸·+1칸).
 
 마을 이름은 build_prt_pilot의 BRIDGE_RULES로 원작 맵 번호 <-> TextRag 이름을 오간다(예: geffen <-> 게펜).
 사용: python tools/world_grid_from_warps.py --maps "^gef_fild\\d\\d$" [--ignore-layout] [--include-towns]
   --ignore-layout  : --maps에 맞는 맵의 기존 WM_LAYOUT 칸을 무시하고 새로 제안(기존 배치 검산용)
+  --relocate       : 제안 칸이 다른 맵·마을 칸과 겹치면 권역을 모양 그대로 통째로 옮길 가장 가까운 빈 자리를 찾는다
+                     (2026-12-12, 라헬 필드를 손으로 리히타르젠 동쪽 빈 칸에 옮기던 일). 기준점과의 이음선은 길어진다
 필요: gh CLI 로그인(공개 저장소 읽기)
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -51,11 +57,34 @@ def side(vec):
     return "N" if dy > 0 else "S"
 
 
+def read_bounds(margin=40):
+    """세계지도 화면(svg viewBox) 안쪽 — (최소 x, 최소 y, 최대 x, 최대 y). 칸이 화면 밖으로 나가지 않게."""
+    src = open(os.path.join(BASE, "source", "world-map.js"), encoding="utf-8").read()
+    x0, y0, w, h = map(int, re.search(r'class="wm-svg" viewBox="(-?\d+) (-?\d+) (\d+) (\d+)"', src).groups())
+    return (x0 + margin, y0 + margin, x0 + w - margin, y0 + h - margin)
+
+
+def find_free_offset(cells, others, radius=12, bounds=(0, 0, 10 ** 9, 10 ** 9)):
+    """cells를 모양 그대로 (i칸, j칸) 옮겼을 때 화면(bounds) 안이고 다른 칸(others)과 붙지 않는 가장 가까운 이동. 없으면 None."""
+    def clear(i, j):
+        for x, y in cells:
+            nx, ny = x + i * STEP_X, y + j * STEP_Y
+            if not (bounds[0] <= nx <= bounds[2] and bounds[1] <= ny <= bounds[3]):
+                return False
+            if any(abs(nx - ox) < STEP_X * 0.75 and abs(ny - oy) < STEP_Y * 0.75 for ox, oy in others):
+                return False
+        return True
+    cand = sorted(((i, j) for i in range(-radius, radius + 1) for j in range(-radius, radius + 1)),
+                  key=lambda t: (abs(t[0]) + abs(t[1]), abs(t[1]), -t[0]))
+    return next((t for t in cand if clear(*t)), None)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # Windows 콘솔(cp949)에서 경고 기호 출력 오류 방지
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", required=True, help="배치할 원작 맵 번호 정규식")
     ap.add_argument("--ignore-layout", action="store_true")
+    ap.add_argument("--relocate", action="store_true")
     a = ap.parse_args()
     want = re.compile(a.maps)
 
@@ -89,6 +118,26 @@ def main():
             anchors[next(iter(xs))] = layout[t]
 
     nodes = {x for e in edges for x in (e[0], e[3]) if want.match(x) or x in anchors}
+    movable = set()
+    if a.relocate:
+        # 기준점이 여럿이면(예: 리히타르젠 필드 + 옛 자리의 라헬 마을) 서로 어긋나 권역이 쪼개진다 —
+        # 권역 밖 필드 하나만 기준점으로 두고, 이어진 다리 마을은 권역과 함께 옮긴다
+        ext = defaultdict(int)
+        for s_, _, _, d_, _, _ in edges:
+            for p, q in ((s_, d_), (d_, s_)):
+                if want.match(p) and q in anchors and not want.match(q):
+                    ext[q] += 1
+        towns = {q for q in ext if town_name(q)}
+        # 권역 밖 원작 맵과도 이어진 마을(예: 베인스 필드 옆의 라헬 — 라헬 필드와 이어짐)은 이미 놓인 자리를 지킨다
+        pilot = json.load(open(os.path.join(BASE, "source", "data", "db-prt-pilot.json"), encoding="utf-8-sig"))
+        tied = {t for k, m in pilot.get("maps", {}).items() if not want.match(k) for t in m.get("warps", [])}
+        towns -= tied
+        pick = sorted(ext, key=lambda q: (q in towns, -ext[q], q))
+        seed = pick[0] if pick else None
+        movable = towns - {seed}
+        for q in movable:
+            anchors.pop(q, None)
+        nodes = {x for x in nodes if want.match(x) or x == seed or x in movable}
     pts = defaultdict(list)       # 맵별 아는 점
     for s, sx, sy, d, dx, dy in edges:
         if s in nodes and d in nodes:
@@ -152,15 +201,30 @@ def main():
     proposals = {x: proposals_for(x) for x in nodes}
 
     targets = sorted(x for x in nodes if want.match(x))
+    if a.relocate:
+        moving_names = {town_name(q) for q in movable}
+        others = [xy for k, xy in layout.items() if not want.match(k) and k not in moving_names]
+        placed = [x for x in targets + sorted(movable) if x in cell]
+        off = find_free_offset([cell[x] for x in placed], others, bounds=read_bounds())
+        if off is None:
+            print("# ⚠ --relocate: 화면 안에 권역이 통째로 들어갈 빈 자리가 없음 — 아래는 옮기지 않은 칸")
+        elif off != (0, 0):
+            print(f"# --relocate: 권역 전체를 가로 {off[0]:+d}칸·세로 {off[1]:+d}칸 옮김 (겹침 없는 가장 가까운 자리)")
+            for x in placed:
+                cell[x] = (cell[x][0] + off[0] * STEP_X, cell[x][1] + off[1] * STEP_Y)
     print("# 제안 칸 (WM_LAYOUT 형식). 기준: " + ", ".join(sorted(k for k in anchors if not want.match(k))))
     for x in targets:
         mark = ""
         if x in layout and not a.ignore_layout:
             mark = "  # 기존 칸과 같음" if layout[x] == cell.get(x) else f"  # ⚠ 기존 칸 {list(layout[x])}"
         print(f"    '{x}':[{cell[x][0]},{cell[x][1]}]," + mark if x in cell else f"    # '{x}': 기준점과 이어지지 않아 칸을 정하지 못함")
+    for q in sorted(movable):
+        if q in cell:
+            print(f"    '{town_name(q)}':[{cell[q][0]},{cell[q][1]}],  # 다리 마을({q}) — 권역과 함께 옮김")
     # 점검
     occupied = defaultdict(list)
-    for k, xy in list(layout.items()) + [(x, cell[x]) for x in targets if x in cell]:
+    moved = {town_name(q) for q in movable}
+    for k, xy in [(k, xy) for k, xy in layout.items() if k not in moved and not (a.relocate and want.match(k))] + [(x, cell[x]) for x in targets if x in cell]:
         occupied[xy].append(k)
     clash = {xy: ks for xy, ks in occupied.items() if len(set(ks)) > 1}
     for xy, ks in clash.items():

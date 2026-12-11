@@ -6496,6 +6496,97 @@ body.work-mode p {
    ],
    "monsters": 83
   },
+  "ve_fild01": {
+   "gather": [
+    [
+     1078,
+     10
+    ],
+    [
+     1081,
+     10
+    ],
+    [
+     1079,
+     4
+    ],
+    [
+     1083,
+     1
+    ]
+   ],
+   "monsters": 110
+  },
+  "ve_fild02": {
+   "gather": [
+    [
+     1078,
+     10
+    ],
+    [
+     1081,
+     10
+    ]
+   ],
+   "monsters": 105
+  },
+  "ve_fild03": {
+   "gather": [
+    [
+     1078,
+     10
+    ],
+    [
+     1081,
+     10
+    ]
+   ],
+   "monsters": 70
+  },
+  "ve_fild04": {
+   "gather": [
+    [
+     1081,
+     10
+    ],
+    [
+     1079,
+     3
+    ]
+   ],
+   "monsters": 110
+  },
+  "ve_fild05": {
+   "gather": [
+    [
+     1082,
+     5
+    ],
+    [
+     1083,
+     1
+    ]
+   ],
+   "monsters": 115
+  },
+  "ve_fild06": {
+   "gather": [
+    [
+     1083,
+     1
+    ]
+   ],
+   "monsters": 3
+  },
+  "ve_fild07": {
+   "gather": [
+    [
+     1082,
+     10
+    ]
+   ],
+   "monsters": 155
+  },
   "yuno_fild01": {
    "gather": [
     [
@@ -6795,7 +6886,6 @@ body.work-mode p {
 }</script>
 <script id="db-map-groups" type="application/json">{
   "groups": [
-    {"legacyKey":"토르 화산","groupId":"thor_volcano","maps":[["thor_v01","화산 던전 1층"],["thor_v02","화산 던전 2층"],["thor_v03","화산 던전 3층"]]},
     {"legacyKey":"게페니아","groupId":"gefenia","maps":[["gefenia01","게페니아 1층"],["gefenia02","게페니아 2층"],["gefenia03","게페니아 3층"],["gefenia04","게페니아 4층"]]}
   ]
 }</script>
@@ -6812,7 +6902,7 @@ body.work-mode p {
   "blocked": {}
 }</script>
 <script id="db-prt-pilot" type="application/json">{
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v) + npc/**/warps — 사실값만 추출",
  "maps": {
   "abyss_01": {
    "group": "어비스 호수",
@@ -9877,6 +9967,14 @@ body.work-mode p {
     ]
    ],
    "mvp": 239,
+   "mvpPool": [
+    239,
+    240,
+    241,
+    242,
+    243,
+    244
+   ],
    "warps": [
     "lhz_dun02"
    ]
@@ -13477,6 +13575,114 @@ body.work-mode p {
     "tha_t11"
    ]
   },
+  "thor_v01": {
+   "group": "토르 화산",
+   "displayName": "토르 화산 1층",
+   "spawns": [
+    [
+     230,
+     45
+    ],
+    [
+     265,
+     25
+    ],
+    [
+     263,
+     10
+    ],
+    [
+     273,
+     5
+    ],
+    [
+     272,
+     5
+    ],
+    [
+     231,
+     5
+    ],
+    [
+     275,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "thor_v02",
+    "ve_fild03"
+   ]
+  },
+  "thor_v02": {
+   "group": "토르 화산",
+   "displayName": "토르 화산 2층",
+   "spawns": [
+    [
+     264,
+     55
+    ],
+    [
+     263,
+     10
+    ],
+    [
+     265,
+     10
+    ],
+    [
+     488,
+     10
+    ],
+    [
+     231,
+     1
+    ],
+    [
+     273,
+     1
+    ],
+    [
+     272,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "thor_v01",
+    "thor_v03"
+   ]
+  },
+  "thor_v03": {
+   "group": "토르 화산",
+   "displayName": "토르 화산 3층",
+   "spawns": [
+    [
+     231,
+     60
+    ],
+    [
+     230,
+     40
+    ],
+    [
+     273,
+     10
+    ],
+    [
+     272,
+     10
+    ],
+    [
+     275,
+     5
+    ]
+   ],
+   "mvp": 274,
+   "warps": [
+    "thor_v02"
+   ]
+  },
   "treasure01": {
    "group": "침몰선",
    "displayName": "침몰선 1층",
@@ -13866,6 +14072,195 @@ body.work-mode p {
    "warps": [
     "um_fild02",
     "umbala"
+   ]
+  },
+  "ve_fild01": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 01",
+   "spawns": [
+    [
+     21,
+     70
+    ],
+    [
+     260,
+     20
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     493,
+     10
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild11",
+    "ve_fild02",
+    "ve_fild04"
+   ]
+  },
+  "ve_fild02": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 02",
+   "spawns": [
+    [
+     483,
+     60
+    ],
+    [
+     260,
+     20
+    ],
+    [
+     258,
+     20
+    ],
+    [
+     493,
+     5
+    ]
+   ],
+   "mvp": 266,
+   "warps": [
+    "ra_fild13",
+    "rachel",
+    "ve_fild01"
+   ]
+  },
+  "ve_fild03": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 03",
+   "spawns": [
+    [
+     68,
+     45
+    ],
+    [
+     260,
+     10
+    ],
+    [
+     263,
+     10
+    ],
+    [
+     187,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "thor_v01",
+    "ve_fild04",
+    "ve_fild05"
+   ]
+  },
+  "ve_fild04": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 04",
+   "spawns": [
+    [
+     125,
+     60
+    ],
+    [
+     260,
+     20
+    ],
+    [
+     258,
+     20
+    ],
+    [
+     417,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ve_fild01",
+    "ve_fild03",
+    "ve_fild06"
+   ]
+  },
+  "ve_fild05": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 05",
+   "spawns": [
+    [
+     187,
+     55
+    ],
+    [
+     68,
+     30
+    ],
+    [
+     258,
+     15
+    ],
+    [
+     261,
+     10
+    ],
+    [
+     259,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ve_fild03",
+    "ve_fild06"
+   ]
+  },
+  "ve_fild06": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 06",
+   "spawns": [
+    [
+     260,
+     3
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "ve_fild04",
+    "ve_fild05",
+    "veins"
+   ]
+  },
+  "ve_fild07": {
+   "group": "베인스 필드",
+   "displayName": "베인스 필드 07",
+   "spawns": [
+    [
+     493,
+     70
+    ],
+    [
+     518,
+     35
+    ],
+    [
+     260,
+     30
+    ],
+    [
+     436,
+     10
+    ],
+    [
+     437,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "veins"
    ]
   },
   "yuno_fild01": {
@@ -14273,12 +14668,11 @@ body.work-mode p {
   "payon": "페이욘",
   "prontera": "프론테라",
   "rachel": "라헬",
-  "ve_fild01": "베인스 필드",
-  "ve_fild02": "베인스 필드",
   "ra_temin": "라헬",
   "ra_temple": "라헬",
   "umbala": "움발라",
   "yggdrasil01": "이그드라실 줄기",
+  "veins": "베인스",
   "yuno": "유노"
  },
  "bridgeIn": [
@@ -14827,6 +15221,7 @@ body.work-mode p {
   "ein_fild10 Red Plant(1078)x20",
   "ein_fild10 Yellow Plant(1081)x20",
   "ein_fild10 Blue Plant(1079)x20",
+  "lhz_dun03 Lord Knight Seyren(1640)x1",
   "lhz_dun03 Whitesmith Howard(1642)x1",
   "lhz_dun03 Assassin Cross Eremes(1641)x1",
   "lhz_dun03 Sniper Cecil(1644)x1",
@@ -14914,7 +15309,21 @@ body.work-mode p {
   "ice_dun03 Iceicle(1789)x3",
   "ice_dun03 Iceicle(1789)x7",
   "ice_dun03 Iceicle(1789)x6",
-  "ice_dun03 Iceicle(1789)x3"
+  "ice_dun03 Iceicle(1789)x3",
+  "ve_fild01 Red Plant(1078)x10",
+  "ve_fild01 Yellow Plant(1081)x10",
+  "ve_fild01 Blue Plant(1079)x4",
+  "ve_fild01 Shining Plant(1083)x1",
+  "ve_fild02 Red Plant(1078)x10",
+  "ve_fild02 Yellow Plant(1081)x10",
+  "ve_fild03 Red Plant(1078)x10",
+  "ve_fild03 Yellow Plant(1081)x10",
+  "ve_fild04 Yellow Plant(1081)x10",
+  "ve_fild04 Blue Plant(1079)x3",
+  "ve_fild05 White Plant(1082)x5",
+  "ve_fild05 Shining Plant(1083)x1",
+  "ve_fild06 Shining Plant(1083)x1",
+  "ve_fild07 White Plant(1082)x10"
  ]
 }</script>
 <script id="db-map-connections" type="application/json">{
@@ -14943,7 +15352,6 @@ body.work-mode p {
   "canon": "한국 서비스 Renewal 직전 Pre-Renewal",
   "policy": ["실체 키는 원작 mapId, 한국어 지명은 UI 그룹 라벨이다.","스폰은 한국 Pre-RE 출현군과 TextRag 몬스터 결속이 모두 확정된 mapId에만 허용한다.","연결은 한국 Pre-RE로 확정된 방향 연결만 허용한다.","수량·좌표·리젠·랜덤 워프·MVP는 별도 근거 없이는 허용하지 않는다."],
   "groups": [
-    {"groupId":"thor_volcano","mapIds":["thor_v01","thor_v02","thor_v03"],"spawnApproved":[]},
     {"groupId":"gefenia","mapIds":["gefenia01","gefenia02","gefenia03","gefenia04"],"spawnApproved":[]}
   ],
   "directMaps": [],
@@ -58476,10 +58884,15 @@ body.work-mode p {
   "221": {"name": "키엘-D-01", "originalId": 1734, "status": "verified", "delayMs": 7200000, "varianceMs": 3600000, "ref": "npc/pre-re/mobs/dungeons/kh_dun.txt kh_dun02 Kiel D-01"},
   "329": {"name": "어쌔신크로스 에레메스(일반)", "originalId": 1635, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "229": {"name": "뮤턴트 드래곤", "originalId": 1262, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
-  "239": {"name": "로드나이트 세이렌", "originalId": 1640, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
+  "239": {"name": "로드나이트 세이렌", "originalId": 1646, "status": "verified", "delayMs": 6000000, "varianceMs": 1800000, "ref": "npc/pre-re/mobs/dungeons/lhz_dun.txt lhz_dun03 summon_boss_lt (OnTimer6000000~7800000, rand(1646,1651))", "note": "생체연구소 3층 MVP 교대 — 처치 후 100~130분 뒤 여섯 중 하나(2026-12-12)"},
+  "240": {"name": "어쌔신크로스 에레메스", "originalId": 1647, "status": "verified", "delayMs": 6000000, "varianceMs": 1800000, "ref": "npc/pre-re/mobs/dungeons/lhz_dun.txt lhz_dun03 summon_boss_lt (OnTimer6000000~7800000, rand(1646,1651))", "note": "생체연구소 3층 MVP 교대 — 처치 후 100~130분 뒤 여섯 중 하나(2026-12-12)"},
+  "241": {"name": "화이트스미스 하워드", "originalId": 1648, "status": "verified", "delayMs": 6000000, "varianceMs": 1800000, "ref": "npc/pre-re/mobs/dungeons/lhz_dun.txt lhz_dun03 summon_boss_lt (OnTimer6000000~7800000, rand(1646,1651))", "note": "생체연구소 3층 MVP 교대 — 처치 후 100~130분 뒤 여섯 중 하나(2026-12-12)"},
+  "242": {"name": "하이프리스트 마가레타", "originalId": 1649, "status": "verified", "delayMs": 6000000, "varianceMs": 1800000, "ref": "npc/pre-re/mobs/dungeons/lhz_dun.txt lhz_dun03 summon_boss_lt (OnTimer6000000~7800000, rand(1646,1651))", "note": "생체연구소 3층 MVP 교대 — 처치 후 100~130분 뒤 여섯 중 하나(2026-12-12)"},
+  "243": {"name": "스나이퍼 세실", "originalId": 1650, "status": "verified", "delayMs": 6000000, "varianceMs": 1800000, "ref": "npc/pre-re/mobs/dungeons/lhz_dun.txt lhz_dun03 summon_boss_lt (OnTimer6000000~7800000, rand(1646,1651))", "note": "생체연구소 3층 MVP 교대 — 처치 후 100~130분 뒤 여섯 중 하나(2026-12-12)"},
+  "244": {"name": "하이위자드 카트린느", "originalId": 1651, "status": "verified", "delayMs": 6000000, "varianceMs": 1800000, "ref": "npc/pre-re/mobs/dungeons/lhz_dun.txt lhz_dun03 summon_boss_lt (OnTimer6000000~7800000, rand(1646,1651))", "note": "생체연구소 3층 MVP 교대 — 처치 후 100~130분 뒤 여섯 중 하나(2026-12-12)"},
   "249": {"name": "디타르테우르스", "originalId": 1719, "status": "verified", "delayMs": 10800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/abyss.txt abyss_03 Detardeurus"},
   "295": {"name": "발키리 란드그리스", "originalId": 1751, "status": "verified", "delayMs": 28800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/odin.txt odin_tem03 Valkyrie Randgris"},
-  "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster는 라헬 필드 02·03·04(npc/pre-re/mobs/fields/rachel.txt)에 있으나 주기가 맵마다 다름(4h·3h·5h) — 한 값으로 정하지 않는다 (2026-12-11)"},
+  "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster는 라헬 필드 02·03·04(npc/pre-re/mobs/fields/rachel.txt, 4h·3h·5h)·베인스 필드 01·02(veins.txt, 3h·6h)로 맵마다 주기가 다름 — 게임 리젠 기록은 몬스터 하나에 한 값이라 정하지 않는다 (2026-12-12)"},
   "270": {"name": "글룸 언더 나이트", "originalId": 1768, "status": "verified", "delayMs": 18000000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ra_san.txt ra_san05 Gloom Under Night"},
   "271": {"name": "크툴라눅스", "originalId": 1779, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "274": {"name": "이프리트", "originalId": 1832, "status": "verified", "delayMs": 39600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/thor_v.txt thor_v03 Ifrit"},
@@ -58822,10 +59235,14 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 라헬 권역(2026-12-11): 옛 압축 묶음 → 입구 층(성역은 신전 안 스크립트가 닿는 곳, 얼음 동굴은 라헬 필드 01)
   "아루나펠츠 신전 성역":"ra_san01", "얼음 동굴":"ice_dun01",
   // 라헬 필드: 원작 비공정 공항이 있는 맵(npc/airports/rachel.txt toairplane#rachel)
-  "라헬 필드":"ra_fild12"
+  "라헬 필드":"ra_fild12",
+  // 베인스 필드·토르 화산(2026-12-12): 옛 압축 묶음 → 1층(베인스 필드 03의 입구)
+  "토르 화산":"thor_v01",
+  // 베인스 필드: 옛 지역의 토르 화산 입구가 있는 맵(ve_fild03)
+  "베인스 필드":"ve_fild03"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "토르 화산":"thor_volcano", "게페니아":"gefenia"
+  "게페니아":"gefenia"
 });
 
 function rebuildMapIndex(){
@@ -58938,7 +59355,13 @@ function installPilotMaps(){
     DB.maps[id]={ mapId:id, displayName:m.displayName, groupLabel:m.group, kind:'map', spawnSource:'rathena-pre-re',
       type:dungeon?'던전':'필드', emoji:dungeon?'🕳':'🌿', desc:`${m.group} — 원작 ${id}`, safe:false,
       monsters, spawnWeights:weights, level:pilotLevel(monsters, weights), connected:[] };
-    if(m.mvp) DB.maps[id].hasMvp=m.mvp;
+    if(m.mvpPool && m.mvpPool.length){
+      // 교대 MVP(생체연구소 3층): 지금 나와 있는 하나를 플레이어별로 기억 — hasMvp를 읽는 모든 곳이 그 하나를 본다
+      let pool=m.mvpPool.slice();
+      DB.maps[id].mvpPool=pool;
+      Object.defineProperty(DB.maps[id],'hasMvp',{configurable:true, enumerable:true,
+        get(){ return typeof currentPoolMvp==='function' ? currentPoolMvp((typeof G!=='undefined'&&G.player)||null, id, pool) : pool[0]; }});
+    } else if(m.mvp) DB.maps[id].hasMvp=m.mvp;
   });
   // 옛 지명: 진입 묘사만 대표 맵으로 옮기고 지운다(세이브·문자열은 PILOT_LEGACY_MAP 별칭으로 계속 열린다)
   Object.entries(PILOT_LEGACY_MAP).forEach(([old,id])=>{
@@ -65114,7 +65537,7 @@ function useItem(n,auto=false){
     let initDist=getInitialDistance?getInitialDistance(p):10;
     G.battles=[];
     // [FIX 1-6] hasMvp 맵 목록 기준 MVP ID Set으로 판정
-    const _mvpIds=new Set(Object.values(DB.maps).filter(m=>m.hasMvp).map(m=>String(m.hasMvp)));
+    const _mvpIds=allMapMvpIds();
     let isMvp=!!(mon.slaves&&mon.slaves.length)||_mvpIds.has(mid);
     G.battles.push(Object.assign({},mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:isMvp}));
     if(isMvp) spawnMvpSlaves(mon,initDist);
@@ -69358,6 +69781,32 @@ function recordBossSighting(p, gid, mapName){
     : [`${mapName}에서 다시 <b>${mon.emoji}${mon.name}</b>의 기척을 느꼈다.`, `흔적을 쫓을 수 있다. (기척 ${r.charges}/${BOSS_CHARGE_CAP})`], '보스 기척');
   if(typeof updateContextActions === 'function' && !G.silentMode) updateContextActions();
 }
+// [MVP 교대] 원작 생체연구소 3층은 스크립트가 MVP 여섯 중 하나를 무작위로 부르고, 죽으면 타이머를 다시 돈다
+// (npc/pre-re/mobs/dungeons/lhz_dun.txt summon_boss_lt). 맵의 mvpPool 중 지금 나와 있는 하나를 플레이어별로 기억한다(p.mvpPools)
+function currentPoolMvp(p, mapId, pool){
+  if(!pool || !pool.length) return null;
+  if(!p) return pool[0];
+  if(!p.mvpPools || typeof p.mvpPools !== 'object') p.mvpPools = {};
+  let cur = p.mvpPools[mapId];
+  if(!pool.some(g=>String(g)===String(cur))) cur = p.mvpPools[mapId] = pool[Math.floor(Math.random()*pool.length)];
+  return cur;
+}
+// 교대 MVP를 처치하면 다음 하나를 무작위로 고르고(같은 MVP가 다시 나올 수 있음 — 원작 rand) 리젠 대기를 넘겨준다
+function rotatePoolMvp(p, gid, respawnAt){
+  Object.entries((DB && DB.maps) || {}).forEach(([id, md])=>{
+    let pool = md && md.mvpPool; if(!pool || !pool.some(g=>String(g)===String(gid))) return;
+    if(!p.mvpPools || typeof p.mvpPools !== 'object') p.mvpPools = {};
+    let next = pool[Math.floor(Math.random()*pool.length)];
+    p.mvpPools[id] = next;
+    let r = ensureBossRecord(p, next); r.respawnAt = Math.max(r.respawnAt||0, respawnAt||0);
+  });
+}
+// 맵에 나오는 MVP 전부(교대 MVP 포함) — MVP 판정·오프라인 외삽 제외용
+function allMapMvpIds(){
+  let ids = new Set();
+  Object.values((DB && DB.maps) || {}).forEach(m=>{ if(!m) return; (m.mvpPool || (m.hasMvp ? [m.hasMvp] : [])).forEach(g=>ids.add(String(g))); });
+  return ids;
+}
 // 처치 경로 3곳(awardKillReward·광역·스킬 단일)이 공통으로 부른다. isMvp 전투 개체만 대상.
 function noteBossDefeat(mon){
   if(!mon || !mon.isMvp || !mon.sourceId) return;
@@ -69365,6 +69814,7 @@ function noteBossDefeat(mon){
   let r = ensureBossRecord(p, mon.sourceId), now = Date.now();
   if(G.currentMap && !r.maps.includes(G.currentMap)) r.maps.push(G.currentMap);
   r.defeats++; r.lastDefeatAt = now; r.respawnAt = now + mvpRespawnMs(mon.sourceId); r.priorityPending = true;
+  rotatePoolMvp(p, mon.sourceId, r.respawnAt);
 }
 function spawnBossEncounter(gid, initDist){
   let p = G.player, mvpMon = DB.monsters[String(gid)]; if(!mvpMon) return false;
@@ -70661,7 +71111,7 @@ function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
   if(restMs <= 0 || sampleMs <= 0 || summary.huntStopped) return;
   let dist = [], sampleKills = 0;   // 표본 처치 분포 (AOE 경로도 killCount는 올리므로 전 경로 포괄)
   // [보스 기척] MVP는 원작 리젠 주기가 있어 표본 비율로 늘리면 안 된다 — 외삽 분포에서 제외
-  let mvpNames = new Set(Object.values(DB.maps||{}).filter(m=>m&&m.hasMvp).map(m=>(DB.monsters[String(m.hasMvp)]||{}).name).filter(Boolean));
+  let mvpNames = new Set([...allMapMvpIds()].map(g=>(DB.monsters[g]||{}).name).filter(Boolean));
   for(let n in (p.killCount||{})){
     if(mvpNames.has(n)) continue;
     let d = (p.killCount[n]||0) - (kc0[n]||0);
@@ -76247,7 +76697,14 @@ function applyComboEffects(p, DB, fx, parseItem) {
     'ra_fild02':[1160,265], 'ra_fild03':[1255,265], 'ra_fild04':[1350,265], 'ra_fild05':[1445,265], 'ra_fild06':[1540,265],
     'ra_fild07':[1160,355], 'ra_fild08':[1350,355], 'ra_fild09':[1445,355],
     'ra_fild10':[1065,445], 'ra_fild11':[1160,445], '라헬':[1255,445], 'ra_fild12':[1350,445],
-    '베인스':[1065,535], '베인스 필드':[1255,535], 'ra_fild13':[1350,535],
+    'ra_fild13':[1350,535],
+    // 베인스 필드(2026-12-12): tools/world_grid_from_warps.py --relocate 제안 그대로 — 원작 모양 유지, 라헬 남동쪽
+    // (원작은 라헬 필드 11·13 바로 남쪽이나 서쪽 열은 페이욘 필드가 차지). 토르 화산은 던전 자동 배치
+    've_fild01':[1255,625], 've_fild02':[1350,625],
+    've_fild03':[1160,715], 've_fild04':[1255,715], 've_fild06':[1350,715], '베인스':[1445,715],
+    've_fild05':[1160,805], 've_fild07':[1445,805],
+    // 토르 화산 1층: 자동 배치는 서쪽(페이욘 필드)·주변이 차서 라헬 북서쪽 멀리 밀려난다 — 입구(베인스 필드 03) 남동쪽 빈 칸에 고정
+    'thor_v01':[1255,805],
 
     // 묘르닐 산맥 원작 필드 12장(2026-12-11): tools/world_grid_from_warps.py 제안 그대로(필드끼리 겹침·갈림 없음).
     'mjolnir_12':[650,25],
@@ -76277,7 +76734,7 @@ function applyComboEffects(p, DB, fx, parseItem) {
     'pay_fild11':[745,835], 'pay_fild02':[840,835], 'pay_fild03':[935,835], '알베르타':[1030,835],
     'pay_fild05':[840,925], 'pay_fild06':[935,925],
     'pay_fild04':[745,565],
-    '로컬라이징 투어':[1180,650],
+    '로컬라이징 투어':[1180,875],
 
     '이즈루드':[745,475],
     // 소그라트 사막 원작 필드 11장(2026-11-24): 같은 칸 체계, 원작 워프 가장자리 기준.
@@ -76303,16 +76760,17 @@ function applyComboEffects(p, DB, fx, parseItem) {
     'nif_fild02':[920,1020],
     '니플헤임':[1035,1020],
 
-    '차원 균열':[1210,745],
-    '이세계 캠프(아쉬바쿰)':[1340,745],
-    '스플렌디드 필드':[1450,665],
-    '마누크 필드':[1450,815]
+    // 새 세계 묶음(로컬라이징 투어 포함): 2026-12-12 베인스 필드 자리(원작 라헬 남쪽)를 비우려 225 아래 빈 칸으로
+    '차원 균열':[1210,970],
+    '이세계 캠프(아쉬바쿰)':[1340,970],
+    '스플렌디드 필드':[1450,890],
+    '마누크 필드':[1450,1040]
   };
 
   const WM_REGION_LABELS = [
     {x:700,y:-575,text:'룬 미드가츠 · 슈발츠발드'},
     {x:1450,y:140,text:'아루나펠츠'},
-    {x:1325,y:610,text:'이세계'}
+    {x:1325,y:835,text:'이세계'}
   ];
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.

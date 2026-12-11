@@ -451,6 +451,7 @@ def audit_monster_cards(pilot, monsters, items):
             card_keys.setdefault(frozenset([flat(k)]), k)
     ids = {str(i) for m in pilot.get("maps", {}).values() for i, _ in m.get("spawns", [])}
     ids |= {str(m["mvp"]) for m in pilot.get("maps", {}).values() if m.get("mvp")}
+    ids |= {str(g) for m in pilot.get("maps", {}).values() for g in m.get("mvpPool", [])}
     errors = []
     for mid in sorted(ids, key=int):
         mon = monsters.get(mid) or {}
