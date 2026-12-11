@@ -4,13 +4,14 @@
   'use strict';
 
   const WM_LAYOUT = {
-    '루티에':[420,70],
-    '알데바란':[420,165],
-    '슈발츠발드 국경':[570,135],
-    '유노 필드':[720,115],
-    '유노':[870,115],
-    '휘겔 필드':[790,225],
-    '휘겔':[690,225],
+    // 묘르닐 권역이 y=25~205를 차지해(2026-12-11) 알데바란 쪽 묶음을 그 위로 올렸다 — 알데바란은 원작대로 mjolnir_12 바로 북쪽.
+    '루티에':[650,-155],
+    '알데바란':[650,-65],
+    '슈발츠발드 국경':[800,-65],
+    '유노 필드':[950,-65],
+    '유노':[950,45],
+    '휘겔 필드':[860,45],
+    '휘겔':[770,45],
     '아인브로크 필드':[1020,175],
     '아인브로크':[1160,175],
     '리히타르젠 필드':[1030,290],
@@ -20,7 +21,11 @@
     '베인스 필드':[1030,520],
     '베인스':[1160,520],
 
-    '묘르닐 산맥':[555,295],
+    // 묘르닐 산맥 원작 필드 12장(2026-12-11): tools/world_grid_from_warps.py 제안 그대로(필드끼리 겹침·갈림 없음).
+    'mjolnir_12':[650,25],
+    'mjolnir_01':[270,115], 'mjolnir_02':[365,115], 'mjolnir_03':[460,115], 'mjolnir_04':[555,115], 'mjolnir_05':[650,115],
+    'mjolnir_06':[365,205], 'mjolnir_07':[460,205], 'mjolnir_08':[555,205], 'mjolnir_10':[650,205], 'mjolnir_11':[745,205],
+    'mjolnir_09':[555,295],
     // 게펜 권역 원작 필드 15장(2026-12-11): 같은 칸 체계, 원작 워프 가장자리 기준(gef_fild00 동쪽=prt_fild00,
     // gef_fild01 동쪽=prt_fild04, gef_fild02 동쪽=prt_fild07·남쪽=prt_fild10, gef_fild03 남쪽·gef_fild11 동쪽=prt_fild11).
     // 서쪽 끝 열(gef_fild06·08·12)이 x=80이라 지도 왼쪽 경계를 넓혔다.
@@ -31,7 +36,7 @@
     'gef_fild11':[270,565],
     '프론테라':[650,385],
     // P9 원작 맵 1:1 프론테라 시범: 원작 필드 12장. 원작 워프가 맵 어느 가장자리에 있는지로
-    // 칸을 정했다(프론테라 기준 가로 95·세로 90). 묘르닐 산맥=mjolnir_09, 이즈루드·소그라트 사막
+    // 칸을 정했다(프론테라 기준 가로 95·세로 90). 이즈루드·소그라트 사막
     // 동부(moc_fild01)·게펜 필드도 같은 칸 체계에 둔다.
     'prt_fild00':[460,295], 'prt_fild01':[650,295], 'prt_fild02':[745,295], 'prt_fild03':[840,295],
     'prt_fild04':[460,385], 'prt_fild05':[555,385], 'prt_fild06':[745,385],
@@ -69,7 +74,7 @@
   };
 
   const WM_REGION_LABELS = [
-    {x:620,y:55,text:'룬 미드가츠 · 슈발츠발드'},
+    {x:800,y:-185,text:'룬 미드가츠 · 슈발츠발드'},
     {x:1090,y:95,text:'아루나펠츠'},
     {x:1325,y:610,text:'이세계'}
   ];
@@ -77,7 +82,7 @@
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.
   // 던전 입구 자동 배치 범위. 게펜 서쪽 끝 열(x=80)은 고정 배치라 이 범위와 무관하고, 화면(viewBox)만 왼쪽으로 넓혔다 —
   // 입구까지 왼쪽 끝으로 밀려나지 않게 자동 배치 범위는 그대로 둔다(2026-12-11).
-  const WM_BOUNDS = {minX:100,maxX:1600,minY:35,maxY:1080};
+  const WM_BOUNDS = {minX:100,maxX:1600,minY:-215,maxY:1080};
 
   // Keep every original dungeon entrance available, while allowing the player
   // to temporarily read the geographic backbone without 40+ entrance labels.
@@ -512,7 +517,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="30 20 1570 1080" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="30 -230 1570 1330" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }
@@ -568,10 +573,10 @@
     const x=Number(node.getAttribute('data-x'));
     const y=Number(node.getAttribute('data-y'));
     if(!Number.isFinite(x) || !Number.isFinite(y)) return;
-    // ViewBox is 1500×1080 from x=100/y=20. Convert that stable map coordinate
+    // ViewBox is 1570×1330 from x=30/y=-230 (svg viewBox above). Convert that stable map coordinate
     // to the scrollable SVG width so the same focus works on desktop and mobile.
-    canvas.scrollLeft=Math.max(0,((x-100)/1500)*canvas.scrollWidth-canvas.clientWidth/2);
-    canvas.scrollTop=Math.max(0,((y-20)/1080)*canvas.scrollHeight-canvas.clientHeight/2);
+    canvas.scrollLeft=Math.max(0,((x-30)/1570)*canvas.scrollWidth-canvas.clientWidth/2);
+    canvas.scrollTop=Math.max(0,((y+230)/1330)*canvas.scrollHeight-canvas.clientHeight/2);
   }
 
   window.worldMapSelect=function(name){

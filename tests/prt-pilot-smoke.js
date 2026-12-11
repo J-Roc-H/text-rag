@@ -26,10 +26,10 @@ function install() {
 const ctx = install(), DB = ctx.DB, api = ctx.api;
 const pilotIds = Object.keys(DB.prtPilot.maps);
 
-// 91 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
+// 106 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
 // + 알베르타 침몰선 2·거북섬 5 + 소그라트 사막 필드 11·개미 지옥 2·피라미드 6·스핑크스 5
-// + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2)
-assert.strictEqual(pilotIds.length, 91);
+// + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3)
+assert.strictEqual(pilotIds.length, 106);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -54,7 +54,7 @@ Object.entries(DB.maps).forEach(([k, m]) => (m.connected || []).forEach((c) => a
 
 // bridges_two_way: 시범 밖 이웃 <-> 시범 맵
 const linked = (a, b) => api.mapConnections(a).includes(api.mapKey(b));
-for (const [a, b] of [['프론테라', 'prt_fild08'], ['prt_fild08', '이즈루드'], ['prt_fild00', '게펜 필드'], ['prt_fild01', '묘르닐 산맥'], ['prt_fild08', '소그라트 사막 동부']]) {
+for (const [a, b] of [['프론테라', 'prt_fild08'], ['prt_fild08', '이즈루드'], ['prt_fild00', '게펜 필드'], ['prt_fild01', 'mjolnir_10'], ['prt_fild08', '소그라트 사막 동부']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
 assert(linked('프론테라', 'prt_sewb1') && linked('prt_sewb1', '프론테라'), '지하수로 입구(토벌대)');
@@ -82,7 +82,7 @@ assert.strictEqual(api.mapKey('거북섬'), 'tur_dun01');
 // 원작 이벤트 맵 gef_dun03은 만들지 않음, 오크 히어로는 gef_fild02·14의 MVP
 for (const [a, b] of [['게펜', 'gef_fild00'], ['게펜', 'gef_fild04'], ['게펜', 'gef_fild07'], ['게펜', 'gef_dun00'], ['gef_dun01', 'gef_dun02'],
   ['gef_fild00', 'prt_fild00'], ['gef_fild01', 'prt_fild04'], ['gef_fild02', 'prt_fild07'], ['gef_fild02', 'prt_fild10'], ['gef_fild11', 'prt_fild11'],
-  ['gef_fild10', 'orcsdun01'], ['orcsdun01', 'orcsdun02'], ['gef_fild06', '글래스트 헤임 입구'], ['gef_fild04', '묘르닐 산맥']]) {
+  ['gef_fild10', 'orcsdun01'], ['orcsdun01', 'orcsdun02'], ['gef_fild06', '글래스트 헤임 입구'], ['gef_fild04', 'mjolnir_01']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
 assert(!api.getMap('gef_dun03') && !api.getMap('in_orcs01'), '이벤트 맵·통로 집은 만들지 않음');
@@ -91,6 +91,17 @@ for (const id of [401, 334, 335, 336, 337]) assert(!api.getMap('moc_fild20').mon
 for (const [id, mvp] of [['gef_dun01', 395], ['gef_dun02', 195], ['gef_fild10', 136], ['gef_fild02', 135], ['gef_fild14', 135]]) assert.strictEqual(api.getMap(id).hasMvp, mvp, id);
 assert.strictEqual(api.getMap('gef_fild10').type, '필드');
 assert.strictEqual(api.getMap('orcsdun01').type, '던전');
+// 묘르닐 권역 확대: 알데바란은 mjolnir_12 다리, 폐광 던전 1~3층, 미스트레스는 mjolnir_04의 MVP.
+// 옛 지름길(게펜 ↔ 글래스트 헤임 입구·묘르닐 산맥, 알데바란 ↔ 묘르닐 산맥)은 원작 워프로 대체
+for (const [a, b] of [['mjolnir_12', '알데바란'], ['mjolnir_02', 'mjo_dun01'], ['mjo_dun01', 'mjo_dun02'], ['mjo_dun02', 'mjo_dun03'],
+  ['gef_fild00', 'mjolnir_06'], ['prt_fild00', 'mjolnir_07'], ['prt_fild02', 'mjolnir_11'], ['prt_maze01', 'mjolnir_12'], ['mjolnir_04', 'mjolnir_05']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+for (const [a, b] of [['게펜', '글래스트 헤임 입구'], ['글래스트 헤임 입구', '게펜'], ['게펜', 'mjolnir_04'], ['알데바란', 'mjolnir_04']]) assert(!linked(a, b), `옛 지름길 남음: ${a} -> ${b}`);
+assert.strictEqual(api.getMap('mjolnir_04').hasMvp, 434);          // 미스트레스
+assert.strictEqual(api.getMap('mjolnir_09').type, '필드');
+assert.strictEqual(api.getMap('mjo_dun03').type, '던전');
+for (const [old, id] of [['묘르닐 산맥', 'mjolnir_04'], ['폐광 던전 1층', 'mjo_dun01']]) assert.strictEqual(api.mapKey(old), id, old);
 for (const [old, id] of [['게펜 필드', 'gef_fild00'], ['오크 마을', 'gef_fild10'], ['오크 던전 1층', 'orcsdun01'], ['게펜 지하 던전 최하층', 'gef_dun02']]) assert.strictEqual(api.mapKey(old), id, old);
 
 // every map stays reachable from 프론테라 (아무 지역도 끊기지 않음)
@@ -98,7 +109,8 @@ const seen = new Set([api.mapKey('프론테라')]), q = [...seen];
 while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { if (!seen.has(n)) { seen.add(n); q.push(n); } }); }
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
-  'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아']
+  'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────
