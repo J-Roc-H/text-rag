@@ -1309,7 +1309,9 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 코모도 확대(2026-12-11): 코모도 필드 → 해변 동굴(동쪽)·움발라 필드와 맞닿은 01, 코모도 동굴 → 마을과 잇는 동굴 1(beach_dun)
   "코모도 필드":"cmd_fild01", "코모도 동굴":"beach_dun",
   // 움발라 확대(2026-12-11): 움발라 필드 → 마을과 맞닿은 04
-  "움발라 필드":"um_fild04"
+  "움발라 필드":"um_fild04",
+  // 유노 필드 확대(2026-12-11): 슈발츠발드 국경(알데바란 ↔ 유노 필드) → 알데바란과 맞닿은 01, 유노 필드 → 마을과 맞닿은 04
+  "슈발츠발드 국경":"yuno_fild01", "유노 필드":"yuno_fild04"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
   "어비스 호수 심층":"abyss_lake",
@@ -1445,16 +1447,25 @@ function installPilotMaps(){
   }));
   // 다리 쪽에서만 들어오는 원작 한 방향 워프(이그드라실 줄기 → 니플헤임 필드 01)
   (spec.bridgeIn||[]).forEach(([src,id])=>{ let b=spec.bridges&&spec.bridges[src]; if(b && DB.maps[b] && spec.maps[id]) link(b,id); });
+  // 원작 맵끼리 이어진 덩어리(다리 지역은 건너지 않음). 다리 지역마다 닿는 덩어리 — 아래 옛 지름길 판정용
+  let root={}, find=x=>root[x]===x?x:(root[x]=find(root[x]));
+  ids.forEach(id=>{ root[id]=id; });
+  ids.forEach(id=>(spec.maps[id].warps||[]).forEach(t=>{ if(spec.maps[t]) root[find(id)]=find(t); }));
+  let reach={};
+  ids.forEach(id=>(spec.maps[id].warps||[]).forEach(t=>{ let b=spec.bridges&&spec.bridges[t]; if(b) (reach[b]||(reach[b]=new Set())).add(find(id)); }));
+  (spec.bridgeIn||[]).forEach(([src,id])=>{ let b=spec.bridges&&spec.bridges[src]; if(b&&spec.maps[id]) (reach[b]||(reach[b]=new Set())).add(find(id)); });
+  let viaOriginal=(a,b)=>!!(reach[a]&&reach[b]&&[...reach[a]].some(r=>reach[b].has(r)));
   // 기존 지역이 옛 지명으로 걸던 연결: 원작 다리가 있는 지역은 원작 워프만 남기고, 다리가 없는 지역(예: 페이욘 숲 북부)은
   // 대표 맵으로 돌려 잇는다 — 어떤 지역도 끊기지 않게 하는 임시 조치.
   // 원작 다리가 있는 지역끼리 옛 지름길로 바로 이어져 있던 것(게펜↔글래스트 헤임 입구, 페이욘→알베르타)도 지운다 —
-  // 두 쪽 모두 원작 맵으로 이어지므로 원작 경로(게펜 필드 06, 페이욘 필드 03)로만 다닌다
+  // 두 쪽이 원작 맵만으로 실제 이어질 때만(원작 경로 게펜 필드 06, 페이욘 필드 03). 서로 다른 원작 덩어리에만 닿으면
+  // (아인브로크 ← 광산, 아인브로크 필드 ← 유노 필드) 옛 길을 남긴다 — 끊기지 않게(2026-12-11)
   Object.entries(DB.maps).forEach(([k,map])=>{
     if(!map || spec.maps[k] || !Array.isArray(map.connected)) return;
     let next=[];
     map.connected.forEach(c=>{
       let to=PILOT_LEGACY_MAP[c];
-      if(!to){ if(!(bridgeTargets.has(k) && bridgeTargets.has(c))) next.push(c); return; }
+      if(!to){ if(!(bridgeTargets.has(k) && bridgeTargets.has(c) && viaOriginal(k,c))) next.push(c); return; }
       if(!bridgeTargets.has(k)){ next.push(to); link(to,k); }
     });
     map.connected=[...new Set(next)];

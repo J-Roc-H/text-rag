@@ -39,12 +39,14 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 코모도 권역 확대 (2026-12-11) — 마을(comodo)은 기존 TextRag 마을로 다리
                "npc/pre-re/mobs/fields/comodo.txt", "npc/pre-re/mobs/dungeons/beach_dun.txt",
                # 움발라 권역 확대 (2026-12-11) — 마을(umbala)은 기존 TextRag 마을로 다리, 이그드라실 줄기(yggdrasil01, 원작은 식물뿐)도 다리
-               "npc/pre-re/mobs/fields/umbala.txt", "npc/pre-re/mobs/dungeons/um_dun.txt"]
+               "npc/pre-re/mobs/fields/umbala.txt", "npc/pre-re/mobs/dungeons/um_dun.txt",
+               # 유노 필드 확대 (2026-12-11) — 마을(yuno)·이웃 휘겔 필드·아인브로크 필드·마그마 던전은 기존 TextRag 지역으로 다리
+               "npc/pre-re/mobs/fields/yuno.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
-                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d)$")
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d)$")
 
 
 def group_of(map_id):
@@ -118,6 +120,8 @@ def group_of(map_id):
         return "움발라 필드", f"움발라 필드 {map_id[-2:]}"
     if map_id.startswith("um_dun"):
         return "움발라 던전", f"움발라 던전 {int(map_id[-2:])}층"
+    if map_id.startswith("yuno_fild"):
+        return "유노 필드", f"유노 필드 {map_id[-2:]}"
     raise ValueError(map_id)
 
 
@@ -139,6 +143,10 @@ BRIDGE_RULES = [
     (r"^alb2trea$", "알베르타"),      # 몬스터 없는 통로 — 침몰선 입구
     (r"^comodo$", "코모도"),
     (r"^umbala$", "움발라"),
+    (r"^yuno$", "유노"),
+    (r"^hu_fild\d\d$", "휘겔 필드"),
+    (r"^ein_fild\d\d$", "아인브로크 필드"),
+    (r"^mag_dun0\d$", "마그마 던전"),
     (r"^einbech$", "아인브로크"),      # 아인베흐(광산 마을, TextRag에 없음) — 광산 입구를 아인브로크에 바로 잇는다
     (r"^niflheim$", "니플헤임"),       # 마을은 TextRag 마을(안전 지역)로 둔다 — 원작 마을 안 출현(큐브·룻더 등)은 필드에도 있다
     (r"^yggdrasil01$", "이그드라실 줄기"),
@@ -150,7 +158,8 @@ BRIDGE_RULES = [
 PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in"}
 # 변환하지 않는 원작 맵: 모로크 파괴 이벤트 맵(출현이 모로크의 현신·상처받은 모로크뿐, TextRag 몬스터로 못 맞춤)
 # 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
-EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03"}
+# 주피로스 입구 동굴(jupe_cave)은 TextRag에 대응 지역이 없어 유노 필드 07의 그 워프를 잇지 않는다(2026-12-11)
+EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03", "jupe_cave"}
 # 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
 # Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
 EXCLUDE_MOBS = {"1918", "1919", "1920", "1921"}
@@ -300,7 +309,7 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
