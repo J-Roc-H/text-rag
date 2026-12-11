@@ -157,7 +157,7 @@ for(const [groupName, group] of liveGroups){
 const points=Array.from(fullHtml.matchAll(/data-name="([^"]+)" transform="translate\(([^,]+),([^\)]+)\)"/g), match=>[match[1],Number(match[2]),Number(match[3])]);
 for(const [name,x,y] of points){
   const map=live.getMap(name);
-  if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=-215 && y<=1080, `${name}: dungeon entrance stays inside overview bounds (world-map.js WM_BOUNDS)`);
+  if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=-455 && y<=1080, `${name}: dungeon entrance stays inside overview bounds (world-map.js WM_BOUNDS)`);
 }
 for(let i=0;i<points.length;i++) for(let j=i+1;j<points.length;j++) {
   const [a,ax,ay]=points[i], [b,bx,by]=points[j];

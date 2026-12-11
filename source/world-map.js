@@ -5,11 +5,14 @@
 
   const WM_LAYOUT = {
     // 묘르닐 권역이 y=25~205를 차지해(2026-12-11) 알데바란 쪽 묶음을 그 위로 올렸다 — 알데바란은 원작대로 mjolnir_12 바로 북쪽.
-    '루티에':[650,-155],
+    // 유노 필드 12장(2026-12-11): tools/world_grid_from_warps.py 격자 그대로 알데바란 북쪽. 유노 마을은 필드 04 서쪽,
+    // 루티에(원작은 NPC 이동)는 옛 슈발츠발드 국경 칸으로.
+    'yuno_fild05':[365,-425], 'yuno_fild06':[460,-425],
+    '유노':[270,-335], 'yuno_fild04':[365,-335], 'yuno_fild03':[460,-335], 'yuno_fild02':[555,-335],
+    'yuno_fild07':[460,-245], 'yuno_fild08':[555,-245], 'yuno_fild09':[650,-245], 'yuno_fild10':[745,-245],
+    'yuno_fild11':[460,-155], 'yuno_fild12':[555,-155], 'yuno_fild01':[650,-155],
     '알데바란':[650,-65],
-    '슈발츠발드 국경':[800,-65],
-    '유노 필드':[950,-65],
-    '유노':[950,45],
+    '루티에':[800,-65],
     '휘겔 필드':[860,45],
     '휘겔':[770,45],
     '아인브로크 필드':[1020,175],
@@ -82,7 +85,7 @@
   };
 
   const WM_REGION_LABELS = [
-    {x:800,y:-185,text:'룬 미드가츠 · 슈발츠발드'},
+    {x:800,y:-425,text:'룬 미드가츠 · 슈발츠발드'},
     {x:1090,y:95,text:'아루나펠츠'},
     {x:1325,y:610,text:'이세계'}
   ];
@@ -90,7 +93,7 @@
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.
   // 던전 입구 자동 배치 범위. 게펜 서쪽 끝 열(x=80)은 고정 배치라 이 범위와 무관하고, 화면(viewBox)만 왼쪽으로 넓혔다 —
   // 입구까지 왼쪽 끝으로 밀려나지 않게 자동 배치 범위는 그대로 둔다(2026-12-11). 움발라 필드(x=-110)까지 보이게 화면을 x=-160부터.
-  const WM_BOUNDS = {minX:100,maxX:1600,minY:-215,maxY:1080};
+  const WM_BOUNDS = {minX:100,maxX:1600,minY:-455,maxY:1080};
 
   // Keep every original dungeon entrance available, while allowing the player
   // to temporarily read the geographic backbone without 40+ entrance labels.
@@ -525,7 +528,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="-160 -230 1760 1330" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="-160 -470 1760 1570" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }
@@ -581,10 +584,10 @@
     const x=Number(node.getAttribute('data-x'));
     const y=Number(node.getAttribute('data-y'));
     if(!Number.isFinite(x) || !Number.isFinite(y)) return;
-    // ViewBox is 1760×1330 from x=-160/y=-230 (svg viewBox above). Convert that stable map coordinate
+    // ViewBox is 1760×1570 from x=-160/y=-470 (svg viewBox above). Convert that stable map coordinate
     // to the scrollable SVG width so the same focus works on desktop and mobile.
     canvas.scrollLeft=Math.max(0,((x+160)/1760)*canvas.scrollWidth-canvas.clientWidth/2);
-    canvas.scrollTop=Math.max(0,((y+230)/1330)*canvas.scrollHeight-canvas.clientHeight/2);
+    canvas.scrollTop=Math.max(0,((y+470)/1570)*canvas.scrollHeight-canvas.clientHeight/2);
   }
 
   window.worldMapSelect=function(name){
