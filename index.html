@@ -78837,7 +78837,8 @@ function companionChooseStarter(p, key, nowMs) {
   delete c.starterRoll;
   if (p.quests && p.quests.tut_06) p.quests.tut_06.state = 'done';
   const d = companionPetData(key) || {};
-  if (typeof log === 'function') log(`🥚 알이 흔들리더니… <b>${d.name || key}</b>이(가) 껍데기를 깨고 나왔다!`, 'level-up');
+  const nm = d.name || key;
+  if (typeof log === 'function') log(`🥚 알이 흔들리더니… <b>${nm}</b>${companionJosa(nm, '이', '가')} 껍데기를 깨고 나왔다!`, 'level-up');
   companionElderSay('고르지 않은 알 둘은 내가 맡아 두지. 다음에 빨리 다시 오면 바꿔 주겠네. 다만 언제 누가 가져갈지는 모르겠군.');
   if (typeof notify === 'function') notify(`첫 동료: ${d.name || key}`, 'gold');
   return true;
@@ -78864,7 +78865,8 @@ function companionSwapStarter(p, key, nowMs) {
   o.swapped = true;
   const d = companionPetData(key) || {};
   companionElderSay(`그래, ${d.name || key} 쪽이 마음에 들었나 보군. 바꿔 주겠네. 이번이 마지막일세.`);
-  if (typeof log === 'function') log(`🥚 <b>${d.name || key}</b>이(가) 새 동료가 되었다!`, 'level-up');
+  const nm = d.name || key;
+  if (typeof log === 'function') log(`🥚 <b>${nm}</b>${companionJosa(nm, '이', '가')} 새 동료가 되었다!`, 'level-up');
   return true;
 }
 
@@ -78985,6 +78987,10 @@ function companionJudge(s, m) {
   return { m, hr, mhr, hitShort: hr < COMPANION_HIT_MIN, fleeShort: mhr > COMPANION_MOB_HIT_MAX && heavy,
     needHit: Math.max(0, (m.flee || 0) + 15 - (s.hit || 0)), needFlee: Math.max(0, (m.hit || 0) + 20 - (s.flee || 0)) };
 }
+// 말에 넣는 지역 이름: 원작 맵 ID(moc_fild01 등)가 아니라 화면 표시 이름
+function companionMapName(ref) {
+  return typeof mapLabel === 'function' ? mapLabel(ref) : String(ref);
+}
 function companionMapMonsters(name) {
   // 옛 지명 별칭(P9)도 따르도록 getMap 우선
   const md = (typeof getMap === 'function' ? getMap(name) : (typeof DB !== 'undefined' && DB.maps && DB.maps[name])) || null;
@@ -79029,7 +79035,8 @@ function companionPetAdvice(p, s, event, opt) {
     else if (lv === 'kind') text = worst.hitShort ? `저 ${worst.m.name}, 잘 안 맞을 것 같아.` : `저 ${worst.m.name}한테 많이 맞을 것 같아.`;
     else {
       const b = companionBestHunt(s).best;
-      text = `${worst.m.name}한테 ${shortText(worst)}.${b ? ` 지금은 ${b.map}(으)로 가.` : ''}`;
+      const bn = b ? companionMapName(b.map) : '';
+      text = `${worst.m.name}한테 ${shortText(worst)}.${b ? ` 지금은 ${bn}${companionJosa(bn, '으로', '로')} 가.` : ''}`;
     }
     say('enter:' + opt.map, text, { urgent: true });
     return;
@@ -79045,20 +79052,21 @@ function companionPetAdvice(p, s, event, opt) {
     if (pots <= 3 && say('pot', lv === 'hint' ? '주머니가 가벼운 것 같아…' : lv === 'kind' ? '물약이 얼마 없어.' : `물약 ${pots}개 남았어. 보충하자.`)) return;
     const food = (companionPetData(p.companions.pet.key) || {}).food;
     const fl = food ? ((p.inventory || {})[food] || 0) : null;
-    if (food && fl <= 3) say('food', lv === 'hint' ? '배고파질 것 같아…' : lv === 'kind' ? `${food}이(가) 얼마 없어.` : `${food} ${fl}개 남았어. 떨어지면 나랑 더 못 친해져.`);
+    if (food && fl <= 3) say('food', lv === 'hint' ? '배고파질 것 같아…' : lv === 'kind' ? `${food}${companionJosa(food, '이', '가')} 얼마 없어.` : `${food} ${fl}개 남았어. 떨어지면 나랑 더 못 친해져.`);
     return;
   }
   if (event === 'ask') {
     const { best, next } = companionBestHunt(s);
     let text;
     // 부족 없는 곳이 없으면(막 시작한 캐릭터 등) 가장 만만한 곳을 권한다 — "어디든 버겁다"는 쓸모없는 말이다
+    const bn = best ? companionMapName(best.map) : '', nn = next ? companionMapName(next.map) : '';
     if (!best && next) text = lv === 'hint' ? '음… 저쪽이 그나마 나을 것 같은데…'
-      : lv === 'kind' ? `${next.map} 쪽이 그나마 만만할 것 같아.`
-      : `지금은 ${next.map}의 ${next.m.name}(Lv ${next.m.lv})가 제일 만만해. 그래도 ${shortText(next)}.`;
+      : lv === 'kind' ? `${nn} 쪽이 그나마 만만할 것 같아.`
+      : `지금은 ${nn}의 ${next.m.name}(Lv ${next.m.lv})${companionJosa(next.m.name, '이', '가')} 제일 만만해. 그래도 ${shortText(next)}.`;
     else if (!best) text = '음… 아직은 마을 근처가 좋겠어.';
     else if (lv === 'hint') text = '음… 저쪽이 좋을 것 같은데…';
-    else if (lv === 'kind') text = `${best.map} 쪽이 괜찮을 것 같아.`;
-    else text = `${best.map}의 ${best.m.name}(Lv ${best.m.lv})까진 문제없어.${next ? ` 다음은 ${next.map}의 ${next.m.name} — ${shortText(next)}.` : ''}`;
+    else if (lv === 'kind') text = `${bn} 쪽이 괜찮을 것 같아.`;
+    else text = `${bn}의 ${best.m.name}(Lv ${best.m.lv})까진 문제없어.${next ? ` 다음은 ${nn}의 ${next.m.name} — ${shortText(next)}.` : ''}`;
     say('ask', text, { urgent: true, everyMs: 0 });
   }
 }
@@ -79099,7 +79107,8 @@ function companionTickOnline(p, nowMs, inBattle) {
   const r = companionAdvance(p, nowMs);
   if (r.fed > 0) companionPetTalk(p, 'feed', nowMs);
   if (r.stageTo > r.stageFrom) {
-    if (typeof log === 'function') log(`💞 ${companionPetName(p)}와(과)의 친밀도: <b>${COMPANION_STAGE_NAMES[r.stageTo]}</b>`, 'level-up');
+    const pn = companionPetName(p);
+    if (typeof log === 'function') log(`💞 ${pn}${companionJosa(pn, '과', '와')}의 친밀도: <b>${COMPANION_STAGE_NAMES[r.stageTo]}</b>`, 'level-up');
     if (typeof notify === 'function') notify(`친밀도 ${COMPANION_STAGE_NAMES[r.stageTo]}`, 'gold');
   }
   if (inBattle) {
@@ -79132,7 +79141,9 @@ var companionGatherWishAt = -Infinity;  // 세이브에 남기지 않는다(접�
 function companionJosa(word, withFinal, withoutFinal) {
   const w = String(word || ''), c = w.charCodeAt(w.length - 1);
   if (!(c >= 0xAC00 && c <= 0xD7A3)) return withFinal + '(' + withoutFinal + ')';
-  return (c - 0xAC00) % 28 ? withFinal : withoutFinal;
+  const jong = (c - 0xAC00) % 28;
+  if (withFinal === '으로' && jong === 8) return withoutFinal;  // ㄹ 받침은 '로'
+  return jong ? withFinal : withoutFinal;
 }
 function companionGatherTable(mapRef) {
   const g = typeof DB !== 'undefined' && DB.gathering;
