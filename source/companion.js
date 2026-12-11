@@ -22,11 +22,60 @@ function companionNormalize(p) {
   if (!('starterOffer' in c)) c.starterOffer = null;
   if (!c.advice || typeof c.advice !== 'object') c.advice = { on: true, quietUntil: 0, lastSaid: {} };
   if (!c.advice.lastSaid || typeof c.advice.lastSaid !== 'object') c.advice.lastSaid = {};
+  companionRefundDeferredSkills(p);
   // 튜토리얼을 이미 마친 세이브: 「첫 동료」를 받을 수 있게 연다 (알 굴림은 수락할 때)
   if (p.quests && p.quests.tut_05 && p.quests.tut_05.state === 'done' && !p.quests.tut_06 && !c.pet
       && typeof TUTORIAL_QUESTS !== 'undefined' && TUTORIAL_QUESTS.tut_06) {
     p.quests.tut_06 = { state: 'available', count: 0 };
   }
+}
+
+// 호문쿨루스 차수 전까지 미룬 알케미스트 스킬(DB.skills[*].deferred)을 이미 배운 세이브: 쓴 포인트를 돌려주고 지운다.
+// 지운 뒤엔 다시 찾을 게 없으므로 여러 번 불러도 한 번만 돌려준다. 알림은 접속 중 타이머가 한 번 띄운다(refundNotice).
+function companionRefundDeferredSkills(p) {
+  const skills = typeof DB !== 'undefined' && DB.skills;
+  if (!skills || !p.skills || typeof p.skills !== 'object') return 0;
+  let points = 0;
+  const names = [];
+  Object.keys(p.skills).forEach((name) => {
+    const sk = skills[name];
+    if (!sk || !sk.deferred) return;
+    const lv = Math.max(0, Math.floor(Number(p.skills[name]) || 0));
+    points += lv;
+    if (lv > 0) names.push(name);
+    delete p.skills[name];
+    if (p.skillToggles) delete p.skillToggles[name];
+  });
+  Object.keys(p.hotbar || {}).forEach((k) => {
+    const slot = p.hotbar[k];
+    if (slot && slot.type === 'skill' && skills[slot.name] && skills[slot.name].deferred) delete p.hotbar[k];
+  });
+  if (p.statusEffects) delete p.statusEffects.homunculus;  // 껍데기 「콜 호문클루스」가 세우던 아이콘
+  if (points > 0) {
+    p.skillPoints = (Number(p.skillPoints) || 0) + points;
+    const c = p.companions;
+    c.refundNotice = { points: ((c.refundNotice && c.refundNotice.points) || 0) + points,
+      names: ((c.refundNotice && c.refundNotice.names) || []).concat(names) };
+  }
+  return points;
+}
+function companionShowRefundNotice(p) {
+  const n = p && p.companions && p.companions.refundNotice;
+  if (!n) return;
+  delete p.companions.refundNotice;
+  if (typeof log === 'function') log(`🧬 호문쿨루스 스킬(${n.names.join('·')})은 호문쿨루스가 구현될 때까지 닫아 둡니다. 쓴 스킬 포인트 <b>${n.points}점</b>을 돌려드렸습니다.`, 'system');
+  if (typeof notify === 'function') notify(`스킬 포인트 ${n.points} 환불`, 'gold');
+}
+
+// 첫 동료에게 딸려 주는 먹이 (설계자 판단 2026-12-11: 하루 5~6개 -> 이틀쯤, 그사이 먹이 구하는 곳을 익힌다)
+var COMPANION_STARTER_FOOD = 10;
+function companionGiveStarterFood(p, key) {
+  const food = (companionPetData(key) || {}).food;
+  if (!food || !(COMPANION_STARTER_FOOD > 0)) return 0;
+  if (!p.inventory) p.inventory = {};
+  p.inventory[food] = (p.inventory[food] || 0) + COMPANION_STARTER_FOOD;
+  if (typeof log === 'function') log(`🎁 ${food} ${COMPANION_STARTER_FOOD}개를 함께 받았다.`, 'loot');
+  return COMPANION_STARTER_FOOD;
 }
 
 function companionCreatePet(key, nowMs) {
@@ -146,8 +195,11 @@ function companionChooseStarter(p, key, nowMs) {
   delete c.starterRoll;
   if (p.quests && p.quests.tut_06) p.quests.tut_06.state = 'done';
   const d = companionPetData(key) || {};
-  if (typeof log === 'function') log(`🥚 알이 흔들리더니… <b>${d.name || key}</b>이(가) 껍데기를 깨고 나왔다!`, 'level-up');
+  const nm = d.name || key;
+  if (typeof log === 'function') log(`🥚 알이 흔들리더니… <b>${nm}</b>${companionJosa(nm, '이', '가')} 껍데기를 깨고 나왔다!`, 'level-up');
   companionElderSay('고르지 않은 알 둘은 내가 맡아 두지. 다음에 빨리 다시 오면 바꿔 주겠네. 다만 언제 누가 가져갈지는 모르겠군.');
+  companionElderSay(`이건 그 녀석이 좋아하는 ${d.food || '먹이'}일세. 배고파하면 알아서 먹을 걸세.`);
+  companionGiveStarterFood(p, key);
   if (typeof notify === 'function') notify(`첫 동료: ${d.name || key}`, 'gold');
   return true;
 }
@@ -168,12 +220,15 @@ function companionVisitElder(p, nowMs) {
 function companionSwapStarter(p, key, nowMs) {
   const c = p && p.companions, o = c && c.starterOffer;
   if (!o || o.swapped || nowMs > o.expiresAt || !o.eggs.includes(key) || !c.pet) return false;
+  const oldFood = (companionPetData(c.pet.key) || {}).food;
   o.eggs = o.eggs.filter((k) => k !== key).concat(c.pet.key);
   c.pet = companionCreatePet(key, nowMs);
   o.swapped = true;
   const d = companionPetData(key) || {};
   companionElderSay(`그래, ${d.name || key} 쪽이 마음에 들었나 보군. 바꿔 주겠네. 이번이 마지막일세.`);
-  if (typeof log === 'function') log(`🥚 <b>${d.name || key}</b>이(가) 새 동료가 되었다!`, 'level-up');
+  const nm = d.name || key;
+  if (typeof log === 'function') log(`🥚 <b>${nm}</b>${companionJosa(nm, '이', '가')} 새 동료가 되었다!`, 'level-up');
+  if (d.food && d.food !== oldFood) companionGiveStarterFood(p, key);  // 먹이가 같으면 앞서 받은 걸 그대로 먹는다
   return true;
 }
 
@@ -294,6 +349,10 @@ function companionJudge(s, m) {
   return { m, hr, mhr, hitShort: hr < COMPANION_HIT_MIN, fleeShort: mhr > COMPANION_MOB_HIT_MAX && heavy,
     needHit: Math.max(0, (m.flee || 0) + 15 - (s.hit || 0)), needFlee: Math.max(0, (m.hit || 0) + 20 - (s.flee || 0)) };
 }
+// 말에 넣는 지역 이름: 원작 맵 ID(moc_fild01 등)가 아니라 화면 표시 이름
+function companionMapName(ref) {
+  return typeof mapLabel === 'function' ? mapLabel(ref) : String(ref);
+}
 function companionMapMonsters(name) {
   // 옛 지명 별칭(P9)도 따르도록 getMap 우선
   const md = (typeof getMap === 'function' ? getMap(name) : (typeof DB !== 'undefined' && DB.maps && DB.maps[name])) || null;
@@ -338,7 +397,8 @@ function companionPetAdvice(p, s, event, opt) {
     else if (lv === 'kind') text = worst.hitShort ? `저 ${worst.m.name}, 잘 안 맞을 것 같아.` : `저 ${worst.m.name}한테 많이 맞을 것 같아.`;
     else {
       const b = companionBestHunt(s).best;
-      text = `${worst.m.name}한테 ${shortText(worst)}.${b ? ` 지금은 ${b.map}(으)로 가.` : ''}`;
+      const bn = b ? companionMapName(b.map) : '';
+      text = `${worst.m.name}한테 ${shortText(worst)}.${b ? ` 지금은 ${bn}${companionJosa(bn, '으로', '로')} 가.` : ''}`;
     }
     say('enter:' + opt.map, text, { urgent: true });
     return;
@@ -354,20 +414,21 @@ function companionPetAdvice(p, s, event, opt) {
     if (pots <= 3 && say('pot', lv === 'hint' ? '주머니가 가벼운 것 같아…' : lv === 'kind' ? '물약이 얼마 없어.' : `물약 ${pots}개 남았어. 보충하자.`)) return;
     const food = (companionPetData(p.companions.pet.key) || {}).food;
     const fl = food ? ((p.inventory || {})[food] || 0) : null;
-    if (food && fl <= 3) say('food', lv === 'hint' ? '배고파질 것 같아…' : lv === 'kind' ? `${food}이(가) 얼마 없어.` : `${food} ${fl}개 남았어. 떨어지면 나랑 더 못 친해져.`);
+    if (food && fl <= 3) say('food', lv === 'hint' ? '배고파질 것 같아…' : lv === 'kind' ? `${food}${companionJosa(food, '이', '가')} 얼마 없어.` : `${food} ${fl}개 남았어. 떨어지면 나랑 더 못 친해져.`);
     return;
   }
   if (event === 'ask') {
     const { best, next } = companionBestHunt(s);
     let text;
     // 부족 없는 곳이 없으면(막 시작한 캐릭터 등) 가장 만만한 곳을 권한다 — "어디든 버겁다"는 쓸모없는 말이다
+    const bn = best ? companionMapName(best.map) : '', nn = next ? companionMapName(next.map) : '';
     if (!best && next) text = lv === 'hint' ? '음… 저쪽이 그나마 나을 것 같은데…'
-      : lv === 'kind' ? `${next.map} 쪽이 그나마 만만할 것 같아.`
-      : `지금은 ${next.map}의 ${next.m.name}(Lv ${next.m.lv})가 제일 만만해. 그래도 ${shortText(next)}.`;
+      : lv === 'kind' ? `${nn} 쪽이 그나마 만만할 것 같아.`
+      : `지금은 ${nn}의 ${next.m.name}(Lv ${next.m.lv})${companionJosa(next.m.name, '이', '가')} 제일 만만해. 그래도 ${shortText(next)}.`;
     else if (!best) text = '음… 아직은 마을 근처가 좋겠어.';
     else if (lv === 'hint') text = '음… 저쪽이 좋을 것 같은데…';
-    else if (lv === 'kind') text = `${best.map} 쪽이 괜찮을 것 같아.`;
-    else text = `${best.map}의 ${best.m.name}(Lv ${best.m.lv})까진 문제없어.${next ? ` 다음은 ${next.map}의 ${next.m.name} — ${shortText(next)}.` : ''}`;
+    else if (lv === 'kind') text = `${bn} 쪽이 괜찮을 것 같아.`;
+    else text = `${bn}의 ${best.m.name}(Lv ${best.m.lv})까진 문제없어.${next ? ` 다음은 ${nn}의 ${next.m.name} — ${shortText(next)}.` : ''}`;
     say('ask', text, { urgent: true, everyMs: 0 });
   }
 }
@@ -408,7 +469,8 @@ function companionTickOnline(p, nowMs, inBattle) {
   const r = companionAdvance(p, nowMs);
   if (r.fed > 0) companionPetTalk(p, 'feed', nowMs);
   if (r.stageTo > r.stageFrom) {
-    if (typeof log === 'function') log(`💞 ${companionPetName(p)}와(과)의 친밀도: <b>${COMPANION_STAGE_NAMES[r.stageTo]}</b>`, 'level-up');
+    const pn = companionPetName(p);
+    if (typeof log === 'function') log(`💞 ${pn}${companionJosa(pn, '과', '와')}의 친밀도: <b>${COMPANION_STAGE_NAMES[r.stageTo]}</b>`, 'level-up');
     if (typeof notify === 'function') notify(`친밀도 ${COMPANION_STAGE_NAMES[r.stageTo]}`, 'gold');
   }
   if (inBattle) {
@@ -441,7 +503,9 @@ var companionGatherWishAt = -Infinity;  // 세이브에 남기지 않는다(접�
 function companionJosa(word, withFinal, withoutFinal) {
   const w = String(word || ''), c = w.charCodeAt(w.length - 1);
   if (!(c >= 0xAC00 && c <= 0xD7A3)) return withFinal + '(' + withoutFinal + ')';
-  return (c - 0xAC00) % 28 ? withFinal : withoutFinal;
+  const jong = (c - 0xAC00) % 28;
+  if (withFinal === '으로' && jong === 8) return withoutFinal;  // ㄹ 받침은 '로'
+  return jong ? withFinal : withoutFinal;
 }
 function companionGatherTable(mapRef) {
   const g = typeof DB !== 'undefined' && DB.gathering;
@@ -568,6 +632,7 @@ if (typeof setInterval === 'function' && typeof window !== 'undefined') {
     if (typeof G === 'undefined' || !G.player || companionIsReplay()) { companionSyncButton(); return; }
     const p = G.player, now = Date.now();
     companionSyncButton();
+    companionShowRefundNotice(p);
     if (!p.companions || !p.companions.pet) return;
     if (greetedFor !== p) { greetedFor = p; companionPetTalk(p, 'connect', now, { urgent: true }); }
     if (now - lastMinute < 60000) return;

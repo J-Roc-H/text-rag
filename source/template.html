@@ -3076,16 +3076,16 @@ const DB_SKILLS = {
   p.statusEffects.cpWeapon={turns:slv*50};
   return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴 방지!`, type:'level-up'};
 }}
-,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스 시스템 해금.", effect:null }
-,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:1, spCost:10, cooldown:3000, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 잠재운다. HP 80% 이상일 때 사용 가능.", effect(p,s,t,slv){
+,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", deferred:"homunculus", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스 시스템 해금.", effect:null }
+,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:10, cooldown:3000, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 잠재운다. HP 80% 이상일 때 사용 가능.", effect(p,s,t,slv){
   return {msg:`😴 <b>[안식]</b> 호문쿨루스를 잠재웠습니다.`, type:'system'};
 }}
-,"콜 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:1, spCost:10, cooldown:5000, req:{"안식":1}, emoji:"🤖", desc:"호문쿨루스를 소환 또는 창조 (Embryo 필요).", effect(p,s,t,slv){
+,"콜 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:10, cooldown:5000, req:{"안식":1}, emoji:"🤖", desc:"호문쿨루스를 소환 또는 창조 (Embryo 필요).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.homunculus={turns:999, atk:Math.floor(s.int*0.5)};
   return {msg:`🤖 <b>[콜 호문클루스]</b> 호문쿨루스 소환!`, type:'level-up'};
 }}
-,"리저렉션 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>20, cooldown:10000, req:{"콜 호문클루스":1}, emoji:"💫", desc:"전투불능 호문쿨루스 부활. HP 20~100% 회복.", effect(p,s,t,slv){
+,"리저렉션 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:5, spCost:(l)=>20, cooldown:10000, req:{"콜 호문클루스":1}, emoji:"💫", desc:"전투불능 호문쿨루스 부활. HP 20~100% 회복.", effect(p,s,t,slv){
   if(p.statusEffects&&p.statusEffects.homunculus){
     return {msg:`💫 <b>[리저렉션 호문클루스 Lv.${slv}]</b> 호문쿨루스 부활! HP ${slv*20}%!`, type:'heal'};
   }
@@ -9812,6 +9812,7 @@ function upgradeSkill(name){
   let p = G.player; let sk = DB.skills[name]; let mySkills = p.skills || {};
   if ((p.skillPoints||0) <= 0) { log('⚠ 스킬 포인트 부족', 'error'); return; }
   if ((mySkills[name]||0) >= sk.maxLv) return;
+  if (sk.deferred) return; // 미구현 차수로 미룬 스킬(호문쿨루스 등) — 포인트를 받지 않는다
 
   // 선행 조건 체크 로직
   if (sk.req) {
@@ -9953,6 +9954,7 @@ function showSkillModal(){
     const sk = DB.skills[sn];
     if(!sk.job) return false;
     if(sk.type === 'hidden') return false;
+    if(sk.deferred) return false; // 미구현 차수로 미룬 스킬은 목록에 없다
     return tabJobSet.has(sk.job);
 	});
 window.setSkillToggle = function(skillName, val){
@@ -11369,6 +11371,7 @@ function editorMaxSkills(){
     let sk = DB.skills[sname];
     if (!sk) return;
     if (sk.type === 'hidden') return;
+    if (sk.deferred) return; // 미구현 차수로 미룬 스킬
     if (!chain.has(sk.job)) return; // 현재 직업 계보 소속 스킬만
     let cur = p.skills[sname] ?? -1;
     if (cur < sk.maxLv) {
