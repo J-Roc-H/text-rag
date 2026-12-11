@@ -29,8 +29,8 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // 131 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
 // + 알베르타 침몰선 2·거북섬 5 + 소그라트 사막 필드 11·개미 지옥 2·피라미드 6·스핑크스 5
 // + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8
-// + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12)
-assert.strictEqual(pilotIds.length, 165);
+// + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10)
+assert.strictEqual(pilotIds.length, 175);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -148,10 +148,16 @@ assert.strictEqual(api.mapKey('움발라 필드'), 'um_fild04');
 // 유노 필드: 알데바란 ↔ 01, 유노 ↔ 04, 03 ↔ 마그마 던전, 02·06·09 ↔ 휘겔 필드, 04·05·07·11 ↔ 아인브로크 필드.
 // 옛 지름길 유노 ↔ 휘겔 필드·아인브로크 필드는 원작 다리 지역끼리라 없음, 주피로스 동굴은 대응 지역이 없어 잇지 않음
 for (const [a, b] of [['알데바란', 'yuno_fild01'], ['유노', 'yuno_fild04'], ['yuno_fild03', '마그마 던전'], ['yuno_fild02', '휘겔 필드'],
-  ['yuno_fild04', '아인브로크 필드'], ['yuno_fild09', 'yuno_fild10'], ['yuno_fild11', 'yuno_fild12']]) {
+  ['yuno_fild04', 'ein_fild02'], ['yuno_fild05', 'ein_fild01'], ['yuno_fild09', 'yuno_fild10'], ['yuno_fild11', 'yuno_fild12']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
-for (const t of ['휘겔 필드', '아인브로크 필드']) assert(!linked('유노', t) && !linked(t, '유노'), `옛 지름길 유노 <-> ${t} 없음`);
+assert(!linked('유노', '휘겔 필드') && !linked('휘겔 필드', '유노'), '옛 지름길 유노 <-> 휘겔 필드 없음');
+// 아인브로크 필드: 마을 ↔ 04·08, 아인베흐(아인브로크로 접음) ↔ 09, 03·08 ↔ 리히타르젠 필드
+for (const [a, b] of [['아인브로크', 'ein_fild04'], ['아인브로크', 'ein_fild08'], ['아인브로크', 'ein_fild09'], ['ein_fild03', '리히타르젠 필드'],
+  ['ein_fild08', '리히타르젠 필드'], ['ein_fild06', 'yuno_fild07'], ['ein_fild07', 'yuno_fild11'], ['ein_fild07', 'ein_fild10']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+assert.strictEqual(api.mapKey('아인브로크 필드'), 'ein_fild08');
 assert(!api.mapConnections('yuno_fild07').some((k) => /jupe/.test(k)), '주피로스 동굴 워프 없음');
 assert(linked('유노', '기계인형 던전(킬 하이르)'), '미변환 이웃(킬 하이르)은 그대로');
 for (const [old, id] of [['슈발츠발드 국경', 'yuno_fild01'], ['유노 필드', 'yuno_fild04']]) assert.strictEqual(api.mapKey(old), id, old);
@@ -163,7 +169,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
-  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', '마그마 던전', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', '마그마 던전', 'ein_fild01', 'ein_fild10', '리히타르젠', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────
