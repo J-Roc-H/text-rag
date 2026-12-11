@@ -1,5 +1,5 @@
 {
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun) + npc/**/warps — 사실값만 추출",
  "maps": {
   "anthell01": {
    "group": "개미 지옥",
@@ -930,6 +930,474 @@
    "mvp": null,
    "warps": [
     "iz_dun03"
+   ]
+  },
+  "mjo_dun01": {
+   "group": "폐광 던전",
+   "displayName": "폐광 던전 1층",
+   "spawns": [
+    [
+     16,
+     60
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     30,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjo_dun02",
+    "mjolnir_02"
+   ]
+  },
+  "mjo_dun02": {
+   "group": "폐광 던전",
+   "displayName": "폐광 던전 2층",
+   "spawns": [
+    [
+     30,
+     60
+    ],
+    [
+     484,
+     35
+    ],
+    [
+     133,
+     20
+    ],
+    [
+     62,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjo_dun01",
+    "mjo_dun03"
+   ]
+  },
+  "mjo_dun03": {
+   "group": "폐광 던전",
+   "displayName": "폐광 던전 3층",
+   "spawns": [
+    [
+     62,
+     70
+    ],
+    [
+     408,
+     35
+    ],
+    [
+     30,
+     5
+    ],
+    [
+     484,
+     5
+    ],
+    [
+     147,
+     3
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjo_dun02"
+   ]
+  },
+  "mjolnir_01": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 01",
+   "spawns": [
+    [
+     491,
+     70
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     492,
+     20
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     113,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild04",
+    "mjolnir_02"
+   ]
+  },
+  "mjolnir_02": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 02",
+   "spawns": [
+    [
+     98,
+     50
+    ],
+    [
+     38,
+     30
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjo_dun01",
+    "mjolnir_01",
+    "mjolnir_03",
+    "mjolnir_06"
+   ]
+  },
+  "mjolnir_03": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 03",
+   "spawns": [
+    [
+     99,
+     70
+    ],
+    [
+     39,
+     30
+    ],
+    [
+     46,
+     20
+    ],
+    [
+     18,
+     10
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     40,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_02",
+    "mjolnir_04",
+    "mjolnir_07"
+   ]
+  },
+  "mjolnir_04": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 04",
+   "spawns": [
+    [
+     38,
+     70
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     39,
+     20
+    ],
+    [
+     467,
+     20
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "mvp": 434,
+   "warps": [
+    "mjolnir_03",
+    "mjolnir_05",
+    "mjolnir_08"
+   ]
+  },
+  "mjolnir_05": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 05",
+   "spawns": [
+    [
+     467,
+     70
+    ],
+    [
+     39,
+     40
+    ],
+    [
+     40,
+     20
+    ],
+    [
+     46,
+     20
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_04",
+    "mjolnir_10",
+    "mjolnir_12"
+   ]
+  },
+  "mjolnir_06": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 06",
+   "spawns": [
+    [
+     113,
+     70
+    ],
+    [
+     37,
+     30
+    ],
+    [
+     492,
+     20
+    ],
+    [
+     491,
+     20
+    ],
+    [
+     20,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild00",
+    "gef_fild04",
+    "mjolnir_02",
+    "mjolnir_07"
+   ]
+  },
+  "mjolnir_07": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 07",
+   "spawns": [
+    [
+     26,
+     60
+    ],
+    [
+     509,
+     30
+    ],
+    [
+     491,
+     20
+    ],
+    [
+     492,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     38,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_03",
+    "mjolnir_06",
+    "mjolnir_08",
+    "prt_fild00"
+   ]
+  },
+  "mjolnir_08": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 08",
+   "spawns": [
+    [
+     39,
+     60
+    ],
+    [
+     467,
+     30
+    ],
+    [
+     46,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     1,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_04",
+    "mjolnir_07",
+    "mjolnir_09",
+    "mjolnir_10"
+   ]
+  },
+  "mjolnir_09": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 09",
+   "spawns": [
+    [
+     492,
+     70
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     113,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     491,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_08",
+    "prt_fild00",
+    "prt_fild01",
+    "prt_fild05"
+   ]
+  },
+  "mjolnir_10": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 10",
+   "spawns": [
+    [
+     46,
+     60
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     39,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     98,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_05",
+    "mjolnir_08",
+    "mjolnir_11",
+    "prt_fild01"
+   ]
+  },
+  "mjolnir_11": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 11",
+   "spawns": [
+    [
+     40,
+     60
+    ],
+    [
+     15,
+     50
+    ],
+    [
+     108,
+     30
+    ],
+    [
+     467,
+     10
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "mjolnir_10",
+    "prt_fild02"
+   ]
+  },
+  "mjolnir_12": {
+   "group": "묘르닐 산맥 필드",
+   "displayName": "묘르닐 산맥 12",
+   "spawns": [
+    [
+     111,
+     50
+    ],
+    [
+     478,
+     20
+    ],
+    [
+     109,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "aldebaran",
+    "mjolnir_05",
+    "prt_maze01"
    ]
   },
   "moc_fild01": {
@@ -3011,21 +3479,15 @@
  "bridges": {
   "alb2trea": "알베르타",
   "alberta": "알베르타",
+  "aldebaran": "알데바란",
   "cmd_fild08": "코모도 필드",
   "cmd_fild09": "코모도 필드",
   "gef_tower": "게펜",
   "geffen": "게펜",
-  "mjolnir_06": "묘르닐 산맥",
-  "mjolnir_01": "묘르닐 산맥",
   "glast_01": "글래스트 헤임 입구",
   "moc_fild19": "모로크",
   "izlu2dun": "이즈루드",
   "izlude": "이즈루드",
-  "mjolnir_07": "묘르닐 산맥",
-  "mjolnir_09": "묘르닐 산맥",
-  "mjolnir_10": "묘르닐 산맥",
-  "mjolnir_11": "묘르닐 산맥",
-  "mjolnir_12": "묘르닐 산맥",
   "morocc": "모로크",
   "moc_ruins": "모로크",
   "pay_arche": "페이욘",
@@ -3320,6 +3782,136 @@
   "orcsdun01 White Plant(1082)x3",
   "orcsdun02 Black Mushroom(1084)x5",
   "orcsdun02 White Plant(1082)x2",
-  "orcsdun02 White Plant(1082)x3"
+  "orcsdun02 White Plant(1082)x3",
+  "mjolnir_01 Shining Plant(1083)x1",
+  "mjolnir_01 Shining Plant(1083)x1",
+  "mjolnir_01 Green Plant(1080)x5",
+  "mjolnir_01 Green Plant(1080)x5",
+  "mjolnir_01 Blue Plant(1079)x5",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Blue Plant(1079)x1",
+  "mjolnir_02 Red Plant(1078)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Red Plant(1078)x1",
+  "mjolnir_02 Blue Plant(1079)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Red Plant(1078)x1",
+  "mjolnir_02 Blue Plant(1079)x1",
+  "mjolnir_02 Red Plant(1078)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Red Plant(1078)x1",
+  "mjolnir_02 Blue Plant(1079)x1",
+  "mjolnir_02 Red Plant(1078)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Green Plant(1080)x1",
+  "mjolnir_02 Blue Plant(1079)x2",
+  "mjolnir_03 Shining Plant(1083)x1",
+  "mjolnir_03 Shining Plant(1083)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_03 Green Plant(1080)x1",
+  "mjolnir_04 Shining Plant(1083)x3",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_04 Green Plant(1080)x1",
+  "mjolnir_05 Blue Plant(1079)x3",
+  "mjolnir_05 Shining Plant(1083)x1",
+  "mjolnir_05 Blue Plant(1079)x3",
+  "mjolnir_05 Blue Plant(1079)x3",
+  "mjolnir_05 Red Plant(1078)x10",
+  "mjolnir_06 Blue Plant(1079)x1",
+  "mjolnir_06 Blue Plant(1079)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_06 Red Mushroom(1085)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Red Mushroom(1085)x1",
+  "mjolnir_07 Red Mushroom(1085)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Green Plant(1080)x1",
+  "mjolnir_07 Blue Plant(1079)x2",
+  "mjolnir_08 Blue Plant(1079)x2",
+  "mjolnir_08 Green Plant(1080)x1",
+  "mjolnir_08 Green Plant(1080)x1",
+  "mjolnir_08 Green Plant(1080)x1",
+  "mjolnir_08 Green Plant(1080)x1",
+  "mjolnir_08 Green Plant(1080)x1",
+  "mjolnir_08 Green Plant(1080)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_09 Red Mushroom(1085)x1",
+  "mjolnir_10 Shining Plant(1083)x1",
+  "mjolnir_10 Green Plant(1080)x10",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Blue Plant(1079)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Blue Plant(1079)x1",
+  "mjolnir_11 Green Plant(1080)x1",
+  "mjolnir_11 Green Plant(1080)x1"
  ]
 }

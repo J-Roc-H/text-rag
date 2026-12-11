@@ -29,11 +29,13 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                "npc/pre-re/mobs/fields/morocc.txt", "npc/pre-re/mobs/dungeons/anthell.txt",
                "npc/pre-re/mobs/dungeons/moc_pryd.txt", "npc/pre-re/mobs/dungeons/in_sphinx.txt",
                # 게펜 권역 확대 (2026-12-11)
-               "npc/pre-re/mobs/fields/geffen.txt", "npc/pre-re/mobs/dungeons/gef_dun.txt", "npc/pre-re/mobs/dungeons/orcsdun.txt"]
+               "npc/pre-re/mobs/fields/geffen.txt", "npc/pre-re/mobs/dungeons/gef_dun.txt", "npc/pre-re/mobs/dungeons/orcsdun.txt",
+               # 묘르닐 권역 확대 (2026-12-11)
+               "npc/pre-re/mobs/fields/mjolnir.txt", "npc/pre-re/mobs/dungeons/mjo_dun.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
-                   r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d)$")
+                   r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d)$")
 
 
 def group_of(map_id):
@@ -71,6 +73,11 @@ def group_of(map_id):
         return "게펜 지하 던전", f"게펜 지하 던전 {int(map_id[-2:]) + 1}층"
     if map_id.startswith("orcsdun"):
         return "오크 던전", f"오크 던전 {int(map_id[-2:])}층"
+    # 묘르닐 권역: 옛 TextRag 이름(묘르닐 산맥·폐광 던전 n층)을 묶음으로, 번호는 원작 맵 번호 기계식
+    if map_id.startswith("mjolnir_"):
+        return "묘르닐 산맥 필드", f"묘르닐 산맥 {map_id[-2:]}"
+    if map_id.startswith("mjo_dun"):
+        return "폐광 던전", f"폐광 던전 {int(map_id[-2:])}층"
     raise ValueError(map_id)
 
 
@@ -86,7 +93,7 @@ BRIDGE_RULES = [
     (r"^geffen$", "게펜"),
     (r"^gef_tower$", "게펜"),         # 게펜 탑(마을 안 건물) — 게펜 지하 던전 입구를 게펜에 바로 잇는다
     (r"^glast_01$", "글래스트 헤임 입구"),
-    (r"^mjolnir_\d\d$", "묘르닐 산맥"),
+    (r"^aldebaran$", "알데바란"),
     (r"^morocc$", "모로크"),
     (r"^moc_ruins$", "모로크"),       # 모로크 폐허(몬스터 없음, 마을 바로 옆) — 피라미드 입구
     (r"^moc_fild19$", "모로크"),      # 몬스터 없는 마을 앞 사막 — 스핑크스 입구
@@ -246,7 +253,7 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,

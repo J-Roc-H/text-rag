@@ -52,6 +52,7 @@ def side(vec):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows 콘솔(cp949)에서 경고 기호 출력 오류 방지
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", required=True, help="배치할 원작 맵 번호 정규식")
     ap.add_argument("--ignore-layout", action="store_true")

@@ -1297,7 +1297,9 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 게펜 권역 확대(2026-12-11): 게펜 필드=게펜 동문 밖 프론테라 길(gef_fild00), 오크 마을=오크 로드 서식지(gef_fild10),
   // 게펜 지하 던전 최하층=도플갱어 층(gef_dun02). gef_dun03(원작 이벤트 맵)은 변환하지 않는다
   "게펜 필드":"gef_fild00", "오크 마을":"gef_fild10", "오크 던전 1층":"orcsdun01",
-  "게펜 지하 던전 1층":"gef_dun00", "게펜 지하 던전 최하층":"gef_dun02"
+  "게펜 지하 던전 1층":"gef_dun00", "게펜 지하 던전 최하층":"gef_dun02",
+  // 묘르닐 권역 확대(2026-12-11): 묘르닐 산맥=옛 지역의 MVP 미스트레스 서식지(mjolnir_04), 폐광 던전 1층=mjo_dun01
+  "묘르닐 산맥":"mjolnir_04", "폐광 던전 1층":"mjo_dun01"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
   "글래스트 헤임 기사단":"gl_knight", "글래스트 헤임 지하수로":"gl_sewer",
@@ -1432,13 +1434,15 @@ function installPilotMaps(){
     else if(spec.bridges&&spec.bridges[t] && DB.maps[spec.bridges[t]]){ link(id,spec.bridges[t]); link(spec.bridges[t],id); }
   }));
   // 기존 지역이 옛 지명으로 걸던 연결: 원작 다리가 있는 지역은 원작 워프만 남기고, 다리가 없는 지역(예: 페이욘 숲 북부)은
-  // 대표 맵으로 돌려 잇는다 — 어떤 지역도 끊기지 않게 하는 임시 조치
+  // 대표 맵으로 돌려 잇는다 — 어떤 지역도 끊기지 않게 하는 임시 조치.
+  // 원작 다리가 있는 지역끼리 옛 지름길로 바로 이어져 있던 것(게펜↔글래스트 헤임 입구, 페이욘→알베르타)도 지운다 —
+  // 두 쪽 모두 원작 맵으로 이어지므로 원작 경로(게펜 필드 06, 페이욘 필드 03)로만 다닌다
   Object.entries(DB.maps).forEach(([k,map])=>{
     if(!map || spec.maps[k] || !Array.isArray(map.connected)) return;
     let next=[];
     map.connected.forEach(c=>{
       let to=PILOT_LEGACY_MAP[c];
-      if(!to){ next.push(c); return; }
+      if(!to){ if(!(bridgeTargets.has(k) && bridgeTargets.has(c))) next.push(c); return; }
       if(!bridgeTargets.has(k)){ next.push(to); link(to,k); }
     });
     map.connected=[...new Set(next)];
