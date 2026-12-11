@@ -159,23 +159,10 @@
   }
   function isDungeonMap(name){
     const m=mapData(name);
-    // `kind:group` is retained solely for legacy-save migration and unlock state.
-    // It is never a playable or visible world-map node.
-    return !!(m && m.type==='던전' && m.kind!=='group');
-  }
-  function groupRecord(groupId){
-    if(!groupId) return null;
-    return allNames().find(name=>{
-      const m=mapData(name);
-      return m && m.kind==='group' && m.groupId===groupId;
-    }) || null;
+    return !!(m && m.type==='던전');
   }
   function dungeonAnchor(name){
-    const m=mapData(name);
-    // Split floors inherit the original entrance area's anchor through their
-    // legacy group. This is layout-only; it never invents a movement edge.
-    const group=groupRecord(m && m.groupId);
-    return group ? nearestBase(group) : nearestBase(name);
+    return nearestBase(name);
   }
   function dungeonPosition(base, occupied){
     // 입구끼리는 겹치지 않되, 전역 지도 바깥으로 흩어지지 않게 배치한다.
@@ -231,26 +218,14 @@
 
   function isNonDungeonRegion(name){
     const m=mapData(name);
-    return !!(m && m.kind!=='group' && m.type!=='던전');
+    return !!(m && m.type!=='던전');
   }
 
   // 개요 지도에는 실제로 마을/필드에서 닿는 던전 입구만 놓는다. 2·3층처럼
   // 내부에서만 이어지는 맵은 아래 detailDungeonMaps()에서 원작 층별 목록으로 보여 준다.
   function isDungeonEntrance(name){
-    const m=mapData(name);
     if(!isDungeonMap(name)) return false;
-    if(m.kind==='map' && m.groupId) return false;
     return undirectedNeighbors(name).some(isNonDungeonRegion);
-  }
-
-  function groupEntryMap(groupName){
-    const group=mapData(groupName);
-    if(!group || group.kind!=='group') return null;
-    const linked=mapConnections(groupName).map(canonicalMapName).find(isDungeonEntrance);
-    // When the historic group had only an exterior connection, show its first
-    // *physical* map as the representative.  This is visual grouping only;
-    // it does not invent a movement edge.
-    return linked || (group.members||[]).find(mapData) || null;
   }
 
   function overviewDungeonEntries(){
@@ -260,17 +235,22 @@
       const key=canonicalMapName(name);
       entries.set(key,key);
     });
-    allNames().forEach(groupName=>{
-      const group=mapData(groupName);
-      if(!group || group.kind!=='group') return;
-      const entry=groupEntryMap(groupName);
-      if(entry) entries.set(canonicalMapName(entry),canonicalMapName(entry));
+    // 한 던전의 여러 층이 같은 마을에서 바로 이어지면(게페니아: 게펜 분수 → 1~4층 무작위) 입구 노드는 첫 층 하나만 —
+    // 나머지 층은 그 입구를 고르면 펼쳐지는 층 목록에 있다(2026-12-12). 필드에서 들어가는 입구(개미 지옥 1·2층 등)는 그대로
+    const seen=new Map();
+    Array.from(entries.keys()).sort().forEach(key=>{
+      const m=mapData(key);
+      if(!m || !m.groupLabel) return;
+      const outsideMaps=undirectedNeighbors(key).filter(isNonDungeonRegion);
+      if(!outsideMaps.every(n=>(mapData(n)||{}).safe)) return;
+      const outside=outsideMaps.map(canonicalMapName).sort().join('|');
+      const sig=m.groupLabel+'>'+outside;
+      if(seen.has(sig)) entries.delete(key); else seen.set(sig,key);
     });
     return Array.from(entries.values()).sort((a,b)=>displayNameFor(a).localeCompare(displayNameFor(b),'ko'));
   }
 
-  // A selected entry unfolds only its own original maps.  Legacy group records
-  // are traversal containers, never list rows or world-map nodes.
+  // A selected entry unfolds only its own original maps.
   function detailDungeonMaps(name){
     const result=[], queued=[canonicalMapName(name)], seen=new Set();
     while(queued.length){
@@ -279,25 +259,18 @@
       seen.add(current);
       const m=mapData(current);
       if(!m) continue;
-      if(m.kind==='group'){
-        (m.members||[]).forEach(member=>queued.push(member));
-        continue;
-      }
       if(m.type!=='던전') continue;
       result.push(current);
-      const group=groupRecord(m.groupId);
-      if(group){
-        const groupData=mapData(group);
-        (groupData.members||[]).forEach(member=>queued.push(member));
-      }
       mapConnections(current).forEach(next=>{
         const target=mapData(next);
-        if(target && (target.kind==='group' || target.type==='던전')) queued.push(next);
+        if(target && target.type==='던전') queued.push(next);
       });
     }
     return result;
   }
 
+  // 자동 배치한 던전 입구 기록(기준 지역·기준점·놓인 자리) — tools/world_map_audit.js가 밀림을 검사한다(2026-12-12)
+  let entranceLog=[];
   function visibleLayout(){
     const result={};
     Object.keys(WM_LAYOUT).forEach(n=>{
@@ -305,20 +278,21 @@
     });
     const clusters={};
     // Preserve every independent dungeon entrance (e.g. Payon Cave and Toy
-    // Factory) in the overview.  A discarded compression label never enters
-    // this collection because groupEntryMap() returns a real physical map.
+    // Factory) in the overview.
     overviewDungeonEntries().filter(n=>!result[n]).forEach(n=>{
       const anchor=dungeonAnchor(n);
       (clusters[anchor]||(clusters[anchor]=[])).push(n);
     });
 
     const occupied=Object.values(result).map(point=>point.slice());
+    entranceLog=[];
     Object.keys(clusters).sort((a,b)=>a.localeCompare(b,'ko')).forEach(anchor=>{
       const base=result[anchor] || WM_LAYOUT[anchor] || [650,385];
       clusters[anchor].forEach(name=>{
         const point=dungeonPosition(base,occupied);
         result[name]=point;
         occupied.push(point);
+        entranceLog.push({name, anchor, base:base.slice(), point:point.slice()});
       });
     });
     return result;
@@ -624,6 +598,7 @@
     const q=document.getElementById('wm-quick'); if(q) q.innerHTML=quickHtml(name);
   };
 
+  window.worldMapEntranceAudit=function(){ visibleLayout(); return entranceLog.map(e=>Object.assign({},e)); };
   window.worldMapToggleEntrances=function(){
     WM_STATE.showDungeonEntrances=!WM_STATE.showDungeonEntrances;
     renderMapModal();

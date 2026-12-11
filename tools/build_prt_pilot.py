@@ -54,12 +54,14 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 라헬 권역 확대 (2026-12-11) — 라헬 마을·신전(ra_temple·ra_temin)·베인스 필드는 기존 TextRag 지역으로 다리
                "npc/pre-re/mobs/fields/rachel.txt", "npc/pre-re/mobs/dungeons/ice_dun.txt",
                "npc/pre-re/mobs/dungeons/ra_san.txt", "npc/pre-re/mobs/fields/veins.txt",
-               "npc/pre-re/mobs/dungeons/thor_v.txt"]
+               "npc/pre-re/mobs/dungeons/thor_v.txt",
+               # 게페니아 확대 (2026-12-12) — 마지막 옛 압축 묶음. 입구는 게펜 분수(the_sign_quest.txt)
+               "npc/pre-re/mobs/dungeons/gefenia.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
-                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d)$")
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d)$")
 
 
 def group_of(map_id):
@@ -166,6 +168,8 @@ def group_of(map_id):
         return "베인스 필드", f"베인스 필드 {map_id[-2:]}"
     if map_id.startswith("thor_v"):
         return "토르 화산", f"토르 화산 {int(map_id[-2:])}층"
+    if map_id.startswith("gefenia"):
+        return "게페니아", f"게페니아 {int(map_id[-2:])}층"
     raise ValueError(map_id)
 
 
@@ -224,7 +228,11 @@ MVP_POOLS = {"lhz_dun03": ["1646", "1647", "1648", "1649", "1650", "1651"]}
 
 # 오딘 신전은 휘겔 뱃사공(800z) 스크립트로만 오간다(npc/quests/quests_hugel.txt)
 # 아루나펠츠 신전 성역은 신전 안 스크립트로만 들어간다(npc/quests/quests_rachel.txt)
-QUEST_WARP_FILES = ["npc/quests/thana_quest.txt", "npc/quests/quests_hugel.txt", "npc/quests/quests_rachel.txt"]
+# 게페니아는 게펜 분수의 「Geffenia Warp」가 1~4층 중 무작위 한 층으로 보낸다(npc/quests/the_sign_quest.txt) — 4층 모두 입구.
+# 이 파일은 다른 워프(발키리 워프 등 퀘스트 맵)가 많아 게펜에서 나가는 워프만 쓴다(QUEST_WARP_SRC)
+QUEST_WARP_FILES = ["npc/quests/thana_quest.txt", "npc/quests/quests_hugel.txt", "npc/quests/quests_rachel.txt",
+                    "npc/quests/the_sign_quest.txt"]
+QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"}}
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
 SCRIPT_HEAD = re.compile(r"^([a-z0-9_]+),\d+,\d+,\d+\tscript\t")
 WARP_CMD = re.compile(r'warp\s+"([a-z0-9_]+)"')
@@ -350,6 +358,8 @@ def main():
             w = WARP_CMD.search(line) if src else None
             if w:
                 pair = (src, w.group(1))
+            if pair and f in QUEST_WARP_SRC and pair[0] not in QUEST_WARP_SRC[f]:
+                continue
             if pair and pair[0] != pair[1] and not (EXCLUDE & set(pair)) and \
                     (PILOT.match(pair[0]) or PILOT.match(pair[1]) or PASSTHROUGH & set(pair)):
                 edges.add(pair)
@@ -428,7 +438,7 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
