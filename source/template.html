@@ -8380,6 +8380,7 @@ function performRebirth(){
 
   p.rebirth = true;                                   // 1회 한정 — 카운터 아님
   p.prevJobCode = BASE2ND_TO_1ST[myCode] || 'JOB_SWD'; // 하이 1차 결정에 쓰인다
+  p.prev2ndJobCode = myCode || null;                   // 전승 2차 결정에 쓰인다(원작 ADVJOB)
   p.baseLv = 1; p.jobLv = 1; p.baseExp = 0; p.jobExp = 0;
   p.job = DB.jobCode['JOB_HNOV'];
   p.skillPoints = 0;
@@ -14779,138 +14780,64 @@ const JOB_QUESTS = {
   // 기사 → 로드나이트 (전승 후)
   // ────────────────────────────────────────────
   "job3_lordknight": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 기사·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "로드나이트의 각성",
     targetJob: "로드나이트",
     reqJob: "기사",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "기사단장 허먼",
+    npc: "발할라의 로드나이트",
     steps: [
       {
-        id: "intro",
-        type: "dialog",
-        npc: "기사단장 허먼",
-        dialog: [
-          { speaker:"기사단장 허먼", text:"...전승을 거쳐 돌아왔군. 그 눈빛이 예전과 다르다. 한 번의 죽음과 재생을 경험한 자만이 가질 수 있는 눈이야." },
-          { speaker:"기사단장 허먼", text:"로드나이트. 왕국 최강의 기사 칭호다. 그에 걸맞은 시험을 치르게 될 것이다. 각오가 되었는가?" },
-          { speaker:"player",
-            choices:[
-              { label:"각오는 되어 있습니다.", next:"accept" },
-              { label:"조금 더 준비하겠습니다.", next:"reject" }
-            ]
-          }
+        id:"intro", type:"dialog", npc:"발할라의 로드나이트",
+        dialog:[
+          { speaker:"발할라의 로드나이트", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 기사의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 로드나이트", text:"로드나이트로 나아가겠는가?" },
+          { speaker:"player", choices:[
+            { label:"로드나이트로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
+          ]}
         ],
-        dialog_reject: [{ speaker:"기사단장 허먼", text:"서두를 필요는 없다. 준비가 되면 다시 오게." }]
+        dialog_reject:[{ speaker:"발할라의 로드나이트", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
-        id: "kill_hard",
-        type: "kill",
-        target: "레이드릭",
-        count: 5,
-        desc: "레이드릭 5마리 처치",
-        dialog_start: [
-          { speaker:"기사단장 허먼", text:"글래스트 헤임의 레이드릭 5마리를 처치하라. 단순한 힘이 아니라, 전승을 거쳐 얻은 진정한 강함을 보여주게." }
-        ],
-        dialog_progress: "레이드릭을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete: [
-          { speaker:"기사단장 허먼", text:"레이드릭의 강함을 이기다니... 역시 전승을 거친 자는 다르군. 마지막 시험이다." }
-        ]
-      },
-      {
-        id: "quiz",
-        type: "quiz",
-        desc: "로드나이트의 각오",
-        dialog: [
-          { speaker:"기사단장 허먼", text:"최후의 시험이다. 전승을 거쳐 더 강해진 그대에게 묻겠다. 로드나이트가 일반 기사와 다른 점은 무엇인가?",
-            choices:[
-              { label:"더 강한 공격 능력",                    next:"wrong" },
-              { label:"죽음을 경험하고 재생한 불굴의 의지",      next:"correct" },
-              { label:"더 화려한 갑옷",                       next:"wrong" },
-              { label:"더 많은 스킬",                         next:"wrong" }
-            ]
-          }
-        ],
-        dialog_correct: [{ speaker:"기사단장 허먼", text:"그렇다. 로드나이트는 한 번의 죽음을 딛고 일어선 자다. 그 경험이 그대를 왕국 최강으로 만든다. 이제 그대는 로드나이트다!" }],
-        dialog_wrong:   [{ speaker:"기사단장 허먼", text:"전승의 의미를 다시 생각해보게.", retry: true }]
-      },
-      {
-        id: "complete",
-        type: "reward",
-        dialog: [
-          { speaker:"기사단장 허먼", text:"로드나이트여, 이제 그대는 왕국의 창이자 방패다. 그 힘으로 룬 미드가츠를 지켜라." }
-        ]
+        id:"complete", type:"reward",
+        dialog:[{ speaker:"발할라의 로드나이트", text:"축하한다, 로드나이트여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward: { job:"로드나이트", zeny:5000, items:{} }
+    reward:{ job:"로드나이트", zeny:0, items:{} }
   },
 
   // ────────────────────────────────────────────
   // 크루세이더 → 팔라딘 (전승 후)
   // ────────────────────────────────────────────
   "job3_paladin": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 크루세이더·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "팔라딘의 서약",
     targetJob: "팔라딘",
     reqJob: "크루세이더",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "대주교 이오렌",
+    npc: "발할라의 팔라딘",
     steps: [
       {
-        id: "intro",
-        type: "dialog",
-        npc: "대주교 이오렌",
-        dialog: [
-          { speaker:"대주교 이오렌", text:"...전승을 거쳐 돌아왔군. 신이 그대를 시험하고, 그대는 그 시험을 통과했다. 그 신앙의 빛이 더욱 강렬해졌군." },
-          { speaker:"대주교 이오렌", text:"팔라딘. 신의 검이자 백성의 방패. 이 칭호를 얻기 위한 최후의 시험을 받을 각오가 되었는가?" },
-          { speaker:"player",
-            choices:[
-              { label:"신의 이름 아래 맹세합니다.", next:"accept" },
-              { label:"조금 더 준비하겠습니다.",    next:"reject" }
-            ]
-          }
+        id:"intro", type:"dialog", npc:"발할라의 팔라딘",
+        dialog:[
+          { speaker:"발할라의 팔라딘", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 크루세이더의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 팔라딘", text:"팔라딘으로 나아가겠는가?" },
+          { speaker:"player", choices:[
+            { label:"팔라딘으로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
+          ]}
         ],
-        dialog_reject: [{ speaker:"대주교 이오렌", text:"신은 기다리실 것이다. 준비가 되면 다시 오너라." }]
+        dialog_reject:[{ speaker:"발할라의 팔라딘", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
-        id: "kill_hard",
-        type: "kill",
-        target: "칼리츠버그",
-        count: 3,
-        desc: "칼리츠버그 3마리 처치",
-        dialog_start: [
-          { speaker:"대주교 이오렌", text:"글래스트 헤임 최심부의 칼리츠버그 3마리를 처치하라. 불사의 악마를 성스러운 힘으로 정화하는 것이 팔라딘의 사명이다." }
-        ],
-        dialog_progress: "칼리츠버그를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete: [
-          { speaker:"대주교 이오렌", text:"불사의 강적을 무찌르다니... 신의 가호가 그대와 함께하고 있음이 느껴진다." }
-        ]
-      },
-      {
-        id: "quiz",
-        type: "quiz",
-        desc: "팔라딘의 서약",
-        dialog: [
-          { speaker:"대주교 이오렌", text:"최후의 시험이다. 팔라딘의 사명은 무엇인가?",
-            choices:[
-              { label:"신의 이름으로 이단을 심판하는 것",          next:"wrong" },
-              { label:"동료를 위해 자신의 몸을 방패로 삼는 헌신",    next:"correct" },
-              { label:"왕국의 재화를 지키는 것",                   next:"wrong" },
-              { label:"강적을 무찌르고 명예를 얻는 것",             next:"wrong" }
-            ]
-          }
-        ],
-        dialog_correct: [{ speaker:"대주교 이오렌", text:"그러하다. 팔라딘은 자신보다 타인을 먼저 생각하는 자다. 이제 그대에게 팔라딘의 자격을 부여한다. 신의 축복이 함께하기를!" }],
-        dialog_wrong:   [{ speaker:"대주교 이오렌", text:"다시 생각해보라. 팔라딘의 길은 자신을 위한 것이 아니다.", retry: true }]
-      },
-      {
-        id: "complete",
-        type: "reward",
-        dialog: [
-          { speaker:"대주교 이오렌", text:"팔라딘이여, 신의 검과 방패가 그대의 손에 있다. 어둠이 세상을 덮을 때 그 빛을 밝혀라." }
-        ]
+        id:"complete", type:"reward",
+        dialog:[{ speaker:"발할라의 팔라딘", text:"축하한다, 팔라딘여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward: { job:"팔라딘", zeny:5000, items:{} }
+    reward:{ job:"팔라딘", zeny:0, items:{} }
   },
 
   // ────────────────────────────────────────────
@@ -15027,99 +14954,63 @@ const JOB_QUESTS = {
   // 하이위저드 (전승 후)
   // ────────────────────────────────────────────
   "job3_highwizard": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 위저드·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "하이위저드의 각성",
     targetJob: "하이위저드",
     reqJob: "위저드",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "대마법사 이그니스",
+    npc: "발할라의 하이위저드",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"대마법사 이그니스",
+        id:"intro", type:"dialog", npc:"발할라의 하이위저드",
         dialog:[
-          { speaker:"대마법사 이그니스", text:"...전승을 거쳐 돌아왔군. 그 눈빛이 다르다. 세계의 이치를 한 번 내려놓고 다시 올라온 자의 눈이야." },
+          { speaker:"발할라의 하이위저드", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 위저드의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 하이위저드", text:"하이위저드로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"하이위저드의 시험에 임하겠습니다.", next:"accept" },
-            { label:"조금 더 준비하겠습니다.", next:"reject" }
+            { label:"하이위저드로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"대마법사 이그니스", text:"마법의 길엔 급함이 없다. 준비되면 돌아오라." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"레이스", count:5,
-        desc:"레이스 5마리 처치",
-        dialog_start:[{ speaker:"대마법사 이그니스", text:"코모도 동굴의 레이스 5마리를 처치하라. 불사 속성에 효과적인 원소를 선택하는 것이 하이위저드의 지혜다." }],
-        dialog_progress:"레이스를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"대마법사 이그니스", text:"원소 속성을 완벽히 이해하고 있군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"하이위저드의 각오",
-        dialog:[{ speaker:"대마법사 이그니스", text:"전승을 거친 위저드에게 묻겠다. 하이위저드가 일반 위저드와 근본적으로 다른 점은?",
-          choices:[
-            { label:"더 강한 마법 공격력",                next:"wrong" },
-            { label:"죽음과 재생을 통해 얻은 깨달음의 깊이", next:"correct" },
-            { label:"더 넓은 마법 범위",                 next:"wrong" },
-            { label:"더 많은 SP",                       next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"대마법사 이그니스", text:"그렇다. 하이위저드는 죽음과 재생의 경험으로 세계의 이치를 더 깊이 이해한 자다. 이제 그대는 하이위저드다!" }],
-        dialog_wrong:[{ speaker:"대마법사 이그니스", text:"전승의 의미를 다시 생각해보라.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 하이위저드", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"대마법사 이그니스", text:"하이위저드여, 세계의 모든 원소가 그대의 손 안에 있다." }]
+        dialog:[{ speaker:"발할라의 하이위저드", text:"축하한다, 하이위저드여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"하이위저드", zeny:5000, items:{} }
+    reward:{ job:"하이위저드", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 프로페서 (전승 후)
   // ────────────────────────────────────────────
   "job3_professor": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 세이지·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "프로페서의 증명",
     targetJob: "프로페서",
     reqJob: "세이지",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "현자 루미나스",
+    npc: "발할라의 프로페서",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"현자 루미나스",
+        id:"intro", type:"dialog", npc:"발할라의 프로페서",
         dialog:[
-          { speaker:"현자 루미나스", text:"...전승을 거쳐 돌아왔군. 지식을 한 번 비우고 다시 채운 자의 눈빛이란 이런 것이구나. 프로페서의 시험에 임할 준비가 되었는가?" },
+          { speaker:"발할라의 프로페서", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 세이지의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 프로페서", text:"프로페서로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"증명해 보이겠습니다.", next:"accept" },
-            { label:"조금 더 연구가 필요합니다.", next:"reject" }
+            { label:"프로페서로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"현자 루미나스", text:"탐구는 끝이 없다. 준비가 되면 다시 오너라." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"이블 드루이드", count:5,
-        desc:"이블 드루이드 5마리 처치",
-        dialog_start:[{ speaker:"현자 루미나스", text:"코모도 필드의 이블 드루이드 5마리를 처치하라. 불사 속성 몬스터를 분석하고 대응하는 것이 프로페서의 연구 방법이다." }],
-        dialog_progress:"이블 드루이드를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"현자 루미나스", text:"분석 능력이 한층 깊어졌군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"프로페서의 증명",
-        dialog:[{ speaker:"현자 루미나스", text:"마지막 시험이다. 프로페서의 가장 큰 가치는 무엇인가?",
-          choices:[
-            { label:"압도적 마법 화력",                next:"wrong" },
-            { label:"지식을 동료에게 전수하는 가르침의 힘", next:"correct" },
-            { label:"자신만의 연구 성과",              next:"wrong" },
-            { label:"넓은 마법 범위",                 next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"현자 루미나스", text:"그렇다. 프로페서는 지식을 나누어 세계를 밝히는 자다. 이제 그대는 프로페서다!" }],
-        dialog_wrong:[{ speaker:"현자 루미나스", text:"세이지로서의 길을 다시 생각해보라.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 프로페서", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"현자 루미나스", text:"프로페서여, 그대의 지식이 세상의 등불이 되기를." }]
+        dialog:[{ speaker:"발할라의 프로페서", text:"축하한다, 프로페서여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"프로페서", zeny:5000, items:{} }
+    reward:{ job:"프로페서", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 헌터
@@ -15145,7 +15036,7 @@ const JOB_QUESTS = {
       {
         id:"kill_fly", type:"kill", target:"헌터플라이", count:10,
         desc:"헌터플라이 10마리 처치",
-        dialog_start:[{ speaker:"헌터 길드 마스터", text:"첫 번째 시험. 페이욘 동굴의 헌터플라이 10마리를 처치하라. 빠르게 움직이는 표적을 맞추는 정확성을 보여달라." }],
+        dialog_start:[{ speaker:"헌터 길드 마스터", text:"첫 번째 시험. 게펜 지하 던전의 헌터플라이 10마리를 처치하라. 빠르게 움직이는 표적을 맞추는 정확성을 보여달라." }],
         dialog_progress:"헌터플라이를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"헌터 길드 마스터", text:"빠른 표적도 놓치지 않는군. 두 번째 시험이다." }]
       },
@@ -15283,148 +15174,94 @@ const JOB_QUESTS = {
   // 스나이퍼 (전승 후)
   // ────────────────────────────────────────────
   "job3_sniper": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 헌터·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "스나이퍼의 극의",
     targetJob: "스나이퍼",
     reqJob: "헌터",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "헌터 길드 마스터",
+    npc: "발할라의 스나이퍼",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"헌터 길드 마스터",
+        id:"intro", type:"dialog", npc:"발할라의 스나이퍼",
         dialog:[
-          { speaker:"헌터 길드 마스터", text:"...전승을 거쳐 돌아왔군. 죽음을 넘어온 자의 눈빛은 다르다. 스나이퍼, 단 한 발로 세상을 바꾸는 자의 경지에 도전할 준비가 되었나?" },
+          { speaker:"발할라의 스나이퍼", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 헌터의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 스나이퍼", text:"스나이퍼로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"극의에 도전하겠습니다.", next:"accept" },
-            { label:"조금 더 수련하겠습니다.", next:"reject" }
+            { label:"스나이퍼로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"헌터 길드 마스터", text:"한 발 한 발에 전부를 담을 준비가 되면 돌아오게." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"반어인", count:5,
-        desc:"반어인 5마리 처치",
-        dialog_start:[{ speaker:"헌터 길드 마스터", text:"페이욘 동굴 깊숙한 곳의 반어인 5마리를 처치하라. 강인한 적을 상대로 정확한 일격을 가하는 것, 그것이 스나이퍼의 극의다." }],
-        dialog_progress:"반어인을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"헌터 길드 마스터", text:"어떤 상황에서도 정확함을 잃지 않는군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"스나이퍼의 극의",
-        dialog:[{ speaker:"헌터 길드 마스터", text:"최후의 시험이다. 스나이퍼의 극의란 무엇인가?",
-          choices:[
-            { label:"무한한 화살 공급 능력",              next:"wrong" },
-            { label:"단 한 발에 모든 것을 담는 집중력",    next:"correct" },
-            { label:"빠른 연사 속도",                   next:"wrong" },
-            { label:"광범위한 지역 제압 능력",            next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"헌터 길드 마스터", text:"그것이다. 스나이퍼는 단 한 발로 승부를 짓는 자다. 이제 그대는 스나이퍼다!" }],
-        dialog_wrong:[{ speaker:"헌터 길드 마스터", text:"한 발의 무게를 다시 생각해보게.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 스나이퍼", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"헌터 길드 마스터", text:"스나이퍼여, 단 한 발로 역사를 바꿔라." }]
+        dialog:[{ speaker:"발할라의 스나이퍼", text:"축하한다, 스나이퍼여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"스나이퍼", zeny:5000, items:{} }
+    reward:{ job:"스나이퍼", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 클로운 (전승 후)
   // ────────────────────────────────────────────
   "job3_minstrel": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 바드·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "클로운의 각성",
     targetJob: "클로운",
     reqJob: "바드",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "떠도는 음유시인",
+    npc: "발할라의 클로운",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"떠도는 음유시인",
+        id:"intro", type:"dialog", npc:"발할라의 클로운",
         dialog:[
-          { speaker:"떠도는 음유시인", text:"오오... 전승을 거쳐 돌아온 바드여. 죽음을 넘어서도 노래를 잃지 않았군. 클로운, 세상 모든 이야기를 노래로 담는 자의 경지에 도전하겠나?" },
+          { speaker:"발할라의 클로운", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 바드의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 클로운", text:"클로운으로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"노래를 계속하겠습니다!", next:"accept" },
-            { label:"조금 더 수련이 필요합니다.", next:"reject" }
+            { label:"클로운으로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"떠도는 음유시인", text:"노래는 마음에서 우러나오는 것, 서두르지 말게나." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"쁘띠(비행)", count:7,
-        desc:"쁘띠(비행) 7마리 처치",
-        dialog_start:[{ speaker:"떠도는 음유시인", text:"코모도 동굴의 쁘띠(비행) 7마리를 처치하게. 강적 앞에서도 흔들리지 않는 것, 그것이 클로운의 노래를 완성시킨다네." }],
-        dialog_progress:"쁘띠(비행)를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"떠도는 음유시인", text:"어떤 상황에서도 의연함을 잃지 않는군. 마지막 시험이네." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"클로운의 노래",
-        dialog:[{ speaker:"떠도는 음유시인", text:"마지막 시험이네. 클로운의 노래가 바드의 노래와 다른 점은?",
-          choices:[
-            { label:"더 공격적인 멜로디",                        next:"wrong" },
-            { label:"죽음과 재생의 경험이 담긴 더 깊은 울림",       next:"correct" },
-            { label:"더 넓은 범위에 효과가 미침",                 next:"wrong" },
-            { label:"더 빠른 박자",                             next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"떠도는 음유시인", text:"바로 그것이네! 클로운의 노래엔 삶과 죽음을 넘나든 이야기가 담겨 있지. 이제 그대는 클로운이네!" }],
-        dialog_wrong:[{ speaker:"떠도는 음유시인", text:"전승이 그대의 노래에 어떤 의미를 더했는지 생각해보게.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 클로운", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"떠도는 음유시인", text:"클로운이여, 그대의 노래가 영원히 기억되기를!" }]
+        dialog:[{ speaker:"발할라의 클로운", text:"축하한다, 클로운여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"클로운", zeny:5000, items:{} }
+    reward:{ job:"클로운", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 집시 (전승 후)
   // ────────────────────────────────────────────
   "job3_gypsy": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 댄서·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "집시의 각성",
     targetJob: "집시",
     reqJob: "댄서",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "베테랑 댄서 보르로븐",
+    npc: "발할라의 집시",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"베테랑 댄서 보르로븐",
+        id:"intro", type:"dialog", npc:"발할라의 집시",
         dialog:[
-          { speaker:"베테랑 댄서 보르로븐", text:"...전승을 거쳐 돌아왔군. 죽음을 넘어서도 그 몸에서 리듬이 느껴지는구나. 집시, 어떤 곳에서도 살아남는 자유로운 춤꾼의 경지에 도전하겠나?" },
+          { speaker:"발할라의 집시", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 댄서의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 집시", text:"집시로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"집시의 길을 걷겠습니다!", next:"accept" },
-            { label:"조금 더 수련이 필요합니다.", next:"reject" }
+            { label:"집시로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"베테랑 댄서 보르로븐", text:"춤은 언제나 그대를 기다린다네. 준비가 되면 오게나." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"알람", count:7,
-        desc:"알람 7마리 처치",
-        dialog_start:[{ speaker:"베테랑 댄서 보르로븐", text:"코모도 동굴의 알람 7마리를 처치하게. 집시는 어떤 리듬에도 맞춰 살아남는 자다. 기계의 박자도 두렵지 않다는 것을 보여주게나." }],
-        dialog_progress:"알람을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"베테랑 댄서 보르로븐", text:"어떤 리듬도 두렵지 않군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"집시의 각성",
-        dialog:[{ speaker:"베테랑 댄서 보르로븐", text:"마지막 시험이네. 집시가 댄서를 넘어서는 것은 무엇인가?",
-          choices:[
-            { label:"더 화려한 기술",                           next:"wrong" },
-            { label:"죽음을 경험하고 얻은 완전한 자유와 어디서도 살아남는 생명력", next:"correct" },
-            { label:"더 강력한 디버프",                         next:"wrong" },
-            { label:"더 빠른 움직임",                          next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"베테랑 댄서 보르로븐", text:"바로 그것이네! 집시는 삶과 죽음을 경험하고도 춤을 멈추지 않는 자다. 이제 그대는 집시다!" }],
-        dialog_wrong:[{ speaker:"베테랑 댄서 보르로븐", text:"전승이 그대의 춤에 무엇을 더했는지 다시 생각해보게나.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 집시", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"베테랑 댄서 보르로븐", text:"집시여, 세상 끝까지 그 춤을 멈추지 마라!" }]
+        dialog:[{ speaker:"발할라의 집시", text:"축하한다, 집시여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"집시", zeny:5000, items:{} }
+    reward:{ job:"집시", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 프리스트
@@ -15450,7 +15287,7 @@ const JOB_QUESTS = {
       {
         id:"kill_undead", type:"kill", target:"스켈레톤", count:15,
         desc:"스켈레톤 15마리 처치",
-        dialog_start:[{ speaker:"대성직자 레이웬", text:"첫 번째 시험. 오크 마을의 스켈레톤 15마리를 성수로 정화하라. 불사 몬스터를 정화하는 것이 프리스트의 첫 번째 사명이다." }],
+        dialog_start:[{ speaker:"대성직자 레이웬", text:"첫 번째 시험. 페이욘 동굴의 스켈레톤 15마리를 성수로 정화하라. 불사 몬스터를 정화하는 것이 프리스트의 첫 번째 사명이다." }],
         dialog_progress:"스켈레톤을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"대성직자 레이웬", text:"불사의 어둠을 성실히 정화했군. 두 번째 시험이다." }]
       },
@@ -15505,7 +15342,7 @@ const JOB_QUESTS = {
       {
         id:"kill_strong", type:"kill", target:"구울", count:10,
         desc:"구울 10마리 처치",
-        dialog_start:[{ speaker:"수련 대사", text:"첫 번째 시험. 오크 마을의 구울을 10마리 처치하라. 몽크는 무기 없이도 강하다는 것을 보여줘야 한다." }],
+        dialog_start:[{ speaker:"수련 대사", text:"첫 번째 시험. 게펜 지하 던전의 구울을 10마리 처치하라. 몽크는 무기 없이도 강하다는 것을 보여줘야 한다." }],
         dialog_progress:"구울을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"수련 대사", text:"무기 없이도 강하다는 것을 증명했군. 두 번째 시험이다." }]
       },
@@ -15540,99 +15377,63 @@ const JOB_QUESTS = {
   // 하이프리스트 (전승 후)
   // ────────────────────────────────────────────
   "job3_highpriest": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 프리스트·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "하이프리스트의 성화",
     targetJob: "하이프리스트",
     reqJob: "프리스트",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "대성직자 레이웬",
+    npc: "발할라의 하이프리스트",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"대성직자 레이웬",
+        id:"intro", type:"dialog", npc:"발할라의 하이프리스트",
         dialog:[
-          { speaker:"대성직자 레이웬", text:"...전승을 거쳐 돌아왔군. 죽음을 경험하고도 신앙을 잃지 않았다니, 그 헌신에 신도 감동하셨을 것이다. 하이프리스트의 시험에 임할 준비가 되었는가?" },
+          { speaker:"발할라의 하이프리스트", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 프리스트의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 하이프리스트", text:"하이프리스트로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"신의 더 깊은 뜻에 따르겠습니다.", next:"accept" },
-            { label:"더 수련이 필요합니다.", next:"reject" }
+            { label:"하이프리스트로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"대성직자 레이웬", text:"신은 기다리신다. 준비가 되면 돌아오너라." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"아누비스", count:3,
-        desc:"아누비스 3마리 처치",
-        dialog_start:[{ speaker:"대성직자 레이웬", text:"모로크 스핑크스의 아누비스 3마리를 성스러운 힘으로 정화하라. 가장 강력한 불사 몬스터를 상대하는 것이 하이프리스트의 사명이다." }],
-        dialog_progress:"아누비스를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"대성직자 레이웬", text:"최강의 불사를 정화하다니... 신의 가호가 그대와 함께하는 것이 느껴진다. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"하이프리스트의 성화",
-        dialog:[{ speaker:"대성직자 레이웬", text:"최후의 시험이다. 하이프리스트가 프리스트보다 위대한 이유는?",
-          choices:[
-            { label:"더 강력한 힐 스킬 보유",                  next:"wrong" },
-            { label:"죽음을 넘어서도 흔들리지 않는 신앙의 깊이", next:"correct" },
-            { label:"더 많은 버프 스킬",                      next:"wrong" },
-            { label:"더 넓은 스킬 범위",                      next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"대성직자 레이웬", text:"그러하다. 하이프리스트의 신앙은 죽음조차 흔들 수 없다. 신의 이름으로 그대에게 하이프리스트의 칭호를 내리노라!" }],
-        dialog_wrong:[{ speaker:"대성직자 레이웬", text:"전승이 그대의 신앙에 무엇을 더했는지 생각해보라.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 하이프리스트", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"대성직자 레이웬", text:"하이프리스트여, 신의 빛이 그대를 통해 세상에 가득하기를." }]
+        dialog:[{ speaker:"발할라의 하이프리스트", text:"축하한다, 하이프리스트여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"하이프리스트", zeny:5000, items:{} }
+    reward:{ job:"하이프리스트", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 챔피언 (전승 후)
   // ────────────────────────────────────────────
   "job3_champion": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 몽크·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "챔피언의 각성",
     targetJob: "챔피언",
     reqJob: "몽크",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "수련 대사",
+    npc: "발할라의 챔피언",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"수련 대사",
+        id:"intro", type:"dialog", npc:"발할라의 챔피언",
         dialog:[
-          { speaker:"수련 대사", text:"...전승을 거쳐 돌아왔군. 죽음을 넘어 더 강해진 자의 눈빛이다. 챔피언, 수련의 극의에 도달한 자의 경지에 도전하겠는가?" },
+          { speaker:"발할라의 챔피언", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 몽크의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 챔피언", text:"챔피언으로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"극의에 도전하겠습니다.", next:"accept" },
-            { label:"더 수련이 필요합니다.", next:"reject" }
+            { label:"챔피언으로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"수련 대사", text:"수련에 끝은 없다. 준비가 되면 다시 오너라." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"이시스", count:5,
-        desc:"이시스 5마리 처치",
-        dialog_start:[{ speaker:"수련 대사", text:"오크 던전의 이시스 5마리를 처치하라. 챔피언의 권법은 어떤 강적도 두려워하지 않는다." }],
-        dialog_progress:"이시스를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"수련 대사", text:"그 강적을 이기다니... 챔피언의 경지가 눈앞에 있다. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"챔피언의 극의",
-        dialog:[{ speaker:"수련 대사", text:"최후의 시험이다. 챔피언이 몽크를 넘어서는 것은 무엇인가?",
-          choices:[
-            { label:"더 강한 공격 스킬",                          next:"wrong" },
-            { label:"죽음을 경험한 후 자아의 경계를 넘어선 정신의 힘", next:"correct" },
-            { label:"더 빠른 이동 속도",                          next:"wrong" },
-            { label:"더 많은 수련 스킬",                          next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"수련 대사", text:"그렇다. 챔피언은 자아의 경계를 허문 자다. 이제 그대는 챔피언이다!" }],
-        dialog_wrong:[{ speaker:"수련 대사", text:"전승이 그대의 수련에 무슨 의미를 더했는지 생각해보라.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 챔피언", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"수련 대사", text:"챔피언이여, 그대의 권법으로 세상의 불의를 부수어라." }]
+        dialog:[{ speaker:"발할라의 챔피언", text:"축하한다, 챔피언여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"챔피언", zeny:5000, items:{} }
+    reward:{ job:"챔피언", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 어쌔신
@@ -15658,7 +15459,7 @@ const JOB_QUESTS = {
       {
         id:"kill_pyramid", type:"kill", target:"이클립스", count:10,
         desc:"이클립스 10마리 처치",
-        dialog_start:[{ speaker:"어쌔신 길드마스터", text:"첫 번째 시험. 모로크 피라미드의 이클립스를 10마리 처치하라. 어둠 속에서 움직이는 적을 처리하는 능력을 보겠다." }],
+        dialog_start:[{ speaker:"어쌔신 길드마스터", text:"첫 번째 시험. 프론테라 필드의 이클립스를 10마리 처치하라. 어둠 속에서 움직이는 적을 처리하는 능력을 보겠다." }],
         dialog_progress:"이클립스를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"어쌔신 길드마스터", text:"어둠 속의 움직임이 자연스럽군. 두 번째 시험이다." }]
       },
@@ -15713,7 +15514,7 @@ const JOB_QUESTS = {
       {
         id:"kill_sphinx", type:"kill", target:"보컬", count:10,
         desc:"보컬 10마리 처치",
-        dialog_start:[{ speaker:"도둑 조합장", text:"모로크 스핑크스의 보컬을 10마리 처치하라. 다양한 몬스터를 상대하는 응용력을 보고 싶군." }],
+        dialog_start:[{ speaker:"도둑 조합장", text:"프론테라 필드의 보컬을 10마리 처치하라. 다양한 몬스터를 상대하는 응용력을 보고 싶군." }],
         dialog_progress:"보컬을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"도둑 조합장", text:"다양한 상황에 잘 적응하는군. 두 번째 시험이다." }]
       },
@@ -15748,99 +15549,63 @@ const JOB_QUESTS = {
   // 어쌔신크로스 (전승 후)
   // ────────────────────────────────────────────
   "job3_assassincross": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 어쌔신·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "어쌔신크로스의 각성",
     targetJob: "어쌔신크로스",
     reqJob: "어쌔신",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "어쌔신 길드마스터",
+    npc: "발할라의 어쌔신크로스",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"어쌔신 길드마스터",
+        id:"intro", type:"dialog", npc:"발할라의 어쌔신크로스",
         dialog:[
-          { speaker:"어쌔신 길드마스터", text:"...전승을 거쳐 돌아왔군. 죽음을 경험한 어쌔신의 칼은 다르다. 어쌔신크로스, 길드 최고 서열의 자격을 얻고자 하는가?" },
+          { speaker:"발할라의 어쌔신크로스", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 어쌔신의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 어쌔신크로스", text:"어쌔신크로스로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"최고의 경지에 오르겠습니다.", next:"accept" },
-            { label:"더 준비가 필요합니다.", next:"reject" }
+            { label:"어쌔신크로스로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"어쌔신 길드마스터", text:"준비가 될 때까지 기다리겠다." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"마르두크", count:5,
-        desc:"마르두크 5마리 처치",
-        dialog_start:[{ speaker:"어쌔신 길드마스터", text:"게펜 지하 던전의 마르두크 5마리를 처치하라. 어쌔신크로스는 어떤 강적 앞에서도 흔들리지 않는다." }],
-        dialog_progress:"마르두크를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"어쌔신 길드마스터", text:"강적 앞에서도 냉철함을 잃지 않는군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"어쌔신크로스의 경지",
-        dialog:[{ speaker:"어쌔신 길드마스터", text:"최후의 시험이다. 어쌔신크로스가 어쌔신을 넘어서는 것은?",
-          choices:[
-            { label:"더 강한 독 스킬",                        next:"wrong" },
-            { label:"죽음을 경험하고 삶과 죽음을 초월한 무감각함", next:"correct" },
-            { label:"더 빠른 연속 공격",                      next:"wrong" },
-            { label:"더 많은 무기 사용",                      next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"어쌔신 길드마스터", text:"그렇다. 어쌔신크로스는 삶과 죽음을 초월한 자다. 이제 그대는 길드 최고 서열, 어쌔신크로스다." }],
-        dialog_wrong:[{ speaker:"어쌔신 길드마스터", text:"전승이 그대에게 무엇을 주었는지 다시 생각해보라.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 어쌔신크로스", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"어쌔신 길드마스터", text:"어쌔신크로스여, 그림자 속에서 세계의 균형을 수호하라." }]
+        dialog:[{ speaker:"발할라의 어쌔신크로스", text:"축하한다, 어쌔신크로스여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"어쌔신크로스", zeny:5000, items:{} }
+    reward:{ job:"어쌔신크로스", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 스토커 (전승 후)
   // ────────────────────────────────────────────
   "job3_stalker": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 로그·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "스토커의 각성",
     targetJob: "스토커",
     reqJob: "로그",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "도둑 조합장",
+    npc: "발할라의 스토커",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"도둑 조합장",
+        id:"intro", type:"dialog", npc:"발할라의 스토커",
         dialog:[
-          { speaker:"도둑 조합장", text:"...전승을 거쳐 돌아온 로그군. 죽음을 경험하고도 그 눈빛이 흔들리지 않는다니. 스토커, 세상 어느 곳도 감출 수 없는 추적자의 경지에 도전하겠나?" },
+          { speaker:"발할라의 스토커", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 로그의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 스토커", text:"스토커로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"스토커가 되겠습니다.", next:"accept" },
-            { label:"준비가 더 필요합니다.", next:"reject" }
+            { label:"스토커로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"도둑 조합장", text:"서두를 것 없어. 준비가 되면 오게." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"메갈로돈", count:7,
-        desc:"메갈로돈 7마리 처치",
-        dialog_start:[{ speaker:"도둑 조합장", text:"오크 마을 인근의 메갈로돈 7마리를 처치하라. 스토커는 어떤 환경에서도 표적을 놓치지 않는다." }],
-        dialog_progress:"메갈로돈을 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"도둑 조합장", text:"어떤 표적도 놓치지 않는군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"스토커의 각성",
-        dialog:[{ speaker:"도둑 조합장", text:"마지막 시험이다. 스토커가 로그보다 뛰어난 점은?",
-          choices:[
-            { label:"더 강한 스킬 복사 능력",               next:"wrong" },
-            { label:"죽음을 경험해 어떤 추적도 포기하지 않는 집념", next:"correct" },
-            { label:"더 빠른 이동 속도",                   next:"wrong" },
-            { label:"더 넓은 은신 범위",                   next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"도둑 조합장", text:"맞아. 스토커는 절대 포기를 모르는 자지. 이제 그대는 스토커다!" }],
-        dialog_wrong:[{ speaker:"도둑 조합장", text:"전승이 그대의 집념에 무엇을 더했는지 생각해보게.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 스토커", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"도둑 조합장", text:"스토커여, 세상 어느 곳도 그대의 추적을 피할 수 없다." }]
+        dialog:[{ speaker:"발할라의 스토커", text:"축하한다, 스토커여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"스토커", zeny:5000, items:{} }
+    reward:{ job:"스토커", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 블랙스미스
@@ -15866,7 +15631,7 @@ const JOB_QUESTS = {
       {
         id:"kill_forge", type:"kill", target:"오크 워리어", count:10,
         desc:"오크 워리어 10마리 처치",
-        dialog_start:[{ speaker:"대장장이 조합장", text:"오크 던전의 오크 워리어를 10마리 처치하라. 강철을 다루는 자는 먼저 강철보다 강한 적과 싸울 수 있어야 하지." }],
+        dialog_start:[{ speaker:"대장장이 조합장", text:"오크 마을 일대 게펜 필드의 오크 워리어를 10마리 처치하라. 강철을 다루는 자는 먼저 강철보다 강한 적과 싸울 수 있어야 하지." }],
         dialog_progress:"오크 워리어를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"대장장이 조합장", text:"강적을 두려워하지 않는군. 두 번째 시험이다." }]
       },
@@ -15921,7 +15686,7 @@ const JOB_QUESTS = {
       {
         id:"kill_sea", type:"kill", target:"마르크", count:10,
         desc:"마르크 10마리 처치",
-        dialog_start:[{ speaker:"연금술사 조합장", text:"페이욘 동굴의 마르크를 10마리 처치하라. 수속성 몬스터를 분석하고 그 성분을 이해하는 것이 시작이다." }],
+        dialog_start:[{ speaker:"연금술사 조합장", text:"바이란 섬 해저동굴의 마르크를 10마리 처치하라. 수속성 몬스터를 분석하고 그 성분을 이해하는 것이 시작이다." }],
         dialog_progress:"마르크를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
         dialog_complete:[{ speaker:"연금술사 조합장", text:"수속성의 특성을 파악했군. 두 번째 시험이다." }]
       },
@@ -15956,99 +15721,63 @@ const JOB_QUESTS = {
   // 화이트스미스 (전승 후)
   // ────────────────────────────────────────────
   "job3_whitesmith": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 블랙스미스·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "화이트스미스의 각성",
     targetJob: "화이트스미스",
     reqJob: "블랙스미스",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "대장장이 조합장",
+    npc: "발할라의 화이트스미스",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"대장장이 조합장",
+        id:"intro", type:"dialog", npc:"발할라의 화이트스미스",
         dialog:[
-          { speaker:"대장장이 조합장", text:"...전승을 거쳐 돌아왔군. 한 번 죽었다 살아난 대장장이의 망치는 다르다. 화이트스미스, 세상 최고의 강철을 만드는 자의 경지에 도전하겠나?" },
+          { speaker:"발할라의 화이트스미스", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 블랙스미스의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 화이트스미스", text:"화이트스미스로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"극의를 향해 나아가겠습니다!", next:"accept" },
-            { label:"더 수련이 필요합니다.", next:"reject" }
+            { label:"화이트스미스로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"대장장이 조합장", text:"망치는 기다릴 줄 알아야 한다. 준비가 되면 오게." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"하이 오크", count:5,
-        desc:"하이 오크 5마리 처치",
-        dialog_start:[{ speaker:"대장장이 조합장", text:"오크 던전의 하이 오크 5마리를 처치하라. 화이트스미스는 어떤 강적도 자신이 만든 무기로 압도한다." }],
-        dialog_progress:"하이 오크를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"대장장이 조합장", text:"하이 오크도 가볍게 제압하는군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"화이트스미스의 경지",
-        dialog:[{ speaker:"대장장이 조합장", text:"최후의 시험이다. 화이트스미스가 블랙스미스를 넘어서는 것은?",
-          choices:[
-            { label:"더 강한 무기 제작 능력",                    next:"wrong" },
-            { label:"죽음을 경험하고 얻은 완벽한 강철에 대한 집착", next:"correct" },
-            { label:"더 빠른 제련 속도",                       next:"wrong" },
-            { label:"더 많은 제조 스킬",                       next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"대장장이 조합장", text:"그렇다. 화이트스미스의 강철엔 삶과 죽음의 무게가 담겨있다. 이제 그대는 화이트스미스다!" }],
-        dialog_wrong:[{ speaker:"대장장이 조합장", text:"전승이 그대의 망치에 무슨 의미를 더했는지 생각해보게.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 화이트스미스", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"대장장이 조합장", text:"화이트스미스여, 그대의 강철이 세상을 지탱하기를!" }]
+        dialog:[{ speaker:"발할라의 화이트스미스", text:"축하한다, 화이트스미스여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"화이트스미스", zeny:5000, items:{} }
+    reward:{ job:"화이트스미스", zeny:0, items:{} }
   },
   // ────────────────────────────────────────────
   // 크리에이터 (전승 후)
   // ────────────────────────────────────────────
   "job3_creator": {
+    // 원작(rAthena npc/jobs/2-1a·2-2a): 발할라의 직업별 NPC가 시험 없이 바꿔 준다 — 전승 전 알케미스트·Job Lv 40 이상·스킬 포인트 소진(2026-12-11)
     title: "크리에이터의 각성",
     targetJob: "크리에이터",
     reqJob: "알케미스트",
-    reqJobLv: 50,
+    reqJobLv: 40,
     reqRebirth: true,
-    npc: "연금술사 조합장",
+    npc: "발할라의 크리에이터",
     steps: [
       {
-        id:"intro", type:"dialog", npc:"연금술사 조합장",
+        id:"intro", type:"dialog", npc:"발할라의 크리에이터",
         dialog:[
-          { speaker:"연금술사 조합장", text:"...전승을 거쳐 돌아왔군. 죽음을 경험한 알케미스트의 눈에는 자연의 이치가 더 깊이 보이겠지. 크리에이터, 생명 자체를 창조하는 자의 경지에 도전하겠나?" },
+          { speaker:"발할라의 크리에이터", text:"다시 돌아왔군. 새 몸을 얻었어도 영혼에 새겨진 알케미스트의 기억은 그대로다. 이제 그 기억을 깨울 때가 되었다." },
+          { speaker:"발할라의 크리에이터", text:"크리에이터로 나아가겠는가?" },
           { speaker:"player", choices:[
-            { label:"생명 창조의 경지에 도전하겠습니다.", next:"accept" },
-            { label:"더 연구가 필요합니다.", next:"reject" }
+            { label:"크리에이터로 나아가겠습니다.", next:"accept" },
+            { label:"아직 준비가 되지 않았습니다.", next:"reject" }
           ]}
         ],
-        dialog_reject:[{ speaker:"연금술사 조합장", text:"생명 창조는 충분한 준비가 필요하다. 준비가 되면 오게." }]
-      },
-      {
-        id:"kill_hard", type:"kill", target:"쁘띠(비행)", count:5,
-        desc:"쁘띠(비행) 5마리 처치",
-        dialog_start:[{ speaker:"연금술사 조합장", text:"코모도 동굴의 쁘띠(비행) 5마리를 처치하라. 강인한 생명체를 분석하는 것이 크리에이터 연구의 출발점이다." }],
-        dialog_progress:"쁘띠(비행)를 {remain}마리 더 처치해야 합니다. ({cur}/{total})",
-        dialog_complete:[{ speaker:"연금술사 조합장", text:"강인한 생명의 특성을 파악했군. 마지막 시험이다." }]
-      },
-      {
-        id:"quiz", type:"quiz", desc:"크리에이터의 경지",
-        dialog:[{ speaker:"연금술사 조합장", text:"최후의 시험이다. 크리에이터가 알케미스트를 넘어서는 것은?",
-          choices:[
-            { label:"더 강력한 포션 제조",                          next:"wrong" },
-            { label:"죽음을 경험하고 생명의 소중함을 깨달은 창조의 의지", next:"correct" },
-            { label:"더 강한 호문클루스",                           next:"wrong" },
-            { label:"더 강력한 산 공격",                           next:"wrong" }
-          ]
-        }],
-        dialog_correct:[{ speaker:"연금술사 조합장", text:"그렇다. 크리에이터는 죽음을 알기에 생명을 창조할 수 있는 자다. 이제 그대는 크리에이터다!" }],
-        dialog_wrong:[{ speaker:"연금술사 조합장", text:"전승이 생명에 대한 그대의 이해를 어떻게 바꿨는지 생각해보게.", retry:true }]
+        dialog_reject:[{ speaker:"발할라의 크리에이터", text:"준비가 되면 다시 오라. 전사들에게 영광을." }]
       },
       {
         id:"complete", type:"reward",
-        dialog:[{ speaker:"연금술사 조합장", text:"크리에이터여, 이제 그대는 생명 그 자체를 만드는 자다." }]
+        dialog:[{ speaker:"발할라의 크리에이터", text:"축하한다, 크리에이터여. 그 힘으로 미드가르드의 더 밝은 앞날을 열어 다오." }]
       }
     ],
-    reward:{ job:"크리에이터", zeny:5000, items:{} }
+    reward:{ job:"크리에이터", zeny:0, items:{} }
   },
 
   // ────────────────────────────────────────────
@@ -16126,21 +15855,35 @@ const NPC_JOB_QUEST_MAP = {
   "성직자":               { "노비스":"job1_acolyte",    "노비스 하이":"job1_acolyte" },
   "도둑 길드원":          { "노비스":"job1_thief",      "노비스 하이":"job1_thief" },
   "상인 조합장":          { "노비스":"job1_merchant",   "노비스 하이":"job1_merchant" },
-  // 전승 2차는 '하이 1차'에서 진입한다 (원작: High Mage Job50 → High Wizard).
-  // 전승 이전 2차 직업명도 남겨두어 비전승자가 말을 걸면 reqRebirth 안내를 받게 한다.
-  "기사단장 허먼":        { "소드맨":"job2_knight",     "기사":"job3_lordknight",         "소드맨 하이":"job3_lordknight" },
-  "대주교 이오렌":        { "소드맨":"job2_crusader",   "크루세이더":"job3_paladin",      "소드맨 하이":"job3_paladin" },
-  "대마법사 이그니스":    { "마법사":"job2_wizard",     "위저드":"job3_highwizard",       "마법사 하이":"job3_highwizard" },
-  "현자 루미나스":        { "마법사":"job2_sage",       "세이지":"job3_professor",        "마법사 하이":"job3_professor" },
-  "헌터 길드 마스터":     { "궁수":"job2_hunter",       "헌터":"job3_sniper",             "궁수 하이":"job3_sniper" },
-  "떠도는 음유시인":      { "궁수":"job2_bard",         "바드":"job3_minstrel",           "궁수 하이":"job3_minstrel" },
-  "베테랑 댄서 보르로븐": { "궁수":"job2_dancer",       "댄서":"job3_gypsy",              "궁수 하이":"job3_gypsy" },
-  "대성직자 레이웬":      { "복사":"job2_priest",       "프리스트":"job3_highpriest",     "복사 하이":"job3_highpriest" },
-  "수련 대사":            { "복사":"job2_monk",         "몽크":"job3_champion",           "복사 하이":"job3_champion" },
-  "어쌔신 길드마스터":    { "도둑":"job2_assassin",     "어쌔신":"job3_assassincross",    "도둑 하이":"job3_assassincross" },
-  "도둑 조합장":          { "도둑":"job2_rogue",        "로그":"job3_stalker",            "도둑 하이":"job3_stalker" },
-  "대장장이 조합장":      { "상인":"job2_blacksmith",   "블랙스미스":"job3_whitesmith",   "상인 하이":"job3_whitesmith" },
-  "연금술사 조합장":      { "상인":"job2_alchemist",    "알케미스트":"job3_creator",      "상인 하이":"job3_creator" },
+  // 전승 2차는 길드가 아니라 발할라의 직업별 NPC가 맡는다(아래, 원작 rAthena npc/jobs/2-1a·2-2a).
+  "기사단장 허먼":        { "소드맨":"job2_knight" },
+  "대주교 이오렌":        { "소드맨":"job2_crusader" },
+  "대마법사 이그니스":    { "마법사":"job2_wizard" },
+  "현자 루미나스":        { "마법사":"job2_sage" },
+  "헌터 길드 마스터":     { "궁수":"job2_hunter" },
+  "떠도는 음유시인":      { "궁수":"job2_bard" },
+  "베테랑 댄서 보르로븐": { "궁수":"job2_dancer" },
+  "대성직자 레이웬":      { "복사":"job2_priest" },
+  "수련 대사":            { "복사":"job2_monk" },
+  "어쌔신 길드마스터":    { "도둑":"job2_assassin" },
+  "도둑 조합장":          { "도둑":"job2_rogue" },
+  "대장장이 조합장":      { "상인":"job2_blacksmith" },
+  "연금술사 조합장":      { "상인":"job2_alchemist" },
+  // 전승 2차 — 원작은 하이 1차 Job Lv 40 이상이 발할라의 직업별 NPC에게 가면 시험 없이 바뀐다.
+  // 전승 전 2차 직업명도 남겨두어 비전승자가 말을 걸면 reqRebirth 안내를 받게 한다.
+  "발할라의 로드나이트": { "기사":"job3_lordknight", "소드맨 하이":"job3_lordknight" },
+  "발할라의 팔라딘": { "크루세이더":"job3_paladin", "소드맨 하이":"job3_paladin" },
+  "발할라의 하이위저드": { "위저드":"job3_highwizard", "마법사 하이":"job3_highwizard" },
+  "발할라의 프로페서": { "세이지":"job3_professor", "마법사 하이":"job3_professor" },
+  "발할라의 스나이퍼": { "헌터":"job3_sniper", "궁수 하이":"job3_sniper" },
+  "발할라의 클로운": { "바드":"job3_minstrel", "궁수 하이":"job3_minstrel" },
+  "발할라의 집시": { "댄서":"job3_gypsy", "궁수 하이":"job3_gypsy" },
+  "발할라의 하이프리스트": { "프리스트":"job3_highpriest", "복사 하이":"job3_highpriest" },
+  "발할라의 챔피언": { "몽크":"job3_champion", "복사 하이":"job3_champion" },
+  "발할라의 어쌔신크로스": { "어쌔신":"job3_assassincross", "도둑 하이":"job3_assassincross" },
+  "발할라의 스토커": { "로그":"job3_stalker", "도둑 하이":"job3_stalker" },
+  "발할라의 화이트스미스": { "블랙스미스":"job3_whitesmith", "상인 하이":"job3_whitesmith" },
+  "발할라의 크리에이터": { "알케미스트":"job3_creator", "상인 하이":"job3_creator" },
   // 전승 — 13개 일반 2차 직업이 같은 퀘스트를 공유한다
   "발키리": {
     "기사":"rebirth_valkyrie",       "크루세이더":"rebirth_valkyrie",
@@ -16368,6 +16111,32 @@ const TRANS2ND_ENTRY_JOB = {
   '블랙스미스':'상인 하이','알케미스트':'상인 하이'
 };
 
+// 원작(rAthena ADVJOB): 전승 2차는 전승 전 2차 직업으로만 간다. 전승 때 p.prev2ndJobCode에 남기고,
+// 그 기록이 없는 옛 세이브는 전승 전에 마친 2차 전직 퀘스트가 하나뿐일 때 그것으로 본다(없거나 여럿이면 제한 없음).
+function transPrev2ndJob(p){
+  if (!p) return null;
+  if (p.prev2ndJobCode && DB.jobCode && DB.jobCode[p.prev2ndJobCode]) return DB.jobCode[p.prev2ndJobCode];
+  let done = Object.keys(JOB_QUESTS).filter(id => id.startsWith('job2_') && p.jobQuests && p.jobQuests[id] && p.jobQuests[id].state === 'done');
+  return done.length === 1 ? JOB_QUESTS[done[0]].targetJob : null;
+}
+// 전승 2차 전직을 막는 원작 조건(직업·Job Lv 검사 뒤에 본다). 막히면 이유, 통과면 ''.
+function transJobBlockReason(q, p){
+  if (!q || !q.reqRebirth || !p) return '';
+  if (p.editorFlags && p.editorFlags.skipJobReq) return '';
+  let prev = transPrev2ndJob(p);
+  if (prev && normalizeJob(prev) !== normalizeJob(q.reqJob)) return `전승 전에 ${prev}였던 자는 ${q.targetJob}${josa(q.targetJob,'이가')} 될 수 없습니다.`;
+  if ((p.skillPoints || 0) > 0) return `남은 스킬 포인트를 모두 배운 뒤에 오십시오. (남은 포인트: ${p.skillPoints})`;
+  return '';
+}
+// 하이 1차가 옛 2차 길드에 가면 발할라로 안내한다(원작 길드는 「어디서 본 듯하다」며 돌려보낸다).
+function transValhallaHint(npcName, p){
+  let m = NPC_JOB_QUEST_MAP[npcName];
+  if (!m || !p || !p.rebirth || npcName.startsWith('발할라의 ')) return '';
+  let high = Object.values(TRANS2ND_ENTRY_JOB);
+  if (!high.includes(p.job) || !Object.values(m).some(id => String(id).startsWith('job2_'))) return '';
+  return '어디서 본 듯한 얼굴이군... 그대의 지난 기억은 이곳이 아니라 발할라에서 깨어날 것이다.';
+}
+
 // 수락한 퀘스트와 같은 배타 그룹의 나머지 퀘스트를 'failed'로 마킹
 function cancelExclusiveJobQuests(acceptedId) {
   let p = G.player;
@@ -16433,7 +16202,11 @@ function startJobChangeDialog(npcName) {
 
   // 2차 / 전승 2차 전직 체크
   let questId = getJobQuestId(npcName, p.job);
-  if (!questId) return false;
+  if (!questId) {
+    let hint = transValhallaHint(npcName, p);
+    if (hint) { log(`${npcName}: "${hint}"`, 'npc'); return true; }
+    return false;
+  }
   let q = getJobQuest(questId);
   if (!q) return false;
 
@@ -16465,6 +16238,8 @@ function handleJobQuestNpc(npcName, questId, q) {
     log(`⚠ ${npcName}: "Base Lv.${q.reqBaseLv} 이상이어야 한다. (현재 Base Lv.${p.baseLv})"`, 'warning');
     return;
   }
+  let transBlock = transJobBlockReason(q, p);
+  if (transBlock) { log(`⚠ ${npcName}: "${transBlock}"`, 'warning'); return; }
   // 전승 자격(원작 4종) — 미충족 시 발할라 밖으로 추방
   if (q.reqRebirthEligible) {
     let _reason = checkRebirthEligibility(p);

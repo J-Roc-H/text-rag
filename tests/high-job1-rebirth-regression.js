@@ -57,6 +57,7 @@ const context = {
   getJobQuest() { return null; },
   doJob: target => { context.G.player.job = target; },
   checkRebirthEligibility() { return null; },
+  transJobBlockReason() { return ''; },
   expelFromValhalla() {}
 };
 vm.createContext(context);
