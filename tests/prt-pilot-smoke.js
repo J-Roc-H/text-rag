@@ -86,6 +86,8 @@ for (const [a, b] of [['게펜', 'gef_fild00'], ['게펜', 'gef_fild04'], ['게�
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
 assert(!api.getMap('gef_dun03') && !api.getMap('in_orcs01'), '이벤트 맵·통로 집은 만들지 않음');
+// 모로크의 현신(원작 1918~1921, 게임 401·334~337)은 Lv96 이벤트 보스라 소그라트 사막 20 출현에서 뺀다(2026-12-11 사용자 결정)
+for (const id of [401, 334, 335, 336, 337]) assert(!api.getMap('moc_fild20').monsters.includes(id), `moc_fild20에 현신 ${id} 없음`);
 for (const [id, mvp] of [['gef_dun01', 395], ['gef_dun02', 195], ['gef_fild10', 136], ['gef_fild02', 135], ['gef_fild14', 135]]) assert.strictEqual(api.getMap(id).hasMvp, mvp, id);
 assert.strictEqual(api.getMap('gef_fild10').type, '필드');
 assert.strictEqual(api.getMap('orcsdun01').type, '던전');

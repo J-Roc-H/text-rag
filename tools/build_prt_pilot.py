@@ -99,6 +99,9 @@ PASSTHROUGH = {"moc_prydb1", "in_orcs01"}
 # 변환하지 않는 원작 맵: 모로크 파괴 이벤트 맵(출현이 모로크의 현신·상처받은 모로크뿐, TextRag 몬스터로 못 맞춤)
 # 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
 EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03"}
+# 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
+# Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
+EXCLUDE_MOBS = {"1918", "1919", "1920", "1921"}
 
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
 SCRIPT_HEAD = re.compile(r"^([a-z0-9_]+),\d+,\d+,\d+\tscript\t")
@@ -187,6 +190,8 @@ def main():
             if not m or not PILOT.match(m.group(1)) or m.group(1) in EXCLUDE:
                 continue
             map_id, boss, ro_name, ro_id, count = m.group(1), bool(m.group(2)), m.group(3), m.group(4), int(m.group(5))
+            if ro_id in EXCLUDE_MOBS:
+                continue
             g, disp = group_of(map_id)
             e = maps.setdefault(map_id, {"group": g, "displayName": disp, "spawns": {}, "mvp": None, "warps": set()})
             if ro_id in mvp_ro:
