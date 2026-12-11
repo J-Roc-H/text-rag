@@ -13,7 +13,7 @@ CORS로 막힌다(DEVREF-E 보류-01).
 장소/NPC 상호작용은 source/actor-interaction.js, 아이템/카드 효과 집계(P0-B)는
 source/item-effects.js, 콤보 매칭·적용(P2-B1)은 source/combo-engine.js로 분리 관리하되
 빌드 시 </body> 직전에 모두 인라인한다.
-최종 index.html / 룬미드가츠_v9.28.html 은 계속 단일 HTML이다.
+최종 index.html / 룬미드가츠_v9.29.html 은 계속 단일 HTML이다.
 
 item-effects.js는 template.html 본문의 <script id="block-engine"> 안 calcStats()가
 정의된 훨씬 이전 위치보다 늦게(다른 주입 스크립트와 함께 </body> 직전에) 실행되지만,
@@ -52,7 +52,7 @@ COMBO_IDENTITY_JSON_PATH = os.path.join(DATA_DIR, "combo-item-identity.json")
 # BLOCKS에 넣지 않는다(runtime 미연결). identity builder가 이 파일을 읽어 identity
 # map에 반영한다(tools/build_combo_item_identity.py).
 COMBO_IDENTITY_REVIEW_JSON_PATH = os.path.join(DATA_DIR, "combo-item-identity-reviewed.json")
-OUTPUT_PATH = os.path.join(BASE, "룬미드가츠_v9.28.html")
+OUTPUT_PATH = os.path.join(BASE, "룬미드가츠_v9.29.html")
 # GitHub Pages는 루트의 index.html을 서빙한다 — 버전 올려도 폰 북마크 URL이
 # 안 바뀌게 매 빌드마다 같은 내용을 index.html에도 복사한다 (2026-09-20)
 INDEX_PATH = os.path.join(BASE, "index.html")
@@ -469,6 +469,43 @@ def audit_quest_item_sources(template, parsed):
     print(f"OK - quest item source audit ({len(targets)} gather target(s))")
 
 
+def kill_targets_without_spawn(template, parsed):
+    """퀘스트 처치(kill) 대상 중 실제로 나오는 맵이 하나도 없는 몬스터 이름 목록.
+
+    권역을 원작 맵으로 바꿀 때 옛 지역이 별칭으로 사라지면서 시험 대상이 함께 사라지는 일을 막는다
+    (2026-12-11: 스나이퍼 반어인·스토커 메갈로돈이 출현 0이라 전직이 막혀 있었다). 출현으로 치는 곳:
+    옛 맵(PILOT_LEGACY_MAP 별칭으로 지워지는 키는 뺀다)의 monsters·mvp, 원작 맵의 spawns·mvp.
+    """
+    targets = set(re.findall(r"type\s*:\s*['\"]kill['\"]\s*,\s*target\s*:\s*['\"]([^'\"]+)['\"]", template))
+    alias_block = template[template.find("const PILOT_LEGACY_MAP"):]
+    alias_block = alias_block[:alias_block.find("});")]
+    aliased = set(re.findall(r"['\"]([^'\"]+)['\"]\s*:\s*['\"][a-z0-9_]+['\"]", alias_block))
+    spawn = set()
+    for name, m in parsed["DB_MAPS"].items():
+        if name in aliased:
+            continue
+        spawn.update(int(x) for x in (m.get("monsters") or []))
+        if m.get("mvp"):
+            spawn.add(int(m["mvp"]))
+    for m in (parsed["DB_PRT_PILOT"].get("maps") or {}).values():
+        spawn.update(int(s[0]) for s in (m.get("spawns") or []))
+        if m.get("mvp"):
+            spawn.add(int(m["mvp"]))
+    by_name = {}
+    for mid, mon in parsed["DB_MONSTERS"].items():
+        by_name.setdefault(mon.get("name"), set()).add(int(mid))
+    return sorted(t for t in targets if not (by_name.get(t, set()) & spawn))
+
+
+def audit_quest_kill_targets(template, parsed):
+    """Fail the build when a quest asks to kill a monster that spawns nowhere."""
+    missing = kill_targets_without_spawn(template, parsed)
+    if missing:
+        raise ValueError("출현 맵 없는 퀘스트 처치 대상: " + ", ".join(missing))
+    n = len(set(re.findall(r"type\s*:\s*['\"]kill['\"]\s*,\s*target\s*:\s*['\"]([^'\"]+)['\"]", template)))
+    print(f"OK - quest kill target spawn audit ({n} kill target(s))")
+
+
 # P2-A: canonical effect (type,key) 허용 목록 -- tools/canonicalize_combos.py의
 # VERIFIED_* 표와 정확히 같은 집합이어야 한다. 둘이 갈라지면(예: 생성 스크립트에
 # 새 vocabulary를 추가했는데 여기를 안 고치면) "unknown canonical effect key"로 즉시
@@ -737,7 +774,7 @@ def audit_prt_pilot(pilot, maps, monsters, mvp):
         if m.get("mvp") and str(m["mvp"]) not in mvp:
             errors.append(f"{mid}: MVP {m['mvp']}가 db-mvp-respawn에 없음")
         for t in m.get("warps") or []:
-            if t not in pm and t not in (pilot.get("bridges") or {}) and not t.startswith(("prt_monk", "prt_gld", "pay_gld", "in_moc_16")):
+            if t not in pm and t not in (pilot.get("bridges") or {}) and not t.startswith(("prt_monk", "prt_gld", "pay_gld", "in_moc_16", "gefg_cas")):
                 errors.append(f"{mid}: 워프 목적지 {t}가 시범 맵도 다리도 아님")
     for o, legacy in (pilot.get("bridges") or {}).items():
         if legacy not in maps:
@@ -835,6 +872,7 @@ def main():
         raise ValueError("프론테라 시범 맵 데이터 오류:\n  - " + "\n  - ".join(pilot_errors))
     print("OK - prontera pilot map audit")
     audit_quest_item_sources(template, parsed)
+    audit_quest_kill_targets(template, parsed)
     drop_errors = audit_monster_drops(parsed["DB_MONSTERS"], parsed["DB_ITEMS"])
     if drop_errors:
         joined = "\n  - ".join(drop_errors)

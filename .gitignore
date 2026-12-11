@@ -12,3 +12,6 @@ Thumbs.db
 # 세이브·런타임 (로컬 전용)
 *.save.json
 savedata*.json
+
+# Playwright 로컬 화면 시험 (tools/run_e2e.js) — 브라우저도 이 안(.local-browsers)에 둔다
+node_modules/

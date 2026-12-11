@@ -251,7 +251,10 @@ window.actorInteractionRun=function(idx){
 function aiJobContext(name,p){
   if(typeof getJobQuestId!=='function'||typeof getJobQuest!=='function') return {ok:true,reason:'',questId:null,q:null,jq:null};
   let questId=getJobQuestId(name,p.job);
-  if(!questId) return {ok:false,reason:'현재 직업으로 이 인물에게서 진행할 전직 절차가 없습니다.',questId:null,q:null,jq:null};
+  if(!questId){
+    let hint=typeof transValhallaHint==='function'?transValhallaHint(name,p):'';
+    return {ok:false,reason:hint?'전승 2차 전직은 발할라의 직업별 안내자가 맡습니다.':'현재 직업으로 이 인물에게서 진행할 전직 절차가 없습니다.',questId:null,q:null,jq:null};
+  }
   let q=getJobQuest(questId);
   if(!q) return {ok:false,reason:'전직 정보를 찾을 수 없습니다.',questId,jq:null,q:null};
   let jq=p.jobQuests&&p.jobQuests[questId];
@@ -270,6 +273,8 @@ function aiJobContext(name,p){
   if(needJob&&p.job!==needJob) return {ok:false,reason:`${needJob} 상태여야 이 시험을 받을 수 있습니다.`,questId,q,jq};
   if(q.reqJobLv&&(p.jobLv||1)<q.reqJobLv) return {ok:false,reason:`Job Lv.${q.reqJobLv} 이상 필요 · 현재 ${p.jobLv||1}`,questId,q,jq};
   if(q.reqBaseLv&&(p.baseLv||1)<q.reqBaseLv) return {ok:false,reason:`Base Lv.${q.reqBaseLv} 이상 필요 · 현재 ${p.baseLv||1}`,questId,q,jq};
+  let transBlock=typeof transJobBlockReason==='function'?transJobBlockReason(q,p):'';
+  if(transBlock) return {ok:false,reason:transBlock,questId,q,jq};
   if(q.reqRebirthEligible&&typeof checkRebirthEligibility==='function'){
     let reason=checkRebirthEligibility(p); if(reason) return {ok:false,reason,questId,q,jq};
   }
