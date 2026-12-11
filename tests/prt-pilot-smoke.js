@@ -31,8 +31,8 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8
 // + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10
 // + 생체연구소 3 + 타나토스 타워 12 + 마그마 던전 2·휘겔 필드 7·리히타르젠 필드 3
-// + 어비스 호수 3·오딘 신전 3)
-assert.strictEqual(pilotIds.length, 208);
+// + 어비스 호수 3·오딘 신전 3 + 라헬 필드 13·얼음 동굴 3·아루나펠츠 신전 성역 5)
+assert.strictEqual(pilotIds.length, 229);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -138,11 +138,13 @@ assert.strictEqual(api.getMap('beach_dun').hasMvp, 257);           // 타오 군
 assert.strictEqual(api.getMap('cmd_fild01').type, '필드');
 assert.strictEqual(api.getMap('beach_dun2').type, '던전');
 for (const [old, id] of [['코모도 필드', 'cmd_fild01'], ['코모도 동굴', 'beach_dun']]) assert.strictEqual(api.mapKey(old), id, old);
-// 움발라: 마을 ↔ 필드 04 ↔ 02 ↔ 01·03, 마을 ↔ 던전 1층 ↔ 2층 ↔ 이그드라실 줄기(나무 안 건물 um_in은 접음)
+// 움발라: 마을 ↔ 필드 04 ↔ 02 ↔ 01·03, 마을 ↔ 던전 1층 ↔ 2층 → 이그드라실 줄기(나무 안 건물 um_in은 접음).
+// 던전 2층 → 줄기는 원작대로 한 방향(나무 구멍으로 떨어짐, 되돌아오는 워프 없음 — 2026-12-11 bridgeOut)
 for (const [a, b] of [['움발라', 'um_fild04'], ['um_fild04', 'um_fild02'], ['um_fild02', 'um_fild01'], ['um_fild02', 'um_fild03'],
-  ['움발라', 'um_dun01'], ['um_dun01', 'um_dun02'], ['um_dun02', '이그드라실 줄기']]) {
+  ['움발라', 'um_dun01'], ['um_dun01', 'um_dun02']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
+assert(linked('um_dun02', '이그드라실 줄기') && !linked('이그드라실 줄기', 'um_dun02'), '움발라 던전 2층 -> 이그드라실 줄기 한 방향');
 assert(!linked('움발라', '이그드라실 줄기'), '옛 지름길 움발라 -> 이그드라실 줄기 없음');
 assert.strictEqual(api.getMap('um_fild02').type, '필드');
 assert.strictEqual(api.getMap('um_dun01').type, '던전');
@@ -155,10 +157,13 @@ for (const [a, b] of [['알데바란', 'yuno_fild01'], ['유노', 'yuno_fild04']
 }
 // 마그마 던전 1층 ↔ 2층. 휘겔 필드: 마을 ↔ 06, 01 ↔ 타나토스 1층(연출 맵 접음), 05 ↔ 어비스 호수 1층 ↔ 2층 ↔ 3층, 07 ↔ 유노 필드 09.
 // 오딘 신전: 휘겔 ↔ 서쪽 지역(뱃사공 스크립트) ↔ 남쪽 ↔ 북쪽. 북쪽의 퀘스트 맵(que_hugel)은 잇지 않음
-// 리히타르젠 필드: 마을 ↔ 01 ↔ 라헬 필드, 02 ↔ 아인브로크 필드 03, 03 ↔ 아인브로크 필드 08
+// 리히타르젠 필드: 마을 ↔ 01 ↔ 라헬 필드 06, 02 ↔ 아인브로크 필드 03, 03 ↔ 아인브로크 필드 08
+// 라헬: 마을 ↔ 필드 11·12, 필드 01 ↔ 얼음 동굴 1층 ↔ 2층 ↔ 3층, 마을(신전 접음) ↔ 성역 1층 북쪽 구역, 필드 11·13 ↔ 베인스 필드
 for (const [a, b] of [['mag_dun01', 'mag_dun02'], ['휘겔', 'hu_fild06'], ['hu_fild01', 'tha_t01'], ['hu_fild05', 'abyss_01'], ['abyss_01', 'abyss_02'], ['abyss_02', 'abyss_03'], ['휘겔', 'odin_tem01'],
   ['odin_tem01', 'odin_tem02'], ['odin_tem02', 'odin_tem03'],
-  ['hu_fild07', 'yuno_fild09'], ['hu_fild04', 'yuno_fild06'], ['리히타르젠', 'lhz_fild01'], ['lhz_fild01', '라헬 필드'],
+  ['hu_fild07', 'yuno_fild09'], ['hu_fild04', 'yuno_fild06'], ['리히타르젠', 'lhz_fild01'], ['lhz_fild01', 'ra_fild06'],
+  ['라헬', 'ra_fild11'], ['라헬', 'ra_fild12'], ['ra_fild01', 'ice_dun01'], ['ice_dun01', 'ice_dun02'], ['ice_dun02', 'ice_dun03'],
+  ['라헬', 'ra_san01'], ['ra_san01', 'ra_san02'], ['ra_fild11', '베인스 필드'], ['ra_fild13', '베인스 필드'],
   ['lhz_fild02', 'ein_fild03'], ['lhz_fild03', 'ein_fild08']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
@@ -166,6 +171,13 @@ for (const [a, b] of [['mag_dun01', 'mag_dun02'], ['휘겔', 'hu_fild06'], ['hu_
 for (const [a, b] of [['휘겔', 'tha_t01'], ['휘겔', 'abyss_01'], ['유노', 'hu_fild06']]) assert(!linked(a, b) && !linked(b, a), `옛 지름길 ${a} <-> ${b} 없음`);
 assert(!api.mapConnections('odin_tem03').some((k) => /que_/.test(k)), '퀘스트 맵 없음');
 for (const [old, id] of [['어비스 호수 심층', 'abyss_01'], ['오딘 신전', 'odin_tem01']]) assert.strictEqual(api.mapKey(old), id, old);
+// 라헬 권역: 옛 지명은 입구 층·원작 공항 맵으로. 퀘스트 맵(얼음 동굴 4층·이미르 방) 없음, 옛 지름길 베인스 필드 ↔ 라헬 필드 없음
+for (const [old, id] of [['아루나펠츠 신전 성역', 'ra_san01'], ['얼음 동굴', 'ice_dun01'], ['라헬 필드', 'ra_fild12']]) assert.strictEqual(api.mapKey(old), id, old);
+assert(!['ice_dun03', 'ra_san01'].some((m) => api.mapConnections(m).some((k) => /ice_dun04|que_/.test(k))), '라헬 퀘스트 맵 없음');
+assert(linked('ra_san04', 'ra_san05') && !linked('ra_san05', 'ra_san04'), '성역 2층은 1층에서 한 방향(원작), 나가는 길은 신전');
+assert(linked('ra_san05', '라헬') && !linked('라헬', 'ra_san05'), '라헬에서 성역 2층으로 바로 못 들어감(잠긴 1층 건너뛰기 없음)');
+assert(linked('리히타르젠', 'lhz_dun01'), '생체연구소 1층 입구(원작 스크립트)는 두 방향 유지');
+assert(!linked('베인스 필드', 'ra_fild12') && !linked('ra_fild12', '베인스 필드'), '옛 지름길 베인스 필드 <-> 라헬 필드 없음');
 for (const [old, id] of [['마그마 던전', 'mag_dun01'], ['휘겔 필드', 'hu_fild06'], ['리히타르젠 필드', 'lhz_fild01']]) assert.strictEqual(api.mapKey(old), id, old);
 // 아인브로크 필드: 마을 ↔ 04·08, 아인베흐(아인브로크로 접음) ↔ 09, 03·08 ↔ 리히타르젠 필드 02·03
 for (const [a, b] of [['아인브로크', 'ein_fild04'], ['아인브로크', 'ein_fild08'], ['아인브로크', 'ein_fild09'], ['ein_fild03', 'lhz_fild02'],
@@ -195,7 +207,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
-  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', 'mag_dun02', 'hu_fild03', 'lhz_fild03', 'abyss_03', 'odin_tem03', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', 'mag_dun02', 'hu_fild03', 'lhz_fild03', 'abyss_03', 'odin_tem03', 'ra_fild10', 'ice_dun03', 'ra_san05', '베인스', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────

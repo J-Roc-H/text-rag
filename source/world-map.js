@@ -26,13 +26,17 @@
     '아인브로크':[1065,85], 'ein_fild07':[1255,85],
     'ein_fild08':[1065,175], 'ein_fild09':[1160,175], 'ein_fild10':[1255,175],
     // 리히타르젠 필드 3장(2026-12-11): 03은 아인브로크 필드 08 남쪽, 02는 그 서쪽(북쪽 아인브로크 필드 03과 이어짐),
-    // 01은 02 남쪽이고 마을·라헬 필드와 맞닿는다. 라헬·베인스 줄은 한 칸씩 아래로
+    // 01은 02 남쪽이고 마을과 맞닿는다
     'lhz_fild02':[970,265], 'lhz_fild03':[1065,265],
     'lhz_fild01':[970,355], '리히타르젠':[1065,355],
-    '라헬 필드':[970,445],
-    '라헬':[1065,445],
-    '베인스 필드':[970,535],
-    '베인스':[1065,535],
+    // 라헬 필드 13장(2026-12-11): tools/world_grid_from_warps.py --ignore-layout 격자 그대로(필드끼리 상대 위치 유지).
+    // 원작은 필드 06이 리히타르젠 필드 01과 이어지지만 그 서쪽은 프론테라 필드가 차지해, 리히타르젠 동쪽 빈 칸에 둔다.
+    // 라헬 마을은 필드 11(서)·12(동) 사이, 베인스 필드(아직 변환 전)는 필드 11·마을 남쪽
+    'ra_fild01':[1350,175],
+    'ra_fild02':[1160,265], 'ra_fild03':[1255,265], 'ra_fild04':[1350,265], 'ra_fild05':[1445,265], 'ra_fild06':[1540,265],
+    'ra_fild07':[1160,355], 'ra_fild08':[1350,355], 'ra_fild09':[1445,355],
+    'ra_fild10':[1065,445], 'ra_fild11':[1160,445], '라헬':[1255,445], 'ra_fild12':[1350,445],
+    '베인스':[1065,535], '베인스 필드':[1255,535], 'ra_fild13':[1350,535],
 
     // 묘르닐 산맥 원작 필드 12장(2026-12-11): tools/world_grid_from_warps.py 제안 그대로(필드끼리 겹침·갈림 없음).
     'mjolnir_12':[650,25],
@@ -96,7 +100,7 @@
 
   const WM_REGION_LABELS = [
     {x:700,y:-575,text:'룬 미드가츠 · 슈발츠발드'},
-    {x:1180,y:445,text:'아루나펠츠'},
+    {x:1450,y:140,text:'아루나펠츠'},
     {x:1325,y:610,text:'이세계'}
   ];
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
@@ -506,17 +510,20 @@
     // Flight links are presentation only: never insert them in the walking graph.
     const flights=[];
     const routes=(typeof DB!=='undefined' && DB.airships && DB.airships.routes)||{};
-    const selectedPort=(mapData(selected)||{}).transport
+    // 정박지는 옛 지명일 수 있다(라헬 필드 → 원작 공항 맵 ra_fild12) — 원작 맵 키로 맞춘다
+    const portKey=s=>(typeof mapKey==='function' && mapKey(s)) || s;
+    const at=s=>layout[s]||layout[portKey(s)];
+    const selectedPort=portKey((mapData(selected)||{}).transport
       ? ((typeof G!=='undefined' && G.player && G.player.airshipTrip && G.player.airshipTrip.origin)||'유노')
-      : displayNameFor(selected);
+      : selected);
     Object.entries(routes).forEach(([id,r])=>{
-      if(!r.stops.includes(selectedPort)) return;
+      if(!r.stops.some(s=>portKey(s)===selectedPort)) return;
       const seenFlights=new Set();
       r.stops.forEach((a,i)=>{
         const b=r.stops[(i+1)%r.stops.length],key=edgeKey(a,b);
-        if(!layout[a]||!layout[b]||seenFlights.has(key)) return;
+        if(!at(a)||!at(b)||seenFlights.has(key)) return;
         seenFlights.add(key);
-        const [x1,y1]=layout[a],[x2,y2]=layout[b];
+        const [x1,y1]=at(a),[x2,y2]=at(b);
         flights.push(`<line class="wm-flight ${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><title>${esc(r.name)} · ${esc(a)} — ${esc(b)}</title></line>`);
       });
     });

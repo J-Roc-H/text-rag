@@ -151,6 +151,36 @@ def build_en2kr(mons, items, info, drops):
     return en2kr
 
 
+def equipment_hints(items):
+    """원작 장비 영문 키 -> 게임 아이템 후보 (2026-12-11).
+
+    볼트 장비 번역표(영문 표시명 -> 한글)를 거쳐 띄어쓰기·밑줄을 무시하고 게임 아이템 이름과 맞춘다.
+    번역표에 슬롯·의상 변형(_C·_M)과 틀린 줄(Skin_Of_Ventus -> 모로크_현신4)이 섞여 있어 자동으로 채택하지 않고
+    missing 옆에 후보로만 보인다 — 맞으면 build_en2kr 직역 표에 옮긴다.
+    """
+    e2k = {}
+    for fn, col in [("장비DB_무기_한글화작업_결과.csv", "이름(한)"), ("장비DB_방어구및악세_한글작업용_translated.csv", "한글이름")]:
+        path = os.path.join(VDB, fn)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                if r.get(col):
+                    e2k.setdefault(r["이름(영)"].strip().lower(), set()).add(r[col].strip())
+    flat = lambda x: re.sub(r"[\s()\[\]_]", "", x)
+    by_flat = {}
+    for k in items:
+        if not re.search(r"_(C|M|\d+)$", k):  # 의상·변형 항목은 후보에서 뺀다
+            by_flat.setdefault(flat(k), set()).add(k)
+
+    def hint(en):
+        out = set()
+        for kr in e2k.get(en.replace("_", " ").strip().lower(), ()):
+            out |= by_flat.get(flat(kr), set())
+        return sorted(out)
+    return hint
+
+
 def main():
     mpath = os.path.join(DATA, "db-monsters.json")
     raw = open(mpath, "rb").read()
@@ -160,6 +190,8 @@ def main():
     drops = rows("몬스터 드롭 아이템.csv", "몬스터ID")
 
     en2kr = build_en2kr(mons, items, info, drops)
+    hint = equipment_hints(items)
+    show = lambda missing: str(missing) + "".join(f" 후보 {en}->{'/'.join(h)}" for en in dict.fromkeys(missing) if (h := hint(en)))
 
     def card_for(name, en, old_drops=None):
         # 카드: ① 「이름 카드」 ② 괄호 뗀 이름 — 원작 다섯 형태가 같은 Plasma_Card를 드롭하는 플라즈마만(SHARED_CARDS).
@@ -220,7 +252,7 @@ def main():
         raw = raw[:i] + head + json.dumps(entry, ensure_ascii=False, separators=(",", ":")).encode() + tail + raw[j:]
         mons[gid] = entry
         changed = True
-        print(f"align {gid} {cur['name']} <- original {cid} drops {len(entry['drops'])}/{total} missing={missing}")
+        print(f"align {gid} {cur['name']} <- original {cid} drops {len(entry['drops'])}/{total} missing={show(missing)}")
 
     # ② 이미 추가된 NEW 항목에 카드 연결 규칙이 나중에 생긴 경우 빠진 카드만 덧붙인다(다른 값은 그대로)
     for cid, (name, emoji) in NEW.items():
@@ -267,7 +299,7 @@ def main():
         open(tmp, "wb").write(raw)
         os.replace(tmp, mpath)
     for a in added:
-        print(f"add {a[0]} {a[1]} drops {a[2]}/{a[3]} missing={a[4]}")
+        print(f"add {a[0]} {a[1]} drops {a[2]}/{a[3]} missing={show(a[4])}")
     if not added:
         print("nothing to add")
 
