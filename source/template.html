@@ -1318,11 +1318,11 @@ const PILOT_LEGACY_MAP = Object.freeze({
   "생체연구소 1층":"lhz_dun01", "생체연구소 2층":"lhz_dun02", "생체연구소 3층(위험)":"lhz_dun03", "생체연구소 4층(극악)":"lhz_dun03",
   "타나토스 타워 1층":"tha_t01", "타나토스 타워 상층":"tha_t07",
   // 마그마 던전·휘겔/리히타르젠 필드(2026-12-11): 던전은 1층, 필드는 마을과 맞닿은 맵
-  "마그마 던전":"mag_dun01", "휘겔 필드":"hu_fild06", "리히타르젠 필드":"lhz_fild01"
+  "마그마 던전":"mag_dun01", "휘겔 필드":"hu_fild06", "리히타르젠 필드":"lhz_fild01",
+  // 어비스 호수·오딘 신전(2026-12-11): 옛 압축 묶음 → 입구 층(어비스는 휘겔 필드 05, 오딘은 휘겔 뱃사공이 닿는 곳)
+  "어비스 호수 심층":"abyss_01", "오딘 신전":"odin_tem01"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "어비스 호수 심층":"abyss_lake",
-  "오딘 신전":"odin_temple",
   "아루나펠츠 신전 성역":"ra_sanctuary", "얼음 동굴":"ice_dungeon",
   "토르 화산":"thor_volcano", "게페니아":"gefenia"
 });
@@ -7956,7 +7956,7 @@ const DUNGEON_LOCKS = {
   "tur_dun01":              { msg:"⚠️ 거칠게 울부짖는 거대 바다거북들이 뱃길을 막고 있습니다. 부두의 거북 할아버지에게 입장료를 내야 합니다." },
   "treasure01":             { msg:"⚠️ 침몰선 주변에 차갑고 음산한 기운이 가득합니다. 피스크에게 입장료를 내야 합니다." },
   "iz_dun00":               { msg:"⚠️ 바이란 섬으로 가는 뱃길이 없습니다. 이즈루드 부두 선원에게 승선료를 내야 합니다." },
-  "오딘 신전":              { msg:"⚠️ 신들의 강렬한 기운이 발을 묶어 놓습니다. 휘겔의 발굴 안내인에게 탐사 지원금을 내야 합니다." },
+  "odin_tem01":             { msg:"⚠️ 신들의 강렬한 기운이 발을 묶어 놓습니다. 휘겔의 발굴 안내인에게 탐사 지원금을 내야 합니다." },
   "아루나펠츠 신전 성역":    { msg:"⚠️ 여신 프레이야의 성스러운 빛이 강하게 가로막습니다. 네마에게 성역 입장 의식을 먼저 거쳐야 합니다." },
   "lhz_dun01":              { msg:"⚠️ 중무장한 레켄버 경비원들이 입구를 굳게 지키고 있습니다. 피쉬본에게 비밀 통로를 물어보세요." },
   "게페니아":               { msg:"⚠️ 어둠의 기운이 강하게 막아섭니다. '더 사인' 퀘스트를 완료하고 루시퍼의 비탄을 획득해야 입장할 수 있습니다." },
@@ -8161,13 +8161,15 @@ window.talkNPC = function(nm){
   if (n.service === 'dungeon_access') {
     let cost = n.cost || 0;
     let targetMap = n.targetMap || '';
+    // targetMap은 해금 키(원작 맵 id일 수 있음) — 화면에는 지명으로
+    let targetLabel = (typeof mapLabel==='function' && targetMap) ? mapLabel(targetMap) : targetMap;
     if (p.zeny < cost) {
       log(`${n.emoji} ${nm}: "입장료는 ${cost.toLocaleString()}z입니다. 제니가 부족하시군요."`, 'npc');
       return;
     }
     openModal(`${n.emoji} ${nm}`,
       `<div style="font-size:12px; line-height:1.8;">
-        <b>${targetMap}</b> 입장료: <b style="color:var(--gold-light);">${cost.toLocaleString()}z</b><br>
+        <b>${targetLabel}</b> 입장료: <b style="color:var(--gold-light);">${cost.toLocaleString()}z</b><br>
         <span style="font-size:11px; color:var(--text-dim);">보유 제니: ${p.zeny.toLocaleString()}z</span>
       </div>`,
       [
@@ -8175,10 +8177,10 @@ window.talkNPC = function(nm){
           p.zeny -= cost;
           if (!p.unlockedMaps) p.unlockedMaps = {};
           p.unlockedMaps[targetMap] = true;
-          log(`${n.emoji} ${nm}: "${targetMap} 입장을 허가합니다. 조심하십시오!"`, 'npc');
+          log(`${n.emoji} ${nm}: "${targetLabel} 입장을 허가합니다. 조심하십시오!"`, 'npc');
           log(`💰 -${cost.toLocaleString()}z (입장료)`, 'warning');
-          log(`🗺️ <b>[${targetMap}]</b> 입장이 해금되었습니다!`, 'quest');
-          notify(`던전 해금: ${targetMap}`, 'gold');
+          log(`🗺️ <b>[${targetLabel}]</b> 입장이 해금되었습니다!`, 'quest');
+          notify(`던전 해금: ${targetLabel}`, 'gold');
           updateUI();
         }},
         { label: '나중에', action: () => {} }

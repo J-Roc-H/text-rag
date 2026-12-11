@@ -421,6 +421,54 @@ def audit_monster_drops(monsters, items):
     return errors
 
 
+# 이름과 다른 카드를 드롭하는 것이 원작 그대로인 몬스터 (rAthena 드롭표 근거, 2026-12-11)
+CARD_NAME_EXCEPTIONS = {
+    "피에르": "앙드레 카드",      # 원작 1160 Pierre -> Andre_Card
+    "데니로": "앙드레 카드",      # 원작 1105 Deniro -> Andre_Card
+    "레이드릭": "데이드릭 카드",  # 원작 1163 Raydric -> Daydric_Card
+}
+# 원작에서 여러 형태가 한 카드를 같이 드롭: 괄호 뗀 이름의 카드 (tools/add_pilot_monsters.py SHARED_CARDS와 같음)
+CARD_SHARED_BASES = {"플라즈마"}
+
+
+def audit_monster_cards(pilot, monsters, items):
+    """원작 맵 몬스터의 카드 연결 감사 (2026-12-11).
+
+    ① 출현하는데 「이름 카드」 아이템이 있는데도 카드를 드롭하지 않음 — 원작 수치로 맞출 때 카드가 빠지던 사고(딜리터)
+    ② 이름과 다른 카드를 드롭 — 괄호 뗀 이름으로 엉뚱한 카드를 잇던 사고(픽키(알) -> 픽키 카드).
+       띄어쓰기·괄호 순서 차이는 같은 이름으로 본다(딜리터(지상) = 지상 딜리터)
+    """
+    def key(s):
+        return frozenset(re.sub(r"[()]", " ", s.replace("카드", "")).split()) or frozenset()
+
+    def flat(s):
+        return re.sub(r"[\s()]", "", s.replace("카드", ""))
+
+    card_keys = {}
+    for k in items:
+        if k.endswith("카드"):
+            card_keys.setdefault(key(k), k)
+            card_keys.setdefault(frozenset([flat(k)]), k)
+    ids = {str(i) for m in pilot.get("maps", {}).values() for i, _ in m.get("spawns", [])}
+    ids |= {str(m["mvp"]) for m in pilot.get("maps", {}).values() if m.get("mvp")}
+    errors = []
+    for mid in sorted(ids, key=int):
+        mon = monsters.get(mid) or {}
+        name = mon.get("name", "")
+        base = re.sub(r"\(.*?\)$", "", name).strip()
+        own = {key(name), frozenset([flat(name)])}
+        if base in CARD_SHARED_BASES:
+            own |= {key(base), frozenset([flat(base)])}
+        cards = [c for c in (mon.get("drops") or {}) if c.endswith("카드")]
+        if not cards and any(o in card_keys for o in own):
+            errors.append(f"{name}({mid}): 카드 아이템이 있는데 드롭하지 않음")
+        for c in cards:
+            if ({key(c), frozenset([flat(c)])} & own) or CARD_NAME_EXCEPTIONS.get(name) == c:
+                continue
+            errors.append(f"{name}({mid}): 이름과 다른 카드 {c} 드롭")
+    return errors
+
+
 def audit_mvp_respawn(respawn, maps, monsters):
     """[보스 기척] MVP 리젠 주기 데이터 감사.
 
@@ -878,6 +926,10 @@ def main():
         joined = "\n  - ".join(drop_errors)
         raise ValueError(f"몬스터 드롭 키 DB 미등록 (조용한 드롭 실패):\n  - {joined}")
     print("OK - monster drop key audit")
+    card_errors = audit_monster_cards(parsed["DB_PRT_PILOT"], parsed["DB_MONSTERS"], parsed["DB_ITEMS"])
+    if card_errors:
+        raise ValueError("원작 맵 몬스터 카드 연결 오류:\n  - " + "\n  - ".join(card_errors))
+    print("OK - monster card link audit")
     respawn_errors = audit_mvp_respawn(parsed["DB_MVP_RESPAWN"], parsed["DB_MAPS"], parsed["DB_MONSTERS"])
     if respawn_errors:
         joined = "\n  - ".join(respawn_errors)
