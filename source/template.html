@@ -1299,11 +1299,13 @@ const PILOT_LEGACY_MAP = Object.freeze({
   "게펜 필드":"gef_fild00", "오크 마을":"gef_fild10", "오크 던전 1층":"orcsdun01",
   "게펜 지하 던전 1층":"gef_dun00", "게펜 지하 던전 최하층":"gef_dun02",
   // 묘르닐 권역 확대(2026-12-11): 묘르닐 산맥=옛 지역의 MVP 미스트레스 서식지(mjolnir_04), 폐광 던전 1층=mjo_dun01
-  "묘르닐 산맥":"mjolnir_04", "폐광 던전 1층":"mjo_dun01"
+  "묘르닐 산맥":"mjolnir_04", "폐광 던전 1층":"mjo_dun01",
+  // 글래스트 헤임·알데바란 시계탑 확대(2026-12-11): 예전 분리 묶음(기사단·지하수로·시계탑 심층)과 시계탑 1층 직결을 원작 맵으로.
+  // 시계탑 심층=지상 1층 바로 아래 지하 1층(alde_dun01)
+  "글래스트 헤임 입구":"glast_01", "글래스트 헤임 기사단":"gl_knt01", "글래스트 헤임 지하수로":"gl_sew01",
+  "알데바란 시계탑 1층":"c_tower1", "알데바란 시계탑 심층":"alde_dun01"
 });
 const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "글래스트 헤임 기사단":"gl_knight", "글래스트 헤임 지하수로":"gl_sewer",
-  "알데바란 시계탑 심층":"clock_tower",
   "광산 던전":"einbech_mine", "어비스 호수 심층":"abyss_lake",
   "오딘 신전":"odin_temple", "타나토스 타워 상층":"thanatos_tower",
   "아루나펠츠 신전 성역":"ra_sanctuary", "얼음 동굴":"ice_dungeon",
@@ -1326,6 +1328,8 @@ function getMap(ref){
   if(DB.maps && DB.maps[key]) return DB.maps[key];                 // 현행 한국어 키
   if(DB.mapIdIndex && DB.mapIdIndex[key]) return DB.maps[DB.mapIdIndex[key]]; // 새 실맵 ID
   let alias = MAP_LEGACY_ALIASES[key] || PILOT_LEGACY_MAP[key];
+  // 옛 별칭이 가리키던 지역이 다시 원작 맵 별칭이 된 경우(프론테라 평원 → 프론테라 남쪽 평원 → prt_fild08) 한 번 더 따라간다
+  if(alias && DB.maps && !DB.maps[alias] && PILOT_LEGACY_MAP[alias]) alias = PILOT_LEGACY_MAP[alias];
   return alias && DB.maps ? (DB.maps[alias]||null) : null;         // 1:1 옛 이름만
 }
 function mapKey(ref){
@@ -1530,9 +1534,10 @@ function loadDB(){
   rebuildMapIndex();
   installMapSpawns();
   rebuildMapIndex();
-  installMapConnections();
-  rebuildMapIndex();
+  // 원작 맵(시범)을 먼저 깔고 연결 규칙을 얹는다 — 시계탑 열쇠 조건(c_tower3→c_tower4)이 원작 맵 위에 걸리도록(2026-12-11)
   installPilotMaps();
+  rebuildMapIndex();
+  installMapConnections();
   rebuildMapIndex();
   DB.npcs         = j('db-npcs');
   DB.skills       = (typeof DB_SKILLS !== 'undefined') ? DB_SKILLS : {};
