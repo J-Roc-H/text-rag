@@ -27,10 +27,13 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 알베르타·소그라트 사막 확대 (2026-11-24)
                "npc/pre-re/mobs/dungeons/treasure.txt", "npc/pre-re/mobs/dungeons/tur_dun.txt",
                "npc/pre-re/mobs/fields/morocc.txt", "npc/pre-re/mobs/dungeons/anthell.txt",
-               "npc/pre-re/mobs/dungeons/moc_pryd.txt", "npc/pre-re/mobs/dungeons/in_sphinx.txt"]
+               "npc/pre-re/mobs/dungeons/moc_pryd.txt", "npc/pre-re/mobs/dungeons/in_sphinx.txt",
+               # 게펜 권역 확대 (2026-12-11)
+               "npc/pre-re/mobs/fields/geffen.txt", "npc/pre-re/mobs/dungeons/gef_dun.txt", "npc/pre-re/mobs/dungeons/orcsdun.txt"]
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
-                   r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d)$")
+                   r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
+                   r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d)$")
 
 
 def group_of(map_id):
@@ -61,6 +64,13 @@ def group_of(map_id):
         return "모로크 피라미드", f"모로크 피라미드 {int(map_id[-2:])}층"
     if map_id.startswith("in_sphinx"):
         return "모로크 스핑크스", f"모로크 스핑크스 {map_id[-1]}층"
+    # 게펜 권역: 옛 TextRag 이름(게펜 필드·게펜 지하 던전 n층·오크 던전 n층)을 묶음으로, 층 번호는 원작 맵 번호 기계식
+    if map_id.startswith("gef_fild"):
+        return "게펜 필드", f"게펜 필드 {map_id[-2:]}"
+    if map_id.startswith("gef_dun"):
+        return "게펜 지하 던전", f"게펜 지하 던전 {int(map_id[-2:]) + 1}층"
+    if map_id.startswith("orcsdun"):
+        return "오크 던전", f"오크 던전 {int(map_id[-2:])}층"
     raise ValueError(map_id)
 
 
@@ -73,7 +83,9 @@ BRIDGE_RULES = [
     (r"^payon$", "페이욘"),
     (r"^pay_arche$", "페이욘"),       # 궁수 마을(TextRag에 없음) — 페이욘 동굴 입구를 페이욘에 바로 잇는다
     (r"^alberta$", "알베르타"),
-    (r"^gef_fild\d\d$", "게펜 필드"),
+    (r"^geffen$", "게펜"),
+    (r"^gef_tower$", "게펜"),         # 게펜 탑(마을 안 건물) — 게펜 지하 던전 입구를 게펜에 바로 잇는다
+    (r"^glast_01$", "글래스트 헤임 입구"),
     (r"^mjolnir_\d\d$", "묘르닐 산맥"),
     (r"^morocc$", "모로크"),
     (r"^moc_ruins$", "모로크"),       # 모로크 폐허(몬스터 없음, 마을 바로 옆) — 피라미드 입구
@@ -82,9 +94,11 @@ BRIDGE_RULES = [
     (r"^cmd_fild\d\d$", "코모도 필드"),
 ]
 # 몬스터 없는 통로 맵(다리 대상도 아님): 양쪽 이웃을 바로 잇는다. 피라미드 지하 연결 통로(1층 <-> 5층)
-PASSTHROUGH = {"moc_prydb1"}
+# 오크 마을 집 안(in_orcs01, 게펜 필드 10의 오크 던전 입구 건물)도 몬스터 없는 통로라 접는다
+PASSTHROUGH = {"moc_prydb1", "in_orcs01"}
 # 변환하지 않는 원작 맵: 모로크 파괴 이벤트 맵(출현이 모로크의 현신·상처받은 모로크뿐, TextRag 몬스터로 못 맞춤)
-EXCLUDE = {"moc_fild21", "moc_fild22"}
+# 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
+EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03"}
 
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
 SCRIPT_HEAD = re.compile(r"^([a-z0-9_]+),\d+,\d+,\d+\tscript\t")
@@ -227,7 +241,7 @@ def main():
 
     head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,

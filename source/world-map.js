@@ -21,12 +21,18 @@
     '베인스':[1160,520],
 
     '묘르닐 산맥':[555,295],
-    '게펜':[225,385],
-    '게펜 필드':[365,385],
+    // 게펜 권역 원작 필드 15장(2026-12-11): 같은 칸 체계, 원작 워프 가장자리 기준(gef_fild00 동쪽=prt_fild00,
+    // gef_fild01 동쪽=prt_fild04, gef_fild02 동쪽=prt_fild07·남쪽=prt_fild10, gef_fild03 남쪽·gef_fild11 동쪽=prt_fild11).
+    // 서쪽 끝 열(gef_fild06·08·12)이 x=80이라 지도 왼쪽 경계를 넓혔다.
+    'gef_fild06':[80,205], 'gef_fild05':[175,205], 'gef_fild04':[270,205],
+    'gef_fild08':[80,295], 'gef_fild07':[175,295], '게펜':[270,295], 'gef_fild00':[365,295],
+    'gef_fild12':[80,385], 'gef_fild13':[175,385], 'gef_fild09':[270,385], 'gef_fild01':[365,385],
+    'gef_fild14':[175,475], 'gef_fild10':[270,475], 'gef_fild03':[365,475], 'gef_fild02':[460,475],
+    'gef_fild11':[270,565],
     '프론테라':[650,385],
     // P9 원작 맵 1:1 프론테라 시범: 원작 필드 12장. 원작 워프가 맵 어느 가장자리에 있는지로
     // 칸을 정했다(프론테라 기준 가로 95·세로 90). 묘르닐 산맥=mjolnir_09, 이즈루드·소그라트 사막
-    // 동부(moc_fild01)·게펜 필드(gef_fild01)도 같은 칸 체계에 둔다.
+    // 동부(moc_fild01)·게펜 필드도 같은 칸 체계에 둔다.
     'prt_fild00':[460,295], 'prt_fild01':[650,295], 'prt_fild02':[745,295], 'prt_fild03':[840,295],
     'prt_fild04':[460,385], 'prt_fild05':[555,385], 'prt_fild06':[745,385],
     'prt_fild07':[555,475], 'prt_fild08':[650,475],
@@ -49,7 +55,6 @@
     '모로크':[460,745], 'moc_fild13':[650,745], 'moc_fild03':[745,745],
     'moc_fild12':[460,835], 'moc_fild11':[555,835],
     '코모도 필드':[365,925], 'moc_fild18':[460,925], 'moc_fild17':[555,925], 'moc_fild16':[650,925],
-    '오크 마을':[365,465],
     '코모도':[260,1005],
     '움발라 필드':[475,995],
     '움발라':[585,995],
@@ -70,6 +75,8 @@
   ];
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.
+  // 던전 입구 자동 배치 범위. 게펜 서쪽 끝 열(x=80)은 고정 배치라 이 범위와 무관하고, 화면(viewBox)만 왼쪽으로 넓혔다 —
+  // 입구까지 왼쪽 끝으로 밀려나지 않게 자동 배치 범위는 그대로 둔다(2026-12-11).
   const WM_BOUNDS = {minX:100,maxX:1600,minY:35,maxY:1080};
 
   // Keep every original dungeon entrance available, while allowing the player
@@ -134,17 +141,21 @@
   }
   function dungeonPosition(base, occupied){
     // 입구끼리는 겹치지 않되, 전역 지도 바깥으로 흩어지지 않게 배치한다.
-    for(let ring=1;ring<=8;ring++){
-      for(let dx=-ring;dx<=ring;dx++){
-        for(let dy=-ring;dy<=ring;dy++){
-          if(Math.max(Math.abs(dx),Math.abs(dy))!==ring) continue;
-          const point=[base[0]+dx*100, base[1]+dy*72];
-          if(point[0]<WM_BOUNDS.minX || point[0]>WM_BOUNDS.maxX || point[1]<WM_BOUNDS.minY || point[1]>WM_BOUNDS.maxY) continue;
-          const clear=occupied.every(other=>Math.abs(point[0]-other[0])>=88 || Math.abs(point[1]-other[1])>=58);
-          if(clear) return point;
-        }
+    // 원작 칸이 빽빽해진 뒤(2026-12-11 게펜 권역)에는 「같은 고리 안에서 왼쪽 위부터」 고르면 입구가 기준점에서
+    // 수백 px 떨어진 곳으로 밀려났다 — 반 칸 간격 후보 중 기준점에 가장 가까운 빈자리를 고른다.
+    let best=null, bestD=Infinity;
+    for(let ix=-16;ix<=16;ix++){
+      for(let iy=-20;iy<=20;iy++){
+        if(!ix && !iy) continue;
+        const point=[base[0]+ix*50, base[1]+iy*36];
+        if(point[0]<WM_BOUNDS.minX || point[0]>WM_BOUNDS.maxX || point[1]<WM_BOUNDS.minY || point[1]>WM_BOUNDS.maxY) continue;
+        const d=Math.hypot(ix*50, iy*36);
+        if(d>=bestD) continue;
+        const clear=occupied.every(other=>Math.abs(point[0]-other[0])>=88 || Math.abs(point[1]-other[1])>=58);
+        if(clear){ best=point; bestD=d; }
       }
     }
+    if(best) return best;
     // Last-resort scan also preserves the no-overlap rule.
     for(let y=WM_BOUNDS.minY+36;y<=WM_BOUNDS.maxY-36;y+=72){
       for(let x=WM_BOUNDS.minX+50;x<=WM_BOUNDS.maxX-50;x+=100){
@@ -501,7 +512,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="100 20 1500 1080" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="30 20 1570 1080" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }

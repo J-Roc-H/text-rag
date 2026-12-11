@@ -1,5 +1,5 @@
 {
- "src": "rathena 4cd08b7 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun) + npc/**/warps — 사실값만 추출",
  "maps": {
   "anthell01": {
    "group": "개미 지옥",
@@ -81,6 +81,551 @@
    "warps": [
     "anthell01",
     "cmd_fild08"
+   ]
+  },
+  "gef_dun00": {
+   "group": "게펜 지하 던전",
+   "displayName": "게펜 지하 던전 1층",
+   "spawns": [
+    [
+     79,
+     30
+    ],
+    [
+     26,
+     25
+    ],
+    [
+     20,
+     15
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_dun01",
+    "gef_tower"
+   ]
+  },
+  "gef_dun01": {
+   "group": "게펜 지하 던전",
+   "displayName": "게펜 지하 던전 2층",
+   "spawns": [
+    [
+     53,
+     40
+    ],
+    [
+     409,
+     40
+    ],
+    [
+     206,
+     30
+    ],
+    [
+     51,
+     25
+    ],
+    [
+     133,
+     20
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": 395,
+   "warps": [
+    "gef_dun00",
+    "gef_dun02"
+   ]
+  },
+  "gef_dun02": {
+   "group": "게펜 지하 던전",
+   "displayName": "게펜 지하 던전 3층",
+   "spawns": [
+    [
+     206,
+     40
+    ],
+    [
+     82,
+     35
+    ],
+    [
+     80,
+     20
+    ],
+    [
+     202,
+     20
+    ],
+    [
+     53,
+     10
+    ],
+    [
+     79,
+     10
+    ]
+   ],
+   "mvp": 195,
+   "warps": [
+    "gef_dun01"
+   ]
+  },
+  "gef_fild00": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 00",
+   "spawns": [
+    [
+     1,
+     50
+    ],
+    [
+     3,
+     50
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "geffen",
+    "mjolnir_06",
+    "prt_fild00"
+   ]
+  },
+  "gef_fild01": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 01",
+   "spawns": [
+    [
+     7,
+     50
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     104,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild03",
+    "gef_fild09",
+    "prt_fild04"
+   ]
+  },
+  "gef_fild02": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 02",
+   "spawns": [
+    [
+     31,
+     60
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     491,
+     10
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     105,
+     1
+    ]
+   ],
+   "mvp": 135,
+   "warps": [
+    "gef_fild03",
+    "prt_fild07",
+    "prt_fild10"
+   ]
+  },
+  "gef_fild03": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 03",
+   "spawns": [
+    [
+     31,
+     60
+    ],
+    [
+     483,
+     40
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     129,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild01",
+    "gef_fild02",
+    "gef_fild10",
+    "prt_fild11"
+   ]
+  },
+  "gef_fild04": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 04",
+   "spawns": [
+    [
+     4,
+     60
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     7,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild05",
+    "geffen",
+    "mjolnir_01",
+    "mjolnir_06"
+   ]
+  },
+  "gef_fild05": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 05",
+   "spawns": [
+    [
+     403,
+     50
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     111,
+     30
+    ],
+    [
+     383,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild04",
+    "gef_fild06",
+    "gef_fild07"
+   ]
+  },
+  "gef_fild06": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 06",
+   "spawns": [
+    [
+     99,
+     50
+    ],
+    [
+     508,
+     20
+    ],
+    [
+     39,
+     20
+    ],
+    [
+     382,
+     10
+    ],
+    [
+     381,
+     10
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild05",
+    "gef_fild08",
+    "glast_01"
+   ]
+  },
+  "gef_fild07": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 07",
+   "spawns": [
+    [
+     3,
+     60
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild05",
+    "gef_fild08",
+    "gef_fild13",
+    "geffen"
+   ]
+  },
+  "gef_fild08": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 08",
+   "spawns": [
+    [
+     382,
+     40
+    ],
+    [
+     71,
+     40
+    ],
+    [
+     508,
+     20
+    ],
+    [
+     381,
+     20
+    ],
+    [
+     110,
+     20
+    ],
+    [
+     26,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild06",
+    "gef_fild07",
+    "gef_fild12"
+   ]
+  },
+  "gef_fild09": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 09",
+   "spawns": [
+    [
+     509,
+     60
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     26,
+     10
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild01",
+    "gef_fild10",
+    "gef_fild13"
+   ]
+  },
+  "gef_fild10": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 10",
+   "spawns": [
+    [
+     32,
+     70
+    ],
+    [
+     31,
+     20
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     33,
+     5
+    ]
+   ],
+   "mvp": 136,
+   "warps": [
+    "gef_fild03",
+    "gef_fild09",
+    "gef_fild11",
+    "gef_fild14",
+    "orcsdun01",
+    "orcsdun02"
+   ]
+  },
+  "gef_fild11": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 11",
+   "spawns": [
+    [
+     27,
+     110
+    ],
+    [
+     352,
+     20
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     510,
+     10
+    ],
+    [
+     439,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild10",
+    "prt_fild11"
+   ]
+  },
+  "gef_fild12": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 12",
+   "spawns": [
+    [
+     383,
+     40
+    ],
+    [
+     382,
+     30
+    ],
+    [
+     381,
+     30
+    ],
+    [
+     508,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     384,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild08",
+    "gef_fild13"
+   ]
+  },
+  "gef_fild13": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 13",
+   "spawns": [
+    [
+     18,
+     40
+    ],
+    [
+     509,
+     30
+    ],
+    [
+     20,
+     20
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild07",
+    "gef_fild09",
+    "gef_fild12",
+    "gef_fild14",
+    "gefg_cas01",
+    "gefg_cas02",
+    "gefg_cas03",
+    "gefg_cas04",
+    "gefg_cas05"
+   ]
+  },
+  "gef_fild14": {
+   "group": "게펜 필드",
+   "displayName": "게펜 필드 14",
+   "spawns": [
+    [
+     129,
+     70
+    ],
+    [
+     130,
+     30
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     31,
+     10
+    ]
+   ],
+   "mvp": 135,
+   "warps": [
+    "gef_fild10",
+    "gef_fild13"
    ]
   },
   "in_sphinx1": {
@@ -963,6 +1508,68 @@
    "mvp": 194,
    "warps": [
     "moc_pryd05"
+   ]
+  },
+  "orcsdun01": {
+   "group": "오크 던전",
+   "displayName": "오크 던전 1층",
+   "spawns": [
+    [
+     127,
+     80
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     110,
+     10
+    ],
+    [
+     128,
+     10
+    ],
+    [
+     133,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild10",
+    "orcsdun02"
+   ]
+  },
+  "orcsdun02": {
+   "group": "오크 던전",
+   "displayName": "오크 던전 2층",
+   "spawns": [
+    [
+     128,
+     50
+    ],
+    [
+     131,
+     50
+    ],
+    [
+     110,
+     20
+    ],
+    [
+     133,
+     20
+    ],
+    [
+     130,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gef_fild10",
+    "orcsdun01"
    ]
   },
   "pay_dun00": {
@@ -2410,11 +3017,11 @@
   "alberta": "알베르타",
   "cmd_fild08": "코모도 필드",
   "cmd_fild09": "코모도 필드",
-  "gef_fild00": "게펜 필드",
-  "gef_fild01": "게펜 필드",
-  "gef_fild02": "게펜 필드",
-  "gef_fild03": "게펜 필드",
-  "gef_fild11": "게펜 필드",
+  "gef_tower": "게펜",
+  "geffen": "게펜",
+  "mjolnir_06": "묘르닐 산맥",
+  "mjolnir_01": "묘르닐 산맥",
+  "glast_01": "글래스트 헤임 입구",
   "moc_fild19": "모로크",
   "izlu2dun": "이즈루드",
   "izlude": "이즈루드",
@@ -2610,6 +3217,116 @@
   "moc_fild18 Yellow Plant(1081)x1",
   "moc_fild20 Incarnation of Morocc(1918)x1",
   "moc_fild20 Incarnation of Morocc(1919)x1",
-  "moc_fild20 Incarnation of Morocc(1921)x1"
+  "moc_fild20 Incarnation of Morocc(1921)x1",
+  "gef_fild00 Blue Plant(1079)x1",
+  "gef_fild00 Blue Plant(1079)x1",
+  "gef_fild00 Green Plant(1080)x3",
+  "gef_fild00 Green Plant(1080)x3",
+  "gef_fild01 Green Plant(1080)x5",
+  "gef_fild02 Green Plant(1080)x8",
+  "gef_fild02 Red Mushroom(1085)x5",
+  "gef_fild02 Blue Plant(1079)x2",
+  "gef_fild02 Blue Plant(1079)x1",
+  "gef_fild02 Blue Plant(1079)x1",
+  "gef_fild02 Shining Plant(1083)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild03 Green Plant(1080)x1",
+  "gef_fild04 Green Plant(1080)x3",
+  "gef_fild04 Green Plant(1080)x3",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild05 Red Plant(1078)x1",
+  "gef_fild06 Shining Plant(1083)x4",
+  "gef_fild07 Green Plant(1080)x3",
+  "gef_fild07 Shining Plant(1083)x1",
+  "gef_fild07 Blue Plant(1079)x1",
+  "gef_fild07 Green Plant(1080)x3",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild08 Blue Plant(1079)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Red Mushroom(1085)x1",
+  "gef_fild09 Blue Plant(1079)x3",
+  "gef_fild10 Blue Plant(1079)x3",
+  "gef_fild10 Blue Plant(1079)x3",
+  "gef_fild10 Green Plant(1080)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_fild11 Black Mushroom(1084)x3",
+  "gef_dun00 Red Plant(1078)x1",
+  "gef_dun00 Yellow Plant(1081)x1",
+  "gef_dun00 Green Plant(1080)x1",
+  "gef_dun00 Red Plant(1078)x1",
+  "gef_dun00 Shining Plant(1083)x1",
+  "gef_dun00 Red Plant(1078)x10",
+  "gef_dun00 Black Mushroom(1084)x3",
+  "gef_dun00 Black Mushroom(1084)x3",
+  "gef_dun01 Blue Plant(1079)x1",
+  "gef_dun01 Black Mushroom(1084)x5",
+  "gef_dun01 White Plant(1082)x3",
+  "gef_dun01 White Plant(1082)x3",
+  "gef_dun01 White Plant(1082)x2",
+  "gef_dun01 White Plant(1082)x2",
+  "gef_dun02 White Plant(1082)x3",
+  "gef_dun02 White Plant(1082)x3",
+  "gef_dun02 White Plant(1082)x3",
+  "gef_dun02 White Plant(1082)x3",
+  "gef_dun02 Shining Plant(1083)x1",
+  "gef_dun02 Shining Plant(1083)x1",
+  "orcsdun01 Black Mushroom(1084)x5",
+  "orcsdun01 Black Mushroom(1084)x5",
+  "orcsdun01 White Plant(1082)x2",
+  "orcsdun01 White Plant(1082)x3",
+  "orcsdun02 Black Mushroom(1084)x5",
+  "orcsdun02 White Plant(1082)x2",
+  "orcsdun02 White Plant(1082)x3"
  ]
 }
