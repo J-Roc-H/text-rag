@@ -1,0 +1,71 @@
+// 출현 전후 비교 (2026-12-11) — 권역을 원작 맵으로 바꾼 뒤 PR 전에 돌린다.
+// 기준 git 참조(기본 origin/main)와 지금 작업 폴더를 같은 맵 설치 순서(template.html의 실제 함수)로 펼쳐
+//   ① 어느 맵에도 안 나오게 된 몬스터(MVP 포함)  ② 새로 나오게 된 몬스터
+//   ③ 그 결과 드롭하는 몬스터가 하나도 없게 된 아이템(카드 포함 — 획득처 소실)
+// 을 출력한다. 파일은 고치지 않는다. 사라짐·획득처 소실이 있으면 종료 코드 1.
+// 사용: node tools/spawn_diff.js [기준 참조]     예) node tools/spawn_diff.js origin/main
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const ref = process.argv[2] || 'origin/main';
+const DATA = ['db-maps', 'db-map-groups', 'db-map-spawns', 'db-map-connections', 'db-prt-pilot', 'db-monsters'];
+
+function extractFunction(src, marker) {
+  const s = src.indexOf(marker);
+  if (s < 0) throw new Error(`marker not found: ${marker}`);
+  let depth = 0, i = src.indexOf('{', s);
+  for (; i < src.length; i++) { if (src[i] === '{') depth++; else if (src[i] === '}' && --depth === 0) break; }
+  return src.slice(s, i + 1);
+}
+function constBlock(src, name) {
+  const s = src.indexOf(`const ${name} = Object.freeze(`);
+  if (s < 0) throw new Error(`const not found: ${name}`);
+  return src.slice(s, src.indexOf('});', s) + 3);
+}
+
+// read(rel) -> 파일 문자열. 기준 참조는 git show, 지금은 작업 폴더
+function expand(read) {
+  const html = read('source/template.html');
+  const DB = {};
+  DATA.forEach((n) => { DB[n] = JSON.parse(read(`source/data/${n}.json`).replace(/^﻿/, '')); });
+  const ctx = { DB: { maps: DB['db-maps'], mapGroups: DB['db-map-groups'], mapSpawns: DB['db-map-spawns'],
+    mapConnections: DB['db-map-connections'], prtPilot: DB['db-prt-pilot'], monsters: DB['db-monsters'] } };
+  vm.createContext(ctx);
+  const fns = ['function rebuildMapIndex(){', 'function getMap(ref){', 'function mapKey(ref){', 'function installMapGroups(){',
+    'function installMapSpawns(){', 'function installMapConnections(){', 'function pilotLevel(ids, weights){', 'function installPilotMaps(){'];
+  vm.runInContext([constBlock(html, 'MAP_LEGACY_ALIASES'), constBlock(html, 'PILOT_LEGACY_MAP'), ...fns.map((f) => extractFunction(html, f)),
+    'installMapGroups(); rebuildMapIndex(); installMapSpawns(); rebuildMapIndex(); installMapConnections(); rebuildMapIndex(); installPilotMaps(); rebuildMapIndex();',
+  ].join('\n'), ctx);
+  const where = {};
+  Object.entries(ctx.DB.maps).forEach(([k, m]) => {
+    if (!m || typeof m !== 'object') return;
+    (m.monsters || []).concat(m.hasMvp ? [m.hasMvp] : []).forEach((id) => { (where[id] = where[id] || new Set()).add(m.displayName || k); });
+  });
+  const sources = {};   // 아이템 -> 출현하는 몬스터 이름들
+  Object.keys(where).forEach((id) => {
+    const mon = ctx.DB.monsters[id];
+    Object.keys((mon && mon.drops) || {}).forEach((item) => { (sources[item] = sources[item] || new Set()).add(mon.name); });
+  });
+  return { where, sources, monsters: ctx.DB.monsters };
+}
+
+const git = (rel) => execFileSync('git', ['show', `${ref}:${rel}`], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
+const disk = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const before = expand(git), after = expand(disk);
+const name = (id) => ((after.monsters[id] || before.monsters[id] || {}).name || '?');
+
+const lost = Object.keys(before.where).filter((id) => !after.where[id]);
+const gained = Object.keys(after.where).filter((id) => !before.where[id]);
+const lostItems = Object.keys(before.sources).filter((item) => !after.sources[item]).sort();
+
+console.log(`기준 ${ref} → 작업 폴더`);
+console.log(`사라진 몬스터 ${lost.length}`);
+lost.forEach((id) => console.log(`  - ${id} ${name(id)} (전: ${[...before.where[id]].join(', ')})`));
+console.log(`새로 나온 몬스터 ${gained.length}`);
+gained.forEach((id) => console.log(`  + ${id} ${name(id)} (${[...after.where[id]].slice(0, 4).join(', ')})`));
+console.log(`획득처가 없어진 드롭 ${lostItems.length}`);
+lostItems.forEach((item) => console.log(`  - ${item} (전: ${[...before.sources[item]].join(', ')})`));
+process.exit(lost.length || lostItems.length ? 1 : 0);

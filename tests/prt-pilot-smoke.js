@@ -92,12 +92,12 @@ for (const [id, mvp] of [['gef_dun01', 395], ['gef_dun02', 195], ['gef_fild10', 
 assert.strictEqual(api.getMap('gef_fild10').type, '필드');
 assert.strictEqual(api.getMap('orcsdun01').type, '던전');
 // 묘르닐 권역 확대: 알데바란은 mjolnir_12 다리, 폐광 던전 1~3층, 미스트레스는 mjolnir_04의 MVP.
-// 옛 지름길(게펜 ↔ 글래스트 헤임 입구·묘르닐 산맥, 알데바란 ↔ 묘르닐 산맥)은 원작 워프로 대체
+// 옛 지름길(게펜 ↔ 글래스트 헤임 입구·묘르닐 산맥, 알데바란 ↔ 묘르닐 산맥, 페이욘 → 알베르타)은 원작 워프로 대체
 for (const [a, b] of [['mjolnir_12', '알데바란'], ['mjolnir_02', 'mjo_dun01'], ['mjo_dun01', 'mjo_dun02'], ['mjo_dun02', 'mjo_dun03'],
   ['gef_fild00', 'mjolnir_06'], ['prt_fild00', 'mjolnir_07'], ['prt_fild02', 'mjolnir_11'], ['prt_maze01', 'mjolnir_12'], ['mjolnir_04', 'mjolnir_05']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
-for (const [a, b] of [['게펜', '글래스트 헤임 입구'], ['글래스트 헤임 입구', '게펜'], ['게펜', 'mjolnir_04'], ['알데바란', 'mjolnir_04']]) assert(!linked(a, b), `옛 지름길 남음: ${a} -> ${b}`);
+for (const [a, b] of [['게펜', '글래스트 헤임 입구'], ['글래스트 헤임 입구', '게펜'], ['게펜', 'mjolnir_04'], ['알데바란', 'mjolnir_04'], ['페이욘', '알베르타'], ['알베르타', '페이욘']]) assert(!linked(a, b), `옛 지름길 남음: ${a} -> ${b}`);
 assert.strictEqual(api.getMap('mjolnir_04').hasMvp, 434);          // 미스트레스
 assert.strictEqual(api.getMap('mjolnir_09').type, '필드');
 assert.strictEqual(api.getMap('mjo_dun03').type, '던전');
