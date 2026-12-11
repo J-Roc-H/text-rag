@@ -28,8 +28,9 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 
 // 131 maps installed as real maps with weights (프론테라 19 + 이즈루드 해저동굴 5 + 페이욘 16
 // + 알베르타 침몰선 2·거북섬 5 + 소그라트 사막 필드 11·개미 지옥 2·피라미드 6·스핑크스 5
-// + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8)
-assert.strictEqual(pilotIds.length, 131);
+// + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8
+// + 아인베흐 광산 2·니플헤임 필드 2)
+assert.strictEqual(pilotIds.length, 135);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -114,6 +115,15 @@ assert.strictEqual(api.getMap('gl_chyard').hasMvp, 178);           // 다크 로
 assert.strictEqual(api.getMap('glast_01').type, '던전');
 for (const [old, id] of [['글래스트 헤임 입구', 'glast_01'], ['글래스트 헤임 기사단', 'gl_knt01'], ['글래스트 헤임 지하수로', 'gl_sew01'],
   ['알데바란 시계탑 1층', 'c_tower1'], ['알데바란 시계탑 심층', 'alde_dun01']]) assert.strictEqual(api.mapKey(old), id, old);
+// 아인베흐 광산: 아인브로크 ↔ 1층 ↔ 2층(RSX-0806 MVP). 니플헤임: 마을 ↔ 필드 02 ↔ 01, 이그드라실 줄기 → 필드 01은 원작대로 한 방향
+for (const [a, b] of [['아인브로크', 'ein_dun01'], ['ein_dun01', 'ein_dun02'], ['니플헤임', 'nif_fild02'], ['nif_fild02', 'nif_fild01']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+assert(linked('이그드라실 줄기', 'nif_fild01') && !linked('nif_fild01', '이그드라실 줄기'), '이그드라실 줄기 -> 니플헤임 필드 01 (한 방향)');
+assert(!linked('니플헤임', '이그드라실 줄기') && !linked('이그드라실 줄기', '니플헤임'), '옛 지름길 니플헤임 <-> 이그드라실 줄기 없음');
+assert.strictEqual(api.getMap('ein_dun02').hasMvp, 307);           // RSX-0806
+assert.strictEqual(api.getMap('nif_fild01').type, '필드');
+for (const [old, id] of [['광산 던전', 'ein_dun01'], ['니플헤임 필드', 'nif_fild02']]) assert.strictEqual(api.mapKey(old), id, old);
 for (const [old, id] of [['게펜 필드', 'gef_fild00'], ['오크 마을', 'gef_fild10'], ['오크 던전 1층', 'orcsdun01'], ['게펜 지하 던전 최하층', 'gef_dun02']]) assert.strictEqual(api.mapKey(old), id, old);
 
 // every map stays reachable from 프론테라 (아무 지역도 끊기지 않음)
@@ -122,7 +132,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
   'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아',
-  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4']
+  'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));
 
 // ── Task 3: 가중치 뽑기 · 구역 끄기 ─────────────────────────────────────────────
