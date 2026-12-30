@@ -197,7 +197,8 @@ assert(!['게펜', 'gef_fild07', 'gefenia01'].some((m) => api.mapConnections(m).
 {
   const locks = html.slice(html.indexOf('const DUNGEON_LOCKS = {'), html.indexOf('};', html.indexOf('const DUNGEON_LOCKS = {')));
   assert(locks.includes('"게페니아"'), '게페니아 잠금은 묶음 이름으로');
-  const tm = extractFunction(html, 'window.tryMove = function(nm){');
+  assert(/mapEntryLock\(G\.currentMap, nm, G\.player\)/.test(extractFunction(html, 'window.tryMove = function(nm){')), '이동이 공용 잠금 함수를 쓴다');
+  const tm = extractFunction(html, 'function mapEntryLock(fromRef, toRef, player){');
   assert(/groupLock = t\.groupLabel && DUNGEON_LOCKS\[t\.groupLabel\] && !\(c && c\.groupLabel===t\.groupLabel\)/.test(tm), '묶음 잠금: 바깥에서 들어올 때만');
   assert(tm.includes('mapKey(t.groupLabel)'), '묶음 잠금 해금 키 = 옛 지명의 대표 맵(gefenia01)');
 }

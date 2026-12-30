@@ -107,6 +107,46 @@ const S = { hit: 60, flee: 30, carriedWeight: 100, maxWeight: 2000 };   // 오�
   assert(low.logs[0].includes('언덕') && !/[0-9]/.test(low.logs[0].replace(/<[^>]*>/g, '')), low.logs[0]);
 }
 
+// 걸어서 갈 수 있는 곳만 (잠금·열쇠 조건은 실제 이동과 같은 함수)
+function withMap(ctx, links, locked, needKey) {
+  ctx.G = { currentMap: '마을' };
+  ctx.mapKey = (m) => m; ctx.getMap = (m) => ctx.DB.maps[m]; ctx.mapConnections = (m) => links[m] || [];
+  ctx.mapEntryLock = (a, b, p) => (b === locked && !(p.unlockedMaps || {})[b] ? { msg: 'x' } : null);
+  ctx.unmetMapMoveRequirement = (a, b, p) => (b === needKey && !p.inventory['열쇠'] ? '열쇠' : null);
+}
+
+// hunt_only_reachable: 잠긴 곳·열쇠 없는 곳·길이 없는 곳은 권하지 않고, 풀리면 권한다
+{
+  const { ctx, p } = env();
+  withMap(ctx, { '마을': ['초원', '언덕'], '초원': ['마을'] }, '언덕');
+  let r = ctx.companionBestHunt(S, p);
+  assert.strictEqual(r.best.map, '초원'); assert.strictEqual(r.next, null, '길 없는 오크 마을은 다음 목표도 아님');
+  p.unlockedMaps = { '언덕': true };
+  assert.strictEqual(ctx.companionBestHunt(S, p).best.map, '언덕');
+  withMap(ctx, { '마을': ['초원', '언덕'] }, null, '언덕');
+  assert.strictEqual(ctx.companionBestHunt(S, p).best.map, '초원');
+  p.inventory['열쇠'] = 1;
+  assert.strictEqual(ctx.companionBestHunt(S, p).best.map, '언덕');
+}
+
+// hunt_from_cabin: 걸어 나갈 길이 없는 객실에서는 귀환 지점부터
+{
+  const { ctx, p } = env();
+  withMap(ctx, { '마을': ['초원'] });
+  ctx.DB.maps['객실'] = { safe: true, monsters: [] }; ctx.G.currentMap = '객실'; p.savedMap = '마을';
+  assert.strictEqual(ctx.companionBestHunt(S, p).best.map, '초원');
+}
+
+// hunt_needs_majority: 출현의 일부(알 한 종)만 잡을 만한 곳은 권하지 않는다 (실측 2026-12-30: 노비스에게 소그라트 사막 01)
+{
+  const { ctx, p } = env();
+  ctx.DB.monsters[4] = { name: '알', lv: 9, hit: 1, flee: 1 };
+  ctx.DB.maps = { '사막': { monsters: [4, 3], spawnWeights: { 4: 10, 3: 90 } }, '초원': { monsters: [1] } };
+  assert.strictEqual(ctx.companionBestHunt(S, p).best.map, '초원');
+  ctx.DB.maps['사막'].spawnWeights = { 4: 90, 3: 10 };
+  assert.strictEqual(ctx.companionBestHunt(S, p).best.map, '사막');
+}
+
 // weak_hits_ignored: 자주 맞아도 한 대가 아프지 않으면 회피 부족으로 치지 않음 (브라우저 실측: Lv1이 포링까지 "버겁다")
 {
   const { ctx, p, logs } = env();

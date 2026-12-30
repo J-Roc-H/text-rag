@@ -66003,6 +66003,17 @@ const DUNGEON_LOCKS = {
   "발할라":                 { msg:"⚠️ 하늘로 이어진 길이 보이지 않습니다. 유노의 <b>이미르의 책</b>에 몸을 맡긴 자만이 신들의 뜰에 닿을 수 있습니다." }
 };
 
+// 걸어서 들어갈 때의 입장 잠금. 막혀 있으면 {msg}, 아니면 null — tryMove와 펫 사냥터 추천이 함께 쓴다.
+// 원작 맵 묶음 전체 잠금(게페니아 1~4층, 원작은 분수에서 무작위 층): 묶음 바깥에서 들어올 때만 검사, 해금 키는 묶음 이름의 대표 맵
+function mapEntryLock(fromRef, toRef, player){
+  const c = getMap(fromRef), t = getMap(toRef);
+  if(!t) return null;
+  const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
+  const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(toRef),
+        lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(toRef)]);
+  return lock && !((player && player.unlockedMaps) || {})[lockKey] ? lock : null;
+}
+
 window.tryMove = function(nm){
 
 
@@ -66021,18 +66032,10 @@ window.tryMove = function(nm){
   }
 
   // ── 던전 잠금 체크 ──
-  // 원작 맵 묶음 전체 잠금(게페니아 1~4층, 원작은 분수에서 무작위 층): 묶음 바깥에서 들어올 때만 검사, 해금 키는 묶음 이름의 대표 맵
-  const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
-  const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(nm),
-        lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(nm)]);
+  const lock = mapEntryLock(G.currentMap, nm, G.player);
   if (lock) {
-    let p = G.player;
-    if (!p) return;
-    if (!p.unlockedMaps) p.unlockedMaps = {};
-    if (!p.unlockedMaps[lockKey]) {
-      log(lock.msg, 'warning');
-      return;
-    }
+    log(lock.msg, 'warning');
+    return;
   }
 
   if(G.battles.length > 0){
@@ -80404,6 +80407,7 @@ var COMPANION_SAME_KEY_MS = 5 * 60 * 1000;  // 같은 조언 최소 간격
 var COMPANION_TALK_MS = 10 * 60 * 1000;     // 같은 일상 대사 사건 최소 간격
 var COMPANION_HIT_MIN = 80;                 // 내 명중률이 이보다 낮으면 "부족" (설계자 판단)
 var COMPANION_MOB_HIT_MAX = 60;             // 몬스터가 나를 맞히는 확률이 이보다 높으면 "부족" (설계자 판단)
+var COMPANION_HUNT_OK_SHARE = 0.7;          // 사냥터로 권하려면 출현의 이 비율 이상이 "부족 없음" (설계자 판단)
 var COMPANION_HEAVY_HIT = 0.08;             // …단, 한 대가 최대 체력의 8% 이상일 때만 (포링에게 자주 맞는 건 문제가 아니다)
 
 function companionIsReplay() { return typeof window !== 'undefined' && Date.now !== COMPANION_REAL_NOW; }
@@ -80471,20 +80475,52 @@ function companionMapMonsters(name) {
   if (!md || md.safe) return [];
   return (md.monsters || []).map((id) => DB.monsters && DB.monsters[id]).filter(Boolean);
 }
-function companionBestHunt(s) {
-  let best = null, next = null;
-  Object.keys((typeof DB !== 'undefined' && DB.maps) || {}).forEach((map) => {
-    companionMapMonsters(map).forEach((m) => {
-      const j = companionJudge(s, m);
-      if (!j.hitShort && !j.fleeShort) { if (!best || (m.lv || 0) > (best.m.lv || 0)) best = Object.assign({ map }, j); }
-    });
-  });
-  Object.keys((typeof DB !== 'undefined' && DB.maps) || {}).forEach((map) => {
-    companionMapMonsters(map).forEach((m) => {
-      const j = companionJudge(s, m);
-      if ((j.hitShort || j.fleeShort) && (!best || (m.lv || 0) > (best.m.lv || 0)) && (!next || (m.lv || 0) < (next.m.lv || 0))) next = Object.assign({ map }, j);
-    });
-  });
+// 지금 있는 곳에서 걸어서 갈 수 있는 지역 → 칸 수. 던전 잠금·열쇠 조건은 실제 이동(tryMove)과 같은 함수로 본다.
+// 비공정 객실처럼 걸어 나갈 길이 없는 곳에서는 귀환 지점부터 센다. 지도 함수가 없으면 null(거르지 않음).
+function companionReachable(p) {
+  if (typeof mapConnections !== 'function' || typeof G === 'undefined' || !G.currentMap) return null;
+  const walk = (start) => {
+    const dist = { [start]: 0 }, q = [start];
+    for (let i = 0; i < q.length; i++) {
+      mapConnections(q[i]).forEach((n) => {
+        if (dist[n] != null || !getMap(n)) return;
+        if (mapEntryLock(q[i], n, p) || unmetMapMoveRequirement(q[i], n, p)) return;
+        dist[n] = dist[q[i]] + 1; q.push(n);
+      });
+    }
+    return dist;
+  };
+  const here = walk(mapKey(G.currentMap));
+  if (Object.keys(here).some((m) => companionMapMonsters(m).length)) return here;
+  return walk(mapKey((p && p.savedMap) || '프론테라'));
+}
+// 지역 하나를 출현 비율로 평가: ok = 부족 없이 잡을 수 있는 비율, lv = 평균 레벨
+function companionJudgeMap(s, map) {
+  const list = companionMapMonsters(map);
+  if (!list.length) return null;
+  const md = (typeof getMap === 'function' ? getMap(map) : DB.maps[map]) || {}, w = md.spawnWeights;
+  const js = (md.monsters || []).filter((id) => DB.monsters[id])
+    .map((id) => Object.assign({ map, w: w ? Number(w[id]) || 0 : 1 }, companionJudge(s, DB.monsters[id])));
+  const sum = js.reduce((a, j) => a + j.w, 0);
+  if (!sum) return null;
+  const good = js.filter((j) => !j.hitShort && !j.fleeShort);
+  return { map, js, good, ok: good.reduce((a, j) => a + j.w, 0) / sum, lv: js.reduce((a, j) => a + j.w * (j.m.lv || 0), 0) / sum };
+}
+// best = 걸어갈 수 있고 출현 대부분이 부족 없는 곳 중 평균 레벨이 가장 높은 곳(같으면 가까운 곳).
+// 한 종(알 등)만 잡을 만한 곳은 권하지 않는다. next = 다음 목표, best가 없으면 가장 만만한 곳.
+function companionBestHunt(s, p) {
+  const dist = companionReachable(p), far = (m) => (dist ? dist[m] : 0);
+  const maps = Object.keys((typeof DB !== 'undefined' && DB.maps) || {})
+    .filter((m) => !dist || dist[m] != null).map((m) => companionJudgeMap(s, m)).filter(Boolean);
+  const top = maps.filter((a) => a.ok >= COMPANION_HUNT_OK_SHARE).sort((a, b) => b.lv - a.lv || far(a.map) - far(b.map))[0];
+  if (!top) {
+    const easy = maps.sort((a, b) => a.lv - b.lv || far(a.map) - far(b.map))[0];
+    const main = easy && easy.js.filter((j) => j.hitShort || j.fleeShort).sort((a, b) => b.w - a.w)[0];
+    return { best: null, next: main || null };
+  }
+  const best = top.good.slice().sort((a, b) => (b.m.lv || 0) - (a.m.lv || 0))[0];
+  const next = [].concat(...maps.map((a) => a.js)).filter((j) => j.w > 0 && (j.hitShort || j.fleeShort) && (j.m.lv || 0) > (best.m.lv || 0))
+    .sort((a, b) => (a.m.lv || 0) - (b.m.lv || 0) || far(a.map) - far(b.map))[0] || null;
   return { best, next };
 }
 function companionPotionCount(p) {
@@ -80508,7 +80544,7 @@ function companionPetAdvice(p, s, event, opt) {
     if (lv === 'hint') text = '저기… 왠지 싫어.';
     else if (lv === 'kind') text = worst.hitShort ? `저 ${worst.m.name}, 잘 안 맞을 것 같아.` : `저 ${worst.m.name}한테 많이 맞을 것 같아.`;
     else {
-      const b = companionBestHunt(s).best;
+      const b = companionBestHunt(s, p).best;
       const bn = b ? companionMapName(b.map) : '';
       text = `${worst.m.name}한테 ${shortText(worst)}.${b ? ` 지금은 ${bn}${companionJosa(bn, '으로', '로')} 가.` : ''}`;
     }
@@ -80530,7 +80566,7 @@ function companionPetAdvice(p, s, event, opt) {
     return;
   }
   if (event === 'ask') {
-    const { best, next } = companionBestHunt(s);
+    const { best, next } = companionBestHunt(s, p);
     let text;
     // 부족 없는 곳이 없으면(막 시작한 캐릭터 등) 가장 만만한 곳을 권한다 — "어디든 버겁다"는 쓸모없는 말이다
     const bn = best ? companionMapName(best.map) : '', nn = next ? companionMapName(next.map) : '';
