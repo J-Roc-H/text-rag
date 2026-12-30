@@ -2237,11 +2237,10 @@ body.work-mode p {
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bDef,-2;\n  bonus bMdef,-2;\n  bonus bAspdRate,1;\n}",
    "bonus": {
     "def": -2,
-    "mdef": -2
+    "mdef": -2,
+    "aspdRatePct": 1
    },
-   "bonusUnsupported": [
-    "bonus bAspdRate,1"
-   ],
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DEVIRUCHI": {
@@ -64312,6 +64311,10 @@ function calcStats(playerOverride){
   if(p.mount && p.mount.effect && p.mount.effect.aspdBonus){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.mount.effect.aspdBonus)));
   }
+  // [펫 2단계] 비율식 공격 속도(원작 bAspdRate) — 탈것·버프와 같은 자리에서 곱한다
+  if(fx.combat.aspdRatePct){
+    aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - fx.combat.aspdRatePct/100)));
+  }
   // 각성포션 등 버프 처리
   if(p.statusEffects && p.statusEffects.aspdBuff){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.statusEffects.aspdBuff.rate)));
@@ -64575,6 +64578,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   sizeAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   bossAtk:       { group:'공격', fmt:function(v){ return ['보스(MVP) 피해 '+_fxPct(v)]; } },
   matkPct:       { group:'공격', fmt:function(v){ return ['마법 공격력 '+_fxPct(v)]; } },
+  aspdRatePct:   { group:'공격', fmt:function(v){ return ['공격 속도 '+_fxPct(v)]; } },
   defIgnore:     { group:'공격', fmt:function(){ return ['DEF 무시']; } },
   dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 -'+v+'%']; } },
   raceDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 -'+v[k]+'%'; }); } },
@@ -82217,8 +82221,8 @@ function companionApplyBonus(p, fx) {
 }
 var COMPANION_BONUS_LABELS = { str: 'STR', agi: 'AGI', vit: 'VIT', int: 'INT', dex: 'DEX', luk: 'LUK', atk: 'ATK', def: 'DEF', mdef: 'MDEF',
   hit: 'HIT', flee: 'FLEE', crit: '크리티컬', perfectFlee: '완전회피', maxHp: '최대 HP', maxSp: '최대 SP', maxHpPct: '최대 HP%', maxSpPct: '최대 SP%',
-  hpRegenPct: 'HP 자연회복%', spRegenPct: 'SP 자연회복%', atkPct: '물리 공격%', matkPct: '마법 공격%' };
-var COMPANION_UNSUPPORTED_LABELS = [[/bAspdRate/, '공격 속도'], [/bResEff,Eff_Stun/, '기절 저항'], [/bResEff,Eff_Stone/, '석화 저항'],
+  hpRegenPct: 'HP 자연회복%', spRegenPct: 'SP 자연회복%', atkPct: '물리 공격%', matkPct: '마법 공격%', aspdRatePct: '공격 속도%' };
+var COMPANION_UNSUPPORTED_LABELS = [[/bResEff,Eff_Stun/, '기절 저항'], [/bResEff,Eff_Stone/, '석화 저항'],
   [/bMagicAddRace/, '종족 마법 피해'], [/bCritAtkRate/, '크리티컬 피해'], [/bAutoSpell/, '피격 시 자동 시전']];
 function companionUnsupportedLabel(raw) { const f = COMPANION_UNSUPPORTED_LABELS.find((x) => x[0].test(raw)); return f ? f[1] : raw; }
 function companionBonusText(d) {

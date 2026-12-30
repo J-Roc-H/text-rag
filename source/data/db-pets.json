@@ -760,11 +760,10 @@
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bDef,-2;\n  bonus bMdef,-2;\n  bonus bAspdRate,1;\n}",
    "bonus": {
     "def": -2,
-    "mdef": -2
+    "mdef": -2,
+    "aspdRatePct": 1
    },
-   "bonusUnsupported": [
-    "bonus bAspdRate,1"
-   ],
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DEVIRUCHI": {

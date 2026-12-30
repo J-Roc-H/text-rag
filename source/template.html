@@ -4885,6 +4885,10 @@ function calcStats(playerOverride){
   if(p.mount && p.mount.effect && p.mount.effect.aspdBonus){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.mount.effect.aspdBonus)));
   }
+  // [펫 2단계] 비율식 공격 속도(원작 bAspdRate) — 탈것·버프와 같은 자리에서 곱한다
+  if(fx.combat.aspdRatePct){
+    aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - fx.combat.aspdRatePct/100)));
+  }
   // 각성포션 등 버프 처리
   if(p.statusEffects && p.statusEffects.aspdBuff){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.statusEffects.aspdBuff.rate)));
@@ -5148,6 +5152,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   sizeAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   bossAtk:       { group:'공격', fmt:function(v){ return ['보스(MVP) 피해 '+_fxPct(v)]; } },
   matkPct:       { group:'공격', fmt:function(v){ return ['마법 공격력 '+_fxPct(v)]; } },
+  aspdRatePct:   { group:'공격', fmt:function(v){ return ['공격 속도 '+_fxPct(v)]; } },
   defIgnore:     { group:'공격', fmt:function(){ return ['DEF 무시']; } },
   dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 -'+v+'%']; } },
   raceDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 -'+v[k]+'%'; }); } },

@@ -47,7 +47,7 @@ BONUS_FIELDS = {"bstr": "str", "bagi": "agi", "bvit": "vit", "bint": "int", "bde
                 "batk": "atk", "bdef": "def", "bmdef": "mdef", "bhit": "hit", "bflee": "flee", "bcritical": "crit",
                 "bflee2": "perfectFlee", "bmaxhp": "maxHp", "bmaxsp": "maxSp", "bmaxhprate": "maxHpPct",
                 "bmaxsprate": "maxSpPct", "bhprecovrate": "hpRegenPct", "bsprecovrate": "spRegenPct",
-                "batkrate": "atkPct", "bmatkrate": "matkPct"}
+                "batkrate": "atkPct", "bmatkrate": "matkPct", "baspdrate": "aspdRatePct"}
 BONUS2_MAPS = {"bsubele": "elemReduce", "bsubrace": "raceDmgReduce", "baddele": "elemAtk", "baddrace": "raceAtk"}
 ELEMENTS = {"Ele_Poison": "독속성", "Ele_Fire": "화속성"}
 RACES = {"rc_demihuman": "인간형", "rc_brute": "동물"}   # 원본에 대소문자가 섞여 있다

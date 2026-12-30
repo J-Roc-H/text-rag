@@ -762,8 +762,8 @@ function companionApplyBonus(p, fx) {
 }
 var COMPANION_BONUS_LABELS = { str: 'STR', agi: 'AGI', vit: 'VIT', int: 'INT', dex: 'DEX', luk: 'LUK', atk: 'ATK', def: 'DEF', mdef: 'MDEF',
   hit: 'HIT', flee: 'FLEE', crit: '크리티컬', perfectFlee: '완전회피', maxHp: '최대 HP', maxSp: '최대 SP', maxHpPct: '최대 HP%', maxSpPct: '최대 SP%',
-  hpRegenPct: 'HP 자연회복%', spRegenPct: 'SP 자연회복%', atkPct: '물리 공격%', matkPct: '마법 공격%' };
-var COMPANION_UNSUPPORTED_LABELS = [[/bAspdRate/, '공격 속도'], [/bResEff,Eff_Stun/, '기절 저항'], [/bResEff,Eff_Stone/, '석화 저항'],
+  hpRegenPct: 'HP 자연회복%', spRegenPct: 'SP 자연회복%', atkPct: '물리 공격%', matkPct: '마법 공격%', aspdRatePct: '공격 속도%' };
+var COMPANION_UNSUPPORTED_LABELS = [[/bResEff,Eff_Stun/, '기절 저항'], [/bResEff,Eff_Stone/, '석화 저항'],
   [/bMagicAddRace/, '종족 마법 피해'], [/bCritAtkRate/, '크리티컬 피해'], [/bAutoSpell/, '피격 시 자동 시전']];
 function companionUnsupportedLabel(raw) { const f = COMPANION_UNSUPPORTED_LABELS.find((x) => x[0].test(raw)); return f ? f[1] : raw; }
 function companionBonusText(d) {

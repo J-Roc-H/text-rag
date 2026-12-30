@@ -46,6 +46,11 @@ const base = stats(null);
   assert.strictEqual(row.source, '펫 포링'); assert.strictEqual(row.value, 2);
   assert(stats('BON_GUN', 950).itemEffects.unsupported.some((u) => u.label === '기절 저항'));
 }
+{ // 비율식 공격 속도: 쁘띠 +1% = 공격 간격 1% 감소
+  const s = stats('PETIT', 950);
+  assert.strictEqual(s.aspdDelay, Math.floor(base.aspdDelay * 0.99));
+  assert.strictEqual(s.itemEffects.unsupported.length, 0);
+}
 { // 맵형·면역·흡혈
   assert.strictEqual(stats('POPORING', 950).cardElemReduce['독속성'], 10);
   assert.strictEqual(stats('IMP', 950).cardElemAtk['화속성'], 2);
@@ -55,7 +60,7 @@ const base = stats(null);
 { // all_match_original: 원본 yml을 변환 도구와 따로 읽어, 수치 구문 하나하나가 bonus 또는 bonusUnsupported에 그대로 있는지 본다
   const FIELD = { bstr: 'str', bagi: 'agi', bvit: 'vit', bint: 'int', bdex: 'dex', bluk: 'luk', batk: 'atk', bdef: 'def', bmdef: 'mdef', bhit: 'hit',
     bflee: 'flee', bcritical: 'crit', bflee2: 'perfectFlee', bmaxhp: 'maxHp', bmaxsp: 'maxSp', bmaxhprate: 'maxHpPct', bmaxsprate: 'maxSpPct',
-    bhprecovrate: 'hpRegenPct', bsprecovrate: 'spRegenPct', batkrate: 'atkPct', bmatkrate: 'matkPct' };
+    bhprecovrate: 'hpRegenPct', bsprecovrate: 'spRegenPct', batkrate: 'atkPct', bmatkrate: 'matkPct', baspdrate: 'aspdRatePct' };
   const yml = fs.readFileSync(path.join(ROOT, 'reference', 'rathena-pre-re', 'pet_db.yml'), 'utf8').replace(/^#.*$/gm, '').split(/\n  - Mob: /).slice(1);
   let checked = 0;
   for (const block of yml) {
