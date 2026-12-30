@@ -338,7 +338,7 @@ function aiShowExchange(name,n){
   let rows=recipes.map((r,i)=>{
     let max=aiExchangeMax(r,p), give=Object.keys(r.give||{}).map(k=>`${aiEsc(k)} x${r.give[k]} (보유 ${(p.inventory&&p.inventory[k])||0})`).join(', ');
     let recv=Object.keys(r.receive||{}).map(k=>`${aiEsc(k)} x${r.receive[k]}`).join(', '); if(r.random) recv=`${(r.random.pool||[]).map(aiEsc).join('/')} 중 ${r.random.rolls||1}회`;
-    return `<div class="ai-card"><div class="ai-card-title">${aiEsc(r.label||`교환 ${i+1}`)}</div><div class="ai-progress">${give} → ${recv}</div><div style="display:flex;gap:4px;margin-top:6px"><button class="m-btn" onclick="serviceRunExchange(${i},1)" ${max<1?'disabled':''}>1회</button><button class="m-btn" onclick="serviceRunExchange(${i},10)" ${max<1?'disabled':''}>10회</button><button class="m-btn ok" onclick="serviceRunExchange(${i},'max')" ${max<1?'disabled':''}>최대 ${max}</button></div></div>`;
+    return `<div class="ai-card"><div class="ai-card-title">${aiEsc(r.label||`교환 ${i+1}`)}</div><div class="ai-progress">${give} → ${recv}${r.zeny?` · ${aiNum(r.zeny*1)}z`:''}</div><div style="display:flex;gap:4px;margin-top:6px"><button class="m-btn" onclick="serviceRunExchange(${i},1)" ${max<1?'disabled':''}>1회</button><button class="m-btn" onclick="serviceRunExchange(${i},10)" ${max<1?'disabled':''}>10회</button><button class="m-btn ok" onclick="serviceRunExchange(${i},'max')" ${max<1?'disabled':''}>최대 ${max}</button></div></div>`;
   }).join('');
   openModal(`${n.emoji||'🔄'} ${aiBaseName(name)} · 교환`,`<div class="ai-shell">${rows||'<div class="ai-notice">등록된 교환식이 없습니다.</div>'}</div>`,[{label:'닫기',action:()=>{}}]);
 }

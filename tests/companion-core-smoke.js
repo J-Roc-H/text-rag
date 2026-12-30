@@ -36,7 +36,7 @@ function env(food) {
   ctx.companionNormalize(p); ctx.companionNormalize(p);
   assert.strictEqual(p.companions.pet, null);
   assert.strictEqual(p.companions.starterOffer, null);
-  assert.deepStrictEqual(Object.keys(p.companions).sort(), ['advice', 'pet', 'starterOffer']);
+  assert.deepStrictEqual(Object.keys(p.companions).sort(), ['advice', 'autoTame', 'eggs', 'pet', 'starterOffer']);
 }
 
 // create_pet_start_values
