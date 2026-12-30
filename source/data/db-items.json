@@ -963,17 +963,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Tropical Banana": {
-    "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Tropical_Banana",
-    "buy": 20,
-    "sell": 10,
-    "weight": 5,
-    "weightSrc": "official"
-  },
   "Sweet Bananas": {
     "type": "잡템",
     "emoji": "❓",
@@ -27924,82 +27913,64 @@
     "_src": "equipcsv"
   },
   "꼭지": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "꼭지.",
+    "type": "펫장신구",
+    "emoji": "🍼",
+    "desc": "데비루치 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
     "buy": 20,
     "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Pacifier"
   },
   "여왕의머리장식": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "여왕의머리장식.",
+    "type": "펫장신구",
+    "emoji": "👑",
+    "desc": "이시스 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
     "buy": 20,
     "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Queen's_Hair_Ornament"
   },
   "실크리본": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "실크리본.",
+    "type": "펫장신구",
+    "emoji": "🎀",
+    "desc": "루나틱 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
     "buy": 20,
     "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Silk_Ribbon"
   },
   "정신봉": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "정신봉.",
+    "type": "펫장신구",
+    "emoji": "🪄",
+    "desc": "무낙 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
     "buy": 20,
     "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Punisher"
   },
   "나무팬츠": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "나무팬츠.",
+    "type": "펫장신구",
+    "emoji": "🩳",
+    "desc": "스포아·포이즌 스포아 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
     "buy": 20,
     "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Bark_Shorts"
   },
   "원숭이머리띠": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "원숭이머리띠.",
+    "type": "펫장신구",
+    "emoji": "👑",
+    "desc": "요요 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
     "buy": 20,
     "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Monkey_Circlet"
   },
   "붉은색머플러": {
     "type": "갑옷",
@@ -28102,14 +28073,15 @@
     "_stub": true
   },
   "강철 덩어리": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🔩",
+    "desc": "녹이 슬어 가는 쇳덩어리. 스틸 촌촌에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 100,
+    "sell": 50,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Lusty_Iron"
   },
   "검 장식": {
     "type": "잡템",
@@ -28347,14 +28319,15 @@
     "_stub": true
   },
   "군고구마": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "소모품",
+    "emoji": "🍠",
+    "desc": "노릇하게 구운 고구마. 스모키에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Baked_Yam"
   },
   "궁수의 골무": {
     "type": "잡템",
@@ -28407,14 +28380,15 @@
     "_stub": true
   },
   "그림자의 계약서": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "📜",
+    "desc": "그림자로 서명한 계약서. 데비루치에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 100,
+    "sell": 50,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Contracts_In_Shadow"
   },
   "금": {
     "type": "잡템",
@@ -28437,14 +28411,15 @@
     "_stub": true
   },
   "금지된 붉은 양초": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🕯️",
+    "desc": "켜서는 안 된다는 붉은 양초. 젤로투스에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20000,
+    "sell": 10000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Prohibition_Red_Candle"
   },
   "긴 머리카락": {
     "type": "잡템",
@@ -28686,14 +28661,15 @@
     "_stub": true
   },
   "낡은 빗자루": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🧹",
+    "desc": "손때가 까맣게 탄 빗자루. 도깨비에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 350,
+    "sell": 175,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Old_Broom"
   },
   "낡은 조개껍질": {
     "type": "잡템",
@@ -28782,14 +28758,15 @@
     "weightSrc": "official"
   },
   "노래하는 꽃": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🌼",
+    "desc": "바람이 불면 흥얼거리는 꽃. 로커에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 300,
+    "sell": 150,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Singing_Flower"
   },
   "노래하는 식물": {
     "type": "잡템",
@@ -28870,14 +28847,15 @@
     "weightSrc": "official"
   },
   "능청스러운 지렁이": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🪱",
+    "desc": "꿈틀대는 몸짓이 어딘가 능청스러운 지렁이. 픽키에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 4000,
+    "sell": 2000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Earthworm_The_Dude"
   },
   "니퍼": {
     "type": "잡템",
@@ -28938,14 +28916,15 @@
     "_stub": true
   },
   "달콤한 우유": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🥛",
+    "desc": "어린 짐승이 좋아할 달콤한 우유. 세비지 베베에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 7000,
+    "sell": 3500,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Sweet_Milk"
   },
   "담뱃대": {
     "type": "잡템",
@@ -28967,14 +28946,15 @@
     "weightSrc": "official"
   },
   "당근": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🥕",
+    "desc": "아삭한 당근. HP를 19 회복한다.",
+    "heal": 19,
+    "buy": 15,
+    "sell": 7,
+    "weight": 2,
+    "weightSrc": "official",
+    "_aegis": "Carrot"
   },
   "대나무 바구니": {
     "type": "잡템",
@@ -29037,14 +29017,15 @@
     "_stub": true
   },
   "덜 익은 사과": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🍏",
+    "desc": "시고 떫은 풋사과. 포링에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 1000,
+    "sell": 500,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Unripe_Apple"
   },
   "덜그럭거리는 해골": {
     "type": "잡템",
@@ -29500,14 +29481,15 @@
     "weightSrc": "official"
   },
   "맹독초": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "소모품",
+    "emoji": "☘️",
+    "desc": "만지기도 꺼려지는 독초. 포이즌 스포아에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Deadly_Noxious_Herb"
   },
   "식인수의 꽃": {
     "type": "잡템",
@@ -29633,14 +29615,15 @@
     "_aegis": "Monster's_Feed"
   },
   "몬스터 주스": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🧪",
+    "desc": "무엇을 짜냈는지 묻지 않는 편이 좋은 주스. 헌터플라이에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 1500,
+    "sell": 750,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Monster_Juice"
   },
   "몰의 손톱": {
     "type": "잡템",
@@ -29692,14 +29675,15 @@
     "_stub": true
   },
   "무지개 당근": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🥕",
+    "desc": "일곱 빛깔이 도는 신기한 당근. 루나틱에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 2500,
+    "sell": 1250,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Rainbow_Carrot"
   },
   "미스틱 프로즌": {
     "type": "잡템",
@@ -29923,14 +29907,15 @@
     "_stub": true
   },
   "복종의 팔찌": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "📿",
+    "desc": "따르겠다는 맹세가 깃든 팔찌. 이시스에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 18000,
+    "sell": 9000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Armlet_Of_Obedience"
   },
   "본 완드": {
     "type": "잡템",
@@ -30073,7 +30058,8 @@
     "buy": 0,
     "sell": 187,
     "weight": 1,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "_aegis": "Immortal_Heart"
   },
   "불에 탄 부품": {
     "type": "잡템",
@@ -30095,14 +30081,15 @@
     "weightSrc": "official"
   },
   "불타는 얼음": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "소모품",
+    "emoji": "🧊",
+    "desc": "차가운데도 불꽃이 이는 얼음. 임프에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Flaming_Ice"
   },
   "불타버린 나무": {
     "type": "잡템",
@@ -30238,14 +30225,15 @@
     "weightSrc": "official"
   },
   "빛나는 돌": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "💎",
+    "desc": "어둠 속에서도 은은히 빛나는 돌. 쁘띠(지상)에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 3000,
+    "sell": 1500,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Shining_Stone"
   },
   "빛나는 창날": {
     "type": "잡템",
@@ -30268,14 +30256,14 @@
     "_stub": true
   },
   "빨간 머플러": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "펫장신구",
+    "emoji": "🧣",
+    "desc": "스모키 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Red_Muffler"
   },
   "빨간 허브": {
     "type": "소모품",
@@ -30497,14 +30485,15 @@
     "weightSrc": "stub"
   },
   "소년의 순수함": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "소모품",
+    "emoji": "💙",
+    "desc": "때 묻지 않은 마음이 담긴 물건. 서큐버스에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Boy's_Naivety"
   },
   "송곳": {
     "type": "잡템",
@@ -30758,14 +30747,15 @@
     "weightSrc": "official"
   },
   "썩은 생선": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🐟",
+    "desc": "코를 찌르는 냄새가 나는 생선. 촌촌에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 2500,
+    "sell": 1250,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Rotten_Fish"
   },
   "죽은자의 손톱": {
     "type": "잡템",
@@ -30777,14 +30767,15 @@
     "weightSrc": "official"
   },
   "쓴 약초": {
-    "type": "잡템",
+    "type": "소모품",
     "emoji": "🌱",
-    "desc": "입이 오그라들 만큼 쓴 약초. 포포링이 좋아한다고 한다.",
-    "_aegis": "Bitter_Herb",
-    "buy": 0,
+    "desc": "입이 오그라들 만큼 쓴 약초. 포포링에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
     "weight": 5,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "_aegis": "Bitter_Herb"
   },
   "아노리안의 가죽": {
     "type": "잡템",
@@ -30836,14 +30827,15 @@
     "_stub": true
   },
   "악마의 서": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "📕",
+    "desc": "펼치면 낮은 속삭임이 들리는 책. 바포메트 주니어에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 1800,
+    "sell": 900,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Book_Of_Devil"
   },
   "안석의 반지": {
     "type": "잡템",
@@ -31200,14 +31192,15 @@
     "_stub": true
   },
   "열대 바나나": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "소모품",
+    "emoji": "🍌",
+    "desc": "따뜻한 땅에서 자란 향 짙은 바나나. 요요에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Tropical_Banana"
   },
   "영혼의 사슬": {
     "type": "잡템",
@@ -31270,14 +31263,15 @@
     "_stub": true
   },
   "오렌지 주스": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🧃",
+    "desc": "새콤한 오렌지를 짜낸 주스. 드롭프스에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 1500,
+    "sell": 750,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Orange_Juice"
   },
   "오리데오콘 원석": {
     "type": "재료",
@@ -31552,14 +31546,15 @@
     "weightSrc": "official"
   },
   "이슬 머금은 이끼": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🌿",
+    "desc": "아침 이슬이 맺힌 축축한 이끼. 스포아에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 10,
+    "sell": 5,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Dew_Laden_Moss"
   },
   "이지도르": {
     "type": "잡템",
@@ -31651,14 +31646,15 @@
     "_stub": true
   },
   "잘 마른 뼈": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🦴",
+    "desc": "햇볕에 바싹 마른 뼈. 새끼 데저트 울프에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 10000,
+    "sell": 5000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Well_Dried_Bone"
   },
   "장님의 어리석음": {
     "type": "잡템",
@@ -31691,14 +31687,15 @@
     "_stub": true
   },
   "정결한 은검": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🗡️",
+    "desc": "곧은 마음을 지키려 품던 작은 은검. 소희에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 12000,
+    "sell": 6000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Silver_Knife_Of_Chaste"
   },
   "정령의 갑옷": {
     "type": "잡템",
@@ -31904,14 +31901,14 @@
     "weightSrc": "official"
   },
   "찌그러진 냄비": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "펫장신구",
+    "emoji": "🍲",
+    "desc": "페코페코 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Battered_Pot"
   },
   "찌그러진 주전자": {
     "type": "잡템",
@@ -32287,14 +32284,15 @@
     "weightSrc": "official"
   },
   "탄탄멘": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "소모품",
+    "emoji": "🍜",
+    "desc": "얼얼하게 매운 국수. 청이에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Tantanmen"
   },
   "터키석": {
     "type": "잡템",
@@ -32326,14 +32324,15 @@
     "weightSrc": "official"
   },
   "통통한 지렁이": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🪱",
+    "desc": "살이 통통하게 오른 지렁이. 페코페코에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 5000,
+    "sell": 2500,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Fatty_Chubby_Earthworm"
   },
   "투명한 천조각": {
     "type": "잡템",
@@ -32444,14 +32443,15 @@
     "_aegis": "Pet_Food"
   },
   "펫 인큐베이터": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "type": "소모품",
+    "emoji": "🥚",
+    "desc": "알을 품어 펫을 부화시키는 기구. 한 번 쓰면 사라진다.",
+    "effect": "incubator",
+    "buy": 3000,
+    "sell": 1500,
+    "weight": 3,
+    "weightSrc": "official",
+    "_aegis": "Pet_Incubator"
   },
   "포도": {
     "type": "잡템",
@@ -33451,6 +33451,106 @@
     "sell": 34,
     "weight": 1,
     "weightSrc": "official",
+    "_krPending": true
+  },
+  "당근 주스": {
+    "type": "소모품",
+    "emoji": "🥕",
+    "desc": "당근을 짜낸 주스. 루나틱이 좋아한다. HP를 30 회복한다.",
+    "heal": 30,
+    "buy": 20,
+    "sell": 10,
+    "weight": 4,
+    "weightSrc": "official",
+    "_aegis": "Carrot_Juice",
+    "_krPending": true
+  },
+  "찐빵": {
+    "type": "잡템",
+    "emoji": "🥟",
+    "desc": "따끈한 찐빵. 청이가 좋아한다.",
+    "buy": 1000,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Bun_",
+    "_krPending": true
+  },
+  "불꽃의 보석": {
+    "type": "잡템",
+    "emoji": "🔥",
+    "desc": "안쪽에서 불씨가 일렁이는 보석. 임프가 좋아한다.",
+    "buy": 1000,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Flame_Gemstone",
+    "_krPending": true
+  },
+  "생명의 꽃": {
+    "type": "잡템",
+    "emoji": "🌺",
+    "desc": "생기가 넘치는 꽃. 서큐버스가 좋아한다.",
+    "buy": 1000,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Vital_Flower_",
+    "_krPending": true
+  },
+  "배낭": {
+    "type": "펫장신구",
+    "emoji": "🎒",
+    "desc": "포링·드롭프스·포포링 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 1500,
+    "sell": 750,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Backpack",
+    "_krPending": true
+  },
+  "로커 안경": {
+    "type": "펫장신구",
+    "emoji": "🕶️",
+    "desc": "로커 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 2000,
+    "sell": 1000,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Rocker_Glasses",
+    "_krPending": true
+  },
+  "작은 알껍질": {
+    "type": "펫장신구",
+    "emoji": "🥚",
+    "desc": "픽키 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
+    "sell": 10,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Tiny_Egg_Shell",
+    "_krPending": true
+  },
+  "초록 레이스": {
+    "type": "펫장신구",
+    "emoji": "🎗️",
+    "desc": "세비지 베베 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
+    "sell": 10,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Green_Lace",
+    "_krPending": true
+  },
+  "투명 머리보호대": {
+    "type": "펫장신구",
+    "emoji": "🪖",
+    "desc": "새끼 데저트 울프 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
+    "sell": 10,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Transparent_Headgear",
     "_krPending": true
   }
 }
