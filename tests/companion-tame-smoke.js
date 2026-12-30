@@ -94,7 +94,7 @@ function env(inventory, battles, roll) {
     assert(ctx.companionTameTarget(item, [mob(d.name, 100)]), item);
   }
 }
-{ // tame_drop_x3 (사용자 확정 2026-12-31): 재료 드롭은 원작의 3배. 어느 펫도 1만 처치(원작 카드 0.01%)보다 어렵지 않다
+{ // tame_drop_x3 (사용자 확정 2026-12-31): 재료 드롭은 원작의 3배. 어느 펫도 평균 1만 처치를 넘지 않는다
   const best = (item) => Math.max(...Object.values(monsters).map((m) => (m.drops || {})[item] || 0));
   const kills = {};
   for (const d of Object.values(DB.pets.pets)) {

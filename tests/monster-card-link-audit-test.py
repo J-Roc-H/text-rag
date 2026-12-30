@@ -45,6 +45,12 @@ def main():
                                      load('source/data/db-items.json'))
     check('실제 원작 맵 데이터는 오류 0', real == [])
 
+    # 카드 드롭률은 모두 0.04% (사용자 확정 2026-12-31, 원작 0.01%). 원작 자료를 다시 들여와 섞이면 여기서 잡는다.
+    # 「낡은 카드첩」은 카드가 아니라 소모품이라 대상이 아니다.
+    wrong = [(m['name'], k, v) for m in load('source/data/db-monsters.json').values()
+             for k, v in (m.get('drops') or {}).items() if k.endswith('카드') and v != 0.04]
+    check(f'카드 드롭률은 모두 0.04% {wrong[:5]}', wrong == [])
+
 
 if __name__ == '__main__':
     main()
