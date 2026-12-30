@@ -7903,6 +7903,17 @@ const DUNGEON_LOCKS = {
   "발할라":                 { msg:"⚠️ 하늘로 이어진 길이 보이지 않습니다. 유노의 <b>이미르의 책</b>에 몸을 맡긴 자만이 신들의 뜰에 닿을 수 있습니다." }
 };
 
+// 걸어서 들어갈 때의 입장 잠금. 막혀 있으면 {msg}, 아니면 null — tryMove와 펫 사냥터 추천이 함께 쓴다.
+// 원작 맵 묶음 전체 잠금(게페니아 1~4층, 원작은 분수에서 무작위 층): 묶음 바깥에서 들어올 때만 검사, 해금 키는 묶음 이름의 대표 맵
+function mapEntryLock(fromRef, toRef, player){
+  const c = getMap(fromRef), t = getMap(toRef);
+  if(!t) return null;
+  const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
+  const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(toRef),
+        lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(toRef)]);
+  return lock && !((player && player.unlockedMaps) || {})[lockKey] ? lock : null;
+}
+
 window.tryMove = function(nm){
 
 
@@ -7921,18 +7932,10 @@ window.tryMove = function(nm){
   }
 
   // ── 던전 잠금 체크 ──
-  // 원작 맵 묶음 전체 잠금(게페니아 1~4층, 원작은 분수에서 무작위 층): 묶음 바깥에서 들어올 때만 검사, 해금 키는 묶음 이름의 대표 맵
-  const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
-  const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(nm),
-        lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(nm)]);
+  const lock = mapEntryLock(G.currentMap, nm, G.player);
   if (lock) {
-    let p = G.player;
-    if (!p) return;
-    if (!p.unlockedMaps) p.unlockedMaps = {};
-    if (!p.unlockedMaps[lockKey]) {
-      log(lock.msg, 'warning');
-      return;
-    }
+    log(lock.msg, 'warning');
+    return;
   }
 
   if(G.battles.length > 0){
