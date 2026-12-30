@@ -28778,26 +28778,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "노버스(적) 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "노버스(황) 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "노인의 로망": {
     "type": "잡템",
     "emoji": "❓",
@@ -29036,16 +29016,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "데이드릭 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "데트리민덱스타": {
     "type": "잡템",
     "emoji": "⚗️",
@@ -29192,16 +29162,6 @@
     "weightSrc": "stub",
     "_stub": true
   },
-  "드라이어드 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "드래곤 트레인": {
     "type": "잡템",
     "emoji": "❓",
@@ -29263,24 +29223,17 @@
     "_stub": true
   },
   "드레이크 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "suffix": "오브 인피니티",
+    "desc": "몬스터 크기에 상관없이 100% 대미지",
+    "noSizePenalty": true,
     "buy": 0,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "드롭프스 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 10,
+    "weightSrc": "type",
+    "_aegis": "Drake_Card"
   },
   "딱딱한 뿔": {
     "type": "잡템",
@@ -30434,26 +30387,6 @@
     "weightSrc": "stub",
     "_stub": true
   },
-  "세비지 베베 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "세비지 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "센터 포션": {
     "type": "잡템",
     "emoji": "❓",
@@ -30600,16 +30533,6 @@
     "sell": 116,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "스터랙틱 고렘 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
   },
   "스파이크 힐": {
     "type": "잡템",
@@ -30797,16 +30720,6 @@
     "_stub": true
   },
   "아이스팔시온": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "아크 엔젤링 카드": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",
@@ -31526,15 +31439,21 @@
     "weightSrc": "stub",
     "_stub": true
   },
-  "이그니젬 세니아(검사) 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+  "세이렌 윈저 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "투구_상단",
+    "prefix": "탈력의",
+    "desc": "STR -6 / 제련도 1당 STR +1",
+    "str": -6,
+    "refineStat": {
+      "str": 1
+    },
     "buy": 0,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 10,
+    "weightSrc": "type",
+    "_aegis": "Seyren_Card"
   },
   "이빨": {
     "type": "잡템",
@@ -32089,16 +32008,6 @@
     "weightSrc": "stub",
     "_stub": true
   },
-  "카호 카드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "캔디 스트라이퍼": {
     "type": "소모품",
     "emoji": "🍭",
@@ -32598,16 +32507,6 @@
     "_stub": true
   },
   "필레": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "핏맨 카드": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",

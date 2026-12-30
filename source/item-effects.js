@@ -160,6 +160,10 @@ function collectItemEffects(p, DB, parseItem) {
       fx.combat.defIgnore = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'defIgnore', value: true, active: true });
     }
+    if (it.noSizePenalty) { // 드레이크 카드 (rAthena bNoSizeFix)
+      fx.combat.noSizePenalty = true;
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noSizePenalty', value: true, active: true });
+    }
     if (it.magicImmune) {
       fx.combat.magicImmune = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'magicImmune', value: true, active: true });
@@ -343,6 +347,13 @@ function collectItemEffects(p, DB, parseItem) {
         }
         collectSimpleFields(card, cardKey, 'card');
         collectCardEffectObject(card, cardKey);
+        // 꽂힌 장비의 제련도 1당 능력치 (세이렌 윈저 카드: rAthena bStr,getrefine()-6)
+        Object.entries(card.refineStat || {}).forEach(function (pair) {
+          var n = Number(pair[1]) * (parsed.refine || 0);
+          if (!n) return;
+          fx.stat[pair[0]] += n;
+          ledger({ source: cardKey, sourceType: 'card', type: 'stat', key: pair[0], value: n, active: true });
+        });
         collectLegacyDirectFields(card, cardKey);
       });
     }
@@ -752,6 +763,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   // 웨폰 퍼펙션: 크기 패널티 무시
   let wpNegated = false;
   if(p.statusEffects?.weaponPerfect && szP !== 1){ szP = 1; wpNegated = true; }
+  if(s.itemEffects?.combat?.noSizePenalty) szP = 1; // 드레이크 카드
   let elRow = DB.elementMatrix[wElem] || DB.elementMatrix['무속성'];
   let elM = ((elRow[t.element] ?? 100)) / 100;
   // 원작 피해 공식

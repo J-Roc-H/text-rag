@@ -425,7 +425,17 @@ def audit_monster_drops(monsters, items):
 CARD_NAME_EXCEPTIONS = {
     "피에르": "앙드레 카드",      # 원작 1160 Pierre -> Andre_Card
     "데니로": "앙드레 카드",      # 원작 1105 Deniro -> Andre_Card
-    "레이드릭": "데이드릭 카드",  # 원작 1163 Raydric -> Daydric_Card
+    "드롭프스": "드롭스 카드",  # 원작 1113 Drops_Card
+    "노버스(적)": "적색 노버스 카드",  # 원작 1715 Novus_Card
+    "노버스(황)": "황색 노버스 카드",  # 원작 1718 Novus__Card
+    "세비지 베베": "새비지 베베 카드",  # 원작 1167 Savage_Babe_Card
+    "세비지": "새비지 카드",  # 원작 1166 Savage_Card
+    "핏맨": "피트맨 카드",  # 원작 1616 Pitman_Card
+    "드라이어드": "드리어드 카드",  # 원작 1493 Dryad_Card
+    "카호": "카하오 카드",  # 원작 1072 Kaho_Card
+    "스터랙틱 고렘": "스터락타이트 고렘 카드",  # 원작 1278 Stalactic_Golem_Card
+    "아크 엔젤링": "아크앙겔링 카드",  # 원작 1388 Archangeling_Card
+    "이그니젬 세니아(검사)": "세이렌 윈저 카드",  # 원작 1634 Seyren_Card
 }
 # 원작에서 여러 형태가 한 카드를 같이 드롭: 괄호 뗀 이름의 카드 (tools/add_pilot_monsters.py SHARED_CARDS와 같음)
 CARD_SHARED_BASES = {"플라즈마"}

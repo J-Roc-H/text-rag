@@ -50,6 +50,10 @@ def main():
     wrong = [(m['name'], k, v) for m in load('source/data/db-monsters.json').values()
              for k, v in (m.get('drops') or {}).items() if k.endswith('카드') and v != 0.04]
     check(f'카드 드롭률은 모두 0.04% {wrong[:5]}', wrong == [])
+    items = load('source/data/db-items.json')
+    stub = [(m['name'], k) for m in load('source/data/db-monsters.json').values() for k in (m.get('drops') or {})
+            if k.endswith('카드') and (items.get(k) or {}).get('type') != '카드']
+    check(f'빈 카드를 드롭하는 몬스터가 없다 {stub[:5]}', stub == [])
 
 
 if __name__ == '__main__':
