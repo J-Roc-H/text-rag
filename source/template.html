@@ -4613,6 +4613,7 @@ function calcStats(playerOverride){
   // playerOverride(장비비교 candidate clone)일 수 있으므로 항상 이 p를 그대로 넘긴다 --
   // 전역 G.player를 직접 참조하지 않는다.
   applyComboEffects(p, DB, fx, parseItem);
+  if(typeof companionApplyBonus==='function') companionApplyBonus(p, fx); // [펫 2단계] 절친 보너스
   mergeItemEffectsIntoBonus(fx, bonus);
 
   // ── [ 2-b. 탑승(mount) 효과 반영 ] ──
@@ -4884,6 +4885,10 @@ function calcStats(playerOverride){
   if(p.mount && p.mount.effect && p.mount.effect.aspdBonus){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.mount.effect.aspdBonus)));
   }
+  // [펫 2단계] 비율식 공격 속도(원작 bAspdRate) — 탈것·버프와 같은 자리에서 곱한다
+  if(fx.combat.aspdRatePct){
+    aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - fx.combat.aspdRatePct/100)));
+  }
   // 각성포션 등 버프 처리
   if(p.statusEffects && p.statusEffects.aspdBuff){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.statusEffects.aspdBuff.rate)));
@@ -5114,16 +5119,17 @@ function getStatBonusBreakdown(stKey, s, p){
   let bonVal = s['bonus'+capK] || 0;
   let buff = getSeStatBonus(p)[stKey] || 0;
   let ledger = (s.itemEffects && s.itemEffects.ledger) || [];
-  let equip = 0, card = 0, combo = 0;
+  let equip = 0, card = 0, combo = 0, pet = 0;
   ledger.forEach(function(e){
     if(e.active && e.type==='stat' && e.key===stKey){
       if(e.sourceType==='equipment') equip += e.value;
       else if(e.sourceType==='card') card += e.value;
       else if(e.sourceType==='combo') combo += e.value;
+      else if(e.sourceType==='pet') pet += e.value;
     }
   });
-  let etc = bonVal - equip - card - combo - buff;
-  return { job: job, equip: equip, card: card, combo: combo, buff: buff, etc: etc, total: job + bonVal };
+  let etc = bonVal - equip - card - combo - pet - buff;
+  return { job: job, equip: equip, card: card, combo: combo, pet: pet, buff: buff, etc: etc, total: job + bonVal };
 }
 
 // [P1-B] 적용 효과 표시 — s.itemEffects(ledger/unsupported/pending, P0 정본)만 읽고 한국어
@@ -5146,6 +5152,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   sizeAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   bossAtk:       { group:'공격', fmt:function(v){ return ['보스(MVP) 피해 '+_fxPct(v)]; } },
   matkPct:       { group:'공격', fmt:function(v){ return ['마법 공격력 '+_fxPct(v)]; } },
+  aspdRatePct:   { group:'공격', fmt:function(v){ return ['공격 속도 '+_fxPct(v)]; } },
   defIgnore:     { group:'공격', fmt:function(){ return ['DEF 무시']; } },
   dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 -'+v+'%']; } },
   raceDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 -'+v[k]+'%'; }); } },
@@ -5315,6 +5322,7 @@ function updateUI(){
     if(br.equip) parts.push('장비'+(br.equip>0?'+':'')+br.equip);
     if(br.card)  parts.push('카드'+(br.card>0?'+':'')+br.card);
     if(br.combo) parts.push('콤보'+(br.combo>0?'+':'')+br.combo);
+    if(br.pet)   parts.push('펫'+(br.pet>0?'+':'')+br.pet);
     if(br.buff)  parts.push('버프+'+br.buff);
     if(br.etc)   parts.push('기타'+(br.etc>0?'+':'')+br.etc);
     let color = br.total>0 ? 'var(--blue-light)' : 'var(--red-light)';
@@ -6743,6 +6751,7 @@ function processTurn(){
   let manualOverride=G.pendingManualOverride||null; G.pendingManualOverride=null;
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
   if(!manualOverride) autoPotion(); let p=G.player; let s=calcStats(); let t=G.battles.reduce((min,m)=>m.currentHp<min.currentHp?m:min,G.battles[0]);
+  if(!manualOverride && typeof companionAutoTameItem==='function'){ let _ti=companionAutoTameItem(p,G.battles); if(_ti) manualOverride={type:'item',name:_ti}; } // [펫 2단계] 만나면 던지기
   let se=p.statusEffects||{}; let sk=false; ['stun','sleep','freeze','stone'].forEach(k=>{if(se[k])sk=true;});
   
   // ── [ 시스템 데이터 안전장치 ] ──
@@ -6771,7 +6780,7 @@ function processTurn(){
       G._processingManualItem=true; let _ok=false; try{_ok=useItem(manualOverride.name);}finally{G._processingManualItem=false;}
       recordCombatEvent('item_used',{item:manualOverride.name,success:!!_ok});
       if(_ok){
-        if(!G.battles.length) finishCombatRecord(DB.items[manualOverride.name]?.effect==='town'?'return_to_town':'teleport');
+        if(!G.battles.length) finishCombatRecord(({town:'return_to_town',tame:'tamed'})[DB.items[manualOverride.name]?.effect]||'teleport');
       } else log(`⚠ 지정한 아이템 [${manualOverride.name}]을 사용할 수 없어 이번 행동을 소비했습니다.`,'warning');
     }
     if (p.options.huntStyle === 'wait' && !manualOverride && G.battles.length > 0 && G.battles.length < 3) {
@@ -7463,8 +7472,9 @@ function openTreasureBox(name) {
       if(w.장비maxSell!==null && !it.weaponLv && it.sell > w.장비maxSell) return false;
       return true;
     }
-    if(cat==='소모품') return it.type==='소모품';
-    if(cat==='잡템') return it.type==='잡템'||it.type==='재료';
+    let petItem=it.effect==='tame'||it.effect==='incubator'; // 예전부터 잡템 묶음에서 나오던 것 — 상자 확률 유지
+    if(cat==='소모품') return it.type==='소모품'&&!petItem;
+    if(cat==='잡템') return it.type==='잡템'||it.type==='재료'||petItem;
     if(cat==='카드') return it.type==='카드';
     return false;
   });
@@ -7476,6 +7486,14 @@ function openTreasureBox(name) {
 }
 
 function useItem(n,auto=false){
+  { let _pi=DB.items[n], _pp=G.player; // [펫 2단계] 개수를 줄이기 전에 처리 — 대상이 없으면 재료가 줄지 않는다
+    if(_pi&&_pp&&(_pp.inventory[n]||0)>0&&(_pi.effect==='tame'||_pi.effect==='incubator')){
+      if(auto) return false;
+      if(_pi.effect==='incubator'){ setTimeout(showCompanionModal,0); return false; }
+      if(!G._processingManualItem&&companionTameTarget(n,G.battles)&&queueManualCombatOverride('item',n)) return true;
+      return companionUseTameItem(_pp,n);
+    }
+  }
   if(!auto&&!G._processingManualItem&&queueManualCombatOverride('item',n)) return true;
   let p=G.player; let it=DB.items[n]; if(!it||(p.inventory[n]||0)<=0)return false; let now=Date.now();
   if(it.type==='소모품'&&G.itemCooldowns[n]&&now<G.itemCooldowns[n]){if(!auto)log(`⏳ 쿨타임 중`,'warning');return false;}

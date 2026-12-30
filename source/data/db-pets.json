@@ -22,7 +22,7 @@
    "tier": "low",
    "tameItem": "덜 익은 사과",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "배낭",
    "food": "사과 주스",
    "fullness": 3,
    "hungryDelaySec": 60,
@@ -42,6 +42,11 @@
     "FoodItem": "Apple_Juice"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bLuk,2;\n  bonus bCritical,1;\n}",
+   "bonus": {
+    "luk": 2,
+    "crit": 1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DROPS": {
@@ -51,7 +56,7 @@
    "tier": "low",
    "tameItem": "오렌지 주스",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "배낭",
    "food": "옐로 허브",
    "fullness": 4,
    "hungryDelaySec": 60,
@@ -71,6 +76,11 @@
     "FoodItem": "Yellow_Herb"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bHit,3;\n  bonus bAtk,3;\n}",
+   "bonus": {
+    "hit": 3,
+    "atk": 3
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "POPORING": {
@@ -80,7 +90,7 @@
    "tier": "low",
    "tameItem": "쓴 약초",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "배낭",
    "food": "초록허브",
    "fullness": 5,
    "hungryDelaySec": 60,
@@ -100,6 +110,13 @@
     "FoodItem": "Green_Herb"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bLuk,2;\n  bonus2 bSubEle,Ele_Poison,10;\n}",
+   "bonus": {
+    "luk": 2,
+    "elemReduce": {
+     "독속성": 10
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "LUNATIC": {
@@ -110,7 +127,7 @@
    "tameItem": "무지개 당근",
    "eggItem": null,
    "equipItem": "실크리본",
-   "food": null,
+   "food": "당근 주스",
    "fullness": 4,
    "hungryDelaySec": 60,
    "hungerIncrease": 20,
@@ -129,6 +146,11 @@
     "FoodItem": "Carrot_Juice"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bCritical,2;\n  bonus bAtk,2;\n}",
+   "bonus": {
+    "crit": 2,
+    "atk": 2
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "PICKY": {
@@ -138,7 +160,7 @@
    "tier": "low",
    "tameItem": "능청스러운 지렁이",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "작은 알껍질",
    "food": "빨간 허브",
    "fullness": 4,
    "hungryDelaySec": 60,
@@ -158,6 +180,11 @@
     "FoodItem": "Red_Herb"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bStr,1;\n  bonus bAtk,5;\n}",
+   "bonus": {
+    "str": 1,
+    "atk": 5
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "CHONCHON": {
@@ -187,6 +214,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bAgi,1;\n  bonus bFlee,2;\n}",
+   "bonus": {
+    "agi": 1,
+    "flee": 2
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "STEEL_CHONCHON": {
@@ -216,6 +248,11 @@
     "FoodItem": "Iron_Ore"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bFlee,6;\n  bonus bAgi,-1;\n}",
+   "bonus": {
+    "flee": 6,
+    "agi": -1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "HUNTER_FLY": {
@@ -245,6 +282,11 @@
     "FoodItem": "Red_Gemstone"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bFlee,-5;\n  bonus bFlee2,2;\n}",
+   "bonus": {
+    "flee": -5,
+    "perfectFlee": 2
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "SAVAGE_BABE": {
@@ -254,7 +296,7 @@
    "tier": "low",
    "tameItem": "달콤한 우유",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "초록 레이스",
    "food": "펫 사료",
    "fullness": 7,
    "hungryDelaySec": 60,
@@ -274,6 +316,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bVit,1;\n  bonus bMaxHP,50;\n}",
+   "bonus": {
+    "vit": 1,
+    "maxHp": 50
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DESERT_WOLF_B": {
@@ -283,7 +330,7 @@
    "tier": "low",
    "tameItem": "잘 마른 뼈",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "투명 머리보호대",
    "food": "펫 사료",
    "fullness": 6,
    "hungryDelaySec": 60,
@@ -303,6 +350,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bInt,1;\n  bonus bMaxSP,50;\n}",
+   "bonus": {
+    "int": 1,
+    "maxSp": 50
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "ROCKER": {
@@ -312,7 +364,7 @@
    "tier": "low",
    "tameItem": "노래하는 꽃",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "로커 안경",
    "food": "펫 사료",
    "fullness": 1,
    "hungryDelaySec": 60,
@@ -332,6 +384,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bHPrecovRate,5;\n  bonus bMaxHP,25;\n}",
+   "bonus": {
+    "hpRegenPct": 5,
+    "maxHp": 25
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "SPORE": {
@@ -361,6 +418,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bHit,5;\n  bonus bAtk,-2;\n}",
+   "bonus": {
+    "hit": 5,
+    "atk": -2
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "POISON_SPORE": {
@@ -390,6 +452,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bStr,1;\n  bonus bInt,1;\n}",
+   "bonus": {
+    "str": 1,
+    "int": 1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "PECOPECO": {
@@ -399,7 +466,7 @@
    "tier": "mid",
    "tameItem": "통통한 지렁이",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "찌그러진 냄비",
    "food": "펫 사료",
    "fullness": 4,
    "hungryDelaySec": 60,
@@ -419,6 +486,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMaxHP,150;\n  bonus bMaxSP,-10;\n}",
+   "bonus": {
+    "maxHp": 150,
+    "maxSp": -10
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "SMOKIE": {
@@ -448,6 +520,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bAgi,1;\n  bonus bFlee2,1;\n}",
+   "bonus": {
+    "agi": 1,
+    "perfectFlee": 1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "YOYO": {
@@ -455,7 +532,7 @@
    "name": "요요",
    "lv": 21,
    "tier": "mid",
-   "tameItem": "Tropical Banana",
+   "tameItem": "열대 바나나",
    "eggItem": null,
    "equipItem": "원숭이머리띠",
    "food": "바나나 주스",
@@ -477,6 +554,11 @@
     "FoodItem": "Banana_Juice"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bCritical,3;\n  bonus bLuk,-1;\n}",
+   "bonus": {
+    "crit": 3,
+    "luk": -1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "ORK_WARRIOR": {
@@ -506,6 +588,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bAtk,10;\n  bonus bDef,-3;\n}",
+   "bonus": {
+    "atk": 10,
+    "def": -3
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "MUNAK": {
@@ -535,6 +622,45 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bInt,1;\n  bonus bDef,1;\n}",
+   "bonus": {
+    "int": 1,
+    "def": 1
+   },
+   "bonusUnsupported": [],
+   "src": "rathena-pre-re pet_db.yml@b8c1634"
+  },
+  "DOKEBI": {
+   "mobId": 1110,
+   "name": "도깨비",
+   "lv": 40,
+   "tier": null,
+   "tameItem": "낡은 빗자루",
+   "eggItem": null,
+   "equipItem": null,
+   "food": "펫 사료",
+   "fullness": 4,
+   "hungryDelaySec": 60,
+   "hungerIncrease": 20,
+   "intimacy": {
+    "start": 250,
+    "fed": 20,
+    "overfed": -100,
+    "hungry": -5,
+    "ownerDie": -20
+   },
+   "captureRate": 500,
+   "aegis": {
+    "TameItem": "Old_Broom",
+    "EggItem": "Dokkaebi_Egg",
+    "EquipItem": "Wig",
+    "FoodItem": "Pet_Food"
+   },
+   "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMatkRate,1;\n  bonus bAtkRate,-1;\n}",
+   "bonus": {
+    "matkPct": 1,
+    "atkPct": -1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "SOHEE": {
@@ -564,6 +690,11 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bStr,1;\n  bonus bDex,1;\n}",
+   "bonus": {
+    "str": 1,
+    "dex": 1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "ISIS": {
@@ -573,7 +704,7 @@
    "tier": "rare",
    "tameItem": "복종의 팔찌",
    "eggItem": null,
-   "equipItem": null,
+   "equipItem": "여왕의머리장식",
    "food": "펫 사료",
    "fullness": 3,
    "hungryDelaySec": 60,
@@ -593,6 +724,46 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMatkRate,-1;\n  bonus bAtkRate,1;\n}",
+   "bonus": {
+    "matkPct": -1,
+    "atkPct": 1
+   },
+   "bonusUnsupported": [],
+   "src": "rathena-pre-re pet_db.yml@b8c1634"
+  },
+  "PETIT": {
+   "mobId": 1155,
+   "name": "쁘띠(지상)",
+   "lv": 64,
+   "tier": null,
+   "tameItem": "빛나는 돌",
+   "eggItem": null,
+   "equipItem": null,
+   "food": "펫 사료",
+   "fullness": 4,
+   "hungryDelaySec": 60,
+   "hungerIncrease": 20,
+   "intimacy": {
+    "start": 250,
+    "fed": 20,
+    "overfed": -100,
+    "hungry": -5,
+    "ownerDie": -20
+   },
+   "captureRate": 500,
+   "aegis": {
+    "TameItem": "Shining_Stone",
+    "EggItem": "Green_Petite_Egg",
+    "EquipItem": "Stellar_Hairpin",
+    "FoodItem": "Pet_Food"
+   },
+   "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bDef,-2;\n  bonus bMdef,-2;\n  bonus bAspdRate,1;\n}",
+   "bonus": {
+    "def": -2,
+    "mdef": -2,
+    "aspdRatePct": 1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DEVIRUCHI": {
@@ -622,6 +793,49 @@
     "FoodItem": "Shoot"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMatkRate,1;\n  bonus bAtkRate,1;\n  bonus bMaxHPrate,-3;\n  bonus bMaxSPrate,-3;\n}",
+   "bonus": {
+    "matkPct": 1,
+    "atkPct": 1,
+    "maxHpPct": -3,
+    "maxSpPct": -3
+   },
+   "bonusUnsupported": [],
+   "src": "rathena-pre-re pet_db.yml@b8c1634"
+  },
+  "BAPHOMET_": {
+   "mobId": 1101,
+   "name": "바포메트 주니어",
+   "lv": 66,
+   "tier": null,
+   "tameItem": "악마의 서",
+   "eggItem": null,
+   "equipItem": null,
+   "food": "꿀",
+   "fullness": 2,
+   "hungryDelaySec": 60,
+   "hungerIncrease": 20,
+   "intimacy": {
+    "start": 250,
+    "fed": 10,
+    "overfed": -100,
+    "hungry": -5,
+    "ownerDie": -20
+   },
+   "captureRate": 200,
+   "aegis": {
+    "TameItem": "Book_Of_Devil",
+    "EggItem": "Bapho_Jr._Egg",
+    "EquipItem": "Skull_Helm",
+    "FoodItem": "Honey"
+   },
+   "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bDef,1;\n  bonus bMdef,1;\n  bonus2 bResEff,Eff_Stun,-100;\n}",
+   "bonus": {
+    "def": 1,
+    "mdef": 1
+   },
+   "bonusUnsupported": [
+    "bonus2 bResEff,Eff_Stun,-100"
+   ],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "BON_GUN": {
@@ -651,6 +865,49 @@
     "FoodItem": "Pet_Food"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bVit,1;\n  bonus2 bResEff,Eff_Stun,100;\n}",
+   "bonus": {
+    "vit": 1
+   },
+   "bonusUnsupported": [
+    "bonus2 bResEff,Eff_Stun,100"
+   ],
+   "src": "rathena-pre-re pet_db.yml@b8c1634"
+  },
+  "ZHERLTHSH": {
+   "mobId": 1200,
+   "name": "젤로투스",
+   "lv": 63,
+   "tier": null,
+   "tameItem": "금지된 붉은 양초",
+   "eggItem": null,
+   "equipItem": null,
+   "food": "멈추지 않는 심장",
+   "fullness": 7,
+   "hungryDelaySec": 60,
+   "hungerIncrease": 20,
+   "intimacy": {
+    "start": 250,
+    "fed": 10,
+    "overfed": -100,
+    "hungry": -5,
+    "ownerDie": -20
+   },
+   "captureRate": 300,
+   "aegis": {
+    "TameItem": "Prohibition_Red_Candle",
+    "EggItem": "Zherlthsh_Egg",
+    "EquipItem": null,
+    "FoodItem": "Immortal_Heart"
+   },
+   "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bAddRace,RC_Demihuman,2;\n  bonus2 bMagicAddRace,RC_DemiHuman,2;\n  bonus2 bAddRace,RC_Player_Human,2;\n  bonus2 bMagicAddRace,RC_Player_Human,2;\n}",
+   "bonus": {
+    "raceAtk": {
+     "인간형": 2
+    }
+   },
+   "bonusUnsupported": [
+    "bonus2 bMagicAddRace,RC_DemiHuman,2"
+   ],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "ALICE": {
@@ -680,6 +937,13 @@
     "FoodItem": "White_Potion"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMdef,1;\n  bonus2 bSubRace,RC_DemiHuman,1;\n  bonus2 bSubRace,RC_Player_Human,1;\n}",
+   "bonus": {
+    "mdef": 1,
+    "raceDmgReduce": {
+     "인간형": 1
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "CHUNG_E": {
@@ -690,7 +954,7 @@
    "tameItem": "탄탄멘",
    "eggItem": null,
    "equipItem": null,
-   "food": null,
+   "food": "찐빵",
    "fullness": 3,
    "hungryDelaySec": 60,
    "hungerIncrease": 20,
@@ -709,6 +973,13 @@
     "FoodItem": "Bun_"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bDef,1;\n  bonus2 bSubRace,RC_DemiHuman,1;\n  bonus2 bSubRace,RC_Player_Human,1;\n}",
+   "bonus": {
+    "def": 1,
+    "raceDmgReduce": {
+     "인간형": 1
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "GOBLIN_1": {
@@ -738,6 +1009,39 @@
     "FoodItem": "Green_Apple"
    },
    "bonusScript": null,
+   "bonus": null,
+   "bonusUnsupported": [],
+   "src": "rathena-pre-re pet_db.yml@b8c1634"
+  },
+  "DELETER_": {
+   "mobId": 1385,
+   "name": "딜리터(지상)",
+   "lv": 65,
+   "tier": null,
+   "tameItem": null,
+   "eggItem": null,
+   "equipItem": null,
+   "food": null,
+   "fullness": 4,
+   "hungryDelaySec": 60,
+   "hungerIncrease": 20,
+   "intimacy": {
+    "start": 250,
+    "fed": 20,
+    "overfed": -100,
+    "hungry": -5,
+    "ownerDie": -20
+   },
+   "captureRate": 800,
+   "aegis": {
+    "TameItem": "Holy_Marble",
+    "EggItem": "Red_Deleter_Egg",
+    "EquipItem": null,
+    "FoodItem": "Whole_Barbecue"
+   },
+   "bonusScript": null,
+   "bonus": null,
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DIABOLIC": {
@@ -767,6 +1071,8 @@
     "FoodItem": "Meat_Veg_Skewer"
    },
    "bonusScript": null,
+   "bonus": null,
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "WANDER_MAN": {
@@ -796,6 +1102,11 @@
     "FoodItem": "Spirit_Liquor"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bAgi,3;\n  bonus bDex,1;\n}",
+   "bonus": {
+    "agi": 3,
+    "dex": 1
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "GOLEM": {
@@ -825,6 +1136,11 @@
     "FoodItem": "Mystic_Stone"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMaxHP,100;\n  bonus bFlee,-5;\n}",
+   "bonus": {
+    "maxHp": 100,
+    "flee": -5
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "MARIONETTE": {
@@ -854,6 +1170,10 @@
     "FoodItem": "Small_Snow_Flower"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bSPrecovRate,3;\n}",
+   "bonus": {
+    "spRegenPct": 3
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "MEDUSA": {
@@ -883,6 +1203,12 @@
     "FoodItem": "Apple_Pudding"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bVit,1;\n  bonus2 bResEff,Eff_Stone,500;\n}",
+   "bonus": {
+    "vit": 1
+   },
+   "bonusUnsupported": [
+    "bonus2 bResEff,Eff_Stone,500"
+   ],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "WHISPER": {
@@ -912,6 +1238,11 @@
     "FoodItem": "Damp_Darkness"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bFlee,7;\n  bonus bDef,-3;\n}",
+   "bonus": {
+    "flee": 7,
+    "def": -3
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "GOBLIN_LEADER": {
@@ -941,6 +1272,12 @@
     "FoodItem": "Big_Cell"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bAddRace,RC_DemiHuman,3;\n  bonus2 bAddRace,RC_Player_Human,3;\n}",
+   "bonus": {
+    "raceAtk": {
+     "인간형": 3
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "SUCCUBUS": {
@@ -948,10 +1285,10 @@
    "name": "서큐버스",
    "lv": 85,
    "tier": null,
-   "tameItem": null,
+   "tameItem": "소년의 순수함",
    "eggItem": null,
    "equipItem": null,
-   "food": null,
+   "food": "생명의 꽃",
    "fullness": 3,
    "hungryDelaySec": 60,
    "hungerIncrease": 20,
@@ -970,6 +1307,13 @@
     "FoodItem": "Vital_Flower_"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bHpDrainRate,50,5;\n}",
+   "bonus": {
+    "hpDrain": {
+     "rate": 0.05,
+     "pct": 0.05
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "INCUBUS": {
@@ -999,6 +1343,10 @@
     "FoodItem": "Vital_Flower"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMaxSPRate,3;\n}",
+   "bonus": {
+    "maxSpPct": 3
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "NIGHTMARE_TERROR": {
@@ -1028,6 +1376,12 @@
     "FoodItem": "Fresh_Plant"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bResEff,Eff_Sleep,10000;\n}",
+   "bonus": {
+    "immune": [
+     "sleep"
+    ]
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "SHINOBI": {
@@ -1057,6 +1411,10 @@
     "FoodItem": "Grilled_Rice_Cake"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bAgi,2;\n}",
+   "bonus": {
+    "agi": 2
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "STONE_SHOOTER": {
@@ -1086,6 +1444,12 @@
     "FoodItem": "Plant_Neutrient"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bSubEle,Ele_Fire,3;\n}",
+   "bonus": {
+    "elemReduce": {
+     "화속성": 3
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "DULLAHAN": {
@@ -1115,6 +1479,10 @@
     "FoodItem": "Sunset_On_The_Rock"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bCritAtkRate,5;\n}",
+   "bonus": null,
+   "bonusUnsupported": [
+    "bonus bCritAtkRate,5"
+   ],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "LOLI_RURI": {
@@ -1144,6 +1512,12 @@
     "FoodItem": "Pumpkin_Pie_"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMaxHPRate,3;\n  bonus3 bAutoSpellWhenHit,\"AL_HEAL\",1,10;\n}",
+   "bonus": {
+    "maxHpPct": 3
+   },
+   "bonusUnsupported": [
+    "bonus3 bAutoSpellWhenHit,\"AL_HEAL\",1,10"
+   ],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "CIVIL_SERVANT": {
@@ -1173,6 +1547,10 @@
     "FoodItem": "Flavored_Alcohol"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus bMaxSP,10;\n}",
+   "bonus": {
+    "maxSp": 10
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "LEAF_CAT": {
@@ -1202,6 +1580,12 @@
     "FoodItem": "Fish_With_Blue_Back"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bSubRace,RC_Brute,3;\n  bonus2 bSubRace,RC_Player_Doram,3;\n}",
+   "bonus": {
+    "raceDmgReduce": {
+     "동물": 3
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   },
   "IMP": {
@@ -1212,7 +1596,7 @@
    "tameItem": "불타는 얼음",
    "eggItem": null,
    "equipItem": null,
-   "food": null,
+   "food": "불꽃의 보석",
    "fullness": 3,
    "hungryDelaySec": 60,
    "hungerIncrease": 20,
@@ -1231,6 +1615,15 @@
     "FoodItem": "Flame_Gemstone"
    },
    "bonusScript": ".@i = getpetinfo(PETINFO_INTIMATE);\nif( .@i >= PET_INTIMATE_LOYAL ){\n  bonus2 bSubEle,Ele_Fire,2;\n  bonus2 bAddEle,Ele_Fire,2;\n}",
+   "bonus": {
+    "elemReduce": {
+     "화속성": 2
+    },
+    "elemAtk": {
+     "화속성": 2
+    }
+   },
+   "bonusUnsupported": [],
    "src": "rathena-pre-re pet_db.yml@b8c1634"
   }
  }

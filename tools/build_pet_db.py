@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 
 import yaml
@@ -39,6 +40,46 @@ CONSTANTS = {
     # 초희귀 3종 평균이 대략 한 달(30일)에 절친 -> tests/companion-balance-smoke.js가 범위를 지킨다.
     "hungryDelayRate": 90,
 }
+
+
+# 원작 보너스 구문 -> 게임 효과 필드 (item-effects.js와 같은 이름·단위). 모두 절친(910 이상)에서만 적용된다.
+BONUS_FIELDS = {"bstr": "str", "bagi": "agi", "bvit": "vit", "bint": "int", "bdex": "dex", "bluk": "luk",
+                "batk": "atk", "bdef": "def", "bmdef": "mdef", "bhit": "hit", "bflee": "flee", "bcritical": "crit",
+                "bflee2": "perfectFlee", "bmaxhp": "maxHp", "bmaxsp": "maxSp", "bmaxhprate": "maxHpPct",
+                "bmaxsprate": "maxSpPct", "bhprecovrate": "hpRegenPct", "bsprecovrate": "spRegenPct",
+                "batkrate": "atkPct", "bmatkrate": "matkPct", "baspdrate": "aspdRatePct"}
+BONUS2_MAPS = {"bsubele": "elemReduce", "bsubrace": "raceDmgReduce", "baddele": "elemAtk", "baddrace": "raceAtk"}
+ELEMENTS = {"Ele_Poison": "독속성", "Ele_Fire": "화속성"}
+RACES = {"rc_demihuman": "인간형", "rc_brute": "동물"}   # 원본에 대소문자가 섞여 있다
+PLAYER_RACES = ("RC_Player_Human", "RC_Player_Doram")   # 사람 플레이어 대상 — 이 게임에는 없다
+IMMUNE = {"Eff_Stun": "stun", "Eff_Stone": "stone", "Eff_Sleep": "sleep"}
+
+
+def parse_bonus(script):
+    """(게임 효과 필드, 옮기지 못한 구문). 조건문은 절친 하나뿐인지 확인한다."""
+    if not script:
+        return None, []
+    conds = re.findall(r"if\((.*?)\)\s*\{", script)
+    if [c.strip() for c in conds] != [".@i >= PET_INTIMATE_LOYAL"]:
+        raise ValueError(f"예상 밖의 보너스 조건: {conds}")
+    out, left = {}, []
+    for kind, args in re.findall(r"\b(bonus[2-5]?)\s+([^;]+);", script):
+        a = [x.strip() for x in args.split(",")]
+        k = a[0].lower()
+        if kind == "bonus" and k in BONUS_FIELDS:
+            f = BONUS_FIELDS[k]
+            out[f] = out.get(f, 0) + int(a[1])
+        elif kind == "bonus2" and k in BONUS2_MAPS and (a[1] in ELEMENTS or a[1].lower() in RACES):
+            out.setdefault(BONUS2_MAPS[k], {})[ELEMENTS.get(a[1]) or RACES[a[1].lower()]] = int(a[2])
+        elif kind == "bonus2" and a[1] in PLAYER_RACES:
+            continue
+        elif kind == "bonus2" and k == "breseff" and int(a[2]) >= 10000 and a[1] in IMMUNE:
+            out.setdefault("immune", []).append(IMMUNE[a[1]])
+        elif kind == "bonus2" and k == "bhpdrainrate":
+            out["hpDrain"] = {"rate": int(a[1]) / 1000, "pct": int(a[2]) / 100}
+        else:
+            left.append(f"{kind} {args.strip()}")
+    return out or None, left
 
 
 def load_json(name):
@@ -122,7 +163,7 @@ def build(vault_db):
             for a, p in lst:
                 if a != aeg:
                     continue
-                same = [n for n, r in kd.items() if round(float(r), 4) == p]
+                same = [n for n, r in kd.items() if round(float(r), 4) == p and not n.endswith("카드")]
                 other_aeg_same_rate = [x for x, q in lst if q == p and x != aeg]
                 if len(same) == 1 and not other_aeg_same_rate:
                     cand.add(same[0])
@@ -152,6 +193,7 @@ def build(vault_db):
             continue
         g = lambda k: e.get(k, DEFAULTS.get(k))
         mon = kname_to_mon[name]
+        bonus, bonus_left = parse_bonus(e.get("Script"))
         pets[e["Mob"]] = {
             "mobId": num(mob_id_of.get(e["Mob"])),
             "name": name,
@@ -168,7 +210,9 @@ def build(vault_db):
                          "hungry": g("IntimacyHungry"), "ownerDie": g("IntimacyOwnerDie")},
             "captureRate": e.get("CaptureRate"),
             "aegis": {k: e.get(k) for k in ("TameItem", "EggItem", "EquipItem", "FoodItem")},
-            "bonusScript": (e.get("Script") or "").strip() or None,  # 2단계(능력치 보너스)에서 해석
+            "bonusScript": (e.get("Script") or "").strip() or None,
+            "bonus": bonus,                  # 절친(910 이상)일 때만 적용
+            "bonusUnsupported": bonus_left,  # 지금 엔진에 옮길 곳이 없는 원작 구문
             "src": SRC,
         }
     return {"constants": CONSTANTS, "pets": pets}, unmapped

@@ -834,11 +834,15 @@ def audit_prt_pilot(pilot, maps, monsters, mvp):
 PET_TIERS = ("low", "mid", "high", "rare")
 
 
+PET_TAMABLE_COUNT = 26   # 펫 2단계: 대상과 재료 드롭 몬스터가 모두 게임에 있는 펫
+
+
 def audit_pets(pets, monsters, items, talk):
     """펫 데이터 감사 (P3-10). 첫 알 후보(tier 있는 펫)는 먹이·대사가 모두 있어야 한다."""
     errors = []
     names = {m.get("name") for m in monsters.values()}
     counts = {t: 0 for t in PET_TIERS}
+    tamed = 0
     events, bands = talk.get("events", []), talk.get("bands", [])
     for key, p in (pets.get("pets") or {}).items():
         if p.get("name") not in names:
@@ -846,14 +850,23 @@ def audit_pets(pets, monsters, items, talk):
         if p.get("food") is not None and p["food"] not in items:
             errors.append(f"{key}: 먹이 '{p['food']}'가 db-items에 없음")
         tier = p.get("tier")
-        if tier is None:
+        tame = p.get("tameItem")
+        tamable = tame is not None and (items.get(tame) or {}).get("effect") == "tame"
+        if tamable and not any(tame in (m.get("drops") or {}) for m in monsters.values()):
+            errors.append(f"{key}: 테이밍 재료 '{tame}'를 떨어뜨리는 몬스터가 없음")
+        if p.get("equipItem") is not None and (items.get(p["equipItem"]) or {}).get("type") != "펫장신구":
+            errors.append(f"{key}: 장신구 '{p['equipItem']}'의 종류가 펫장신구가 아님")
+        if tamable:
+            tamed += 1
+        if tier is None and not tamable:
             continue
-        if tier not in counts:
+        if tier is not None and tier not in counts:
             errors.append(f"{key}: tier '{tier}'는 {PET_TIERS} 밖")
             continue
-        counts[tier] += 1
+        if tier is not None:
+            counts[tier] += 1
         if p.get("food") is None:
-            errors.append(f"{key}: 첫 알 후보인데 먹이가 없음")
+            errors.append(f"{key}: 데리고 다닐 수 있는데 먹이가 없음")
         elif (items.get(p["food"]) or {}).get("_stub"):
             errors.append(f"{key}: 먹이 '{p['food']}'가 빈 아이템(_stub) — 값·설명이 없다")
         lines = ((talk.get("pets") or {}).get(key) or {}).get("lines")
@@ -864,6 +877,11 @@ def audit_pets(pets, monsters, items, talk):
             for b in bands:
                 if not (lines.get(e) or {}).get(b):
                     errors.append(f"{key}: 대사 빈 칸 {e}/{b}")
+    tame_items = {k for k, v in items.items() if isinstance(v, dict) and v.get("effect") == "tame"}
+    for t in sorted(tame_items - {p.get("tameItem") for p in (pets.get("pets") or {}).values()}):
+        errors.append(f"테이밍 재료 '{t}'를 쓰는 펫이 없음")
+    if tamed != PET_TAMABLE_COUNT:
+        errors.append(f"테이밍할 수 있는 펫이 {tamed}종 — {PET_TAMABLE_COUNT}종이어야 함")
     for t, n in counts.items():
         if n < 3:
             errors.append(f"tier {t}: 첫 알 후보가 {n}마리 — 3마리 이상 필요(중복 없는 알 3개)")

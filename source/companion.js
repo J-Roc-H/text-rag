@@ -22,9 +22,13 @@ function companionNormalize(p) {
   if (!('starterOffer' in c)) c.starterOffer = null;
   if (!c.advice || typeof c.advice !== 'object') c.advice = { on: true, quietUntil: 0, lastSaid: {} };
   if (!c.advice.lastSaid || typeof c.advice.lastSaid !== 'object') c.advice.lastSaid = {};
+  if (!Array.isArray(c.eggs)) c.eggs = [];
+  if (!c.autoTame || typeof c.autoTame !== 'object') c.autoTame = {};
+  companionRenameItems(p);
+  companionReclaimAccessories(p);
   companionRefundDeferredSkills(p);
   // 튜토리얼을 이미 마친 세이브: 「첫 동료」를 받을 수 있게 연다 (알 굴림은 수락할 때)
-  if (p.quests && p.quests.tut_05 && p.quests.tut_05.state === 'done' && !p.quests.tut_06 && !c.pet
+  if (p.quests && p.quests.tut_05 && p.quests.tut_05.state === 'done' && !p.quests.tut_06 && !companionHasStarter(p)
       && typeof TUTORIAL_QUESTS !== 'undefined' && TUTORIAL_QUESTS.tut_06) {
     p.quests.tut_06 = { state: 'available', count: 0 };
   }
@@ -178,7 +182,7 @@ function companionRollStarter(rng) {
 function companionBeginStarter(p, rng) {
   if (!p) return;
   companionNormalize(p);
-  if (p.companions.pet) return;
+  if (companionHasStarter(p)) return;
   if (!p.quests) p.quests = {};
   if (!p.quests.tut_06 || p.quests.tut_06.state !== 'done') p.quests.tut_06 = { state: 'active', count: 0 };
   if (!Array.isArray(p.companions.starterRoll) || p.companions.starterRoll.length !== 3) {
@@ -189,7 +193,8 @@ function companionBeginStarter(p, rng) {
 
 function companionChooseStarter(p, key, nowMs) {
   const c = p && p.companions;
-  if (!c || c.pet || !Array.isArray(c.starterRoll) || !c.starterRoll.includes(key)) return false;
+  if (!c || companionHasStarter(p) || !Array.isArray(c.starterRoll) || !c.starterRoll.includes(key)) return false;
+  companionReturnToEgg(p, nowMs);   // 첫 동료를 받기 전에 길들인 펫을 데리고 있었다면 알로 넣는다
   c.pet = companionCreatePet(key, nowMs);
   c.starterOffer = { eggs: c.starterRoll.filter((k) => k !== key), expiresAt: nowMs + COMPANION_SWAP_MS, swapped: false };
   delete c.starterRoll;
@@ -214,15 +219,20 @@ function companionVisitElder(p, nowMs) {
     companionElderSay('미안하네. 맡아 둔 알은 다른 모험가가 골라 갔다네. 지금 그 녀석과 잘 지내 보게.');
     return 'expired';
   }
-  return o.swapped ? 'none' : 'offer';
+  return o.swapped || !companionHasStarter(p) ? 'none' : 'offer';
 }
 
 function companionSwapStarter(p, key, nowMs) {
   const c = p && p.companions, o = c && c.starterOffer;
-  if (!o || o.swapped || nowMs > o.expiresAt || !o.eggs.includes(key) || !c.pet) return false;
-  const oldFood = (companionPetData(c.pet.key) || {}).food;
-  o.eggs = o.eggs.filter((k) => k !== key).concat(c.pet.key);
-  c.pet = companionCreatePet(key, nowMs);
+  if (!o || o.swapped || nowMs > o.expiresAt || !o.eggs.includes(key) || !companionHasStarter(p)) return false;
+  // 거둬 가는 것은 첫 펫뿐이다 — 지금 다른 펫을 데리고 있으면 알 보관함의 첫 펫을 바꾼다
+  const active = companionIsStarter(c.pet), at = active ? -1 : c.eggs.findIndex((e) => e.starter === true);
+  const old = active ? c.pet : c.eggs[at];
+  const oldFood = (companionPetData(old.key) || {}).food;
+  if (old.equip) companionGiveItem(p, old.equip);
+  o.eggs = o.eggs.filter((k) => k !== key).concat(old.key);
+  if (active) c.pet = companionCreatePet(key, nowMs);
+  else { c.eggs.splice(at, 1); companionAddEgg(p, key).starter = true; }
   o.swapped = true;
   const d = companionPetData(key) || {};
   companionElderSay(`그래, ${d.name || key} 쪽이 마음에 들었나 보군. 바꿔 주겠네. 이번이 마지막일세.`);
@@ -252,7 +262,7 @@ function companionEggCard(key) {
 }
 function companionOpenStarterModal(p) {
   const roll = p && p.companions && p.companions.starterRoll;
-  if (!roll || p.companions.pet || typeof openModal !== 'function') return;
+  if (!roll || companionHasStarter(p) || typeof openModal !== 'function') return;
   const body = `<div style="font-size:12px;line-height:1.6">「혼자 다니는 모험은 쓸쓸한 법이지. 알 셋 중 하나를 데려가게.」<br>
     <span style="font-size:10px;color:var(--text-dim)">고르지 않은 알은 ${COMPANION_ELDER}이 맡아 둡니다. 24시간 안에 노인을 찾아가면 한 번 바꿀 수 있습니다.</span></div>`
     + roll.map(companionEggCard).join('');
@@ -276,7 +286,7 @@ function companionElderActions(name, p, addAction) {
   if (!p || !name || name.indexOf(COMPANION_ELDER) !== 0) return;
   companionNormalize(p);
   const c = p.companions;
-  if (!c.pet && Array.isArray(c.starterRoll) && p.quests && p.quests.tut_06 && p.quests.tut_06.state === 'active') {
+  if (!companionHasStarter(p) && Array.isArray(c.starterRoll) && p.quests && p.quests.tut_06 && p.quests.tut_06.state === 'active') {
     addAction('🥚 데워 둔 알 셋 중 하나를 고른다', 'primary', () => companionOpenStarterModal(p));
   }
   if (companionVisitElder(p, Date.now()) === 'offer') {
@@ -626,35 +636,273 @@ function companionGatherOnKill(p, opts, rng) {
   return { kind: s.kind, items: got, wished: false };
 }
 
+// ── 2단계: 알 보관·부화 · 원작 테이밍 · 절친 보너스 · 장신구 (계획_펫2단계_v0.1) ─────────────────────
+// 알은 가방이 아니라 p.companions.eggs에 둔다 — 알마다 친밀도·배고픔·장신구가 다르다(원작도 알에 펫 정보를 붙인다).
+// 알 속에서는 시간이 흐르지 않는다. 부화할 때마다 인큐베이터를 하나 쓴다(원작 Pet_Incubator).
+var COMPANION_INCUBATOR = '펫 인큐베이터';
+
+function companionIsStarter(x) { return !!x && x.starter !== false; }   // 1단계 세이브의 펫은 표시가 없고 모두 첫 펫이다
+function companionHasStarter(p) {
+  const c = p && p.companions;
+  return !!c && (companionIsStarter(c.pet) || (c.eggs || []).some((e) => e.starter === true));
+}
+function companionAddEgg(p, key) {
+  companionNormalize(p);
+  const born = companionCreatePet(key, 0);
+  const egg = { key, intimacy: born.intimacy, hunger: born.hunger, equip: null, starter: false };
+  p.companions.eggs.push(egg);
+  return egg;
+}
+function companionReturnToEgg(p, nowMs) {
+  const c = p && p.companions;
+  if (!c || !c.pet) return false;
+  companionAdvance(p, nowMs);
+  const pet = c.pet;
+  c.eggs.push({ key: pet.key, intimacy: pet.intimacy, hunger: pet.hunger, equip: pet.equip || null, starter: companionIsStarter(pet) });
+  c.pet = null;
+  return true;
+}
+function companionHatch(p, index, nowMs) {
+  const c = p && p.companions, egg = c && c.eggs && c.eggs[index];
+  if (!egg || !companionTakeItem(p, COMPANION_INCUBATOR)) return false;
+  c.eggs.splice(index, 1);
+  companionReturnToEgg(p, nowMs);
+  c.pet = { key: egg.key, intimacy: egg.intimacy, hunger: egg.hunger, lastAt: nowMs, equip: egg.equip || null, starter: egg.starter === true };
+  return true;
+}
+function companionTakeItem(p, name) {
+  const inv = p.inventory || {};
+  if (!(inv[name] > 0)) return false;
+  inv[name] -= 1;
+  if (inv[name] <= 0) delete inv[name];
+  return true;
+}
+function companionGiveItem(p, name) {
+  if (!p.inventory) p.inventory = {};
+  p.inventory[name] = (p.inventory[name] || 0) + 1;
+}
+
+// 테이밍 재료 -> 펫 키. 재료 하나에 펫 하나(build.py audit_pets가 지킨다)
+function companionPetByTameItem(item) {
+  const it = (typeof DB !== 'undefined' && DB.items && DB.items[item]) || null;
+  if (!it || it.effect !== 'tame') return null;
+  const pets = (DB.pets && DB.pets.pets) || {};
+  return Object.keys(pets).find((k) => pets[k].tameItem === item) || null;
+}
+function companionHpPercent(mob) {
+  const max = mob.maxHp || mob.hp || 1;
+  return Math.max(0, Math.min(100, Math.floor(mob.currentHp * 100 / max)));
+}
+// rAthena pet_catch_process_end (pet_legacy_formula: no): 포획률 + 잃은 HP 비율만큼 포획률을 더한다. 레벨·LUK는 쓰지 않는다.
+function companionTameRate(d, mob) {
+  const cap = d.captureRate || 0;
+  return Math.max(1, cap + Math.floor((100 - companionHpPercent(mob)) * cap / 100)) / 10000;
+}
+function companionTameTarget(item, battles) {
+  const key = companionPetByTameItem(item), d = key && companionPetData(key);
+  if (!d) return null;
+  return (battles || []).filter((m) => m.name === d.name && m.currentHp > 0)
+    .sort((a, b) => companionHpPercent(a) - companionHpPercent(b))[0] || null;
+}
+// 맞는 대상이 없으면 재료를 쓰지 않는다(설계자 판단 — 원작은 실패로 소모). 성공한 몬스터는 경험치·드롭 없이 사라진다.
+function companionTryTame(p, item, battles, rng) {
+  const mob = companionTameTarget(item, battles);
+  if (!mob || !companionTakeItem(p, item)) return { used: false, success: false, key: null };
+  const key = companionPetByTameItem(item);
+  const success = (rng || Math.random)() < companionTameRate(companionPetData(key), mob);
+  if (success) { battles.splice(battles.indexOf(mob), 1); companionAddEgg(p, key); }
+  return { used: true, success, key };
+}
+// 가방·단축창·「만나면 던지기」가 모두 이 함수로 들어온다. 돌려주는 값은 useItem과 같다(썼으면 true).
+function companionUseTameItem(p, item) {
+  const key = companionPetByTameItem(item), nm = (companionPetData(key) || {}).name || '맞는 몬스터';
+  const r = companionTryTame(p, item, G.battles);
+  if (!r.used) { log(`🥚 ${item}: 지금 싸우는 ${nm}${companionJosa(nm, '이', '가')} 없다. 펫 창에서 「만나면 던지기」를 켜 두면 사냥 중에 알아서 던진다.`, 'warning'); return false; }
+  if (r.success) {
+    log(`🥚 <b>${nm}</b>${companionJosa(nm, '이', '가')} ${item}에 마음을 열었다! <b>${nm}의 알</b>을 얻었다. 펫 창에서 부화시킬 수 있다.`, 'level-up');
+    if (typeof notify === 'function') notify(`${nm}의 알 획득`, 'gold');
+    if (!G.battles.length && !G._processingManualItem && typeof finishCombatRecord === 'function') finishCombatRecord('tamed');
+  } else log(`💨 ${nm}${companionJosa(nm, '은', '는')} ${item}만 낚아채고 고개를 돌렸다. (남은 재료 ${(p.inventory || {})[item] || 0}개)`, 'warning');
+  if (typeof renderMonsters === 'function') renderMonsters();
+  if (typeof updateUI === 'function' && !G._processingManualItem) updateUI();
+  return true;
+}
+// 접속 중 사냥에서 이번 턴에 던질 재료. 방치 정산에서는 던지지 않는다(사용자 확정 2026-12-30).
+function companionAutoTameItem(p, battles) {
+  const on = p && p.companions && p.companions.autoTame;
+  if (!on || companionIsReplay()) return null;
+  return Object.keys(on).find((item) => on[item] && ((p.inventory || {})[item] || 0) > 0 && companionTameTarget(item, battles)) || null;
+}
+
+// 원작 보너스는 모두 절친(910 이상)에서만 적용된다. 장신구는 관계없다(rAthena status.cpp Pet Bonus).
+// 아이템 효과와 같은 장부(fx)에 더해 계산 경로를 하나로 둔다 — calcStats가 합산 직전에 부른다.
+function companionApplyBonus(p, fx) {
+  const pet = p && p.companions && p.companions.pet;
+  if (!pet || !fx || companionStage(pet.intimacy) < 4) return fx;
+  const d = companionPetData(pet.key) || {}, b = d.bonus || {}, source = `펫 ${d.name || pet.key}`;
+  const note = (type, key, value) => fx.ledger.push({ source, sourceType: 'pet', type, key, value, active: true });
+  Object.keys(b).forEach((k) => {
+    const v = b[k];
+    if (k in fx.stat) { fx.stat[k] += v; note('stat', k, v); }
+    else if (k === 'hpDrain') { fx.events.onHit.push(Object.assign({ source, sourceType: 'pet', kind: k }, v)); note('event', k, v); }
+    else if (k === 'immune') {
+      fx.combat.immune = (fx.combat.immune || []).concat(v.filter((x) => !(fx.combat.immune || []).includes(x)));
+      note('combat', k, v);
+    } else if (typeof v === 'object') {
+      const m = fx.combat[k] = fx.combat[k] || {};
+      Object.keys(v).forEach((x) => { m[x] = (m[x] || 0) + v[x]; });
+      note('combat', k, v);
+    } else {
+      const key = k === 'perfectFlee' ? 'pd' : k;
+      fx.combat[key] = (fx.combat[key] || 0) + v; note('combat', key, v);
+    }
+  });
+  (d.bonusUnsupported || []).forEach((raw) => fx.unsupported.push({ source, sourceType: 'pet', label: companionUnsupportedLabel(raw) }));
+  return fx;
+}
+var COMPANION_BONUS_LABELS = { str: 'STR', agi: 'AGI', vit: 'VIT', int: 'INT', dex: 'DEX', luk: 'LUK', atk: 'ATK', def: 'DEF', mdef: 'MDEF',
+  hit: 'HIT', flee: 'FLEE', crit: '크리티컬', perfectFlee: '완전회피', maxHp: '최대 HP', maxSp: '최대 SP', maxHpPct: '최대 HP%', maxSpPct: '최대 SP%',
+  hpRegenPct: 'HP 자연회복%', spRegenPct: 'SP 자연회복%', atkPct: '물리 공격%', matkPct: '마법 공격%', aspdRatePct: '공격 속도%' };
+var COMPANION_UNSUPPORTED_LABELS = [[/bResEff,Eff_Stun/, '기절 저항'], [/bResEff,Eff_Stone/, '석화 저항'],
+  [/bMagicAddRace/, '종족 마법 피해'], [/bCritAtkRate/, '크리티컬 피해'], [/bAutoSpell/, '피격 시 자동 시전']];
+function companionUnsupportedLabel(raw) { const f = COMPANION_UNSUPPORTED_LABELS.find((x) => x[0].test(raw)); return f ? f[1] : raw; }
+function companionBonusText(d) {
+  const b = (d && d.bonus) || {}, sign = (v) => (v > 0 ? '+' : '') + v;
+  const out = Object.keys(b).map((k) => {
+    const v = b[k];
+    if (k === 'hpDrain') return `공격 시 ${v.rate * 100}% 확률로 피해의 ${v.pct * 100}% HP 흡수`;
+    if (k === 'immune') return '수면 면역';
+    if (typeof v === 'object') {
+      const tail = { elemReduce: '피해 감소', raceDmgReduce: '피해 감소', elemAtk: '공격 피해', raceAtk: '공격 피해' }[k];
+      return Object.keys(v).map((x) => `${x} ${tail} ${sign(v[x])}%`).join(', ');
+    }
+    const label = COMPANION_BONUS_LABELS[k] || k;
+    return label.endsWith('%') ? `${label.slice(0, -1)} ${sign(v)}%` : `${label} ${sign(v)}`;
+  });
+  (d && d.bonusUnsupported || []).forEach((raw) => out.push(`${companionUnsupportedLabel(raw)}(미적용)`));
+  return out.join(', ') || '없음';
+}
+
+// 장신구: 원작대로 겉모습만. 펫 창에서 끼우고 뺀다.
+function companionEquipAccessory(p) {
+  const pet = p && p.companions && p.companions.pet, item = pet && (companionPetData(pet.key) || {}).equipItem;
+  if (!item || pet.equip || !companionTakeItem(p, item)) return false;
+  pet.equip = item;
+  return true;
+}
+function companionUnequipAccessory(p) {
+  const pet = p && p.companions && p.companions.pet;
+  if (!pet || !pet.equip) return false;
+  companionGiveItem(p, pet.equip);
+  pet.equip = null;
+  return true;
+}
+// 예전에는 펫 장신구가 플레이어 갑옷이었다. 입고 있던 것·제련한 것을 장신구로 되돌린다.
+function companionReclaimAccessories(p) {
+  const items = (typeof DB !== 'undefined' && DB.items) || {};
+  const plain = (name) => { const n = String(name || '').replace(/^\+\d+\s*/, ''); return items[n] && items[n].type === '펫장신구' ? n : null; };
+  Object.keys(p.equip || {}).forEach((slot) => {
+    const n = plain(p.equip[slot]);
+    if (n) { companionGiveItem(p, n); p.equip[slot] = null; }
+  });
+  Object.keys(p.inventory || {}).forEach((name) => {
+    const n = plain(name);
+    if (n && n !== name) { p.inventory[n] = (p.inventory[n] || 0) + p.inventory[name]; delete p.inventory[name]; }
+  });
+}
+// 「Tropical Banana」는 「열대 바나나」와 같은 원작 아이템의 이름 없는 사본이었다
+function companionRenameItems(p) {
+  const inv = p.inventory;
+  if (inv && inv['Tropical Banana'] > 0) inv['열대 바나나'] = (inv['열대 바나나'] || 0) + inv['Tropical Banana'];
+  if (inv) delete inv['Tropical Banana'];
+  Object.values(p.hotbar || {}).forEach((s) => { if (s && s.type === 'item' && s.name === 'Tropical Banana') s.name = '열대 바나나'; });
+}
+
 function companionSyncButton() {
   if (typeof document === 'undefined') return;
   const b = document.getElementById('ctx-pet');
-  const has = typeof G !== 'undefined' && G.player && G.player.companions && G.player.companions.pet;
+  const p = typeof G !== 'undefined' && G.player, c = p && p.companions;
+  const has = c && (c.pet || (c.eggs || []).length || companionTameItemsHeld(p).length);
   if (b) b.style.display = has ? '' : 'none';
 }
 
-function showCompanionModal() {
-  const p = typeof G !== 'undefined' && G.player;
-  if (!p || !p.companions || !p.companions.pet || typeof openModal !== 'function') return;
-  companionTickOnline(p, Date.now(), false);
-  const pet = p.companions.pet, d = companionPetData(pet.key) || {};
+function companionTameItemsHeld(p) {
+  return Object.keys((p && p.inventory) || {}).filter((n) => p.inventory[n] > 0 && companionPetByTameItem(n));
+}
+// 펫 창의 단추가 부르는 통로 — 한 뒤에는 저장하고 창을 다시 그린다
+function companionUi(act, arg) {
+  const p = typeof G !== 'undefined' && G.player, now = Date.now();
+  if (!p || !p.companions) return;
+  const c = p.companions;
+  if (act === 'hatch') {
+    if (companionHatch(p, Number(arg), now)) {
+      const nm = companionPetName(p);
+      log(`🥚 알이 흔들리더니… <b>${nm}</b>${companionJosa(nm, '이', '가')} 나왔다!`, 'level-up');
+    } else log(`⚠ ${COMPANION_INCUBATOR}가 필요하다. 펫 그루머가 판다.`, 'warning');
+  } else if (act === 'return') {
+    const nm = companionPetName(p);
+    if (companionReturnToEgg(p, now)) log(`🥚 ${nm}${companionJosa(nm, '이', '가')} 알로 돌아갔다. 친밀도는 그대로 남는다.`, 'system');
+  } else if (act === 'autoTame') {
+    const item = companionTameItemsHeld(p).concat(Object.keys(c.autoTame)).find((n) => companionPetByTameItem(n) === arg);
+    if (item) { if (c.autoTame[item]) delete c.autoTame[item]; else c.autoTame[item] = true; }
+  } else if (act === 'equip') companionEquipAccessory(p);
+  else if (act === 'unequip') companionUnequipAccessory(p);
+  if (typeof saveLocal === 'function') saveLocal();
+  if (typeof updateUI === 'function') updateUI();
+  showCompanionModal();
+}
+function companionPetSectionHtml(p) {
+  const pet = p.companions.pet;
+  if (!pet) return '<div class="cmp-sub">지금 데리고 다니는 펫이 없습니다.</div>';
+  const d = companionPetData(pet.key) || {}, inv = p.inventory || {};
   const talk = (DB.petTalk && DB.petTalk.pets && DB.petTalk.pets[pet.key]) || {};
   const st = companionStage(pet.intimacy), band = companionHungerBand(pet.hunger);
   const bandText = { hungry: '배고픔', normal: '보통', full: '배부름' }[band];
-  const food = d.food || '—', fl = d.food ? ((p.inventory || {})[d.food] || 0) : 0;
-  const on = p.companions.advice.on;
-  const body = `<div style="font-size:12px;line-height:1.7">
-    <b style="font-size:14px">🐾 ${d.name || pet.key}</b> <span style="font-size:10px;color:var(--text-dim)">Lv ${d.lv || '?'}</span>
-    <div style="font-size:11px;color:var(--text-dim)">${talk.persona || ''}</div>
-    <div>친밀도: <b>${COMPANION_STAGE_NAMES[st]}</b> <span style="font-size:10px;color:var(--text-dim)">(${pet.intimacy}/1000)</span></div>
-    <div>배: ${bandText} <span style="font-size:10px;color:var(--text-dim)">(${pet.hunger}/100)</span></div>
-    <div>먹이: ${food} <b>${fl}</b>개 <span style="font-size:10px;color:var(--text-dim)">— 알맞게 배고플 때 알아서 먹습니다. 떨어지면 친밀도가 멈춥니다.</span></div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:4px">친해질수록 조언이 또렷해집니다 (어색함·서먹함: 암시 · 보통: 이유 · 친함·절친: 수치와 권유).</div></div>`;
-  openModal('🐾 펫', body, [
+  const food = d.food || '—', fl = d.food ? (inv[d.food] || 0) : 0;
+  const acc = !d.equipItem ? '' : `<div class="cmp-row"><span>장신구: ${pet.equip ? `<b>${pet.equip}</b>` : `없음 <span class="cmp-sub">(${d.equipItem} ${inv[d.equipItem] || 0}개)</span>`} <span class="cmp-sub">— 겉모습만 바뀝니다</span></span>`
+    + (pet.equip ? `<button class="m-btn" onclick="companionUi('unequip')">빼기</button>` : inv[d.equipItem] > 0 ? `<button class="m-btn ok" onclick="companionUi('equip')">끼우기</button>` : '') + '</div>';
+  return `<div class="cmp-row"><span><b style="font-size:14px">🐾 ${d.name || pet.key}</b> <span class="cmp-sub">Lv ${d.lv || '?'}</span></span>
+      <button class="m-btn" onclick="companionUi('return')">알로 되돌리기</button></div>
+    <div class="cmp-sub">${talk.persona || ''}</div>
+    <div>친밀도: <b>${COMPANION_STAGE_NAMES[st]}</b> <span class="cmp-sub">(${pet.intimacy}/1000)</span></div>
+    <div>배: ${bandText} <span class="cmp-sub">(${pet.hunger}/100)</span></div>
+    <div>먹이: ${food} <b>${fl}</b>개 <span class="cmp-sub">— 알맞게 배고플 때 알아서 먹습니다. 떨어지면 친밀도가 멈춥니다.</span></div>
+    <div>보너스: ${st >= 4 ? `<b>${companionBonusText(d)}</b> <span class="cmp-sub">적용 중</span>` : `${companionBonusText(d)} <span class="cmp-sub">— 절친이 되면 적용</span>`}</div>${acc}
+    <div class="cmp-sub" style="margin-top:4px">친해질수록 조언이 또렷해집니다 (어색함·서먹함: 암시 · 보통: 이유 · 친함·절친: 수치와 권유).</div>`;
+}
+function companionEggSectionHtml(p) {
+  const eggs = p.companions.eggs, n = (p.inventory || {})[COMPANION_INCUBATOR] || 0;
+  if (!eggs.length) return '';
+  return `<div class="cmp-head">🥚 알 보관함 <span class="cmp-sub">${COMPANION_INCUBATOR} ${n}개 — 부화할 때마다 하나씩 씁니다${n ? '' : ' (펫 그루머 판매)'}</span></div>`
+    + eggs.map((e, i) => {
+      const d = companionPetData(e.key) || {};
+      return `<div class="cmp-row"><span>${d.name || e.key} <span class="cmp-sub">${COMPANION_STAGE_NAMES[companionStage(e.intimacy)]} · ${companionBonusText(d)}</span></span>
+        <button class="m-btn ok" ${n ? '' : 'disabled'} onclick="companionUi('hatch',${i})">부화</button></div>`;
+    }).join('');
+}
+function companionTameSectionHtml(p) {
+  const on = p.companions.autoTame, held = companionTameItemsHeld(p);
+  const list = held.concat(Object.keys(on).filter((n) => on[n] && !held.includes(n) && companionPetByTameItem(n)));
+  if (!list.length) return '';
+  return `<div class="cmp-head">🎯 길들이기 <span class="cmp-sub">켜 두면 접속 중 사냥에서 만났을 때 던집니다. 방치 중에는 던지지 않습니다.</span></div>`
+    + list.map((n) => {
+      const key = companionPetByTameItem(n), d = companionPetData(key);
+      return `<div class="cmp-row"><span>${n} <b>${(p.inventory || {})[n] || 0}</b>개 → ${d.name} <span class="cmp-sub">성공률 ${d.captureRate / 100}% (HP를 깎을수록 최대 두 배)</span></span>
+        <button class="m-btn${on[n] ? ' ok' : ''}" onclick="companionUi('autoTame','${key}')">만나면 던지기 ${on[n] ? '켬' : '끔'}</button></div>`;
+    }).join('');
+}
+function showCompanionModal() {
+  const p = typeof G !== 'undefined' && G.player;
+  if (!p || typeof openModal !== 'function') return;
+  companionNormalize(p);
+  companionTickOnline(p, Date.now(), false);
+  const pet = p.companions.pet, on = p.companions.advice.on;
+  const css = '<style>.cmp-sub{font-size:10px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
+  const body = `${css}<div style="font-size:12px;line-height:1.7;text-align:left">${companionPetSectionHtml(p)}${companionEggSectionHtml(p)}${companionTameSectionHtml(p)}</div>`;
+  openModal('🐾 펫', body, (pet ? [
     { label: '🐾 어디서 사냥할까?', action: () => { if (typeof calcStats === 'function') companionPetAdvice(p, calcStats(), 'ask'); } },
     { label: on ? '🔕 조언 끄기' : '🔔 조언 켜기', action: () => { p.companions.advice.on = !on; if (typeof saveLocal === 'function') saveLocal(); } },
-    { label: '닫기', action: () => {} },
-  ]);
+  ] : []).concat([{ label: '닫기', action: () => {} }]));
 }
 
 // 사냥 밖(마을 등)에서도 펫 시간이 흐르도록 1분마다 진행 + 준비물 조언 + 가끔 혼잣말.
