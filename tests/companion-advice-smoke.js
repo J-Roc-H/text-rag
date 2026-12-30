@@ -118,6 +118,35 @@ const S = { hit: 60, flee: 30, carriedWeight: 100, maxWeight: 2000 };   // 오�
   assert(logs[0].includes('초원') && !logs[0].includes('버거워'), logs[0]);
 }
 
+// map_label_not_id: 맵 키가 원작 ID(moc_fild01 등)여도 조언에는 화면 표시 이름을 쓴다 (브라우저 실측 2026-12-11)
+{
+  for (const intim of [300, 950]) {
+    const { ctx, p, logs } = env();
+    p.companions.pet.intimacy = intim;
+    ctx.DB.maps = { moc_fild01: { monsters: [2], displayName: '소그라트 사막' }, gef_fild10: { monsters: [3], displayName: '게펜 평원' } };
+    ctx.mapLabel = (ref) => (ctx.DB.maps[ref] && ctx.DB.maps[ref].displayName) || String(ref);
+    ctx.companionPetAdvice(p, S, 'ask', { now: MIN });
+    assert(logs[0].includes('소그라트 사막') && !/moc_fild01|gef_fild10/.test(logs[0]), logs[0]);
+    if (intim === 950) assert(logs[0].includes('게펜 평원'), logs[0]);
+    p.companions.advice.lastSaid = {};
+    ctx.companionPetAdvice(p, S, 'enter', { map: 'gef_fild10', now: 30 * MIN });
+    if (intim === 950) assert(logs[1].includes('소그라트 사막으로 가') && !/\(으\)/.test(logs[1]), logs[1]);
+  }
+}
+
+// josa_by_final: 받침에 맞춘 조사 ('이(가)'·'(으)로' 같은 병기 대신)
+{
+  const { ctx } = env();
+  assert.strictEqual(ctx.companionJosa('펫 사료', '이', '가'), '가');
+  assert.strictEqual(ctx.companionJosa('초록허브', '이', '가'), '가');
+  assert.strictEqual(ctx.companionJosa('바나나 주스', '이', '가'), '가');
+  assert.strictEqual(ctx.companionJosa('슛', '이', '가'), '이');
+  assert.strictEqual(ctx.companionJosa('게펜 평원', '으로', '로'), '으로');
+  assert.strictEqual(ctx.companionJosa('프론테라 들', '으로', '로'), '로');   // ㄹ 받침
+  assert.strictEqual(ctx.companionJosa('소그라트 사막', '으로', '로'), '으로');
+  assert.strictEqual(ctx.companionJosa('세비지 베베', '과', '와'), '와');
+}
+
 // talk_band_by_hunger: 일상 대사는 배고픔 구간에서 뽑힘
 {
   for (const [hunger, band] of [[10, 'hungry'], [50, 'normal'], [90, 'full']]) {
