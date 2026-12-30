@@ -94,4 +94,15 @@ function env(inventory, battles, roll) {
     assert(ctx.companionTameTarget(item, [mob(d.name, 100)]), item);
   }
 }
+{ // tame_drop_x3 (사용자 확정 2026-12-31): 재료 드롭은 원작의 3배. 어느 펫도 1만 처치(원작 카드 0.01%)보다 어렵지 않다
+  const best = (item) => Math.max(...Object.values(monsters).map((m) => (m.drops || {})[item] || 0));
+  const kills = {};
+  for (const d of Object.values(DB.pets.pets)) {
+    if ((DB.items[d.tameItem] || {}).effect !== 'tame') continue;
+    kills[d.name] = Math.round(100 / best(d.tameItem) / (d.captureRate / 10000));
+    assert(kills[d.name] < 10000, `${d.name}: ${kills[d.name]}`);
+  }
+  assert.strictEqual(kills['포링'], 333); assert.strictEqual(kills['데비루치'], 3333);
+  assert.strictEqual(kills['젤로투스'], 5556); assert.strictEqual(kills['서큐버스'], 5556); assert.strictEqual(kills['바포메트 주니어'], 8333);
+}
 console.log('companion-tame-smoke OK');
