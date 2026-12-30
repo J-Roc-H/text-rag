@@ -6884,11 +6884,6 @@ body.work-mode p {
   "비공정 국제선": {"level": "0", "type": "비공정", "emoji": "🛫", "desc": "이즈루드·유노·라헬을 잇는 비공정. 창밖으로 대륙의 풍경이 흐른다.", "connected": [], "monsters": [], "safe": true, "noSavePoint": true, "transport": true},
   "유노 공항 환승구역": {"level": "0", "type": "공항", "emoji": "🛬", "desc": "국내선과 국제선이 만나는 공항 내부. 시내로 나가지 않으면 추가 입장료 없이 환승할 수 있다.", "connected": [], "monsters": [], "safe": true, "noSavePoint": true, "transport": true}
 }</script>
-<script id="db-map-groups" type="application/json">{
-  "groups": [
-    {"legacyKey":"게페니아","groupId":"gefenia","maps":[["gefenia01","게페니아 1층"],["gefenia02","게페니아 2층"],["gefenia03","게페니아 3층"],["gefenia04","게페니아 4층"]]}
-  ]
-}</script>
 <script id="db-map-spawns" type="application/json">{
   "schemaVersion": "P3.1",
   "scope": "한국 서비스 Renewal 직전 Pre-Renewal 출현군 확정분만 반영. 수량·좌표·리젠·랜덤 워프는 보류.",
@@ -6902,7 +6897,7 @@ body.work-mode p {
   "blocked": {}
 }</script>
 <script id="db-prt-pilot" type="application/json">{
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia) + npc/**/warps — 사실값만 추출",
  "maps": {
   "abyss_01": {
    "group": "어비스 호수",
@@ -8673,6 +8668,198 @@ body.work-mode p {
    "warps": [
     "gef_fild10",
     "gef_fild13"
+   ]
+  },
+  "gefenia01": {
+   "group": "게페니아",
+   "displayName": "게페니아 1층",
+   "spawns": [
+    [
+     402,
+     30
+    ],
+    [
+     385,
+     20
+    ],
+    [
+     176,
+     10
+    ],
+    [
+     175,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia02",
+    "gefenia04",
+    "geffen"
+   ]
+  },
+  "gefenia02": {
+   "group": "게페니아",
+   "displayName": "게페니아 2층",
+   "spawns": [
+    [
+     402,
+     40
+    ],
+    [
+     385,
+     30
+    ],
+    [
+     176,
+     20
+    ],
+    [
+     175,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia01",
+    "gefenia03",
+    "geffen"
+   ]
+  },
+  "gefenia03": {
+   "group": "게페니아",
+   "displayName": "게페니아 3층",
+   "spawns": [
+    [
+     402,
+     40
+    ],
+    [
+     385,
+     30
+    ],
+    [
+     175,
+     20
+    ],
+    [
+     176,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia02",
+    "gefenia04",
+    "geffen"
+   ]
+  },
+  "gefenia04": {
+   "group": "게페니아",
+   "displayName": "게페니아 4층",
+   "spawns": [
+    [
+     402,
+     30
+    ],
+    [
+     385,
+     20
+    ],
+    [
+     176,
+     10
+    ],
+    [
+     175,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia01",
+    "gefenia03",
+    "geffen"
    ]
   },
   "gl_cas01": {
@@ -15323,7 +15510,11 @@ body.work-mode p {
   "ve_fild05 White Plant(1082)x5",
   "ve_fild05 Shining Plant(1083)x1",
   "ve_fild06 Shining Plant(1083)x1",
-  "ve_fild07 White Plant(1082)x10"
+  "ve_fild07 White Plant(1082)x10",
+  "gefenia01 False Angel(1371)x60",
+  "gefenia02 False Angel(1371)x30",
+  "gefenia03 False Angel(1371)x40",
+  "gefenia04 False Angel(1371)x30"
  ]
 }</script>
 <script id="db-map-connections" type="application/json">{
@@ -15351,9 +15542,6 @@ body.work-mode p {
   "schemaVersion": "P8.1",
   "canon": "한국 서비스 Renewal 직전 Pre-Renewal",
   "policy": ["실체 키는 원작 mapId, 한국어 지명은 UI 그룹 라벨이다.","스폰은 한국 Pre-RE 출현군과 TextRag 몬스터 결속이 모두 확정된 mapId에만 허용한다.","연결은 한국 Pre-RE로 확정된 방향 연결만 허용한다.","수량·좌표·리젠·랜덤 워프·MVP는 별도 근거 없이는 허용하지 않는다."],
-  "groups": [
-    {"groupId":"gefenia","mapIds":["gefenia01","gefenia02","gefenia03","gefenia04"],"spawnApproved":[]}
-  ],
   "directMaps": [],
   "approvedEdges":["c_tower3>c_tower4"]
 }</script>
@@ -59239,10 +59427,9 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 베인스 필드·토르 화산(2026-12-12): 옛 압축 묶음 → 1층(베인스 필드 03의 입구)
   "토르 화산":"thor_v01",
   // 베인스 필드: 옛 지역의 토르 화산 입구가 있는 맵(ve_fild03)
-  "베인스 필드":"ve_fild03"
-});
-const COMPRESSED_MAP_GROUPS = Object.freeze({
-  "게페니아":"gefenia"
+  "베인스 필드":"ve_fild03",
+  // 게페니아(2026-12-12): 마지막 옛 압축 묶음 → 1층(원작 게펜 분수는 1~4층 중 무작위, 입장 잠금은 묶음 이름으로)
+  "게페니아":"gefenia01"
 });
 
 function rebuildMapIndex(){
@@ -59278,36 +59465,12 @@ function isSafeMap(ref){ let map=getMap(ref); return !!(map&&map.safe); }
 function resolveLegacyMapRef(ref){
   if(ref == null || ref === '') return {kind:'unknown'};
   let key=String(ref);
-  if(COMPRESSED_MAP_GROUPS[key]) return {kind:'split-group', groupId:COMPRESSED_MAP_GROUPS[key]};
   let map=getMap(key), resolved=mapKey(key);
   return map&&resolved ? {kind:'direct', mapId:resolved} : {kind:'unknown'};
 }
 function mapConnections(ref){
   let map=getMap(ref);
   return map ? (map.connected||[]).map(mapKey).filter(Boolean) : [];
-}
-function installMapGroups(){
-  (DB.mapGroups&&DB.mapGroups.groups||[]).forEach(group=>{
-    let legacy=DB.maps[group.legacyKey];
-    if(!legacy || legacy.kind==='group') return;
-    let template={
-      level:legacy.level, type:legacy.type, emoji:legacy.emoji, desc:legacy.desc
-    };
-    legacy.kind='group';
-    legacy.groupId=group.groupId;
-    legacy.displayName=group.legacyKey;
-    legacy.members=group.maps.map(([mapId])=>mapId);
-    legacy.monsters=[];
-    delete legacy.hasMvp;
-    group.maps.forEach(([mapId, displayName])=>{
-      DB.maps[mapId]={
-        mapId, displayName, groupId:group.groupId, kind:'map', structureOnly:true,
-        level:template.level, type:template.type, emoji:template.emoji,
-        desc:`${template.desc||displayName} (스폰 편성 대기)`,
-        connected:[], monsters:[], safe:false
-      };
-    });
-  });
 }
 
 // P3: 한국 Pre-RE로 확정된 출현군만 실맵에 결속한다. 이 단계는 존재 여부만
@@ -59434,14 +59597,7 @@ function unmetMapMoveRequirement(fromRef, toRef, player){
   return items.find(item=>!player||!(player.inventory&&player.inventory[item]>0))||null;
 }
 function validateMapRestorationLedger(){
-  let ledger=DB.mapRestorationLedger||{}, errors=[], groups=ledger.groups||[], approvedSpawn=new Set(), controlledMaps=new Set();
-  groups.forEach(group=>{
-    let legacy=Object.values(DB.maps||{}).find(map=>map&&map.kind==='group'&&map.groupId===group.groupId);
-    if(!legacy) errors.push(`ledger group missing:${group.groupId}`);
-    else if(JSON.stringify(legacy.members||[])!==JSON.stringify(group.mapIds||[])) errors.push(`ledger members mismatch:${group.groupId}`);
-    (group.mapIds||[]).forEach(mapId=>controlledMaps.add(mapId));
-    (group.spawnApproved||[]).forEach(mapId=>approvedSpawn.add(mapId));
-  });
+  let ledger=DB.mapRestorationLedger||{}, errors=[], approvedSpawn=new Set(), controlledMaps=new Set();
   (ledger.directMaps||[]).forEach(entry=>{ controlledMaps.add(entry.mapId); if(entry.spawnApproved) approvedSpawn.add(entry.mapId); });
   controlledMaps.forEach(mapId=>{
     let map=getMap(mapId);
@@ -59477,12 +59633,10 @@ function loadDB(){
   DB.petTalk      = j('db-pet-talk');
   DB.gathering    = j('db-gathering');
   DB.maps         = j('db-maps');
-  DB.mapGroups    = j('db-map-groups');
   DB.mapSpawns    = j('db-map-spawns');
   DB.mapConnections = j('db-map-connections');
   DB.mapRestorationLedger = j('db-map-restoration-ledger');
   DB.prtPilot     = j('db-prt-pilot');
-  installMapGroups();
   rebuildMapIndex();
   installMapSpawns();
   rebuildMapIndex();
@@ -61575,8 +61729,7 @@ function migrateSave(p){
     }
     p.unlockedMaps = renamedUnlocked;
   }
-  // 근거가 확정된 1:1 지도만 기존 한국어 키에서 원작 mapId로 정규화한다.
-  // 압축 지도는 아래 P4 보류 경로를 타므로 특정 내부 층으로 변환되지 않는다.
+  // 기존 한국어 키를 원작 mapId로 정규화한다(옛 압축 묶음은 2026-12-12 모두 원작 맵으로 바뀌어 대표 층으로 간다).
   const directMapId=(ref)=>{
     let resolved=resolveLegacyMapRef(ref);
     return resolved.kind==='direct' ? resolved.mapId : ref;
@@ -61593,42 +61746,6 @@ function migrateSave(p){
   if(p.visitedMaps) p.visitedMaps=remapDirectFlags(p.visitedMaps);
   if(p.records&&p.records.mapTime) p.records.mapTime=remapDirectTime(p.records.mapTime);
   if(p.offlineHunt&&p.offlineHunt.map) p.offlineHunt.map=directMapId(p.offlineHunt.map);
-  // [P4] 압축 지도는 특정 원작 층으로 자동 이관하지 않는다.
-  // 해금·방문·체류 시간은 UI 그룹 기록으로 그대로 남기고, 현재 위치·오프라인 사냥만
-  // 안전 도시로 되돌린다. 새 실맵의 개별 기록은 여기서 절대 만들지 않는다.
-  if(!p.mapGroupState || typeof p.mapGroupState!=='object') p.mapGroupState={};
-  ['unlocked','visited','mapTime'].forEach(k=>{ if(!p.mapGroupState[k] || typeof p.mapGroupState[k]!=='object') p.mapGroupState[k]={}; });
-  const holdGroup=(ref, bucket, value)=>{
-    let resolved=resolveLegacyMapRef(ref);
-    if(resolved.kind!=='split-group') return false;
-    if(bucket==='mapTime') p.mapGroupState[bucket][resolved.groupId]=Math.max(p.mapGroupState[bucket][resolved.groupId]||0, Number(value)||0);
-    else if(value) p.mapGroupState[bucket][resolved.groupId]=true;
-    return true;
-  };
-  Object.entries(p.unlockedMaps||{}).forEach(([ref, value])=>holdGroup(ref,'unlocked',value));
-  Object.entries(p.visitedMaps||{}).forEach(([ref, value])=>holdGroup(ref,'visited',value));
-  if(p.records&&p.records.mapTime) Object.entries(p.records.mapTime).forEach(([ref, value])=>holdGroup(ref,'mapTime',value));
-
-  let savedRef=resolveLegacyMapRef(p.savedMap);
-  if(savedRef.kind==='split-group'){
-    p.mapGroupState.lastSavedGroup=savedRef.groupId;
-    p.savedMap='프론테라';
-    p._mapMigrationNotice={savedGroup:savedRef.groupId};
-  }
-  if(p.currentMap){
-    let currentRef=resolveLegacyMapRef(p.currentMap);
-    if(currentRef.kind==='split-group'){
-      p.mapGroupState.lastCurrentGroup=currentRef.groupId;
-      delete p.currentMap;
-      p._mapMigrationNotice=Object.assign(p._mapMigrationNotice||{}, {currentGroup:currentRef.groupId});
-    }
-  }
-  let offlineRef=p.offlineHunt&&resolveLegacyMapRef(p.offlineHunt.map);
-  if(offlineRef&&offlineRef.kind==='split-group'){
-    let groupId=offlineRef.groupId;
-    delete p.offlineHunt;
-    p._mapMigrationNotice=Object.assign(p._mapMigrationNotice||{}, {offlineCancelled:groupId});
-  }
   // [데이터 마이그레이션] 이전 버전의 배열형 스킬을 객체형(레벨 1)으로 변환
   if(Array.isArray(p.skills)) {
       let newSkills = {};
@@ -61757,12 +61874,6 @@ function loadCharacter(i){
   checkMobile(); updateUI(); startRegenTimer(); if(typeof startZoneHudTimer==='function')startZoneHudTimer(); // [UI-②]
   if(G.player.options&&G.player.options.workMode&&!G.stealthOn&&typeof toggleStealth==='function')toggleStealth(); // [3-10] 위장 모드 저장 상태 복원
   logSep();
-  if(p._mapMigrationNotice){
-    let note=p._mapMigrationNotice;
-    if(note.savedGroup||note.currentGroup) log(`🗺️ <b>[지도 구조 이관]</b> 압축 지도 위치를 특정 층으로 배정하지 않고 프론테라 귀환 지점으로 보존했습니다.`, 'warning');
-    if(note.offlineCancelled) log(`🌙 <b>[오프라인 사냥 취소]</b> 압축 지도 사냥 기록은 보상 없이 종료했습니다.`, 'warning');
-    delete p._mapMigrationNotice;
-  }
   
   if((p.baseExp||0) === 0 && (p.totalKills||0) === 0 && p.baseLv === 1 && p.job === "노비스") {
       log(`✨ <b>[새로운 연대기의 시작]</b>`,'level-up');
@@ -65910,7 +66021,10 @@ window.tryMove = function(nm){
   }
 
   // ── 던전 잠금 체크 ──
-  const lockKey = mapKey(nm), lock = DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(nm)];
+  // 원작 맵 묶음 전체 잠금(게페니아 1~4층, 원작은 분수에서 무작위 층): 묶음 바깥에서 들어올 때만 검사, 해금 키는 묶음 이름의 대표 맵
+  const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
+  const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(nm),
+        lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(nm)]);
   if (lock) {
     let p = G.player;
     if (!p) return;
@@ -65919,12 +66033,6 @@ window.tryMove = function(nm){
       log(lock.msg, 'warning');
       return;
     }
-  }
-
-  // 압축 지명은 이동 가능한 사냥터가 아니라 실맵 목록을 여는 UI 그룹이다.
-  if(t.kind === 'group'){
-    showMapGroupModal(mapKey(nm));
-    return;
   }
 
   if(G.battles.length > 0){
@@ -67249,26 +67357,6 @@ function shopSellSelected(){
 </script>
 
 <script id="block-ui-modal">
-function showMapGroupModal(groupRef){
-  let group=getMap(groupRef);
-  if(!group || group.kind!=='group') return;
-  let cards=(group.members||[]).map(mapId=>{
-    let map=getMap(mapId); if(!map) return '';
-    let monsters=(map.monsters||[]).map(id=>DB.monsters[String(id)]).filter(Boolean);
-    let spawnState=map.spawnVerified
-      ? `출현군 확인 · ${monsters.map(mon=>mon.name).join(', ')||'기록 없음'}`
-      : '한국 Pre-RE 출현군 근거 보류';
-    return `<div style="padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg-deep);">
-      <div style="font-weight:700;">${map.emoji||'🗺️'} ${mapLabel(mapId)}</div>
-      <div style="margin-top:3px;font-size:10px;color:${map.spawnVerified?'var(--green)':'var(--text-dim)'};">${map.type} · 권장 Lv.${map.level||'?'} · ${spawnState}</div>
-    </div>`;
-  }).join('');
-  openModal(`🗺️ ${mapLabel(groupRef)}`, `
-    <div style="font-size:11px;line-height:1.6;color:var(--text-dim);margin-bottom:10px;">원작 실맵 구조를 표시합니다. 이동은 확정 연결만 사용하며, 근거 보류 지도는 스폰·연결을 추가하지 않습니다.</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;">${cards}</div>
-  `, [{label:'닫기',action:()=>{}}]);
-}
-
 function showMapModal(){
   let c=getMap(G.currentMap);
 
@@ -75455,17 +75543,6 @@ async function runValidationGate(){
     });
     add('①','mapId 유일성', duplicateMapId.length===0, duplicateMapId);
 
-    let badMapGroup = [], groupMembers=0;
-    Object.entries(DB.maps).forEach(([key, md])=>{
-      if(!md || md.kind!=='group') return;
-      if((md.monsters||[]).length || md.hasMvp) badMapGroup.push(`${key}→그룹에 전투 데이터 존재`);
-      (md.members||[]).forEach(mapId=>{
-        groupMembers++;
-        let child=getMap(mapId);
-        if(!child || child.kind!=='map' || child.groupId!==md.groupId) badMapGroup.push(`${key}→${mapId}`);
-      });
-    });
-    add('①','압축 지도 그룹·실맵 구조', badMapGroup.length===0, badMapGroup.concat([`groups:${Object.values(DB.maps).filter(m=>m&&m.kind==='group').length}`,`members:${groupMembers}`]));
 
     let ledgerErrors=validateMapRestorationLedger();
     add('①','지도·스폰·연결 정본 원장 게이트', ledgerErrors.length===0, ledgerErrors);
@@ -76820,23 +76897,10 @@ function applyComboEffects(p, DB, fx, parseItem) {
   }
   function isDungeonMap(name){
     const m=mapData(name);
-    // `kind:group` is retained solely for legacy-save migration and unlock state.
-    // It is never a playable or visible world-map node.
-    return !!(m && m.type==='던전' && m.kind!=='group');
-  }
-  function groupRecord(groupId){
-    if(!groupId) return null;
-    return allNames().find(name=>{
-      const m=mapData(name);
-      return m && m.kind==='group' && m.groupId===groupId;
-    }) || null;
+    return !!(m && m.type==='던전');
   }
   function dungeonAnchor(name){
-    const m=mapData(name);
-    // Split floors inherit the original entrance area's anchor through their
-    // legacy group. This is layout-only; it never invents a movement edge.
-    const group=groupRecord(m && m.groupId);
-    return group ? nearestBase(group) : nearestBase(name);
+    return nearestBase(name);
   }
   function dungeonPosition(base, occupied){
     // 입구끼리는 겹치지 않되, 전역 지도 바깥으로 흩어지지 않게 배치한다.
@@ -76892,26 +76956,14 @@ function applyComboEffects(p, DB, fx, parseItem) {
 
   function isNonDungeonRegion(name){
     const m=mapData(name);
-    return !!(m && m.kind!=='group' && m.type!=='던전');
+    return !!(m && m.type!=='던전');
   }
 
   // 개요 지도에는 실제로 마을/필드에서 닿는 던전 입구만 놓는다. 2·3층처럼
   // 내부에서만 이어지는 맵은 아래 detailDungeonMaps()에서 원작 층별 목록으로 보여 준다.
   function isDungeonEntrance(name){
-    const m=mapData(name);
     if(!isDungeonMap(name)) return false;
-    if(m.kind==='map' && m.groupId) return false;
     return undirectedNeighbors(name).some(isNonDungeonRegion);
-  }
-
-  function groupEntryMap(groupName){
-    const group=mapData(groupName);
-    if(!group || group.kind!=='group') return null;
-    const linked=mapConnections(groupName).map(canonicalMapName).find(isDungeonEntrance);
-    // When the historic group had only an exterior connection, show its first
-    // *physical* map as the representative.  This is visual grouping only;
-    // it does not invent a movement edge.
-    return linked || (group.members||[]).find(mapData) || null;
   }
 
   function overviewDungeonEntries(){
@@ -76921,17 +76973,22 @@ function applyComboEffects(p, DB, fx, parseItem) {
       const key=canonicalMapName(name);
       entries.set(key,key);
     });
-    allNames().forEach(groupName=>{
-      const group=mapData(groupName);
-      if(!group || group.kind!=='group') return;
-      const entry=groupEntryMap(groupName);
-      if(entry) entries.set(canonicalMapName(entry),canonicalMapName(entry));
+    // 한 던전의 여러 층이 같은 마을에서 바로 이어지면(게페니아: 게펜 분수 → 1~4층 무작위) 입구 노드는 첫 층 하나만 —
+    // 나머지 층은 그 입구를 고르면 펼쳐지는 층 목록에 있다(2026-12-12). 필드에서 들어가는 입구(개미 지옥 1·2층 등)는 그대로
+    const seen=new Map();
+    Array.from(entries.keys()).sort().forEach(key=>{
+      const m=mapData(key);
+      if(!m || !m.groupLabel) return;
+      const outsideMaps=undirectedNeighbors(key).filter(isNonDungeonRegion);
+      if(!outsideMaps.every(n=>(mapData(n)||{}).safe)) return;
+      const outside=outsideMaps.map(canonicalMapName).sort().join('|');
+      const sig=m.groupLabel+'>'+outside;
+      if(seen.has(sig)) entries.delete(key); else seen.set(sig,key);
     });
     return Array.from(entries.values()).sort((a,b)=>displayNameFor(a).localeCompare(displayNameFor(b),'ko'));
   }
 
-  // A selected entry unfolds only its own original maps.  Legacy group records
-  // are traversal containers, never list rows or world-map nodes.
+  // A selected entry unfolds only its own original maps.
   function detailDungeonMaps(name){
     const result=[], queued=[canonicalMapName(name)], seen=new Set();
     while(queued.length){
@@ -76940,25 +76997,18 @@ function applyComboEffects(p, DB, fx, parseItem) {
       seen.add(current);
       const m=mapData(current);
       if(!m) continue;
-      if(m.kind==='group'){
-        (m.members||[]).forEach(member=>queued.push(member));
-        continue;
-      }
       if(m.type!=='던전') continue;
       result.push(current);
-      const group=groupRecord(m.groupId);
-      if(group){
-        const groupData=mapData(group);
-        (groupData.members||[]).forEach(member=>queued.push(member));
-      }
       mapConnections(current).forEach(next=>{
         const target=mapData(next);
-        if(target && (target.kind==='group' || target.type==='던전')) queued.push(next);
+        if(target && target.type==='던전') queued.push(next);
       });
     }
     return result;
   }
 
+  // 자동 배치한 던전 입구 기록(기준 지역·기준점·놓인 자리) — tools/world_map_audit.js가 밀림을 검사한다(2026-12-12)
+  let entranceLog=[];
   function visibleLayout(){
     const result={};
     Object.keys(WM_LAYOUT).forEach(n=>{
@@ -76966,20 +77016,21 @@ function applyComboEffects(p, DB, fx, parseItem) {
     });
     const clusters={};
     // Preserve every independent dungeon entrance (e.g. Payon Cave and Toy
-    // Factory) in the overview.  A discarded compression label never enters
-    // this collection because groupEntryMap() returns a real physical map.
+    // Factory) in the overview.
     overviewDungeonEntries().filter(n=>!result[n]).forEach(n=>{
       const anchor=dungeonAnchor(n);
       (clusters[anchor]||(clusters[anchor]=[])).push(n);
     });
 
     const occupied=Object.values(result).map(point=>point.slice());
+    entranceLog=[];
     Object.keys(clusters).sort((a,b)=>a.localeCompare(b,'ko')).forEach(anchor=>{
       const base=result[anchor] || WM_LAYOUT[anchor] || [650,385];
       clusters[anchor].forEach(name=>{
         const point=dungeonPosition(base,occupied);
         result[name]=point;
         occupied.push(point);
+        entranceLog.push({name, anchor, base:base.slice(), point:point.slice()});
       });
     });
     return result;
@@ -77285,6 +77336,7 @@ function applyComboEffects(p, DB, fx, parseItem) {
     const q=document.getElementById('wm-quick'); if(q) q.innerHTML=quickHtml(name);
   };
 
+  window.worldMapEntranceAudit=function(){ visibleLayout(); return entranceLog.map(e=>Object.assign({},e)); };
   window.worldMapToggleEntrances=function(){
     WM_STATE.showDungeonEntrances=!WM_STATE.showDungeonEntrances;
     renderMapModal();

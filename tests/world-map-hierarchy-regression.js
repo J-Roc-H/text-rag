@@ -2,8 +2,8 @@
 /*
  * 세계지도 입구·실맵 계층 회귀 게이트
  *
- * 개요 지도에는 도시·필드와 실제 던전 입구를 함께 둔다. 예전 압축 그룹명은
- * 저장 이관용 컨테이너일 뿐, 지도 노드나 실맵 목록의 행으로 다시 나오면 안 된다.
+ * 개요 지도에는 도시·필드와 실제 던전 입구를 함께 둔다. 입구를 고르면 그 던전의 원작 층이 펼쳐진다.
+ * 2026-12-12: 옛 압축 묶음이 모두 원작 맵이 되어 묶음 처리(kind:'group')를 걷어냈다.
  */
 const assert = require('assert');
 const fs = require('fs');
@@ -18,11 +18,10 @@ assert(source.includes('overviewDungeonEntries()'), 'overview must build the ent
 assert(source.includes('detailDungeonMaps(name)'), 'physical floors belong in the selected-dungeon detail');
 assert(source.includes('worldMapToggleEntrances'), 'overview must offer a non-destructive entrance visibility control');
 assert(source.includes('worldMapFocus'), 'overview must offer current/selected-map focus controls');
-assert(source.includes("m.kind!=='group'"), 'legacy compression groups must stay invisible');
+assert(!source.includes("'group'"), 'legacy compression-group handling removed');
 assert(!source.includes('worldMapOpenGroup'), 'world map must not reopen legacy compression-group detail');
 new Function(source);
 
-const groupKey = '알데바란 시계탑 심층';
 const maps = {
   '프론테라': {type:'마을', emoji:'🏰', level:1, safe:true, connected:['알데바란', '페이욘 동굴 1층']},
   '알데바란': {type:'마을', emoji:'🕰️', level:40, safe:true, connected:['프론테라', 'c_tower1']},
@@ -30,18 +29,14 @@ const maps = {
   '페이욘 동굴 1층': {type:'던전', emoji:'⚰', level:20, connected:['페이욘 동굴 3층']},
   '페이욘 동굴 3층': {type:'던전', emoji:'🦊', level:40, connected:[]},
   '루티에 장난감 공장': {type:'던전', emoji:'🎁', level:45, connected:[]},
-  [groupKey]: {
-    kind:'group', groupId:'clock_tower', displayName:groupKey, type:'던전', emoji:'⌛', level:40,
-    connected:['c_tower1'], members:['c_tower2','c_tower3','c_tower4','alde_dun01','alde_dun02','alde_dun03','alde_dun04']
-  },
-  c_tower1: {kind:'map', mapId:'c_tower1', displayName:'시계탑 지상 1층', type:'던전', emoji:'⌛', level:40, connected:['alde_dun01']},
-  c_tower2: {kind:'map', mapId:'c_tower2', groupId:'clock_tower', displayName:'시계탑 지상 2층', type:'던전', emoji:'⌛', level:40, connected:[]},
-  c_tower3: {kind:'map', mapId:'c_tower3', groupId:'clock_tower', displayName:'시계탑 지상 3층', type:'던전', emoji:'⌛', level:40, connected:[]},
-  c_tower4: {kind:'map', mapId:'c_tower4', groupId:'clock_tower', displayName:'시계탑 지상 4층', type:'던전', emoji:'⌛', level:40, connected:[]},
-  alde_dun01: {kind:'map', mapId:'alde_dun01', groupId:'clock_tower', displayName:'시계탑 지하 1층', type:'던전', emoji:'⌛', level:40, connected:[]},
-  alde_dun02: {kind:'map', mapId:'alde_dun02', groupId:'clock_tower', displayName:'시계탑 지하 2층', type:'던전', emoji:'⌛', level:40, connected:[]},
-  alde_dun03: {kind:'map', mapId:'alde_dun03', groupId:'clock_tower', displayName:'시계탑 지하 3층', type:'던전', emoji:'⌛', level:40, connected:[]},
-  alde_dun04: {kind:'map', mapId:'alde_dun04', groupId:'clock_tower', displayName:'시계탑 지하 4층', type:'던전', emoji:'⌛', level:40, connected:[]}
+  c_tower1: {kind:'map', mapId:'c_tower1', displayName:'시계탑 지상 1층', type:'던전', emoji:'⌛', level:40, connected:['c_tower2','alde_dun01']},
+  c_tower2: {kind:'map', mapId:'c_tower2', displayName:'시계탑 지상 2층', type:'던전', emoji:'⌛', level:40, connected:['c_tower3']},
+  c_tower3: {kind:'map', mapId:'c_tower3', displayName:'시계탑 지상 3층', type:'던전', emoji:'⌛', level:40, connected:['c_tower4']},
+  c_tower4: {kind:'map', mapId:'c_tower4', displayName:'시계탑 지상 4층', type:'던전', emoji:'⌛', level:40, connected:[]},
+  alde_dun01: {kind:'map', mapId:'alde_dun01', displayName:'시계탑 지하 1층', type:'던전', emoji:'⌛', level:40, connected:['alde_dun02']},
+  alde_dun02: {kind:'map', mapId:'alde_dun02', displayName:'시계탑 지하 2층', type:'던전', emoji:'⌛', level:40, connected:['alde_dun03']},
+  alde_dun03: {kind:'map', mapId:'alde_dun03', displayName:'시계탑 지하 3층', type:'던전', emoji:'⌛', level:40, connected:['alde_dun04']},
+  alde_dun04: {kind:'map', mapId:'alde_dun04', displayName:'시계탑 지하 4층', type:'던전', emoji:'⌛', level:40, connected:[]}
 };
 
 function render({runtimeMaps=maps, currentMap='프론테라'}={}) {
@@ -73,8 +68,7 @@ const overviewNodes = globalNodeNames(main.html);
 assert(overviewNodes.includes('루티에 장난감 공장'), 'Toy Factory remains on the world overview');
 assert(overviewNodes.includes('페이욘 동굴 1층'), 'Payon Cave entrance remains on the world overview');
 assert(overviewNodes.includes('c_tower1'), 'clock-tower physical entrance remains on the world overview');
-assert(!overviewNodes.includes(groupKey), 'discarded clock-tower deep-group never appears as a world-map node');
-assert(!worldLabels(main.html).includes(groupKey), 'discarded compression label is never user-facing');
+assert(!overviewNodes.includes('c_tower2') && !overviewNodes.includes('alde_dun01'), 'inner floors stay off the overview');
 
 // A dense world overview can fold entrance markers for orientation, but this
 // must be presentation-only: one action restores the same physical entries.
@@ -90,7 +84,6 @@ assert(restoredNodes.includes('페이욘 동굴 1층'), 'entrance toggle restore
 main.world.worldMapSelect('c_tower1');
 const clockLabels=['시계탑 지상 1층','시계탑 지상 2층','시계탑 지상 3층','시계탑 지상 4층','시계탑 지하 1층','시계탑 지하 2층','시계탑 지하 3층','시계탑 지하 4층'];
 clockLabels.forEach(label=>assert(main.detail.innerHTML.includes(label), `${label}: clock-tower physical map is listed in the entry detail`));
-assert(!main.detail.innerHTML.includes(groupKey), 'legacy compression label is not shown in the entry detail');
 main.world.worldMapSelect('페이욘 동굴 1층');
 assert(main.detail.innerHTML.includes('페이욘 동굴 3층'), 'ordinary dungeon floors remain reachable from their entrance detail');
 
@@ -107,16 +100,15 @@ const live=new Function(`
   const STAT_KEYS=[];
   function totalStatPointsAt(){ return 0; }
   ${resolver}
-  return {DB,installMapGroups,installMapSpawns,installMapConnections,installPilotMaps,rebuildMapIndex,getMap,mapKey};
+  return {DB,installMapSpawns,installMapConnections,installPilotMaps,rebuildMapIndex,getMap,mapKey};
 `)();
 live.DB.maps=JSON.parse(read('source','data','db-maps.json'));
-live.DB.mapGroups=JSON.parse(read('source','data','db-map-groups.json'));
 live.DB.mapSpawns=JSON.parse(read('source','data','db-map-spawns.json'));
 live.DB.mapConnections=JSON.parse(read('source','data','db-map-connections.json'));
 live.DB.prtPilot=JSON.parse(read('source','data','db-prt-pilot.json'));
 live.DB.monsters=JSON.parse(read('source','data','db-monsters.json'));
-// loadDB와 같은 순서: 묶음 → 출현 결속 → 원작 맵 → 연결 규칙(시계탑 열쇠)
-live.installMapGroups(); live.rebuildMapIndex();
+// loadDB와 같은 순서: 출현 결속 → 원작 맵 → 연결 규칙(시계탑 열쇠)
+live.rebuildMapIndex();
 live.installMapSpawns(); live.rebuildMapIndex();
 live.installPilotMaps(); live.rebuildMapIndex();
 live.installMapConnections(); live.rebuildMapIndex();
@@ -132,29 +124,18 @@ const fullWorld=fullExecute(
 fullWorld.showWorldMapModal();
 const liveNodes=globalNodeNames(fullHtml);
 const liveLabels=worldLabels(fullHtml);
-const liveGroups=Object.entries(live.DB.maps).filter(([,map])=>map && map.kind==='group');
 
 ['루티에 장난감 공장','페이욘 동굴 1층','알데바란 시계탑 1층','글래스트 헤임 입구'].forEach(name=>assert(liveNodes.includes(live.mapKey(name)), `${name}: independent dungeon entrance remains visible in production data`));
-liveGroups.forEach(([name])=>{
-  assert(!liveNodes.includes(name), `${name}: compression group is not a world-map node`);
-  assert(!liveLabels.includes(name), `${name}: compression group is not a world-map label`);
-});
+assert(!liveLabels.includes('게페니아') && !liveNodes.includes('게페니아'), 'no legacy compression label on the overview');
+// 게페니아: 게펜에서 네 층 모두 들어가지만(원작 분수 무작위) 개요 지도의 입구는 1층 하나, 고르면 네 층이 펼쳐진다
+const gefNodes=liveNodes.filter(n=>/^gefenia/.test(n));
+assert.deepStrictEqual(gefNodes, ['gefenia01'], `Geffenia shows one overview entrance: ${gefNodes}`);
+fullWorld.worldMapSelect('gefenia01');
+['게페니아 1층','게페니아 2층','게페니아 3층','게페니아 4층'].forEach(label=>assert(fullDetail.innerHTML.includes(label), `${label}: listed under the Geffenia entrance`));
 
-for(const [groupName, group] of liveGroups){
-  const memberIds=(group.members||[]).map(live.mapKey).filter(Boolean);
-  const linked=(group.connected||[]).map(live.mapKey).filter(key=>liveNodes.includes(key));
-  const node=memberIds.find(id=>liveNodes.includes(id)) || linked[0];
-  assert(node, `${groupName}: its physical-map entry is present on the overview`);
-  fullWorld.worldMapSelect(node);
-  memberIds.forEach(mapId=>{
-    const map=live.getMap(mapId);
-    assert(fullDetail.innerHTML.includes(map.displayName), `${groupName}: ${map.displayName} remains accessible from its entry`);
-  });
-  const exactLegacyLabel=new RegExp(`<b>${groupName.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}</b>`);
-  assert(!exactLegacyLabel.test(fullDetail.innerHTML), `${groupName}: no legacy compression label in its detail list`);
-}
-
-const points=Array.from(fullHtml.matchAll(/data-name="([^"]+)" transform="translate\(([^,]+),([^\)]+)\)"/g), match=>[match[1],Number(match[2]),Number(match[3])]);
+// 노드 태그는 data-name 뒤에 data-x·data-y가 온다 — 예전 정규식(data-name 바로 뒤 transform)은 아무것도 못 잡아 아래 두 검사가 비어 있었다(2026-12-12)
+const points=Array.from(fullHtml.matchAll(/data-name="([^"]+)"[^>]*? transform="translate\(([^,]+),([^\)]+)\)"/g), match=>[match[1],Number(match[2]),Number(match[3])]);
+assert(points.length>100, `node positions parsed (${points.length})`);
 for(const [name,x,y] of points){
   const map=live.getMap(name);
   if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=-595 && y<=1080, `${name}: dungeon entrance stays inside overview bounds (world-map.js WM_BOUNDS)`);
@@ -166,10 +147,15 @@ for(let i=0;i<points.length;i++) for(let j=i+1;j<points.length;j++) {
   assert(Math.abs(ax-bx)>=88 || Math.abs(ay-by)>=58, `${a} and ${b}: dungeon entrance overlaps another map node`);
 }
 
+// 입구 밀림 기록(tools/world_map_audit.js가 읽음): 자동 배치 입구마다 기준 지역·기준점·자리
+const audit=fullWorld.worldMapEntranceAudit();
+assert(audit.length>0 && audit.every(e=>e.name && e.anchor && e.base.length===2 && e.point.length===2), 'entrance placement log for the build audit');
+assert(audit.some(e=>e.name==='gefenia01') && !audit.some(e=>/^gefenia0[234]$/.test(e.name)), 'Geffenia logged once');
+
 const built = read('index.html');
 assert(built.includes('id="world-map-v1"'), 'built page includes the world-map bundle');
 assert(built.includes('overviewDungeonEntries()'), 'built page includes independent dungeon entrances');
 assert(built.includes('detailDungeonMaps(name)'), 'built page includes selected-dungeon physical-map lists');
 assert(!built.includes('worldMapOpenGroup'), 'built page does not expose discarded group drilldown');
 
-console.log(`PASS world-map entrance regression: ${liveNodes.length} overview nodes, ${liveGroups.length} compression groups hidden, physical maps reachable from every group entry`);
+console.log(`PASS world-map entrance regression: ${liveNodes.length} overview nodes, physical floors listed under their entrances`);

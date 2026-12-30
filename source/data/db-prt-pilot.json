@@ -1,5 +1,5 @@
 {
- "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v) + npc/**/warps — 사실값만 추출",
+ "src": "rathena 1c33058 npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia) + npc/**/warps — 사실값만 추출",
  "maps": {
   "abyss_01": {
    "group": "어비스 호수",
@@ -1770,6 +1770,198 @@
    "warps": [
     "gef_fild10",
     "gef_fild13"
+   ]
+  },
+  "gefenia01": {
+   "group": "게페니아",
+   "displayName": "게페니아 1층",
+   "spawns": [
+    [
+     402,
+     30
+    ],
+    [
+     385,
+     20
+    ],
+    [
+     176,
+     10
+    ],
+    [
+     175,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia02",
+    "gefenia04",
+    "geffen"
+   ]
+  },
+  "gefenia02": {
+   "group": "게페니아",
+   "displayName": "게페니아 2층",
+   "spawns": [
+    [
+     402,
+     40
+    ],
+    [
+     385,
+     30
+    ],
+    [
+     176,
+     20
+    ],
+    [
+     175,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia01",
+    "gefenia03",
+    "geffen"
+   ]
+  },
+  "gefenia03": {
+   "group": "게페니아",
+   "displayName": "게페니아 3층",
+   "spawns": [
+    [
+     402,
+     40
+    ],
+    [
+     385,
+     30
+    ],
+    [
+     175,
+     20
+    ],
+    [
+     176,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia02",
+    "gefenia04",
+    "geffen"
+   ]
+  },
+  "gefenia04": {
+   "group": "게페니아",
+   "displayName": "게페니아 4층",
+   "spawns": [
+    [
+     402,
+     30
+    ],
+    [
+     385,
+     20
+    ],
+    [
+     176,
+     10
+    ],
+    [
+     175,
+     10
+    ],
+    [
+     89,
+     10
+    ],
+    [
+     90,
+     1
+    ],
+    [
+     143,
+     1
+    ],
+    [
+     420,
+     1
+    ],
+    [
+     421,
+     1
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "gefenia01",
+    "gefenia03",
+    "geffen"
    ]
   },
   "gl_cas01": {
@@ -8420,6 +8612,10 @@
   "ve_fild05 White Plant(1082)x5",
   "ve_fild05 Shining Plant(1083)x1",
   "ve_fild06 Shining Plant(1083)x1",
-  "ve_fild07 White Plant(1082)x10"
+  "ve_fild07 White Plant(1082)x10",
+  "gefenia01 False Angel(1371)x60",
+  "gefenia02 False Angel(1371)x30",
+  "gefenia03 False Angel(1371)x40",
+  "gefenia04 False Angel(1371)x30"
  ]
 }

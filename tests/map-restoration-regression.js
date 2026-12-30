@@ -2,7 +2,8 @@
 /*
  * 지도·몬스터 원작 복원 P5 회귀 게이트
  *
- * 범위: P1 mapId 해석, P2 압축 지도 그룹/실맵 구조, P3 확정 출현군, P4 기존 세이브 이관, P6 확정 연결.
+ * 범위: P1 mapId 해석, P3 확정 출현군, P4 기존 세이브 이관, P6 확정 연결.
+ * 2026-12-12: 마지막 옛 압축 묶음(게페니아)을 원작 맵으로 바꿔 묶음 장치(P2 그룹 UI·묶음 보류 이관)를 걷어냈다.
  * 2026-12-11: 글래스트 헤임 기사단·지하수로·시계탑은 원작 맵(db-prt-pilot.json)으로 옮겨 loadDB와 같은 순서로 설치한다.
  * 브라우저 API 없이 template.html의 실제 함수를 평가한다. 따라서 별도 구현을
  * 복제하지 않고, 다음 P3 스폰 반영 뒤에도 같은 경로를 검사한다.
@@ -15,14 +16,15 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), 'utf8');
 const source = read('source', 'template.html');
 const baseMaps = JSON.parse(read('source', 'data', 'db-maps.json'));
-const mapGroups = JSON.parse(read('source', 'data', 'db-map-groups.json'));
 const mapSpawns = JSON.parse(read('source', 'data', 'db-map-spawns.json'));
 const mapConnections = JSON.parse(read('source', 'data', 'db-map-connections.json'));
 const restorationLedger = JSON.parse(read('source', 'data', 'db-map-restoration-ledger.json'));
 const monsters = JSON.parse(read('source', 'data', 'db-monsters.json'));
 const prtPilot = JSON.parse(read('source', 'data', 'db-prt-pilot.json'));
 
-assert(source.includes('출현군 확인') && source.includes('한국 Pre-RE 출현군 근거 보류'), 'group UI distinguishes verified and pending rosters');
+for (const gone of ['installMapGroups', 'COMPRESSED_MAP_GROUPS', 'showMapGroupModal', 'split-group', 'db-map-groups'])
+  assert(!source.includes(gone), `legacy group machinery removed: ${gone}`);
+assert(!fs.existsSync(path.join(ROOT, 'source', 'data', 'db-map-groups.json')), 'legacy group data removed');
 
 function section(from, to) {
   const start = source.indexOf(from);
@@ -38,17 +40,15 @@ const runtime = new Function(`
   function totalStatPointsAt(){ return 0; }
   ${resolver}
   ${migration}
-  return { DB, installMapGroups, installMapSpawns, installMapConnections, installPilotMaps, rebuildMapIndex, getMap, mapKey, mapLabel, mapConnections, getMapMoveRule, unmetMapMoveRequirement, validateMapRestorationLedger, resolveLegacyMapRef, migrateSave, SAVE_SCHEMA_VERSION };
+  return { DB, installMapSpawns, installMapConnections, installPilotMaps, rebuildMapIndex, getMap, mapKey, mapLabel, mapConnections, getMapMoveRule, unmetMapMoveRequirement, validateMapRestorationLedger, resolveLegacyMapRef, migrateSave, SAVE_SCHEMA_VERSION };
 `)();
 
 runtime.DB.maps = structuredClone(baseMaps);
-runtime.DB.mapGroups = mapGroups;
 runtime.DB.mapSpawns = mapSpawns;
 runtime.DB.mapConnections = mapConnections;
 runtime.DB.mapRestorationLedger = restorationLedger;
 runtime.DB.monsters = monsters;
 runtime.DB.prtPilot = prtPilot;
-runtime.installMapGroups();
 runtime.rebuildMapIndex();
 runtime.installMapSpawns();
 runtime.rebuildMapIndex();
@@ -61,10 +61,9 @@ const groups = Object.values(runtime.DB.maps).filter(map => map && map.kind === 
 const physicalMaps = Object.values(runtime.DB.maps).filter(map => map && map.kind === 'map');
 
 assert.strictEqual(runtime.SAVE_SCHEMA_VERSION, 2, 'P4 schema version');
-assert.strictEqual(groups.length, 1, 'compressed UI group count (나머지 옛 묶음은 원작 맵으로)');
+assert.strictEqual(groups.length, 0, 'no compressed UI group left (모두 원작 맵으로)');
 const pilotCount = Object.keys(prtPilot.maps).length;
-assert.strictEqual(physicalMaps.length, 4 + pilotCount, 'split-group floors (4) + original pilot maps');
-assert(groups.every(group => !(group.monsters || []).length && !group.hasMvp), 'groups must not retain combat data');
+assert.strictEqual(physicalMaps.length, pilotCount, 'every physical map is an original pilot map');
 assert(physicalMaps.every(map => map.mapId && map.displayName), 'physical map schema');
 
 const mapIds = physicalMaps.map(map => map.mapId);
@@ -94,11 +93,11 @@ assert.strictEqual(runtime.unmetMapMoveRequirement('c_tower3', 'c_tower4', {inve
 assert.strictEqual(runtime.unmetMapMoveRequirement('c_tower3', 'c_tower4', {inventory:{'시계탑의 열쇠':1}}), null, 'key route opens with item');
 assert.strictEqual(runtime.getMapMoveRule('c_tower2', 'alde_dun03'), null, 'random warp destination carries no move rule');
 
-assert.strictEqual(restorationLedger.groups.length, 1, 'ledger covers every split map group');
+assert(!Object.hasOwn(restorationLedger, 'groups'), 'ledger has no split map group left');
 assert.deepStrictEqual(runtime.validateMapRestorationLedger(), [], 'ledger permits only confirmed current map/spawn/connection data');
-runtime.getMap('gefenia01').monsters.push(80);
-assert(runtime.validateMapRestorationLedger().includes('unapproved spawn:gefenia01'), 'ledger fails closed on an unsupported spawn');
-runtime.getMap('gefenia01').monsters.pop();
+runtime.getMap('gefenia01').spawnVerified = true;
+assert(runtime.validateMapRestorationLedger().includes('unlisted verified spawn:gefenia01'), 'ledger fails closed on an unlisted verified spawn');
+delete runtime.getMap('gefenia01').spawnVerified;
 
 const legacyMonsterIds = new Set([141, 151]);
 const legacyRefs = Object.entries(runtime.DB.maps).flatMap(([mapKey, map]) =>
@@ -108,32 +107,21 @@ assert.deepStrictEqual(legacyRefs, [], 'legacy Bathory/Arclouze records are neve
 assert(!monsters['141'], '바토리 duplicate remains canonically removed');
 assert(monsters['151'], 'unbound Arclouze record remains available for compatibility inspection');
 
-for (const group of mapGroups.groups) {
-  const legacy = group.legacyKey;
-  const save = {
-    name: '회귀검증', job: '노비스', statSystemV2: true,
-    savedMap: legacy, currentMap: legacy,
-    unlockedMaps: { [legacy]: true },
-    visitedMaps: { [legacy]: true },
-    records: { mapTime: { [legacy]: 37 } },
-    offlineHunt: { map: legacy, at: 1 }
-  };
-  runtime.migrateSave(save);
-  runtime.migrateSave(save); // 반복 로드: 시간·기록 중복 금지
-
-  assert.strictEqual(save.savedMap, '프론테라', `${legacy}: safe fallback`);
-  assert(!Object.hasOwn(save, 'currentMap'), `${legacy}: current location must not target a floor`);
-  assert(!save.offlineHunt, `${legacy}: offline hunt must be cancelled without reward`);
-  assert.strictEqual(save.unlockedMaps[legacy], true, `${legacy}: unlock preserved as group`);
-  assert.strictEqual(save.visitedMaps[legacy], true, `${legacy}: visit preserved as group`);
-  assert.strictEqual(save.records.mapTime[legacy], 37, `${legacy}: time preserved as group`);
-  assert.strictEqual(save.mapGroupState.unlocked[group.groupId], true, `${legacy}: group unlock mirror`);
-  assert.strictEqual(save.mapGroupState.visited[group.groupId], true, `${legacy}: group visit mirror`);
-  assert.strictEqual(save.mapGroupState.mapTime[group.groupId], 37, `${legacy}: group time mirror`);
-  const floorIds = new Set(group.maps.map(([mapId]) => mapId));
-  assert(!Object.keys(save.unlockedMaps).some(key => floorIds.has(key)), `${legacy}: no invented unlock`);
-  assert(!Object.keys(save.visitedMaps).some(key => floorIds.has(key)), `${legacy}: no invented visit`);
-}
+// 마지막 옛 묶음(게페니아) 저장: 이제 묶음 보류 없이 1층으로 바로 옮긴다(옛 해금도 묶음 잠금의 해금 키 gefenia01로)
+const gefSave = {
+  name: '회귀검증', job: '노비스', statSystemV2: true,
+  savedMap: '게페니아', currentMap: '게페니아',
+  unlockedMaps: { '게페니아': true }, visitedMaps: { '게페니아': true },
+  records: { mapTime: { '게페니아': 37 } }, offlineHunt: { map: '게페니아', at: 1 }
+};
+runtime.migrateSave(gefSave);
+runtime.migrateSave(gefSave); // 반복 로드: 시간·기록 중복 금지
+for (const [v, label] of [[gefSave.savedMap, 'savedMap'], [gefSave.currentMap, 'currentMap'], [gefSave.offlineHunt.map, 'offlineHunt']])
+  assert.strictEqual(v, 'gefenia01', `게페니아 ${label} -> gefenia01`);
+assert.strictEqual(gefSave.unlockedMaps.gefenia01, true, '게페니아 unlock -> gefenia01');
+assert.strictEqual(gefSave.visitedMaps.gefenia01, true, '게페니아 visit -> gefenia01');
+assert.strictEqual(gefSave.records.mapTime.gefenia01, 37, '게페니아 time -> gefenia01');
+assert(!gefSave.unlockedMaps['게페니아'] && !Object.hasOwn(gefSave, 'mapGroupState'), 'no legacy group key or group mirror');
 
 const directSave = {
   name:'직결 회귀검증', job:'노비스', statSystemV2:true,
@@ -155,7 +143,7 @@ const buildScript = read('build.py');
 const outputMatch = buildScript.match(/OUTPUT_PATH\s*=\s*os\.path\.join\(BASE,\s*"([^"]+)"\)/);
 assert(outputMatch, 'build script declares an output path');
 const built = read(outputMatch[1]);
-assert(!built.includes('{{__DATA_DB_MAP_GROUPS__}}'), 'built output must inline map groups');
+assert(!built.includes('db-map-groups'), 'built output has no legacy map group block');
 assert(!built.includes('{{__DATA_DB_MAP_SPAWNS__}}'), 'built output must inline map spawns');
 assert(!built.includes('{{__DATA_DB_MAP_CONNECTIONS__}}'), 'built output must inline map connections');
 let executableBlocks = 0;
@@ -165,4 +153,4 @@ for (const match of built.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))
   new Function(code);
   executableBlocks++;
 }
-console.log(`PASS map restoration regression: ${groups.length} groups, ${physicalMaps.length} maps, ${convertedIds.length} converted floors, ${mapGroups.groups.length} legacy saves, ${executableBlocks} JS blocks`);
+console.log(`PASS map restoration regression: ${groups.length} groups, ${physicalMaps.length} maps, ${convertedIds.length} converted floors, ${executableBlocks} JS blocks`);
