@@ -65,7 +65,7 @@
   "기계인형 던전(킬 하이르)": {"level": "85~100", "type": "던전", "emoji": "🦾", "desc": "비밀스러운 로봇 공장.", "connected": ["유노"], "monsters": [201, 202, 203, 204, 205, 206, 207, 208], "safe": false, "hasMvp": 221},
   "아인브로크 필드": {"level": "60~80", "type": "필드", "emoji": "🛤", "desc": "매연이 낀 광활한 대지.", "connected": ["유노", "아인브로크", "리히타르젠 필드"], "dirs": {"west": "유노", "south": "리히타르젠 필드"}, "monsters": [321, 322, 323, 324, 325, 326, 327, 328], "safe": false},
   "아인브로크": {"level": "0", "type": "마을", "emoji": "🏭", "desc": "강철의 도시.", "connected": ["아인브로크 필드", "광산 던전"], "dirs": {"north": "아인브로크 필드"}, "monsters": [], "safe": true},
-  "광산 던전": {"level": "75~90", "type": "던전", "emoji": "⛏", "desc": "유독 가스가 뿜어져 나오는 폐광.", "connected": ["아인브로크"], "monsters": [322, 323, 324, 325, 326], "safe": false, "hasMvp": 329},
+  "광산 던전": {"level": "75~90", "type": "던전", "emoji": "⛏", "desc": "유독 가스가 뿜어져 나오는 폐광.", "connected": ["아인브로크"], "monsters": [322, 323, 324, 325, 326], "safe": false, "hasMvp": 307},
   "리히타르젠": {"level": "0", "type": "마을", "emoji": "🧪", "desc": "첨단 과학과 빈민가가 공존하는 곳.", "connected": ["리히타르젠 필드", "생체연구소 1층"], "dirs": {"south": "리히타르젠 필드"}, "monsters": [], "safe": true},
   "리히타르젠 필드": {"level": "80~95", "type": "필드", "emoji": "🛣", "desc": "기업의 사유지.", "connected": ["아인브로크 필드", "리히타르젠", "라헬 필드"], "dirs": {"north": "아인브로크 필드", "south": "라헬 필드"}, "monsters": [44], "safe": false},
   "생체연구소 1층": {"level": "85~95", "type": "던전", "emoji": "🧬", "desc": "버려진 실험체들이 떠도는 지하.", "connected": ["리히타르젠", "생체연구소 2층"], "monsters": [220, 221, 222, 223, 391, 392, 393], "safe": false},

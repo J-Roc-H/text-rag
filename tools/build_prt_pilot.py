@@ -268,6 +268,10 @@ def num(v):
         return None
 
 
+# 같은 원작 몬스터가 게임에 둘 이상일 때 원작 맵에 놓을 쪽
+SPAWN_PREFER = {"1047": "480", "1072": "488", "1074": "437", "1096": "462", "1099": "467", "1158": "482", "1166": "483", "1167": "481", "1194": "418", "1200": "512", "1204": "421", "1205": "420", "1208": "404", "1261": "403", "1264": "77", "1278": "489", "1280": "440", "1297": "419", "1315": "504", "1388": "490", "1493": "487", "1494": "520", "1509": "515", "1616": "485", "1617": "464", "1618": "431", "1622": "422", "1635": "329", "1636": "333", "1637": "332", "1638": "331", "1657": "526", "1658": "326", "1681": "525", "1700": "527", "1701": "528", "1705": "321", "1714": "299", "1773": "425", "1775": "247", "1780": "417"}
+
+
 def monster_index(vault_db):
     monsters = json.load(open(os.path.join(DATA, "db-monsters.json"), encoding="utf-8-sig"))
     by_fp = {}
@@ -300,6 +304,14 @@ def monster_index(vault_db):
                 ids = name_to_id.get(r["게임한글명"], set())
                 if len(ids) == 1:
                     ro_to_tr[r["CSV_ID"]] = next(iter(ids))
+    # 원작 짝은 기준 자료(monster-drops.json의 pairs)가 우선이다. 한 원작에 게임 몬스터가 여럿이면 SPAWN_PREFER로 고른다.
+    pairs = json.load(open(os.path.join(BASE, "source", "reference", "rathena-pre-re", "monster-drops.json"), encoding="utf-8"))["pairs"]
+    by_ro = {}
+    for gid, p in pairs.items():
+        by_ro.setdefault(str(p[0]), []).append(gid)
+    for ro, gids in by_ro.items():
+        if len(gids) == 1 or ro in SPAWN_PREFER:
+            ro_to_tr[ro] = SPAWN_PREFER.get(ro, gids[0])
     return ro_to_tr, monsters
 
 
