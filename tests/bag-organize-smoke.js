@@ -76,7 +76,7 @@ function makeEnv(opts) {
 {
   const e = makeEnv(); const p = e.G.player;
   assert.strictEqual(e.svcBagPolicyOf(p, '젤로피'), 'sell', '흔한 잡템(드롭 70%)은 판매');
-  assert.strictEqual(e.svcBagPolicyOf(p, '피에로의 코'), 'store', '희귀 잡템(최대 드롭 0.04%)은 창고');
+  assert.strictEqual(e.svcBagPolicyOf(p, '암녹색 염료'), 'store', '희귀 잡템(최대 드롭 0.01%)은 창고');
   assert.strictEqual(e.svcBagPolicyOf(p, '오리데오콘'), 'store', '재료는 창고');
   assert.strictEqual(e.svcBagPolicyOf(p, '포링 카드'), 'store', '카드는 창고');
   assert.strictEqual(e.svcBagPolicyOf(p, '빨간포션'), 'keep', '소모품은 유지(자동 포션이 가방에서 쓴다)');
@@ -225,7 +225,7 @@ function makeEnv(opts) {
 // ══════════════════════════════════════════════
 {
   const e = makeEnv(); const p = e.G.player;
-  p.inventory = { '젤로피': 5, '끈적한 점액': 3, '피에로의 코': 1, '빨간포션': 4 };
+  p.inventory = { '젤로피': 5, '끈적한 점액': 3, '암녹색 염료': 1, '빨간포션': 4 };
   p.sellLocked['끈적한 점액'] = true;
   e.shopSelectByPolicy();
   assert.deepStrictEqual(Object.keys(e.shopState.sel).sort(), ['젤로피'], '판매 방침 + 보호 아님만 선택');
