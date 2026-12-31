@@ -31,8 +31,6 @@ ITEMS = {
               "sell": 250, "weight": 1},
     "히나레": {"_aegis": "Hinalle", "emoji": "🍃", "desc": "약효가 있다고 알려진 풀, 히나레.", "sell": 250, "weight": 1},
     "알로에": {"_aegis": "Aloe", "emoji": "🪴", "desc": "두툼한 잎에 진액이 가득한 알로에.", "sell": 250, "weight": 1},
-    "센티멘탈 플라워": {"_aegis": "Centimental_Flower", "emoji": "💐", "desc": "보고 있으면 괜히 마음이 아련해지는 꽃.",
-              "sell": 10, "weight": 1, "weightSrc": "stub"},  # xlsx에 행 없음 -> 값은 임시 그대로
     "카르보데일니롤": {"_aegis": "Karvodailnirol", "emoji": "⚗️", "desc": "버섯에서 드물게 얻는 약품 원료. 연금술 재료로 귀하게 쓰인다.",
               "sell": 200, "weight": 3},
     "데트리민덱스타": {"_aegis": "Detrimindexta", "emoji": "⚗️", "desc": "버섯에서 드물게 얻는 약품 원료. 연금술 재료로 귀하게 쓰인다.",

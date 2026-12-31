@@ -145,7 +145,7 @@ def build_en2kr(mons, items, info, drops):
     # 관측이 없어 짝짓지 못한 것 중 게임 아이템 이름이 원작 이름을 그대로 옮긴 것이 분명한 경우만 손으로 둔다
     for en, kr in {"Acorn": "도토리", "Tsurugi_": "츠루기", "Hood_": "후드", "Guisarme_": "귀삼", "Chrysalis": "번데기",
                     "Live_Coal": "불씨", "Inverse_Scale": "인버스스케일", "Stone_Buckler": "스톤버클러",
-                    "Angelic_Chain": "엔젤릭 체인", "Divine_Cross": "디바인크로스", "Odin's_Blessing": "오딘의축복"}.items():
+                    "Centimental_Flower": "꽃잎", "Centimental_Leaf": "풀잎", "Angelic_Chain": "천사의머리띠", "Divine_Cross": "디바인크로스", "Odin's_Blessing": "오딘의축복"}.items():
         if kr in items:
             en2kr.setdefault(en, kr)
     return en2kr

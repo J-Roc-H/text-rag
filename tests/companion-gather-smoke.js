@@ -128,7 +128,7 @@ for (const mid of Object.keys(GATHER.maps)) assert(pilot.maps[mid], `${mid}는 �
   for (const s of Object.values(GATHER.sources)) assert.deepStrictEqual(s.missing, [], `${s.name} 빠진 결과`);
   assert(GATHER.sources['1084'].drops['데트리민덱스타'] === 0.5, '검은 버섯 -> 데트리민덱스타 0.5%');
   assert(GATHER.sources['1085'].drops['카르보데일니롤'] === 0.5, '빨간 버섯 -> 카르보데일니롤 0.5%');
-  for (const k of ['데트리민덱스타', '카르보데일니롤', '쓴 약초', '환상의 꽃', '노래하는 식물', '히나레', '알로에', '센티멘탈 플라워', '뾰족한 비늘']) {
+  for (const k of ['데트리민덱스타', '카르보데일니롤', '쓴 약초', '환상의 꽃', '노래하는 식물', '히나레', '알로에', '꽃잎', '뾰족한 비늘']) {
     assert(!ITEMS[k]._stub, `${k}가 아직 빈 칸`);
   }
   const { ctx, p } = env();

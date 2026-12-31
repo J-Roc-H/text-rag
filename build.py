@@ -445,6 +445,7 @@ CARD_NAME_EXCEPTIONS = {
     "카호": "카하오 카드",  # 원작 1072 Kaho_Card
     "스터랙틱 고렘": "스터락타이트 고렘 카드",  # 원작 1278 Stalactic_Golem_Card
     "아크 엔젤링": "아크앙겔링 카드",  # 원작 1388 Archangeling_Card
+    "래글러": "레글러 카드",  # 원작 1254 Raggler_Card
     "이그니젬 세니아(검사)": "세이렌 윈저 카드",  # 원작 1634 Seyren_Card
 }
 # 원작에서 여러 형태가 한 카드를 같이 드롭: 괄호 뗀 이름의 카드 (tools/add_pilot_monsters.py SHARED_CARDS와 같음)
