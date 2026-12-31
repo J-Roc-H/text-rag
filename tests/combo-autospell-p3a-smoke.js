@@ -33,7 +33,7 @@ function comboLedger(s, id) {
   assert.deepStrictEqual(LB.effects, [{ type: 'event', key: 'autoSpell', subKey: null, value: { skill: '라이트닝 볼트', lv: 5, rate: 0.02 }, reason: LB.effects[0].reason }]);
   assert.deepStrictEqual(FD.effects[0].value, { skill: '프로스트 다이버', lv: 3, rate: 0.25 });
   const m = combosData.meta.statusCounts;
-  assert.deepStrictEqual([m.verified, m.unsupported, m['source-needed'], m['runtime-blocked']], [125, 2, 21, 8]); // 세트 재료 연결 32개(2026-12-31)
+  assert.deepStrictEqual([m.verified, m.unsupported, m['source-needed'], m['runtime-blocked']], [122, 2, 21, 11]); // 재료 이름을 합쳐 같은 세트 3쌍이 하나로(2026-12-31)
   ['rathena-pre-0020-01'].forEach(id => {
     assert.notStrictEqual(byId[id].status, 'verified', id + ' 승격 금지');
   });

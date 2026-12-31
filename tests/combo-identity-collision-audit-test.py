@@ -36,9 +36,9 @@ def main():
     identity_map = cc.load_json(cc.IDENTITY_MAP_JSON)
     identity_verified = cc.load_identity_verified_map(identity_map)
     collisions = cc.compute_identity_collisions(identity_verified)
-    check('A: identity collision textragKey 6개 전수 발견', len(collisions) == 6)
-    expected_keys = {'롱혼', '매직코트', '닌자슈츠', '아머', '서바이버로드', '런닝셔츠'}
-    check('A: 발견된 충돌 키가 정확히 예상 6종과 일치', set(collisions.keys()) == expected_keys)
+    check('A: identity collision textragKey 8개 전수 발견', len(collisions) == 8)
+    expected_keys = {'롱혼', '매직코트', '닌자슈츠', '아머', '서바이버로드', '런닝셔츠', '삼각팬티', '라이더휘장'}
+    check('A: 발견된 충돌 키가 정확히 예상 8종과 일치', set(collisions.keys()) == expected_keys)
     for key, aegis_set in collisions.items():
         judgment = cc.IDENTITY_COLLISION_JUDGMENTS.get(key)
         check(f'A: {key} 충돌이 IDENTITY_COLLISION_JUDGMENTS에 등재됨', judgment is not None)
@@ -64,13 +64,13 @@ def main():
         cc.IDENTITY_COLLISION_JUDGMENTS = original
     # 원상복구 후에는 다시 통과해야 한다(테스트 격리 확인).
     collisions_after_restore = cc.audit_identity_collision_coverage(identity_verified)
-    check('B: 표 복구 후에는 다시 정상 통과', len(collisions_after_restore) == 6)
+    check('B: 표 복구 후에는 다시 정상 통과', len(collisions_after_restore) == 8)
 
     # ══════════════════════════════════════════════
     # C — 실제 db-combos.json에 반영된 canonical/duplicate 역할과 status가 정확함.
-    # entry 9/13/34/35는 단순 pair, entry 36은 내부적으로 두 개의 독립 pair로 분리돼야
-    # 한다(G_Strings/G_Strings_는 collision이 아니라 서로 다른 textragKey이므로 4-way
-    # 그룹으로 뭉쳐지면 안 됨).
+    # entry 9/13/34/35는 단순 pair, entry 36은 네 판본이 한 묶음이어야
+    # 한다 -> 2026-12-31 G_Strings/G_Strings_도 같은 삼각팬티로 합쳐 4-way
+    # 그룹이 맞다.
     # ══════════════════════════════════════════════
     pairs = [
         ('rathena-pre-0009-01', 'rathena-pre-0009-02', '매직코트'),
@@ -78,7 +78,10 @@ def main():
         ('rathena-pre-0034-01', 'rathena-pre-0034-02', '아머'),
         ('rathena-pre-0035-01', 'rathena-pre-0035-02', '닌자슈츠'),
         ('rathena-pre-0036-01', 'rathena-pre-0036-02', '런닝셔츠'),
-        ('rathena-pre-0036-03', 'rathena-pre-0036-04', '런닝셔츠'),
+        ('rathena-pre-0036-01', 'rathena-pre-0036-03', '삼각팬티'),
+        ('rathena-pre-0036-01', 'rathena-pre-0036-04', '삼각팬티'),
+        ('rathena-pre-0057-01', 'rathena-pre-0057-02', '라이더휘장'),
+        ('rathena-pre-0057-04', 'rathena-pre-0057-05', '라이더휘장'),
     ]
     for canonical_id, duplicate_id, key in pairs:
         canonical, duplicate = by_id[canonical_id], by_id[duplicate_id]
@@ -92,13 +95,10 @@ def main():
               any('identity collision' in r for r in duplicate['statusReasons']))
         check(f'C: collisionTextragKeys에 {key} 포함', key in canonical['identityCollision']['collisionTextragKeys'])
 
-    # entry 36이 4-way로 뭉쳐지지 않고 2개의 독립 pair로 남아 있는지(서로 다른 canonicalId).
-    check('C: 0036-01/02와 0036-03/04는 서로 다른 canonicalId(4-way 그룹 아님)',
-          by_id['rathena-pre-0036-01']['identityCollision']['canonicalId'] !=
-          by_id['rathena-pre-0036-03']['identityCollision']['canonicalId'])
-    check('C: 0036-01의 memberIds는 [01,02]뿐(03/04 포함 안 됨)',
+    # Pantie가 삼각팬티로 합쳐져(2026-12-31) entry 36의 네 판본은 재료가 모두 같다 -> 한 묶음, 하나만 작동.
+    check('C: 0036의 memberIds는 01~04 넷',
           set(by_id['rathena-pre-0036-01']['identityCollision']['memberIds']) ==
-          {'rathena-pre-0036-01', 'rathena-pre-0036-02'})
+          {f'rathena-pre-0036-0{i}' for i in range(1, 5)})
 
     # entry 2(롱혼)도 효과가 작동하게 되면서 다른 쌍과 같이 하나만 남는다(2026-12-31).
     c2a, c2b = by_id['rathena-pre-0002-01'], by_id['rathena-pre-0002-02']
@@ -120,14 +120,14 @@ def main():
     for c in real_combos['combos']:
         counts[c['status']] = counts.get(c['status'], 0) + 1
     check('D: 전체 variant 수 156(불변)', sum(counts.values()) == 156)
-    check('D: verified 125건(43 + 세트 60개 원작 대조 50건 + 재료 연결 32건, 2026-12-31)', counts.get('verified') == 125)
-    check('D: runtime-blocked 8건(identity collision duplicate 7건 + 게임에 없는 서바이버로드 판본 1건)', counts.get('runtime-blocked') == 8)
+    check('D: verified 122건(125 - 같은 재료로 합쳐진 3쌍, 2026-12-31)', counts.get('verified') == 122)
+    check('D: runtime-blocked 11건(identity collision duplicate 10건 + 게임에 없는 서바이버로드 판본 1건)', counts.get('runtime-blocked') == 11)
     check('D: unsupported 2건(이동 속도 · 호박 파이 드롭)', counts.get('unsupported') == 2)
     check('D: source-needed 21건(재료 이름 연결로 32건 해소)', counts.get('source-needed') == 21)
     check('D: meta.statusCounts가 재계산 값과 일치', real_combos['meta']['statusCounts'] == counts)
-    check('D: meta.identityCollisionKeys가 6종 전부 포함', set(real_combos['meta']['identityCollisionKeys']) == expected_keys)
-    check('D: meta.identityCollisionGroupCount == 8(case 2 pair 7건: 9/13/34/35/36×2/2 + case 3 cross-entry pair 1건: 12+14)',
-          real_combos['meta']['identityCollisionGroupCount'] == 8)
+    check('D: meta.identityCollisionKeys가 8종 전부 포함', set(real_combos['meta']['identityCollisionKeys']) == expected_keys)
+    check('D: meta.identityCollisionGroupCount == 9(case 2 묶음 8건: 9/13/34/35/36/57×2/2 + case 3 cross-entry pair 1건: 12+14)',
+          real_combos['meta']['identityCollisionGroupCount'] == 9)
 
     # ══════════════════════════════════════════════
     # E(보완지시) — cross-entry collision: 0012-01(entry 12, Survival_Rod_)과 0014-01

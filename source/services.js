@@ -784,8 +784,8 @@ function svcCraftMaterials(name,lv,product){
 function svcCraftOutputNames(name,lv,pharmacyProduct){
   if(name==='화살 제조') return ['화살'];
   if(name==='단검 제작') return [['나이프','카타르','쇼텔'][lv-1]||'나이프'];
-  if(name==='검 제작') return [['소드','롱소드','투핸드소드'][lv-1]||'소드'];
-  if(name==='양손검 제작') return ['투핸드소드'];
+  if(name==='검 제작') return [['소드','롱소드','카타나'][lv-1]||'소드'];
+  if(name==='양손검 제작') return ['카타나'];
   if(name==='도끼 제작') return ['도끼'];
   if(name==='너클 제작') return ['브라스 너클'];
   if(name==='메이스 제작') return ['클럽'];

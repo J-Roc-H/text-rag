@@ -55,11 +55,6 @@
    "aegis": "Lance_C",
    "script": "bonus2 bAddSize,Size_All,50;"
   },
-  "롯드": {
-   "id": 1601,
-   "aegis": "Rod",
-   "script": "bonus bMatkRate,15;"
-  },
   "롱혼": {
    "id": 1420,
    "aegis": "Long_Horn",
@@ -205,11 +200,6 @@
    "aegis": "Tooth_Blade",
    "script": "if (getrefine()>=9) { bonus3 bAutoSpell,\"NPC_SLOWCAST\",2,70; } else bonus3 bAutoSpell,\"NPC_SLOWCAST\",1,50;"
   },
-  "투핸드액스": {
-   "id": 1388,
-   "aegis": "Two_Handed_Axe_C",
-   "script": "bonus2 bAddSize,Size_All,40;"
-  },
   "포이즌나이프": {
    "id": 1239,
    "aegis": "Poison_Knife",
@@ -309,11 +299,6 @@
    "id": 2614,
    "aegis": "An_Eye_Of_Dullahan",
    "script": "bonus2 bResEff,Eff_Poison,10000; bonus2 bSubRace,RC_Undead,4; bonus2 bSubRace,RC_Demon,4;"
-  },
-  "드래곤 슬레이어": {
-   "id": 1166,
-   "aegis": "Dragon_Slayer",
-   "script": "bonus bIgnoreDefRace,RC_Dragon; bonus2 bAddRace,RC_Dragon,15;"
   },
   "드래곤의숨결": {
    "id": 2527,
@@ -695,45 +680,10 @@
    "aegis": "Asura_",
    "script": "bonus bMatkRate,10;"
   },
-  "Ribbon": {
-   "id": 2209,
-   "aegis": "Ribbon_",
-   "script": "bonus bMdef,3;"
-  },
-  "Memory Book": {
-   "id": 2109,
-   "aegis": "Memorize_Book",
-   "script": "bonus bInt,1; bonus bMdef,2;"
-  },
-  "Fortune Sword": {
-   "id": 1223,
-   "aegis": "Forturn_Sword",
-   "script": "bonus bLuk,5; bonus bFlee2,20;"
-  },
-  "Rogue's Treasure": {
-   "id": 2620,
-   "aegis": "Ring_Of_Rogue",
-   "script": "if (readparam(bStr)>=90) { bonus bHit,10; bonus bFlee,10; } if (readparam(bAgi)>=90) { bonus bBaseAtk,10; bonus bCritical,10; }"
-  },
   "Cowardice Blade": {
    "id": 13004,
    "aegis": "Coward_",
    "script": "bonus bDef,5;"
-  },
-  "Cursed Hand": {
-   "id": 2728,
-   "aegis": "Cursed_Hand",
-   "script": "bonus3 bAutoSpell,\"NPC_CRITICALWOUND\",1,30; bonus bHit,10; bonus bHPrecovRate,20;"
-  },
-  "Rider Insignia": {
-   "id": 2530,
-   "aegis": "Rider_Insignia_",
-   "script": "bonus bAgi,2;"
-  },
-  "Hardcover Book": {
-   "id": 1561,
-   "aegis": "Hardback",
-   "script": "bonus bStr,3; bonus bDex,2;"
   },
   "Brocca": {
    "id": 1415,
@@ -745,16 +695,6 @@
    "aegis": "Dragon_Wing",
    "script": "bonus3 bAddMonsterDropItem,1765,RC_Dragon,300; bonus bIgnoreDefRace,RC_Dragon;"
   },
-  "Sage's Diary": {
-   "id": 1560,
-   "aegis": "Diary_Of_Great_Sage",
-   "script": "bonus bMatkRate,15; if (readparam(bStr)>=50) bonus bAspdRate,5; if (readparam(bInt)>=70) bonus bMatkRate,5;"
-  },
-  "Halo": {
-   "id": 2282,
-   "aegis": "Spirit_Chain",
-   "script": "bonus2 bSubEle,Ele_Holy,15;"
-  },
   "Icicle Whip": {
    "id": 1966,
    "aegis": "Whip_Of_Ice_Piece",
@@ -765,25 +705,10 @@
    "aegis": "Release_Of_Wish",
    "script": "bonus bMatkRate,15; bonus bInt,3; bonus bHealPower,5; autobonus \"{ bonus2 bSPRegenRate,100,2000; bonus2 bHPRegenRate,50,2000; }\",10,10000,BF_MAGIC,\"{ specialeffect2 EF_HEAL; }\";"
   },
-  "네이건": {
-   "id": 1130,
-   "aegis": "Nagan",
-   "script": "skill \"TF_DOUBLE\",5; bonus2 bAddRace,RC_DemiHuman,5; bonus2 bAddRace,RC_Player_Human,5;"
-  },
   "드래곤슬레이어": {
    "id": 1166,
    "aegis": "Dragon_Slayer",
    "script": "bonus bIgnoreDefRace,RC_Dragon; bonus2 bAddRace,RC_Dragon,15;"
-  },
-  "롱기누스의창": {
-   "id": 1469,
-   "aegis": "Longinus's_Spear",
-   "script": "bonus bAtkEle,Ele_Dark; bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Player_Human,10; bonus2 bAddRace,RC_Angel,10;"
-  },
-  "브류나크": {
-   "id": 1470,
-   "aegis": "Brionac",
-   "script": "bonus bAtkEle,Ele_Holy; skill \"AL_HEAL\",5; bonus3 bAutoSpell,\"MG_SOULSTRIKE\",3,100; bonus2 bAddClass,Class_Boss,5;"
   },
   "그랜드크로스": {
    "id": 1528,
@@ -804,11 +729,6 @@
    "id": 1242,
    "aegis": "Counter_Dagger",
    "script": "bonus bCritical,90;"
-  },
-  "브로드소드": {
-   "id": 1162,
-   "aegis": "Broad_Sword_",
-   "script": "bonus bDef,5; bonus bUnbreakableWeapon;"
   },
   "헌팅스피어": {
    "id": 1422,
@@ -958,11 +878,6 @@
    "aegis": "Golden_Mace",
    "script": "bonus2 bAddRace,RC_Undead,10; bonus bUnbreakableWeapon;"
   },
-  "그랜드 크로스": {
-   "id": 1528,
-   "aegis": "Grand_Cross",
-   "script": "bonus bAtkEle,Ele_Holy; skill \"PR_TURNUNDEAD\",3; bonus3 bAutoSpell,\"PR_TURNUNDEAD\",3,100; bonus2 bSPDrainValueRace,RC_Undead,1; bonus2 bSPGainRace,RC_Undead,3;"
-  },
   "카이저 너클": {
    "id": 1813,
    "aegis": "Kaiser_Knuckle",
@@ -997,11 +912,6 @@
    "id": 1551,
    "aegis": "Bible",
    "script": "bonus bInt,2;"
-  },
-  "물의 책": {
-   "id": 1553,
-   "aegis": "Book_Of_Billows",
-   "script": "bonus bAtkEle,Ele_Water;"
   },
   "현자의 일기": {
    "id": 1560,
@@ -3289,11 +3199,6 @@
    "aegis": "Spinx_Helm_",
    "script": "bonus bStr,2;"
   },
-  "수녀모자": {
-   "id": 5093,
-   "aegis": "Blue_Coif_",
-   "script": "bonus bMaxSP,100;"
-  },
   "지르타스가면": {
    "id": 5121,
    "aegis": "Zherlthsh_Mask",
@@ -3343,16 +3248,6 @@
    "id": 5564,
    "aegis": "Crown_Of_Deceit",
    "script": "bonus bInt,4; bonus bCastRate,-10;"
-  },
-  "실크로브": {
-   "id": 2322,
-   "aegis": "Silk_Robe_",
-   "script": "bonus bMdef,10;"
-  },
-  "세인트로브": {
-   "id": 2326,
-   "aegis": "Saint_Robe_",
-   "script": "bonus bMdef,5;"
   },
   "씨프클로스": {
    "id": 2336,
@@ -4666,11 +4561,6 @@
    "aegis": "Librarian_Glove",
    "script": "bonus bMaxSP,20;"
   },
-  "모로크_현신1": {
-   "id": 2728,
-   "aegis": "Cursed_Hand",
-   "script": "bonus3 bAutoSpell,\"NPC_CRITICALWOUND\",1,30; bonus bHit,10; bonus bHPrecovRate,20;"
-  },
   "모로크_인장": {
    "id": 2730,
    "aegis": "Morroc_Seal",
@@ -5046,30 +4936,15 @@
    "aegis": "Katar_Of_Thornbush",
    "script": "bonus bAtkEle,Ele_Earth; bonus2 bAddEff,Eff_Blind,500;"
   },
-  "젬드크라운": {
-   "id": 5002,
-   "aegis": "Gemmed_Crown",
-   "script": "bonus bInt,2; bonus bLuk,1; bonus bMdef,3;"
-  },
   "아이스픽": {
    "id": 1230,
    "aegis": "House_Auger",
    "script": "bonus bDefRatioAtkClass,Class_All;"
   },
-  "갈매기 낫": {
-   "id": 1466,
-   "aegis": "Crescent_Scythe",
-   "script": "bonus bCritical,30; bonus bHit,10;"
-  },
   "브리오나크": {
    "id": 1470,
    "aegis": "Brionac",
    "script": "bonus bAtkEle,Ele_Holy; skill \"AL_HEAL\",5; bonus3 bAutoSpell,\"MG_SOULSTRIKE\",3,100; bonus2 bAddClass,Class_Boss,5;"
-  },
-  "바람잡이": {
-   "id": 1307,
-   "aegis": "Windhawk",
-   "script": "bonus bAtkEle,Ele_Wind; bonus bAspdRate,5;"
   },
   "블러디 액스": {
    "id": 1363,
@@ -5080,11 +4955,6 @@
    "id": 1369,
    "aegis": "Guillotine",
    "script": "bonus2 bComaRace,RC_DemiHuman,30; bonus2 bComaRace,RC_Player_Human,30; bonus2 bSPDrainValueRace,RC_DemiHuman,2; bonus2 bSPDrainValueRace,RC_Player_Human,2; bonus2 bSPGainRace,RC_DemiHuman,20; bonus2 bSPGainRace,RC_Player_Human,20;"
-  },
-  "허리케인즈 퓨리": {
-   "id": 1377,
-   "aegis": "Hurricane_Fury",
-   "script": "bonus2 bSubSize,Size_Medium,10+getrefine(); bonus bAspdRate,getrefine(); bonus3 bAutoSpell,\"NPC_PULSESTRIKE\",5,20;"
   },
   "클로": {
    "id": 1810,
@@ -5126,21 +4996,6 @@
    "aegis": "Destruction_Rod",
    "script": ".@r = getrefine(); bonus bMatkRate,25+(.@r/2); bonus bInt,3; bonus bAgi,10; bonus bUseSPrate,(.@r*2); bonus3 bAutoSpellWhenHit,\"WZ_JUPITEL\",5,(.@r*20); bonus2 bCastrate,\"HW_MAGICPOWER\",-50;"
   },
-  "불꽃의 책": {
-   "id": 1555,
-   "aegis": "Book_Of_Blazing_Sun",
-   "script": "bonus bAtkEle,Ele_Fire;"
-  },
-  "어둠의 묵시록": {
-   "id": 1557,
-   "aegis": "Book_Of_The_Apocalypse",
-   "script": "bonus bAtkEle,Ele_Dark; bonus2 bAddEle,Ele_Holy,5; bonus2 bAddEle,Ele_Water,7; bonus2 bAddEle,Ele_Earth,7; bonus2 bAddEle,Ele_Fire,7; bonus2 bAddEle,Ele_Wind,7;"
-  },
-  "소녀의 일기": {
-   "id": 1558,
-   "aegis": "Girl's_Diary",
-   "script": "bonus2 bAddDamageClass,1188,150;"
-  },
   "하드커버 북": {
    "id": 1561,
    "aegis": "Hardback",
@@ -5151,16 +5006,6 @@
    "aegis": "Death_Note",
    "script": "bonus bMatkRate,15; bonus bStr,3; bonus bInt,3; bonus bLuk,-20; bonus2 bComaRace,RC_DemiHuman,10; bonus2 bComaRace,RC_Player_Human,10; bonus bAspdRate,getrefine(); if (BaseJob == Job_Sage) bonus3 bAutoSpell,\"NPC_HELLJUDGEMENT\",5,20;"
   },
-  "아르발레스트": {
-   "id": 1713,
-   "aegis": "Arbalest",
-   "script": "bonus bDex,2;"
-  },
-  "루드라 보우": {
-   "id": 1720,
-   "aegis": "Bow_Of_Rudra",
-   "script": "bonus bAtkEle,Ele_Holy; bonus bInt,5; skill \"AL_CURE\",1; skill \"AL_HEAL\",1; bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Confusion,5000; bonus2 bResEff,Eff_Blind,5000;"
-  },
   "전문 쥬르": {
    "id": 1264,
    "aegis": "Various_Jur",
@@ -5170,11 +5015,6 @@
    "id": 1256,
    "aegis": "Katar_Of_Cold_Icicle",
    "script": "bonus bAtkEle,Ele_Water; bonus2 bAddEff,Eff_Freeze,500;"
-  },
-  "불꽃의 카타르": {
-   "id": 1258,
-   "aegis": "Katar_Of_Raging_Blaze",
-   "script": "bonus bAtkEle,Ele_Fire; bonus2 bAddEff,Eff_Silence,500;"
   },
   "익스필트레이터": {
    "id": 1261,
@@ -5191,25 +5031,10 @@
    "aegis": "Oriental_Lute",
    "script": "bonus2 bSkillAtk,\"CG_ARROWVULCAN\",10; bonus2 bSkillAtk,\"BA_MUSICALSTRIKE\",10;"
   },
-  "네펜테스의 하프": {
-   "id": 1926,
-   "aegis": "Harp_Of_Nepenthes",
-   "script": "bonus bInt,2; if (getrefine()>9 ) { bonus3 bAddEffOnSkill,\"BA_MUSICALSTRIKE\",Eff_Stun,2000; } else { bonus3 bAddEffOnSkill,\"BA_MUSICALSTRIKE\",Eff_Stun,1000; }"
-  },
   "꼬리 채찍": {
    "id": 1959,
    "aegis": "Tail_",
    "script": "bonus bLuk,3;"
-  },
-  "켐메티 채찍": {
-   "id": 1964,
-   "aegis": "Chemeti",
-   "script": "bonus bCritical,5; bonus bFlee,10; bonus bFlee2,2;"
-  },
-  "라리앗 채찍": {
-   "id": 1962,
-   "aegis": "Lariat",
-   "script": "bonus bDex,5; bonus bAgi,1;"
   },
   "블레이드 채찍": {
    "id": 1969,
@@ -5230,6 +5055,21 @@
    "id": 5093,
    "aegis": "Blue_Coif_",
    "script": "bonus bMaxSP,100;"
+  },
+  "저주받은 손": {
+   "id": 2728,
+   "aegis": "Cursed_Hand",
+   "script": "bonus3 bAutoSpell,\"NPC_CRITICALWOUND\",1,30; bonus bHit,10; bonus bHPrecovRate,20;"
+  },
+  "포츈 소드": {
+   "id": 1223,
+   "aegis": "Forturn_Sword",
+   "script": "bonus bLuk,5; bonus bFlee2,20;"
+  },
+  "투핸드액스_C": {
+   "id": 1388,
+   "aegis": "Two_Handed_Axe_C",
+   "script": "bonus2 bAddSize,Size_All,40;"
   }
  }
 }

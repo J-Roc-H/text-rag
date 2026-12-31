@@ -25,20 +25,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Ribbon": {
-    "type": "투구_상단",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. MDEF +3",
-    "mdef": 3,
-    "_krPending": true,
-    "_aegis": "Ribbon_",
-    "buy": 800,
-    "sell": 400,
-    "weight": 10,
-    "weightSrc": "official",
-    "def": 1,
-    "slots": 1
-  },
   "질콘": {
     "type": "잡템",
     "emoji": "🔵",
@@ -126,19 +112,6 @@
     "weight": 2,
     "weightSrc": "official"
   },
-  "Angled Glasses": {
-    "type": "투구_중단",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Eagle_Eyes",
-    "buy": 20,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "official",
-    "def": 1,
-    "slots": 0
-  },
   "오크의 송곳니": {
     "type": "잡템",
     "emoji": "🦷",
@@ -159,32 +132,6 @@
     "sell": 340,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "Arrow of Wind": {
-    "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Arrow_Of_Wind",
-    "buy": 3,
-    "sell": 1,
-    "weight": 0.2,
-    "weightSrc": "official"
-  },
-  "Memory Book": {
-    "type": "방패",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. INT +1 / MDEF +2",
-    "int": 1,
-    "mdef": 2,
-    "_krPending": true,
-    "_aegis": "Memorize_Book",
-    "buy": 20,
-    "sell": 10,
-    "weight": 100,
-    "weightSrc": "official",
-    "def": 3,
-    "slots": 0
   },
   "Hard Feeler": {
     "type": "잡템",
@@ -405,56 +352,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Fortune Sword": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. LUK +5 / 완전회피 +20",
-    "luk": 5,
-    "perfectFlee": 20,
-    "_krPending": true,
-    "_aegis": "Forturn_Sword",
-    "buy": 20,
-    "sell": 10,
-    "weight": 50,
-    "weightSrc": "official",
-    "atk": 90,
-    "wType": "단검",
-    "weaponLv": 4,
-    "slots": 0
-  },
-  "Rogue's Treasure": {
-    "type": "Accessory",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. 순수 STR 90이상: 명중률 +10, 회피율 +10 / 순수 AGI 90이상: 크리티컬 +10, ATK +10",
-    "cond": [
-      {
-        "if": {
-          "baseMin": {
-            "str": 90
-          }
-        },
-        "hit": 10,
-        "flee": 10
-      },
-      {
-        "if": {
-          "baseMin": {
-            "agi": 90
-          }
-        },
-        "crit": 10,
-        "bonusAtk": 10
-      }
-    ],
-    "_krPending": true,
-    "_aegis": "Ring_Of_Rogue",
-    "buy": 10000,
-    "sell": 5000,
-    "weight": 10,
-    "weightSrc": "official",
-    "def": 0,
-    "slots": 0
-  },
   "Cowardice Blade": {
     "type": "무기",
     "emoji": "🗡️",
@@ -548,10 +445,10 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Cursed Hand": {
+  "저주받은 손": {
     "type": "Accessory",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. 명중률 +10 / HP 자연 회복력 +20% / 일반 공격 시 3% 확률로 치명적인 상처 Lv.1 자동 시전 ※ 아직 작동 안 함: 치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)",
+    "emoji": "✋",
+    "desc": "저주받은 손. 명중률 +10 / HP 자연 회복력 +20% / 일반 공격 시 3% 확률로 치명적인 상처 Lv.1 자동 시전 ※ 아직 작동 안 함: 치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)",
     "hitSpell": [
       {
         "skill": "치명적인 상처",
@@ -564,14 +461,14 @@
     "notWorking": [
       "치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)"
     ],
-    "_krPending": true,
     "_aegis": "Cursed_Hand",
     "buy": 20,
     "sell": 10,
     "weight": 5,
     "weightSrc": "official",
     "def": 0,
-    "slots": 1
+    "slots": 1,
+    "reqLv": 80
   },
   "Fragment of Agony": {
     "type": "잡템",
@@ -583,20 +480,6 @@
     "sell": 753,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "Rider Insignia": {
-    "type": "걸칠것",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. AGI +2",
-    "agi": 2,
-    "_krPending": true,
-    "_aegis": "Rider_Insignia_",
-    "buy": 20,
-    "sell": 10,
-    "weight": 50,
-    "weightSrc": "official",
-    "def": 4,
-    "slots": 1
   },
   "Fragment of Despair": {
     "type": "잡템",
@@ -642,28 +525,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Immaterial Arrow Quiver": {
-    "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Imma_Arrow_Container",
-    "buy": 2,
-    "sell": 1,
-    "weight": 25,
-    "weightSrc": "official"
-  },
-  "Oridecon Arrow Quiver": {
-    "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Ori_Arrow_Container",
-    "buy": 2,
-    "sell": 1,
-    "weight": 25,
-    "weightSrc": "official"
-  },
   "Research Chart": {
     "type": "잡템",
     "emoji": "❓",
@@ -674,23 +535,6 @@
     "sell": 420,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "Hardcover Book": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. STR +3 / DEX +2",
-    "str": 3,
-    "dex": 2,
-    "_krPending": true,
-    "_aegis": "Hardback",
-    "buy": 20,
-    "sell": 10,
-    "weight": 150,
-    "weightSrc": "official",
-    "atk": 140,
-    "wType": "단검",
-    "weaponLv": 4,
-    "slots": 1
   },
   "Will of Red Darkness": {
     "type": "잡템",
@@ -746,19 +590,6 @@
     "sell": 50000,
     "weight": 100,
     "weightSrc": "official"
-  },
-  "Greaves": {
-    "type": "신발",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Grave_",
-    "buy": 54000,
-    "sell": 27000,
-    "weight": 75,
-    "weightSrc": "official",
-    "def": 5,
-    "slots": 1
   },
   "Brocca": {
     "type": "무기",
@@ -826,95 +657,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Eagle Wing": {
-    "type": "걸칠것",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Wing_Of_Eagle",
-    "buy": 20000,
-    "sell": 10000,
-    "weight": 30,
-    "weightSrc": "official",
-    "def": 1,
-    "slots": 1
-  },
-  "Bloodied Shackle Ball": {
-    "type": "Accessory",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Bloody_Iron_Ball",
-    "buy": 50000,
-    "sell": 25000,
-    "weight": 400,
-    "weightSrc": "official",
-    "def": 0,
-    "slots": 0
-  },
-  "Sage's Diary": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. MATK +15% / 순수 STR 50이상: 공격속도 +5% / 순수 INT 70이상: MATK +5%",
-    "matkPct": 15,
-    "cond": [
-      {
-        "if": {
-          "baseMin": {
-            "str": 50
-          }
-        },
-        "aspdRatePct": 5
-      },
-      {
-        "if": {
-          "baseMin": {
-            "int": 70
-          }
-        },
-        "matkPct": 5
-      }
-    ],
-    "_krPending": true,
-    "_aegis": "Diary_Of_Great_Sage",
-    "buy": 20,
-    "sell": 10,
-    "weight": 110,
-    "weightSrc": "official",
-    "atk": 100,
-    "wType": "단검",
-    "weaponLv": 3,
-    "slots": 2
-  },
-  "Iron Cain": {
-    "type": "투구_하단",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Iron_Cane",
-    "buy": 20,
-    "sell": 10,
-    "weight": 30,
-    "weightSrc": "official",
-    "def": 1,
-    "slots": 0
-  },
-  "Halo": {
-    "type": "투구_상단",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정. 성속성 공격에 받는 피해 -15%",
-    "elemReduce": {
-      "성속성": 15
-    },
-    "_krPending": true,
-    "_aegis": "Spirit_Chain",
-    "buy": 20,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "official",
-    "def": 0,
-    "slots": 0
-  },
   "Frozen Rose": {
     "type": "잡템",
     "emoji": "❓",
@@ -936,19 +678,6 @@
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "Pantie": {
-    "type": "갑옷",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "G_Strings",
-    "buy": 1000,
-    "sell": 500,
-    "weight": 10,
-    "weightSrc": "official",
-    "def": 4,
-    "slots": 0
   },
   "Level 3 Cold Bolt": {
     "type": "소모품",
@@ -1007,17 +736,6 @@
     "buy": 1200,
     "sell": 600,
     "weight": 1,
-    "weightSrc": "official"
-  },
-  "Yggdrasil Berry": {
-    "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Yggdrasilberry",
-    "buy": 5000,
-    "sell": 2500,
-    "weight": 30,
     "weightSrc": "official"
   },
   "Claw of Monkey": {
@@ -1115,27 +833,16 @@
     "weight": 2,
     "weightSrc": "official"
   },
-  "Steel Arrow Quiver": {
-    "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
-    "_aegis": "Steel_Arrow_Container",
-    "buy": 2,
-    "sell": 1,
-    "weight": 25,
-    "weightSrc": "official"
-  },
   "모자": {
     "type": "투구_상단",
     "emoji": "🎩",
     "desc": "기본적인 천 모자.",
-    "sell": 10,
-    "slots": 0,
-    "weight": 10,
-    "weightSrc": "stub",
-    "_stub": true,
-    "def": 0
+    "sell": 500,
+    "slots": 1,
+    "weight": 20,
+    "weightSrc": "official",
+    "def": 2,
+    "buy": 1000
   },
   "부서진왕관": {
     "type": "잡템",
@@ -1170,45 +877,10 @@
     "weightSrc": "official",
     "_krPending": true
   },
-  "젬드크라운": {
-    "type": "투구_상단",
-    "emoji": "🎩",
-    "desc": "원작 데이터(rAthena pre-re). INT +2 / LUK +1 / MDEF +3",
-    "int": 2,
-    "luk": 1,
-    "mdef": 3,
-    "buy": 20,
-    "sell": 10,
-    "def": 4,
-    "slots": 0,
-    "weight": 60,
-    "weightSrc": "official",
-    "_krPending": true
-  },
-  "네이건": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 인간형 몬스터에게 주는 물리 피해 +5% / 더블 어택 Lv.5 사용 가능",
-    "grantSkill": {
-      "더블 어택": 5
-    },
-    "raceAtk": {
-      "인간형": 5
-    },
-    "buy": 20,
-    "sell": 10,
-    "atk": 120,
-    "wType": "한손검",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 50,
-    "weightSrc": "official",
-    "_krPending": true
-  },
   "드래곤슬레이어": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 드래곤형 몬스터의 방어력 무시 / 드래곤형 몬스터에게 주는 물리 피해 +15%",
+    "emoji": "⚔️",
+    "desc": "용을 처치하기 위해 제작된 검. 드래곤형 몬스터의 방어력 무시 / 드래곤형 몬스터에게 주는 물리 피해 +15%",
     "defIgnoreRace": [
       "드래곤"
     ],
@@ -1222,8 +894,7 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 130,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "문라이트소드": {
     "type": "무기",
@@ -1241,55 +912,10 @@
     "weightSrc": "official",
     "_krPending": true
   },
-  "롱기누스의창": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 무기 속성: 암속성 / 인간형·천사형 몬스터에게 주는 물리 피해 +10%",
-    "element": "암속성",
-    "raceAtk": {
-      "인간형": 10,
-      "천사": 10
-    },
-    "buy": 20,
-    "sell": 10,
-    "atk": 180,
-    "wType": "양손창",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 250,
-    "weightSrc": "official",
-    "_krPending": true
-  },
-  "브류나크": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 무기 속성: 성속성 / 보스형 몬스터에게 주는 피해 +5% / 일반 공격 시 10% 확률로 소울 스트라이크 Lv.3 자동 시전 / 힐 Lv.5 사용 가능",
-    "element": "성속성",
-    "grantSkill": {
-      "힐": 5
-    },
-    "hitSpell": [
-      {
-        "skill": "소울 스트라이크",
-        "lv": 3,
-        "rate": 0.1
-      }
-    ],
-    "bossAtk": 5,
-    "buy": 20,
-    "sell": 10,
-    "atk": 190,
-    "wType": "양손창",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 300,
-    "weightSrc": "official",
-    "_krPending": true
-  },
   "그랜드크로스": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 무기 속성: 성속성 / 언데드형 몬스터를 물리 공격할 때마다 SP +1 / 일반 공격 시 10% 확률로 턴 언데드 Lv.3 자동 시전 / 근접 물리로 언데드형 처치 시 SP +3 / 턴 언데드 Lv.3 사용 가능",
+    "emoji": "✨",
+    "desc": "빛의 속성을 가진 십자가 형태의 메이스. 무기 속성: 성속성 / 언데드형 몬스터를 물리 공격할 때마다 SP +1 / 일반 공격 시 10% 확률로 턴 언데드 Lv.3 자동 시전 / 근접 물리로 언데드형 처치 시 SP +3 / 턴 언데드 Lv.3 사용 가능",
     "element": "성속성",
     "grantSkill": {
       "턴 언데드": 3
@@ -1320,8 +946,7 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 150,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "디바인크로스": {
     "type": "무기",
@@ -1377,38 +1002,6 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 55,
-    "weightSrc": "official",
-    "_krPending": true
-  },
-  "그라디우스": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re).",
-    "buy": 43000,
-    "sell": 21500,
-    "atk": 105,
-    "wType": "단검",
-    "weaponLv": 3,
-    "slots": 3,
-    "weight": 70,
-    "weightSrc": "official",
-    "_krPending": true
-  },
-  "브로드소드": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). DEF +5 ※ 아직 작동 안 함: 무기 파괴 방지",
-    "bonusDef": 5,
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
-    "buy": 65000,
-    "sell": 32500,
-    "atk": 140,
-    "wType": "양손검",
-    "weaponLv": 3,
-    "slots": 2,
-    "weight": 200,
     "weightSrc": "official",
     "_krPending": true
   },
@@ -1533,8 +1126,8 @@
   },
   "루드라의활": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 무기 속성: 성속성 / INT +5 / 독·저주·암흑·침묵·혼란 내성 +50% / 큐어 Lv.1 사용 가능 / 힐 Lv.1 사용 가능",
+    "emoji": "🏹",
+    "desc": "폭풍의 신 루드라에게 봉헌된 활. 무기 속성: 성속성 / INT +5 / 독·저주·암흑·침묵·혼란 내성 +50% / 큐어 Lv.1 사용 가능 / 힐 Lv.1 사용 가능",
     "element": "성속성",
     "int": 5,
     "grantSkill": {
@@ -1555,8 +1148,7 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 120,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "오크아쳐의활": {
     "type": "무기",
@@ -1580,8 +1172,8 @@
   },
   "허리케인퓨리": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 중형에게 받는 피해 -(10+제련도)% / 제련도 1당 공격속도 +1% / 일반 공격 시 2% 확률로 펄스 스트라이크 Lv.5 자동 시전 ※ 아직 작동 안 함: 넉백",
+    "emoji": "🪓",
+    "desc": "강풍을 일으키는 전설의 두손도끼. 중형에게 받는 피해 -(10+제련도)% / 제련도 1당 공격속도 +1% / 일반 공격 시 2% 확률로 펄스 스트라이크 Lv.5 자동 시전 ※ 아직 작동 안 함: 넉백",
     "calc": {
       "sizeDmgReduce.중형": [
         "+",
@@ -1609,13 +1201,12 @@
     "weaponLv": 4,
     "slots": 1,
     "weight": 350,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "윈드호크": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 무기 속성: 풍속성 / 공격속도 +5%",
+    "emoji": "🪓",
+    "desc": "공격속도가 향상된 경량형 한손도끼. 무기 속성: 풍속성 / 공격속도 +5%",
     "element": "풍속성",
     "aspdRatePct": 5,
     "buy": 18000,
@@ -1625,8 +1216,7 @@
     "weaponLv": 2,
     "slots": 0,
     "weight": 150,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "베체르액스": {
     "type": "무기",
@@ -1798,24 +1388,10 @@
     "weightSrc": "official",
     "_krPending": true
   },
-  "바그낙": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re).",
-    "buy": 8000,
-    "sell": 4000,
-    "atk": 30,
-    "wType": "너클",
-    "weaponLv": 1,
-    "slots": 4,
-    "weight": 40,
-    "weightSrc": "official",
-    "_krPending": true
-  },
   "슈메티": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). 회피율 +10 / 완전회피 +2 / 크리티컬 +5",
+    "emoji": "🪢",
+    "desc": "회피력과 치명타가 상승하는 고급 채찍. 회피율 +10 / 완전회피 +2 / 크리티컬 +5",
     "crit": 5,
     "flee": 10,
     "perfectFlee": 2,
@@ -1826,13 +1402,12 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 70,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "라리어트": {
     "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re). AGI +1 / DEX +5",
+    "emoji": "🪢",
+    "desc": "AGI와 DEX가 상승하는 올가미 채찍.",
     "dex": 5,
     "agi": 1,
     "buy": 20,
@@ -1842,22 +1417,7 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 40,
-    "weightSrc": "official",
-    "_krPending": true
-  },
-  "깍궁": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "원작 데이터(rAthena pre-re).",
-    "buy": 42000,
-    "sell": 21000,
-    "atk": 100,
-    "wType": "활",
-    "weaponLv": 3,
-    "slots": 2,
-    "weight": 110,
-    "weightSrc": "official",
-    "_krPending": true
+    "weightSrc": "official"
   },
   "쿼드릴": {
     "type": "무기",
@@ -2170,7 +1730,7 @@
     "atk": 105,
     "wType": "단검",
     "weaponLv": 3,
-    "slots": 2,
+    "slots": 3,
     "weight": 70,
     "weightSrc": "official"
   },
@@ -2327,8 +1887,8 @@
     "wType": "한손검",
     "weaponLv": 4,
     "slots": 0,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 50,
+    "weightSrc": "official"
   },
   "엑스칼리버": {
     "type": "무기",
@@ -2428,8 +1988,8 @@
     "wType": "양손검",
     "weaponLv": 3,
     "slots": 2,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 220,
+    "weightSrc": "official"
   },
   "브로드 소드": {
     "type": "무기",
@@ -2445,8 +2005,8 @@
     "wType": "양손검",
     "weaponLv": 3,
     "slots": 2,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 200,
+    "weightSrc": "official"
   },
   "클레이모어": {
     "type": "무기",
@@ -2515,25 +2075,6 @@
     "slots": 0,
     "weight": 100,
     "weightSrc": "csv"
-  },
-  "드래곤 슬레이어": {
-    "type": "무기",
-    "emoji": "⚔️",
-    "desc": "용을 처치하기 위해 제작된 검. 드래곤형 몬스터의 방어력 무시 / 드래곤형 몬스터에게 주는 물리 피해 +15%",
-    "defIgnoreRace": [
-      "드래곤"
-    ],
-    "raceAtk": {
-      "드래곤": 15
-    },
-    "buy": 20,
-    "sell": 10,
-    "atk": 150,
-    "wType": "양손검",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 1,
-    "weightSrc": "stub"
   },
   "자블린": {
     "type": "무기",
@@ -2626,21 +2167,6 @@
     "weight": 250,
     "weightSrc": "official"
   },
-  "갈매기 낫": {
-    "type": "무기",
-    "emoji": "🔱",
-    "desc": "초승달 모양의 날을 가진 양손 낫창. 명중과 치명타가 증가한다.",
-    "buy": 20,
-    "sell": 10,
-    "atk": 180,
-    "wType": "창",
-    "weaponLv": 4,
-    "slots": 0,
-    "hit": 10,
-    "crit": 30,
-    "weight": 250,
-    "weightSrc": "official"
-  },
   "브리오나크": {
     "type": "무기",
     "emoji": "✨",
@@ -2660,7 +2186,7 @@
     "buy": 20,
     "sell": 10,
     "atk": 190,
-    "wType": "창",
+    "wType": "양손창",
     "weaponLv": 4,
     "slots": 0,
     "weight": 300,
@@ -2678,11 +2204,11 @@
     "buy": 20,
     "sell": 10,
     "atk": 180,
-    "wType": "창",
+    "wType": "양손창",
     "weaponLv": 4,
     "slots": 0,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 250,
+    "weightSrc": "official"
   },
   "도끼": {
     "type": "무기",
@@ -2695,34 +2221,6 @@
     "weaponLv": 1,
     "slots": 4,
     "weight": 80,
-    "weightSrc": "official"
-  },
-  "배틀 액스": {
-    "type": "무기",
-    "emoji": "🪓",
-    "desc": "전투용으로 설계된 두손도끼.",
-    "buy": 5400,
-    "sell": 2700,
-    "atk": 80,
-    "wType": "도끼",
-    "weaponLv": 1,
-    "slots": 4,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "바람잡이": {
-    "type": "무기",
-    "emoji": "🪓",
-    "desc": "공격속도가 향상된 경량형 한손도끼. 무기 속성: 풍속성 / 공격속도 +5%",
-    "element": "풍속성",
-    "aspdRatePct": 5,
-    "buy": 18000,
-    "sell": 9000,
-    "atk": 115,
-    "wType": "도끼",
-    "weaponLv": 2,
-    "slots": 0,
-    "weight": 150,
     "weightSrc": "official"
   },
   "해머": {
@@ -2757,8 +2255,8 @@
     "wType": "도끼",
     "weaponLv": 3,
     "slots": 2,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 250,
+    "weightSrc": "official"
   },
   "블러디 액스": {
     "type": "무기",
@@ -2823,39 +2321,6 @@
     "weaponLv": 4,
     "slots": 0,
     "weight": 300,
-    "weightSrc": "official"
-  },
-  "허리케인즈 퓨리": {
-    "type": "무기",
-    "emoji": "🪓",
-    "desc": "강풍을 일으키는 전설의 두손도끼. 중형에게 받는 피해 -(10+제련도)% / 제련도 1당 공격속도 +1% / 일반 공격 시 2% 확률로 펄스 스트라이크 Lv.5 자동 시전 ※ 아직 작동 안 함: 넉백",
-    "calc": {
-      "sizeDmgReduce.중형": [
-        "+",
-        10,
-        "refine"
-      ]
-    },
-    "refineStat": {
-      "aspdRatePct": 1
-    },
-    "hitSpell": [
-      {
-        "skill": "펄스 스트라이크",
-        "lv": 5,
-        "rate": 0.02
-      }
-    ],
-    "notWorking": [
-      "넉백"
-    ],
-    "buy": 20,
-    "sell": 10,
-    "atk": 332,
-    "wType": "도끼",
-    "weaponLv": 4,
-    "slots": 1,
-    "weight": 350,
     "weightSrc": "official"
   },
   "클럽": {
@@ -2980,42 +2445,6 @@
     "wType": "둔기",
     "weaponLv": 4,
     "slots": 1,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "그랜드 크로스": {
-    "type": "무기",
-    "emoji": "✨",
-    "desc": "빛의 속성을 가진 십자가 형태의 메이스. 무기 속성: 성속성 / 언데드형 몬스터를 물리 공격할 때마다 SP +1 / 일반 공격 시 10% 확률로 턴 언데드 Lv.3 자동 시전 / 근접 물리로 언데드형 처치 시 SP +3 / 턴 언데드 Lv.3 사용 가능",
-    "element": "성속성",
-    "grantSkill": {
-      "턴 언데드": 3
-    },
-    "hitSpell": [
-      {
-        "skill": "턴 언데드",
-        "lv": 3,
-        "rate": 0.1
-      }
-    ],
-    "hitSp": [
-      {
-        "race": "언데드",
-        "sp": 1
-      }
-    ],
-    "killGain": [
-      {
-        "race": "언데드",
-        "sp": 3
-      }
-    ],
-    "buy": 20,
-    "sell": 10,
-    "atk": 140,
-    "wType": "둔기",
-    "weaponLv": 4,
-    "slots": 0,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -3444,71 +2873,6 @@
     "weight": 80,
     "weightSrc": "csv"
   },
-  "물의 책": {
-    "type": "무기",
-    "emoji": "📖",
-    "desc": "물 속성의 고대 마법서. 무기 속성: 수속성",
-    "element": "수속성",
-    "buy": 35000,
-    "sell": 17500,
-    "atk": 90,
-    "wType": "책",
-    "weaponLv": 3,
-    "slots": 0,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "불꽃의 책": {
-    "type": "무기",
-    "emoji": "📖",
-    "desc": "화염 속성의 고대 마법서. 무기 속성: 화속성",
-    "element": "화속성",
-    "buy": 35000,
-    "sell": 17500,
-    "atk": 90,
-    "wType": "책",
-    "weaponLv": 3,
-    "slots": 0,
-    "weight": 75,
-    "weightSrc": "official"
-  },
-  "어둠의 묵시록": {
-    "type": "무기",
-    "emoji": "📖",
-    "desc": "어둠 속성의 금지된 마법서. 무기 속성: 암속성 / 성속성 몬스터에게 주는 물리 피해 +5% / 수속성·지속성·화속성·풍속성 몬스터에게 주는 물리 피해 +7%",
-    "element": "암속성",
-    "elemAtk": {
-      "성속성": 5,
-      "수속성": 7,
-      "지속성": 7,
-      "화속성": 7,
-      "풍속성": 7
-    },
-    "buy": 60000,
-    "sell": 30000,
-    "atk": 120,
-    "wType": "책",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 80,
-    "weightSrc": "official"
-  },
-  "소녀의 일기": {
-    "type": "무기",
-    "emoji": "📖",
-    "desc": "소녀의 비밀이 담긴 일기. 본건에게 주는 물리 피해 +150%",
-    "mobAtk": {
-      "본건": 150
-    },
-    "buy": 1500,
-    "sell": 750,
-    "atk": 60,
-    "wType": "책",
-    "weaponLv": 4,
-    "slots": 1,
-    "weight": 30,
-    "weightSrc": "official"
-  },
   "현자의 일기": {
     "type": "무기",
     "emoji": "📖",
@@ -3538,8 +2902,9 @@
     "wType": "책",
     "weaponLv": 3,
     "slots": 2,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 110,
+    "weightSrc": "official",
+    "_aegis": "Diary_Of_Great_Sage"
   },
   "하드커버 북": {
     "type": "무기",
@@ -3554,7 +2919,8 @@
     "str": 3,
     "dex": 2,
     "weight": 150,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "_aegis": "Hardback"
   },
   "죽음의 장부": {
     "type": "무기",
@@ -3650,20 +3016,6 @@
     "weight": 90,
     "weightSrc": "csv"
   },
-  "아르발레스트": {
-    "type": "무기",
-    "emoji": "🏹",
-    "desc": "강력한 석궁. DEX가 상승한다.",
-    "buy": 48000,
-    "sell": 24000,
-    "atk": 90,
-    "wType": "활",
-    "weaponLv": 3,
-    "slots": 1,
-    "dex": 2,
-    "weight": 100,
-    "weightSrc": "official"
-  },
   "각궁": {
     "type": "무기",
     "emoji": "🏹",
@@ -3673,9 +3025,9 @@
     "atk": 100,
     "wType": "활",
     "weaponLv": 3,
-    "slots": 1,
+    "slots": 2,
     "weight": 110,
-    "weightSrc": "csv"
+    "weightSrc": "official"
   },
   "헌터 보우": {
     "type": "무기",
@@ -3715,32 +3067,6 @@
     "slots": 0,
     "weight": 350,
     "weightSrc": "csv"
-  },
-  "루드라 보우": {
-    "type": "무기",
-    "emoji": "🏹",
-    "desc": "폭풍의 신 루드라에게 봉헌된 활. 무기 속성: 성속성 / INT +5 / 독·저주·암흑·침묵·혼란 내성 +50% / 큐어 Lv.1 사용 가능 / 힐 Lv.1 사용 가능",
-    "element": "성속성",
-    "int": 5,
-    "grantSkill": {
-      "큐어": 1,
-      "힐": 1
-    },
-    "statusResist": {
-      "poison": 50.0,
-      "curse": 50.0,
-      "silence": 50.0,
-      "chaos": 50.0,
-      "blind": 50.0
-    },
-    "buy": 20,
-    "sell": 10,
-    "atk": 150,
-    "wType": "활",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 120,
-    "weightSrc": "official"
   },
   "전문 쥬르": {
     "type": "무기",
@@ -3811,27 +3137,6 @@
         "se": "freeze",
         "chance": 0.05,
         "turns": 12
-      }
-    ],
-    "buy": 45000,
-    "sell": 22500,
-    "atk": 105,
-    "wType": "카타르",
-    "weaponLv": 3,
-    "slots": 0,
-    "weight": 120,
-    "weightSrc": "official"
-  },
-  "불꽃의 카타르": {
-    "type": "무기",
-    "emoji": "⚡",
-    "desc": "화염 속성의 카타르. 무기 속성: 화속성 / 물리 공격 시 5% 확률로 적에게 침묵",
-    "element": "화속성",
-    "hitStatus": [
-      {
-        "se": "silence",
-        "chance": 0.05,
-        "turns": 30
       }
     ],
     "buy": 45000,
@@ -4089,48 +3394,6 @@
     "weight": 120,
     "weightSrc": "official"
   },
-  "네펜테스의 하프": {
-    "type": "무기",
-    "emoji": "🎵",
-    "desc": "식충식물에서 얻은 소재로 만든 하프. INT +2 / 제련도 10이상: 뮤지컬 스트라이크 명중 시 20% 확률로 적에게 스턴 / 제련도 9이하: 뮤지컬 스트라이크 명중 시 10% 확률로 적에게 스턴",
-    "int": 2,
-    "cond": [
-      {
-        "if": {
-          "refineMin": 10
-        },
-        "skillStatus": [
-          {
-            "on": "뮤지컬 스트라이크",
-            "se": "stun",
-            "chance": 0.2,
-            "turns": 5
-          }
-        ]
-      },
-      {
-        "if": {
-          "refineMax": 9
-        },
-        "skillStatus": [
-          {
-            "on": "뮤지컬 스트라이크",
-            "se": "stun",
-            "chance": 0.1,
-            "turns": 5
-          }
-        ]
-      }
-    ],
-    "buy": 20,
-    "sell": 10,
-    "atk": 120,
-    "wType": "악기",
-    "weaponLv": 4,
-    "slots": 2,
-    "weight": 100,
-    "weightSrc": "official"
-  },
   "로프": {
     "type": "무기",
     "emoji": "🪢",
@@ -4210,37 +3473,6 @@
     "weight": 70,
     "weightSrc": "official"
   },
-  "켐메티 채찍": {
-    "type": "무기",
-    "emoji": "🪢",
-    "desc": "회피력과 치명타가 상승하는 고급 채찍. 회피율 +10 / 완전회피 +2 / 크리티컬 +5",
-    "crit": 5,
-    "flee": 10,
-    "perfectFlee": 2,
-    "buy": 20,
-    "sell": 10,
-    "atk": 135,
-    "wType": "채찍",
-    "weaponLv": 4,
-    "slots": 0,
-    "weight": 70,
-    "weightSrc": "official"
-  },
-  "라리앗 채찍": {
-    "type": "무기",
-    "emoji": "🪢",
-    "desc": "AGI와 DEX가 상승하는 올가미 채찍.",
-    "buy": 20,
-    "sell": 10,
-    "atk": 100,
-    "wType": "채찍",
-    "weaponLv": 4,
-    "slots": 0,
-    "agi": 1,
-    "dex": 5,
-    "weight": 40,
-    "weightSrc": "official"
-  },
   "블레이드 채찍": {
     "type": "무기",
     "emoji": "🪢",
@@ -4316,7 +3548,8 @@
     "buy": 800,
     "sell": 400,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Ribbon_"
   },
   "머리띠": {
     "type": "투구_상단",
@@ -4758,7 +3991,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Spirit_Chain"
   },
   "귀마개": {
     "type": "투구_상단",
@@ -10845,7 +10079,7 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "official"
   },
   "사또모자": {
     "type": "투구_상단",
@@ -11991,7 +11225,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Eagle_Eyes"
   },
   "나비가면": {
     "type": "투구_중단",
@@ -13290,7 +12525,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Iron_Cane"
   },
   "진홍의장미": {
     "type": "투구_하단",
@@ -14524,19 +13760,6 @@
     "weight": 300,
     "weightSrc": "csv"
   },
-  "수녀모자": {
-    "type": "투구_상단",
-    "emoji": "🧕",
-    "desc": "수녀의 두건. Max SP +100 (상·중단 겸용)",
-    "maxSp": 100,
-    "def": 5,
-    "slots": 1,
-    "buy": 150000,
-    "sell": 75000,
-    "reqLv": 65,
-    "weight": 30,
-    "weightSrc": "csv"
-  },
   "지르타스가면": {
     "type": "투구_상단",
     "emoji": "🎭",
@@ -14865,18 +14088,6 @@
     "weight": 30,
     "weightSrc": "csv"
   },
-  "실크로브": {
-    "type": "갑옷",
-    "emoji": "👘",
-    "desc": "비단으로 짠 로브. MDEF+10.",
-    "def": 3,
-    "mdef": 10,
-    "slots": 1,
-    "buy": 8000,
-    "sell": 4000,
-    "weight": 40,
-    "weightSrc": "csv"
-  },
   "스캐퓰러": {
     "type": "갑옷",
     "emoji": "📿",
@@ -14888,18 +14099,6 @@
     "weight": 40,
     "weightSrc": "csv"
   },
-  "세인트로브": {
-    "type": "갑옷",
-    "emoji": "🙏",
-    "desc": "성인의 이름을 딴 신성한 로브. MDEF+5.",
-    "def": 6,
-    "mdef": 5,
-    "slots": 1,
-    "buy": 54000,
-    "sell": 27000,
-    "weight": 60,
-    "weightSrc": "csv"
-  },
   "우든메일": {
     "type": "갑옷",
     "emoji": "🪵",
@@ -14909,17 +14108,6 @@
     "buy": 5500,
     "sell": 2750,
     "weight": 100,
-    "weightSrc": "csv"
-  },
-  "실버로브": {
-    "type": "갑옷",
-    "emoji": "👘",
-    "desc": "은실을 섞어 짠 마법사용 로브.",
-    "def": 4,
-    "slots": 1,
-    "buy": 7000,
-    "sell": 3500,
-    "weight": 70,
     "weightSrc": "csv"
   },
   "씨프클로스": {
@@ -14955,7 +14143,8 @@
     "buy": 1000,
     "sell": 500,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "G_Strings"
   },
   "초보자용갑옷": {
     "type": "갑옷",
@@ -15518,7 +14707,7 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "official"
   },
   "홀리로브": {
     "type": "갑옷",
@@ -16045,7 +15234,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Memorize_Book"
   },
   "초보자용가드": {
     "type": "방패",
@@ -16949,7 +16139,8 @@
     "sell": 10,
     "reqLv": 55,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Rider_Insignia_"
   },
   "라이더휘장_M": {
     "type": "걸칠것",
@@ -17255,7 +16446,8 @@
     "sell": 10000,
     "reqLv": 85,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Wing_Of_Eagle"
   },
   "대행자의껍질조각": {
     "type": "걸칠것",
@@ -17823,7 +17015,8 @@
     "sell": 27000,
     "reqLv": 65,
     "weight": 75,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Grave_"
   },
   "프리코슈즈": {
     "type": "신발",
@@ -18995,7 +18188,8 @@
     "sell": 25000,
     "reqLv": 1,
     "weight": 400,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Bloody_Iron_Ball"
   },
   "하이퍼체인저": {
     "type": "Accessory",
@@ -20275,7 +19469,8 @@
     "sell": 5000,
     "reqLv": 70,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "official",
+    "_aegis": "Ring_Of_Rogue"
   },
   "훈장_검사": {
     "type": "Accessory",
@@ -20652,30 +19847,6 @@
     "reqLv": 80,
     "weight": 1,
     "weightSrc": "stub"
-  },
-  "모로크_현신1": {
-    "type": "Accessory",
-    "emoji": "✋",
-    "desc": "저주받은 손. 명중률 +10 / HP 자연 회복력 +20% / 일반 공격 시 3% 확률로 치명적인 상처 Lv.1 자동 시전 ※ 아직 작동 안 함: 치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)",
-    "hitSpell": [
-      {
-        "skill": "치명적인 상처",
-        "lv": 1,
-        "rate": 0.03
-      }
-    ],
-    "hit": 10,
-    "hpRegenPct": 20,
-    "notWorking": [
-      "치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)"
-    ],
-    "def": 0,
-    "slots": 1,
-    "buy": 20,
-    "sell": 10,
-    "reqLv": 80,
-    "weight": 5,
-    "weightSrc": "csv"
   },
   "모로크_인장": {
     "type": "Accessory",
@@ -22208,15 +21379,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "나방의날개가루": {
-    "type": "잡템",
-    "emoji": "🦋",
-    "desc": "나방 날개의 가루.",
-    "buy": 0,
-    "sell": 12,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "날카로운무기조각": {
     "type": "잡템",
     "emoji": "🗡️",
@@ -22471,15 +21633,6 @@
     "desc": "마검 타나토스의 파편.",
     "buy": 0,
     "sell": 5000,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "마녀의별모래": {
-    "type": "잡템",
-    "emoji": "✨",
-    "desc": "마녀가 뿌리는 반짝이는 별 모래.",
-    "buy": 0,
-    "sell": 80,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22815,15 +21968,6 @@
     "weightSrc": "official",
     "_aegis": "Gift_Box"
   },
-  "선인장의뾰족한침": {
-    "type": "잡템",
-    "emoji": "🌵",
-    "desc": "선인장의 날카로운 침.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "성냥": {
     "type": "잡템",
     "emoji": "🔥",
@@ -23122,15 +22266,6 @@
     "weightSrc": "official",
     "_aegis": "Orange"
   },
-  "오리데오콘원석": {
-    "type": "재료",
-    "emoji": "💠",
-    "desc": "오리데오콘의 원석 상태.",
-    "buy": 0,
-    "sell": 2000,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "오시리스인형": {
     "type": "잡템",
     "emoji": "🪆",
@@ -23166,17 +22301,6 @@
     "sell": 18,
     "weight": 10,
     "weightSrc": "type"
-  },
-  "웰스쿠키": {
-    "type": "소모품",
-    "emoji": "🍪",
-    "desc": "HP를 100 회복하는 쿠키.",
-    "heal": 100,
-    "buy": 200,
-    "sell": 100,
-    "weight": 3,
-    "weightSrc": "official",
-    "_aegis": "Well_Baked_Cookie"
   },
   "이그드라실의 씨앗": {
     "type": "소모품",
@@ -23242,17 +22366,6 @@
     "sell": 1000,
     "weight": 10,
     "weightSrc": "type"
-  },
-  "조각케이크": {
-    "type": "소모품",
-    "emoji": "🎂",
-    "desc": "HP를 200 회복하는 달콤한 케이크.",
-    "heal": 200,
-    "buy": 300,
-    "sell": 150,
-    "weight": 10,
-    "weightSrc": "official",
-    "_aegis": "Piece_Of_Cake"
   },
   "족쇄": {
     "type": "잡템",
@@ -23460,15 +22573,6 @@
     "desc": "투명한 재질의 장갑.",
     "buy": 0,
     "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "투명한천조각": {
-    "type": "잡템",
-    "emoji": "🫧",
-    "desc": "투명하게 비치는 천 조각.",
-    "buy": 0,
-    "sell": 20,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -24181,45 +23285,6 @@
         "turns": 30
       }
     ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "로드 오브 데스 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "무기",
-    "suffix": "오브 데스",
-    "desc": "물리 공격 시 0.01% 확률로 일반 몬스터의 HP를 1로 만듦 / 물리 공격 시 5% 확률로 적에게 스턴 / 물리 공격 시 5% 확률로 적에게 저주 / 물리 공격 시 5% 확률로 적에게 침묵 / 물리 공격 시 5% 확률로 적에게 독 / 물리 공격 시 5% 확률로 적에게 출혈",
-    "hitStatus": [
-      {
-        "se": "stun",
-        "chance": 0.05,
-        "turns": 5
-      },
-      {
-        "se": "curse",
-        "chance": 0.05,
-        "turns": 30
-      },
-      {
-        "se": "silence",
-        "chance": 0.05,
-        "turns": 30
-      },
-      {
-        "se": "poison",
-        "chance": 0.05,
-        "turns": 60
-      },
-      {
-        "se": "bleeding",
-        "chance": 0.05,
-        "turns": 120
-      }
-    ],
-    "coma": 0.0001,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -25964,21 +25029,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "커너투스 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "갑옷",
-    "prefix": "임모털",
-    "desc": "DEF +1 ※ 아직 작동 안 함: 갑옷 파괴 방지",
-    "def": 1,
-    "notWorking": [
-      "갑옷 파괴 방지"
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "클락 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -26073,18 +25123,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "떠돌이늑대 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "걸칠것",
-    "prefix": "웨어울프",
-    "desc": "STR +1 / 울프 카드 착용 시 회피율 +18",
-    "str": 1,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "레이드릭 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -26099,21 +25137,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "먼지 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "걸칠것",
-    "suffix": "오브 웜쓰",
-    "desc": "회피율 +5 / 풍속성 공격에 받는 피해 -30%",
-    "elemReduce": {
-      "풍속성": 30
-    },
-    "flee": 5,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "바포메트 주니어 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -26122,24 +25145,6 @@
     "desc": "AGI +3 / 크리티컬 +1",
     "agi": 3,
     "crit": 1,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "스템워름 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "suffix": "오브 레인",
-    "desc": "동물형 처치 시 1% 확률로 폭우의 상자 획득",
-    "killDrop": [
-      {
-        "item": "폭우의 상자",
-        "rate": 1.0,
-        "race": "동물"
-      }
-    ],
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -26455,21 +25460,6 @@
     "vit": -3,
     "hpRegenPct": -20,
     "maxHp": 1000,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "스타이너 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "투구_상단",
-    "prefix": "아리스토",
-    "desc": "DEF +1 / 침묵 내성 +20%",
-    "statusResist": {
-      "silence": 20.0
-    },
-    "def": 1,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -27284,47 +26274,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "그레이트 장군 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "suffix": "오브 제너럴",
-    "desc": "복사계열 외: 일반 공격 시 0.2% 확률로 축기 Lv.5 자동 시전 / 복사계열: 일반 공격 시 2% 확률로 축기 Lv.5 자동 시전",
-    "cond": [
-      {
-        "if": {
-          "jobLineNot": [
-            "복사"
-          ]
-        },
-        "hitSpell": [
-          {
-            "skill": "축기",
-            "lv": 5,
-            "rate": 0.002
-          }
-        ]
-      },
-      {
-        "if": {
-          "jobLine": [
-            "복사"
-          ]
-        },
-        "hitSpell": [
-          {
-            "skill": "축기",
-            "lv": 5,
-            "rate": 0.02
-          }
-        ]
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "레이스 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -27620,7 +26569,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "갑옷",
+    "prefix": "포이즌드"
   },
   "본건 카드": {
     "type": "카드",
@@ -27728,19 +26679,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "펜 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "변동 캐스팅 +25% ※ 아직 작동 안 함: 캐스팅 중단 없음",
-    "castReduction": -0.25,
-    "notWorking": [
-      "캐스팅 중단 없음"
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "소드피쉬 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -27773,18 +26711,7 @@
     "emoji": "🃏",
     "target": "신발",
     "suffix": "오브 대쉬",
-    "desc": "HP 자연 회복력 +10% / SP 자연 회복력 +10% / 크루이저·아놀리안·엘리게이터·드래곤테일 카드 세트: 원거리 물리 데미지 +20%, AGI +5, DEX +3",
-    "hpRegenPct": 10,
-    "spRegenPct": 10,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "반어인 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "HP 자연 회복력 +10% / SP 자연 회복력 +10%",
+    "desc": "HP 자연 회복력 +10% / SP 자연 회복력 +10% / 크루이저·아놀리안·알리게이터·드래곤테일 카드 세트: 원거리 물리 데미지 +20%, AGI +5, DEX +3",
     "hpRegenPct": 10,
     "spRegenPct": 10,
     "buy": 0,
@@ -27853,16 +26780,6 @@
     "desc": "HP 자연 회복력 -25% / 갑옷을 염속성으로 변경",
     "armorElement": "염속성",
     "hpRegenPct": -25,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "앙겔링 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "갑옷을 성속성으로 변경",
-    "armorElement": "성속성",
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -28037,7 +26954,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "투구_상단",
+    "prefix": "아리스토"
   },
   "코르누투스 카드": {
     "type": "카드",
@@ -28050,7 +26969,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "갑옷",
+    "prefix": "임모털"
   },
   "구미호 카드": {
     "type": "카드",
@@ -28282,26 +27203,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "아크로우즈 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "방패",
-    "suffix": "오브 레지스트 스펠파워",
-    "desc": "제련도 5이하: DEF +2, MDEF +3",
-    "cond": [
-      {
-        "if": {
-          "refineMax": 5
-        },
-        "def": 2,
-        "mdef": 3
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "라이드워드 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -28506,32 +27407,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "룻더 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "노비스·슈퍼노비스: 물리 피격 시 20% 확률로 인듀어 Lv.1 자동 시전",
-    "cond": [
-      {
-        "if": {
-          "job": [
-            "Job_Novice",
-            "Job_SuperNovice"
-          ]
-        },
-        "hurtSpell": [
-          {
-            "skill": "인듀어",
-            "lv": 1,
-            "rate": 0.2
-          }
-        ]
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "하이로조이스트 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -28636,7 +27511,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "suffix": "오브 포션드롭"
   },
   "카라카사 카드": {
     "type": "카드",
@@ -28964,48 +27841,6 @@
         "turns": 30
       }
     ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "엑스큐서너 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "방패",
-    "prefix": "안티 라지",
-    "desc": "DEF +1 / 대형에게 받는 피해 -25%",
-    "sizeDmgReduce": {
-      "대형": 25
-    },
-    "def": 1,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "오거투스 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "방패",
-    "prefix": "안티 미디엄",
-    "desc": "DEF +1 / 중형에게 받는 피해 -25%",
-    "sizeDmgReduce": {
-      "중형": 25
-    },
-    "def": 1,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "인면도화 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "염속성 몬스터에게 주는 물리 피해 +20%",
-    "elemAtk": {
-      "염속성": 20
-    },
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -29401,33 +28236,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "호드렘림 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "방패",
-    "prefix": "저항의",
-    "desc": "소형·중형·대형에게 받는 피해 -15% / 물리·마법 피격 시 0.3% 확률로 10초 동안 완전회피 +30",
-    "sizeDmgReduce": {
-      "소형": 15,
-      "중형": 15,
-      "대형": 15
-    },
-    "autoBuff": [
-      {
-        "rate": 0.003,
-        "turns": 10,
-        "give": {
-          "perfectFlee": 30
-        },
-        "hurt": true,
-        "by": "all"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "시커 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -29553,7 +28361,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "prefix": "스위티"
   },
   "게이즈티 카드": {
     "type": "카드",
@@ -29670,25 +28480,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "잎사귀 캣 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "수속성 공격에 받는 피해 -10% / 어류형 처치 시 1% 확률로 크리스탈 블루 획득",
-    "elemReduce": {
-      "수속성": 10
-    },
-    "killDrop": [
-      {
-        "item": "크리스탈 블루",
-        "rate": 1.0,
-        "race": "어류"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "백소진 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -29760,27 +28551,6 @@
       "돌 줍기": 1,
       "돌 던지기": 1
     },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "무스시펠라 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "물리 피격 시 10% 확률로 힐 Lv.1 자동 시전 / 물리 피격 시 10% 확률로 민첩성 증가 Lv.1 자동 시전",
-    "hurtSpell": [
-      {
-        "skill": "힐",
-        "lv": 1,
-        "rate": 0.1
-      },
-      {
-        "skill": "민첩성 증가",
-        "lv": 1,
-        "rate": 0.1
-      }
-    ],
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -30149,7 +28919,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "신발",
+    "prefix": "오만함의"
   },
   "베르제브브 카드": {
     "type": "카드",
@@ -30273,30 +29045,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "스케골트(청) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "악마형 몬스터에게 주는 마법 피해 +2%",
-    "magicRaceAtk": {
-      "악마": 2
-    },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "스케골트(흑) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "악마형 몬스터에게 주는 마법 피해 +2%",
-    "magicRaceAtk": {
-      "악마": 2
-    },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "프루스 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -30394,21 +29142,6 @@
         "maxHpPct": 4,
         "maxSpPct": 4
       }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "페러스 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "메테오 스톰 피해 +5% ※ 아직 작동 안 함: 파이어 필라 피해 증가",
-    "skillDmg": {
-      "메테오 스톰": 5
-    },
-    "notWorking": [
-      "파이어 필라 피해 증가"
     ],
     "buy": 0,
     "sell": 10,
@@ -30626,7 +29359,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "prefix": "스넥"
   },
   "은총받은 자 카드": {
     "type": "카드",
@@ -30668,19 +29403,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "타나토스의 사념체 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "DEF -30 / 회피율 -30 / 적 방어력에 비례한 물리 피해 / 공격 명중 시 SP -1",
-    "defRatioAttack": 1,
-    "attackSpCost": 1,
-    "def": -30,
-    "flee": -30,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "아포칼립스 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -30714,19 +29436,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "이그니젬 세니아(일반) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "Max HP +10% / Max SP +10% / 10초마다 HP +50 / 10초마다 SP +10",
-    "maxHpPct": 10,
-    "maxSpPct": 10,
-    "hpTick": 50,
-    "spTick": 10,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "아르마이아 딘제(일반) 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -30741,12 +29450,14 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "prefix": "스테미나"
   },
   "위케바인 트레스(일반) 카드": {
     "type": "카드",
     "emoji": "🃏",
-    "desc": "일반 공격 시 5% 확률로 스트립 아머 Lv.1 자동 시전",
+    "desc": "일반 공격 시 5% 확률로 스트립 아머 Lv.1 자동 시전 / 스테이너·배회하는 자·와일드로즈·시노비 카드 세트: STR +6, AGI +4, 백스텝 +10% / 로그: SP 소모 -20%",
     "hitSpell": [
       {
         "skill": "스트립 아머",
@@ -30757,19 +29468,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
-  },
-  "어쌔신크로스 에레메스(일반) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "인간형 몬스터에게 크리티컬 +10",
-    "critRace": {
-      "인간형": 10
-    },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "prefix": "갱스터"
   },
   "하이위자드 카트린느(일반) 카드": {
     "type": "카드",
@@ -30788,46 +29489,6 @@
         "matkPct": 2
       }
     ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "스나이퍼 세실(일반) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "명중률 -30 / 공격속도 +5%",
-    "aspdRatePct": 5,
-    "hit": -30,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "하이프리스트 마가레타(일반) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "INT +1 / 마법 피격 시 15% 확률로 렉스 디비나 Lv.5 자동 시전",
-    "int": 1,
-    "hurtSpell": [
-      {
-        "skill": "렉스 디비나",
-        "lv": 5,
-        "rate": 0.15,
-        "by": "magic"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "화이트스미스 하워드(일반) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "명중률 +30 / 공격속도 -5%",
-    "aspdRatePct": -5,
-    "hit": 30,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -30984,23 +29645,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "타타초 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "방패",
-    "suffix": "오브 베이시스",
-    "desc": "무속성 몬스터에게 주는 물리 피해 +5% / 무속성 공격에 받는 피해 -20%",
-    "elemReduce": {
-      "무속성": 20
-    },
-    "elemAtk": {
-      "무속성": 5
-    },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "코르누스 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -31134,32 +29778,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "방황하는 자 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "일반 공격 시 2% 확률로 인티미데이트 Lv.1 자동 시전 / 도둑계열: 회피율 +20",
-    "hitSpell": [
-      {
-        "skill": "인티미데이트",
-        "lv": 1,
-        "rate": 0.02
-      }
-    ],
-    "cond": [
-      {
-        "if": {
-          "jobLine": [
-            "도둑"
-          ]
-        },
-        "flee": 20
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "메갈리스 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -31246,7 +29864,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "prefix": "네잎클로버의"
   },
   "우드 고렘 카드": {
     "type": "카드",
@@ -31299,7 +29919,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "신발",
+    "prefix": "하이레벨"
   },
   "시노비 카드": {
     "type": "카드",
@@ -31329,7 +29951,9 @@
     "buy": 0,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "type"
+    "weightSrc": "type",
+    "target": "Accessory",
+    "prefix": "스피디"
   },
   "탐루안 카드": {
     "type": "카드",
@@ -31401,20 +30025,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "테디베어 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "방패",
-    "suffix": "오브 레퀴엠",
-    "desc": "언데드형에게 받는 피해 -30%",
-    "raceDmgReduce": {
-      "언데드": 30
-    },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "몹스터 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -31462,28 +30072,6 @@
     "skillCast": {
       "콜드 볼트": -25
     },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "코볼트(도끼) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "STR +1 / 크리티컬 +4",
-    "str": 1,
-    "crit": 4,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "코볼트(모닝스타) 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "desc": "STR +1 / 크리티컬 +4",
-    "str": 1,
-    "crit": 4,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -31587,26 +30175,6 @@
       "blind",
       "curse"
     ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "스노우어 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "prefix": "스위티",
-    "desc": "아이스크림의 HP 회복량 +100% / 처치 시 20% 확률로 아이스크림 획득",
-    "killDrop": [
-      {
-        "item": "아이스크림",
-        "rate": 20.0
-      }
-    ],
-    "itemHeal": {
-      "아이스크림": 100
-    },
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -31875,19 +30443,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "아르지오프 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "갑옷",
-    "prefix": "포이즌드",
-    "desc": "DEF +1 / 갑옷을 독속성으로 변경",
-    "armorElement": "독속성",
-    "def": 1,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "에인션트미믹 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -32148,18 +30703,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "엘리게이터 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "prefix": "네잎클로버의",
-    "desc": "원거리 물리 공격에 받는 피해 -5%",
-    "rangedDmgReduce": 5,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "운악선 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -32189,35 +30732,6 @@
         "item": "햇빛의 상자",
         "rate": 1.0,
         "race": "천사"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "저파룡 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "prefix": "스피디",
-    "desc": "AGI +1 / CRI +3",
-    "agi": 1,
-    "crit": 3,
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "천구 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "suffix": "오브 포션드롭",
-    "desc": "처치 시 낮은 확률로 회복 아이템 하나 획득",
-    "killGroup": [
-      {
-        "group": "회복"
       }
     ],
     "buy": 0,
@@ -32367,42 +30881,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "아르마이어딘제 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "prefix": "스테미나",
-    "desc": "어류형 처치 시 0.5% 확률로 조개탕 획득",
-    "killDrop": [
-      {
-        "item": "조개탕",
-        "rate": 0.5,
-        "race": "어류"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "휘케바인트리스 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "prefix": "갱스터",
-    "desc": "일반 공격 시 5% 확률로 스트립 아머 Lv.1 자동 시전 / 스타이너·배회하는 자·와일드로즈·시노비 카드 세트: STR +6, AGI +4, 백스텝 +10% / 로그: SP 소모 -20%",
-    "hitSpell": [
-      {
-        "skill": "스트립 아머",
-        "lv": 1,
-        "rate": 0.05
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "이렌드에베시 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -32450,24 +30928,6 @@
         "item": "허브 꿀차",
         "rate": 0.5,
         "race": "드래곤"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "신벌의대행자 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "prefix": "스넥",
-    "desc": "천사형 처치 시 0.5% 확률로 맛탕 획득",
-    "killDrop": [
-      {
-        "item": "맛탕",
-        "rate": 0.5,
-        "race": "천사"
       }
     ],
     "buy": 0,
@@ -32528,24 +30988,6 @@
         "item": "캔디 스트라이퍼",
         "rate": 1.0,
         "race": "인간형"
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "레이쓰 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "Accessory",
-    "suffix": "오브 래프메이커",
-    "desc": "언데드형 처치 시 1% 확률로 낄낄 웃는 상자 획득",
-    "killDrop": [
-      {
-        "item": "낄낄 웃는 상자",
-        "rate": 1.0,
-        "race": "언데드"
       }
     ],
     "buy": 0,
@@ -32688,27 +31130,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "구식 조총병 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "신발",
-    "prefix": "하이레벨",
-    "desc": "STR +2 / 제련도 9이상: Max HP +10%, Max SP +10%",
-    "str": 2,
-    "cond": [
-      {
-        "if": {
-          "refineMin": 9
-        },
-        "maxHpPct": 10,
-        "maxSpPct": 10
-      }
-    ],
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "글린부르스티 카드": {
     "type": "카드",
     "emoji": "🃏",
@@ -32720,23 +31141,6 @@
     },
     "expRace": {
       "어류": 10
-    },
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "타락한 대신관 카드": {
-    "type": "카드",
-    "emoji": "🃏",
-    "target": "신발",
-    "prefix": "오만함의",
-    "desc": "Max SP -50% / MATK +10% / 천사형·인간형 몬스터에게 주는 마법 피해 +50%",
-    "matkPct": 10,
-    "maxSpPct": -50,
-    "magicRaceAtk": {
-      "천사": 50,
-      "인간형": 50
     },
     "buy": 0,
     "sell": 10,
@@ -32776,7 +31180,7 @@
     "emoji": "🃏",
     "target": "신발",
     "suffix": "오브 원더러",
-    "desc": "VIT +1 / Max HP +10% / 크루이저·아놀리안·드래곤테일·엘리게이터 카드 세트: DEX +5, 애로우 발칸 +5%, 뮤지컬 스트라이크·화살감아던지기 +10% / 바드·댄서: 물리 피격 시 확률로 타로카드 2스킬",
+    "desc": "VIT +1 / Max HP +10% / 크루이저·아놀리안·드래곤테일·알리게이터 카드 세트: DEX +5, 애로우 발칸 +5%, 뮤지컬 스트라이크·화살감아던지기 +10% / 바드·댄서: 물리 피격 시 확률로 타로카드 2스킬",
     "vit": 1,
     "maxHpPct": 10,
     "buy": 0,
@@ -32809,19 +31213,6 @@
     "sell": 90000,
     "weight": 1,
     "weightSrc": "stub"
-  },
-  "투핸드소드": {
-    "type": "무기",
-    "emoji": "⚔️",
-    "desc": "기본 양손검. 양손으로 힘껏 휘두른다.",
-    "atk": 40,
-    "wType": "양손검",
-    "weaponLv": 1,
-    "slots": 4,
-    "buy": 500,
-    "sell": 250,
-    "weight": 220,
-    "weightSrc": "csv"
   },
   "그레이트소드": {
     "type": "무기",
@@ -32879,14 +31270,14 @@
     "type": "무기",
     "emoji": "🪓",
     "desc": "강력한 전투용 도끼.",
-    "atk": 70,
+    "atk": 80,
     "wType": "도끼",
-    "weaponLv": 2,
-    "slots": 2,
-    "buy": 45000,
-    "sell": 22500,
+    "weaponLv": 1,
+    "slots": 4,
+    "buy": 5400,
+    "sell": 2700,
     "weight": 150,
-    "weightSrc": "csv"
+    "weightSrc": "official"
   },
   "퀸스윙": {
     "type": "무기",
@@ -33646,7 +32037,7 @@
     "slots": 2,
     "reqLv": 60,
     "weight": 100,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "신들린기타": {
@@ -33842,10 +32233,10 @@
     "weightSrc": "stub",
     "_src": "equipcsv"
   },
-  "투핸드액스": {
+  "투핸드액스_C": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "투핸드액스. 소형·중형·대형 몬스터에게 주는 물리 피해 +40%",
+    "desc": "투핸드액스_C. 소형·중형·대형 몬스터에게 주는 물리 피해 +40%",
     "sizeAtk": {
       "소형": 40,
       "중형": 40,
@@ -33858,7 +32249,7 @@
     "weaponLv": 3,
     "slots": 0,
     "reqLv": 1,
-    "weight": 1,
+    "weight": 250,
     "weightSrc": "stub",
     "_src": "equipcsv"
   },
@@ -34110,7 +32501,7 @@
     "slots": 0,
     "reqLv": 48,
     "weight": 250,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "헬파이어": {
@@ -34287,7 +32678,7 @@
     "slots": 0,
     "reqLv": 27,
     "weight": 75,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "땅의책": {
@@ -34335,7 +32726,7 @@
     "slots": 3,
     "reqLv": 27,
     "weight": 75,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "묵시록": {
@@ -34358,7 +32749,7 @@
     "slots": 0,
     "reqLv": 40,
     "weight": 80,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "소녀의일기장": {
@@ -34376,7 +32767,7 @@
     "slots": 1,
     "reqLv": 40,
     "weight": 30,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "마법의정석": {
@@ -34513,7 +32904,7 @@
     "slots": 0,
     "reqLv": 55,
     "weight": 120,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "바람의카타르": {
@@ -34855,22 +33246,6 @@
     "weightSrc": "csv",
     "_src": "equipcsv"
   },
-  "롯드": {
-    "type": "무기",
-    "emoji": "⚔️",
-    "desc": "롯드. MATK +15%",
-    "matkPct": 15,
-    "buy": 50,
-    "sell": 25,
-    "atk": 15,
-    "wType": "한손지팡이",
-    "weaponLv": 1,
-    "slots": 3,
-    "reqLv": 1,
-    "weight": 40,
-    "weightSrc": "csv",
-    "_src": "equipcsv"
-  },
   "마이트스태프": {
     "type": "무기",
     "emoji": "⚔️",
@@ -35113,7 +33488,7 @@
     "slots": 1,
     "reqLv": 33,
     "weight": 100,
-    "weightSrc": "csv",
+    "weightSrc": "official",
     "_src": "equipcsv"
   },
   "불타는활": {
@@ -35334,16 +33709,6 @@
     "weightSrc": "official"
   },
   "가시투성이 열매": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "가시투성이 열매[1]": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",
@@ -36796,16 +35161,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "모자[1]": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "모피": {
     "type": "잡템",
     "emoji": "🦫",
@@ -36996,16 +35351,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "반짝이는 옷": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "반짝이는 조개껍질": {
     "type": "잡템",
     "emoji": "✨",
@@ -37089,16 +35434,6 @@
     "weightSrc": "estimate"
   },
   "보석": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "보석 박힌 왕관": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",
@@ -37960,16 +36295,6 @@
     "weightSrc": "stub",
     "_stub": true
   },
-  "암기책": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "암녹색 염료": {
     "type": "잡템",
     "emoji": "❓",
@@ -38224,16 +36549,6 @@
     "weight": 5,
     "weightSrc": "official",
     "_aegis": "Tropical_Banana"
-  },
-  "영혼의 사슬": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
   },
   "영혼의 지팡이": {
     "type": "잡템",
@@ -38630,8 +36945,8 @@
     "desc": "HP를 160~200 회복한다.",
     "healMin": 160,
     "healMax": 200,
-    "buy": 0,
-    "sell": 10,
+    "buy": 1000,
+    "sell": 500,
     "weight": 3,
     "weightSrc": "official",
     "noBox": true,
@@ -38680,16 +36995,6 @@
     "_aegis": "Silver_Knife_Of_Chaste"
   },
   "정령의 갑옷": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "정령의 갑옷[1]": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",
@@ -39011,16 +37316,6 @@
     "weight": 3,
     "weightSrc": "official"
   },
-  "카운터 대거": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "카프라의 전설01": {
     "type": "잡템",
     "emoji": "❓",
@@ -39058,8 +37353,8 @@
     "desc": "HP를 270~330 회복한다.",
     "healMin": 270,
     "healMax": 330,
-    "buy": 0,
-    "sell": 10,
+    "buy": 3000,
+    "sell": 1500,
     "weight": 10,
     "weightSrc": "official",
     "noBox": true,
@@ -39390,14 +37685,20 @@
     "weightSrc": "official"
   },
   "포츈 소드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "행운이 깃든 단검. LUK +5 / 완전회피 +20",
+    "luk": 5,
+    "perfectFlee": 20,
+    "_aegis": "Forturn_Sword",
+    "buy": 20,
     "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
+    "weight": 50,
+    "weightSrc": "official",
+    "atk": 90,
+    "wType": "단검",
+    "weaponLv": 4,
+    "slots": 0
   },
   "표범 가죽": {
     "type": "잡템",
@@ -39446,16 +37747,6 @@
     "weightSrc": "official"
   },
   "플레이트 아머": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "플레이트 아머[1]": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",
@@ -39717,16 +38008,6 @@
     "_stub": true
   },
   "후우마 자이언트 휠": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
-  "후우마 자이언트 휠[1]": {
     "type": "잡템",
     "emoji": "❓",
     "desc": "용도가 알려지지 않은 물건.",
@@ -40239,34 +38520,35 @@
     "atk": 15,
     "wType": "지팡이",
     "weaponLv": 1,
-    "slots": 2,
+    "slots": 3,
     "buy": 50,
     "sell": 25,
     "weight": 40,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "reqLv": 1
   },
   "실크 로브": {
     "type": "갑옷",
     "emoji": "👘",
     "desc": "가볍고 부드러운 비단 로브. MDEF +10",
     "mdef": 10,
-    "def": 4,
+    "def": 3,
     "slots": 1,
     "buy": 8000,
     "sell": 4000,
     "weight": 40,
-    "weightSrc": "estimate"
+    "weightSrc": "official"
   },
   "실버 로브": {
     "type": "갑옷",
     "emoji": "👘",
     "desc": "은실로 짠 마법사용 로브.",
-    "def": 5,
+    "def": 4,
     "slots": 1,
     "buy": 7000,
     "sell": 3500,
-    "weight": 40,
-    "weightSrc": "estimate"
+    "weight": 70,
+    "weightSrc": "official"
   },
   "로자리오": {
     "type": "Accessory",
@@ -40286,12 +38568,13 @@
     "emoji": "👒",
     "desc": "성직자용 고급 두건. Max SP +100",
     "maxSp": 100,
-    "def": 6,
+    "def": 5,
     "slots": 1,
     "buy": 150000,
     "sell": 75000,
     "weight": 30,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "reqLv": 65
   },
   "스카풀라": {
     "type": "갑옷",
@@ -40313,8 +38596,8 @@
     "slots": 1,
     "buy": 54000,
     "sell": 27000,
-    "weight": 50,
-    "weightSrc": "estimate"
+    "weight": 60,
+    "weightSrc": "official"
   },
 
   "아쿠아마린": {

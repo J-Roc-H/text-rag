@@ -8,7 +8,7 @@ const mons = data('data/db-monsters.json'), ref = data('reference/rathena-pre-re
 // 1. 드롭 확률이 원작과 같다. 카드만 게임 공통 0.04%
 let n = 0; const all = new Set();
 for (const [id, d] of Object.entries(ref.drops)) for (const [k, [, rate]] of Object.entries(d)) {
-  assert(ref.pairs[id] && items[k], id + k); assert(!items[k]._stub && !items[k]._krPending || k === '슈메티', k);
+  assert(ref.pairs[id] && items[k], id + k); assert(!items[k]._stub && !items[k]._krPending, k);
   assert.strictEqual(mons[id].drops[k], k.endsWith('카드') ? 0.04 : rate, `${mons[id].name} ${k}`); n++; all.add(k);
 }
 assert(n >= 110 && all.size >= 70, `${n} ${all.size}`);

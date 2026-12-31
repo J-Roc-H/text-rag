@@ -2050,18 +2050,10 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 "더블 어택":{ rank:1, job:"JOB_THF", type:"패시브", maxLv:10, spCost:0, emoji:"⚔️", desc:"단검 장착 시 기본 공격이 확률로 2연타.", effect:null },
 "회피율 증가":{ rank:1, job:"JOB_THF", type:"패시브", maxLv:10, spCost:0, emoji:"💨", desc:"기본 회피율(FLEE) 영구 증가.", effect:null },
-"스틸":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:10, spCost:(l)=>10, cooldown:3000, emoji:"🤏", desc:"전투 중 몬스터에게서 아이템 확률 강탈.", effect(p,s,t,slv){
-  let chance=0.1+slv*0.04;
-  if(Math.random()<chance){
-    let drops=Object.keys(t.drops||{}).filter(k=>DB.items[k]);  // 미등록 이름은 강탈 대상에서 제외
-    if(drops.length>0){
-      let item=drops[Math.floor(Math.random()*drops.length)];
-      if(!p.inventory)p.inventory={};
-      p.inventory[item]=(p.inventory[item]||0)+1;
-      return {msg:`🤏 <b>[스틸 Lv.${slv}]</b> [${item}] 획득!`, type:'level-up'};
-    }
-  }
-  return {msg:`🤏 <b>[스틸 Lv.${slv}]</b> 실패.`, type:'miss'};
+"스틸":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:10, spCost:(l)=>10, cooldown:3000, emoji:"🤏", desc:"몬스터가 떨어뜨리는 아이템 하나를 훔침. 성공률은 아이템마다의 드롭 확률 × (DEX 차이÷2 + 레벨당 6 + 4)%. 카드는 훔칠 수 없고, 보스·부하·행동 불능인 적·이미 훔친 적에게는 통하지 않음.", effect(p,s,t,slv){
+  if(t._stolen) return {msg:`🤏 <b>[스틸 Lv.${slv}]</b> 이미 훔친 몬스터입니다.`, type:'miss'};
+  let item=stealItem(p,s,t,slv);
+  return item ? {msg:`🤏 <b>[스틸 Lv.${slv}]</b> [${item}] 획득!`, type:'level-up'} : {msg:`🤏 <b>[스틸 Lv.${slv}]</b> 실패.`, type:'miss'};
 }},
 "하이딩":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:10, spCost:(l)=>10, cooldown:5000, req:{"스틸":5}, emoji:"🌑", desc:"땅속으로 숨어 적의 타겟에서 벗어남.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -2099,7 +2091,7 @@ const DB_SKILLS = {
 // ── [Rank 2] 로그 스킬 ──
 // ══════════════════════════════════════════════
 "도검 수련":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 장착 시 물리 공격력 증가.", effect:null },
-"스내쳐":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, req:{"스틸":1}, emoji:"🤏", desc:"기본 공격 시 확률로 스틸 자동 발동.", effect:null },
+"스내쳐":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, req:{"스틸":1}, emoji:"🤏", desc:"활이 아닌 무기로 기본 공격 시 (5.5 + 레벨당 1.5 + 스틸 레벨당 1)% 확률로 스틸 자동 발동.", effect:null },
 "스틸 코인":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"스내쳐":4}, emoji:"💰", desc:"몬스터에게서 제니를 직접 훔침. (몹 1마리 1회 제한)", effect(p,s,t,slv){
   // [FIX 2-1] 수식 ×10 → ×2 조정, 1몹 1회 제한
   if(t._coinStolen){ return {msg:`💰 <b>[스틸 코인]</b> 이미 훔쳤습니다.`, type:'miss'}; }
@@ -2910,7 +2902,7 @@ const DB_SKILLS = {
     sr=Math.max(10,Math.min(100,sr));
     if(Math.random()*100>sr)return{msg:`❌ <b>[검 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
     if(!p.inventory)p.inventory={};
-    let items=["소드","롱소드","투핸드소드"][slv-1]||"소드";
+    let items=["소드","롱소드","카타나"][slv-1]||"소드";
     p.inventory[items]=(p.inventory[items]||0)+1;
     return{msg:`⚔️ <b>[검 제작 Lv.${slv}]</b> [${items}] 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
@@ -2925,7 +2917,7 @@ const DB_SKILLS = {
     sr=Math.max(10,Math.min(100,sr));
     if(Math.random()*100>sr)return{msg:`❌ <b>[양손검 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
     if(!p.inventory)p.inventory={};
-    p.inventory["투핸드소드"]=(p.inventory["투핸드소드"]||0)+1;
+    p.inventory["카타나"]=(p.inventory["카타나"]||0)+1;
     return{msg:`⚔️ <b>[양손검 제작 Lv.${slv}]</b> 양손검 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
@@ -3644,7 +3636,115 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "담뱃대": "파이프담배",
   "센티멘탈 리프": "풀잎",
   "케메티": "슈메티",
-  "Steel Arrow": "강철의 화살"
+  "Steel Arrow": "강철의 화살",
+  // 같은 아이템인데 띄어쓰기·표기만 다르던 이름 → 하나로 (2026-12-31). 투핸드액스는 원작 _C 복제품이라 이름만 구분
+  "어둠의 묵시록": "묵시록",
+  "물의 책": "물의책",
+  "불꽃의 카타르": "불의카타르",
+  "소녀의 일기": "소녀의일기장",
+  "네이건": "나간",
+  "드래곤 슬레이어": "드래곤슬레이어",
+  "Halo": "영혼고리",
+  "Ribbon": "리본",
+  "Rogue's Treasure": "도적의반지",
+  "Cursed Hand": "저주받은 손",
+  "모로크_현신1": "저주받은 손",
+  "Rider Insignia": "라이더휘장",
+  "Hardcover Book": "하드커버 북",
+  "Sage's Diary": "현자의 일기",
+  "롱기누스의창": "롱기누스의 창",
+  "브류나크": "브리오나크",
+  "그랜드 크로스": "그랜드크로스",
+  "브로드소드": "브로드 소드",
+  "루드라 보우": "루드라의활",
+  "허리케인즈 퓨리": "허리케인퓨리",
+  "바람잡이": "윈드호크",
+  "켐메티 채찍": "슈메티",
+  "라리앗 채찍": "라리어트",
+  "젬드크라운": "쥬얼크라운",
+  "수녀모자": "코이프",
+  "실크로브": "실크 로브",
+  "세인트로브": "세인트 로브",
+  "네펜테스의 하프": "하프오브네펜데스",
+  "갈매기 낫": "크레센트사이더",
+  "아르발레스트": "알바레스트",
+  "배틀 액스": "배틀액스",
+  "실버로브": "실버 로브",
+  "롯드": "로드",
+  "그라디우스": "글라디우스",
+  "바그낙": "와그낙",
+  "깍궁": "각궁",
+  "불꽃의 책": "불의책",
+  "Greaves": "그리브",
+  "Eagle Wing": "윙오브이글",
+  "Bloodied Shackle Ball": "피묻은철구",
+  "Pantie": "삼각팬티",
+  "Memory Book": "메모라이즈북",
+  "암기책": "메모라이즈북",
+  "Iron Cain": "아이언케인",
+  "Angled Glasses": "도끼눈",
+  "반짝이는 옷": "글리터링클로스",
+  "Fortune Sword": "포츈 소드",
+  "카운터 대거": "카운터단검",
+  "영혼의 사슬": "영혼고리",
+  "보석 박힌 왕관": "쥬얼크라운",
+  "나방의날개가루": "나방의 날개가루",
+  "선인장의뾰족한침": "선인장의 뾰족한 침",
+  "마녀의별모래": "마녀의 별모래",
+  "오리데오콘원석": "오리데오콘 원석",
+  "투명한천조각": "투명한 천조각",
+  "Immaterial Arrow Quiver": "무형의 화살통",
+  "Oridecon Arrow Quiver": "오리데오콘 화살통",
+  "Steel Arrow Quiver": "강철의 화살통",
+  "Arrow of Wind": "바람의 화살",
+  "Yggdrasil Berry": "이그드라실의 열매",
+  "조각케이크": "케이크 조각",
+  "웰스쿠키": "잘 구워진 쿠키",
+  "페러스 카드": "레드 페러스 카드",
+  "로드 오브 데스 카드": "죽은자의주인 카드",
+  "스케골트(청) 카드": "스케골트 카드",
+  "스케골트(흑) 카드": "스케골트 카드",
+  "어쌔신크로스 에레메스(일반) 카드": "어쌔신크로스 에레메스 카드",
+  "하이프리스트 마가레타(일반) 카드": "하이프리스트 마가레타 카드",
+  "화이트스미스 하워드(일반) 카드": "하워드알트아이젠 카드",
+  "스나이퍼 세실(일반) 카드": "셰실디먼 카드",
+  "타나토스의 사념체 카드": "타나토스의기억 카드",
+  "커너투스 카드": "코르누투스 카드",
+  "떠돌이늑대 카드": "방랑하는 늑대 카드",
+  "먼지 카드": "더스티네스 카드",
+  "스템워름 카드": "스템웜 카드",
+  "스타이너 카드": "스테이너 카드",
+  "레이쓰 카드": "레이스 카드",
+  "천구 카드": "텐구 카드",
+  "타락한 대신관 카드": "히밤 카드",
+  "신벌의대행자 카드": "지키는 자 카드",
+  "아르마이어딘제 카드": "아르마이아 딘제(일반) 카드",
+  "휘케바인트리스 카드": "위케바인 트레스(일반) 카드",
+  "엘리게이터 카드": "알리게이터 카드",
+  "구식 조총병 카드": "파이어락 솔져 카드",
+  "저파룡 카드": "주포룡 카드",
+  "그레이트 장군 카드": "천하대장군 카드",
+  "방황하는 자 카드": "배회하는자 카드",
+  "잎사귀 캣 카드": "리프캣 카드",
+  "무스시펠라 카드": "머스키퓰라 카드",
+  "아크로우즈 카드": "아크라우스 카드",
+  "엑스큐서너 카드": "엑서큐서너 카드",
+  "오거투스 카드": "오우거투스 카드",
+  "테디베어 카드": "곰인형 카드",
+  "타타초 카드": "따따초 카드",
+  "호드렘림 카드": "호드렘린 카드",
+  "아르지오프 카드": "아르기오페 카드",
+  "펜 카드": "휀 카드",
+  "앙겔링 카드": "엔젤링 카드",
+  "반어인 카드": "머맨 카드",
+  "룻더 카드": "루드 카드",
+  "이그니젬 세니아(일반) 카드": "보스이그니젬 카드",
+  "코볼트(도끼) 카드": "코볼트 카드",
+  "코볼트(모닝스타) 카드": "코볼트 카드",
+  "투핸드소드": "카타나",
+  "투핸드액스": "투핸드액스_C",
+  "인면도화 카드": "묘괴 카드",
+  "스노우어 카드": "설인 카드"
 });
 function canonicalItemName(baseName){
   const mapped = ITEM_KEY_ALIASES[baseName];
@@ -4400,6 +4500,25 @@ function ensureSettings(p){
 // mon 의 드롭 테이블을 굴려 인벤에 넣는다.
 // opts.silent  로그 억제 (오프라인 시뮬)
 // opts.summary 있으면 획득 내역을 집계
+// 스틸·스내쳐 공통(원작 pc.cpp pc_steal_item). 드롭 목록을 앞에서부터 굴려 하나만 훔치고, 훔친 몬스터에게는 다시 통하지 않는다
+function stealItem(p, s, t, lv){
+  if(!t || !t.drops || t._stolen || t.isMvp || t.isSlave || mobHeldBy(t) || (t.statusEffects && t.statusEffects.stoneWait>0)) return '';
+  let rate=Math.trunc(((s.dex||0)-(t.dex||0))/2)+lv*6+4;
+  if(rate<1) return '';
+  for(const [k,dropRate] of Object.entries(t.drops)){
+    let it=DB.items[k];
+    if(!it || it.type==='카드' || Math.random()*100>=dropRate*rate/100) continue;
+    let name=it.slots>0 ? `${k} [${it.slots}]` : k;
+    if(!p.inventory) p.inventory={};
+    p.inventory[name]=(p.inventory[name]||0)+1;
+    t._stolen=true;
+    if(G.silentMode && G.silentSummary) G.silentSummary.items[name]=(G.silentSummary.items[name]||0)+1;
+    recordCombatEvent('loot',{item:name,monster:t.name});
+    return name;
+  }
+  return '';
+}
+
 function rollDrops(p, mon, opts, stats){
   if(!mon || !mon.drops) return;
   opts = opts || {};
@@ -6895,7 +7014,7 @@ function procResummonSlaves(p){
           let _se=_mvp.slaves[Math.floor(Math.random()*_mvp.slaves.length)];
           let _sm=DB.monsters[String(_se[0])];
           if(_sm){
-            G.battles.push(createCombatMonster(_se[0],_sm,{currentHp:_sm.hp,maxHp:_sm.hp,statusEffects:{},distance:getInitialDistance(p)}));
+            G.battles.push(createCombatMonster(_se[0],_sm,{currentHp:_sm.hp,maxHp:_sm.hp,statusEffects:{},distance:getInitialDistance(p),isSlave:true}));
             recordCombatEvent('monster_join',{monster:_sm.name,source:'legacy_mvp_slave'});
             log(`👥 <b>${_mvp.emoji}${_mvp.name}</b>${josa(_mvp.name,'이가')} <b>${_sm.emoji}${_sm.name}</b>${josa(_sm.name,'을를')} 소환!`,'warning');
             renderMonsters();
@@ -7345,15 +7464,11 @@ function processTurn(){
               log(`💥 <b>[스플래시]</b> ${other.name}에게 <span class="hl-dmg">${hit}</span> 피해!`,'dmg-dealt');
             });
           }
-          // D. 스내쳐: 기본 공격 명중 시 자동 스틸
-          { let snatchLv=(p.skills&&p.skills["스내쳐"])||0;
-            if(snatchLv>0&&!isC&&t.drops){
-              let dd=Object.keys(t.drops).filter(k=>DB.items[k]);  // 미등록 이름 제외
-              if(dd.length>0&&Math.random()<0.05+snatchLv*0.02){
-                let item=dd[Math.floor(Math.random()*dd.length)];
-                p.inventory[item]=(p.inventory[item]||0)+1;
-                log(`🤏 <b>[스내쳐]</b> [${item}] 자동 강탈!`,'level-up');
-              }
+          // D. 스내쳐: 기본 공격 명중 시 배운 레벨의 스틸 발동(원작 skill.cpp RG_SNATCHER, 활 제외)
+          { let snatchLv=(p.skills&&p.skills["스내쳐"])||0, stealLv=(p.skills&&p.skills["스틸"])||0;
+            if(snatchLv>0&&p.weaponType!=='활'&&Math.random()*1000<snatchLv*15+55+stealLv*10){
+              let item=stealItem(p,s,t,stealLv);
+              if(item) log(`🤏 <b>[스내쳐]</b> [${item}] 자동 강탈!`,'level-up');
             }
           }
           // 더블어택 패시브: 단검/카타르 장착 시 확률로 추가타
@@ -7940,7 +8055,7 @@ const JOB_TIER = {
 const WEAPON_LV_MIN_TIER = {1:0, 2:1, 3:2, 4:2};
 
 const EQUIP_SLOT_TYPES = ['투구_상단','투구_중단','투구_하단','무기','갑옷','방패','걸칠것','신발','악세1','악세2'];
-const TWO_HANDED_WEAPON_TYPES = ['양손검','양손도끼','양손봉','창','활'];
+const TWO_HANDED_WEAPON_TYPES = ['양손검','양손도끼','양손봉','창','양손창','활'];
 
 // [P1-C] 슬롯/장착가능 판정 — equipItem()이 실제로 쓰던 것과 정확히 같은 로직을 분리했다
 // (동작 변경 없음, 코드 이동). 장비 비교 UI(getEquipmentComparison)가 이 함수를 그대로
@@ -11927,7 +12042,7 @@ function spawnMvpSlaves(mvpMon, initDist){
   mvpMon.slaves.forEach(([sid,cnt])=>{
     let sm = DB.monsters[String(sid)]; if(!sm) return;
     for(let i=0;i<cnt;i++){
-      G.battles.push(createCombatMonster(sid,sm,{currentHp:sm.hp,maxHp:sm.hp,statusEffects:{},distance:initDist}));
+      G.battles.push(createCombatMonster(sid,sm,{currentHp:sm.hp,maxHp:sm.hp,statusEffects:{},distance:initDist,isSlave:true}));
       slaveNames.push(sm.emoji+sm.name);
     }
   });
@@ -13876,7 +13991,7 @@ const TUTORIAL_QUESTS = {
     type: "gather",
     target: "번데기",
     count: 10,
-    reward: { zeny: 5000, exp: 2600, jexp: 2400, items: { "실크로브": 1 } },
+    reward: { zeny: 5000, exp: 2600, jexp: 2400, items: { "실크 로브": 1 } },
     dialog: [
       { speaker:"마나", text:"게펜 마법사의 길은 험난하다네. 우선 훈련의 시작으로 푸파에게서 번데기 10개를 가져오게. 인내심을 시험하는 것이지." },
       { speaker:"player", choices:[

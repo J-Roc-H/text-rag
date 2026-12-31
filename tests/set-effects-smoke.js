@@ -1,5 +1,5 @@
 'use strict';
-// 원작 세트 125개와 픽키(알) 카드 (2026-12-31)
+// 원작 세트 122개와 픽키(알) 카드 (2026-12-31)
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const { html, items, runCalcStats, makePlayer, makeDB } = require('./_item-effect-harness');
 const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', f), 'utf8'));
@@ -23,9 +23,9 @@ function dress(set, over, skip, refine) {
 const stats = p => runCalcStats(DB, { player: p });
 const mine = (s, id) => s.itemEffects.ledger.filter(e => e.sourceId === id);
 
-// 1. 작동하는 세트 125개: 다 갖추면 켜지고, 하나라도 빠지면 꺼진다
+// 1. 작동하는 세트 122개: 다 갖추면 켜지고, 하나라도 빠지면 꺼진다
 const on = combos.filter(c => c.status === 'verified'), made = on.filter(c => c.fields);
-assert.strictEqual(on.length, 125); assert(made.length > 70);
+assert.strictEqual(on.length, 122); assert(made.length > 70);
 const keys = new Set(['cond', 'if', 'calc', 'autoBuff', 'hitStatus', 'hurtStatus', 'hitSpell', 'hurtSpell', 'killGain', 'killDrop', 'comaRace']);
 for (const c of on) {
   const over = { job: '로그', dex: 99, skills: { '스트립 아머': 5 } }, s = stats(dress(c, over, -1, { 무기: 10, 걸칠것: 10, 방패: 1, 투구_상단: 1 }));
@@ -37,7 +37,7 @@ for (const c of on) {
 }
 // 2. 같은 세트의 다른 판본은 겹쳐 적용되지 않는다
 for (const [a, b] of [['0002-01', '0002-02'], ['0012-01', '0014-01']]) { const s = stats(dress(by(a))); assert(mine(s, by(a).id).length && !mine(s, by(b).id).length, a); }
-assert.strictEqual(combos.filter(c => c.status === 'runtime-blocked').length, 8);
+assert.strictEqual(combos.filter(c => c.status === 'runtime-blocked').length, 11);
 assert.deepStrictEqual(combos.filter(c => c.status === 'unsupported').map(c => c.notWorking), [['이동 속도 증가'], ['처치 시 호박 파이 획득']]);
 // 3. 제련도 계산식
 {
@@ -109,4 +109,4 @@ for (const [k, v] of Object.entries(items)) assert(!/아직 작동 안 함/.test
   // 세트가 떨어뜨리거나 회복을 늘리는 아이템이 모두 게임에 있다
   for (const c of on) (function walk(f) { (f.killDrop || []).forEach(d => assert(items[d.item], c.id + d.item)); Object.keys(f.itemHeal || {}).forEach(k => assert(k === '*' || items[k], k)); (f.cond || []).forEach(walk); })(c.fields || {});
 }
-console.log('OK - 세트 125개 발동·판본 중복·제련식·조건·화살·전장 피해·회복, 픽키(알) 카드');
+console.log('OK - 세트 122개 발동·판본 중복·제련식·조건·화살·전장 피해·회복, 픽키(알) 카드');

@@ -127,13 +127,11 @@ def main():
     check("H: textragKey == 오딘의축복", ob['textragKey'] == '오딘의축복')
 
     # ══════════════════════════════════════════════
-    # I -- ambiguous decision 유지: B_Harword_Card는 review에서도 자동 선택하지
-    # 않고 ambiguous로 남긴다(두 후보 카드 보존).
+    # I -- B_Harword_Card: 두 후보 중 (일반) 카드가 다른 원작 카드로 확인·합쳐져 하나로 확정(2026-12-31).
     # ══════════════════════════════════════════════
     bh = by_aegis['B_Harword_Card']
-    check('I: B_Harword_Card는 ambiguous 유지', bh['status'] == 'ambiguous')
-    check('I: textragKey는 None(자동 선택 없음)', bh['textragKey'] is None)
-    check('I: candidate 2건 보존', len(bh['candidates']) == 2)
+    check('I: B_Harword_Card verified(Case D)', bh['status'] == 'verified')
+    check('I: textragKey == 화이트스미스 하워드 카드', bh['textragKey'] == '화이트스미스 하워드 카드')
 
     # ══════════════════════════════════════════════
     # J -- identity 개선 후 db-combos.json의 source-needed가 실제로 줄었다

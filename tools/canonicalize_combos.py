@@ -594,6 +594,18 @@ IDENTITY_COLLISION_JUDGMENTS = {
                     " 서로 달라(§ case 3) canonical을 고르지 않고 future promotion block으로"
                     " 처리한다.",
     },
+    "라이더휘장": {
+        "aegisNames": frozenset({"Rider_Insignia", "Rider_Insignia_"}),
+        "judgment": "exclusive-alias",
+        "evidence": "item_db_equip.yml: 둘 다 Type=Armor, Locations.Garment=true, Defense=4,"
+                    " Script(bAgi+2) 동일 -- 차이는 Rider_Insignia_만 Slots:1. 같은 걸칠것 슬롯이라 동시 장착 불가.",
+    },
+    "삼각팬티": {
+        "aegisNames": frozenset({"G_Strings", "G_Strings_"}),
+        "judgment": "exclusive-alias",
+        "evidence": "item_db_equip.yml: 둘 다 Type=Armor, Locations.Armor=true, Defense=4, Script 없음 --"
+                    " 차이는 G_Strings_만 Slots:1. 같은 방어구 슬롯이라 동시 장착 불가.",
+    },
     "런닝셔츠": {
         "aegisNames": frozenset({"Undershirt", "Undershirt_"}),
         "judgment": "exclusive-alias",

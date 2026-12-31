@@ -8,22 +8,24 @@
   "totalSourceEntries": 105,
   "totalVariants": 156,
   "statusCounts": {
-   "verified": 125,
+   "verified": 122,
    "source-needed": 21,
-   "runtime-blocked": 8,
+   "runtime-blocked": 11,
    "unsupported": 2
   },
   "identityMapUsed": true,
-  "identityVerifiedItemCount": 256,
+  "identityVerifiedItemCount": 257,
   "identityCollisionKeys": [
    "닌자슈츠",
+   "라이더휘장",
    "런닝셔츠",
    "롱혼",
    "매직코트",
+   "삼각팬티",
    "서바이버로드",
    "아머"
   ],
-  "identityCollisionGroupCount": 8
+  "identityCollisionGroupCount": 9
  },
  "combos": [
   {
@@ -792,8 +794,8 @@
      "aegisName": "B_Harword_Card",
      "rathenaItemId": 4361,
      "rathenaName": "MasterSmith Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "화이트스미스 하워드 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -1227,7 +1229,7 @@
      "aegisName": "Wing_Of_Eagle",
      "rathenaItemId": 2515,
      "rathenaName": "Eagle Wing",
-     "textragKey": "Eagle Wing",
+     "textragKey": "윙오브이글",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -2146,7 +2148,7 @@
      "aegisName": "Memorize_Book",
      "rathenaItemId": 2109,
      "rathenaName": "Memory Book",
-     "textragKey": "Memory Book",
+     "textragKey": "메모라이즈북",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -3216,7 +3218,7 @@
      "aegisName": "G_Strings",
      "rathenaItemId": 2339,
      "rathenaName": "Pantie",
-     "textragKey": "Pantie",
+     "textragKey": "삼각팬티",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -3254,13 +3256,16 @@
    "statusReasons": [],
    "identityCollision": {
     "collisionTextragKeys": [
-     "런닝셔츠"
+     "런닝셔츠",
+     "삼각팬티"
     ],
     "role": "canonical",
     "canonicalId": "rathena-pre-0036-01",
     "memberIds": [
      "rathena-pre-0036-01",
-     "rathena-pre-0036-02"
+     "rathena-pre-0036-02",
+     "rathena-pre-0036-03",
+     "rathena-pre-0036-04"
     ]
    }
   },
@@ -3277,7 +3282,7 @@
      "aegisName": "G_Strings",
      "rathenaItemId": 2339,
      "rathenaName": "Pantie",
-     "textragKey": "Pantie",
+     "textragKey": "삼각팬티",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -3317,13 +3322,16 @@
    ],
    "identityCollision": {
     "collisionTextragKeys": [
-     "런닝셔츠"
+     "런닝셔츠",
+     "삼각팬티"
     ],
     "role": "duplicate",
     "canonicalId": "rathena-pre-0036-01",
     "memberIds": [
      "rathena-pre-0036-01",
-     "rathena-pre-0036-02"
+     "rathena-pre-0036-02",
+     "rathena-pre-0036-03",
+     "rathena-pre-0036-04"
     ]
    }
   },
@@ -3374,15 +3382,20 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "verified",
-   "statusReasons": [],
+   "status": "runtime-blocked",
+   "statusReasons": [
+    "identity collision: rathena-pre-0036-01와 requiredItems·rawScript가 완전히 동일(원작에서는 같은 장비 슬롯의 exclusive alias -- IDENTITY_COLLISION_JUDGMENTS 참조). 원작에 없는 이중 적용을 막기 위해 canonical만 verified로 두고 이 variant는 runtime-blocked."
+   ],
    "identityCollision": {
     "collisionTextragKeys": [
-     "런닝셔츠"
+     "런닝셔츠",
+     "삼각팬티"
     ],
-    "role": "canonical",
-    "canonicalId": "rathena-pre-0036-03",
+    "role": "duplicate",
+    "canonicalId": "rathena-pre-0036-01",
     "memberIds": [
+     "rathena-pre-0036-01",
+     "rathena-pre-0036-02",
      "rathena-pre-0036-03",
      "rathena-pre-0036-04"
     ]
@@ -3437,15 +3450,18 @@
    "unsupportedEffects": [],
    "status": "runtime-blocked",
    "statusReasons": [
-    "identity collision: rathena-pre-0036-03와 requiredItems·rawScript가 완전히 동일(원작에서는 같은 장비 슬롯의 exclusive alias -- IDENTITY_COLLISION_JUDGMENTS 참조). 원작에 없는 이중 적용을 막기 위해 canonical만 verified로 두고 이 variant는 runtime-blocked."
+    "identity collision: rathena-pre-0036-01와 requiredItems·rawScript가 완전히 동일(원작에서는 같은 장비 슬롯의 exclusive alias -- IDENTITY_COLLISION_JUDGMENTS 참조). 원작에 없는 이중 적용을 막기 위해 canonical만 verified로 두고 이 variant는 runtime-blocked."
    ],
    "identityCollision": {
     "collisionTextragKeys": [
-     "런닝셔츠"
+     "런닝셔츠",
+     "삼각팬티"
     ],
     "role": "duplicate",
-    "canonicalId": "rathena-pre-0036-03",
+    "canonicalId": "rathena-pre-0036-01",
     "memberIds": [
+     "rathena-pre-0036-01",
+     "rathena-pre-0036-02",
      "rathena-pre-0036-03",
      "rathena-pre-0036-04"
     ]
@@ -5311,7 +5327,7 @@
      "aegisName": "Bloody_Iron_Ball",
      "rathenaItemId": 2655,
      "rathenaName": "Bloodied Shackle Ball",
-     "textragKey": "Bloodied Shackle Ball",
+     "textragKey": "피묻은철구",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -5444,7 +5460,17 @@
    "unsupportedEffects": [],
    "status": "verified",
    "statusReasons": [],
-   "identityCollision": null
+   "identityCollision": {
+    "collisionTextragKeys": [
+     "라이더휘장"
+    ],
+    "role": "canonical",
+    "canonicalId": "rathena-pre-0057-01",
+    "memberIds": [
+     "rathena-pre-0057-01",
+     "rathena-pre-0057-02"
+    ]
+   }
   },
   {
    "id": "rathena-pre-0057-02",
@@ -5468,7 +5494,7 @@
      "aegisName": "Rider_Insignia_",
      "rathenaItemId": 2530,
      "rathenaName": "Rider Insignia",
-     "textragKey": "Rider Insignia",
+     "textragKey": "라이더휘장",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -5486,9 +5512,21 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "verified",
-   "statusReasons": [],
-   "identityCollision": null
+   "status": "runtime-blocked",
+   "statusReasons": [
+    "identity collision: rathena-pre-0057-01와 requiredItems·rawScript가 완전히 동일(원작에서는 같은 장비 슬롯의 exclusive alias -- IDENTITY_COLLISION_JUDGMENTS 참조). 원작에 없는 이중 적용을 막기 위해 canonical만 verified로 두고 이 variant는 runtime-blocked."
+   ],
+   "identityCollision": {
+    "collisionTextragKeys": [
+     "라이더휘장"
+    ],
+    "role": "duplicate",
+    "canonicalId": "rathena-pre-0057-01",
+    "memberIds": [
+     "rathena-pre-0057-01",
+     "rathena-pre-0057-02"
+    ]
+   }
   },
   {
    "id": "rathena-pre-0057-03",
@@ -5576,7 +5614,17 @@
    "unsupportedEffects": [],
    "status": "verified",
    "statusReasons": [],
-   "identityCollision": null
+   "identityCollision": {
+    "collisionTextragKeys": [
+     "라이더휘장"
+    ],
+    "role": "canonical",
+    "canonicalId": "rathena-pre-0057-04",
+    "memberIds": [
+     "rathena-pre-0057-04",
+     "rathena-pre-0057-05"
+    ]
+   }
   },
   {
    "id": "rathena-pre-0057-05",
@@ -5600,7 +5648,7 @@
      "aegisName": "Rider_Insignia_",
      "rathenaItemId": 2530,
      "rathenaName": "Rider Insignia",
-     "textragKey": "Rider Insignia",
+     "textragKey": "라이더휘장",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -5618,9 +5666,21 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "verified",
-   "statusReasons": [],
-   "identityCollision": null
+   "status": "runtime-blocked",
+   "statusReasons": [
+    "identity collision: rathena-pre-0057-04와 requiredItems·rawScript가 완전히 동일(원작에서는 같은 장비 슬롯의 exclusive alias -- IDENTITY_COLLISION_JUDGMENTS 참조). 원작에 없는 이중 적용을 막기 위해 canonical만 verified로 두고 이 variant는 runtime-blocked."
+   ],
+   "identityCollision": {
+    "collisionTextragKeys": [
+     "라이더휘장"
+    ],
+    "role": "duplicate",
+    "canonicalId": "rathena-pre-0057-04",
+    "memberIds": [
+     "rathena-pre-0057-04",
+     "rathena-pre-0057-05"
+    ]
+   }
   },
   {
    "id": "rathena-pre-0057-06",
@@ -6513,7 +6573,7 @@
      "aegisName": "Ring_Of_Rogue",
      "rathenaItemId": 2620,
      "rathenaName": "Rogue's Treasure",
-     "textragKey": "Rogue's Treasure",
+     "textragKey": "도적의반지",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -6572,7 +6632,7 @@
      "aegisName": "Ring_Of_Rogue",
      "rathenaItemId": 2620,
      "rathenaName": "Rogue's Treasure",
-     "textragKey": "Rogue's Treasure",
+     "textragKey": "도적의반지",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -9124,7 +9184,7 @@
      "aegisName": "Lude_Card",
      "rathenaItemId": 4193,
      "rathenaName": "Lude Card",
-     "textragKey": "룻더 카드",
+     "textragKey": "루드 카드",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false

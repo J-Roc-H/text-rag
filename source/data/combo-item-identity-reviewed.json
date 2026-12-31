@@ -2039,17 +2039,13 @@
   },
   {
    "aegisName": "B_Harword_Card",
-   "textragKey": null,
-   "decision": "ambiguous",
-   "evidenceCase": null,
+   "textragKey": "화이트스미스 하워드 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
    "reviewed": true,
    "evidence": [
-    "rAthena mob_db.yml Id 1648 AegisName=B_HARWORD Name='Whitesmith Howard' -- 이 이름 자체는 TextRAG 몬스터 '화이트스미스 하워드'(id 241)/'화이트스미스 하워드(일반)'(id 333) 둘 다와 부합해 어느 쪽 TextRAG 몬스터가 rAthena Id 1648인지 확정할 근거가 없음(MONSTER_AI_AUDIT.md 감사표에 1648 원작 ID 행 자체가 없음).",
-    "추가로 실제 rAthena Script(`bonus bBreakWeaponRate,1000;` -- 무기파괴 10%만)를 '화이트스미스 하워드 카드'의 TextRAG desc('무기파괴10%+방어구파괴7%')와 대조하면 효과 내용이 정확히 일치하지 않음 -- 이 카드가 진짜 대응인지도 불확실해져 verified 승격 근거가 약하다고 판단, ambiguous로 유지."
-   ],
-   "candidates": [
-    "화이트스미스 하워드 카드",
-    "화이트스미스 하워드(일반) 카드"
+    "item_db_etc.yml B_Harword_Card Script 'bonus bBreakWeaponRate,1000; bonus bBreakArmorRate,700;' == TextRAG 화이트스미스 하워드 카드(무기 파괴 10%·방어구 파괴 7%)(card-scripts.json)",
+    "다른 후보였던 화이트스미스 하워드(일반) 카드는 Harword_Card(4244)와 같아 하워드알트아이젠 카드로 합침(2026-12-31)"
    ]
   },
   {
@@ -2445,6 +2441,18 @@
     "rAthena Id 5401 (Black Frame Glasses), 고정 판본 원문 대조(2026-12-31)",
     "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
     "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Lude_Card",
+   "textragKey": "루드 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "card-scripts.json: 루드 카드 == Lude_Card",
+    "rAthena mob_db.yml Id 1509 Lude(Lv 36, HP 3214) == TextRAG 몬스터 루드(Lv 36, HP 3214)",
+    "룻더 카드는 같은 원작 카드의 다른 표기라 루드 카드로 합침(2026-12-31)"
    ]
   }
  ]

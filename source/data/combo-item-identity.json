@@ -2,8 +2,7 @@
  "sourceCommit": "e985006171d2eb320ee512a653f4c83aea3d81b6",
  "totalItems": 278,
  "statusCounts": {
-  "verified": 256,
-  "ambiguous": 1,
+  "verified": 257,
   "unresolved-existing": 19,
   "missing": 2
  },
@@ -145,18 +144,18 @@
      ]
     },
     {
-     "textragKey": "글라디우스",
-     "signals": [
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "콤보 배틀 글러브",
      "signals": [
       "buy",
       "atk-exact",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "이블 본 완드",
+     "signals": [
+      "buy",
+      "weight",
       "weaponLv"
      ]
     }
@@ -280,7 +279,7 @@
      ]
     },
     {
-     "textragKey": "실크로브",
+     "textragKey": "실크 로브",
      "signals": [
       "weight",
       "def-exact",
@@ -429,12 +428,9 @@
    "rathenaType": "Ammo",
    "textragKey": "바람의 화살",
    "status": "verified",
-   "evidenceCase": "C",
+   "evidenceCase": "A",
    "evidence": [
-    "영문 스텁 'Arrow of Wind'(_krPending=true)는 desc가 '원작 데이터... 한글명 미정' placeholder이고 atk/element 필드가 전혀 없어 게임에서 실제로 아무 효과도 내지 않는다.",
-    "'바람의 화살'은 이미 완성된 한글 정본으로 element=풍속성(Wind와 의미 일치), buy=3/sell=1/weight=0.2 전부 rAthena Arrow_Of_Wind(Buy 3, Weight 2 -> /10 = 0.2)와 정확히 일치.",
-    "atk: rAthena Attack=30이지만 TextRAG는 25 — 단, 같은 원소 화살 계열인 Fire_Arrow/Stone_Arrow/Crystal_Arrow(전부 rAthena Attack=30)도 이미 Case A로 확정된 TextRAG 대응 아이템(불화살/암석 화살/수정 화살)이 전부 atk=25로 동일하게 낮춰져 있음을 확인 (project 차원의 의도적 원소 화살 밸런스 조정, 이 항목만의 우연이 아님) — 이 30->25 패턴이 가족 전체에 일관되므로 반례가 아니라 확증으로 판단.",
-    "db-monsters.json의 오크 아처(ID 130) 드롭 목록이 영문 스텁 키 'Arrow of Wind'를 직접 참조하고 있음을 확인 — 즉 현재 드롭 테이블은 (효과 없는) 영문 스텁을 주고 있고, 실제로 완성된 아이템은 별도의 '바람의 화살'이다. 드롭 테이블 자체는 이번 단계에서 수정하지 않는다(§24) — identity만 기록."
+    "TextRAG '바람의 화살'._aegis == 'Arrow_Of_Wind' (exact, unique)"
    ],
    "candidates": []
   },
@@ -559,27 +555,14 @@
    "rathenaItemId": 4361,
    "rathenaName": "MasterSmith Card",
    "rathenaType": "Card",
-   "textragKey": null,
-   "status": "ambiguous",
-   "evidenceCase": null,
+   "textragKey": "화이트스미스 하워드 카드",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "rAthena mob_db.yml Id 1648 AegisName=B_HARWORD Name='Whitesmith Howard' -- 이 이름 자체는 TextRAG 몬스터 '화이트스미스 하워드'(id 241)/'화이트스미스 하워드(일반)'(id 333) 둘 다와 부합해 어느 쪽 TextRAG 몬스터가 rAthena Id 1648인지 확정할 근거가 없음(MONSTER_AI_AUDIT.md 감사표에 1648 원작 ID 행 자체가 없음).",
-    "추가로 실제 rAthena Script(`bonus bBreakWeaponRate,1000;` -- 무기파괴 10%만)를 '화이트스미스 하워드 카드'의 TextRAG desc('무기파괴10%+방어구파괴7%')와 대조하면 효과 내용이 정확히 일치하지 않음 -- 이 카드가 진짜 대응인지도 불확실해져 verified 승격 근거가 약하다고 판단, ambiguous로 유지."
+    "item_db_etc.yml B_Harword_Card Script 'bonus bBreakWeaponRate,1000; bonus bBreakArmorRate,700;' == TextRAG 화이트스미스 하워드 카드(무기 파괴 10%·방어구 파괴 7%)(card-scripts.json)",
+    "다른 후보였던 화이트스미스 하워드(일반) 카드는 Harword_Card(4244)와 같아 하워드알트아이젠 카드로 합침(2026-12-31)"
    ],
-   "candidates": [
-    {
-     "textragKey": "화이트스미스 하워드 카드",
-     "signals": [
-      "case-d-review-ambiguous"
-     ]
-    },
-    {
-     "textragKey": "화이트스미스 하워드(일반) 카드",
-     "signals": [
-      "case-d-review-ambiguous"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Baby_Leopard_Card",
@@ -687,15 +670,6 @@
      ]
     },
     {
-     "textragKey": "하드커버 북",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "무형검",
      "signals": [
       "buy",
@@ -718,6 +692,14 @@
      "signals": [
       "buy",
       "atk-exact",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "헌팅스피어",
+     "signals": [
+      "buy",
+      "slots",
       "weaponLv"
      ]
     }
@@ -1110,11 +1092,11 @@
    "rathenaItemId": 2655,
    "rathenaName": "Bloodied Shackle Ball",
    "rathenaType": "Armor",
-   "textragKey": "Bloodied Shackle Ball",
+   "textragKey": "피묻은철구",
    "status": "verified",
    "evidenceCase": "A",
    "evidence": [
-    "TextRAG 'Bloodied Shackle Ball'._aegis == 'Bloody_Iron_Ball' (exact, unique)"
+    "TextRAG '피묻은철구'._aegis == 'Bloody_Iron_Ball' (exact, unique)"
    ],
    "candidates": []
   },
@@ -1139,14 +1121,6 @@
      ]
     },
     {
-     "textragKey": "도끼눈",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "나비가면",
      "signals": [
       "buy",
@@ -1164,6 +1138,14 @@
     },
     {
      "textragKey": "타키우스눈가리개",
+     "signals": [
+      "buy",
+      "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "배틀온라인",
      "signals": [
       "buy",
       "weight",
@@ -1791,7 +1773,7 @@
      ]
     },
     {
-     "textragKey": "허리케인즈 퓨리",
+     "textragKey": "골든 메이스",
      "signals": [
       "buy",
       "slots",
@@ -2317,14 +2299,6 @@
      ]
     },
     {
-     "textragKey": "모로크_현신1",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "모로크_인장",
      "signals": [
       "buy",
@@ -2440,15 +2414,6 @@
      ]
     },
     {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "그랜드크로스",
      "signals": [
       "buy",
@@ -2468,6 +2433,15 @@
     },
     {
      "textragKey": "나간",
+     "signals": [
+      "buy",
+      "atk-exact",
+      "slots",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "베르세르크",
      "signals": [
       "buy",
       "atk-exact",
@@ -2521,7 +2495,7 @@
      ]
     },
     {
-     "textragKey": "라이더휘장",
+     "textragKey": "라이더휘장_M",
      "signals": [
       "buy",
       "def-exact",
@@ -2529,7 +2503,7 @@
      ]
     },
     {
-     "textragKey": "라이더휘장_M",
+     "textragKey": "불꽃망토",
      "signals": [
       "buy",
       "def-exact",
@@ -2719,7 +2693,7 @@
      ]
     },
     {
-     "textragKey": "드래곤 슬레이어",
+     "textragKey": "동양의 류트",
      "signals": [
       "buy",
       "atk-exact",
@@ -2728,7 +2702,7 @@
      ]
     },
     {
-     "textragKey": "루드라 보우",
+     "textragKey": "퀸즈 채찍",
      "signals": [
       "buy",
       "atk-exact",
@@ -2846,15 +2820,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "도끼눈",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "3D안경",
      "signals": [
       "buy",
@@ -2883,6 +2848,15 @@
     },
     {
      "textragKey": "망원경",
+     "signals": [
+      "buy",
+      "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "악마날개귀",
      "signals": [
       "buy",
       "weight",
@@ -2907,15 +2881,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "도끼눈",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "3D안경",
      "signals": [
       "buy",
@@ -2944,6 +2909,15 @@
     },
     {
      "textragKey": "망원경",
+     "signals": [
+      "buy",
+      "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "악마날개귀",
      "signals": [
       "buy",
       "weight",
@@ -3200,14 +3174,6 @@
      ]
     },
     {
-     "textragKey": "도끼눈",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "나비가면",
      "signals": [
       "buy",
@@ -3225,6 +3191,14 @@
     },
     {
      "textragKey": "타키우스눈가리개",
+     "signals": [
+      "buy",
+      "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "배틀온라인",
      "signals": [
       "buy",
       "weight",
@@ -3712,11 +3686,11 @@
    "rathenaItemId": 2339,
    "rathenaName": "Pantie",
    "rathenaType": "Armor",
-   "textragKey": "Pantie",
+   "textragKey": "삼각팬티",
    "status": "verified",
    "evidenceCase": "A",
    "evidence": [
-    "TextRAG 'Pantie'._aegis == 'G_Strings' (exact, unique)"
+    "TextRAG '삼각팬티'._aegis == 'G_Strings' (exact, unique)"
    ],
    "candidates": []
   },
@@ -3736,17 +3710,7 @@
     "slots 1 == TextRAG 1",
     "rAthena Name 'Pantie' -> TextRAG desc '의외로 방어력이 있는 삼각팬티'(속옷류 아이템으로 동일 테마, 직역은 아니고 의역)"
    ],
-   "candidates": [
-    {
-     "textragKey": "삼각팬티",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Gae_Bolg",
@@ -3779,14 +3743,6 @@
      ]
     },
     {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "드래곤슬레이어",
      "signals": [
       "buy",
@@ -3796,6 +3752,14 @@
     },
     {
      "textragKey": "문라이트소드",
+     "signals": [
+      "buy",
+      "slots",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "그랜드크로스",
      "signals": [
       "buy",
       "slots",
@@ -4236,14 +4200,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "weight",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "문라이트소드",
      "signals": [
       "buy",
@@ -4273,6 +4229,14 @@
       "buy",
       "slots",
       "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "크로체스태프",
+     "signals": [
+      "buy",
+      "weight",
+      "slots"
      ]
     }
    ]
@@ -4306,14 +4270,6 @@
      ]
     },
     {
-     "textragKey": "롱기누스의창",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "허리케인퓨리",
      "signals": [
       "buy",
@@ -4331,6 +4287,14 @@
     },
     {
      "textragKey": "그림투스",
+     "signals": [
+      "buy",
+      "atk-exact",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "롱기누스의 창",
      "signals": [
       "buy",
       "atk-exact",
@@ -4931,13 +4895,13 @@
    "rathenaItemId": 4193,
    "rathenaName": "Lude Card",
    "rathenaType": "Card",
-   "textragKey": "룻더 카드",
+   "textragKey": "루드 카드",
    "status": "verified",
-   "evidenceCase": "B-card",
+   "evidenceCase": "D",
    "evidence": [
-    "rAthena mob_db.yml Drops/MvpDrops: 원작 몬스터 ID [1509]가 'Lude_Card'를 직접 드롭 목록에 명시(AegisName exact, 이름 유사도 추측 아님)",
-    "MONSTER_AI_AUDIT.md(pre-re@e985006)가 이미 검증한 원작 ID ['1509'] -> TextRAG 한글명 '룻더'",
-    "TextRAG db-items.json에 '룻더 카드'(type=카드)가 정확히 존재"
+    "card-scripts.json: 루드 카드 == Lude_Card",
+    "rAthena mob_db.yml Id 1509 Lude(Lv 36, HP 3214) == TextRAG 몬스터 루드(Lv 36, HP 3214)",
+    "룻더 카드는 같은 원작 카드의 다른 표기라 루드 카드로 합침(2026-12-31)"
    ],
    "candidates": []
   },
@@ -4971,15 +4935,6 @@
      ]
     },
     {
-     "textragKey": "현자의 일기",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "전기뱀장어",
      "signals": [
       "buy",
@@ -4998,9 +4953,17 @@
      ]
     },
     {
-     "textragKey": "브로드소드",
+     "textragKey": "베체르액스",
      "signals": [
-      "weight",
+      "buy",
+      "slots",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "팔켄블리츠",
+     "signals": [
+      "atk-exact",
       "slots",
       "weaponLv"
      ]
@@ -5760,11 +5723,11 @@
    "rathenaItemId": 2109,
    "rathenaName": "Memory Book",
    "rathenaType": "Armor",
-   "textragKey": "Memory Book",
+   "textragKey": "메모라이즈북",
    "status": "verified",
    "evidenceCase": "A",
    "evidence": [
-    "TextRAG 'Memory Book'._aegis == 'Memorize_Book' (exact, unique)"
+    "TextRAG '메모라이즈북'._aegis == 'Memorize_Book' (exact, unique)"
    ],
    "candidates": []
   },
@@ -5782,15 +5745,6 @@
    "candidates": [
     {
      "textragKey": "스프린트메일",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "메모라이즈북",
      "signals": [
       "buy",
       "weight",
@@ -5819,6 +5773,14 @@
      "signals": [
       "buy",
       "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "초보자용쉴드",
+     "signals": [
+      "weight",
+      "def-exact",
       "slots"
      ]
     }
@@ -6306,7 +6268,7 @@
      ]
     },
     {
-     "textragKey": "도끼눈",
+     "textragKey": "하트파운데이션",
      "signals": [
       "weight",
       "def-exact",
@@ -6668,14 +6630,6 @@
      ]
     },
     {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "디바인크로스",
      "signals": [
       "buy",
@@ -6688,6 +6642,14 @@
      "signals": [
       "buy",
       "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "나간",
+     "signals": [
+      "buy",
+      "atk-exact",
       "slots"
      ]
     }
@@ -6945,15 +6907,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "도끼눈",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "3D안경",
      "signals": [
       "buy",
@@ -6982,6 +6935,15 @@
     },
     {
      "textragKey": "망원경",
+     "signals": [
+      "buy",
+      "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "악마날개귀",
      "signals": [
       "buy",
       "weight",
@@ -7170,7 +7132,7 @@
      ]
     },
     {
-     "textragKey": "현자의 일기",
+     "textragKey": "바이나",
      "signals": [
       "buy",
       "slots",
@@ -7319,14 +7281,6 @@
      ]
     },
     {
-     "textragKey": "라이더휘장",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact"
-     ]
-    },
-    {
      "textragKey": "라이더휘장_M",
      "signals": [
       "buy",
@@ -7349,11 +7303,11 @@
    "rathenaItemId": 2530,
    "rathenaName": "Rider Insignia",
    "rathenaType": "Armor",
-   "textragKey": "Rider Insignia",
+   "textragKey": "라이더휘장",
    "status": "verified",
    "evidenceCase": "A",
    "evidence": [
-    "TextRAG 'Rider Insignia'._aegis == 'Rider_Insignia_' (exact, unique)"
+    "TextRAG '라이더휘장'._aegis == 'Rider_Insignia_' (exact, unique)"
    ],
    "candidates": []
   },
@@ -7375,15 +7329,6 @@
     "TextRAG desc가 명시적으로 '(각인)'이라 부기 -- rAthena AegisName의 '_M' 접미사와 대응하는 것으로 판단"
    ],
    "candidates": [
-    {
-     "textragKey": "라이더휘장",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
     {
      "textragKey": "라이더휘장_M",
      "signals": [
@@ -7415,6 +7360,14 @@
      "signals": [
       "buy",
       "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "드래곤의숨결",
+     "signals": [
+      "buy",
+      "def-exact",
       "slots"
      ]
     }
@@ -7556,11 +7509,11 @@
    "rathenaItemId": 2620,
    "rathenaName": "Rogue's Treasure",
    "rathenaType": "Armor",
-   "textragKey": "Rogue's Treasure",
+   "textragKey": "도적의반지",
    "status": "verified",
    "evidenceCase": "A",
    "evidence": [
-    "TextRAG 'Rogue's Treasure'._aegis == 'Ring_Of_Rogue' (exact, unique)"
+    "TextRAG '도적의반지'._aegis == 'Ring_Of_Rogue' (exact, unique)"
    ],
    "candidates": []
   },
@@ -8161,7 +8114,7 @@
      ]
     },
     {
-     "textragKey": "네이건",
+     "textragKey": "드래곤슬레이어",
      "signals": [
       "buy",
       "slots",
@@ -8169,7 +8122,7 @@
      ]
     },
     {
-     "textragKey": "드래곤슬레이어",
+     "textragKey": "문라이트소드",
      "signals": [
       "buy",
       "slots",
@@ -8592,7 +8545,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "네이건",
+     "textragKey": "나간",
      "signals": [
       "buy",
       "weight",
@@ -8660,11 +8613,9 @@
    "rathenaType": "Ammo",
    "textragKey": "강철의 화살",
    "status": "verified",
-   "evidenceCase": "C",
+   "evidenceCase": "A",
    "evidence": [
-    "영문 스텁 'Steel Arrow'(_krPending=true)도 동일하게 atk/element 필드가 없는 placeholder.",
-    "'강철의 화살'은 buy=4/sell=2/weight=0.2 전부 rAthena Steel_Arrow(Buy 4, Weight 2 -> 0.2)와 정확히 일치, atk=40도 rAthena Attack=40과 정확히 일치(이 화살은 원소가 없는 범용 화살이라 Arrow_Of_Wind류의 원소 화살 밸런스 조정 대상이 아님 — element=무속성으로 일관됨).",
-    "db-monsters.json 오크 아처(ID 130) 드롭 목록이 영문 스텁 키 'Steel Arrow'를 직접 참조 — Arrow_Of_Wind와 동일한 상황."
+    "TextRAG '강철의 화살'._aegis == 'Steel_Arrow' (exact, unique)"
    ],
    "candidates": []
   },
@@ -8771,14 +8722,6 @@
      ]
     },
     {
-     "textragKey": "아르발레스트",
-     "signals": [
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "스태프오브데아",
      "signals": [
       "weight",
@@ -8830,14 +8773,6 @@
       "buy",
       "weight",
       "atk-exact",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "아르발레스트",
-     "signals": [
-      "weight",
-      "slots",
       "weaponLv"
      ]
     },
@@ -9641,14 +9576,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "weight",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "헌팅스피어",
      "signals": [
       "buy",
@@ -9678,6 +9605,14 @@
       "buy",
       "weight",
       "slots"
+     ]
+    },
+    {
+     "textragKey": "나간",
+     "signals": [
+      "buy",
+      "weight",
+      "weaponLv"
      ]
     }
    ]
@@ -9812,11 +9747,11 @@
    "rathenaItemId": 2515,
    "rathenaName": "Eagle Wing",
    "rathenaType": "Armor",
-   "textragKey": "Eagle Wing",
+   "textragKey": "윙오브이글",
    "status": "verified",
    "evidenceCase": "A",
    "evidence": [
-    "TextRAG 'Eagle Wing'._aegis == 'Wing_Of_Eagle' (exact, unique)"
+    "TextRAG '윙오브이글'._aegis == 'Wing_Of_Eagle' (exact, unique)"
    ],
    "candidates": []
   },
@@ -9894,15 +9829,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
      "textragKey": "디바인크로스",
      "signals": [
       "buy",
@@ -9931,6 +9857,15 @@
     },
     {
      "textragKey": "블러디 로어",
+     "signals": [
+      "buy",
+      "atk-exact",
+      "slots",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "궁그닐",
      "signals": [
       "buy",
       "atk-exact",

@@ -11,7 +11,7 @@ const {
   items, runCalcStats, makeTriggerItemEffects, makePlayer, makeDB, pickRealItems,
 } = require('./_item-effect-harness');
 
-const fixtures = pickRealItems(['드롭스 카드', '파브르 카드', '고렘 카드', '프리오니 카드', '아르기오페 카드', '반어인 카드']);
+const fixtures = pickRealItems(['드롭스 카드', '파브르 카드', '고렘 카드', '프리오니 카드', '아르기오페 카드', '머맨 카드']);
 
 // ── 1. 중복 제거된 stat 카드(드롭스 카드: DEX+1/HIT+3)가 정확히 1회만 적용되는지 ──
 // 주의: calcStats()의 HIT 공식은 totalHit = lv + totDex + bonus.hit 이므로, DEX+1은
