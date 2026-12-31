@@ -460,7 +460,7 @@ CARD_NAME_EXCEPTIONS = {
     "아노펠레스": "위레스 카드",  # 원작 1627 Anopheles_Card
 }
 # 원작에서 여러 형태가 한 카드를 같이 드롭: 괄호 뗀 이름의 카드 (tools/add_pilot_monsters.py SHARED_CARDS와 같음)
-CARD_SHARED_BASES = {"플라즈마"}
+CARD_SHARED_BASES = {"플라즈마", "베나투", "디미크"}
 
 
 def audit_monster_cards(pilot, monsters, items):

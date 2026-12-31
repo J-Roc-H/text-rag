@@ -65,7 +65,9 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                "npc/pre-re/mobs/fields/amatsu.txt", "npc/pre-re/mobs/dungeons/ama_dun.txt",
                "npc/pre-re/mobs/fields/louyang.txt", "npc/pre-re/mobs/dungeons/lou_dun.txt", "npc/pre-re/mobs/fields/splendide.txt",
                # 아유타야 (2026-12-31) — 게임에 없던 원작 지역. 마을은 만들지 않고 로컬라이징 투어로 다리
-               "npc/pre-re/mobs/fields/ayothaya.txt", "npc/pre-re/mobs/dungeons/ayo_dun.txt"]
+               "npc/pre-re/mobs/fields/ayothaya.txt", "npc/pre-re/mobs/dungeons/ayo_dun.txt",
+               # 유페로스 (2026-12-31) — 유노 필드 07의 동굴(jupe_cave)을 지나 1·2층, 코어. 관문 퍼즐 방(jupe_gate·area·ele)은 만들지 않는다
+               "npc/pre-re/mobs/dungeons/juperos.txt"]
 
 # 끝없는 탑(2026-12-31): 출현 파일이 없고 인스턴스 스크립트가 층마다 부른다. 원작처럼 25층씩 한 맵(1@tower~4@tower)으로 모으고
 # 층 보스(MVP)는 일반 출현에서 뺀다. 5·6층 맵(100층 이후 연출)은 만들지 않는다
@@ -79,7 +81,7 @@ PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
                    r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d"
                    r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower"
-                   r"|xmas_fild01|xmas_dun0\d|kh_dun0\d|ama_fild01|ama_dun0\d|lou_fild01|lou_dun0\d|spl_fild0\d|ayo_fild0\d|ayo_dun0\d)$")
+                   r"|xmas_fild01|xmas_dun0\d|kh_dun0\d|ama_fild01|ama_dun0\d|lou_fild01|lou_dun0\d|spl_fild0\d|ayo_fild0\d|ayo_dun0\d|juperos_0[12]|jupe_core)$")
 
 
 def group_of(map_id):
@@ -226,6 +228,10 @@ def group_of(map_id):
         return "아유타야 필드", f"아유타야 필드 {map_id[-2:]}"
     if map_id.startswith("ayo_dun"):
         return "아유타야 던전", f"아유타야 던전 {int(map_id[-2:])}층"
+    if map_id == "jupe_core":
+        return "유페로스", "유페로스 코어"
+    if map_id.startswith("juperos"):
+        return "유페로스", f"유페로스 {int(map_id[-2:])}층"
     if map_id.endswith("@tower"):
         n = int(map_id[0])
         return "끝없는 탑", f"끝없는 탑 {n * 25 - 24}~{min(n * 25, 99)}층"
@@ -276,16 +282,15 @@ BRIDGE_RULES = [
 # 타나토스 타워 연출 맵(tha_scene01, 몬스터 없음)은 휘겔 필드 01 <-> 타워 1층 통로라 접는다
 PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "thana_step", "tha_scene01",
                "nameless_i", "nameless_in", "mosk_fild01",
-               "ama_in01"}  # 이름없는 섬의 낮·건물 안, 모스코비아 고래섬 앞(몬스터 없음)
+               "jupe_cave", "ama_in01"}  # 이름없는 섬의 낮·건물 안, 모스코비아 고래섬 앞(몬스터 없음)
 # 같은 곳의 다른 판본 맵: 원정대가 들어온 뒤의 차원 균열(moc_fild22b)은 차원 균열 2로 본다
 SAME_MAP = {"moc_fild22b": "moc_fild22"}
 # 변환하지 않는 원작 맵
 # 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
-# 주피로스 입구 동굴(jupe_cave)은 TextRag에 대응 지역이 없어 유노 필드 07의 그 워프를 잇지 않는다(2026-12-11)
 # 생체연구소 큐브(lhz_cube, 퀘스트 퍼즐 방)·타나토스의 사념체 방(thana_boss, 스크립트 소환 MVP 방)은 출현 파일에 없어 잇지 않는다
 # 휘겔 퀘스트 맵(que_hugel, 오딘 신전 북쪽의 퀘스트 이동)도 잇지 않는다
 # 라헬 퀘스트 맵 — 얼음 동굴 4층(ice_dun04, 퀘스트로만 가는 방, 원작 pre-re 출현 없음)·성역 이미르 방(que_san04)
-EXCLUDE = {"mosk_que", "mosk_in", "manuk", "gef_dun03", "jupe_cave", "lhz_cube", "thana_boss", "que_hugel",
+EXCLUDE = {"mosk_que", "mosk_in", "manuk", "gef_dun03", "lhz_cube", "thana_boss", "que_hugel",
            "ice_dun04", "que_san04",
            "splendide",  # 스플렌디드 마을(TextRag에 없음) — 필드 02에서 이세계 캠프로만 오간다
            "aru_gld"}  # 아루나펠츠 공성 영지(베인스 필드 02 출구, 2026-12-12) — TextRag에 공성전 없음
@@ -316,6 +321,8 @@ QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"},
 # 산타(알데바란 → 루티에 필드), 킬 하이르 공장 입구와 승강기, 아마쯔 성의 던전 입구도 스크립트 길이다
 EXTRA_EDGES = [("aldebaran", "xmas_fild01"), ("yuno_fild08", "kh_dun01"), ("kh_dun01", "kh_dun02"), ("kh_dun02", "kh_dun01"),
                ("amatsu", "ama_dun01"), ("ama_dun01", "amatsu"),
+               # 코어는 원작에 걸어 나오는 길이 없다. 갇히지 않게 2층으로 돌아오는 길을 둔다
+               ("juperos_01", "juperos_02"), ("juperos_02", "juperos_01"), ("juperos_02", "jupe_core"), ("jupe_core", "juperos_02"),
                ("ayo_fild01", "ayo_fild02"), ("ayo_fild02", "ayo_fild01"), ("ayo_dun01", "ayo_dun02"),
                ("moc_fild21", "moc_fild22"), ("moc_fild22", "moc_fild21"), ("alberta", "1@tower"), ("1@tower", "alberta")] + \
               [e for n in (1, 2, 3) for e in ((f"{n}@tower", f"{n + 1}@tower"), (f"{n + 1}@tower", f"{n}@tower"))]

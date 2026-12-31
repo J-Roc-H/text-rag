@@ -356,7 +356,7 @@ function req(textragKey, isAmmo) { return { textragKey: textragKey, resolved: tr
 
 // ══════════════════════════════════════════════
 // O-2b — 서로 다른 source entry(9, 33) 콤보의 독립 중첩. 0009-01(고대의마법+매직코트)과
-// 0033-02(요정의귀+스컬캡)는 요구 아이템이 완전히 겹치지 않는 진짜 별개 콤보다. 무기/갑옷/
+// 0033-02(요정의 귀+스컬캡)는 요구 아이템이 완전히 겹치지 않는 진짜 별개 콤보다. 무기/갑옷/
 // 투구_상단/투구_중단 4슬롯을 모두 채우면 두 콤보가 동시에, 서로 간섭 없이 각자의 전체
 // ledger row를 남겨야 한다(요구사항: source entry 단위 일반 dedup이 이런 완전 무관한
 // 조합까지 새어 들어가지 않았음을 실제 장착 가능한 데이터로 재확인).
@@ -368,9 +368,9 @@ function req(textragKey, isAmmo) { return { textragKey: textragKey, resolved: tr
   assert.ok(v9 && v33 && v9.status === 'verified' && v33.status === 'verified', 'O-2b: 0009-01/0033-02 둘 다 verified');
   assert.strictEqual(v33.identityCollision, null, 'O-2b: 0033-02는 identity collision 대상이 아님');
 
-  const neededItemNames = ['고대의마법', '매직코트', '스컬캡', '요정의귀'];
+  const neededItemNames = ['고대의마법', '매직코트', '스컬캡', '요정의 귀'];
   const DB = makeDB(pickRealItems(neededItemNames), [v9, v33]);
-  const s = runCalcStats(DB, { player: makePlayer({ 무기: '고대의마법', 갑옷: '매직코트', 투구_상단: '스컬캡', 투구_중단: '요정의귀' }) });
+  const s = runCalcStats(DB, { player: makePlayer({ 무기: '고대의마법', 갑옷: '매직코트', 투구_상단: '스컬캡', 투구_중단: '요정의 귀' }) });
 
   [[v9, '0009-01'], [v33, '0033-02']].forEach(function (pair) {
     var combo = pair[0], label = pair[1];

@@ -8,13 +8,13 @@ const wear = (card, over) => { const p = Object.assign(makePlayer(null), over); 
 
 // 1. 원작 몬스터가 0.04%로 떨어뜨리고 실제 사냥터에 나온다
 const pilot = JSON.stringify(data('data/db-prt-pilot.json').maps);
-for (const [id, name, card] of [['505', '팬저 고블린', '팬저고블린 카드'], ['510', '로터자이로', '로터자이로 카드'], ['519', '퍼씰', '퍼씰 카드'], ['513', '휀다르크', '휀다르크 카드']]) {
+for (const [id, name, card] of [['505', '팬저 고블린', '팬저 고블린 카드'], ['510', '로터자이로', '로터자이로 카드'], ['519', '퍼씰', '퍼씰 카드'], ['513', '휀다르크', '휀다르크 카드']]) {
   const m = monsters[id]; assert.strictEqual(m.name, name); assert.strictEqual(m.drops[card], 0.04); assert(!m._krPending); assert.strictEqual(items[card].type, '카드'); assert.strictEqual(items[card].target, '무기');
   assert.deepStrictEqual(Object.values(monsters).filter(x => card in x.drops).length, 1); assert(new RegExp(`\\[${id},\\d+\\]`).test(pilot), name + ' 출현');
 }
 // 2. 효과
 const base = wear(null), c = n => wear(n).itemEffects.combat;
-for (const [n, r] of [['팬저고블린', '악마'], ['로터자이로', '어류']]) { assert.strictEqual(c(n).critDmgPct, 10); assert.deepStrictEqual(c(n).critRace, { [r]: 7 }); }
+for (const [n, r] of [['팬저 고블린', '악마'], ['로터자이로', '어류']]) { assert.strictEqual(c(n).critDmgPct, 10); assert.deepStrictEqual(c(n).critRace, { [r]: 7 }); }
 {
   const s = wear('퍼씰'); assert.strictEqual(s.hit - base.hit, 10); assert.strictEqual(s.flee - base.flee, 3); assert(!s.itemEffects.combat.critRace);
   for (const job of ['복사', '프리스트', '몽크', '하이프리스트']) assert.deepStrictEqual(wear('퍼씰', { job }).itemEffects.combat.critRace, { 언데드: 9, 악마: 9 }, job);

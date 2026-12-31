@@ -77,8 +77,8 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
   const back = r => { const x = mob(); return [F.resolveCardMagicDefense(100, x, mir.s, log, () => r, mir.p.statusEffects), 1e6 - x.currentHp]; };
   assert.deepStrictEqual(back(0.39), [0, 100]); assert.deepStrictEqual(back(0.41), [100, 0]); assert.strictEqual(F.resolveCardMagicDefense(100, mob(), mir.s, log, () => 0, {}), 100);
   const w = wear('울프헤딘'); F.triggerCardHurt(w.p, w.s, m, DB, log, 10, 'physical', () => 0); assert.strictEqual(F.armorChangeDamage(w.p, 100, false), 80); assert.strictEqual(F.armorChangeDamage(w.p, 100, true), 120);
-  const a = wear('미스릴마법망토'); F.triggerCardHurt(a.p, a.s, m, DB, log, 10, 'magic', () => 0); assert.strictEqual(F.armorChangeDamage(a.p, 100, false), 120); assert.strictEqual(F.armorChangeDamage(a.p, 100, true), 80); assert.strictEqual(F.armorChangeDamage({}, 100, true), 100);
-  const d = wear('강령술사의두건'), t = mob(); assert.strictEqual(lost(t, () => F.triggerCardHurt(d.p, d.s, t, DB, log, 10, 'magic', () => 0)), Math.floor(d.s.matk) * 3);
+  const a = wear('미스릴 마법 망토'); F.triggerCardHurt(a.p, a.s, m, DB, log, 10, 'magic', () => 0); assert.strictEqual(F.armorChangeDamage(a.p, 100, false), 120); assert.strictEqual(F.armorChangeDamage(a.p, 100, true), 80); assert.strictEqual(F.armorChangeDamage({}, 100, true), 100);
+  const d = wear('강령술사의 두건'), t = mob(); assert.strictEqual(lost(t, () => F.triggerCardHurt(d.p, d.s, t, DB, log, 10, 'magic', () => 0)), Math.floor(d.s.matk) * 3);
 }
 // 7. 나머지 한 가지씩
 {
@@ -89,7 +89,7 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
   const f = wear('플레임로드링'); f.p.statusEffects = {}; F.CARD_SPELLS['정신구 한꺼번에 모으기'](f.p); assert.strictEqual(f.p.statusEffects.spiritSphere, 5);
   const drops = (n, o) => F.getCardKillDrops(mob(o), wear(n, 0, { str: 80 }).s);
   assert.deepStrictEqual(drops('마력깃든돌', { name: '나가' }), [['빛나는 수정', 0.7]]); assert.deepStrictEqual(drops('마력깃든돌'), []);
-  assert.deepStrictEqual(drops('루나칼리고', { race: '식물' }), [['녹색의 샐러드', 5]]); assert.deepStrictEqual(drops('스페어카드'), [['백지 카드', 10]]);
+  assert.deepStrictEqual(drops('루나칼리고', { race: '식물' }), [['녹색의 샐러드', 5]]); assert.deepStrictEqual(drops('스페어 카드'), [['백지 카드', 10]]);
 }
 // 8. 새 아이템: 성속성 갑옷, 내성, 부쉬 드 노엘, 과자주머니
 {

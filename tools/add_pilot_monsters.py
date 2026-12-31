@@ -80,7 +80,7 @@ NEW = {
     "1687": ("그로브", "🌳"),              # 그로브 카드
     "1721": ("드래곤의알", "🥚"),          # 드래곤의알 카드
 }
-SHARED_CARDS = {"Plasma_Card"}  # 여러 원작 형태가 같은 카드를 드롭 — 괄호 뗀 이름의 카드로 잇는다
+SHARED_CARDS = {"Plasma_Card", "Venatu_Card", "Dimik_Card"}  # 여러 원작 형태가 같은 카드를 드롭 — 괄호 뗀 이름의 카드로 잇는다
 PENDING = {"1097", "1200", "1310", "1254", "1494", "1627", "1657", "1700", "1701"}
 # 게임에 원작 이름으로 이미 있으나 수치가 원작과 다른 몬스터 -> 원작 수치로 맞춤.
 # 440 고블린스팀라이더 = 원작 1280 Goblin Steamrider(STEAM_GOBLIN, 한국 원작명 고블린 스팀라이더 — 사용자 확인 2026-11-21).
@@ -145,7 +145,7 @@ def build_en2kr(mons, items, info, drops):
     # 관측이 없어 짝짓지 못한 것 중 게임 아이템 이름이 원작 이름을 그대로 옮긴 것이 분명한 경우만 손으로 둔다
     for en, kr in {"Acorn": "도토리", "Tsurugi_": "츠루기", "Hood_": "후드", "Guisarme_": "귀삼", "Chrysalis": "번데기",
                     "Live_Coal": "불씨", "Inverse_Scale": "인버스스케일", "Stone_Buckler": "스톤버클러",
-                    "Centimental_Flower": "꽃잎", "Centimental_Leaf": "풀잎", "Angelic_Chain": "천사의머리띠", "Divine_Cross": "디바인크로스", "Odin's_Blessing": "오딘의축복"}.items():
+                    "Centimental_Flower": "꽃잎", "Centimental_Leaf": "풀잎", "Angelic_Chain": "천사의머리띠", "Divine_Cross": "디바인크로스", "Odin's_Blessing": "오딘의 축복"}.items():
         if kr in items:
             en2kr.setdefault(en, kr)
     return en2kr
@@ -202,7 +202,7 @@ def main():
         for cand in cands:
             if cand in items:
                 return cand
-        # 띄어쓰기만 다른 카드 아이템(스프링 래빗 -> 스프링래빗 카드) — build.py audit_monster_cards와 같은 기준
+        # 띄어쓰기만 다른 카드 아이템(스프링 래빗 -> 스프링 래빗 카드) — build.py audit_monster_cards와 같은 기준
         flat = lambda x: re.sub(r"[\s()]", "", x)
         want = {flat(c) for c in cands}
         hits = [k for k in items if k.endswith("카드") and flat(k) in want]

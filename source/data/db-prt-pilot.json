@@ -956,7 +956,39 @@
      10
     ],
     [
+     547,
+     6
+    ],
+    [
+     549,
+     6
+    ],
+    [
+     548,
+     6
+    ],
+    [
+     543,
+     6
+    ],
+    [
+     546,
+     6
+    ],
+    [
      215,
+     6
+    ],
+    [
+     544,
+     6
+    ],
+    [
+     545,
+     6
+    ],
+    [
+     542,
      6
     ],
     [
@@ -4896,6 +4928,122 @@
    "mvp": null,
    "warps": [
     "iz_dun03"
+   ]
+  },
+  "jupe_core": {
+   "group": "유페로스",
+   "displayName": "유페로스 코어",
+   "spawns": [
+    [
+     546,
+     40
+    ],
+    [
+     547,
+     40
+    ],
+    [
+     548,
+     40
+    ],
+    [
+     549,
+     40
+    ],
+    [
+     215,
+     40
+    ],
+    [
+     542,
+     25
+    ],
+    [
+     543,
+     25
+    ],
+    [
+     544,
+     25
+    ]
+   ],
+   "mvp": 250,
+   "warps": [
+    "juperos_02"
+   ]
+  },
+  "juperos_01": {
+   "group": "유페로스",
+   "displayName": "유페로스 1층",
+   "spawns": [
+    [
+     542,
+     70
+    ],
+    [
+     543,
+     70
+    ],
+    [
+     544,
+     70
+    ],
+    [
+     545,
+     50
+    ],
+    [
+     546,
+     10
+    ],
+    [
+     547,
+     5
+    ],
+    [
+     548,
+     5
+    ],
+    [
+     549,
+     5
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "juperos_02",
+    "yuno_fild07"
+   ]
+  },
+  "juperos_02": {
+   "group": "유페로스",
+   "displayName": "유페로스 2층",
+   "spawns": [
+    [
+     324,
+     70
+    ],
+    [
+     542,
+     65
+    ],
+    [
+     543,
+     65
+    ],
+    [
+     544,
+     65
+    ],
+    [
+     545,
+     50
+    ]
+   ],
+   "mvp": null,
+   "warps": [
+    "jupe_core",
+    "juperos_01"
    ]
   },
   "kh_dun01": {
@@ -10177,6 +10325,7 @@
    "mvp": null,
    "warps": [
     "ein_fild06",
+    "juperos_01",
     "yuno_fild03",
     "yuno_fild08",
     "yuno_fild11"
@@ -11051,14 +11200,6 @@
   "3@tower Ancient Worm(1305)x2",
   "3@tower Caterpillar(1300)x2",
   "3@tower False Angel(1371)x10",
-  "3@tower Dimik(1671)x6",
-  "3@tower Dimik(1673)x6",
-  "3@tower Dimik(1672)x6",
-  "3@tower Venatu(1677)x6",
-  "3@tower Dimik(1670)x6",
-  "3@tower Venatu(1678)x6",
-  "3@tower Venatu(1679)x6",
-  "3@tower Venatu(1676)x6",
   "4@tower Gajomart(1309)x10",
   "4@tower False Angel(1371)x10",
   "4@tower Valkyrie(1765)x5",

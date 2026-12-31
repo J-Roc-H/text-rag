@@ -27,7 +27,7 @@
    "rathenaItemId": 5086,
    "rathenaName": "Alarm Mask",
    "rathenaType": "Armor",
-   "textragKey": "알람가면",
+   "textragKey": "알람 가면",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -37,7 +37,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "악마의작은뿔",
+     "textragKey": "악마의 작은 뿔",
      "signals": [
       "buy",
       "weight",
@@ -55,7 +55,7 @@
      ]
     },
     {
-     "textragKey": "알람가면",
+     "textragKey": "알람 가면",
      "signals": [
       "buy",
       "weight",
@@ -218,7 +218,7 @@
    "rathenaItemId": 2355,
    "rathenaName": "Angelic Protection",
    "rathenaType": "Armor",
-   "textragKey": "천사의가호",
+   "textragKey": "천사의 가호",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -228,7 +228,7 @@
     "def 4 == TextRAG 4",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 40 == TextRAG 40",
-    "reqLv40 필터로 유일 생존(P2-A.2에서는 '맨틀'과 동점, 맨틀은 reqLv 없음) + 'Angelic Protection'='천사의가호' 직역"
+    "reqLv40 필터로 유일 생존(P2-A.2에서는 '맨틀'과 동점, 맨틀은 reqLv 없음) + 'Angelic Protection'='천사의 가호' 직역"
    ],
    "candidates": [
     {
@@ -241,7 +241,7 @@
      ]
     },
     {
-     "textragKey": "천사의가호",
+     "textragKey": "천사의 가호",
      "signals": [
       "buy",
       "weight",
@@ -301,7 +301,7 @@
    "rathenaItemId": 2521,
    "rathenaName": "Angelic Cardigan",
    "rathenaType": "Armor",
-   "textragKey": "천사의온기",
+   "textragKey": "천사의 온기",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -315,7 +315,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "천사의온기",
+     "textragKey": "천사의 온기",
      "signals": [
       "buy",
       "weight",
@@ -439,7 +439,7 @@
    "rathenaItemId": 2378,
    "rathenaName": "Assassin Robe",
    "rathenaType": "Armor",
-   "textragKey": "암살자의로브",
+   "textragKey": "암살자의 로브",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -468,7 +468,7 @@
      ]
     },
     {
-     "textragKey": "암살자의로브",
+     "textragKey": "암살자의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -491,7 +491,7 @@
     "def 7 == TextRAG 7",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 80 == TextRAG 80",
-    "3자 동점(돌격대장플레이트/정예공병의갑옷/암살자의로브, 전부 buy20/def-/slots-/reqLv80 동일) 중 'Assaulter'(돌격대장)만 이름이 대응, 나머지 2개는 다른 rAthena 아이템에 대응(§ Elite_Engineer_Armor/Assassin_Robe 참조)"
+    "3자 동점(돌격대장플레이트/정예공병의갑옷/암살자의 로브, 전부 buy20/def-/slots-/reqLv80 동일) 중 'Assaulter'(돌격대장)만 이름이 대응, 나머지 2개는 다른 rAthena 아이템에 대응(§ Elite_Engineer_Armor/Assassin_Robe 참조)"
    ],
    "candidates": [
     {
@@ -511,7 +511,7 @@
      ]
     },
     {
-     "textragKey": "암살자의로브",
+     "textragKey": "암살자의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -783,7 +783,7 @@
    "rathenaItemId": 2702,
    "rathenaName": "Bison Horn",
    "rathenaType": "Armor",
-   "textragKey": "들소의뿔",
+   "textragKey": "들소의 뿔",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -792,7 +792,7 @@
     "buy 20 == TextRAG 20",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 90 == TextRAG 90",
-    "2자 동점(오를레앙의장갑/들소의뿔, 둘 다 reqLv90) 중 'Bison Horn'='들소의 뿔' 직역"
+    "2자 동점(오를레앙의장갑/들소의 뿔, 둘 다 reqLv90) 중 'Bison Horn'='들소의 뿔' 직역"
    ],
    "candidates": [
     {
@@ -812,7 +812,7 @@
      ]
     },
     {
-     "textragKey": "사서의장갑",
+     "textragKey": "사서의 장갑",
      "signals": [
       "buy",
       "weight",
@@ -828,7 +828,7 @@
      ]
     },
     {
-     "textragKey": "들소의뿔",
+     "textragKey": "들소의 뿔",
      "signals": [
       "buy",
       "weight",
@@ -903,7 +903,7 @@
    "rathenaItemId": 5401,
    "rathenaName": "Black Frame Glasses",
    "rathenaType": "Armor",
-   "textragKey": "검은뿔테안경",
+   "textragKey": "검은 뿔테 안경",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -913,7 +913,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "요정의눈가리개",
+     "textragKey": "요정의 눈가리개",
      "signals": [
       "buy",
       "weight",
@@ -931,7 +931,7 @@
      ]
     },
     {
-     "textragKey": "로봇의눈가리개",
+     "textragKey": "로봇의 눈가리개",
      "signals": [
       "buy",
       "weight",
@@ -940,7 +940,7 @@
      ]
     },
     {
-     "textragKey": "인간의눈가리개",
+     "textragKey": "인간의 눈가리개",
      "signals": [
       "buy",
       "weight",
@@ -1002,7 +1002,7 @@
      ]
     },
     {
-     "textragKey": "배리언트슈즈",
+     "textragKey": "배리언트 슈즈",
      "signals": [
       "buy",
       "weight",
@@ -1010,7 +1010,7 @@
      ]
     },
     {
-     "textragKey": "배리언트슈즈_M",
+     "textragKey": "배리언트 슈즈_M",
      "signals": [
       "buy",
       "weight",
@@ -1055,7 +1055,7 @@
      ]
     },
     {
-     "textragKey": "발키리의슈즈",
+     "textragKey": "발키리의 슈즈",
      "signals": [
       "weight",
       "def-exact",
@@ -1121,7 +1121,7 @@
      ]
     },
     {
-     "textragKey": "나비가면",
+     "textragKey": "나비 가면",
      "signals": [
       "buy",
       "weight",
@@ -1236,7 +1236,7 @@
    "rathenaItemId": 2727,
    "rathenaName": "Bowman Scarf",
    "rathenaType": "Armor",
-   "textragKey": "명궁의스카프",
+   "textragKey": "명궁의 스카프",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -1245,11 +1245,11 @@
     "buy 20 == TextRAG 20",
     "slots 0 == TextRAG 0",
     "reqLv(EquipLevelMin) 70 == TextRAG 70",
-    "reqLv70 필터로 유일 생존(P2-A.2에서는 '벨카프'와 동점) + 'Bowman Scarf'='명궁의스카프'(명궁=bowman) 직역"
+    "reqLv70 필터로 유일 생존(P2-A.2에서는 '벨카프'와 동점) + 'Bowman Scarf'='명궁의 스카프'(명궁=bowman) 직역"
    ],
    "candidates": [
     {
-     "textragKey": "명궁의스카프",
+     "textragKey": "명궁의 스카프",
      "signals": [
       "buy",
       "weight",
@@ -1465,7 +1465,7 @@
    "rathenaItemId": 2746,
    "rathenaName": "Cold Heart",
    "rathenaType": "Armor",
-   "textragKey": "냉정한마음",
+   "textragKey": "냉정한 마음",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -1561,7 +1561,7 @@
    "rathenaItemId": 2538,
    "rathenaName": "Captain's Manteau",
    "rathenaType": "Armor",
-   "textragKey": "사령관의망토",
+   "textragKey": "사령관의 망토",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -1570,11 +1570,11 @@
     "def 4 == TextRAG 4",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 80 == TextRAG 80",
-    "단독 후보(동점 아님), rAthena Name \"Captain's Manteau\" == '사령관의망토'(사령관=captain/commander) 직역"
+    "단독 후보(동점 아님), rAthena Name \"Captain's Manteau\" == '사령관의 망토'(사령관=captain/commander) 직역"
    ],
    "candidates": [
     {
-     "textragKey": "사령관의망토",
+     "textragKey": "사령관의 망토",
      "signals": [
       "buy",
       "def-exact",
@@ -1588,7 +1588,7 @@
    "rathenaItemId": 2539,
    "rathenaName": "Commander's Manteau",
    "rathenaType": "Armor",
-   "textragKey": "지휘관의망토",
+   "textragKey": "지휘관의 망토",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -1597,11 +1597,11 @@
     "def 3 == TextRAG 3",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 80 == TextRAG 80",
-    "같은 2자 동점에서 보안관의망토가 Sheriff_Manteau로 확정된 뒤 남는 유일한 후보 + 'Commander's Manteau'='지휘관의망토' 직역"
+    "같은 2자 동점에서 보안관의망토가 Sheriff_Manteau로 확정된 뒤 남는 유일한 후보 + 'Commander's Manteau'='지휘관의 망토' 직역"
    ],
    "candidates": [
     {
-     "textragKey": "지휘관의망토",
+     "textragKey": "지휘관의 망토",
      "signals": [
       "buy",
       "def-exact",
@@ -1609,7 +1609,7 @@
      ]
     },
     {
-     "textragKey": "보안관의망토",
+     "textragKey": "보안관의 망토",
      "signals": [
       "buy",
       "def-exact",
@@ -1796,11 +1796,11 @@
     "buy 20 == TextRAG 20",
     "slots 0 == TextRAG 0",
     "reqLv(EquipLevelMin) 84 == TextRAG 84",
-    "reqLv84 필터로 유일 생존(P2-A.2에서는 명궁의스카프/벨카프와 동점) + 'Cursed Star' 음역"
+    "reqLv84 필터로 유일 생존(P2-A.2에서는 명궁의 스카프/벨카프와 동점) + 'Cursed Star' 음역"
    ],
    "candidates": [
     {
-     "textragKey": "명궁의스카프",
+     "textragKey": "명궁의 스카프",
      "signals": [
       "buy",
       "weight",
@@ -2503,7 +2503,7 @@
      ]
     },
     {
-     "textragKey": "불꽃망토",
+     "textragKey": "불꽃 망토",
      "signals": [
       "buy",
       "def-exact",
@@ -2765,7 +2765,7 @@
    "rathenaItemId": 2358,
    "rathenaName": "Angel's Dress",
    "rathenaType": "Armor",
-   "textragKey": "천사의예복",
+   "textragKey": "천사의 예복",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -2779,7 +2779,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "천사의예복",
+     "textragKey": "천사의 예복",
      "signals": [
       "buy",
       "weight",
@@ -2810,7 +2810,7 @@
    "rathenaItemId": 5074,
    "rathenaName": "Angel Wing Ears",
    "rathenaType": "Armor",
-   "textragKey": "천사날개귀",
+   "textragKey": "천사 날개 귀",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -2820,7 +2820,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "3D안경",
+     "textragKey": "3D 안경",
      "signals": [
       "buy",
       "weight",
@@ -2856,7 +2856,7 @@
      ]
     },
     {
-     "textragKey": "악마날개귀",
+     "textragKey": "악마 날개 귀",
      "signals": [
       "buy",
       "weight",
@@ -2871,7 +2871,7 @@
    "rathenaItemId": 5068,
    "rathenaName": "Evil Wing Ears",
    "rathenaType": "Armor",
-   "textragKey": "악마날개귀",
+   "textragKey": "악마 날개 귀",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -2881,7 +2881,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "3D안경",
+     "textragKey": "3D 안경",
      "signals": [
       "buy",
       "weight",
@@ -2917,7 +2917,7 @@
      ]
     },
     {
-     "textragKey": "악마날개귀",
+     "textragKey": "악마 날개 귀",
      "signals": [
       "buy",
       "weight",
@@ -3022,7 +3022,7 @@
     "def 3 == TextRAG 3",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 80 == TextRAG 80",
-    "4자 동점(워락의전투로브/위생병의로브/정예궁병의슈츠/정예사수의슈츠, 전부 reqLv80 동일) 중 'Elite Archer'(정예궁병)만 대응"
+    "4자 동점(워락의전투로브/위생병의 로브/정예궁병의슈츠/정예사수의슈츠, 전부 reqLv80 동일) 중 'Elite Archer'(정예궁병)만 대응"
    ],
    "candidates": [
     {
@@ -3034,7 +3034,7 @@
      ]
     },
     {
-     "textragKey": "위생병의로브",
+     "textragKey": "위생병의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -3093,7 +3093,7 @@
      ]
     },
     {
-     "textragKey": "암살자의로브",
+     "textragKey": "암살자의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -3128,7 +3128,7 @@
      ]
     },
     {
-     "textragKey": "위생병의로브",
+     "textragKey": "위생병의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -3174,7 +3174,7 @@
      ]
     },
     {
-     "textragKey": "나비가면",
+     "textragKey": "나비 가면",
      "signals": [
       "buy",
       "weight",
@@ -3212,7 +3212,7 @@
    "rathenaItemId": 18507,
    "rathenaName": "Elven Ears",
    "rathenaType": "Armor",
-   "textragKey": "요정의귀",
+   "textragKey": "요정의 귀",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -3221,11 +3221,11 @@
     "buy 20 == TextRAG 20",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 70 == TextRAG 70",
-    "단독 후보, reqLv70 일치 + 'Elven Ears'='요정의귀' 직역"
+    "단독 후보, reqLv70 일치 + 'Elven Ears'='요정의 귀' 직역"
    ],
    "candidates": [
     {
-     "textragKey": "요정의귀",
+     "textragKey": "요정의 귀",
      "signals": [
       "buy",
       "weight",
@@ -3239,7 +3239,7 @@
    "rathenaItemId": 2129,
    "rathenaName": "Exorcism Bible",
    "rathenaType": "Armor",
-   "textragKey": "구마의성서",
+   "textragKey": "구마의 성서",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -3249,11 +3249,11 @@
     "def 5 == TextRAG 5",
     "slots 0 == TextRAG 0",
     "reqLv(EquipLevelMin) 50 == TextRAG 50",
-    "reqLv50 필터로 유일 생존(천사의예복은 reqLv1로 이미 다른 아이템에 배정됨) + 'Exorcism Bible'='구마의성서' 직역"
+    "reqLv50 필터로 유일 생존(천사의예복은 reqLv1로 이미 다른 아이템에 배정됨) + 'Exorcism Bible'='구마의 성서' 직역"
    ],
    "candidates": [
     {
-     "textragKey": "구마의성서",
+     "textragKey": "구마의 성서",
      "signals": [
       "buy",
       "weight",
@@ -3262,7 +3262,7 @@
      ]
     },
     {
-     "textragKey": "천사의예복",
+     "textragKey": "천사의 예복",
      "signals": [
       "buy",
       "def-exact",
@@ -3396,7 +3396,7 @@
    "rathenaItemId": 2428,
    "rathenaName": "Freyja Boots",
    "rathenaType": "Armor",
-   "textragKey": "프레이야의장화",
+   "textragKey": "프레이야의 장화",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -3408,7 +3408,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "프레이야의장화",
+     "textragKey": "프레이야의 장화",
      "signals": [
       "weight",
       "def-exact",
@@ -3422,7 +3422,7 @@
    "rathenaItemId": 2533,
    "rathenaName": "Freyja Cape",
    "rathenaType": "Armor",
-   "textragKey": "프레이야의망토",
+   "textragKey": "프레이야의 망토",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -3434,7 +3434,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "프레이야의망토",
+     "textragKey": "프레이야의 망토",
      "signals": [
       "weight",
       "def-exact",
@@ -3474,7 +3474,7 @@
    "rathenaItemId": 2369,
    "rathenaName": "Freyja Overcoat",
    "rathenaType": "Armor",
-   "textragKey": "프레이야의외투",
+   "textragKey": "프레이야의 외투",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -3486,7 +3486,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "프레이야의외투",
+     "textragKey": "프레이야의 외투",
      "signals": [
       "weight",
       "def-exact",
@@ -3584,7 +3584,7 @@
      ]
     },
     {
-     "textragKey": "배리언트슈즈",
+     "textragKey": "배리언트 슈즈",
      "signals": [
       "weight",
       "def-exact",
@@ -3592,7 +3592,7 @@
      ]
     },
     {
-     "textragKey": "배리언트슈즈_M",
+     "textragKey": "배리언트 슈즈_M",
      "signals": [
       "weight",
       "def-exact",
@@ -3847,7 +3847,7 @@
    "rathenaItemId": 2419,
    "rathenaName": "Goibne's Greaves",
    "rathenaType": "Armor",
-   "textragKey": "게브네이의군화",
+   "textragKey": "게브네이의 군화",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -3861,7 +3861,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "게브네이의군화",
+     "textragKey": "게브네이의 군화",
      "signals": [
       "buy",
       "weight",
@@ -3870,7 +3870,7 @@
      ]
     },
     {
-     "textragKey": "비다르의부츠",
+     "textragKey": "비다르의 부츠",
      "signals": [
       "buy",
       "def-exact",
@@ -4119,7 +4119,7 @@
      ]
     },
     {
-     "textragKey": "악마의작은뿔",
+     "textragKey": "악마의 작은 뿔",
      "signals": [
       "weight",
       "def-exact",
@@ -4135,7 +4135,7 @@
      ]
     },
     {
-     "textragKey": "알람가면",
+     "textragKey": "알람 가면",
      "signals": [
       "weight",
       "def-exact",
@@ -4361,7 +4361,7 @@
      ]
     },
     {
-     "textragKey": "시노비의허리띠",
+     "textragKey": "시노비의 허리띠",
      "signals": [
       "buy",
       "def-exact",
@@ -4375,7 +4375,7 @@
    "rathenaItemId": 2726,
    "rathenaName": "Icarus Wings",
    "rathenaType": "Armor",
-   "textragKey": "이카루스의날개",
+   "textragKey": "이카루스의 날개",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -4385,7 +4385,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -4514,7 +4514,7 @@
    "rathenaItemId": 5125,
    "rathenaName": "Angel's Kiss",
    "rathenaType": "Armor",
-   "textragKey": "천사의입맞춤",
+   "textragKey": "천사의 입맞춤",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -4528,7 +4528,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "천사의입맞춤",
+     "textragKey": "천사의 입맞춤",
      "signals": [
       "buy",
       "weight",
@@ -4561,7 +4561,7 @@
      ]
     },
     {
-     "textragKey": "브라질국기모자",
+     "textragKey": "브라질 국기 모자",
      "signals": [
       "weight",
       "def-exact",
@@ -4643,7 +4643,7 @@
    "rathenaItemId": 2716,
    "rathenaName": "Librarian Glove",
    "rathenaType": "Armor",
-   "textragKey": "사서의장갑",
+   "textragKey": "사서의 장갑",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -4652,7 +4652,7 @@
     "buy 20 == TextRAG 20",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 80 == TextRAG 80",
-    "reqLv80 필터로 유일 생존(오를레앙의장갑/들소의뿔과 동점, 둘 다 reqLv90) + 'Librarian Glove'='사서의장갑' 직역"
+    "reqLv80 필터로 유일 생존(오를레앙의장갑/들소의뿔과 동점, 둘 다 reqLv90) + 'Librarian Glove'='사서의 장갑' 직역"
    ],
    "candidates": [
     {
@@ -4672,7 +4672,7 @@
      ]
     },
     {
-     "textragKey": "사서의장갑",
+     "textragKey": "사서의 장갑",
      "signals": [
       "buy",
       "weight",
@@ -4688,7 +4688,7 @@
      ]
     },
     {
-     "textragKey": "들소의뿔",
+     "textragKey": "들소의 뿔",
      "signals": [
       "buy",
       "weight",
@@ -5004,7 +5004,7 @@
      ]
     },
     {
-     "textragKey": "브라디움브로치",
+     "textragKey": "브라디움 브로치",
      "signals": [
       "buy",
       "weight",
@@ -5062,7 +5062,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "천사의예복",
+     "textragKey": "천사의 예복",
      "signals": [
       "buy",
       "def-exact",
@@ -5197,7 +5197,7 @@
      ]
     },
     {
-     "textragKey": "상어모자",
+     "textragKey": "상어 모자",
      "signals": [
       "buy",
       "weight",
@@ -5235,7 +5235,7 @@
      ]
     },
     {
-     "textragKey": "스팅모자",
+     "textragKey": "스팅 모자",
      "signals": [
       "weight",
       "def-exact",
@@ -5243,7 +5243,7 @@
      ]
     },
     {
-     "textragKey": "포링케이크모자",
+     "textragKey": "포링 케이크 모자",
      "signals": [
       "weight",
       "def-exact",
@@ -5672,7 +5672,7 @@
    "rathenaItemId": 2380,
    "rathenaName": "Medic's Robe",
    "rathenaType": "Armor",
-   "textragKey": "위생병의로브",
+   "textragKey": "위생병의 로브",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -5693,7 +5693,7 @@
      ]
     },
     {
-     "textragKey": "위생병의로브",
+     "textragKey": "위생병의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -6015,7 +6015,7 @@
      ]
     },
     {
-     "textragKey": "발리의망토",
+     "textragKey": "발리의 망토",
      "signals": [
       "buy",
       "weight",
@@ -6095,7 +6095,7 @@
      ]
     },
     {
-     "textragKey": "카우보이모자",
+     "textragKey": "카우보이 모자",
      "signals": [
       "weight",
       "def-exact",
@@ -6103,7 +6103,7 @@
      ]
     },
     {
-     "textragKey": "호주국기모자",
+     "textragKey": "호주 국기 모자",
      "signals": [
       "weight",
       "def-exact",
@@ -6173,7 +6173,7 @@
      ]
     },
     {
-     "textragKey": "발리의망토",
+     "textragKey": "발리의 망토",
      "signals": [
       "buy",
       "weight",
@@ -6377,7 +6377,7 @@
      ]
     },
     {
-     "textragKey": "계란후라이",
+     "textragKey": "계란 후라이",
      "signals": [
       "buy",
       "weight",
@@ -6542,7 +6542,7 @@
    "rathenaItemId": 2353,
    "rathenaName": "Odin's Blessing",
    "rathenaType": "Armor",
-   "textragKey": "오딘의축복",
+   "textragKey": "오딘의 축복",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -6556,7 +6556,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "오딘의축복",
+     "textragKey": "오딘의 축복",
      "signals": [
       "buy",
       "weight",
@@ -6571,7 +6571,7 @@
    "rathenaItemId": 2239,
    "rathenaName": "Monocle",
    "rathenaType": "Armor",
-   "textragKey": "외눈안경",
+   "textragKey": "외눈 안경",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -6579,11 +6579,11 @@
     "weight 100/10=10.0 == TextRAG 10",
     "buy 10000 == TextRAG 10000",
     "slots 0 == TextRAG 0",
-    "단독 후보 + 'Monocle'='외눈안경'(한쪽 눈 안경) 의역"
+    "단독 후보 + 'Monocle'='외눈 안경'(한쪽 눈 안경) 의역"
    ],
    "candidates": [
     {
-     "textragKey": "외눈안경",
+     "textragKey": "외눈 안경",
      "signals": [
       "buy",
       "weight",
@@ -6689,7 +6689,7 @@
      ]
     },
     {
-     "textragKey": "사서의장갑",
+     "textragKey": "사서의 장갑",
      "signals": [
       "buy",
       "weight",
@@ -6705,7 +6705,7 @@
      ]
     },
     {
-     "textragKey": "들소의뿔",
+     "textragKey": "들소의 뿔",
      "signals": [
       "buy",
       "weight",
@@ -6897,7 +6897,7 @@
    "rathenaItemId": 5358,
    "rathenaName": "Peco Ears",
    "rathenaType": "Armor",
-   "textragKey": "페코페코날개귀",
+   "textragKey": "페코페코 날개 귀",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -6907,7 +6907,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "3D안경",
+     "textragKey": "3D 안경",
      "signals": [
       "buy",
       "weight",
@@ -6943,7 +6943,7 @@
      ]
     },
     {
-     "textragKey": "악마날개귀",
+     "textragKey": "악마 날개 귀",
      "signals": [
       "buy",
       "weight",
@@ -6990,7 +6990,7 @@
      ]
     },
     {
-     "textragKey": "오페라가면",
+     "textragKey": "오페라 가면",
      "signals": [
       "buy",
       "weight",
@@ -6999,7 +6999,7 @@
      ]
     },
     {
-     "textragKey": "요정의눈가리개",
+     "textragKey": "요정의 눈가리개",
      "signals": [
       "buy",
       "weight",
@@ -7015,7 +7015,7 @@
      ]
     },
     {
-     "textragKey": "로봇의눈가리개",
+     "textragKey": "로봇의 눈가리개",
      "signals": [
       "buy",
       "weight",
@@ -7037,7 +7037,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "명궁의스카프",
+     "textragKey": "명궁의 스카프",
      "signals": [
       "buy",
       "weight",
@@ -7214,7 +7214,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -7289,7 +7289,7 @@
      ]
     },
     {
-     "textragKey": "불꽃망토",
+     "textragKey": "불꽃 망토",
      "signals": [
       "buy",
       "weight",
@@ -7339,7 +7339,7 @@
      ]
     },
     {
-     "textragKey": "불꽃망토",
+     "textragKey": "불꽃 망토",
      "signals": [
       "buy",
       "weight",
@@ -7356,7 +7356,7 @@
      ]
     },
     {
-     "textragKey": "텐드릴리온의가죽",
+     "textragKey": "텐드릴리온의 가죽",
      "signals": [
       "buy",
       "weight",
@@ -7403,7 +7403,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -7471,7 +7471,7 @@
      ]
     },
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -7695,7 +7695,7 @@
    "rathenaItemId": 5479,
    "rathenaName": "Shaman's Hair Decoration",
    "rathenaType": "Armor",
-   "textragKey": "샤먼의머리장식",
+   "textragKey": "샤먼의 머리 장식",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -7705,7 +7705,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "마법사의모자",
+     "textragKey": "마법사의 모자",
      "signals": [
       "buy",
       "weight",
@@ -7714,7 +7714,7 @@
      ]
     },
     {
-     "textragKey": "여우가면",
+     "textragKey": "여우 가면",
      "signals": [
       "buy",
       "weight",
@@ -7732,7 +7732,7 @@
      ]
     },
     {
-     "textragKey": "빨강마법사의모자",
+     "textragKey": "빨강 마법사의 모자",
      "signals": [
       "buy",
       "weight",
@@ -7741,7 +7741,7 @@
      ]
     },
     {
-     "textragKey": "흰색마법사의모자",
+     "textragKey": "흰색 마법사의 모자",
      "signals": [
       "buy",
       "weight",
@@ -7766,7 +7766,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -7841,7 +7841,7 @@
      ]
     },
     {
-     "textragKey": "사서의장갑",
+     "textragKey": "사서의 장갑",
      "signals": [
       "buy",
       "weight",
@@ -7857,7 +7857,7 @@
      ]
     },
     {
-     "textragKey": "들소의뿔",
+     "textragKey": "들소의 뿔",
      "signals": [
       "buy",
       "weight",
@@ -7886,7 +7886,7 @@
    "rathenaItemId": 2540,
    "rathenaName": "Sheriff's Manteau",
    "rathenaType": "Armor",
-   "textragKey": "보안관의망토",
+   "textragKey": "보안관의 망토",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -7895,11 +7895,11 @@
     "def 3 == TextRAG 3",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 80 == TextRAG 80",
-    "2자 동점(지휘관의망토/보안관의망토, 둘 다 reqLv80) 중 'Sheriff'(보안관)가 직역 일치"
+    "2자 동점(지휘관의 망토/보안관의 망토, 둘 다 reqLv80) 중 'Sheriff'(보안관)가 직역 일치"
    ],
    "candidates": [
     {
-     "textragKey": "지휘관의망토",
+     "textragKey": "지휘관의 망토",
      "signals": [
       "buy",
       "def-exact",
@@ -7907,7 +7907,7 @@
      ]
     },
     {
-     "textragKey": "보안관의망토",
+     "textragKey": "보안관의 망토",
      "signals": [
       "buy",
       "def-exact",
@@ -7921,7 +7921,7 @@
    "rathenaItemId": 2654,
    "rathenaName": "Shinobi Sash",
    "rathenaType": "Armor",
-   "textragKey": "시노비의허리띠",
+   "textragKey": "시노비의 허리띠",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -7935,7 +7935,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "시노비의허리띠",
+     "textragKey": "시노비의 허리띠",
      "signals": [
       "buy",
       "weight",
@@ -8026,7 +8026,7 @@
      ]
     },
     {
-     "textragKey": "머큐리의투구",
+     "textragKey": "머큐리의 투구",
      "signals": [
       "buy",
       "weight",
@@ -8050,7 +8050,7 @@
      ]
     },
     {
-     "textragKey": "고대인의뿔",
+     "textragKey": "고대인의 뿔",
      "signals": [
       "buy",
       "weight",
@@ -8203,7 +8203,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -8277,7 +8277,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -8386,7 +8386,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "세린의금반지",
+     "textragKey": "세린의 금반지",
      "signals": [
       "buy",
       "weight",
@@ -9244,7 +9244,7 @@
    "rathenaItemId": 2517,
    "rathenaName": "Vali's Manteau",
    "rathenaType": "Armor",
-   "textragKey": "발리의망토",
+   "textragKey": "발리의 망토",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -9258,7 +9258,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "발리의망토",
+     "textragKey": "발리의 망토",
      "signals": [
       "buy",
       "weight",
@@ -9289,7 +9289,7 @@
    "rathenaItemId": 2357,
    "rathenaName": "Valkyrian Armor",
    "rathenaType": "Armor",
-   "textragKey": "발키리의갑옷",
+   "textragKey": "발키리의 갑옷",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -9302,7 +9302,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "발키리의갑옷",
+     "textragKey": "발키리의 갑옷",
      "signals": [
       "weight",
       "def-exact",
@@ -9338,7 +9338,7 @@
      ]
     },
     {
-     "textragKey": "가부키가면",
+     "textragKey": "가부키 가면",
      "signals": [
       "weight",
       "def-exact",
@@ -9352,7 +9352,7 @@
    "rathenaItemId": 2524,
    "rathenaName": "Valkyrian Manteau",
    "rathenaType": "Armor",
-   "textragKey": "발키리의망토",
+   "textragKey": "발키리의 망토",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -9361,7 +9361,7 @@
     "def 3 == TextRAG 3",
     "slots 1 == TextRAG 1",
     "reqLv(EquipLevelMin) 1 == TextRAG 1",
-    "reqLv1 필터로 유일 생존 + \"Valkyrian Manteau\"='발키리의망토' 직역"
+    "reqLv1 필터로 유일 생존 + \"Valkyrian Manteau\"='발키리의 망토' 직역"
    ],
    "candidates": [
     {
@@ -9373,7 +9373,7 @@
      ]
     },
     {
-     "textragKey": "텐드릴리온의가죽",
+     "textragKey": "텐드릴리온의 가죽",
      "signals": [
       "weight",
       "def-exact",
@@ -9381,7 +9381,7 @@
      ]
     },
     {
-     "textragKey": "발키리의망토",
+     "textragKey": "발키리의 망토",
      "signals": [
       "weight",
       "def-exact",
@@ -9411,7 +9411,7 @@
    "rathenaItemId": 2421,
    "rathenaName": "Valkyrian Shoes",
    "rathenaType": "Armor",
-   "textragKey": "발키리의슈즈",
+   "textragKey": "발키리의 슈즈",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -9424,7 +9424,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "발키리의슈즈",
+     "textragKey": "발키리의 슈즈",
      "signals": [
       "weight",
       "def-exact",
@@ -9516,7 +9516,7 @@
    "rathenaItemId": 2418,
    "rathenaName": "Vidar's Boots",
    "rathenaType": "Armor",
-   "textragKey": "비다르의부츠",
+   "textragKey": "비다르의 부츠",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -9530,7 +9530,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "비다르의부츠",
+     "textragKey": "비다르의 부츠",
      "signals": [
       "buy",
       "weight",
@@ -9539,7 +9539,7 @@
      ]
     },
     {
-     "textragKey": "게브네이의군화",
+     "textragKey": "게브네이의 군화",
      "signals": [
       "buy",
       "def-exact",
@@ -9658,7 +9658,7 @@
      ]
     },
     {
-     "textragKey": "위생병의로브",
+     "textragKey": "위생병의 로브",
      "signals": [
       "buy",
       "def-exact",
@@ -9760,7 +9760,7 @@
    "rathenaItemId": 18656,
    "rathenaName": "Witch's Pumpkin Hat",
    "rathenaType": "Armor",
-   "textragKey": "마녀의호박모자",
+   "textragKey": "마녀의 호박 모자",
    "status": "verified",
    "evidenceCase": "D",
    "evidence": [
@@ -9774,7 +9774,7 @@
    ],
    "candidates": [
     {
-     "textragKey": "마녀의호박모자",
+     "textragKey": "마녀의 호박 모자",
      "signals": [
       "buy",
       "weight",
@@ -9918,7 +9918,7 @@
      ]
     },
     {
-     "textragKey": "텐드릴리온의가죽",
+     "textragKey": "텐드릴리온의 가죽",
      "signals": [
       "buy",
       "weight",
@@ -9945,7 +9945,7 @@
      ]
     },
     {
-     "textragKey": "발키리의망토",
+     "textragKey": "발키리의 망토",
      "signals": [
       "weight",
       "def-exact",

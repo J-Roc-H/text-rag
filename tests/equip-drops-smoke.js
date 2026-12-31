@@ -19,7 +19,7 @@ for (const k of ['천사의재래', '생존의망토', '골든 메이스', '아�
 const ctx = { DB: { items } }; vm.createContext(ctx);
 vm.runInContext([html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')), extractFunction(html, 'function canonicalItemName(baseName){'),
   extractFunction(html, 'function buildEquipKey(baseName, slots, cards, refine){'), extractFunction(html, 'function migrateItemKey(key){'), 'this.A = ITEM_KEY_ALIASES;'].join('\n'), ctx);
-const OLD = { '천사의 강림': '천사의재래', '천사의 온정': '천사의온기', '천사의 키스': '천사의입맞춤', '닌자의 띠': '시노비의허리띠', '서바이벌의 클랙': '생존의망토', '본 완드': '이블 본 완드',
+const OLD = { '천사의 강림': '천사의재래', '천사의 온정': '천사의 온기', '천사의 키스': '천사의 입맞춤', '닌자의 띠': '시노비의 허리띠', '서바이벌의 클랙': '생존의망토', '본 완드': '이블 본 완드',
   '송곳': '아이스픽', '엔젤릭 체인': '천사의머리띠', '돌 화살': '암석 화살', '센티멘탈 리프': '풀잎', '센티멘탈 플라워': '꽃잎', 'Steel Arrow': '강철의 화살' };
 const gather = JSON.stringify(data('data/db-gathering.json'));
 for (const [o, k] of Object.entries(OLD)) {
@@ -36,7 +36,7 @@ for (const k of Object.keys(items)) assert(!ctx.A[k.replace(/\s?\[\d\]$/, '')], 
     getCardKillDrops: () => [], returnerMult: () => 1, registerLegacyAutoPickup() {}, recordCombatEvent() {}, window: {} };
   vm.createContext(c); vm.runInContext('Math.random=()=>0;' + extractFunction(html, 'function rollDrops(p, mon, opts, stats){') + ';this.roll=rollDrops;', c);
   const got = name => { const p = { inventory: {} }; c.roll(p, Object.values(mons).find(m => m.name === name), { silent: true }, {}); return Object.keys(p.inventory).map(k => k.replace(/ \[\d\]$/, '')); };
-  assert(got('보컬').includes('천사의재래')); assert(got('시노비').includes('시노비의허리띠')); assert(got('황금도둑벌레').includes('골든 메이스')); assert(got('래글러').includes('레글러 카드'));
+  assert(got('보컬').includes('천사의재래')); assert(got('시노비').includes('시노비의 허리띠')); assert(got('황금도둑벌레').includes('골든 메이스')); assert(got('래글러').includes('레글러 카드'));
   assert(got('제롬').includes('족쇠') && !got('제롬').includes('수갑')); assert(got('크루이저').includes('수갑'));
 }
 console.log(`OK - 원작 장비 드롭 ${n}줄·${all.size}종, 임시 이름 이관`);

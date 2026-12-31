@@ -2,6 +2,10 @@
  "_source": "rathena-pre-re mob_skill_db.txt, skill_db.yml @ b8c1634",
  "_row": "스킬, 레벨, 상태, 확률(10000=100%), 재사용 대기(ms), 대상, 조건, 조건값, 값1",
  "pairs": {
+  "545": [1679, "VENATU_4", "드롭 짝"],
+  "544": [1678, "VENATU_3", "드롭 짝"],
+  "543": [1677, "VENATU_2", "드롭 짝"],
+  "542": [1676, "VENATU_1", "드롭 짝"],
   "541": [1688, "LADY_TANEE", "드롭 짝"],
   "11": [1014, "SPORE", "지문"],
   "16": [1175, "TAROU", "지문"],
@@ -299,6 +303,10 @@
   "AM_ACIDTERROR": {"type": "Weapon", "status": "Bleeding", "element": null, "range": 9, "splash": null, "duration1": [3, 7, 10, 12, 13], "duration2": 120000, "target": "Attack"}
  },
  "mobs": {
+  "1679": [["NPC_STUNATTACK", 2, "attack", 500, 5000, "target", "always", "0", ""]],
+  "1678": [["NPC_STUNATTACK", 2, "attack", 500, 5000, "target", "always", "0", ""]],
+  "1677": [["NPC_BLINDATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_STUNATTACK", 2, "attack", 500, 5000, "target", "always", "0", ""]],
+  "1676": [["NPC_SLEEPATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_STUNATTACK", 2, "attack", 500, 5000, "target", "always", "0", ""]],
   "1688": [["NPC_STUNATTACK", 5, "attack", 500, 5000, "target", "always", "0", ""]],
   "1916": [["NPC_DRAGONFEAR", 10, "chase", 10000, 600000, "self", "myhpltmaxrate", "5", ""], ["NPC_DRAGONFEAR", 10, "attack", 10000, 600000, "self", "myhpltmaxrate", "5", ""], ["NPC_WIDESTONE", 5, "chase", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["NPC_WIDESTONE", 5, "attack", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["WZ_METEOR", 5, "chase", 10000, 60000, "target", "myhpltmaxrate", "40", ""], ["WZ_METEOR", 5, "attack", 10000, 60000, "target", "myhpltmaxrate", "40", ""], ["NPC_EVILLAND", 10, "chase", 10000, 50000, "target", "myhpltmaxrate", "50", ""], ["NPC_EVILLAND", 10, "attack", 10000, 50000, "target", "myhpltmaxrate", "50", ""], ["NPC_WIDESLEEP", 5, "chase", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["NPC_WIDESLEEP", 5, "attack", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["NPC_HELLJUDGEMENT", 5, "chase", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["NPC_HELLJUDGEMENT", 5, "attack", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["MG_STONECURSE", 10, "chase", 10000, 20000, "target", "myhpltmaxrate", "80", ""], ["MG_STONECURSE", 10, "attack", 10000, 20000, "target", "myhpltmaxrate", "80", ""], ["MG_FROSTDIVER", 40, "chase", 10000, 20000, "target", "myhpltmaxrate", "80", ""], ["MG_FROSTDIVER", 40, "attack", 10000, 20000, "target", "myhpltmaxrate", "80", ""]],
   "1014": [["NPC_SLEEPATTACK", 1, "attack", 500, 5000, "target", "always", "0", ""]],

@@ -124,7 +124,7 @@ def main():
     # ══════════════════════════════════════════════
     ob = by_aegis["Odin's_Blessing"]
     check("H: Odin's_Blessing verified(Case D)", ob['status'] == 'verified' and ob['evidenceCase'] == 'D')
-    check("H: textragKey == 오딘의축복", ob['textragKey'] == '오딘의축복')
+    check("H: textragKey == 오딘의 축복", ob['textragKey'] == '오딘의 축복')
 
     # ══════════════════════════════════════════════
     # I -- B_Harword_Card: 두 후보 중 (일반) 카드가 다른 원작 카드로 확인·합쳐져 하나로 확정(2026-12-31).
