@@ -105,6 +105,8 @@
     'moc_fild21':[1210,970], 'moc_fild22':[1210,1060],
     'ama_dun01':[900,1150], 'ama_fild01':[1000,1150], '로컬라이징 투어':[1100,1150], 'gon_fild01':[1200,1150], 'mosk_fild02':[1300,1150],
     'lou_dun01':[900,1235], 'lou_fild01':[1000,1235], '포트말라야':[1100,1235], 'gon_dun01':[1200,1235], 'mosk_dun01':[1300,1235],
+    // 아유타야(2026-12-31): 항구 묶음 아래 한 줄을 더 쓴다(화면을 85 넓힘)
+    'ayo_dun01':[800,1320], 'ayo_fild02':[900,1320], 'ayo_fild01':[1000,1320],
     '이세계 캠프(아쉬바쿰)':[1340,970],
     // 스플렌디드 필드(2026-12-31): 원작 워프대로 02의 북쪽이 01, 남쪽이 03
     'spl_fild01':[1545,780], 'spl_fild02':[1545,870], 'spl_fild03':[1545,960],
@@ -533,7 +535,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="-160 -610 1760 1900" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="-160 -610 1760 1985" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }
@@ -589,10 +591,10 @@
     const x=Number(node.getAttribute('data-x'));
     const y=Number(node.getAttribute('data-y'));
     if(!Number.isFinite(x) || !Number.isFinite(y)) return;
-    // ViewBox is 1760×1900 from x=-160/y=-610 (svg viewBox above). Convert that stable map coordinate
+    // ViewBox is 1760×1985 from x=-160/y=-610 (svg viewBox above). Convert that stable map coordinate
     // to the scrollable SVG width so the same focus works on desktop and mobile.
     canvas.scrollLeft=Math.max(0,((x+160)/1760)*canvas.scrollWidth-canvas.clientWidth/2);
-    canvas.scrollTop=Math.max(0,((y+610)/1900)*canvas.scrollHeight-canvas.clientHeight/2);
+    canvas.scrollTop=Math.max(0,((y+610)/1985)*canvas.scrollHeight-canvas.clientHeight/2);
   }
 
   window.worldMapSelect=function(name){

@@ -63,7 +63,9 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 옛 지역 5곳 (2026-12-31) — 루티에·킬 하이르·아마쯔·용지성·스플렌디드. 포트말라야는 리뉴얼 지역이라 pre-re 자료가 없어 옛 배치를 둔다
                "npc/pre-re/mobs/fields/lutie.txt", "npc/pre-re/mobs/dungeons/xmas_dun.txt", "npc/pre-re/mobs/dungeons/kh_dun.txt",
                "npc/pre-re/mobs/fields/amatsu.txt", "npc/pre-re/mobs/dungeons/ama_dun.txt",
-               "npc/pre-re/mobs/fields/louyang.txt", "npc/pre-re/mobs/dungeons/lou_dun.txt", "npc/pre-re/mobs/fields/splendide.txt"]
+               "npc/pre-re/mobs/fields/louyang.txt", "npc/pre-re/mobs/dungeons/lou_dun.txt", "npc/pre-re/mobs/fields/splendide.txt",
+               # 아유타야 (2026-12-31) — 게임에 없던 원작 지역. 마을은 만들지 않고 로컬라이징 투어로 다리
+               "npc/pre-re/mobs/fields/ayothaya.txt", "npc/pre-re/mobs/dungeons/ayo_dun.txt"]
 
 # 끝없는 탑(2026-12-31): 출현 파일이 없고 인스턴스 스크립트가 층마다 부른다. 원작처럼 25층씩 한 맵(1@tower~4@tower)으로 모으고
 # 층 보스(MVP)는 일반 출현에서 뺀다. 5·6층 맵(100층 이후 연출)은 만들지 않는다
@@ -77,7 +79,7 @@ PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
                    r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d"
                    r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower"
-                   r"|xmas_fild01|xmas_dun0\d|kh_dun0\d|ama_fild01|ama_dun0\d|lou_fild01|lou_dun0\d|spl_fild0\d)$")
+                   r"|xmas_fild01|xmas_dun0\d|kh_dun0\d|ama_fild01|ama_dun0\d|lou_fild01|lou_dun0\d|spl_fild0\d|ayo_fild0\d|ayo_dun0\d)$")
 
 
 def group_of(map_id):
@@ -220,6 +222,10 @@ def group_of(map_id):
         return "용지성 던전", f"용지성 던전 {int(map_id[-2:])}층"
     if map_id.startswith("spl_fild"):
         return "스플렌디드 필드", f"스플렌디드 필드 {map_id[-2:]}"
+    if map_id.startswith("ayo_fild"):
+        return "아유타야 필드", f"아유타야 필드 {map_id[-2:]}"
+    if map_id.startswith("ayo_dun"):
+        return "아유타야 던전", f"아유타야 던전 {int(map_id[-2:])}층"
     if map_id.endswith("@tower"):
         n = int(map_id[0])
         return "끝없는 탑", f"끝없는 탑 {n * 25 - 24}~{min(n * 25, 99)}층"
@@ -257,7 +263,7 @@ BRIDGE_RULES = [
     # 쿤룬·모스코비아 마을(TextRag에 없음, 원작은 알베르타에서 배) — 기존 항구 「로컬라이징 투어」로 잇는다
     (r"^gonryun$", "로컬라이징 투어"),
     (r"^moscovia$", "로컬라이징 투어"),
-    (r"^(?:amatsu|louyang)$", "로컬라이징 투어"),
+    (r"^(?:amatsu|louyang|ayothaya)$", "로컬라이징 투어"),
     (r"^xmas$", "루티에"),
     (r"^mid_camp$", "이세계 캠프(아쉬바쿰)"),
 ]
@@ -310,6 +316,7 @@ QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"},
 # 산타(알데바란 → 루티에 필드), 킬 하이르 공장 입구와 승강기, 아마쯔 성의 던전 입구도 스크립트 길이다
 EXTRA_EDGES = [("aldebaran", "xmas_fild01"), ("yuno_fild08", "kh_dun01"), ("kh_dun01", "kh_dun02"), ("kh_dun02", "kh_dun01"),
                ("amatsu", "ama_dun01"), ("ama_dun01", "amatsu"),
+               ("ayo_fild01", "ayo_fild02"), ("ayo_fild02", "ayo_fild01"), ("ayo_dun01", "ayo_dun02"),
                ("moc_fild21", "moc_fild22"), ("moc_fild22", "moc_fild21"), ("alberta", "1@tower"), ("1@tower", "alberta")] + \
               [e for n in (1, 2, 3) for e in ((f"{n}@tower", f"{n + 1}@tower"), (f"{n + 1}@tower", f"{n}@tower"))]
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
@@ -355,7 +362,7 @@ def num(v):
 
 
 # 같은 원작 몬스터가 게임에 둘 이상일 때 원작 맵에 놓을 쪽
-SPAWN_PREFER = {"1410": "411", "1513": "210", "1864": "278", "1869": "276", "1919": "401", "1920": "401", "1921": "337", "1986": "344", "1047": "480", "1072": "488", "1074": "437", "1096": "462", "1099": "467", "1158": "482", "1166": "483", "1167": "481", "1194": "418", "1200": "512", "1204": "421", "1205": "420", "1208": "404", "1261": "403", "1264": "77", "1278": "489", "1280": "440", "1297": "419", "1315": "504", "1388": "490", "1493": "487", "1494": "520", "1509": "515", "1616": "485", "1617": "464", "1618": "431", "1622": "422", "1635": "329", "1636": "333", "1637": "332", "1638": "331", "1657": "526", "1658": "326", "1681": "525", "1700": "527", "1701": "528", "1705": "321", "1714": "299", "1773": "425", "1775": "247", "1780": "417"}
+SPAWN_PREFER = {"1586": "427", "1410": "411", "1513": "210", "1864": "278", "1869": "276", "1919": "401", "1920": "401", "1921": "337", "1986": "344", "1047": "480", "1072": "488", "1074": "437", "1096": "462", "1099": "467", "1158": "482", "1166": "483", "1167": "481", "1194": "418", "1200": "512", "1204": "421", "1205": "420", "1208": "404", "1261": "403", "1264": "77", "1278": "489", "1280": "440", "1297": "419", "1315": "504", "1388": "490", "1493": "487", "1494": "520", "1509": "515", "1616": "485", "1617": "464", "1618": "431", "1622": "422", "1635": "329", "1636": "333", "1637": "332", "1638": "331", "1657": "526", "1658": "326", "1681": "525", "1700": "527", "1701": "528", "1705": "321", "1714": "299", "1773": "425", "1775": "247", "1780": "417"}
 
 
 def monster_index(vault_db):
@@ -563,7 +570,7 @@ def main():
         print("  다리로 한 방향 출구:", " ".join(f"{a_}->{b_}" for a_, b_ in bridge_out))
 
     out = {
-        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower·lutie·xmas_dun·kh_dun·amatsu·ama_dun·louyang·lou_dun·splendide) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower·lutie·xmas_dun·kh_dun·amatsu·ama_dun·louyang·lou_dun·splendide·ayothaya·ayo_dun) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
