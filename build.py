@@ -238,7 +238,12 @@ STRUCTURED_MARKER_KEYS = {"splashRange", "defRatioAttack", "attackSpCost", "phys
                           "raceDmgReduce", "elemReduce", "immune", "spCostMul", "healBoost",
                           "castReduction", "skillDmg", "grantSkill", "dropBonus", "doubleAtk",
                           "defIgnore", "hpDrainSelf", "magicRaceAtk", "bossAtk",
-                          "rangedDmgReduce", "armorElement", "magicImmune"}
+                          "rangedDmgReduce", "armorElement", "magicImmune",
+                          # 카드 원작 대조로 추가된 필드(tools/card_script.py)
+                          "cond", "hitStatus", "hurtStatus", "hitSpell", "hurtSpell", "killGain", "killDrop", "statPer",
+                          "refineStat", "groupAtk", "critRace", "sizeDmgReduce", "classDmgReduce", "expRace", "aspdRatePct",
+                          "rangedAtkPct", "rangedCrit", "critDmgPct", "meleeReflectPct", "magicReflectPct", "delayReduction",
+                          "notWorking"}
 # effect.bonus 키 중 최상위 필드와 이름이 다른 별칭(calcStats 카드 보너스 블록 기준).
 EFFECT_BONUS_ALIASES = {"pd": "perfectFlee"}
 # baseline으로 WARN까지만 격하할 수 있는 FAIL 후보 코드. 나머지 FAIL 코드는 무조건 즉시 실패

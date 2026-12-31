@@ -4304,7 +4304,8 @@ function rollDrops(p, mon, opts, stats){
   let itemDropBonus = getItemDropBonus(stats);
   if(!p.inventory) p.inventory = {};
 
-  Object.keys(mon.drops).forEach(k=>{
+  // 몬스터 자신의 드롭 + 카드가 더해 주는 드롭(bAddMonsterDropItem)
+  Object.entries(mon.drops).concat(getCardKillDrops(mon, stats)).forEach(([k, baseRate])=>{
     let it = DB.items[k];
     if(!it){
       // 데이터에 없는 이름은 아예 굴리지 않는다. 인벤에 유령 키가 쌓이면
@@ -4313,7 +4314,7 @@ function rollDrops(p, mon, opts, stats){
       return;
     }
     let isCard = k.includes('카드');
-    let chance = mon.drops[k] * ((isCard ? set.cardRate : set.dropRate) + rich + itemDropBonus) * returnerMult(p);
+    let chance = baseRate * ((isCard ? set.cardRate : set.dropRate) + rich + itemDropBonus) * returnerMult(p);
     if(Math.random()*100 > chance) return;
 
     // [P1-03] slots는 이 아이템이 원래 가진 소켓 수(무/유슬롯 쌍을 병합한 필드) —
@@ -4328,7 +4329,7 @@ function rollDrops(p, mon, opts, stats){
     if(opts.summary){
       opts.summary.items[name] = (opts.summary.items[name]||0) + 1;
       // [방치 요약] 카드·희귀 드롭(원작 드롭률 AWAY_RARE_DROP_PCT% 이하)은 주요 사건으로도 남긴다
-      if(isCard || mon.drops[k] <= AWAY_RARE_DROP_PCT){
+      if(isCard || baseRate <= AWAY_RARE_DROP_PCT){
         if(!opts.summary.events) opts.summary.events = [];
         opts.summary.events.push({ kind:isCard?'card':'rare', item:isCard?k:name, monster:mon.name, phase:opts.summary.phase||'sample' });
       }
@@ -4812,7 +4813,7 @@ function calcStats(playerOverride){
   let pd = Math.floor(totLuk / 10) + (bonus.pd||0); // [FIX 1-1] 카드 완전회피 보너스 합산
   // 더블어택 발동 확률: 도둑/어쌔신 + 단검 장착 시
   let doubleAtkRate = 0;
-  let daLv = (p.skills&&p.skills["더블 어택"])||0;
+  let daLv = Math.max((p.skills&&p.skills["더블 어택"])||0, (bonus.grantSkill&&bonus.grantSkill["더블 어택"])||0); // 사이드 와인더 카드 포함
   if(daLv>0 && (p.weaponType==='단검'||p.weaponType==='카타르')){
     doubleAtkRate = Math.min(50, daLv * 5); // 1레벨당 5%, 최대 50%
   }
@@ -4932,7 +4933,7 @@ function calcStats(playerOverride){
   if(se.suffragium) castReduction = Math.min(1.0, castReduction + (se.suffragium.castReduce||0));
   let instantCast   = castReduction >= 1.0;
   // 브라기: 스킬 딜레이 감소율 (stats 객체로 전달)
-  let bragiDelayReduce = se.bragi ? (se.bragi.delayReduce||0) : 0;
+  let bragiDelayReduce = Math.min(0.9, (se.bragi ? (se.bragi.delayReduce||0) : 0) + (bonus.delayReduction||0)); // 키엘 카드(bDelayRate) 합류
 
   // ── [ STR 소지한계 ] ──
   // Max_Weight = 2000 + STR*30 + 스킬/장비 보너스
@@ -5155,8 +5156,10 @@ function getStatBonusBreakdown(stKey, s, p){
 var EFFECT_HIDE_KEYS = {
   str:1, agi:1, vit:1, int:1, dex:1, luk:1, atk:1, def:1, mdef:1,
   maxHp:1, maxSp:1, hit:1, flee:1, crit:1, aspd:1, pd:1,
-  maxHpPct:1, maxSpPct:1, hpRegenPct:1, spRegenPct:1,
+  maxHpPct:1, maxSpPct:1, hpRegenPct:1, spRegenPct:1, matk:1, perfectFlee:1,
 };
+function _fxLess(n){ return _fxPct(-n); } // 감소율 표시: 30 -> -30%, -20 -> +20%
+function _fxProb(r){ return Math.round((r||0)*1000)/10+'%'; }
 function _fxPct(n){ return (n>0?'+':'') + n + '%'; }
 var EFFECT_LEDGER_FORMATTERS = {
   atkPct:        { group:'공격', fmt:function(v){ return ['전체 공격력 '+_fxPct(v)]; } },
@@ -5166,15 +5169,15 @@ var EFFECT_LEDGER_FORMATTERS = {
   bossAtk:       { group:'공격', fmt:function(v){ return ['보스(MVP) 피해 '+_fxPct(v)]; } },
   matkPct:       { group:'공격', fmt:function(v){ return ['마법 공격력 '+_fxPct(v)]; } },
   aspdRatePct:   { group:'공격', fmt:function(v){ return ['공격 속도 '+_fxPct(v)]; } },
-  defIgnore:     { group:'공격', fmt:function(){ return ['DEF 무시']; } },
+  defIgnore:     { group:'공격', fmt:function(v){ return [v==='normal'?'일반 몬스터 DEF 무시':'DEF 무시']; } },
   noSizePenalty: { group:'공격', fmt:function(){ return ['몬스터 크기에 상관없이 무기 피해 100%']; } },
-  dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 -'+v+'%']; } },
-  raceDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 -'+v[k]+'%'; }); } },
-  elemReduce:    { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 공격에 받는 피해 -'+v[k]+'%'; }); } },
+  dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 '+_fxLess(v)]; } },
+  raceDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 '+_fxLess(v[k]); }); } },
+  elemReduce:    { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 공격에 받는 피해 '+_fxLess(v[k]); }); } },
   immune:        { group:'상태', fmt:function(v){ return v.map(function(k){ var d=DB.statusEffects&&DB.statusEffects[k]; return (d?d.name:k)+' 면역'; }); } },
   spCostMul:     { group:'자원', fmt:function(v){ return ['SP 소비 ×'+v]; } },
   spCostRatePct: { group:'자원', fmt:function(v){ return ['SP 소비 '+_fxPct(v)]; } },
-  castReduction: { group:'자원', fmt:function(v){ return ['캐스팅 -'+Math.round(v*100)+'%']; } },
+  castReduction: { group:'자원', fmt:function(v){ return ['캐스팅 '+_fxLess(Math.round(v*100))]; } },
   hpDrainSelf:   { group:'자원', fmt:function(){ return ['전투 중 자기 HP 소모']; } },
   raceBonus:     { group:'발동', fmt:function(v){ return ['공격 시 '+v.race+' 대상 피해 '+v.dmgMult+'배']; } },
   seProc:        { group:'발동', fmt:function(v){ var d=DB.statusEffects&&DB.statusEffects[v.se]; return ['공격 시 '+(d?d.name:v.se)+' 부여 '+Math.round((v.chance||0)*100)+'%('+v.turns+'턴)']; } },
@@ -5189,10 +5192,30 @@ var EFFECT_LEDGER_FORMATTERS = {
     return ['공격 시 상태이상 부여'+(parts.length?' ('+parts.join(', ')+')':'')];
   } },
   physicalDamagePct: { group:'공격', fmt:v=>['물리 피해 +'+v+'%'] },
-  attackSpCost: { group:'발동', fmt:v=>['물리 명중 시 SP '+v+' 소모'] },
+  attackSpCost: { group:'발동', fmt:v=>[v<0?'물리 명중 시 SP +'+(-v):'물리 명중 시 SP '+v+' 소모'] },
   defRatioAttack: { group:'공격', fmt:()=>['침투경: 적 방어력에 비례한 물리 피해'] },
   splashRange: { group:'공격', fmt:v=>['평타 스플래시: 대상과 거리 차 '+v+' 이내'] },
-  autoSpell:     { group:'발동', fmt:function(v){ return ['공격 시 '+v.skill+' 자동 시전 '+Math.round((v.rate||0)*100)+'%']; } },
+  autoSpell:     { group:'발동', fmt:function(v){ return ['공격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
+  hurtSpell:     { group:'발동', fmt:function(v){ return ['피격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
+  hurtStatus:    { group:'발동', fmt:function(v){ return ['피격 시 적에게 '+(CARD_MOB_STATUS_NAME[v.se]||v.se)+' '+_fxProb(v.chance)]; } },
+  killGain:      { group:'발동', fmt:function(v){ return ['근접 물리로 '+(v.race?v.race+' ':'')+'처치 시'+(v.hp?' HP +'+v.hp:'')+(v.sp?' SP +'+v.sp:'')]; } },
+  killDrop:      { group:'기능', fmt:function(v){ return [(v.race?v.race+' ':'')+'처치 시 '+v.item+' '+v.rate+'%']; } },
+  groupAtk:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 무리 대상 피해 '+_fxPct(v[k]); }); } },
+  magicRaceAtk:  { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 마법 피해 '+_fxPct(v[k]); }); } },
+  skillDmg:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 피해 '+_fxPct(v[k]); }); } },
+  critRace:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 크리티컬 '+(v[k]>0?'+':'')+v[k]; }); } },
+  rangedAtkPct:  { group:'공격', fmt:function(v){ return ['원거리 무기 공격 피해 '+_fxPct(v)]; } },
+  rangedCrit:    { group:'공격', fmt:function(v){ return ['원거리 무기 크리티컬 '+(v>0?'+':'')+v]; } },
+  critDmgPct:    { group:'공격', fmt:function(v){ return ['크리티컬 피해 '+_fxPct(v)]; } },
+  sizeDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 '+_fxLess(v[k]); }); } },
+  classDmgReduce:{ group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 몬스터에게 받는 피해 '+_fxLess(v[k]); }); } },
+  rangedDmgReduce:{ group:'방어', fmt:function(v){ return ['원거리 물리 피해 '+_fxLess(v)]; } },
+  armorElement:  { group:'방어', fmt:function(v){ return ['갑옷 속성: '+v]; } },
+  magicImmune:   { group:'방어', fmt:function(){ return ['마법 피해 무효']; } },
+  meleeReflectPct:{ group:'방어', fmt:function(v){ return ['근접 물리 피해 '+v+'% 반사']; } },
+  magicReflectPct:{ group:'방어', fmt:function(v){ return ['마법 반사 확률 '+v+'%']; } },
+  delayReduction:{ group:'자원', fmt:function(v){ return ['스킬 후딜레이 -'+Math.round(v*100)+'%']; } },
+  expRace:       { group:'기능', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 처치 경험치 '+_fxPct(v[k]); }); } },
   soulgain:      { group:'발동', fmt:function(v){ return [v.race+' 처치 시 SP +'+(v.sp||0)]; } },
   grantSkill:    { group:'기능', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' Lv.'+v[k]+' 사용 가능'; }); } },
   dropBonus:     { group:'기능', fmt:function(v){ return ['드롭률 '+_fxPct(Math.round(v*100))]; } },
@@ -5210,13 +5233,16 @@ function _isDeferredLedgerEntry(entry, unsupportedList){
 // 효과이므로 항목별로 별도 행 + 별도 identity를 만든다. identity는 장비 비교(diff)가
 // "같은 효과인가"를 판단하는 유일한 기준이다 -- source(카드/장비 이름) 자체는 넣지 않는다
 // (히드라 카드 +20% → 다른 카드 +20%는 실제 효과 기준으로 무변화여야 하므로).
-var _EFFECT_MAP_VALUE_KEYS = ['raceAtk','elemAtk','sizeAtk','raceDmgReduce','elemReduce','grantSkill'];
+var _EFFECT_MAP_VALUE_KEYS = ['raceAtk','elemAtk','sizeAtk','raceDmgReduce','elemReduce','grantSkill','groupAtk','magicRaceAtk','skillDmg','critRace','sizeDmgReduce','classDmgReduce','expRace'];
 function _effectIdentityDiscriminator(key, value, idx, subKeys){
   if(subKeys) return subKeys[idx];
   if(key==='immune') return Array.isArray(value) ? value[idx] : null;
   if(key==='raceBonus' || key==='soulgain') return value && value.race;
   if(key==='seProc') return value && value.se;
-  if(key==='autoSpell') return value && value.skill;
+  if(key==='autoSpell' || key==='hurtSpell') return value && value.skill;
+  if(key==='hurtStatus') return value && value.se;
+  if(key==='killDrop') return value && value.item;
+  if(key==='killGain') return value && (value.race||'전체');
   return null; // 단일값 키(atkPct/bossAtk/defIgnore/dmgReduceAll/spCostMul/castReduction/
                // hpDrainSelf/lifesteal/hpDrain/spDrain/inflict/dropBonus/matkPct/
                // spCostRatePct)는 key 자체로 충분
@@ -6739,7 +6765,7 @@ function awardKillReward(p, mon, set, stats){
   p.killCount[mon.name] = (p.killCount[mon.name]||0) + 1;
   addZoneKill();
   if(mon.isMvp){ logMvpDefeat(mon); noteBossDefeat(mon); } // [세계경험 개편 3단계] 사건 블록 → 그 아래 기존 EXP/제니/드롭 로그가 그대로 이어진다
-  let _rm = returnerMult(p);
+  let _rm = returnerMult(p) * getCardExpMul(mon, stats);
   let getExp = Math.floor((mon.exp||0) * (set.expRate||1) * _rm);
   let getJexp = Math.floor((mon.jexp||0) * (set.expRate||1) * _rm);
   p.jobExp += getJexp; p.records.totalExp += getExp;
@@ -7011,6 +7037,7 @@ function processTurn(){
         commitSkillItemCost(p, skObj); // [제조·파머시 통합 v0.2]
         let _battleHpBefore=G.battles.map(_m=>[_m,_m.currentHp]);
         let res = skObj.effect(p, s, t, slv);
+        applyCardSkillBonus(pick, skObj, _battleHpBefore, s, log);
         if(skObj.damageType==='physical' && _battleHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true);
         _battleHpBefore.forEach(_entry=>{let _m=_entry[0],_before=_entry[1];if(_before>_m.currentHp)recordCombatEvent('damage_dealt',{target:_m.name,amount:_before-_m.currentHp,action:'skill',skill:pick});});
         if(res){
@@ -7040,6 +7067,7 @@ function processTurn(){
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
           {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat');
+          if(skObj.damageType==='physical') applyCardKillGain(p, t, s, log);
           awardKillReward(p, t, set, s);
           if(_endTurnIfBattlesEmpty()) return;
         }
@@ -7052,7 +7080,7 @@ function processTurn(){
           if(!p.killCount)p.killCount={};p.killCount[_am.name]=(p.killCount[_am.name]||0)+1;
           noteBossDefeat(_am); // [보스 기척]
           addZoneKill(); // [2-9]
-          let _rm=returnerMult(p), _ae=Math.floor((_am.exp||0)*(set.expRate||1)*_rm),_aj=Math.floor((_am.jexp||0)*(set.expRate||1)*_rm);
+          let _rm=returnerMult(p)*getCardExpMul(_am,s), _ae=Math.floor((_am.exp||0)*(set.expRate||1)*_rm),_aj=Math.floor((_am.jexp||0)*(set.expRate||1)*_rm);
           p.baseExp+=_ae;p.jobExp+=_aj;p.records.totalExp+=_ae;
           log(`✨ EXP +${_ae} JEXP +${_aj}`,'system');
           let _az=_am.zeny[0]+Math.floor(Math.random()*(_am.zeny[1]-_am.zeny[0]));
@@ -7071,7 +7099,7 @@ function processTurn(){
       if(!sUsed){
         let hr=Math.max(5,Math.min(95,80+(s.hit-(t.flee||0)))); if(se.blind)hr=Math.floor(hr*0.75);
         if(Math.random()*100<=hr){
-          let isC=Math.random()*100 < Math.max(0,s.crit-Math.floor(t.lv/5));
+          let isC=Math.random()*100 < Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor(t.lv/5));
           let {tot,rawAtk,effSoftDef,effHardDef,szP,elM,wpNegated}=normalWeaponDamage(p,s,t,se,DB,isC);
           let _targetHpBefore=t.currentHp;
           let dmg = tot; t.currentHp -= dmg;
@@ -7151,6 +7179,7 @@ function processTurn(){
             let avail=magicSkills.filter(sn=>(p.skills&&(p.skills[sn]||0)>0));
             if(avail.length){let asn=avail[Math.floor(Math.random()*avail.length)];let ask=DB.skills[asn];let aslv=p.skills[asn];if(ask&&ask.effect){let ar=ask.effect(p,s,t,aslv);if(ar)log(`✨ <b>[오토 스펠]</b> ${ar.msg}`,'crit');}}
           }
+          if(t.currentHp<=0) applyCardKillGain(p, t, s, log); // 카드: 근접 물리 처치 회복
         } else { log(`💨 <b>[공격 빗나감]</b> ${p.name}의 공격이 빗나갔습니다.`,'miss'); }
         // [화살 시스템] 활 전용: 평타 공격 시 화살 1개 소모 (명중/빗나감 불문)
         if(s.usesArrow){
@@ -7169,7 +7198,6 @@ function processTurn(){
   // ── [ 몬스터 처치 및 보상 획득 로직 ] ──
   if(t.currentHp<=0){
     {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(); log(`✅ ${t.emoji}${t.name} 처치!`,'combat');
-    
     awardKillReward(p, t, set, s);
     if(_endTurnIfBattlesEmpty()) return;
   }
@@ -7270,6 +7298,7 @@ function processTurn(){
     let mh=Math.max(5,Math.min(95,80+((m.hit||0)-fl)));
     
     for(let ac=0; ac<attackCount; ac++){
+      if(m.currentHp<=0) break; // 반사·피격 발동으로 쓰러진 몬스터는 이어 때리지 않는다
       if(Math.random()*100>mh){ log(`🌀 <b>[회피]</b> ${p.name}${josa(p.name,'이가')} ${m.name}의 공격을 피했습니다.`,'miss'); }
       else { 
         let skillUsed = false;
@@ -7310,10 +7339,12 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.siegfried&&isSkillMagic)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.siegfried.eleRes||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.godsBless&&m.element==='성속성')mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.godsBless.holyRes||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
-          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, element:isSkillMagic?m.element:undefined, kind:isSkillMagic?'magic':'physical' }, s)));
+          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerSize:m.size, boss:!!m.isMvp, ranged:(m.range||1)>3, element:isSkillMagic?m.element:'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s)));
+          if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log);
           p.hp -= mdg;
             if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill'});
             log(`💥 <b>[${m.name}의 ${skName}]</b> ${skDesc} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
+            triggerCardHurt(p, s, m, DB, log, mdg, isSkillMagic?'magic':'physical');
         }
         // 일반 공격 처리 (몬스터 공격: softDef로 감소)
         if(!skillUsed){
@@ -7334,8 +7365,8 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
           if(mdg>0&&p.statusEffects&&p.statusEffects.diamondBody)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.diamondBody.dmgReduce||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.defender)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
-          // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족) -- 일반 공격은 속성 판별 근거가 없어 element 미전달(elemReduce 미적용)
-          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, kind:'physical' }, s)));
+          // P0-C3: 아이템/카드 유래 받는 피해 감소 -- 몬스터 일반 공격은 무속성(rAthena: 몬스터 rhw.ele는 기본값 ELE_NEUTRAL)
+          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerSize:m.size, boss:!!m.isMvp, ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical' }, s)));
           p.hp-=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'attack'});
           // D. 리플렉트 쉴드: 방패 장착 시 물리 피해 일부 반사
@@ -7357,7 +7388,8 @@ function processTurn(){
           }
           let speedInfo = speedRatio < 0.5 ? ` <span style="font-size:11px;color:var(--green)">[고속회피]</span>` : speedRatio > 2 ? ` <span style="font-size:11px;color:var(--red-light)">[고속${attackCount}타]</span>` : '';
           let atkTag = attackCount>1?` <span style="font-size:11px;color:var(--gold)">[${ac+1}/${attackCount}타]</span>`:'';
-          atkTag += speedInfo; log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv'); }
+          atkTag += speedInfo; log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv');
+          triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
         if(m.inflict) Object.keys(m.inflict).forEach(k=>{ if(Math.random()<m.inflict[k]){ if(isStatusImmune(k,s)){ log(`🛡️ ${k} 면역!`,'system'); return; } if(!p.statusEffects) p.statusEffects={}; p.statusEffects[k]={turns:DB.statusEffects[k]?DB.statusEffects[k].duration:3}; log(`⚠️ ${k} 감염!`,'warning'); } });
         if(p.hp<=0){dd=true;break;} 
       }
@@ -8900,7 +8932,7 @@ function sellItemUnits(itemName, unitPrice, units){
 
 function shopBuyPriceOf(itemName){
   let it=DB.items[itemName]; if(!it) return 0;
-  let dcLv=(G.player.skills&&G.player.skills["디스카운트"])||0;
+  let dcLv=getEffectiveSkills(G.player, calcStats())["디스카운트"]||0; // 파이어럿 스켈 카드 포함
   return dcLv>0?Math.floor((it.buy||0)*(1-dcLv*0.024)):(it.buy||0);
 }
 function shopSellPriceOf(itemName, it){
@@ -9000,7 +9032,7 @@ function renderShopBuyList(){
   if(!sells.length) h+=`<div style="color:var(--text-dim);text-align:center;padding:20px;font-size:11px;">판매 중인 상품이 없습니다.</div>`;
   sells.forEach(itemName=>{
     let it=DB.items[itemName]; if(!it) return;
-    let dcLv=(p.skills&&p.skills["디스카운트"])||0;
+    let dcLv=getEffectiveSkills(p, calcStats())["디스카운트"]||0;
     let price=shopBuyPriceOf(itemName);
     let owned=p.inventory[itemName]||0;
     let sel=shopState.selected===itemName;
@@ -9148,7 +9180,7 @@ function renderShopBuyDetail(itemName){
   let it=DB.items[itemName];
   if(!it){ shopState.selected=null; return renderShopDetail(); }
   let base=it.buy||0;
-  let dcLv=(p.skills&&p.skills["디스카운트"])||0;
+  let dcLv=getEffectiveSkills(p, calcStats())["디스카운트"]||0;
   let price=shopBuyPriceOf(itemName);
   let owned=p.inventory[itemName]||0;
   let maxQty=shopMaxBuyQty(price);
@@ -9702,6 +9734,7 @@ function useSkill(name){
   commitSkillItemCost(p, sk);
   let cardHpBefore=G.battles.map(m=>[m,m.currentHp]);
   let result = sk.effect(p, s, t, slv);
+  applyCardSkillBonus(name, sk, cardHpBefore, s, log);
   if(sk.damageType==='physical' && cardHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true);
 
   if(result){ log(result.msg, result.type || 'combat'); spawnDmg(name, 'enemy'); }
@@ -9712,12 +9745,13 @@ function useSkill(name){
     // P0-C4: soulgain 직접 재파싱(카드 DB 재조회) 제거 -- s.itemEffects.events.onKill만 소비.
     // 기존 동작 그대로 useSkill()의 수동 처치 경로에만 적용(범위 확대 없음, patch notes 참조).
     triggerItemEffects('onKill', { player:p, target:t, stats:s, log:log }, (s.itemEffects&&s.itemEffects.events.onKill)||[]);
+    if(sk.damageType==='physical') applyCardKillGain(p, t, s, log);
     p.totalKills = (p.totalKills||0) + 1;
     if(!p.killCount) p.killCount = {}; p.killCount[t.name] = (p.killCount[t.name] || 0) + 1; // ⚔️ 스킬 처치 기록!
     noteBossDefeat(t); // [보스 기척]
     addZoneKill(); // [2-9]
 
-    let set = p.settings || {expRate:1, dropRate:1, cardRate:1}; let _rm = returnerMult(p); let getExp = Math.floor(t.exp * set.expRate * _rm); let getJexp = Math.floor(t.jexp * set.expRate * _rm);
+    let set = p.settings || {expRate:1, dropRate:1, cardRate:1}; let _rm = returnerMult(p) * getCardExpMul(t, s); let getExp = Math.floor(t.exp * set.expRate * _rm); let getJexp = Math.floor(t.jexp * set.expRate * _rm);
     p.jobExp += getJexp;
     if(!p.records) p.records={playTime:0,totalExp:0,totalZeny:0,mapTime:{}};
     p.records.totalExp += getExp;

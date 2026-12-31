@@ -80,16 +80,16 @@ const fixtures = pickRealItems(['드롭스 카드', '파브르 카드', '고렘 
   console.log('OK - 고렘 카드: weaponAtk+5 정확히 1회 적용 (구 중복 버그 없음)');
 }
 
-// ── 4. 아르기오페 카드(원작검증필요, _pendingVerification) — INT는 여전히 적용되지 않아야 함 ──
+// ── 4. 원작 근거가 없는 카드(_pendingVerification) — 여전히 비활성이어야 함 ──
 {
-  const DB = makeDB(fixtures);
-  const pending = items['아르기오페 카드'];
-  assert.strictEqual(pending.effect._pendingVerification, true, '아르기오페 카드는 _pendingVerification 마킹 상태여야 함');
-  assert.strictEqual(pending.effect.type, undefined, '아르기오페 카드는 effect.type이 없어야(비활성) 함');
+  const DB = makeDB(Object.assign({}, fixtures, { '흑사 카드': items['흑사 카드'] }));
+  const pending = items['흑사 카드'];
+  assert.strictEqual(pending.effect._pendingVerification, true, '흑사 카드는 _pendingVerification 마킹 상태여야 함');
+  assert.strictEqual(pending.effect.type, undefined, '흑사 카드는 effect.type이 없어야(비활성) 함');
   const before = runCalcStats(DB, { player: makePlayer(null) });
-  const after = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <아르기오페>') });
+  const after = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <흑사>') });
   assert.strictEqual(after.int, before.int, '원작검증필요 카드는 INT를 바꾸지 않아야 함(여전히 비활성)');
-  console.log('OK - 아르기오페 카드(원작검증필요): INT 변화 없음 (비활성 유지 확인)');
+  console.log('OK - 흑사 카드(원작검증필요): INT 변화 없음 (비활성 유지 확인)');
 }
 
 // ── 5. 실제 실행기(triggerItemEffects, P0-C1)로 raceBonus 선택성 검증 ──
@@ -98,36 +98,36 @@ const fixtures = pickRealItems(['드롭스 카드', '파브르 카드', '고렘 
 // collectItemEffects()(runCalcStats가 내부에서 호출)가 만든 fx.events.onHit을
 // 그대로 그 실행기에 먹여서 검증한다(재구현 아님).
 {
-  const DB = makeDB(fixtures);
+  const DB = makeDB(Object.assign({}, fixtures, { '흑사 카드': items['흑사 카드'] }));
   const triggerItemEffects = makeTriggerItemEffects();
   const noopLog = () => {};
 
-  // 5a. 반어인 카드는 현재 effect.effect(레거시)만 있고 effect.type이 없다 -- collector가
+  // 5a. 흑사 카드는 현재 effect.effect(레거시)만 있고 effect.type이 없다 -- collector가
   //     이벤트 자체를 만들지 않아야 하고(비활성), 실행기에 넘길 이벤트도 없어야 한다.
-  const pendingCard = items['반어인 카드'];
-  assert.strictEqual(pendingCard.effect.type, undefined, '반어인 카드는 아직 effect.type이 없어야(비활성) 함');
+  const pendingCard = items['흑사 카드'];
+  assert.strictEqual(pendingCard.effect.type, undefined, '흑사 카드는 아직 effect.type이 없어야(비활성) 함');
   {
-    const s = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <반어인>') });
-    const raceBonusEvents = s.itemEffects.events.onHit.filter(e => e.kind === 'raceBonus' && e.source === '반어인 카드');
-    assert.strictEqual(raceBonusEvents.length, 0, '반어인 카드(비활성)는 raceBonus 이벤트를 만들지 않아야 함');
+    const s = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <흑사>') });
+    const raceBonusEvents = s.itemEffects.events.onHit.filter(e => e.kind === 'raceBonus' && e.source === '흑사 카드');
+    assert.strictEqual(raceBonusEvents.length, 0, '흑사 카드(비활성)는 raceBonus 이벤트를 만들지 않아야 함');
 
     const t = { race: '어류', currentHp: 100 };
     const ctx = { player: makePlayer(null), target: t, damage: 100, log: noopLog };
     triggerItemEffects('onHit', ctx, raceBonusEvents);
-    assert.strictEqual(ctx.damage, 100, '반어인 카드(비활성) 장착 시 어류 상대로도 추가 데미지 없음');
+    assert.strictEqual(ctx.damage, 100, '흑사 카드(비활성) 장착 시 어류 상대로도 추가 데미지 없음');
   }
-  console.log('OK - 반어인 카드(원작검증필요, 비활성): collector가 이벤트를 만들지 않고, 실행기도 추가 데미지 없음');
+  console.log('OK - 흑사 카드(원작검증필요, 비활성): collector가 이벤트를 만들지 않고, 실행기도 추가 데미지 없음');
 
   // 5b. 같은 카드가 검증되어 effect.type='raceBonus'가 되었다고 가정하면(가상 시나리오),
   //     collector가 실제로 이벤트를 만들고, 실행기가 일치하는 종족에서는 적용하고 다른
   //     종족에서는 적용하지 않아야 한다 -- collector+실행기 파이프라인 전체의 선택성 검증.
   const verifiedDB = makeDB(fixtures);
-  verifiedDB.items['반어인 카드'] = Object.assign({}, pendingCard, {
+  verifiedDB.items['흑사 카드'] = Object.assign({}, pendingCard, {
     effect: { type: 'raceBonus', race: '어류', dmgMult: 1.15 },
   });
   {
-    const s = runCalcStats(verifiedDB, { player: makePlayer('테스트무기 [1] <반어인>') });
-    const raceBonusEvents = s.itemEffects.events.onHit.filter(e => e.kind === 'raceBonus' && e.source === '반어인 카드');
+    const s = runCalcStats(verifiedDB, { player: makePlayer('테스트무기 [1] <흑사>') });
+    const raceBonusEvents = s.itemEffects.events.onHit.filter(e => e.kind === 'raceBonus' && e.source === '흑사 카드');
     assert.strictEqual(raceBonusEvents.length, 1, '검증된 raceBonus는 collector가 이벤트 1건을 만들어야 함');
 
     const ctxMatch = { player: makePlayer(null), target: { race: '어류', currentHp: 1000 }, damage: 100, log: noopLog };

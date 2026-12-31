@@ -76,13 +76,13 @@ function setup(extraItems) {
 // ══════════════════════════════════════════════
 {
   const { DB, G, p, api } = setup({ '이상한장갑': { type:'갑옷', def: 3, slots: 1 } });
-  DB.items['마종카드 카드'] = { type: '카드', magicRaceAtk: { 인간형: 20 } };
+  DB.items['마종카드 카드'] = { type: '카드', healBoost: 20 };
   const candidateKey = '이상한장갑 [1] <마종카드>';
   p.inventory[candidateKey] = 1;
   const cmp = api.getEquipmentComparison(candidateKey, DB.items['이상한장갑']);
-  assert.strictEqual(cmp.gainedEffects.length, 0, 'magicRaceAtk는 일반 gainedEffects에 나타나면 안 됨');
+  assert.strictEqual(cmp.gainedEffects.length, 0, 'healBoost는 일반 gainedEffects에 나타나면 안 됨');
   assert.strictEqual(cmp.gainedUnsupported.length, 1, 'unsupported로만 잡혀야 함');
-  assert.strictEqual(cmp.gainedUnsupported[0].label.indexOf('magicRaceAtk') === 0, true);
+  assert.strictEqual(cmp.gainedUnsupported[0].label.indexOf('healBoost') === 0, true);
   console.log('OK - §39 unsupported 효과는 gained로 잡히지 않고 별도 목록으로만 표시');
 }
 

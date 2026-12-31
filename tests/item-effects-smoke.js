@@ -60,19 +60,19 @@ function getFx(DB, G) {
 
 // ── D. _pendingVerification 카드 — calcStats 변화 0, 활성 ledger 0, pending에는 나타남 ──
 {
-  const DB = makeDB(fixtures);
+  const DB = makeDB(Object.assign({}, fixtures, { '__pend 카드': { type: '카드', int: 9, _pendingVerification: true } }));
   const before = runCalcStats(DB, { player: makePlayer(null) });
-  const G = { player: makePlayer('테스트무기 [1] <아르기오페>') };
+  const G = { player: makePlayer('테스트무기 [1] <__pend>') };
   const after = runCalcStats(DB, G);
   const fx = after.itemEffects;
 
   assert.strictEqual(after.int, before.int, 'D: pending 카드 장착해도 INT 변화 없음');
   assert.strictEqual(after.str, before.str, 'D: pending 카드 장착해도 STR 변화 없음(다른 스탯도 무영향)');
 
-  const activeLedgerForCard = fx.ledger.filter(e => e.source === '아르기오페 카드' && e.active === true);
+  const activeLedgerForCard = fx.ledger.filter(e => e.source === '__pend 카드' && e.active === true);
   assert.strictEqual(activeLedgerForCard.length, 0, 'D: pending 카드는 active ledger 0건');
 
-  const pendingEntry = fx.pending.find(e => e.source === '아르기오페 카드');
+  const pendingEntry = fx.pending.find(e => e.source === '__pend 카드');
   assert.ok(pendingEntry, 'D: pending 카드는 fx.pending에 나타나야 함');
   assert.strictEqual(pendingEntry.reason, '_pendingVerification', 'D: pending 사유가 _pendingVerification');
 

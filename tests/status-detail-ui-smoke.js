@@ -149,21 +149,21 @@ function allRows(groups) {
 }
 
 // ══════════════════════════════════════════════
-// §32 — deferred(magicRaceAtk/skillDmg/healBoost)는 일반 적용 효과에 나타나지 않음
+// §32 — deferred(healBoost/doubleAtk)는 일반 적용 효과에 나타나지 않음
 // ══════════════════════════════════════════════
 {
   const DB = makeDB({
-    '__d 카드': { type: '카드', magicRaceAtk: { 인간형: 20 }, skillDmg: { 배쉬: 10 }, healBoost: 15 },
+    '__d 카드': { type: '카드', healBoost: 15, doubleAtk: 5 },
   });
   const p = makePlayer('테스트무기 [1] <__d>');
   const s = runCalcStats(DB, { player: p });
   const uiApi = makeStatPanelApi({});
   const groups = uiApi.getItemEffectDisplayRows(s);
   const rows = allRows(groups);
-  assert.strictEqual(rows.length, 0, 'deferred 3개 필드는 어떤 그룹에도 나타나면 안 됨');
+  assert.strictEqual(rows.length, 0, 'deferred 필드는 어떤 그룹에도 나타나면 안 됨');
   // fx.unsupported에는 정상적으로 남아 있어야 한다(미지원 섹션이 담당)
   const unsupportedLabels = s.itemEffects.unsupported.map(u => u.label).join('|');
-  ['magicRaceAtk', 'skillDmg', 'healBoost'].forEach(k => {
+  ['healBoost', 'doubleAtkCard'].forEach(k => {
     assert.ok(unsupportedLabels.indexOf(k) !== -1, k + '는 fx.unsupported에 남아 있어야 함');
   });
   console.log('OK - §32 deferred 필드는 적용 효과 목록에 없고 unsupported[]에만 존재');

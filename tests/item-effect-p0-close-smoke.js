@@ -12,16 +12,13 @@ const { runCalcStats, makePlayer, makeDB } = require('./_item-effect-harness');
 // 필드 전체 목록(patch notes 근거: DEFENSE §8/§신규, RESOURCE, OFFENSE §4-6, 이번 감사).
 // 이 목록에 없는 필드가 미래에 추가되는데 unsupported 표시를 빠뜨리면 이 테스트가 깨진다.
 const DEFERRED_FIELDS = [
-  { key: 'magicRaceAtk', cardField: { magicRaceAtk: { '인간형': 1 } } },
-  { key: 'skillDmg', cardField: { skillDmg: { '배쉬': 1 } } },
   { key: 'doubleAtkCard', cardField: { doubleAtk: 1 } },
   { key: 'healBoost', cardField: { healBoost: 1 } },
-  { key: 'rangedDmgReduce', cardField: { rangedDmgReduce: 1 } },
-  { key: 'magicImmune', cardField: { magicImmune: true } },
-  { key: 'armorElement', cardField: { armorElement: '화속성' } },
+  // magicRaceAtk/skillDmg/rangedDmgReduce/magicImmune/armorElement는 2026-12-31 소비처가 생겨
+  // tests/card-effect-canon-smoke.js가 실제 작동을 검증한다.
 ];
 
-// ── 보류 7개 필드 전부: 값은 집계되지만 unsupported[]에 표시됨 ──
+// ── 보류 필드 전부: 값은 집계되지만 unsupported[]에 표시됨 ──
 {
   DEFERRED_FIELDS.forEach(({ key, cardField }) => {
     const DB = makeDB({ '__close 카드': Object.assign({ type: '카드' }, cardField) });
@@ -30,10 +27,10 @@ const DEFERRED_FIELDS = [
     const labels = s.itemEffects.unsupported.map(u => u.label).join(' | ');
     assert.ok(labels.includes(key), `${key}: unsupported[]에 보류 표시가 있어야 함 (실제: ${labels})`);
   });
-  console.log('OK - CLOSE A: 보류 7개 필드(magicRaceAtk/skillDmg/doubleAtkCard/healBoost/rangedDmgReduce/magicImmune/armorElement) 전부 unsupported[] 표시');
+  console.log('OK - CLOSE A: 보류 필드(doubleAtkCard/healBoost) 전부 unsupported[] 표시');
 }
 
-// ── 보류 7개 필드 전부: 루트-pending 카드에서는 unsupported 표시조차 안 됨(파이프라인 도달 불가) ──
+// ── 보류 필드 전부: 루트-pending 카드에서는 unsupported 표시조차 안 됨(파이프라인 도달 불가) ──
 {
   DEFERRED_FIELDS.forEach(({ key, cardField }) => {
     const DB = makeDB({

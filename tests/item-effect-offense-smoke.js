@@ -168,7 +168,7 @@ function statsWithCard(cardFields) {
 }
 
 // ══════════════════════════════════════════════
-// 보류된 3개 필드 — 집계는 되지만 게임 결과에 영향 0
+// 평타에 영향을 주면 안 되는 3개 필드 (앞의 둘은 스킬에만 작동)
 // ══════════════════════════════════════════════
 
 // ── magicRaceAtk/skillDmg/doubleAtkCard: 값은 수집되지만 평타 데미지에 영향 없음 ──
@@ -193,7 +193,7 @@ function statsWithCard(cardFields) {
   assert.strictEqual(r.dmg, 8, '보류 필드는 극단값이어도 평타 데미지에 영향 0(베이스라인 8 그대로)');
   // 더블어택 확률 자체도 변하지 않는다(더블 어택 스킬 미보유이므로 기존처럼 0)
   assert.strictEqual(s.doubleAtkRate, 0, 'doubleAtkCard는 기존 doubleAtkRate(스킬 기반)에 전혀 합류하지 않음');
-  console.log('OK - OFF 보류: magicRaceAtk/skillDmg/doubleAtkCard는 집계만 되고 게임 결과 영향 0');
+  console.log('OK - OFF 보류: magicRaceAtk/skillDmg/doubleAtkCard는 평타 피해에 영향 0');
 }
 
 // ── 정적 검사: 보류 필드가 unsupported[]에 명시적으로 표시되는지 ──
@@ -214,10 +214,10 @@ function statsWithCard(cardFields) {
   const p = makePlayer('테스트무기 [1] <__deferred2>');
   const fx = collectItemEffects(p, DB, parseItemFn);
   const labels = fx.unsupported.map(u => u.label).join(' | ');
-  assert.ok(labels.includes('magicRaceAtk'), 'unsupported[]에 magicRaceAtk 보류 표시 존재');
-  assert.ok(labels.includes('skillDmg'), 'unsupported[]에 skillDmg 보류 표시 존재');
+  // magicRaceAtk/skillDmg는 2026-12-31 소비처(applyCardSkillBonus)가 생겨 보류가 아니다
+  assert.ok(!labels.includes('magicRaceAtk') && !labels.includes('skillDmg'), '연결된 필드는 보류 표시가 없어야 함');
   assert.ok(labels.includes('doubleAtkCard'), 'unsupported[]에 doubleAtkCard 보류 표시 존재');
-  console.log('OK - OFF 정적검사: 보류 3개 필드가 ledger/unsupported[]에서 구분 가능함');
+  console.log('OK - OFF 정적검사: 보류 필드가 ledger/unsupported[]에서 구분 가능함');
 }
 
 // ── 정적 검사: 새 공격 코드가 DB.items를 직접 재파싱하지 않음 ──

@@ -135,15 +135,20 @@ const rollDropsSrc = extractFunction(html, 'function rollDrops(p, mon, opts, sta
 // 드롭 확률 계산과 무관한 부수효과는 no-op으로 스텁하되, 확률 계산에 관여하는
 // ensureSettings·returnerMult·getItemDropBonus는 실제 함수/실제 값을 그대로 쓴다.
 // window.__dropWarn 분기는 DB에 없는 아이템일 때만 타므로 정상 fixture에서는 도달하지 않는다.
+// 카드 원작 대조로 추가된 전역 소비 함수들(item-effects.js 정본 그대로)
+function makeCardApi() {
+  return new Function(itemEffectsSrc + '\nreturn { applyCardSkillBonus, applyCardKillGain, getCardExpMul, getCardKillDrops, getCardCritBonus, resolveCardMagicDefense, triggerCardHurt, isCardConditionMet, applyOutgoingRaceElemSizeBossAtk, getOutgoingDefIgnore, applyIncomingItemReduction };')();
+}
+
 function runRollDrops(DB, G, p, mon, stats) {
   const getItemDropBonus = makeGetItemDropBonus();
   const fn = new Function(
-    'G', 'DB', 'ensureSettings', 'returnerMult', 'getItemDropBonus',
+    'G', 'DB', 'ensureSettings', 'returnerMult', 'getItemDropBonus', 'getCardKillDrops',
     'registerLegacyAutoPickup', 'recordCombatEvent', 'logEvent', 'log', 'pbReact',
     rollDropsSrc + '\nreturn rollDrops;'
   );
   const rollDropsFn = fn(
-    G, DB, (pl) => pl.settings, () => 1, getItemDropBonus,
+    G, DB, (pl) => pl.settings, () => 1, getItemDropBonus, makeCardApi().getCardKillDrops,
     () => {}, () => {}, () => {}, () => {}, () => {}
   );
   rollDropsFn(p, mon, null, stats);
@@ -203,7 +208,7 @@ function runUseSkill(DB, G, name) {
     'parseItem', 'log', 'closeModal',
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
-    'logSep', 'updateUI',
+    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul',
     consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
       useSkillSrc + '\nreturn useSkill;'
   );
@@ -212,7 +217,8 @@ function runUseSkill(DB, G, name) {
     parseItemFn,
     (msg, type) => logs.push({ msg, type }), () => {},
     () => false, () => {}, () => {}, () => 1, () => {}, () => {},
-    () => {}, () => 1, () => {}, () => {}, () => {}, () => {}, () => {}
+    () => {}, () => 1, () => {}, () => {}, () => {}, () => {}, () => {},
+    makeCardApi().applyCardSkillBonus, makeCardApi().applyCardKillGain, makeCardApi().getCardExpMul
   );
   useSkillFn(name);
   return logs;
@@ -268,5 +274,5 @@ module.exports = {
   makeApplyIncomingItemReduction, makeIsStatusImmune,
   makeGetEffectiveSkills, makeGetItemDropBonus, runRollDrops,
   runNormalAttackFormula, makeEquipmentCompareApi, makeComboEngineApi,
-  makeParseItemFn, makePlayer, makeDB, pickRealItems,
+  makeCardApi, makeParseItemFn, makePlayer, makeDB, pickRealItems,
 };
