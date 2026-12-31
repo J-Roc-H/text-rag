@@ -287,7 +287,7 @@ function makeCountingRandom(fn) {
     const t = { currentHp: 1000 };
     const ctx = { player: makePlayer(null), target: t, damage: 50, log: () => {}, random: makeQueueRandom([0.01]) };
     triggerItemEffects('onHit', ctx, events);
-    assert.ok(t.statusEffects && t.statusEffects.stun === 3, 'P0-C1 B: random=0.01(<chance)이면 stun 3턴 부여');
+    assert.ok(t.statusEffects && t.statusEffects.stun === 5, 'P0-C1 B: random=0.01(<chance)이면 stun 5초 부여(원작)');
   }
   {
     const t = { currentHp: 1000 };
@@ -329,7 +329,7 @@ function makeCountingRandom(fn) {
     type: '카드',
     hpDrain: { rate: 1, pct: 0.5 },
     spDrain: { rate: 1, pct: 0.2 },
-    inflict: { stun: 1, confusion: 0, random_debuff: 0 },
+    inflict: { stun: 0.5, confusion: 0, random_debuff: 0 },
   };
   const triggerItemEffects = makeTriggerItemEffects();
   const s = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <__legacy>') });
@@ -340,11 +340,11 @@ function makeCountingRandom(fn) {
   const p = makePlayer(null); p.hp = 10; p.maxHp = 1000; p.sp = 10; p.maxSp = 1000;
   const t = { currentHp: 1000 };
   const ctx = { player: p, target: t, damage: 100, log: () => {}, random: makeQueueRandom([0, 0, 1]) };
-  // random 순서: hpDrain rate=1 체크(0<1 발동), spDrain rate=1 체크(0<1 발동), inflict.stun=1 체크(1<1 미발동, confusion/random_debuff는 0이라 애초에 호출 안 됨)
+  // random 순서: hpDrain rate=1 체크(0<1 발동), spDrain rate=1 체크(0<1 발동), inflict.stun=0.5 체크(1이라 미발동, confusion/random_debuff는 0이라 애초에 호출 안 됨)
   triggerItemEffects('onHit', ctx, events);
   assert.strictEqual(p.hp, 10 + Math.floor(100 * 0.5), 'P0-C1 §5: hpDrain 원본 공식대로 HP 회복');
   assert.strictEqual(p.sp, 10 + Math.floor(100 * 0.2), 'P0-C1 §5: spDrain 원본 공식대로 SP 회복');
-  assert.ok(!t.statusEffects, 'P0-C1 §5: inflict.stun은 rate=1인데 random=1이라 미발동(경계값)');
+  assert.ok(!t.statusEffects, 'P0-C1 §5: inflict.stun은 rate=0.5인데 random=1이라 미발동');
   console.log('OK - P0-C1 §5: 레거시 4종(hpDrain/spDrain/inflict/autoSpell) 실행기 정의 확인(합성 fixture, 실제 신규 카드 없음)');
 }
 
@@ -374,7 +374,7 @@ function makeCountingRandom(fn) {
   const t = { currentHp: 1000 };
   const ctx = { player: makePlayer(null), target: t, damage: 50, log: () => {}, random: makeQueueRandom([0.01]) };
   triggerItemEffects('onHit', ctx, events); // trigger 1회 호출
-  assert.strictEqual(t.statusEffects.stun, 3, 'P0-C1 E: proc 정확히 1회 발동');
+  assert.strictEqual(t.statusEffects.stun, 5, 'P0-C1 E: proc 정확히 1회 발동');
   // 같은 턴 안에서 collectItemEffects를 다시 호출하지 않는 한(processTurn이 실제로 그렇게
   // 함) 같은 events 배열을 두 번 트리거에 넣을 길이 없다 -- 이 테스트는 "정상 사용 1회
   // 경로"가 정확히 1회만 발동함을 고정한다(회귀 시 실수로 두 번 호출하면 이 스냅샷이 아니라

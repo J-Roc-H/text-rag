@@ -18,9 +18,8 @@ STATUS = {'Poison': 'poison', 'Stun': 'stun', 'Freeze': 'freeze', 'Stone': 'ston
           'Blind': 'blind', 'Silence': 'silence', 'Sleep': 'sleep', 'Bleeding': 'bleeding', 'Confusion': 'chaos'}
 STATUS_KO = {'Poison': '독', 'Stun': '스턴', 'Freeze': '동빙', 'Stone': '석화', 'Curse': '저주', 'Blind': '암흑',
              'Silence': '침묵', 'Sleep': '수면', 'Bleeding': '출혈', 'Confusion': '혼란'}
-# 몬스터에게 걸었을 때 실제로 작동하는 상태. 앞의 넷은 몬스터 차례 수(기존 스킬 관례).
-MOB_STATUS = {'Stun': ('stun', 3), 'Freeze': ('freeze', 3), 'Sleep': ('sleep', 3), 'Stone': ('stoneCurse', 4),
-              # 아래 여섯은 초 단위(원작 NPC_* Duration2). 저항 계산은 source/item-effects.js applyMobStatus
+# 몬스터에게 걸었을 때 실제로 작동하는 상태. 값은 초(원작 NPC_* Duration2). 저항 계산은 source/item-effects.js applyMobStatus
+MOB_STATUS = {'Stun': ('stun', 5), 'Freeze': ('freeze', 12), 'Sleep': ('sleep', 30), 'Stone': ('stoneCurse', 20),
               'Poison': ('poison', 60), 'Curse': ('curse', 30), 'Silence': ('silence', 30), 'Confusion': ('chaos', 30),
               'Blind': ('blind', 30), 'Bleeding': ('bleeding', 120)}
 GROUP = {'Goblin': '고블린', 'Kobold': '코볼트', 'Orc': '오크', 'Golem': '골렘', '3': '오크'}

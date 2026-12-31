@@ -640,7 +640,7 @@ function elemMapValue(map, element) {
 function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
   if (!stats || !target) return mul;
   if (stats.cardRaceAtk && target.race && stats.cardRaceAtk[target.race]) mul += stats.cardRaceAtk[target.race] / 100;
-  mul += elemMapValue(stats.cardElemAtk, target.element) / 100;
+  mul += elemMapValue(stats.cardElemAtk, mobElem(target)) / 100;
   if (stats.cardSizeAtk && stats.cardSizeAtk[target.size]) mul += stats.cardSizeAtk[target.size] / 100;
   if (stats.cardBossAtk && target.isMvp) mul += stats.cardBossAtk / 100;
   var c = stats.itemEffects && stats.itemEffects.combat;
@@ -684,11 +684,6 @@ function getOutgoingDefIgnore(target, stats) {
 //
 // Math.random() 호출 횟수와 순서를 원본과 정확히 맞추는 것이 최우선이다 — 새로운 판정을
 // 추가하거나 "더 올바른 방식"으로 고치지 않는다(P0-C1 지시 §6·§7).
-var ITEM_EFFECT_STATUS_EMOJI = {
-  stun: '💫', poison: '☠️', sleep: '💤', freeze: '🧊',
-  blind: '🌑', silence: '🤐', curse: '👻', bleed: '🩸',
-};
-
 function triggerItemEffects(eventName, context, events) {
   if (!events || !events.length) return;
   var log = context.log || function () {};
@@ -735,13 +730,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
       break;
     case 'seProc':
       // 원본: 이벤트가 존재하면(=원래 cardEff.seProc가 있었으면) 항상 random() 1회 호출.
-      if (MOB_STATUS_DEF[evt.se]) { applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.lv, log: log, random: random }); break; }
-      if (random() < evt.chance) {
-        if (!t.statusEffects) t.statusEffects = {};
-        t.statusEffects[evt.se] = evt.turns;
-        var emoji = ITEM_EFFECT_STATUS_EMOJI[evt.se] || '⚡';
-        log('🃏 <b>[' + evt.source + ']</b> ' + emoji + ' ' + evt.se + ' 부여! (' + evt.turns + '턴)', 'system');
-      }
+      applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.lv, srcLuk: context.stats && context.stats.luk, log: log, random: random });
       break;
     case 'lifesteal':
       // 원본 가드(chance&&spRate)는 이미 collectCardEffectObject가 이벤트를 만들 때
@@ -770,19 +759,12 @@ function _triggerOnHitEvent(context, evt, log, random) {
     case 'inflict':
       // 원본은 stun/confusion/random_debuff 각각 자기 하위 필드가 있을 때만 random()을
       // 부른다(세 필드가 모두 있으면 최대 3~4회 호출) -- 하위 필드 존재 여부로 개별 가드.
-      if (evt.stun && random() < evt.stun) {
-        if (!t.statusEffects) t.statusEffects = {};
-        t.statusEffects.stun = 3;
-        log('⚡ <b>[스턴]</b> ' + t.name + ' 스턴!', 'system');
-      }
+      if (evt.stun) applyMobStatus(t, 'stun', { chance: evt.stun, srcLv: p.lv, log: log, random: random });
       if (evt.confusion) applyMobStatus(t, 'chaos', { chance: evt.confusion, srcLv: p.lv, log: log, random: random });
       if (evt.random_debuff && random() < evt.random_debuff) {
         var dbs = ['stun', 'silence', 'sleep', 'blind', 'confusion'];
         var d = dbs[Math.floor(random() * dbs.length)];
-        if (!t.statusEffects) t.statusEffects = {};
-        if (d !== 'stun' && d !== 'sleep') { applyMobStatus(t, d, { srcLv: p.lv, log: log, random: random }); break; }
-        t.statusEffects[d] = 3;
-        log('💀 <b>[로드오브데스]</b> ' + t.name + ' [' + d + ']!', 'system');
+        applyMobStatus(t, d, { srcLv: p.lv, log: log, random: random });
       }
       break;
     case 'autoSpell':
@@ -803,8 +785,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
 
 // rAthena pre-RE e985006: bAddClass applies to weapon damage; penetration replaces
 // ordinary DEF reduction with (hard DEF + soft DEF)/100. Critical hits do not pierce.
-// ── 몬스터에게 걸리는 독·저주·침묵·혼란·암흑·출혈 (2026-12-31, rAthena pre-re b8c1634 status.cpp) ──
-// 값 = 남은 초. 스턴·수면·동빙·석화는 이 표에 없고 예전 방식(몬스터 차례 수) 그대로다.
+// ── 몬스터에게 걸리는 상태이상 (2026-12-31, rAthena pre-re b8c1634 status.cpp) ── 값 = 남은 초.
 var MOB_STATUS_DEF = {
   poison:   { name: '독',   emoji: '☠️', secs: 60 },
   curse:    { name: '저주', emoji: '👻', secs: 30 },
@@ -812,17 +793,25 @@ var MOB_STATUS_DEF = {
   chaos:    { name: '혼란', emoji: '🌀', secs: 30 },
   blind:    { name: '암흑', emoji: '🌑', secs: 30 },
   bleeding: { name: '출혈', emoji: '🩸', secs: 120 },
+  // hold = 행동 불능(한 번에 하나만), wake = 피해를 받으면 풀림
+  stun:       { name: '스턴', emoji: '😵', secs: 5,  hold: true },
+  sleep:      { name: '수면', emoji: '💤', secs: 30, hold: true, wake: true },
+  freeze:     { name: '동빙', emoji: '🧊', secs: 12, hold: true, wake: true },
+  stoneCurse: { name: '석화', emoji: '🗿', secs: 20, hold: true, wake: true },
+  stoneWait:  { name: '석화 진행', emoji: '🗿', secs: 5 },   // 공격·스킬만 못 하고, 끝나면 석화가 된다
 };
+var MOB_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stoneCurse', 'stoneWait'];
 // status_get_sc_def: 대상 능력치로 확률과 지속시간이 줄어든다. 걸린 초를 돌려준다(0 = 안 걸림).
-// opt: { chance:0~1(기본 1), secs, srcLv, log, random }
+// opt: { chance:0~1(기본 1), secs, srcLv, srcLuk(동빙 시간), wait(석화가 굳기까지 초), log, random }
 function applyMobStatus(m, key, opt) {
   if (key === 'confusion') key = 'chaos';
   var def = MOB_STATUS_DEF[key]; if (!def || !m || m.currentHp <= 0) return 0;
   opt = opt || {};
   var log = opt.log || function () {}, random = opt.random || Math.random;
   var tag = def.emoji + ' <b>[' + def.name + ']</b> ' + (m.emoji || '') + m.name;
-  var se = m.statusEffects || (m.statusEffects = {});
-  if (se[key] > 0) return 0;                                  // 걸려 있는 동안은 다시 걸리지 않는다
+  var se = m.statusEffects || {};
+  if (se[key] > 0 || (key === 'stoneCurse' && se.stoneWait > 0)) return 0; // 걸려 있는 동안은 다시 걸리지 않는다
+  if ((key === 'freeze' || key === 'stoneCurse') && MOB_HOLD_KEYS.some(function (k) { return se[k] > 0; })) return 0; // 이미 묶인 적은 얼거나 굳지 않는다
   var full = !(opt.chance < 1);
   if (m.isMvp) { if (full) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
   var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
@@ -835,6 +824,13 @@ function applyMobStatus(m, key, opt) {
   }
   else if (key === 'blind') scDef = (vit + int) * 50;
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
+  else if (key === 'sleep') scDef = int * 100;
+  else if (key === 'freeze' || key === 'stoneCurse') {
+    if (m.element === '불사속성') { if (full) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
+    scDef = (m.mdef || 0) * 100;
+    if (key === 'freeze') tickDef2 = -(opt.srcLuk || 0) * 10;  // 시전자 LUK만큼 오래 언다
+    else { tickDef = 0; tickDef2 = 0; }
+  }
   scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
   var rate = Math.round((full ? 1 : opt.chance) * 10000);
   rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
@@ -843,6 +839,17 @@ function applyMobStatus(m, key, opt) {
   var secs = Math.max(1, Math.round(ms / 1000));
   if (key === 'bleeding') m._bleedSec = 0;
   if (!Object.keys(MOB_STATUS_DEF).some(function (k) { return se[k] > 0; })) m._seAt = Date.now();
+  m.statusEffects = se;
+  if (def.hold) {
+    MOB_HOLD_KEYS.forEach(function (k) { delete se[k]; });    // 행동 불능끼리는 새 것이 앞의 것을 밀어낸다
+    m._holdHp = m.currentHp;
+  }
+  if (key === 'stoneCurse') m._stoneSecs = secs;
+  if (key === 'stoneCurse' && opt.wait) {
+    se.stoneWait = secs = opt.wait;
+    log(tag + ' 서서히 굳어 갑니다! (' + secs + '초 뒤 석화)', 'system');
+    return secs;
+  }
   se[key] = secs;
   log(tag + ' ' + def.name + ' 상태! (' + secs + '초)', 'system');
   return secs;
@@ -852,6 +859,12 @@ function tickMobStatus(m, log, random) {
   var se = m.statusEffects; if (!se) return;
   var keys = Object.keys(MOB_STATUS_DEF).filter(function (k) { return se[k] > 0; });
   if (!keys.length) return;
+  keys = keys.filter(function (k) {                           // 피해를 받아 풀린 수면·동빙·석화
+    if (!MOB_STATUS_DEF[k].wake || _mobHas(m, k)) return true;
+    delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 공격을 받아 풀렸습니다.', 'system');
+    return false;
+  });
+  m._holdHp = m.currentHp;
   random = random || Math.random;
   var now = Date.now();
   if (!m._seAt || m._seAt > now) m._seAt = now;
@@ -867,13 +880,31 @@ function tickMobStatus(m, log, random) {
       var b = Math.min(200 + Math.floor(random() * 600), m.currentHp - 1);
       if (b > 0) { m.currentHp -= b; log('🩸 <b>[출혈]</b> ' + m.name + ' <span class="hl-dmg">' + b + '</span> 피해!', 'combat'); }
     }
+    if (se.stoneCurse > 0 && (m._stoneSecs - se.stoneCurse + 1) % 5 === 0 && m.currentHp > maxHp / 4) { // 석화: 5초마다 최대 HP 1%
+      m.currentHp -= Math.max(1, Math.floor(maxHp / 100));
+    }
     keys.forEach(function (k) {
+      if (k === 'stoneWait' && se[k] === 1) {
+        delete se[k]; se.stoneCurse = m._stoneSecs; keys = keys.concat('stoneCurse');
+        log('🗿 <b>[석화]</b> ' + m.name + ' 돌로 굳었습니다! (' + se.stoneCurse + '초)', 'system');
+        return;
+      }
       if (se[k] > 0 && --se[k] <= 0) { delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
     });
   }
+  m._holdHp = m.currentHp;                                    // 독·출혈·석화 피해로는 깨어나지 않는다
   if (pTotal > 0) log('☠️ <b>[독]</b> ' + m.name + ' <span class="hl-dmg">' + pTotal + '</span> 피해!', 'combat');
 }
-function _mobHas(m, key) { return !!(m && m.statusEffects && m.statusEffects[key] > 0); }
+function _mobHas(m, key) {
+  if (!(m && m.statusEffects && m.statusEffects[key] > 0)) return false;
+  return !(MOB_STATUS_DEF[key].wake && m.currentHp < m._holdHp);
+}
+// 행동 불능이면 그 상태의 키, 아니면 ''. 행동 불능인 적에게는 물리 공격이 빗나가지 않는다.
+function mobHeldBy(m) {
+  return ['stun', 'sleep', 'freeze', 'stoneCurse'].find(function (k) { return _mobHas(m, k); }) || '';
+}
+// 얼면 수속성, 굳으면 지속성으로 바뀐다
+function mobElem(m) { return _mobHas(m, 'freeze') ? '수속성' : _mobHas(m, 'stoneCurse') ? '지속성' : m.element; }
 function mobCut25(v) { return v - Math.trunc(v * 25 / 100); }
 // 저주: 물리 공격력 -25% / 암흑: 명중·회피 -25%
 function mobAtk(m) { return _mobHas(m, 'curse') ? m.atk * 0.75 : m.atk; }
@@ -890,12 +921,14 @@ function mobCanApproach(m) {
 }
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
 function mobPhysDef(m, v) { return _mobHas(m, 'poison') && v > 0 ? Math.floor(v * 75 / 100) : v; }
+// 동빙·석화: 곱으로 막는 방어(DEF)만 절반
+function mobHardDef(m, v) { return mobPhysDef(m, (_mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse')) && v > 0 ? Math.floor(v / 2) : v); }
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
-  softDef=mobPhysDef(target,softDef); hardDef=mobPhysDef(target,hardDef||0);
+  softDef=mobPhysDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
-    return Math.max(1,Math.floor(boosted*(Math.min(100,mobPhysDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
+    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
   }
   return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
 }
@@ -913,7 +946,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   if(p.statusEffects?.weaponPerfect && szP !== 1){ szP = 1; wpNegated = true; }
   if(s.itemEffects?.combat?.noSizePenalty) szP = 1; // 드레이크 카드
   let elRow = DB.elementMatrix[wElem] || DB.elementMatrix['무속성'];
-  let elM = ((elRow[t.element] ?? 100)) / 100;
+  let elM = ((elRow[mobElem(t)] ?? 100)) / 100;
   // 원작 피해 공식
   // 앞뎀(STR 기반) + 뒷뎀(무기ATK) → 크기패널티 → 속성배율 → 저주디버프
   // → softDef 감산 → (1 - hardDef/100) 곱산 → 크리 1.4배
@@ -922,12 +955,12 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let raceMul=1;
   { let dbLv=(p.skills&&p.skills["데몬 베인"])||0;
     let bbLv=(p.skills&&p.skills["비스트 베인"])||0;
-    if(dbLv>0&&(t.element==='암속성'||t.element==='불사속성')) raceMul+=dbLv*0.05;
-    if(bbLv>0&&(t.element==='지속성'||t.element==='화속성'||t.element==='풍속성')) raceMul+=bbLv*0.04;
+    if(dbLv>0&&(mobElem(t)==='암속성'||mobElem(t)==='불사속성')) raceMul+=dbLv*0.05;
+    if(bbLv>0&&(mobElem(t)==='지속성'||mobElem(t)==='화속성'||mobElem(t)==='풍속성')) raceMul+=bbLv*0.04;
   }
   // 드래고놀로지: 용속성 몬스터 추가 피해
   { let dgLv=(p.skills&&p.skills["드래고놀로지"])||0;
-    if(dgLv>0&&t.element==='용속성') raceMul+=dgLv*0.1;
+    if(dgLv>0&&mobElem(t)==='용속성') raceMul+=dgLv*0.1;
   }
   // 카드 종족/속성/크기/보스 배율 (P0-C5: item-effects.js로 이동, 계산 순서/반올림
   // 위치는 그대로 -- rawAtk 계산 직전, DEF 감산 이전에서만 호출)
@@ -941,7 +974,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let tot = physicalCardDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * 1.4 * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
-  return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobPhysDef(t,effHardDef),szP,elM,wpNegated};
+  return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
@@ -962,7 +995,9 @@ function applyCardSkillBonus(name,skill,hpBefore,stats,log){
   hpBefore.forEach(function(e){
     var m=e[0], dealt=e[1]-m.currentHp; if(dealt<=0) return;
     var extra=Math.floor(dealt*(sd+((mr&&mr[m.race])||0))/100); if(!extra) return;
+    var held=!(m._holdHp>m.currentHp);
     m.currentHp-=extra;
+    if(held) m._holdHp=m.currentHp; // 같은 공격의 덧붙은 피해라 방금 건 동빙 등을 풀지 않는다
     log('🃏 <b>[카드 효과]</b> '+m.name+' 추가 피해 <span class="hl-dmg">+'+extra+'</span>','combat');
   });
 }
@@ -989,12 +1024,7 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
   (fx.events.onDamaged||[]).forEach(function(evt){
     if(m.currentHp<=0) return;
     if(evt.kind==='hurtStatus'&&kind==='physical'){
-      if(MOB_STATUS_DEF[evt.se]){ applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.lv,log:log,random:random}); return; }
-      if(random()<evt.chance){
-        if(!m.statusEffects) m.statusEffects={};
-        m.statusEffects[evt.se]=evt.turns;
-        log('🃏 <b>['+evt.source+']</b> '+m.name+' '+(CARD_MOB_STATUS_NAME[evt.se]||evt.se)+'! ('+evt.turns+'턴)','system');
-      }
+      applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.lv,srcLuk:s&&s.luk,log:log,random:random});
     } else if(evt.kind==='hurtSpell'&&(evt.by==='all'||(evt.by||'physical')===kind)){
       if(random()<evt.rate){
         var sk=DB&&DB.skills&&DB.skills[evt.skill];
@@ -1003,7 +1033,6 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
     }
   });
 }
-var CARD_MOB_STATUS_NAME={poison:'독',curse:'저주',silence:'침묵',chaos:'혼란',blind:'암흑',bleeding:'출혈',stun:'스턴',freeze:'동빙',sleep:'수면',stoneCurse:'석화'};
 // 근접 물리 처치 회복(bSPGainRace/bSPGainValue/bHPGainValue)
 function applyCardKillGain(p,mon,stats,log){
   if(!stats||stats.isRangedWeapon) return;

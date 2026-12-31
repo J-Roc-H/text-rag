@@ -34673,7 +34673,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "stun",
       "chance": 0.1,
-      "turns": 3
+      "turns": 5
     },
     "buy": 10,
     "sell": 5,
@@ -34691,7 +34691,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "sleep",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -34709,7 +34709,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "freeze",
       "chance": 0.1,
-      "turns": 3
+      "turns": 12
     },
     "buy": 10,
     "sell": 5,
@@ -37189,7 +37189,7 @@ body.work-mode p {
       {
         "se": "stun",
         "chance": 0.05,
-        "turns": 3
+        "turns": 5
       },
       {
         "se": "curse",
@@ -37261,7 +37261,7 @@ body.work-mode p {
       {
         "se": "freeze",
         "chance": 0.05,
-        "turns": 3
+        "turns": 12
       }
     ],
     "atk": 5,
@@ -37519,7 +37519,7 @@ body.work-mode p {
       {
         "se": "stun",
         "chance": 0.05,
-        "turns": 3
+        "turns": 5
       }
     ],
     "buy": 0,
@@ -37603,7 +37603,7 @@ body.work-mode p {
       {
         "se": "stun",
         "chance": 0.02,
-        "turns": 3
+        "turns": 5
       }
     ],
     "buy": 0,
@@ -37671,7 +37671,7 @@ body.work-mode p {
       {
         "se": "freeze",
         "chance": 0.2,
-        "turns": 3
+        "turns": 12
       }
     ],
     "buy": 0,
@@ -38111,7 +38111,7 @@ body.work-mode p {
       {
         "se": "sleep",
         "chance": 0.05,
-        "turns": 3
+        "turns": 30
       }
     ],
     "atk": 5,
@@ -38512,7 +38512,7 @@ body.work-mode p {
       {
         "se": "stun",
         "chance": 0.05,
-        "turns": 3
+        "turns": 5
       },
       {
         "se": "curse",
@@ -38670,7 +38670,7 @@ body.work-mode p {
           {
             "se": "stun",
             "chance": 0.03,
-            "turns": 3
+            "turns": 5
           }
         ]
       },
@@ -38684,7 +38684,7 @@ body.work-mode p {
           {
             "se": "stun",
             "chance": 0.09,
-            "turns": 3
+            "turns": 5
           }
         ]
       }
@@ -38742,7 +38742,7 @@ body.work-mode p {
       {
         "se": "stun",
         "chance": 0.06,
-        "turns": 3
+        "turns": 5
       }
     ],
     "buy": 0,
@@ -42854,7 +42854,7 @@ body.work-mode p {
       {
         "se": "stun",
         "chance": 0.05,
-        "turns": 3
+        "turns": 5
       },
       {
         "se": "curse",
@@ -42864,7 +42864,7 @@ body.work-mode p {
       {
         "se": "stoneCurse",
         "chance": 0.05,
-        "turns": 4
+        "turns": 20
       }
     ],
     "notWorking": [
@@ -43963,7 +43963,7 @@ body.work-mode p {
       {
         "se": "sleep",
         "chance": 0.03,
-        "turns": 3
+        "turns": 30
       }
     ],
     "buy": 0,
@@ -44050,7 +44050,7 @@ body.work-mode p {
           {
             "se": "stoneCurse",
             "chance": 0.03,
-            "turns": 4
+            "turns": 20
           }
         ]
       },
@@ -44064,7 +44064,7 @@ body.work-mode p {
           {
             "se": "stoneCurse",
             "chance": 0.09,
-            "turns": 4
+            "turns": 20
           }
         ]
       }
@@ -44577,7 +44577,7 @@ body.work-mode p {
       {
         "se": "freeze",
         "chance": 0.06,
-        "turns": 3
+        "turns": 12
       }
     ],
     "buy": 0,
@@ -44708,7 +44708,7 @@ body.work-mode p {
       {
         "se": "freeze",
         "chance": 0.5,
-        "turns": 3
+        "turns": 12
       }
     ],
     "buy": 0,
@@ -44881,7 +44881,7 @@ body.work-mode p {
       {
         "se": "stoneCurse",
         "chance": 0.06,
-        "turns": 4
+        "turns": 20
       }
     ],
     "buy": 0,
@@ -44899,7 +44899,7 @@ body.work-mode p {
       {
         "se": "sleep",
         "chance": 0.06,
-        "turns": 3
+        "turns": 30
       }
     ],
     "buy": 0,
@@ -63332,32 +63332,24 @@ const DB_SKILLS = {
   "죽은척하기":{ rank:0, job:"JOB_NOV", type:"액티브", maxLv:1, spCost:5, cooldown:8000, emoji:"💨", desc:"전투에서 강제 이탈한다.", effect(p,s,t,slv){ G.battles=[]; renderMonsters(); return {msg:`💨 <b>[죽은척하기]</b> 전투 이탈.`, type:'system'}; }},
 // ── [Rank 1] 마법사 스킬 ──
  "SP 회복력 향상":{ rank:1, job:"JOB_MG", type:"패시브", maxLv:10, spCost:0, emoji:"💙", desc:"전투 중 SP 자연 회복량이 상승한다.", effect:null },
-  "네이팜 비트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+l, cooldown:1000, emoji:"💥", desc:"염속성 마법 데미지.", effect(p,s,t,slv){ let el=(DB.elementMatrix["염속성"]&&DB.elementMatrix["염속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.1)-t.softDef)*el)); t.currentHp-=d; return {msg:`💥 <b>[네이팜 비트 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "네이팜 비트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+l, cooldown:1000, emoji:"💥", desc:"염속성 마법 데미지.", effect(p,s,t,slv){ let el=(DB.elementMatrix["염속성"]&&DB.elementMatrix["염속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.1)-t.softDef)*el)); t.currentHp-=d; return {msg:`💥 <b>[네이팜 비트 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "소울 스트라이크":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>15+(l*2), cooldown:1500, req:{"네이팜 비트":4}, emoji:"💀", desc:"무속성 연타. 불사형에게 추가 피해.", effect(p,s,t,slv){ let hits=Math.floor(1+slv/2); let el=t.element==='불사속성'?1.5:1.0; let d=Math.max(1,Math.floor((s.matk*(0.5+slv*0.1)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`💀 <b>[소울 스트라이크 Lv.${slv}]</b> 영혼 충격 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "세이프티 월":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>30+l*5, cooldown:5000, req:{"소울 스트라이크":5, "네이팜 비트":7}, emoji:"🛡️", desc:"물리 공격을 방어하는 빛의 장벽.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.safetyWall={count:2+slv, turns:5+slv*5}; return {msg:`🛡️ <b>[세이프티 월 Lv.${slv}]</b> 방어막 생성! ${2+slv}회 물리 공격 차단.`, type:'level-up'}; }},
   "사이트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:1, spCost:10, cooldown:5000, emoji:"👁️", desc:"주변을 밝힌다.", effect(p,s,t,slv){ return {msg:`👁️ <b>[사이트]</b> 빛의 구체 생성.`, type:'system'}; }},
-  "화이어 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"🔥", desc:"화속성 연타 마법.", effect(p,s,t,slv){ let hits=2+Math.floor(slv/2); let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.2)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`🔥 <b>[화이어 볼트 Lv.${slv}]</b> 불꽃 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "화이어 볼":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>20+l*2, cooldown:2000, req:{"화이어 볼트":4}, emoji:"☄️", desc:"화속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.0+slv*0.2)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`☄️ <b>[화이어 볼 Lv.${slv}]</b> 화염 폭발! 적 전체 피해!`, type:'crit'}; }},
+  "화이어 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"🔥", desc:"화속성 연타 마법.", effect(p,s,t,slv){ let hits=2+Math.floor(slv/2); let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.2)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`🔥 <b>[화이어 볼트 Lv.${slv}]</b> 불꽃 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "화이어 볼":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>20+l*2, cooldown:2000, req:{"화이어 볼트":4}, emoji:"☄️", desc:"화속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.0+slv*0.2)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`☄️ <b>[화이어 볼 Lv.${slv}]</b> 화염 폭발! 적 전체 피해!`, type:'crit'}; }},
   "화이어 월":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>30+(l*3), cooldown:15000, req:{"화이어 볼":5}, emoji:"🌋", desc:"불의 장벽을 세운다.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects['fireWall']={turns:2+Math.floor(slv/3), matk:s.matk*(0.5+slv*0.1)}; return {msg:`🌋 <b>[화이어 월 Lv.${slv}]</b> 불의 장벽이 솟구쳤습니다!`, type:'system'}; }},
-  "콜드 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"❄️", desc:"수속성 연타 마법.", effect(p,s,t,slv){ let hits=2+Math.floor(slv/2); let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.2)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`❄️ <b>[콜드 볼트 Lv.${slv}]</b> 냉기 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "프로스트 다이버":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>15+l*2, cooldown:2000, req:{"콜드 볼트":5}, emoji:"🧊", desc:"수속성 데미지 및 동빙 효과.", effect(p,s,t,slv){ let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.1+slv*0.1)-t.softDef)*el)); t.currentHp-=d; if(Math.random()<0.3+slv*0.03){ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.freeze=3; return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해 및 동빙!`, type:'crit'}; } return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "라이트닝 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"⚡", desc:"풍속성 연타 마법.", effect(p,s,t,slv){ let hits=2+Math.floor(slv/2); let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.2)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`⚡ <b>[라이트닝 볼트 Lv.${slv}]</b> 번개 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "썬더 스톰":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>25+l*3, cooldown:3000, req:{"라이트닝 볼트":4}, emoji:"🌩️", desc:"풍속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.0+slv*0.2)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`🌩️ <b>[썬더 스톰 Lv.${slv}]</b> 벼락이 내리칩니다! 적 전체 피해!`, type:'crit'}; }},
+  "콜드 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"❄️", desc:"수속성 연타 마법.", effect(p,s,t,slv){ let hits=2+Math.floor(slv/2); let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.2)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`❄️ <b>[콜드 볼트 Lv.${slv}]</b> 냉기 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "프로스트 다이버":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>15+l*2, cooldown:2000, req:{"콜드 볼트":5}, emoji:"🧊", desc:"수속성 데미지 및 동빙 효과.", effect(p,s,t,slv){ let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.1+slv*0.1)-t.softDef)*el)); t.currentHp-=d; if(applyMobStatus(t,'freeze',{chance:0.3+slv*0.03,secs:slv*3,srcLv:p.lv,srcLuk:s.luk,log})){ return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해 및 동빙!`, type:'crit'}; } return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "라이트닝 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"⚡", desc:"풍속성 연타 마법.", effect(p,s,t,slv){ let hits=2+Math.floor(slv/2); let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(0.8+slv*0.2)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`⚡ <b>[라이트닝 볼트 Lv.${slv}]</b> 번개 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "썬더 스톰":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>25+l*3, cooldown:3000, req:{"라이트닝 볼트":4}, emoji:"🌩️", desc:"풍속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.0+slv*0.2)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`🌩️ <b>[썬더 스톰 Lv.${slv}]</b> 벼락이 내리칩니다! 적 전체 피해!`, type:'crit'}; }},
   "스톤 커스":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>20-l, cooldown:2000, emoji:"🗿", desc:"적 1체를 돌로 만든다.", effect(p,s,t,slv){
-  if(Math.random()<0.2+slv*0.05){
-    if(!t.statusEffects)t.statusEffects={};
-    // [FIX 2-4] 원본 방어력 저장 후 턴 제한 적용
-    t._origSoftDef=(t._origSoftDef!=null?t._origSoftDef:t.softDef);
-    t._origDef=(t._origDef!=null?t._origDef:t.def);
-    t.softDef=0; t.def=0;
-    t.statusEffects.stoneCurse=4+slv*2;
-    return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화! (${4+slv*2}턴)`, type:'system'};
-  }
+  if(applyMobStatus(t,'stoneCurse',{chance:0.2+slv*0.05,srcLv:p.lv,wait:5,log})) return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화 저주!`, type:'system'};
   return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화 실패.`, type:'miss'};
 }},
   // ── [Rank 2] 위저드 스킬 ──
- "어스 스파이크":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>10+l*3, cooldown:2000, req:{"스톤 커스":1}, emoji:"⛰️", desc:"지속성 피해 연타.", effect(p,s,t,slv){ let hits=slv; let el=(DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`⛰️ <b>[어스 스파이크 Lv.${slv}]</b> 땅의 가시 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "헤븐즈 드라이브":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>25+l*5, cooldown:3000, req:{"어스 스파이크":1}, emoji:"🌍", desc:"지속성 광역 연타.", effect(p,s,t,slv){ let hits=slv; G.battles.forEach(m=>{ let el=(DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk-m.softDef)*el))*hits; m.currentHp-=d; }); return {msg:`🌍 <b>[헤븐즈 드라이브 Lv.${slv}]</b> 대지가 갈라집니다!`, type:'crit'}; }},
+ "어스 스파이크":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>10+l*3, cooldown:2000, req:{"스톤 커스":1}, emoji:"⛰️", desc:"지속성 피해 연타.", effect(p,s,t,slv){ let hits=slv; let el=(DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`⛰️ <b>[어스 스파이크 Lv.${slv}]</b> 땅의 가시 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "헤븐즈 드라이브":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>25+l*5, cooldown:3000, req:{"어스 스파이크":1}, emoji:"🌍", desc:"지속성 광역 연타.", effect(p,s,t,slv){ let hits=slv; G.battles.forEach(m=>{ let el=(DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk-m.softDef)*el))*hits; m.currentHp-=d; }); return {msg:`🌍 <b>[헤븐즈 드라이브 Lv.${slv}]</b> 대지가 갈라집니다!`, type:'crit'}; }},
   "콰그마이어":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>15+l*5, cooldown:5000, req:{"헤븐즈 드라이브":3}, emoji:"늪", desc:"늪을 생성하여 적 레벨 하락 (${8+slv*2}턴).", effect(p,s,t,slv){
   // [FIX 2-4] 원본 lv 저장 후 SE 타이머로 관리
   G.battles.forEach(m=>{
@@ -63369,13 +63361,13 @@ const DB_SKILLS = {
   return {msg:`늪 <b>[콰그마이어 Lv.${slv}]</b> 늪 생성! 적들의 레벨 하락! (${8+slv*2}턴)`, type:'system'};
 }},
   "아이스 월":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>20+l*2, cooldown:10000, req:{"프로스트 다이버":1, "스톤 커스":1}, emoji:"🧊", desc:"얼음벽 생성.", effect(p,s,t,slv){ G.battles.forEach(m=>{ m.inflict={freeze:1.0}; }); return {msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 얼음벽이 적들을 막아냅니다!`, type:'system'}; }},
-  "프로스트 노바":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>30+l*2, cooldown:3000, req:{"아이스 월":1}, emoji:"❄️", desc:"강력한 수속성 폭발.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*1.5-m.softDef)*el)); m.currentHp-=d; }); return {msg:`❄️ <b>[프로스트 노바 Lv.${slv}]</b> 냉기 폭발! 적 전체 피해!`, type:'crit'}; }},
-  "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>15+l*5, cooldown:2000, req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ let hits=slv*2; let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "사이트래셔":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>35+l*2, cooldown:3000, req:{"사이트":1, "라이트닝 볼트":1}, emoji:"💥", desc:"화염구를 사방으로 날린다.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*1.5-m.softDef)*el)); m.currentHp-=d; }); return {msg:`💥 <b>[사이트래셔 Lv.${slv}]</b> 화염구 방출! 적 전체 피해!`, type:'crit'}; }},
-  "유피텔 썬더":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>20+(l*3), cooldown:2500, req:{"라이트닝 볼트":1, "네이팜 비트":1}, emoji:"🌩️", desc:"강력한 풍속성 연타 마법.", effect(p,s,t,slv){ let hits=3+slv; let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][t.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.2+slv*0.1)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`🌩️ <b>[유피텔 썬더 Lv.${slv}]</b> ${hits}연타! <span class="hl-dmg">${d}</span>의 피해!`, type:'crit'}; }},
-  "메테오 스톰":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:12000, req:{"사이트래셔":2, "썬더 스톰":1}, emoji:"☄️", desc:"운석 투하.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(2.0+slv*0.5)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`☄️ <b>[메테오 스톰 Lv.${slv}]</b> 하늘에서 운석이 쏟아집니다!`, type:'crit'}; }},
-  "스톰 가스트":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:12000, req:{"프로스트 다이버":3, "유피텔 썬더":3}, emoji:"🌪️", desc:"눈보라 폭풍. 광역 수속성 피해.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(2.0+slv*0.5)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`🌪️ <b>[스톰 가스트 Lv.${slv}]</b> 차가운 눈보라가 몰아칩니다!`, type:'crit'}; }},
-  "로드 오브 버밀리온":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+l*5, cooldown:12000, req:{"유피텔 썬더":5, "썬더 스톰":1}, emoji:"🌩️", desc:"천둥의 심판.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][m.element]||100)/100; let d=Math.max(1,Math.floor((s.matk*(2.0+slv*0.5)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`🌩️ <b>[로드 오브 버밀리온 Lv.${slv}]</b> 천둥의 심판이 내려집니다!`, type:'crit'}; }},
+  "프로스트 노바":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>30+l*2, cooldown:3000, req:{"아이스 월":1}, emoji:"❄️", desc:"강력한 수속성 폭발.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*1.5-m.softDef)*el)); m.currentHp-=d; }); return {msg:`❄️ <b>[프로스트 노바 Lv.${slv}]</b> 냉기 폭발! 적 전체 피해!`, type:'crit'}; }},
+  "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>15+l*5, cooldown:2000, req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ let hits=slv*2; let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "사이트래셔":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>35+l*2, cooldown:3000, req:{"사이트":1, "라이트닝 볼트":1}, emoji:"💥", desc:"화염구를 사방으로 날린다.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*1.5-m.softDef)*el)); m.currentHp-=d; }); return {msg:`💥 <b>[사이트래셔 Lv.${slv}]</b> 화염구 방출! 적 전체 피해!`, type:'crit'}; }},
+  "유피텔 썬더":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>20+(l*3), cooldown:2500, req:{"라이트닝 볼트":1, "네이팜 비트":1}, emoji:"🌩️", desc:"강력한 풍속성 연타 마법.", effect(p,s,t,slv){ let hits=3+slv; let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][mobElem(t)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(1.2+slv*0.1)-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`🌩️ <b>[유피텔 썬더 Lv.${slv}]</b> ${hits}연타! <span class="hl-dmg">${d}</span>의 피해!`, type:'crit'}; }},
+  "메테오 스톰":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:12000, req:{"사이트래셔":2, "썬더 스톰":1}, emoji:"☄️", desc:"운석 투하.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(2.0+slv*0.5)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`☄️ <b>[메테오 스톰 Lv.${slv}]</b> 하늘에서 운석이 쏟아집니다!`, type:'crit'}; }},
+  "스톰 가스트":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:12000, req:{"프로스트 다이버":3, "유피텔 썬더":3}, emoji:"🌪️", desc:"눈보라 폭풍. 광역 수속성 피해.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(2.0+slv*0.5)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`🌪️ <b>[스톰 가스트 Lv.${slv}]</b> 차가운 눈보라가 몰아칩니다!`, type:'crit'}; }},
+  "로드 오브 버밀리온":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+l*5, cooldown:12000, req:{"유피텔 썬더":5, "썬더 스톰":1}, emoji:"🌩️", desc:"천둥의 심판.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=(DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][mobElem(m)]||100)/100; let d=Math.max(1,Math.floor((s.matk*(2.0+slv*0.5)-m.softDef)*el)); m.currentHp-=d; }); return {msg:`🌩️ <b>[로드 오브 버밀리온 Lv.${slv}]</b> 천둥의 심판이 내려집니다!`, type:'crit'}; }},
   "몬스터 정보":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:1, spCost:10, cooldown:2000, emoji:"🔍", desc:"적의 약점 파악.", effect(p,s,t,slv){ return {msg:`🔍 <b>[몬스터 정보]</b> ${t.name} (HP:${t.hp} / 속성:${t.element} / 방어력:${t.def})`, type:'system'}; }},
   // ── [Rank 2] 하이위저드 전용 (Trans) ──
   "네이팜 발칸":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>20+(l*5), cooldown:1000, req:{"네이팜 비트":9}, emoji:"💥", desc:"강력한 염속성 연타.", effect(p,s,t,slv){ let hits=slv; let el=t.element==='염속성'?2.0:1.0; let d=Math.max(1,Math.floor((s.matk*1.8-t.softDef)*el))*hits; t.currentHp-=d; return {msg:`💥 <b>[네이팜 발칸 Lv.${slv}]</b> 염동 폭발 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
@@ -63431,7 +63423,7 @@ const DB_SKILLS = {
   // ── [Rank 1] 소드맨 기본 스킬 ──
   "한손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 ATK +4×Lv.", effect:null },
   "양손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, req:{"한손검 수련":1}, emoji:"⚔️", desc:"양손검 ATK +4×Lv.", effect:null },
-  "배쉬":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>l<=5?8:15, cooldown:2000, emoji:"⚔️", desc:"강력한 물리 타격. Lv6 이상+급소치기: 스턴 확률.", effect(p,s,t,slv){ let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(1.0+slv*0.3),t,s,t.softDef,0,true); t.currentHp-=d; if(slv>=6&&p.skills["급소치기"]&&Math.random()<0.05*(slv-5)){ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.stun=2; return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해! 스턴!`, type:'crit'}; } return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }}
+  "배쉬":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>l<=5?8:15, cooldown:2000, emoji:"⚔️", desc:"강력한 물리 타격. Lv6 이상+급소치기: 스턴 확률.", effect(p,s,t,slv){ let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(1.0+slv*0.3),t,s,t.softDef,0,true); t.currentHp-=d; if(slv>=6&&p.skills["급소치기"]&&applyMobStatus(t,'stun',{chance:0.05*(slv-5),srcLv:p.lv,log})){ return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해! 스턴!`, type:'crit'}; } return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }}
 
 // ══════════════════════════════════════════════
 // ── [Rank 1] 소드맨 스킬 ──
@@ -63439,7 +63431,7 @@ const DB_SKILLS = {
 ,"HP 회복력 향상":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"❤️", desc:"비전투 시 HP 자연 회복량 증가.", effect:null },
 "매그넘 브레이크":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>30, cooldown:3000, req:{"배쉬":5}, emoji:"🔥", desc:"주변 적에게 화속성 광역 물리 피해.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(m)]||100)/100;
     let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(0.5+slv*0.1)*el,m,s,m.softDef,0,true);
     m.currentHp-=d;
   });
@@ -63482,7 +63474,7 @@ const DB_SKILLS = {
   return {msg:`🛡️ <b>[쉴드 부메랑 Lv.${slv}]</b> 방패 투척! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
 "홀리 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>20, cooldown:2500, req:{"믿음":7}, emoji:"✝️", desc:"성속성 2연타. 암흑 부여 확률.", effect(p,s,t,slv){
-  let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][t.element]||100)/100;
+  let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][mobElem(t)]||100)/100;
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(0.9+slv*0.1)*el,t,s,t.softDef,0,true)*2;
   t.currentHp-=d;
   applyMobStatus(t,'blind',{chance:0.15+slv*0.02,srcLv:p.lv,log});
@@ -63492,7 +63484,7 @@ const DB_SKILLS = {
   let selfDmg=Math.floor(p.maxHp*0.2);
   p.hp=Math.max(1,p.hp-selfDmg);
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][mobElem(m)]||100)/100;
     let d=Math.max(1,Math.floor((s.baseAtk+s.matk)*(1.5+slv*0.3)*el));
     m.currentHp-=d;
   });
@@ -63568,7 +63560,7 @@ const DB_SKILLS = {
 "비스트 베인":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:10, spCost:0, emoji:"🐾", desc:"동물·곤충형 몬스터에게 데미지 영구 증가.", effect:null },
 "클레이모어 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:5000, req:{"블래스트 마인":1,"쇼크웨이브 트랩":1}, emoji:"💣", desc:"지면에 화속성 폭발 덫 설치.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(m)]||100)/100;
     let d=Math.max(1,Math.floor(s.dex*(2+slv)*el));
     m.currentHp-=d;
   });
@@ -63600,10 +63592,10 @@ const DB_SKILLS = {
 "타로카드 운명의 수레바퀴":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:5, spCost:(l)=>40, cooldown:6000, emoji:"🃏", desc:"랜덤 타로 카드로 즉사·스턴 등 14가지 효과.", effect(p,s,t,slv){
   const effects=[
     ()=>{ if(t.isMvp){let d=Math.floor(t.currentHp*0.5);t.currentHp-=d;return `즉사 무효 (MVP: HP 50% 감소 -${d})`;}t.currentHp=0;return "즉사!"; },
-    ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.stun=3; return "스턴!"; },
+    ()=>{ applyMobStatus(t,'stun',{srcLv:p.lv,log}); return "스턴!"; },
     ()=>{ applyMobStatus(t,'curse',{srcLv:p.lv,log}); return "저주!"; },
     ()=>{ applyMobStatus(t,'blind',{srcLv:p.lv,log}); return "암흑!"; },
-    ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.sleep=3; return "수면!"; },
+    ()=>{ applyMobStatus(t,'sleep',{srcLv:p.lv,log}); return "수면!"; },
     ()=>{ applyMobStatus(t,'poison',{secs:30,srcLv:p.lv,log}); return "독!"; },
     ()=>{ let d=Math.floor(t.hp*0.5); t.currentHp-=d; return `HP 50% 감소! (${d})`; },
     ()=>{ let d=Math.floor(t.hp*0.2); t.currentHp-=d; return `HP 20% 감소! (${d})`; },
@@ -63629,8 +63621,8 @@ const DB_SKILLS = {
   return {msg:`💃 <b>[나를 잊지 말아요 Lv.${slv}]</b> 적 전체 이동·공격속도 대폭 하락!`, type:'system'};
 }},
 "자장가":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>40, cooldown:15000, req:{"흥얼거림":10}, emoji:"💤", desc:"화면 내 모든 몬스터를 수면 상태로.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.sleep=3+slv; });
-  return {msg:`💤 <b>[자장가 Lv.${slv}]</b> 모든 적이 잠들었습니다!`, type:'system'};
+  G.battles.forEach(m=>{ applyMobStatus(m,'sleep',{srcLv:p.lv,log}); });
+  return {msg:`💤 <b>[자장가 Lv.${slv}]</b> 잔잔한 자장가가 울려 퍼집니다!`, type:'system'};
 }},
 
 // ══════════════════════════════════════════════
@@ -63675,7 +63667,7 @@ const DB_SKILLS = {
 "마그누스 엑소르시스무스":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>50+l*5, cooldown:10000, req:{"턴 언데드":3,"렉스 에테르나":1,"세이프티 월 (프리스트)":10}, emoji:"☩", desc:"범위 내 악마·불사형에게 성속성 치명 피해.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     if(m.element==='불사속성'||m.element==='암속성'){
-      let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][m.element]||100)/100;
+      let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][mobElem(m)]||100)/100;
       let d=Math.max(1,Math.floor(s.matk*(1.5+slv*0.3)*el));
       m.currentHp-=d;
     }
@@ -63790,8 +63782,7 @@ const DB_SKILLS = {
   G.battles.forEach(m=>{
     let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(1.5+slv*0.1),m,s,m.softDef,0,true);
     m.currentHp-=d;
-    if(!m.statusEffects)m.statusEffects={};
-    m.statusEffects.stun=2; applyMobStatus(m,'blind',{srcLv:p.lv,log});
+    applyMobStatus(m,'stun',{srcLv:p.lv,log}); applyMobStatus(m,'blind',{srcLv:p.lv,log});
   });
   if(p.statusEffects&&p.statusEffects.hiding) delete p.statusEffects.hiding;
   return {msg:`💥 <b>[기습 Lv.${slv}]</b> 은신 기습! 스턴·암흑!`, type:'crit'};
@@ -63863,7 +63854,7 @@ const DB_SKILLS = {
 },
 "데몬스트레이션":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:5000, req:{"파머시":4}, itemCost:{"화염병":1}, emoji:"🔥", desc:"화염병 1개 투척. 화속성 피해.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(m)]||100)/100;
     let d=Math.max(1,Math.floor(s.int*(1+slv*0.2)*el));
     m.currentHp-=d;
   });
@@ -63981,7 +63972,7 @@ const DB_SKILLS = {
 ,"디스펠":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>60+l*10, cooldown:5000, req:{"스펠 브레이커":3}, emoji:"❌", desc:"대상의 버프를 해제 (플레이어가 건 디버프는 유지).", effect(p,s,t,slv){
   // [FIX 2-4] 플레이어가 건 디버프(stun/sleep 등)는 보존
   if(t.statusEffects){
-    const _keep=['stun','sleep','freeze','rooted','blind','stoneCurse','quagmire'];
+    const _keep=['rooted','quagmire',...Object.keys(MOB_STATUS_DEF)];
     const _kept={};
     _keep.forEach(k=>{ if(t.statusEffects[k]) _kept[k]=t.statusEffects[k]; });
     t.statusEffects=_kept;
@@ -64026,8 +64017,8 @@ const DB_SKILLS = {
 ,"아브라카다브라":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:8000, req:{"오토 스펠":5,"디스펠":1,"랜드 프로텍터":1}, emoji:"🎩", desc:"랜덤 스킬 발동. Yellow Gem 소모.", effect(p,s,t,slv){
   const pool=[
     ()=>{ G.battles.forEach(m=>{m.currentHp-=Math.floor(m.hp*0.5);}); return "HP 50% 감소!"; },
-    ()=>{ G.battles.forEach(m=>{if(!m.statusEffects)m.statusEffects={}; m.statusEffects.stun=3;}); return "스턴!"; },
-    ()=>{ G.battles.forEach(m=>{if(!m.statusEffects)m.statusEffects={}; m.statusEffects.sleep=4;}); return "수면!"; },
+    ()=>{ G.battles.forEach(m=>{applyMobStatus(m,'stun',{srcLv:p.lv,log});}); return "스턴!"; },
+    ()=>{ G.battles.forEach(m=>{applyMobStatus(m,'sleep',{srcLv:p.lv,log});}); return "수면!"; },
     ()=>{ G.battles.forEach(m=>{m.def=Math.max(0,m.def-20);}); return "DEF 감소!"; },
     ()=>{ let r=Math.floor(p.maxHp*0.3); p.hp=Math.min(p.maxHp,p.hp+r); return `HP +${r} 회복!`; },
     ()=>{ let r=Math.floor(p.maxSp*0.5); p.sp=Math.min(p.maxSp,p.sp+r); return `SP +${r} 회복!`; },
@@ -64273,20 +64264,20 @@ const DB_SKILLS = {
 }}
 ,"프리징 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:4000, req:{"플래셔":1}, emoji:"🧊", desc:"수속성 + 빙결 확률 함정.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix&&DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix&&DB.elementMatrix["수속성"]&&DB.elementMatrix["수속성"][mobElem(m)]||100)/100;
     let d=Math.max(1,Math.floor(s.dex*(1.5+slv*0.3)*el));
     m.currentHp-=d;
-    if(Math.random()<0.2+slv*0.1){ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.freeze=3; }
+    applyMobStatus(m,'freeze',{chance:0.2+slv*0.1,secs:slv*3,srcLv:p.lv,srcLuk:s.luk,log});
   });
   return {msg:`🧊 <b>[프리징 트랩 Lv.${slv}]</b> 수속성 함정! 빙결 확률!`, type:'crit'};
 }}
 ,"샌드맨":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:5000, req:{"플래셔":1}, emoji:"💤", desc:"5×5 수면 함정.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.sleep=3+slv; });
-  return {msg:`💤 <b>[샌드맨 Lv.${slv}]</b> 수면 함정! 적 전체 수면! (${3+slv}턴)`, type:'system'};
+  G.battles.forEach(m=>{ applyMobStatus(m,'sleep',{srcLv:p.lv,log}); });
+  return {msg:`💤 <b>[샌드맨 Lv.${slv}]</b> 수면 함정!`, type:'system'};
 }}
 ,"블래스트 마인":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:4000, req:{"프리징 트랩":1,"샌드맨":1}, emoji:"💥", desc:"3×3 풍속성 폭발 함정.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix&&DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix&&DB.elementMatrix["풍속성"]&&DB.elementMatrix["풍속성"][mobElem(m)]||100)/100;
     let d=Math.max(1,Math.floor(s.dex*(2+slv*0.5)*el));
     m.currentHp-=d;
   });
@@ -64294,10 +64285,10 @@ const DB_SKILLS = {
 }}
 ,"랜드 마인":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:4000, emoji:"💣", desc:"지속성 폭발 함정, 스턴 확률.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
-    let el=(DB.elementMatrix&&DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][m.element]||100)/100;
+    let el=(DB.elementMatrix&&DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][mobElem(m)]||100)/100;
     let d=Math.max(1,Math.floor(s.dex*(2+slv*0.5)*el));
     m.currentHp-=d;
-    if(Math.random()<0.2){ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.stun=2; }
+    applyMobStatus(m,'stun',{chance:0.2,srcLv:p.lv,log});
   });
   return {msg:`💣 <b>[랜드 마인 Lv.${slv}]</b> 지속성 폭발! 스턴 확률!`, type:'crit'};
 }}
@@ -64331,8 +64322,8 @@ const DB_SKILLS = {
   return {msg:`🎸 <b>[뮤지컬 스트라이크 Lv.${slv}]</b> 악기 타격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
 ,"썰렁한 농담":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>40, cooldown:8000, emoji:"🥶", desc:"광역 결빙 저주 효과.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.freeze=2+slv; });
-  return {msg:`🥶 <b>[썰렁한 농담 Lv.${slv}]</b> 너무 썰렁해서 적이 얼어붙었다! (${2+slv}턴)`, type:'system'};
+  G.battles.forEach(m=>{ applyMobStatus(m,'freeze',{srcLv:p.lv,srcLuk:s.luk,log}); });
+  return {msg:`🥶 <b>[썰렁한 농담 Lv.${slv}]</b> 너무 썰렁하다!`, type:'system'};
 }}
 ,"휘파람":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"불협화음":3}, emoji:"🎵", desc:"자신의 회피율·완전회피 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -64403,8 +64394,8 @@ const DB_SKILLS = {
   });
   return {msg:`💃 <b>[막춤 Lv.${slv}]</b> SP 기반 범위 피해! <span class="hl-dmg">${Math.floor(p.sp*0.05*slv)}</span>!`, type:'crit'};
 }}
-,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:5, spCost:(l)=>25, cooldown:5000, req:{"앵콜":1}, emoji:"😱", desc:"광역 혼란.", effect(p,s,t,slv){
-  G.battles.forEach(m=>applyMobStatus(m,'chaos',{srcLv:p.lv,log}));
+,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:5, spCost:(l)=>25, cooldown:5000, req:{"앵콜":1}, emoji:"😱", desc:"적 전체를 30~50% 확률로 스턴.", effect(p,s,t,slv){
+  G.battles.forEach(m=>applyMobStatus(m,'stun',{chance:0.25+slv*0.05,srcLv:p.lv,log}));
   return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 날카로운 비명!`, type:'system'};
 }}
 ,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"막춤":3}, emoji:"🎶", desc:"범위 내 플레이어 명중률 상승.", effect(p,s,t,slv){
@@ -64436,7 +64427,7 @@ const DB_SKILLS = {
   return {msg:`💨 <b>[백 슬라이딩]</b> 뒤로 순간이동! 전투 이탈.`, type:'system'};
 }}
 ,"모래 뿌리기":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:3000, emoji:"🏜️", desc:"지속성 125% 피해 + 실명 15%.", effect(p,s,t,slv){
-  let el=(DB.elementMatrix&&DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][t.element]||100)/100;
+  let el=(DB.elementMatrix&&DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][mobElem(t)]||100)/100;
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*1.25*el,t,s,t.softDef,0,true);
   t.currentHp-=d;
   applyMobStatus(t,'blind',{chance:0.15,srcLv:p.lv,log});
@@ -64451,7 +64442,7 @@ const DB_SKILLS = {
   if(!(p.inventory&&p.inventory["돌"]&&p.inventory["돌"]>0))return {msg:`🪨 <b>[돌 던지기]</b> 돌이 없습니다!`, type:'miss'};
   p.inventory["돌"]-=1;
   t.currentHp-=50;
-  if(Math.random()<0.05){ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.stun=2; }
+  applyMobStatus(t,'stun',{chance:0.05,srcLv:p.lv,log});
   return {msg:`🪨 <b>[돌 던지기]</b> 돌 투척! 50 피해 (방어 무시)!`, type:'crit'};
 }}
 
@@ -64698,7 +64689,7 @@ const DB_SKILLS = {
   G.battles.forEach(m=>{
     let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(1.0+slv*0.1),m,s,m.softDef,0,true);
     m.currentHp-=d;
-    if(Math.random()<0.5+slv*0.04){ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.stun=2; }
+    applyMobStatus(m,'stun',{chance:0.5+slv*0.04,srcLv:p.lv,log});
   });
   return {msg:`🔨 <b>[해머폴 Lv.${slv}]</b> 범위 스턴! 적 전체 피해!`, type:'crit'};
 }}
@@ -66894,7 +66885,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   splashRange: { group:'공격', fmt:v=>['평타 스플래시: 대상과 거리 차 '+v+' 이내'] },
   autoSpell:     { group:'발동', fmt:function(v){ return ['공격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
   hurtSpell:     { group:'발동', fmt:function(v){ return ['피격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
-  hurtStatus:    { group:'발동', fmt:function(v){ return ['피격 시 적에게 '+(CARD_MOB_STATUS_NAME[v.se]||v.se)+' '+_fxProb(v.chance)]; } },
+  hurtStatus:    { group:'발동', fmt:function(v){ return ['피격 시 적에게 '+((MOB_STATUS_DEF[v.se]||{}).name||v.se)+' '+_fxProb(v.chance)]; } },
   killGain:      { group:'발동', fmt:function(v){ return ['근접 물리로 '+(v.race?v.race+' ':'')+'처치 시'+(v.hp?' HP +'+v.hp:'')+(v.sp?' SP +'+v.sp:'')]; } },
   killDrop:      { group:'기능', fmt:function(v){ return [(v.race?v.race+' ':'')+'처치 시 '+v.item+' '+v.rate+'%']; } },
   groupAtk:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 무리 대상 피해 '+_fxPct(v[k]); }); } },
@@ -67414,8 +67405,10 @@ const ELEM_ICO={'무':'⚪','화':'🔥','수':'💧','풍':'💨','지':'⛰️
 function mobStatusBadges(m){
   let se=m.statusEffects||{};
   return Object.keys(se).filter(k=>se[k]>0).map(k=>{
-    let d=DB.statusEffects[k==='stoneCurse'?'stone':k]; if(!d) return '';
-    return ` <span class="s-badge ${d.cssClass}" title="${d.name}">${d.emoji}${d.name} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
+    let d=DB.statusEffects[k==='stoneCurse'||k==='stoneWait'?'stone':k]; if(!d) return '';
+    if(MOB_STATUS_DEF[k]&&MOB_STATUS_DEF[k].wake&&!_mobHas(m,k)) return ''; // 방금 맞아서 풀림
+    let nm=(MOB_STATUS_DEF[k]||d).name;
+    return ` <span class="s-badge ${d.cssClass}" title="${nm}">${d.emoji}${nm} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
   }).join('');
 }
 function renderMonsters(){
@@ -68766,7 +68759,7 @@ function processTurn(){
         }
         // 화살 hitEffect: 스킬 명중 시 장착 화살 상태이상 확률 발동
         if(s.usesArrow&&t&&t.currentHp>0){
-          for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;if(MOB_STATUS_DEF[_he.se])applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.lv,log});else if(Math.random()<(_he.chance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects[_he.se]=_he.turns;const _seN={poison:'☠️ 독',stun:'😵 스턴',sleep:'💤 수면',freeze:'🧊 동빙',blind:'🌑 암흑',silence:'🤐 침묵',curse:'👻 저주'};log(`${_seN[_he.se]||_he.se} <b>[${_ai.emoji||'🏹'}${_an}]</b> ${t.name} ${_seN[_he.se]||_he.se} 부여!`,'system');}break;}}
+          for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.lv,srcLuk:s.luk,log});break;}}
         }
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
@@ -68802,8 +68795,9 @@ function processTurn(){
       // ── [ 플레이어: 평타 및 크리티컬 처리 ] ──
       if(!sUsed){
         let hr=Math.max(5,Math.min(95,80+(s.hit-mobFlee(t)))); if(se.blind)hr=Math.floor(hr*0.75);
+        let held=mobHeldBy(t); if(held) hr=100; // 행동 불능인 적에게는 반드시 맞는다
         if(Math.random()*100<=hr){
-          let isC=Math.random()*100 < Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor(t.lv/5));
+          let isC=Math.random()*100 < Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor(t.lv/5))*(held==='sleep'?2:1);
           let {tot,rawAtk,effSoftDef,effHardDef,szP,elM,wpNegated}=normalWeaponDamage(p,s,t,se,DB,isC);
           let _targetHpBefore=t.currentHp;
           let dmg = tot; t.currentHp -= dmg;
@@ -68875,7 +68869,7 @@ function processTurn(){
           }
           // 화살 hitEffect: 평타 명중 시 장착 화살 상태이상 확률 발동
           if(s.usesArrow&&t.currentHp>0){
-            for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;if(MOB_STATUS_DEF[_he.se])applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.lv,log});else if(Math.random()<(_he.chance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects[_he.se]=_he.turns;const _seN={poison:'☠️ 독',stun:'😵 스턴',sleep:'💤 수면',freeze:'🧊 동빙',blind:'🌑 암흑',silence:'🤐 침묵',curse:'👻 저주'};log(`${_seN[_he.se]||_he.se} <b>[${_ai.emoji||'🏹'}${_an}]</b> ${t.name} ${_seN[_he.se]||_he.se} 부여!`,'system');}break;}}
+            for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.lv,srcLuk:s.luk,log});break;}}
           }
           // 오토 스펠: 평타 명중 시 확률로 마법 자동 발동
           if(t.currentHp>0&&p.statusEffects&&p.statusEffects.autoSpell&&Math.random()<(p.statusEffects.autoSpell.rate||0)){
@@ -68932,33 +68926,13 @@ function processTurn(){
       recordCombatEvent('monster_action_skipped',{entityId:m.entityId,monster:m.name||'',reason:'cannot_counterattack',sourceId:m.sourceId||null});
       continue;
     }
-    // [몬스터 SE] 스턴/수면/동빙 → 공격 불가, 턴 차감
+    // [몬스터 SE] 스턴·수면·동빙·석화 → 행동 불가 (남은 시간은 tickMobStatus가 센다)
+    let heldBy=mobHeldBy(m);
+    if(heldBy){
+      log(`${MOB_STATUS_DEF[heldBy].emoji} <b>[${m.emoji||''}${m.name}]</b> ${MOB_STATUS_DEF[heldBy].name} 상태! (${m.statusEffects[heldBy]}초 남음)`,'system');
+      continue;
+    }
     if(m.statusEffects){
-      if(m.statusEffects.stun>0){
-        log(`😵 <b>[${m.emoji||''}${m.name}]</b> 스턴 상태! (${m.statusEffects.stun}턴 남음)`,'system');
-        if(--m.statusEffects.stun<=0) delete m.statusEffects.stun;
-        continue;
-      }
-      if(m.statusEffects.sleep>0){
-        log(`💤 <b>[${m.emoji||''}${m.name}]</b> 수면 상태! (${m.statusEffects.sleep}턴 남음)`,'system');
-        if(--m.statusEffects.sleep<=0) delete m.statusEffects.sleep;
-        continue;
-      }
-      if(m.statusEffects.freeze>0){
-        log(`🧊 <b>[${m.emoji||''}${m.name}]</b> 동빙 상태! (${m.statusEffects.freeze}턴 남음)`,'system');
-        if(--m.statusEffects.freeze<=0) delete m.statusEffects.freeze;
-        continue;
-      }
-      // [FIX 2-4] 석화: 행동불가 + 만료 시 방어력 복원
-      if(m.statusEffects.stoneCurse>0){
-        log(`🗿 <b>[${m.emoji||''}${m.name}]</b> 석화 상태! (${m.statusEffects.stoneCurse}턴 남음)`,'system');
-        if(--m.statusEffects.stoneCurse<=0){
-          delete m.statusEffects.stoneCurse;
-          if(m._origSoftDef!=null){m.softDef=m._origSoftDef;delete m._origSoftDef;}
-          if(m._origDef!=null){m.def=m._origDef;delete m._origDef;}
-        }
-        continue;
-      }
       // [FIX 2-4] 콰그마이어: 공격은 가능, 만료 시 레벨 복원
       if(m.statusEffects.quagmire>0){
         if(--m.statusEffects.quagmire<=0){
@@ -68985,6 +68959,10 @@ function processTurn(){
       continue; // 이 턴 공격 없음
     }
 
+    if(m.statusEffects&&m.statusEffects.stoneWait>0){
+      log(`🗿 <b>[${m.emoji||''}${m.name}]</b> 몸이 굳어 가 공격하지 못합니다. (${m.statusEffects.stoneWait}초 뒤 석화)`,'system');
+      continue;
+    }
     m.aiState='engaged'; if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='engaged';
     // 몬스터 공격속도: lv 기반 (lv1=1400ms, lv99=400ms)
     let monDelay = Math.max(400, 1800 - m.lv * 14);
@@ -69088,7 +69066,7 @@ function processTurn(){
           }
           // 슈링크: 피격 시 공격자에게 스턴 확률 (방패 장착 필요)
           if(p.statusEffects&&p.statusEffects.shrink&&p.equip&&p.equip["방패"]){
-            if(Math.random()<0.15){if(!m.statusEffects)m.statusEffects={};m.statusEffects.stun=2;log(`💫 <b>[슈링크]</b> ${m.name} 스턴!`,'system');}
+            applyMobStatus(m,'stun',{chance:0.15,srcLv:p.lv,log});
           }
           // 포이즌 리액트: 독 상태에서 피격 시 반격
           if(p.statusEffects&&p.statusEffects.poisonReact&&p.statusEffects.poison){
@@ -71486,7 +71464,7 @@ function tickFireWall(){
   if(!p.statusEffects || !p.statusEffects.fireWall) return;
   let fw = p.statusEffects.fireWall;
   G.battles.forEach(t => {
-    let elMod = (DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][t.element]||100)/100;
+    let elMod = (DB.elementMatrix["화속성"]&&DB.elementMatrix["화속성"][mobElem(t)]||100)/100;
     let dmg = Math.max(1, Math.floor((fw.matk - t.softDef) * elMod));
     t.currentHp -= dmg;
     log(`🌋 <b>[화이어 월]</b> ${t.name}${josa(t.name,'이가')} 화염 장벽에 <span class="hl-dmg">${dmg}</span>의 피해를 입었습니다!`, 'crit');
@@ -74521,7 +74499,7 @@ function showCombatSim() {
 
     const rows = monList.map(([, m]) => {
       const szP    = ((szTable[m.size] ?? 100)) / 100;
-      const elM    = ((elRow[m.element] ?? 100)) / 100;
+      const elM    = ((elRow[mobElem(m)] ?? 100)) / 100;
       const rawAtk = Math.floor((s.baseAtk + s.weaponAtk) * szP * elM);
       const effDmg = Math.max(0, Math.floor((rawAtk - (m.softDef||0)) * (1 - (m.def||0)/100)));
       const crtDmg = effDmg > 0 ? Math.floor(effDmg * 1.4) : 0;
@@ -80083,7 +80061,7 @@ function elemMapValue(map, element) {
 function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
   if (!stats || !target) return mul;
   if (stats.cardRaceAtk && target.race && stats.cardRaceAtk[target.race]) mul += stats.cardRaceAtk[target.race] / 100;
-  mul += elemMapValue(stats.cardElemAtk, target.element) / 100;
+  mul += elemMapValue(stats.cardElemAtk, mobElem(target)) / 100;
   if (stats.cardSizeAtk && stats.cardSizeAtk[target.size]) mul += stats.cardSizeAtk[target.size] / 100;
   if (stats.cardBossAtk && target.isMvp) mul += stats.cardBossAtk / 100;
   var c = stats.itemEffects && stats.itemEffects.combat;
@@ -80127,11 +80105,6 @@ function getOutgoingDefIgnore(target, stats) {
 //
 // Math.random() 호출 횟수와 순서를 원본과 정확히 맞추는 것이 최우선이다 — 새로운 판정을
 // 추가하거나 "더 올바른 방식"으로 고치지 않는다(P0-C1 지시 §6·§7).
-var ITEM_EFFECT_STATUS_EMOJI = {
-  stun: '💫', poison: '☠️', sleep: '💤', freeze: '🧊',
-  blind: '🌑', silence: '🤐', curse: '👻', bleed: '🩸',
-};
-
 function triggerItemEffects(eventName, context, events) {
   if (!events || !events.length) return;
   var log = context.log || function () {};
@@ -80178,13 +80151,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
       break;
     case 'seProc':
       // 원본: 이벤트가 존재하면(=원래 cardEff.seProc가 있었으면) 항상 random() 1회 호출.
-      if (MOB_STATUS_DEF[evt.se]) { applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.lv, log: log, random: random }); break; }
-      if (random() < evt.chance) {
-        if (!t.statusEffects) t.statusEffects = {};
-        t.statusEffects[evt.se] = evt.turns;
-        var emoji = ITEM_EFFECT_STATUS_EMOJI[evt.se] || '⚡';
-        log('🃏 <b>[' + evt.source + ']</b> ' + emoji + ' ' + evt.se + ' 부여! (' + evt.turns + '턴)', 'system');
-      }
+      applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.lv, srcLuk: context.stats && context.stats.luk, log: log, random: random });
       break;
     case 'lifesteal':
       // 원본 가드(chance&&spRate)는 이미 collectCardEffectObject가 이벤트를 만들 때
@@ -80213,19 +80180,12 @@ function _triggerOnHitEvent(context, evt, log, random) {
     case 'inflict':
       // 원본은 stun/confusion/random_debuff 각각 자기 하위 필드가 있을 때만 random()을
       // 부른다(세 필드가 모두 있으면 최대 3~4회 호출) -- 하위 필드 존재 여부로 개별 가드.
-      if (evt.stun && random() < evt.stun) {
-        if (!t.statusEffects) t.statusEffects = {};
-        t.statusEffects.stun = 3;
-        log('⚡ <b>[스턴]</b> ' + t.name + ' 스턴!', 'system');
-      }
+      if (evt.stun) applyMobStatus(t, 'stun', { chance: evt.stun, srcLv: p.lv, log: log, random: random });
       if (evt.confusion) applyMobStatus(t, 'chaos', { chance: evt.confusion, srcLv: p.lv, log: log, random: random });
       if (evt.random_debuff && random() < evt.random_debuff) {
         var dbs = ['stun', 'silence', 'sleep', 'blind', 'confusion'];
         var d = dbs[Math.floor(random() * dbs.length)];
-        if (!t.statusEffects) t.statusEffects = {};
-        if (d !== 'stun' && d !== 'sleep') { applyMobStatus(t, d, { srcLv: p.lv, log: log, random: random }); break; }
-        t.statusEffects[d] = 3;
-        log('💀 <b>[로드오브데스]</b> ' + t.name + ' [' + d + ']!', 'system');
+        applyMobStatus(t, d, { srcLv: p.lv, log: log, random: random });
       }
       break;
     case 'autoSpell':
@@ -80246,8 +80206,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
 
 // rAthena pre-RE e985006: bAddClass applies to weapon damage; penetration replaces
 // ordinary DEF reduction with (hard DEF + soft DEF)/100. Critical hits do not pierce.
-// ── 몬스터에게 걸리는 독·저주·침묵·혼란·암흑·출혈 (2026-12-31, rAthena pre-re b8c1634 status.cpp) ──
-// 값 = 남은 초. 스턴·수면·동빙·석화는 이 표에 없고 예전 방식(몬스터 차례 수) 그대로다.
+// ── 몬스터에게 걸리는 상태이상 (2026-12-31, rAthena pre-re b8c1634 status.cpp) ── 값 = 남은 초.
 var MOB_STATUS_DEF = {
   poison:   { name: '독',   emoji: '☠️', secs: 60 },
   curse:    { name: '저주', emoji: '👻', secs: 30 },
@@ -80255,17 +80214,25 @@ var MOB_STATUS_DEF = {
   chaos:    { name: '혼란', emoji: '🌀', secs: 30 },
   blind:    { name: '암흑', emoji: '🌑', secs: 30 },
   bleeding: { name: '출혈', emoji: '🩸', secs: 120 },
+  // hold = 행동 불능(한 번에 하나만), wake = 피해를 받으면 풀림
+  stun:       { name: '스턴', emoji: '😵', secs: 5,  hold: true },
+  sleep:      { name: '수면', emoji: '💤', secs: 30, hold: true, wake: true },
+  freeze:     { name: '동빙', emoji: '🧊', secs: 12, hold: true, wake: true },
+  stoneCurse: { name: '석화', emoji: '🗿', secs: 20, hold: true, wake: true },
+  stoneWait:  { name: '석화 진행', emoji: '🗿', secs: 5 },   // 공격·스킬만 못 하고, 끝나면 석화가 된다
 };
+var MOB_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stoneCurse', 'stoneWait'];
 // status_get_sc_def: 대상 능력치로 확률과 지속시간이 줄어든다. 걸린 초를 돌려준다(0 = 안 걸림).
-// opt: { chance:0~1(기본 1), secs, srcLv, log, random }
+// opt: { chance:0~1(기본 1), secs, srcLv, srcLuk(동빙 시간), wait(석화가 굳기까지 초), log, random }
 function applyMobStatus(m, key, opt) {
   if (key === 'confusion') key = 'chaos';
   var def = MOB_STATUS_DEF[key]; if (!def || !m || m.currentHp <= 0) return 0;
   opt = opt || {};
   var log = opt.log || function () {}, random = opt.random || Math.random;
   var tag = def.emoji + ' <b>[' + def.name + ']</b> ' + (m.emoji || '') + m.name;
-  var se = m.statusEffects || (m.statusEffects = {});
-  if (se[key] > 0) return 0;                                  // 걸려 있는 동안은 다시 걸리지 않는다
+  var se = m.statusEffects || {};
+  if (se[key] > 0 || (key === 'stoneCurse' && se.stoneWait > 0)) return 0; // 걸려 있는 동안은 다시 걸리지 않는다
+  if ((key === 'freeze' || key === 'stoneCurse') && MOB_HOLD_KEYS.some(function (k) { return se[k] > 0; })) return 0; // 이미 묶인 적은 얼거나 굳지 않는다
   var full = !(opt.chance < 1);
   if (m.isMvp) { if (full) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
   var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
@@ -80278,6 +80245,13 @@ function applyMobStatus(m, key, opt) {
   }
   else if (key === 'blind') scDef = (vit + int) * 50;
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
+  else if (key === 'sleep') scDef = int * 100;
+  else if (key === 'freeze' || key === 'stoneCurse') {
+    if (m.element === '불사속성') { if (full) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
+    scDef = (m.mdef || 0) * 100;
+    if (key === 'freeze') tickDef2 = -(opt.srcLuk || 0) * 10;  // 시전자 LUK만큼 오래 언다
+    else { tickDef = 0; tickDef2 = 0; }
+  }
   scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
   var rate = Math.round((full ? 1 : opt.chance) * 10000);
   rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
@@ -80286,6 +80260,17 @@ function applyMobStatus(m, key, opt) {
   var secs = Math.max(1, Math.round(ms / 1000));
   if (key === 'bleeding') m._bleedSec = 0;
   if (!Object.keys(MOB_STATUS_DEF).some(function (k) { return se[k] > 0; })) m._seAt = Date.now();
+  m.statusEffects = se;
+  if (def.hold) {
+    MOB_HOLD_KEYS.forEach(function (k) { delete se[k]; });    // 행동 불능끼리는 새 것이 앞의 것을 밀어낸다
+    m._holdHp = m.currentHp;
+  }
+  if (key === 'stoneCurse') m._stoneSecs = secs;
+  if (key === 'stoneCurse' && opt.wait) {
+    se.stoneWait = secs = opt.wait;
+    log(tag + ' 서서히 굳어 갑니다! (' + secs + '초 뒤 석화)', 'system');
+    return secs;
+  }
   se[key] = secs;
   log(tag + ' ' + def.name + ' 상태! (' + secs + '초)', 'system');
   return secs;
@@ -80295,6 +80280,12 @@ function tickMobStatus(m, log, random) {
   var se = m.statusEffects; if (!se) return;
   var keys = Object.keys(MOB_STATUS_DEF).filter(function (k) { return se[k] > 0; });
   if (!keys.length) return;
+  keys = keys.filter(function (k) {                           // 피해를 받아 풀린 수면·동빙·석화
+    if (!MOB_STATUS_DEF[k].wake || _mobHas(m, k)) return true;
+    delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 공격을 받아 풀렸습니다.', 'system');
+    return false;
+  });
+  m._holdHp = m.currentHp;
   random = random || Math.random;
   var now = Date.now();
   if (!m._seAt || m._seAt > now) m._seAt = now;
@@ -80310,13 +80301,31 @@ function tickMobStatus(m, log, random) {
       var b = Math.min(200 + Math.floor(random() * 600), m.currentHp - 1);
       if (b > 0) { m.currentHp -= b; log('🩸 <b>[출혈]</b> ' + m.name + ' <span class="hl-dmg">' + b + '</span> 피해!', 'combat'); }
     }
+    if (se.stoneCurse > 0 && (m._stoneSecs - se.stoneCurse + 1) % 5 === 0 && m.currentHp > maxHp / 4) { // 석화: 5초마다 최대 HP 1%
+      m.currentHp -= Math.max(1, Math.floor(maxHp / 100));
+    }
     keys.forEach(function (k) {
+      if (k === 'stoneWait' && se[k] === 1) {
+        delete se[k]; se.stoneCurse = m._stoneSecs; keys = keys.concat('stoneCurse');
+        log('🗿 <b>[석화]</b> ' + m.name + ' 돌로 굳었습니다! (' + se.stoneCurse + '초)', 'system');
+        return;
+      }
       if (se[k] > 0 && --se[k] <= 0) { delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
     });
   }
+  m._holdHp = m.currentHp;                                    // 독·출혈·석화 피해로는 깨어나지 않는다
   if (pTotal > 0) log('☠️ <b>[독]</b> ' + m.name + ' <span class="hl-dmg">' + pTotal + '</span> 피해!', 'combat');
 }
-function _mobHas(m, key) { return !!(m && m.statusEffects && m.statusEffects[key] > 0); }
+function _mobHas(m, key) {
+  if (!(m && m.statusEffects && m.statusEffects[key] > 0)) return false;
+  return !(MOB_STATUS_DEF[key].wake && m.currentHp < m._holdHp);
+}
+// 행동 불능이면 그 상태의 키, 아니면 ''. 행동 불능인 적에게는 물리 공격이 빗나가지 않는다.
+function mobHeldBy(m) {
+  return ['stun', 'sleep', 'freeze', 'stoneCurse'].find(function (k) { return _mobHas(m, k); }) || '';
+}
+// 얼면 수속성, 굳으면 지속성으로 바뀐다
+function mobElem(m) { return _mobHas(m, 'freeze') ? '수속성' : _mobHas(m, 'stoneCurse') ? '지속성' : m.element; }
 function mobCut25(v) { return v - Math.trunc(v * 25 / 100); }
 // 저주: 물리 공격력 -25% / 암흑: 명중·회피 -25%
 function mobAtk(m) { return _mobHas(m, 'curse') ? m.atk * 0.75 : m.atk; }
@@ -80333,12 +80342,14 @@ function mobCanApproach(m) {
 }
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
 function mobPhysDef(m, v) { return _mobHas(m, 'poison') && v > 0 ? Math.floor(v * 75 / 100) : v; }
+// 동빙·석화: 곱으로 막는 방어(DEF)만 절반
+function mobHardDef(m, v) { return mobPhysDef(m, (_mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse')) && v > 0 ? Math.floor(v / 2) : v); }
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
-  softDef=mobPhysDef(target,softDef); hardDef=mobPhysDef(target,hardDef||0);
+  softDef=mobPhysDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
-    return Math.max(1,Math.floor(boosted*(Math.min(100,mobPhysDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
+    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
   }
   return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
 }
@@ -80356,7 +80367,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   if(p.statusEffects?.weaponPerfect && szP !== 1){ szP = 1; wpNegated = true; }
   if(s.itemEffects?.combat?.noSizePenalty) szP = 1; // 드레이크 카드
   let elRow = DB.elementMatrix[wElem] || DB.elementMatrix['무속성'];
-  let elM = ((elRow[t.element] ?? 100)) / 100;
+  let elM = ((elRow[mobElem(t)] ?? 100)) / 100;
   // 원작 피해 공식
   // 앞뎀(STR 기반) + 뒷뎀(무기ATK) → 크기패널티 → 속성배율 → 저주디버프
   // → softDef 감산 → (1 - hardDef/100) 곱산 → 크리 1.4배
@@ -80365,12 +80376,12 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let raceMul=1;
   { let dbLv=(p.skills&&p.skills["데몬 베인"])||0;
     let bbLv=(p.skills&&p.skills["비스트 베인"])||0;
-    if(dbLv>0&&(t.element==='암속성'||t.element==='불사속성')) raceMul+=dbLv*0.05;
-    if(bbLv>0&&(t.element==='지속성'||t.element==='화속성'||t.element==='풍속성')) raceMul+=bbLv*0.04;
+    if(dbLv>0&&(mobElem(t)==='암속성'||mobElem(t)==='불사속성')) raceMul+=dbLv*0.05;
+    if(bbLv>0&&(mobElem(t)==='지속성'||mobElem(t)==='화속성'||mobElem(t)==='풍속성')) raceMul+=bbLv*0.04;
   }
   // 드래고놀로지: 용속성 몬스터 추가 피해
   { let dgLv=(p.skills&&p.skills["드래고놀로지"])||0;
-    if(dgLv>0&&t.element==='용속성') raceMul+=dgLv*0.1;
+    if(dgLv>0&&mobElem(t)==='용속성') raceMul+=dgLv*0.1;
   }
   // 카드 종족/속성/크기/보스 배율 (P0-C5: item-effects.js로 이동, 계산 순서/반올림
   // 위치는 그대로 -- rawAtk 계산 직전, DEF 감산 이전에서만 호출)
@@ -80384,7 +80395,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let tot = physicalCardDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * 1.4 * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
-  return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobPhysDef(t,effHardDef),szP,elM,wpNegated};
+  return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
@@ -80405,7 +80416,9 @@ function applyCardSkillBonus(name,skill,hpBefore,stats,log){
   hpBefore.forEach(function(e){
     var m=e[0], dealt=e[1]-m.currentHp; if(dealt<=0) return;
     var extra=Math.floor(dealt*(sd+((mr&&mr[m.race])||0))/100); if(!extra) return;
+    var held=!(m._holdHp>m.currentHp);
     m.currentHp-=extra;
+    if(held) m._holdHp=m.currentHp; // 같은 공격의 덧붙은 피해라 방금 건 동빙 등을 풀지 않는다
     log('🃏 <b>[카드 효과]</b> '+m.name+' 추가 피해 <span class="hl-dmg">+'+extra+'</span>','combat');
   });
 }
@@ -80432,12 +80445,7 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
   (fx.events.onDamaged||[]).forEach(function(evt){
     if(m.currentHp<=0) return;
     if(evt.kind==='hurtStatus'&&kind==='physical'){
-      if(MOB_STATUS_DEF[evt.se]){ applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.lv,log:log,random:random}); return; }
-      if(random()<evt.chance){
-        if(!m.statusEffects) m.statusEffects={};
-        m.statusEffects[evt.se]=evt.turns;
-        log('🃏 <b>['+evt.source+']</b> '+m.name+' '+(CARD_MOB_STATUS_NAME[evt.se]||evt.se)+'! ('+evt.turns+'턴)','system');
-      }
+      applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.lv,srcLuk:s&&s.luk,log:log,random:random});
     } else if(evt.kind==='hurtSpell'&&(evt.by==='all'||(evt.by||'physical')===kind)){
       if(random()<evt.rate){
         var sk=DB&&DB.skills&&DB.skills[evt.skill];
@@ -80446,7 +80454,6 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
     }
   });
 }
-var CARD_MOB_STATUS_NAME={poison:'독',curse:'저주',silence:'침묵',chaos:'혼란',blind:'암흑',bleeding:'출혈',stun:'스턴',freeze:'동빙',sleep:'수면',stoneCurse:'석화'};
 // 근접 물리 처치 회복(bSPGainRace/bSPGainValue/bHPGainValue)
 function applyCardKillGain(p,mon,stats,log){
   if(!stats||stats.isRangedWeapon) return;
