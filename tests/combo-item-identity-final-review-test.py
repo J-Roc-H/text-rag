@@ -36,7 +36,7 @@ def main():
 
     # ══════════════════════════════════════════════
     # A -- Case E(세트-context corroboration + 개별 구조 증거): Diabolus_Robe는
-    # 3자 구조 동점(마왕의로브/오를레앙의제복/디바인클로스, 전부 reqLv55 동일)이었지만
+    # 3자 구조 동점(마왕의로브/오를레앙의 제복/디바인 클로스, 전부 reqLv55 동일)이었지만
     # 이미 검증된 Diabolus_Boots/Manteau/Armor와 같은 "마왕" 세트 테마라는
     # combo-context 증거 + 그 후보만 실제로 마왕 테마 desc를 가진다는 개별 증거가
     # 결합돼 verified로 승격했다.
@@ -59,30 +59,30 @@ def main():
     check('B: Clack_Of_Servival과 Cloak_Of_Survival_C는 구조가 다른 별개 record',
           clack.get('Buy') != cloak_c.get('Buy') and clack.get('EquipLevelMin') != cloak_c.get('EquipLevelMin'))
     check('B: 그럼에도 각각 독립적으로 verified(강제 병합 아님)',
-          by_aegis['Clack_Of_Servival']['textragKey'] == '생존의망토' and
-          by_aegis['Cloak_Of_Survival_C']['textragKey'] == '생존의망토_C')
+          by_aegis['Clack_Of_Servival']['textragKey'] == '생존의 망토' and
+          by_aegis['Cloak_Of_Survival_C']['textragKey'] == '생존의 망토_C')
 
     # ══════════════════════════════════════════════
     # C -- equip location(Left_Hand) 처리 버그 수정 확인: P2-A.2까지는
     # "Left_Hand + Jobs 비어있지 않으면 방패 후보 제외" 휴리스틱이 잘못돼
-    # Valkyrja's_Shield가 투구(울캡)/갑옷(천상의로브)과 동점이 됐었다. 버그
+    # Valkyrja's_Shield가 투구(울 캡)/갑옷(천상의로브)과 동점이 됐었다. 버그
     # 수정 후 방패류가 정확히 후보 pool에 들어가 울캡이 사라지고 유일한
     # 진짜 방패 후보(발키리아쉴드)만 남았는지 확인.
     # ══════════════════════════════════════════════
     valk_shield_rec = structural["Valkyrja's_Shield"]
     cands = bci.generate_structural_candidates(valk_shield_rec, json.load(open(os.path.join(ROOT, 'source/data/db-items.json'), encoding='utf-8')))
-    check("C: Valkyrja's_Shield 후보 목록에 투구류(울캡)가 더 이상 섞이지 않음",
-          all(c['textragKey'] != '울캡' for c in cands))
+    check("C: Valkyrja's_Shield 후보 목록에 투구류(울 캡)가 더 이상 섞이지 않음",
+          all(c['textragKey'] != '울 캡' for c in cands))
     check("C: 최상위 후보가 실제 방패(발키리아쉴드)", cands[0]['textragKey'] == '발키리아쉴드')
 
     # ══════════════════════════════════════════════
     # D -- required level(EquipLevelMin/reqLv) mismatch로 candidate 기각:
     # Tournament_Shield는 4자 구조 동점이었으나 reqLv=50이 정확히 일치하는
-    # 후보(토너먼트쉴드)만 남고 나머지(reqLv 55/55/70)는 기각됐다.
+    # 후보(토너먼트 쉴드)만 남고 나머지(reqLv 55/55/70)는 기각됐다.
     # ══════════════════════════════════════════════
     ts = by_aegis['Tournament_Shield']
     check('D: Tournament_Shield verified(reqLv 필터로 동점 해소)', ts['status'] == 'verified')
-    check('D: textragKey == 토너먼트쉴드', ts['textragKey'] == '토너먼트쉴드')
+    check('D: textragKey == 토너먼트 쉴드', ts['textragKey'] == '토너먼트 쉴드')
     ts_rev = review_by_aegis['Tournament_Shield']
     check('D: review evidence에 reqLv 언급', any('reqLv' in e or '50' in e for e in ts_rev['evidence']))
 

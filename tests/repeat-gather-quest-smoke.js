@@ -1,5 +1,5 @@
 'use strict';
-// 반복 수집 퀘스트(유페로스 코어: 베스퍼의 기억 → 베스퍼코어01)는 보고할 때 재료를 거둔다 (2026-12-31)
+// 반복 수집 퀘스트(유페로스 코어: 베스퍼의 기억 → 베스퍼 코어 01)는 보고할 때 재료를 거둔다 (2026-12-31)
 const assert = require('assert'), vm = require('vm');
 const { extractFunction, html } = require('./_item-effect-harness');
 const Q = { swap: { title: '교환', type: 'gather', target: '결정', count: 2, repeatable: true, reward: { items: { 코어: 1 } } }, once: { title: '한 번', type: 'gather', target: '결정', count: 2, reward: { items: { 코어: 1 } } } };

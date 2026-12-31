@@ -49,7 +49,7 @@ def main():
     am = by_aegis['Ancient_Magic']
     check('B: review verified -> identity map verified', am['status'] == 'verified')
     check('B: evidenceCase가 D로 기록됨', am['evidenceCase'] == 'D')
-    check('B: textragKey가 review manifest 값과 일치', am['textragKey'] == '고대의마법')
+    check('B: textragKey가 review manifest 값과 일치', am['textragKey'] == '고대의 마법')
 
     # ══════════════════════════════════════════════
     # C -- reviewed textragKey가 db-items.json에 존재하지 않으면 FAIL.

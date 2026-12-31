@@ -25,14 +25,14 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 {
   const at = (n, r) => spells(wear(n, r).s, 'onHit'), hurt = (n, r) => spells(wear(n, r).s, 'onDamaged');
   assert.deepStrictEqual(at('야수의 발톱', 8), [['치명적인 상처', 1, 0.1]]); assert.deepStrictEqual(at('야수의 발톱', 9), [['치명적인 상처', 2, 0.1]]);
-  assert.deepStrictEqual(at('헌팅스피어'), [['조인트 비트', 3, 0.1]]); assert.deepStrictEqual(at('드릴카타르'), [['풀 스트립', 1, 0.15]]);
-  assert.deepStrictEqual(at('전기뱀장어'), [['유피텔 썬더', 3, 0.02]]); assert.deepStrictEqual(at('전기뱀장어', 7)[1], ['애로우 발칸', 7, 0.05]);
-  assert.deepStrictEqual(hurt('트라이앵글룬캡', 6), [['매직 미러', 7, 0.15]]); assert.deepStrictEqual(hurt('트라이앵글룬캡', 7), [['매직 미러', 8, 0.15]]);
+  assert.deepStrictEqual(at('헌팅스피어'), [['조인트 비트', 3, 0.1]]); assert.deepStrictEqual(at('드릴 카타르'), [['풀 스트립', 1, 0.15]]);
+  assert.deepStrictEqual(at('전기 뱀장어'), [['유피텔 썬더', 3, 0.02]]); assert.deepStrictEqual(at('전기 뱀장어', 7)[1], ['애로우 발칸', 7, 0.05]);
+  assert.deepStrictEqual(hurt('트라이앵글 룬 캡', 6), [['매직 미러', 7, 0.15]]); assert.deepStrictEqual(hurt('트라이앵글 룬 캡', 7), [['매직 미러', 8, 0.15]]);
   assert.ok(hurt('레조넌스링').some(e => e[0] === '아숨프티오' && e[1] === 3));
 }
 // 2. 무기 스킬의 피해 배율: 치명 100 / 펄스 500 / 스프레드 200 / 뱀파이어 200·300 / 발칸 100×(2+Lv)
 {
-  const { p, s } = wear('드릴카타르'), base = s.baseAtk + s.weaponAtk, t = mob(); G.battles = [t];
+  const { p, s } = wear('드릴 카타르'), base = s.baseAtk + s.weaponAtk, t = mob(); G.battles = [t];
   const hit = (n, lv) => lost(t, () => F.CARD_SPELLS[n](p, s, t, lv, DB, () => 0));
   for (const [n, lv, pct] of [['치명적인 상처', 1, 100], ['펄스 스트라이크', 5, 500], ['스프레드 어택', 6, 200], ['뱀파이어 기프트', 1, 200], ['뱀파이어 기프트', 2, 300], ['애로우 발칸', 7, 900]])
     assert.strictEqual(hit(n, lv), Math.floor(base * pct / 100), n + lv);
@@ -41,13 +41,13 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 }
 // 3. 범위: 플레이어 둘레 / 맞은 적 둘레
 {
-  const { p, s } = wear('드릴카타르'), ms = [1, 3, 6, 8].map(d => mob({ distance: d })), who = f => { ms.forEach(m => { m.currentHp = 1e6; m.statusEffects = {}; }); G.battles = ms; f(); return ms.filter(m => m.currentHp < 1e6 || m.statusEffects.bleeding).map(m => m.distance); };
+  const { p, s } = wear('드릴 카타르'), ms = [1, 3, 6, 8].map(d => mob({ distance: d })), who = f => { ms.forEach(m => { m.currentHp = 1e6; m.statusEffects = {}; }); G.battles = ms; f(); return ms.filter(m => m.currentHp < 1e6 || m.statusEffects.bleeding).map(m => m.distance); };
   assert.deepStrictEqual(who(() => F.CARD_SPELLS['펄스 스트라이크'](p, s, ms[0], 5, DB)), [1, 3, 6]);
   assert.deepStrictEqual(who(() => F.CARD_SPELLS['스프레드 어택'](p, s, ms[1], 6, DB)), [1, 3]);
   assert.deepStrictEqual(who(() => F.CARD_SPELLS['뱀파이어 기프트'](p, s, ms[0], 1, DB)), [1, 3]);
   assert.deepStrictEqual(who(() => F.CARD_SPELLS['와이드 블리딩'](p, s, ms[0], 1, DB, () => 0)), [1]);
   assert.deepStrictEqual(who(() => F.CARD_SPELLS['와이드 블리딩'](p, s, ms[0], 2, DB, () => 0)), [1, 3]);
-  const v = wear('죽음의인도자'); v.p.hp = 10; G.battles = [mob()]; const r = F.CARD_SPELLS['뱀파이어 기프트'](v.p, v.s, G.battles[0], 1, DB); assert.strictEqual(v.p.hp, Math.min(v.p.maxHp, 10 + r.sum), '준 피해만큼 회복');
+  const v = wear('죽음의 인도자'); v.p.hp = 10; G.battles = [mob()]; const r = F.CARD_SPELLS['뱀파이어 기프트'](v.p, v.s, G.battles[0], 1, DB); assert.strictEqual(v.p.hp, Math.min(v.p.maxHp, 10 + r.sum), '준 피해만큼 회복');
   v.p.hp = 10; v.p.statusEffects.berserk = { turns: 9 }; F.CARD_SPELLS['뱀파이어 기프트'](v.p, v.s, G.battles[0], 1, DB); assert.strictEqual(v.p.hp, 10);
 }
 // 4. 조인트 비트: 부위별 효과, 겹침, 목은 2배+출혈, 보스에게도
@@ -72,23 +72,23 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 }
 // 6. 매직 미러·스톤 스킨·안티 매직·다크 스트라이크
 {
-  const mir = wear('플래티넘쉴드'), m = mob(); F.triggerCardHurt(mir.p, mir.s, m, DB, log, 10, 'physical', () => 0); assert.ok(!mir.p.statusEffects.magicMirror);
+  const mir = wear('플래티넘 쉴드'), m = mob(); F.triggerCardHurt(mir.p, mir.s, m, DB, log, 10, 'physical', () => 0); assert.ok(!mir.p.statusEffects.magicMirror);
   F.triggerCardHurt(mir.p, mir.s, m, DB, log, 10, 'magic', () => 0); assert.deepStrictEqual(mir.p.statusEffects.magicMirror, { turns: 2, v: 40 });
   const back = r => { const x = mob(); return [F.resolveCardMagicDefense(100, x, mir.s, log, () => r, mir.p.statusEffects), 1e6 - x.currentHp]; };
   assert.deepStrictEqual(back(0.39), [0, 100]); assert.deepStrictEqual(back(0.41), [100, 0]); assert.strictEqual(F.resolveCardMagicDefense(100, mob(), mir.s, log, () => 0, {}), 100);
   const w = wear('울프헤딘'); F.triggerCardHurt(w.p, w.s, m, DB, log, 10, 'physical', () => 0); assert.strictEqual(F.armorChangeDamage(w.p, 100, false), 80); assert.strictEqual(F.armorChangeDamage(w.p, 100, true), 120);
-  const a = wear('미스릴 마법 망토'); F.triggerCardHurt(a.p, a.s, m, DB, log, 10, 'magic', () => 0); assert.strictEqual(F.armorChangeDamage(a.p, 100, false), 120); assert.strictEqual(F.armorChangeDamage(a.p, 100, true), 80); assert.strictEqual(F.armorChangeDamage({}, 100, true), 100);
+  const a = wear('미스릴 마법망토'); F.triggerCardHurt(a.p, a.s, m, DB, log, 10, 'magic', () => 0); assert.strictEqual(F.armorChangeDamage(a.p, 100, false), 120); assert.strictEqual(F.armorChangeDamage(a.p, 100, true), 80); assert.strictEqual(F.armorChangeDamage({}, 100, true), 100);
   const d = wear('강령술사의 두건'), t = mob(); assert.strictEqual(lost(t, () => F.triggerCardHurt(d.p, d.s, t, DB, log, 10, 'magic', () => 0)), Math.floor(d.s.matk) * 3);
 }
 // 7. 나머지 한 가지씩
 {
-  const pi = wear('스태프오브피어싱', 5).s.itemEffects.combat.mdefIgnorePct; assert.deepStrictEqual(pi, { 일반: 15, 보스: 15 });
+  const pi = wear('스태프 오브 피어싱', 5).s.itemEffects.combat.mdefIgnorePct; assert.deepStrictEqual(pi, { 일반: 15, 보스: 15 });
   assert.strictEqual(wear('궁그닐').s.itemEffects.combat.perfectHitPct, 25); assert.strictEqual(wear('RJC카츄사').s.itemEffects.combat.skillCast['헤븐즈 드라이브'], -25);
   const e = wear('엘리스모자'); F.triggerWeaponCardHit(e.p, e.s, mob(), DB, log, false, null, () => 0); assert.ok(e.p.statusEffects.sleep);
   const e2 = wear('엘리스모자'); F.triggerWeaponCardHit(e2.p, e2.s, mob(), DB, log, false, null, () => 0.002); assert.ok(!e2.p.statusEffects.sleep);
   const f = wear('플레임로드링'); f.p.statusEffects = {}; F.CARD_SPELLS['정신구 한꺼번에 모으기'](f.p); assert.strictEqual(f.p.statusEffects.spiritSphere, 5);
   const drops = (n, o) => F.getCardKillDrops(mob(o), wear(n, 0, { str: 80 }).s);
-  assert.deepStrictEqual(drops('마력깃든돌', { name: '나가' }), [['빛나는 수정', 0.7]]); assert.deepStrictEqual(drops('마력깃든돌'), []);
+  assert.deepStrictEqual(drops('마력 깃든 돌', { name: '나가' }), [['빛나는 수정', 0.7]]); assert.deepStrictEqual(drops('마력 깃든 돌'), []);
   assert.deepStrictEqual(drops('루나칼리고', { race: '식물' }), [['녹색의 샐러드', 5]]); assert.deepStrictEqual(drops('스페어 카드'), [['백지 카드', 10]]);
 }
 // 8. 새 아이템: 성속성 갑옷, 내성, 부쉬 드 노엘, 과자주머니

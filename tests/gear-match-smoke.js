@@ -51,13 +51,13 @@ assert.deepStrictEqual(ev('파괴의 지팡이', 'onDamaged', 'hurtSpell', 7), [
 {
   const c = n => wear(n).s.itemEffects.combat;
   assert.deepStrictEqual(wear('콤보 배틀 글러브').s.itemEffects.skill.skillDmg, { 육합권: 15, 연환전신장: 15, 맹룡과강: 20 });
-  assert.strictEqual(c('소녀의일기장').mobAtk['본건'], 150);
+  assert.strictEqual(c('소녀의 일기장').mobAtk['본건'], 150);
   assert.ok(wear('지팡이', 0, { int: 90 }).s.matk > wear('나이프', 0, { int: 90 }).s.matk); assert.strictEqual(items['로드'].matkPct, 15);
-  assert.strictEqual(wear('루드라의활').s.itemEffects.skill.grantSkill['큐어'], 1);
+  assert.strictEqual(wear('루드라의 활').s.itemEffects.skill.grantSkill['큐어'], 1);
 }
 // 5. 착용 부위와 이름: 옛 세이브의 장비가 사라지지 않고 가방으로 돌아온다
 {
-  const type = { 리본: '투구_상단', 도끼눈: '투구_중단', 메모라이즈북: '방패', 도적의반지: 'Accessory', '저주받은 손': 'Accessory', 라이더휘장: '걸칠것', 그리브: '신발', 윙오브이글: '걸칠것', 피묻은철구: 'Accessory', 아이언케인: '투구_하단', 영혼고리: '투구_상단', 천상의로브: '걸칠것' };
+  const type = { 리본: '투구_상단', 도끼눈: '투구_중단', '메모라이즈 북': '방패', '도적의 반지': 'Accessory', '저주받은 손': 'Accessory', '라이더 휘장': '걸칠것', 그리브: '신발', 윙오브이글: '걸칠것', 피묻은철구: 'Accessory', 아이언케인: '투구_하단', 영혼고리: '투구_상단', 천상의로브: '걸칠것' };
   for (const k in type) assert.strictEqual(items[k].type, type[k], k);
   const load = new Function('DB', 'COMBAT_RECORD_LIMIT', 'VEND_SALES_LOG_LIMIT', 'migrateSkillKeys', 'normalizeBossMode',
     html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) + 'function migrateMonsterLedger(){} function migrateBossRecords(){}\n' +

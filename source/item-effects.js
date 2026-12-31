@@ -121,7 +121,7 @@ var CARD_JOBS = {
   Job_Monk: ['몽크', '챔피언'], Job_Crusader: ['크루세이더', '팔라딘'], Job_Bard: ['바드', '클로운'],
   Job_Alchemist: ['알케미스트', '크리에이터'], Job_Assassin: ['어쌔신', '어쌔신크로스'], Job_Dancer: ['댄서', '집시'], Job_Novice: ['노비스', '하이노비스', '하이 노비스'], Job_SuperNovice: ['슈퍼노비스', '슈퍼 노비스'],
 };
-// 제련도에 따라 달라지는 자동 시전: lvRefine = 제련도가 곧 레벨(전기뱀장어), perRefine = 제련도 1당 확률
+// 제련도에 따라 달라지는 자동 시전: lvRefine = 제련도가 곧 레벨(전기 뱀장어), perRefine = 제련도 1당 확률
 function refineSpell(e, refine) {
   if (!e.lvRefine && !e.perRefine) return e;
   var o = Object.assign({}, e);
@@ -1340,7 +1340,7 @@ function resolveCardMagicDefense(damage,monster,stats,log,random,se){
   if(!(damage>0)||!stats) return damage;
   if(stats.cardMagicImmune){ log('🛡️ <b>[마법 면역]</b> '+monster.name+'의 마법을 막았습니다!','system'); return 0; }
   var c=stats.itemEffects&&stats.itemEffects.combat, rate=(c&&c.magicReflectPct)||0;
-  var mirror=se&&se.magicMirror&&se.magicMirror.v||0; // 매직 미러(트라이앵글룬캡 등)는 장비 반사와 따로 굴린다
+  var mirror=se&&se.magicMirror&&se.magicMirror.v||0; // 매직 미러(트라이앵글 룬 캡 등)는 장비 반사와 따로 굴린다
   if((rate>0&&(random||Math.random)()*100<rate)||(mirror>0&&(random||Math.random)()*100<mirror)){
     monster.currentHp-=damage;
     log('🔄 <b>[마법 반사]</b> '+monster.name+'에게 '+damage+' 피해를 되돌렸습니다!','dmg-dealt');
@@ -1596,7 +1596,7 @@ function applySelfStatus(p,s,key,chance,DB,log,random){
   log('⚠️ <b>[장비 부작용]</b> '+((d&&d.name)||key)+' 상태에 걸렸습니다!','warning');
   return true;
 }
-// 물리 공격이 아닌 스킬을 쓴 뒤: 스킬별 발동(크로체스태프·앤젤릭링)과 마법 공격 시 일시 강화
+// 물리 공격이 아닌 스킬을 쓴 뒤: 스킬별 발동(크로체 스태프·앤젤릭 링)과 마법 공격 시 일시 강화
 function triggerSkillCardUse(p,s,t,DB,log,name,skill,dealt,random){
   random=random||Math.random;
   rollGearBuff(p,s,log,random,function(e){ return e.on===name||((e.by==='magic'||e.by==='all')&&!e.hurt&&dealt&&skill&&skill.damageType!=='physical'); });

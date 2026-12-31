@@ -37,7 +37,7 @@ console.log('OK - 장비', Object.keys(ref).length, '종 장착 계산 이상 �
   assert.strictEqual(p.hp, 510, '태양검: 피해의 1%를 항상 흡수'); }
 
 // 2. 무기 속성
-[['불의책', '화속성'], ['물의책', '수속성'], ['땅의책', '지속성'], ['바람의책', '풍속성'], ['포이즌나이프', '독속성'], ['간눙가가프', '암속성'], ['치유의지팡이', '성속성'], ['무형검', '염속성'], ['불꽃의 기타', '화속성']]
+[['불의책', '화속성'], ['물의책', '수속성'], ['땅의책', '지속성'], ['바람의책', '풍속성'], ['포이즌 나이프', '독속성'], ['간눙가가프', '암속성'], ['치유의 지팡이', '성속성'], ['무형검', '염속성'], ['불꽃의 기타', '화속성']]
   .forEach(([k, e]) => assert.strictEqual(wear(k).p.weaponElement, e, k));
 console.log('OK - 무기 속성');
 
@@ -49,25 +49,25 @@ near(api.getCardExpMul(mob({ race: '드래곤' }), wear('드래곤킬러').s), 1
   near(api.applyIncomingItemReduction(1000, ctx(), wear('발리의 망토').s), 850, '발리의 망토 무속성 -15%');
   near(api.applyIncomingItemReduction(1000, ctx({ element: '화속성' }), wear('쉘터레지스턴스').s), 800, '쉘터레지스턴스 모든 속성 -20%');
   near(api.applyIncomingItemReduction(1000, ctx({ element: '암속성' }), wear('본헬름').s), 1150, '본헬름 암속성 +15%');
-  near(api.applyIncomingItemReduction(1000, ctx({ attackerRace: '드래곤' }), wear('드래곤의숨결').s), 850, '드래곤의숨결'); }
+  near(api.applyIncomingItemReduction(1000, ctx({ attackerRace: '드래곤' }), wear('드래곤의 숨결').s), 850, '드래곤의 숨결'); }
 { const d = k => api.getOutgoingDefIgnore(mob({ race: '드래곤' }), wear(k).s).hardDef, n = k => api.getOutgoingDefIgnore(mob(), wear(k).s).hardDef;
   assert.strictEqual(d('드래곤슬레이어'), 0); assert.strictEqual(n('드래곤슬레이어'), 50);
   assert.strictEqual(api.getOutgoingDefIgnore(mob({ isMvp: true }), wear('알슈피스').s).hardDef, 0, '알슈피스는 보스 방어도 무시');
   assert.strictEqual(api.physicalCardDamage(1000, mob({ race: '드래곤' }), wear('드래곤슬레이어').s, 20, 0, true), 1000, '물리 스킬도 무시');
   assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('드래곤슬레이어').s, 20, 0, true), 980); }
-assert.ok(wear('로드', 0, { int: 60 }).s.matk > wear('오키쉬소드', 0, { int: 60 }).s.matk, 'MATK +15%');
+assert.ok(wear('로드', 0, { int: 60 }).s.matk > wear('오키쉬 소드', 0, { int: 60 }).s.matk, 'MATK +15%');
 near(wear('무슬림남자모').s.castReduction - wear().s.castReduction, 0.05, '캐스팅 -5%');
-near(wear('오를레앙의제복', 0, { dex: 60 }).s.castReduction - wear(null, 0, { dex: 60 }).s.castReduction, -0.15, '캐스팅 +15%');
-near(wear('스프린트반지').s.bragiDelayReduce, -0.05, '후딜레이 +5%');
-assert.strictEqual(wear('황야의무법자', 0, { agi: 70 }).s.itemEffects.combat.hit, 7);
-assert.strictEqual(wear('황야의무법자', 0, { agi: 70 }).s.itemEffects.combat.aspdRatePct, 5);
-assert.strictEqual(wear('블러디 로어', 0, { agi: 70 }).s.itemEffects.combat.flee, -120);
+near(wear('오를레앙의 제복', 0, { dex: 60 }).s.castReduction - wear(null, 0, { dex: 60 }).s.castReduction, -0.15, '캐스팅 +15%');
+near(wear('스프린트 반지').s.bragiDelayReduce, -0.05, '후딜레이 +5%');
+assert.strictEqual(wear('황야의 무법자', 0, { agi: 70 }).s.itemEffects.combat.hit, 7);
+assert.strictEqual(wear('황야의 무법자', 0, { agi: 70 }).s.itemEffects.combat.aspdRatePct, 5);
+assert.strictEqual(wear('블러디로어', 0, { agi: 70 }).s.itemEffects.combat.flee, -120);
 console.log('OK - 피해·방어 무시·캐스팅·능력치 비례');
 
 // 4. 상태 내성: 제련도 반영, 면역은 따로
-near(api.statusResistMul('stun', wear('메테오플레이트').s), 0.7, '스턴 내성 30%');
+near(api.statusResistMul('stun', wear('메테오 플레이트').s), 0.7, '스턴 내성 30%');
 near(api.statusResistMul('stone', wear('마왕의 투구', 5).s), 0.7, '석화 내성 20% + 제련 5×2%');
-assert.strictEqual(api.statusResistMul('poison', wear('메테오플레이트').s), 1);
+assert.strictEqual(api.statusResistMul('poison', wear('메테오 플레이트').s), 1);
 assert.ok(api.isStatusImmune('blind', wear('검은 눈가리개').s)); near(api.statusResistMul('stun', wear('검은 눈가리개').s), 0.98, '검은 눈가리개');
 console.log('OK - 상태 내성');
 
@@ -75,14 +75,14 @@ console.log('OK - 상태 내성');
 const onHit = (k, rnd, skill, over, refine) => { const { p, s } = wear(k, refine, over), t = mob(); s.isRangedWeapon = false;
   const D = Object.assign({}, DB, { skills: { '차지 애로우': { effect: () => { t.shot = (t.shot || 0) + 1; return { msg: '' }; } } } });
   api.triggerWeaponCardHit(p, s, t, D, log, true, skill, () => rnd); return { p, s, t }; };
-{ const { p, s } = wear('저주받은단검'), t = mob();
+{ const { p, s } = wear('저주받은 단검'), t = mob();
   api.triggerItemEffects('onHit', { player: p, target: t, stats: s, DB, damage: 10, log, random: () => 0.3 }, s.itemEffects.events.onHit);
   assert.ok(t.statusEffects.curse > 0, '50% 저주'); }
-assert.strictEqual(onHit('네펜데스보우', 0.01, '더블 스트레이핑').t.shot, 1);
-assert.strictEqual(onHit('네펜데스보우', 0.03, '더블 스트레이핑').t.shot, undefined, '2% 넘으면 안 나감');
-assert.strictEqual(onHit('네펜데스보우', 0.01, '애로우 샤워').t.shot, undefined, '다른 스킬에는 안 나감');
-assert.ok(onHit('브라디움돌망치', 0.2, '해머폴', {}, 9).t.statusEffects.stun > 0, '5% + 9×2% = 23%');
-assert.ok(!onHit('브라디움돌망치', 0.2, '해머폴', {}, 0).t.statusEffects.stun);
+assert.strictEqual(onHit('네펜데스 보우', 0.01, '더블 스트레이핑').t.shot, 1);
+assert.strictEqual(onHit('네펜데스 보우', 0.03, '더블 스트레이핑').t.shot, undefined, '2% 넘으면 안 나감');
+assert.strictEqual(onHit('네펜데스 보우', 0.01, '애로우 샤워').t.shot, undefined, '다른 스킬에는 안 나감');
+assert.ok(onHit('브라디움 돌망치', 0.2, '해머폴', {}, 9).t.statusEffects.stun > 0, '5% + 9×2% = 23%');
+assert.ok(!onHit('브라디움 돌망치', 0.2, '해머폴', {}, 0).t.statusEffects.stun);
 { const { p } = onHit('루베르', 0.004); assert.strictEqual(p.statusEffects.gearBuff.turns, 15);
   assert.strictEqual(runCalcStats(DB, { player: p }).itemEffects.skill.skillDmg['배쉬'], 20, '강화 중 배쉬 +20%');
   p.equip.무기 = '바이나'; assert.ok(!runCalcStats(DB, { player: p }).itemEffects.combat.physicalDamagePct, '무기를 바꾸면 남의 강화는 안 먹음');
@@ -90,13 +90,13 @@ assert.ok(!onHit('브라디움돌망치', 0.2, '해머폴', {}, 0).t.statusEffec
 console.log('OK - 명중 시·스킬 명중 시·일시 강화');
 
 // 6. 회복·부작용
-{ const { p, s } = wear('리큐퍼레이티브아머'); assert.strictEqual(s.hpRegen, 0); assert.strictEqual(s.spRegen, 0);
+{ const { p, s } = wear('리큐퍼레이티브 아머'); assert.strictEqual(s.hpRegen, 0); assert.strictEqual(s.spRegen, 0);
   s.isRangedWeapon = false; api.applyCardKillGain(p, mob(), s, log, ''); assert.deepStrictEqual([p.hp, p.sp], [560, 56]);
   s.isRangedWeapon = true; api.applyCardKillGain(p, mob(), s, log, ''); assert.deepStrictEqual([p.hp, p.sp], [560, 56], '원거리 물리는 회복 없음');
   api.applyCardKillGain(p, mob(), s, log, 'magic'); assert.deepStrictEqual([p.hp, p.sp], [620, 62]); }
 { const { p, s } = wear('태양검'); for (let i = 0; i < 10; i++) api.applySelfDrain(p, s, i, log); assert.deepStrictEqual([p.hp, p.sp], [500, 35], '10초에 SP 15'); }
 { const { p, s } = wear('라이드워드 모자'); for (let i = 0; i < 10; i++) api.applySelfDrain(p, s, i, log); assert.deepStrictEqual([p.hp, p.sp], [480, 50], '10초에 HP 20'); }
-near(api.healPowerMul(wear('치유의지팡이', 7).s), 1.1, '제련 7: 힐 +10%(10.5 버림)');
+near(api.healPowerMul(wear('치유의 지팡이', 7).s), 1.1, '제련 7: 힐 +10%(10.5 버림)');
 console.log('OK - 처치 회복·자연 회복 정지·부작용');
 
 // 7. 힐·턴 언데드: 성속성 배율
@@ -118,45 +118,45 @@ assert.strictEqual(S('크로노스', 7).int, 6); assert.strictEqual(C('크로노
 assert.strictEqual(C('배리언트 슈즈', 5).maxHpPct, 15); assert.strictEqual(C('배리언트 슈즈', 5).def, 2);
 assert.deepStrictEqual([5, 6, 9].map(r => C('루나보우', r).def), [2, 5, 7]);
 assert.strictEqual(C('마왕의부츠').maxHp, 500, '레벨×10'); assert.strictEqual(C('고양이 귀 베레모', 8).raceAtk['인간형'], 3); assert.ok(!C('고양이 귀 베레모', 5).raceAtk);
-assert.strictEqual(wear('신들린기타', 0, { dex: 60 }).s.itemEffects.stat.dex, -60);
+assert.strictEqual(wear('신들린 기타', 0, { dex: 60 }).s.itemEffects.stat.dex, -60);
 { const j = (k, job) => wear(k, 0, { job }).s.itemEffects;
-  assert.strictEqual(j('카멜레온아머', '위저드').combat.mdef, 5); assert.strictEqual(j('카멜레온아머', '기사').combat.def, 3); assert.strictEqual(j('카멜레온아머', '기사').combat.mdef, 0);
-  assert.strictEqual(j('사이그룬의날개', '프리스트').stat.int, 1); assert.strictEqual(j('사이그룬의날개', '헌터').stat.dex, 1); assert.strictEqual(j('사이그룬의날개', '노비스').combat.maxHp, 80);
+  assert.strictEqual(j('카멜레온 아머', '위저드').combat.mdef, 5); assert.strictEqual(j('카멜레온 아머', '기사').combat.def, 3); assert.strictEqual(j('카멜레온 아머', '기사').combat.mdef, 0);
+  assert.strictEqual(j('사이그룬의 날개', '프리스트').stat.int, 1); assert.strictEqual(j('사이그룬의 날개', '헌터').stat.dex, 1); assert.strictEqual(j('사이그룬의 날개', '노비스').combat.maxHp, 80);
   assert.strictEqual(j('상인 피규어', '상인').combat.crit, 5); assert.strictEqual(j('상인 피규어', '블랙스미스').combat.crit, 0); }
 assert.strictEqual(C('아카데미뱃지', 0, { baseLv: 79 }).maxHp, 400); assert.strictEqual(C('아카데미뱃지', 0, { baseLv: 80 }).maxHp, 0);
-assert.strictEqual(S('풋사과반지', 0, { jobLv: 25 }).luk, 11); assert.strictEqual(S('풋사과반지', 0, { jobLv: 30 }).luk, 6);
+assert.strictEqual(S('풋사과 반지', 0, { jobLv: 25 }).luk, 11); assert.strictEqual(S('풋사과 반지', 0, { jobLv: 30 }).luk, 6);
 console.log('OK - 계산식·직업·레벨 조건');
 { const a = wear('마사무네', 0, { vit: 60 }).s, b = wear(null, 0, { vit: 60 }).s; assert.strictEqual(a.softDef, Math.floor(b.softDef * 0.33), 'VIT 방어 -67%'); }
 assert.strictEqual(wear('입에무는연필').s.hit, Math.floor((wear().s.hit + 2) * 1.03), 'DEX +2, 명중률 +3%');
 { const w = wear('파란 파자마 모자').s.weaponAtk - wear().s.weaponAtk; assert.strictEqual(w, 5, 'ATK +5가 한 번만 더해짐'); }
 assert.strictEqual(wear('행복한가발').s.hardDef - wear().s.hardDef, 5, 'DEF 1 + 4');
 near(api.itemHealMul(wear('프리코슈즈').s, '하얀포션'), 1.2, '포션 +20%'); near(api.itemHealMul(wear('프리코슈즈').s, '고기'), 1, '포션만');
-near(api.itemHealMul(wear('생명나무줄기슈즈').s, '고기'), 1.05, '모든 회복 아이템'); near(api.healPowerMul(wear('생명나무줄기슈즈').s, '힐', true), 1.05, '받는 힐');
-near(api.healPowerMul(wear('생명나무줄기슈즈').s, '힐'), 1, '불사 공격에는 안 붙음'); near(api.healPowerMul(wear('스프린트메일').s, '힐'), 1.03, '힐 +3%'); near(api.healPowerMul(wear('스프린트메일').s, '생츄어리'), 1, '힐만');
-near(api.getCardExpMul(mob(), wear('황금 튤립 머리핀').s), 1.05, '경험치 +5%');
+near(api.itemHealMul(wear('생명나무 줄기 슈즈').s, '고기'), 1.05, '모든 회복 아이템'); near(api.healPowerMul(wear('생명나무 줄기 슈즈').s, '힐', true), 1.05, '받는 힐');
+near(api.healPowerMul(wear('생명나무 줄기 슈즈').s, '힐'), 1, '불사 공격에는 안 붙음'); near(api.healPowerMul(wear('스프린트 메일').s, '힐'), 1.03, '힐 +3%'); near(api.healPowerMul(wear('스프린트 메일').s, '생츄어리'), 1, '힐만');
+near(api.getCardExpMul(mob(), wear('황금 튤립머리핀').s), 1.05, '경험치 +5%');
 { const ctx = kind => ({ kind, element: '무속성', elementMatrix: DB.elementMatrix, attackerRace: '동물', attackerSize: '중형' });
   near(api.applyIncomingItemReduction(1000, ctx('physical'), wear('아스프리카').s), 700, '물리 -30%'); near(api.applyIncomingItemReduction(1000, ctx('magic'), wear('아스프리카').s), 1000, '마법은 그대로'); }
-assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('본플레이트').s, 100, 50, true), Math.floor((1000 - 90) * 0.55), '동물형 방어 10% 무시');
-near(api.applyOutgoingRaceElemSizeBossAtk(1, mob({ name: '나가' }), wear('마력깃든돌').s), 1.1, '나가 +10%');
+assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('본 플레이트').s, 100, 50, true), Math.floor((1000 - 90) * 0.55), '동물형 방어 10% 무시');
+near(api.applyOutgoingRaceElemSizeBossAtk(1, mob({ name: '나가' }), wear('마력 깃든 돌').s), 1.1, '나가 +10%');
 assert.ok(wear('궁수 입문서').s.hit > wear().s.hit, '올빼미의 눈 패시브가 작동'); assert.ok(wear('맥주 모자', 0, { vit: 99 }).s.hpRegen > wear(null, 0, { vit: 99 }).s.hpRegen, 'HP 회복력 향상');
 console.log('OK - 방어 비율·회복 아이템·패시브 부여');
-{ const { p, s } = wear('리프레쉬슈즈', 0, { hp: 100 }); for (let i = 0; i < 10; i++) api.applySelfDrain(p, s, i, log); assert.deepStrictEqual([p.hp, p.sp], [120, 53], '10초에 HP 20·SP 3'); }
+{ const { p, s } = wear('리프레쉬 슈즈', 0, { hp: 100 }); for (let i = 0; i < 10; i++) api.applySelfDrain(p, s, i, log); assert.deepStrictEqual([p.hp, p.sp], [120, 53], '10초에 HP 20·SP 3'); }
 assert.strictEqual(onHit('엣지', 0.0005).t.currentHp, 1, '코마'); assert.strictEqual(onHit('엣지', 0.002).t.currentHp, 1e6);
 { const { p, s } = wear('엣지'), t = mob({ isMvp: true }); api.triggerWeaponCardHit(p, s, t, DB, log, true, '', () => 0); assert.strictEqual(t.currentHp, 1e6, '보스에게는 코마 없음'); }
 { const { p, s } = wear('무라마사'); api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0); assert.strictEqual(p.statusEffects.curse.turns, 30, '자신에게 저주');
   const q = wear('무라마사'); q.s.cardImmune = ['curse']; api.triggerWeaponCardHit(q.p, q.s, mob(), DB, log, true, '', () => 0); assert.ok(!q.p.statusEffects.curse, '저주 면역이면 안 걸림'); }
-{ const { p, s } = wear('그랜드크로스'); api.triggerWeaponCardHit(p, s, mob({ race: '언데드' }), DB, log, true, '', () => 0.99); assert.strictEqual(p.sp, 51); api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0.99); assert.strictEqual(p.sp, 51); }
+{ const { p, s } = wear('그랜드 크로스'); api.triggerWeaponCardHit(p, s, mob({ race: '언데드' }), DB, log, true, '', () => 0.99); assert.strictEqual(p.sp, 51); api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0.99); assert.strictEqual(p.sp, 51); }
 // 일시 강화: 마법·피격·스킬 발동, 두 장비가 겹쳐도 각자 끝난다
 { const { p, s } = wear('크로노스'), base = s.matk; api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0); assert.ok(!p.statusEffects.gearBuff, '물리 공격으로는 안 켜짐');
   api.triggerSkillCardUse(p, s, mob(), DB, log, '콜드 볼트', {}, true, () => 0); assert.strictEqual(p.statusEffects.gearBuff.turns, 5); assert.ok(runCalcStats(DB, { player: p }).itemEffects.combat.matkPct === 32 && base > 0); }
-{ const { p, s } = wear('카멜레온아머', 0, { job: '기사' }); api.triggerCardHurt(p, s, mob(), DB, log, 10, 'physical', () => 0); assert.ok(!p.statusEffects.gearBuff);
+{ const { p, s } = wear('카멜레온 아머', 0, { job: '기사' }); api.triggerCardHurt(p, s, mob(), DB, log, 10, 'physical', () => 0); assert.ok(!p.statusEffects.gearBuff);
   api.triggerCardHurt(p, s, mob(), DB, log, 10, 'magic', () => 0); assert.ok(runCalcStats(DB, { player: p }).cardMagicImmune, '2초 마법 무효'); }
-{ const { p, s } = wear('앤젤릭링'); api.triggerSkillCardUse(p, s, null, DB, log, '힐', {}, false, () => 0); near(api.healPowerMul(runCalcStats(DB, { player: p }), '힐'), 1.2, '힐 뒤 3초 +20%'); }
-{ const { p, s } = wear('스태프오브데아'); api.triggerSkillCardUse(p, s, null, DB, log, '힐', {}, false, () => 0.01); assert.strictEqual(p.sp, 100); }
+{ const { p, s } = wear('앤젤릭 링'); api.triggerSkillCardUse(p, s, null, DB, log, '힐', {}, false, () => 0); near(api.healPowerMul(runCalcStats(DB, { player: p }), '힐'), 1.2, '힐 뒤 3초 +20%'); }
+{ const { p, s } = wear('스태프 오브 데아'); api.triggerSkillCardUse(p, s, null, DB, log, '힐', {}, false, () => 0.01); assert.strictEqual(p.sp, 100); }
 { const p = { statusEffects: {} }; api.startGearBuff(p, 'a', 10); p.statusEffects.gearBuff.turns = 6; api.startGearBuff(p, 'b', 8); assert.ok(api.gearBuffOn(p, 'a') && api.gearBuffOn(p, 'b'));
   p.statusEffects.gearBuff.turns = 2; assert.ok(!api.gearBuffOn(p, 'a') && api.gearBuffOn(p, 'b'), 'a는 6초 뒤 끝, b는 2초 남음'); }
-{ const { p, s } = wear('찰랑모자'); api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0); runCalcStats(DB, { player: p }); assert.strictEqual(p.weaponElement, '풍속성'); }
-{ const { p, s } = wear('크로체스태프', 0, { skills: { 블레싱: 7 } }); let lv = 0; api.triggerSkillCardUse(p, s, null, { skills: { 블레싱: { effect: (a, b, c, l) => { lv = l; return { msg: '' }; } } } }, log, '힐', {}, false, () => 0); assert.strictEqual(lv, 7, '익힌 레벨'); }
+{ const { p, s } = wear('찰랑 모자'); api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0); runCalcStats(DB, { player: p }); assert.strictEqual(p.weaponElement, '풍속성'); }
+{ const { p, s } = wear('크로체 스태프', 0, { skills: { 블레싱: 7 } }); let lv = 0; api.triggerSkillCardUse(p, s, null, { skills: { 블레싱: { effect: (a, b, c, l) => { lv = l; return { msg: '' }; } } } }, log, '힐', {}, false, () => 0); assert.strictEqual(lv, 7, '익힌 레벨'); }
 console.log('OK - 코마·자기 상태이상·일시 강화·스킬 연계');
 { const t = mob({ element: '불사속성', isMvp: true }), n = mob({ element: '불사속성' }), M0 = Object.assign(Object.create(Math), { random: () => 0 }); ['floor', 'max', 'min', 'round', 'trunc', 'abs'].forEach(k => { M0[k] = Math[k]; });
   const tu = new Function('DB', 'log', 'Math', src + '\nreturn ' + skill('턴 언데드') + ';')(DB, log, M0), p = { baseLv: 90, luk: 1, statusEffects: {} }, s = { matk: 100, int: 90 };

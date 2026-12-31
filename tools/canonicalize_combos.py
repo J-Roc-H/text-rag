@@ -562,7 +562,7 @@ IDENTITY_COLLISION_JUDGMENTS = {
                     "(Mage/Sage/SoulLinker/Wizard), Defense=5, Script(bMdef+5,bInt+1) 동일 --"
                     " 차이는 Mage_Coat_만 Slots:1(소켓 버전). 같은 방어구 슬롯이라 동시 장착 불가.",
     },
-    "닌자슈츠": {
+    "닌자 슈츠": {
         "aegisNames": frozenset({"Ninja_Suit", "Ninja_Suit_"}),
         "judgment": "exclusive-alias",
         "evidence": "item_db_equip.yml: 둘 다 Type=Armor, Locations.Armor=true, Jobs 동일"
@@ -590,11 +590,11 @@ IDENTITY_COLLISION_JUDGMENTS = {
                     " 같은 이름 'Survivor's Rod'를 공유하는 DEX/INT 두 파생 무기로 보인다)."
                     " 이 차이 때문에 콤보 쪽에서도 항상 case 2(동일 script)로 병합되지는"
                     " 않는다 -- entry 13(0013-01/02)은 같은 script라 병합되지만, entry 12/14"
-                    "(0012-01/0014-01)는 같은 상대 아이템(생존의망토)을 쓰면서도 script가"
+                    "(0012-01/0014-01)는 같은 상대 아이템(생존의 망토)을 쓰면서도 script가"
                     " 서로 달라(§ case 3) canonical을 고르지 않고 future promotion block으로"
                     " 처리한다.",
     },
-    "라이더휘장": {
+    "라이더 휘장": {
         "aegisNames": frozenset({"Rider_Insignia", "Rider_Insignia_"}),
         "judgment": "exclusive-alias",
         "evidence": "item_db_equip.yml: 둘 다 Type=Armor, Locations.Garment=true, Defense=4,"

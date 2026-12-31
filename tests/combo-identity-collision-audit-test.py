@@ -37,7 +37,7 @@ def main():
     identity_verified = cc.load_identity_verified_map(identity_map)
     collisions = cc.compute_identity_collisions(identity_verified)
     check('A: identity collision textragKey 8개 전수 발견', len(collisions) == 8)
-    expected_keys = {'롱혼', '매직코트', '닌자슈츠', '아머', '서바이버로드', '런닝셔츠', '삼각팬티', '라이더휘장'}
+    expected_keys = {'롱혼', '매직코트', '닌자 슈츠', '아머', '서바이버로드', '런닝셔츠', '삼각팬티', '라이더 휘장'}
     check('A: 발견된 충돌 키가 정확히 예상 8종과 일치', set(collisions.keys()) == expected_keys)
     for key, aegis_set in collisions.items():
         judgment = cc.IDENTITY_COLLISION_JUDGMENTS.get(key)
@@ -76,12 +76,12 @@ def main():
         ('rathena-pre-0009-01', 'rathena-pre-0009-02', '매직코트'),
         ('rathena-pre-0013-01', 'rathena-pre-0013-02', '서바이버로드'),
         ('rathena-pre-0034-01', 'rathena-pre-0034-02', '아머'),
-        ('rathena-pre-0035-01', 'rathena-pre-0035-02', '닌자슈츠'),
+        ('rathena-pre-0035-01', 'rathena-pre-0035-02', '닌자 슈츠'),
         ('rathena-pre-0036-01', 'rathena-pre-0036-02', '런닝셔츠'),
         ('rathena-pre-0036-01', 'rathena-pre-0036-03', '삼각팬티'),
         ('rathena-pre-0036-01', 'rathena-pre-0036-04', '삼각팬티'),
-        ('rathena-pre-0057-01', 'rathena-pre-0057-02', '라이더휘장'),
-        ('rathena-pre-0057-04', 'rathena-pre-0057-05', '라이더휘장'),
+        ('rathena-pre-0057-01', 'rathena-pre-0057-02', '라이더 휘장'),
+        ('rathena-pre-0057-04', 'rathena-pre-0057-05', '라이더 휘장'),
     ]
     for canonical_id, duplicate_id, key in pairs:
         canonical, duplicate = by_id[canonical_id], by_id[duplicate_id]
@@ -132,14 +132,14 @@ def main():
     # ══════════════════════════════════════════════
     # E(보완지시) — cross-entry collision: 0012-01(entry 12, Survival_Rod_)과 0014-01
     # (entry 14, Survival_Rod2_)는 서로 다른 source entry이지만 requiredItems가 TextRAG
-    # identity 기준으로 같아진다(둘 다 서바이버로드+생존의망토). 그러나 rawScript가 서로
+    # identity 기준으로 같아진다(둘 다 서바이버로드+생존의 망토). 그러나 rawScript가 서로
     # 다르므로(0012-01은 min() 래핑, 0014-01은 if/else) case 2(canonical 선택)가 아니라
     # case 3이다. 게임의 서바이버로드는 능력치(DEX +3)로 보아 Survival_Rod_이므로 0012-01만 남긴다(2026-12-31).
     # ══════════════════════════════════════════════
     e12, e14 = by_id['rathena-pre-0012-01'], by_id['rathena-pre-0014-01']
     check('E: 0012-01/0014-01은 서로 다른 source entry(12/14)', e12['source']['entry'] != e14['source']['entry'])
     check('E: 0012-01/0014-01의 rawScript는 서로 다름(min() vs if/else)', e12['rawScript'] != e14['rawScript'])
-    check('E: 0012-01/0014-01의 requiredItems textragKey multiset은 동일(서바이버로드+생존의망토)',
+    check('E: 0012-01/0014-01의 requiredItems textragKey multiset은 동일(서바이버로드+생존의 망토)',
           sorted(ri['textragKey'] for ri in e12['requiredItems']) == sorted(ri['textragKey'] for ri in e14['requiredItems']))
     check('E: 0012-01이 게임의 서바이버로드(Survival_Rod_) 쪽', e12['identityCollision']['role'] == 'canonical')
     check('E: 0014-01은 게임에 없는 판본', e14['identityCollision']['role'] == 'other-alias')
@@ -166,7 +166,7 @@ def main():
             'source': {'system': 'rathena', 'mode': 'pre-re', 'entry': entry, 'variant': variant},
             'requiredItems': [
                 {'aegisName': aegis, 'textragKey': '서바이버로드', 'resolved': True, 'isAmmo': False},
-                {'aegisName': 'Clack_Of_Servival', 'textragKey': '생존의망토', 'resolved': True, 'isAmmo': False},
+                {'aegisName': 'Clack_Of_Servival', 'textragKey': '생존의 망토', 'resolved': True, 'isAmmo': False},
             ],
             'rawScript': script,
             'conditionalRaw': [],
