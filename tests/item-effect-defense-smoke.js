@@ -134,14 +134,12 @@ function statsWith(cards) {
   console.log('OK - IMM E: _pendingVerification 면역 데이터는 완전히 비활성');
 }
 
-// ── F. isStatusImmune 호출부는 적대적(m.inflict) 경로 1곳뿐 — 자기 버프는 영향받지 않음 ──
+// ── F. 면역 판정은 상태를 거는 함수(applyPlayerStatus·applySelfStatus) 안에서만 — 자기 버프는 영향받지 않음 ──
 {
-  const callSites = html.match(/isStatusImmune\(/g) || [];
-  assert.strictEqual(callSites.length, 1, 'F: isStatusImmune 호출부는 template.html에 정확히 1곳(m.inflict)뿐');
-  const idx = html.indexOf('isStatusImmune(');
-  const nearby = html.slice(Math.max(0, idx - 200), idx + 50);
-  assert.ok(nearby.includes('m.inflict'), 'F: 그 1곳은 m.inflict(적→플레이어 상태이상) 처리 블록 내부여야 함');
-  console.log('OK - IMM F: isStatusImmune은 적대적 상태이상 경로에만 연결, 자기 버프 경로는 무관');
+  assert.strictEqual((html.match(/isStatusImmune\(/g) || []).length, 0, 'F: 전투 코드는 면역을 직접 묻지 않는다');
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'source', 'item-effects.js'), 'utf8');
+  assert.strictEqual((src.match(/isStatusImmune\(key/g) || []).length, 2, 'F: 적이 거는 상태와 장비 부작용 두 곳뿐');
+  console.log('OK - IMM F: isStatusImmune은 상태를 거는 함수에만 연결, 자기 버프 경로는 무관');
 }
 
 console.log('ALL TESTS PASS - item-effect-defense-smoke');

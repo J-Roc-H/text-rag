@@ -93,3 +93,13 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | 내용 | 게임 장비 137종의 원작 ID·AegisName·Script 원문(효과가 연결되지 않았던 무기 44·장비 93) |
 | 짝 확인 | 한글화 표의 원작 ID와 공격력·방어력·무게·슬롯·레벨·가격 대조. `나간`·`날개 지팡이`·`불꽃의 기타`는 이름·공격력·가격으로 확인 |
 | 쓰는 곳 | `tools/build_equip_effects.py` -> `source/data/db-items.json`, `tests/equip-canon-audit-test.py`가 대조한다 |
+
+## mob-status-skills.json (2026-12-31 추가, 몬스터가 거는 상태이상)
+
+| 항목 | 값 |
+|---|---|
+| source | https://github.com/rathena/rathena `db/pre-re/mob_skill_db.txt`, `db/pre-re/skill_db.yml` |
+| commit | `b8c1634` |
+| 내용 | 게임 몬스터 269종의 원작 짝(`pairs`: 원작 ID·AegisName·짝 근거)과 그 몬스터의 상태이상 스킬 줄(`mobs`), 스킬별 사거리·지속시간(`skills`) |
+| 짝 확인 | 레벨·HP·경험치 일치(지문), 크기, 한글화 표의 확정 이름, 자기 카드. 여러 후보가 남은 몬스터는 넣지 않았다 |
+| 쓰는 곳 | `tools/build_mob_inflict.py` -> `source/data/db-monsters.json`의 `inflict`, `tests/mob-inflict-smoke.js`가 대조한다 |

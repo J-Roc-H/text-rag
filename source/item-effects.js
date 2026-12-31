@@ -644,7 +644,7 @@ function applyIncomingItemReduction(damage, context, stats) {
   // rAthena BF_LONG: 공격자 사거리 > 3 (battle.cpp is_infinite_defense/range 판정과 같은 기준)
   if (stats.cardRangedDmgReduce && ctx.kind === 'physical' && ctx.ranged) result *= (1 - stats.cardRangedDmgReduce / 100);
   // 갑옷 속성(bDefEle): 게임이 이미 쓰는 속성표를 방어 쪽에 그대로 적용한다
-  var armor = stats.itemEffects && stats.itemEffects.combat.armorElement;
+  var armor = stats.statusElement || (stats.itemEffects && stats.itemEffects.combat.armorElement); // 얼면 수, 굳으면 지속성
   if (armor && ctx.element != null) result *= elemRate(ctx.elementMatrix, ctx.element, armor, 1); // 갑옷 속성은 항상 1레벨
   return result;
 }
@@ -1004,6 +1004,133 @@ function applyMobStatus(m, key, opt) {
   se[key] = secs;
   log(tag + ' ' + def.name + ' 상태! (' + secs + '초)', 'system');
   return secs;
+}
+// ══ 몬스터가 플레이어에게 거는 상태이상 ══════════════════════════════════
+// 스킬·확률·재사용 대기는 db-monsters.json의 inflict(tools/build_mob_inflict.py가 원작 mob_skill_db에서 만든다).
+// 플레이어 상태는 p.statusEffects[키] = {turns:남은 초, max:건 초}이고, 실제 시간으로 1초씩 준다.
+var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos'];
+var PLAYER_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stone'];   // 공격·스킬·아이템·회피 모두 불가
+function playerBad(DB, k) { return (DB && DB.statusEffects && DB.statusEffects[k]) || { name: k, emoji: '⚠️' }; }
+function playerHeldBy(p) {
+  var se = p.statusEffects || {};
+  return PLAYER_HOLD_KEYS.find(function (k) { return se[k]; }) || null;
+}
+function clearPlayerBad(p) { var se = p.statusEffects; if (se) PLAYER_BAD_KEYS.forEach(function (k) { delete se[k]; }); }
+// 이번 차례에 쓸 상태이상 스킬. 원작처럼 위에서부터 하나씩 굴려 처음 걸린 것을 쓴다.
+// chase=true는 거리가 있을 때(원작: 1초에 한 번만 검사)
+function rollMobInflict(m, chase, random) {
+  if (!m.inflict || !m.inflict.length || !mobCanCast(m)) return null;
+  random = random || Math.random;
+  var now = Date.now(), cd = m._inflictCd || (m._inflictCd = {}), hp = m.currentHp / (m.maxHp || m.hp || 1) * 100;
+  if (chase) { if (now - (m._chaseAt || -1e15) < 1000 && now >= m._chaseAt) return null; m._chaseAt = now; }
+  for (var i = 0; i < m.inflict.length; i++) {
+    var e = m.inflict[i];
+    if (!!e.chase !== !!chase || cd[i] > now) continue;
+    if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
+    if (!(random() * 100 < e.rate)) continue;
+    cd[i] = now + e.delay * 1000;
+    return e;
+  }
+  return null;
+}
+// status_get_sc_def(플레이어 대상): 걸린 초를 돌려준다(0 = 안 걸림).
+// opt: { chance:%(100을 넘으면 저항을 그만큼 뚫는다), secs, srcLv, srcLuk, wait, log, random }
+function applyPlayerStatus(p, s, key, opt, DB) {
+  var se = p.statusEffects || (p.statusEffects = {}), log = opt.log || function () {}, random = opt.random || Math.random;
+  var d = playerBad(DB, key), tag = d.emoji + ' <b>[' + d.name + ']</b> ';
+  if (key !== 'stone' && key !== 'chaos' && key !== 'bleeding' && se[key]) return 0;            // 걸려 있는 동안은 다시 걸리지 않는다
+  if (key === 'freeze' && (se.stone || se.stoneWait || se.stun || se.sleep)) return 0;
+  if (key === 'stone' && (se.freeze || se.stun || se.sleep)) return 0;
+  if ((key === 'freeze' || key === 'stone') && (s.itemEffects && s.itemEffects.combat.armorElement) === '불사속성') return 0;
+  if (isStatusImmune(key, s)) { log(tag + '면역!', 'system'); return 0; }
+  var vit = s.vit || 0, int = s.int || 0, luk = s.luk || 0, str = s.str || 0, srcLv = opt.srcLv || 1, ms = opt.secs * 1000;
+  var scDef = vit * 100, scDef2 = luk * 10 + ((p.baseLv || 1) - srcLv) * 10, tickDef = null, tickDef2 = luk * 10;
+  if (key === 'poison') { tickDef = vit * 75; tickDef2 = luk * 100; }
+  else if (key === 'curse') { if (luk <= 0) return 0; scDef = luk * 100; scDef2 = luk * 10 - srcLv * 10; tickDef = vit * 100; }
+  else if (key === 'blind') scDef = (vit + int) * 50;
+  else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
+  else if (key === 'sleep') scDef = int * 100;
+  else if (key === 'freeze') { scDef = (s.hardMDef || 0) * 100; tickDef2 = -(opt.srcLuk || 0) * 10; }
+  else if (key === 'stone') { scDef = (s.hardMDef || 0) * 100; tickDef = 0; tickDef2 = 0; }
+  scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
+  if (se.siegfried) scDef += Math.round((se.siegfried.eleRes || 0) * 10000);                    // 지크프리트: 레벨당 5% 저항
+  if (tickDef === null) tickDef = scDef;
+  var rate = Math.round(opt.chance * 100);
+  rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
+  rate = Math.trunc(rate * statusResistMul(key, s));                                             // 장비 내성은 확률에만
+  if (rate > 0 && rate % 10) rate += 10 - rate % 10;
+  if (rate < 10000 && (rate <= 0 || random() * 10000 >= rate)) return 0;
+  var secs = Math.round((ms - ms * Math.min(tickDef, 10000) / 10000 - tickDef2) / 1000);
+  if (secs < 1) return 0;
+  if ((key === 'stone' && (se.stone || se.stoneWait)) || (key === 'chaos' && se.chaos)) {        // 원작: 석화·혼란은 다시 걸리면 풀린다
+    delete se[key]; if (key === 'stone') delete se.stoneWait;
+    log(tag + '다시 걸려 오히려 풀렸습니다.', 'system'); return 0;
+  }
+  if (key === 'bleeding' && se.bleeding && se.bleeding.turns >= secs) return 0;
+  if (!PLAYER_BAD_KEYS.some(function (k) { return se[k]; })) p._badAt = Date.now();
+  if (PLAYER_HOLD_KEYS.indexOf(key) !== -1) { PLAYER_HOLD_KEYS.forEach(function (k) { delete se[k]; }); delete se.stoneWait; }
+  if (key === 'stone' && opt.wait) {
+    se.stoneWait = { turns: opt.wait, max: opt.wait, stone: secs };
+    log('🗿 <b>[석화 진행]</b> 몸이 굳어 갑니다! (' + opt.wait + '초 뒤 석화)', 'warning');
+    return opt.wait;
+  }
+  se[key] = { turns: secs, max: secs };
+  log(tag + d.name + ' 상태에 걸렸습니다! (' + secs + '초)', 'warning');
+  return secs;
+}
+function castMobInflict(p, s, m, e, DB, log, random) {
+  random = random || Math.random;
+  var se = p.statusEffects || (p.statusEffects = {});
+  if (e.sp) p.sp = Math.max(0, p.sp - e.sp);
+  if (e.toggle && se[e.se]) { delete se[e.se]; log('✨ ' + playerBad(DB, e.se).name + ' 상태가 풀렸습니다.', 'system'); return 0; }
+  var list = e.oneOf || [e], from = e.oneOf ? Math.floor(random() * list.length) : 0;
+  for (var i = 0; i < list.length; i++) {
+    var x = list[(from + i) % list.length];
+    var got = applyPlayerStatus(p, s, x.se, { chance: e.chance, secs: x.secs, srcLv: m.lv, srcLuk: m.luk, wait: e.wait, log: log, random: random }, DB);
+    if (got) return got;
+  }
+  return 0;
+}
+// 수면·빙결·석화는 피해를 받으면 풀린다
+function wakePlayer(p, DB, log) {
+  var se = p.statusEffects || {};
+  ['sleep', 'freeze', 'stone'].forEach(function (k) {
+    if (se[k]) { delete se[k]; log(playerBad(DB, k).emoji + ' 충격으로 ' + playerBad(DB, k).name + ' 상태가 풀렸습니다.', 'system'); }
+  });
+}
+// 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
+function tickPlayerBad(p, DB, log, inBattle, random) {
+  var se = p.statusEffects || {}, now = Date.now();
+  var keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
+  if (!keys.length || !p._badAt || p._badAt > now) { p._badAt = now; if (!keys.length) return false; }
+  var n = Math.floor((now - p._badAt) / 1000); if (n < 1) return false;
+  p._badAt += n * 1000;
+  var quiet = n > 10, lost = 0;                                                                  // 접속을 끊어 둔 시간은 피해 없이 흘려보낸다
+  random = random || Math.random;
+  for (; n > 0 && keys.length; n--) {
+    keys.forEach(function (k) { var v = se[k]; if (!v.max) v.max = v.turns; });
+    if (!quiet) {
+      if (se.poison && !se.slowPoison) {                                                         // 초당 2 + 최대 HP 1.5%, HP 25%에서 멈춤
+        var d = 2 + Math.floor(p.maxHp * 3 / 200);
+        if (p.hp > Math.max(Math.floor(p.maxHp / 4), d)) { p.hp -= d; lost += d; }
+      }
+      if (se.stone && (se.stone.max - se.stone.turns + 1) % 5 === 0 && p.hp > p.maxHp / 4) p.hp -= Math.max(1, Math.floor(p.maxHp / 100));
+      if (se.bleeding && (se.bleeding.max - se.bleeding.turns + 1) % 10 === 0) {                 // 10초마다 200~799
+        var b = 200 + Math.floor(random() * 600);
+        p.hp -= b; log('🩸 출혈 피해 ' + b + '.', 'dmg-recv');
+        if (p.hp <= 0) { if (inBattle) { p.hp = 0; return true; } p.hp = 1; }
+      }
+    }
+    keys.forEach(function (k) {
+      if (--se[k].turns > 0) return;
+      if (k === 'stoneWait') { se.stone = { turns: se[k].stone, max: se[k].stone }; log('🗿 <b>[석화]</b> 몸이 돌로 굳었습니다!', 'warning'); }
+      else log(playerBad(DB, k).emoji + ' <b>[' + playerBad(DB, k).name + ']</b> 상태가 풀렸습니다.', 'system');
+      delete se[k];
+    });
+    keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
+  }
+  if (lost) log('☠️ 독 피해 ' + lost + '.', 'dmg-recv');
+  return false;
 }
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다(플레이어 쪽 procPlayerStatusTick과 같은 시계).
 function tickMobStatus(m, log, random) {
