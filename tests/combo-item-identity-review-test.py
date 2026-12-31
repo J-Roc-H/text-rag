@@ -147,25 +147,24 @@ def main():
 
     # ══════════════════════════════════════════════
     # K -- runtime-ready(=status verified) 계산 정확: 모든 verified 콤보는
-    # unsupportedEffects/conditionalRaw가 비어 있고 ammo 아이템을 포함하지 않는다.
+    # effects로 적용하는 콤보는 unsupportedEffects/conditionalRaw가 비어 있다(fields로 적용하는 콤보는 해석 기록이 남는다).
     # ══════════════════════════════════════════════
     verified_combos = [c for c in real_combos['combos'] if c['status'] == 'verified']
     check('K: runtime-ready(verified) 콤보가 실제로 존재', len(verified_combos) > 0)
     for c in verified_combos:
+        if c.get('fields'):
+            continue
         check(f"K: {c['id']} unsupportedEffects 비어있음", c['unsupportedEffects'] == [])
         check(f"K: {c['id']} conditionalRaw 비어있음", c.get('conditionalRaw', []) == [])
-        check(f"K: {c['id']} ammo 아이템 없음", not any(r['isAmmo'] for r in c['requiredItems']))
 
     # ══════════════════════════════════════════════
-    # L -- ammo는 identity가 resolved여도 combo가 verified(runtime-ready)가 되지
-    # 않는다 -- 실제 5개 ammo 아이템은 전부 identity verified지만, 그 아이템을
-    # 포함한 콤보 중 실제로 'verified' 상태인 것은 0건이다(합성 fixture는
-    # combo-item-identity-test.py 시나리오 I가 이미 검증).
+    # L -- 사용 중인 화살을 재료로 세므로(getActiveLoadout, 2026-12-31) 활과 화살이 모두
+    # 게임에 있는 세트는 작동한다.
     # ══════════════════════════════════════════════
     ammo_verified_aegis = {a for a, it in by_aegis.items() if it['rathenaType'] == 'Ammo' and it['status'] == 'verified'}
     check('L: ammo 5개 전부 identity verified', len(ammo_verified_aegis) == 5)
     ammo_combo_statuses = {c['status'] for c in real_combos['combos'] if any(r['aegisName'] in ammo_verified_aegis for r in c['requiredItems'])}
-    check('L: ammo 포함 콤보 중 verified(runtime-ready)는 0건', 'verified' not in ammo_combo_statuses)
+    check('L: 재료가 모두 있는 화살 세트는 verified', ammo_combo_statuses == {'verified', 'source-needed'})
 
     # 최종 -- review manifest 자체에 대해 audit_review_manifest를 실제 파일로 실행해 FAIL 0건.
     real_review = json.load(open(os.path.join(ROOT, 'source/data/combo-item-identity-reviewed.json'), encoding='utf-8'))

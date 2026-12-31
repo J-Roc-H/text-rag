@@ -58,6 +58,7 @@ GEAR_SKILL = {'MO_TRIPLEATTACK': '육합권', 'MO_CHAINCOMBO': '연환전신장'
               'PR_ASPERSIO': '아스페르시오', 'BS_GREED': '탐욕', 'BS_WEAPONPERFECT': '웨폰 퍼펙션', 'PR_STRECOVERY': '리커버리',
               'NV_FIRSTAID': '응급치료', 'HW_MAGICPOWER': '마법력 증폭', 'RG_BACKSTAP': '백 스탭', 'AM_ACIDTERROR': '애시드 테러',
               'AM_DEMONSTRATION': '데몬스트레이션', 'MO_EXPLOSIONSPIRITS': '폭기', 'AS_SPLASHER': '베넘 스플래셔',
+              'PR_MAGNUS': '마그누스 엑소르시스무스', 'MO_EXTREMITYFIST': '아수라 패황권',
               'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립'}
 # 장비 Script는 같은 이름을 대소문자 다르게 적은 곳이 있다(원작은 구분하지 않는다)
 GEAR_ITEMS = {'1765': '오리데오콘 화살', '1753': '강철의 화살', '608': '이그드라실의 씨앗', '622': '무지개 당근', '530': '캔디 스트라이퍼',
@@ -72,11 +73,13 @@ GEAR_SPELL = {'NPC_CRITICALWOUND': '치명적인 상처', 'LK_JOINTBEAT': '조�
               'NPC_ANTIMAGIC': '안티 매직', 'NPC_HELLJUDGEMENT': '헬 저지먼트', 'NPC_WIDECURSE': '와이드 커스',
               'NPC_DRAGONFEAR': '드래곤 피어'}
 GEAR_SPELL_NO = {'NPC_CRITICALWOUND': '치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)', 'NPC_PULSESTRIKE': '넉백'}   # 피해는 들어가지만 뺀 부분
+HEAL_SKILL = {'AL_HEAL': '힐', 'PR_SANCTUARY': '생츄어리', 'AM_POTIONPITCHER': '포션 피쳐'}
 GEAR_MOB = {'2047': '나가', '1188': '본건'}   # 원작 몬스터 번호 -> 게임 몬스터 이름
 JOB_NOW = {'Job_Swordman': ['검사', '소드맨'], 'Job_Merchant': ['상인'], 'Job_Thief': ['도둑'], 'Job_Mage': ['마법사'], 'Job_Archer': ['궁수'],
            'Job_Acolyte': ['복사'], 'Job_Whitesmith': ['화이트스미스'], 'Job_Creator': ['크리에이터'], 'Job_Lord_Knight': ['로드나이트']}
 NO_JOB = {'Job_Taekwon', 'Job_Ninja', 'Job_Gunslinger', 'Job_Soul_Linker'}   # 게임에 없는 직업
-SKILL_KO = {'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
+# PA_SACRIFICE는 게임의 「희생」(사망 1회 방지)과 이름만 같은 다른 스킬이라 잇지 않는다
+SKILL_KO = {'PA_SACRIFICE': '세크리파이스', 'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
             'WZ_FIREPILLAR': '파이어 필라', 'AL_HOLYLIGHT': '홀리 라이트', 'NPC_EARTHQUAKE': '어스퀘이크', 'LK_BERSERK': '버서크',
             'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오',
             'NPC_CRITICALWOUND': '치명적인 상처', 'NPC_ANTIMAGIC': '안티 매직', 'NPC_MAGICMIRROR': '매직 미러', 'NPC_STONESKIN': '스톤 스킨',
@@ -97,12 +100,13 @@ ITEMS = {'909': '젤로피', '7126': '라지 젤로피', '603': '오래된파란
 ITEM_KO = {'12027': '낄낄 웃는 상자', '12028': '벼락의 상자', '12029': '우울한 상자', '12030': '원한의 상자', '12031': '졸린 상자',
            '12032': '폭우의 상자', '12033': '햇빛의 상자', '12034': '헐떡이는 상자', '12043': '봄버 스테이크', '12048': '허브꿀차',
            '12053': '조개탕', '12058': '촉수 치즈 그라탕', '12063': '후르츠 믹스', '12068': '맛탕', '528': '괴물의 먹이', '530': '막대사탕', '12130': '쿠키 주머니',
-           '544': '회', '551': '초밥'}
+           '544': '회', '551': '초밥', '12192': '호박 파이'}
 # 카드에만 연 규칙(convert(card=True))이 쓰는 표
 CARD_ITEMS = {'12027': '낄낄 웃는 상자', '12028': '벼락의 상자', '12029': '우울한 상자', '12030': '원한의 상자', '12031': '졸린 상자', '12032': '폭우의 상자',
               '12033': '햇빛의 상자', '12034': '헐떡이는 상자', '12043': '봄버 스테이크', '12048': '허브 꿀차', '12053': '조개탕', '12058': '촉수 치즈 그라탕',
               '12063': '후르츠 믹스', '12068': '맛탕', '544': '회', '551': '초밥', '12130': '과자주머니'}
 CARD_MOB = {'1026': '무낙', '1073': '게', '1074': '조개', '1266': '에스터', '1899': '소드 가디언', '1900': '보우 가디언',
+            '1196': '스켈 프리즈너', '1197': '좀비 프리즈너',
             '1285': None, '1286': None, '1287': None}   # None = 게임에 없는 몬스터(같은 이름의 짝을 확인하지 못함)
 # 원작 item_group_db의 구성품(회복량 묶음은 구성품마다 풀어 적는다)
 HEAL_GROUP = {'IG_Herb': ['507', '508', '509'], 'IG_Meat': ['517', '528'], 'IG_Fish': ['544', '551'], 'IG_Juice': ['531', '532', '534'], 'IG_Candy': ['529', '530']}
@@ -236,12 +240,13 @@ def _expr(x):
     x = re.sub(r'getrefine\(\)|getequiprefinerycnt\(EQI_(?:GARMENT|SHOES|ARMOR)\)', 'refine', x)
     x = re.sub(r'readparam\(b(\w+)\)', lambda m: m[1].lower(), x)
     x = re.sub(r'\bBaseLevel\b', 'lv', x); x = re.sub(r'\bJobLevel\b', 'jobLv', x)
-    names = {'refine', 'weaponRefine', 'lv', 'jobLv', 'str', 'agi', 'vit', 'int', 'dex', 'luk'}
+    names = {'refine', 'weaponRefine', 'shieldRefine', 'garmentRefine', 'headRefine', 'lv', 'jobLv', 'str', 'agi', 'vit', 'int', 'dex', 'luk'}
     def go(n):
         if isinstance(n, ast.Constant) and isinstance(n.value, int): return n.value
         if isinstance(n, ast.Name) and n.id in names: return n.id
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return ['-', 0, go(n.operand)]
         if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return [_OPS[type(n.op)], go(n.left), go(n.right)]
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'min' and len(n.args) == 2: return ['min', go(n.args[0]), go(n.args[1])]
         if isinstance(n, ast.Compare) and len(n.ops) == 1 and type(n.ops[0]) in _OPS: return ['>', go(n.left), go(n.comparators[0])]
         raise ValueError
     try: return go(ast.parse(x, mode='eval').body)
@@ -253,8 +258,8 @@ def _cond(c):
     ops = {'<': ('refineMax', -1), '<=': ('refineMax', 0), '>': ('refineMin', 1), '>=': ('refineMin', 0)}
     m = re.fullmatch(r'getrefine\(\)\s*(<=|>=|<|>)\s*(\d+)', c)
     if m: return {ops[m[1]][0]: int(m[2]) + ops[m[1]][1]}
-    m = re.fullmatch(r'readparam\(b(\w+)\)\s*>=\s*(\d+)', c)
-    if m: return {'baseMin': {m[1].lower(): int(m[2])}}
+    m = re.fullmatch(r'readparam\(b(\w+)\)\s*(>=?)\s*(\d+)', c)
+    if m: return {'baseMin': {m[1].lower(): int(m[3]) + (m[2] == '>')}}
     parts = [x.strip() for x in c.split('||')]
     if all(re.fullmatch(r'BaseClass\s*==\s*Job_\w+', x) for x in parts):
         return {'jobLine': [JOB[re.search(r'Job_\w+', x)[0]] for x in parts]}
@@ -344,6 +349,10 @@ def _gear(f, kind, b, a, no):
         f.setdefault('hitSpell' if b == 'bAutoSpell' else 'hurtSpell', []).append(e)
         if a[0] in GEAR_SPELL_NO: no(GEAR_SPELL_NO[a[0]])
     elif b == 'bPerfectHitRate': f['perfectHitPct'] = n
+    elif b == 'bPerfectHitAddRate': f['perfectHitPct'] = f.get('perfectHitPct', 0) + n   # 원작은 bPerfectHitRate 위에 더한다
+    elif b == 'bSubEle' and len(a) == 2 and n is None: return calc('elemReduce.' + ELE[strip(a[0])], a[1])
+    elif b in ('bSkillHeal', 'bSkillHeal2') and a[0] in HEAL_SKILL: _add(f, 'skillHeal' if b == 'bSkillHeal' else 'skillHealRecv', HEAL_SKILL[a[0]], n)
+    elif b == 'bCastrate' and len(a) == 2 and a[0] == 'AL_HOLYLIGHT': no('홀리 라이트 캐스팅 시간 감소')
     elif b == 'bAddDefMonster' and a[0] == '2048': no('게임에 없는 몬스터에게 받는 피해 증가')
     elif b == 'bAddMonsterIdDropItem': f.setdefault('killDrop', []).append({'item': GEAR_ITEMS[a[0]], 'rate': n / 100, 'mob': GEAR_MOB[a[1]]})
     elif kind == 'bonus' and b in SIMPLE and n is None and not re.fullmatch(
@@ -373,7 +382,6 @@ def _gear(f, kind, b, a, no):
     elif b in ('bHPRegenRate', 'bSPRegenRate') and int(a[0]) * 10000 % int(a[1]) == 0:
         f['hpTick' if b[1] == 'H' else 'spTick'] = int(a[0]) * 10000 // int(a[1])
     elif b == 'bHealPower2' and n is not None: f['healRecvPct'] = n
-    elif b == 'bSkillHeal' and a[0] == 'AL_HEAL': _add(f, 'skillHeal', '힐', n)
     elif b == 'bAddItemHealRate': 
         if len(a) == 1: _add(f, 'itemHeal', '*', n)
         elif a[0] in GEAR_ITEMS: _add(f, 'itemHeal', GEAR_ITEMS[a[0]], n)
@@ -678,7 +686,7 @@ def _grp(d, fmt):
 def _rn(names): return '·'.join(n if n.endswith('형') else n + '형' for n in names.split('·'))
 
 
-VAR_KO = {'refine': '제련도', 'weaponRefine': '무기 제련도', 'lv': '레벨', 'jobLv': 'Job 레벨'}
+VAR_KO = {'shieldRefine': '방패 제련도', 'garmentRefine': '걸칠것 제련도', 'headRefine': '투구 제련도', 'refine': '제련도', 'weaponRefine': '무기 제련도', 'lv': '레벨', 'jobLv': 'Job 레벨'}
 
 
 def _say(e, top=True):

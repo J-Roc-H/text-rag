@@ -33,8 +33,8 @@ function comboLedger(s, id) {
   assert.deepStrictEqual(LB.effects, [{ type: 'event', key: 'autoSpell', subKey: null, value: { skill: '라이트닝 볼트', lv: 5, rate: 0.02 }, reason: LB.effects[0].reason }]);
   assert.deepStrictEqual(FD.effects[0].value, { skill: '프로스트 다이버', lv: 3, rate: 0.25 });
   const m = combosData.meta.statusCounts;
-  assert.deepStrictEqual([m.verified, m.unsupported, m['source-needed'], m['runtime-blocked']], [43, 50, 57, 6]);
-  ['rathena-pre-0065-01', 'rathena-pre-0085-01', 'rathena-pre-0091-01', 'rathena-pre-0020-01'].forEach(id => {
+  assert.deepStrictEqual([m.verified, m.unsupported, m['source-needed'], m['runtime-blocked']], [93, 2, 53, 8]); // 세트 60개 원작 대조(2026-12-31)
+  ['rathena-pre-0065-01', 'rathena-pre-0020-01'].forEach(id => {
     assert.notStrictEqual(byId[id].status, 'verified', id + ' 승격 금지');
   });
   const autos = combosData.combos.filter(c => c.effects.some(e => e.type === 'event' && e.key === 'autoSpell'));
@@ -48,7 +48,7 @@ function comboLedger(s, id) {
 {
   const s = runCalcStats(DB([LB, FD]), { player: makePlayer({ 무기: WEAPON(LB_CARDS) }) });
   assert.strictEqual(onHit(s).length, 1);
-  assert.deepStrictEqual(onHit(s)[0], { source: LB.id, sourceId: LB.id, sourceType: 'combo', kind: 'autoSpell', skill: '라이트닝 볼트', lv: 5, rate: 0.02 });
+  assert.deepStrictEqual(onHit(s)[0], { source: '아울 듀크 카드·아울 바론 카드 세트', sourceId: LB.id, sourceType: 'combo', kind: 'autoSpell', skill: '라이트닝 볼트', lv: 5, rate: 0.02 });
   assert.strictEqual(comboLedger(s, LB.id).length, 1);
   assert.strictEqual(comboLedger(s, FD.id).length, 0);
   console.log('OK - queue/ledger: 정확히 1건');

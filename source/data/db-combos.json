@@ -8,10 +8,10 @@
   "totalSourceEntries": 105,
   "totalVariants": 156,
   "statusCounts": {
-   "verified": 43,
-   "source-needed": 57,
-   "unsupported": 50,
-   "runtime-blocked": 6
+   "verified": 93,
+   "source-needed": 53,
+   "runtime-blocked": 8,
+   "unsupported": 2
   },
   "identityMapUsed": true,
   "identityVerifiedItemCount": 227,
@@ -198,10 +198,8 @@
      "reason": "\"bonus3 bAutoSpellWhenHit,sk,y,n;\" — 실코드 재확인(events.onDamaged는 항상 빈 배열, 집계 코드 자체가 없음, ITEM_EFFECT_P0_CLOSEOUT.md 재확인) 결과 trigger-model-missing으로 확정(P2-A.4 §13). bAutoSpell과 별개로, 이쪽은 스킬 식별 문제 이전에 트리거 자체가 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": {
     "collisionTextragKeys": [
      "롱혼"
@@ -211,6 +209,15 @@
     "memberIds": [
      "rathena-pre-0002-01",
      "rathena-pre-0002-02"
+    ]
+   },
+   "fields": {
+    "hurtSpell": [
+     {
+      "skill": "아숨프티오",
+      "lv": 2,
+      "rate": 0.005
+     }
     ]
    }
   },
@@ -252,9 +259,9 @@
      "reason": "\"bonus3 bAutoSpellWhenHit,sk,y,n;\" — 실코드 재확인(events.onDamaged는 항상 빈 배열, 집계 코드 자체가 없음, ITEM_EFFECT_P0_CLOSEOUT.md 재확인) 결과 trigger-model-missing으로 확정(P2-A.4 §13). bAutoSpell과 별개로, 이쪽은 스킬 식별 문제 이전에 트리거 자체가 없음."
     }
    ],
-   "status": "unsupported",
+   "status": "runtime-blocked",
    "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
+    "identity collision: rathena-pre-0002-01와 requiredItems·rawScript가 완전히 동일(원작에서는 같은 장비 슬롯의 exclusive alias -- IDENTITY_COLLISION_JUDGMENTS 참조). 원작에 없는 이중 적용을 막기 위해 canonical만 verified로 두고 이 variant는 runtime-blocked."
    ],
    "identityCollision": {
     "collisionTextragKeys": [
@@ -265,6 +272,15 @@
     "memberIds": [
      "rathena-pre-0002-01",
      "rathena-pre-0002-02"
+    ]
+   },
+   "fields": {
+    "hurtSpell": [
+     {
+      "skill": "아숨프티오",
+      "lv": 2,
+      "rate": 0.005
+     }
     ]
    }
   },
@@ -314,11 +330,13 @@
      "reason": "\"bonus2 bAddClass,c,x;\" — scope 불일치로 SAFE 취소(P2-A.4-정정): rAthena battle_calc_cardfix는 평타+물리 스킬(+마법 스킬 별도)에 광범위하게 적용되는데 TextRAG cardAtkPct/cardBossAtk는 평타 블록에만 연결돼 있음(engine-extension-required). Class_All/Class_Boss 포함 모든 enum 값에 적용."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 4,
+    "bonusDef": 2
+   }
   },
   {
    "id": "rathena-pre-0003-02",
@@ -366,11 +384,13 @@
      "reason": "\"bonus2 bAddClass,c,x;\" — scope 불일치로 SAFE 취소(P2-A.4-정정): rAthena battle_calc_cardfix는 평타+물리 스킬(+마법 스킬 별도)에 광범위하게 적용되는데 TextRAG cardAtkPct/cardBossAtk는 평타 블록에만 연결돼 있음(engine-extension-required). Class_All/Class_Boss 포함 모든 enum 값에 적용."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 4,
+    "bonusDef": 2
+   }
   },
   {
    "id": "rathena-pre-0003-03",
@@ -418,11 +438,13 @@
      "reason": "\"bonus2 bAddClass,c,x;\" — scope 불일치로 SAFE 취소(P2-A.4-정정): rAthena battle_calc_cardfix는 평타+물리 스킬(+마법 스킬 별도)에 광범위하게 적용되는데 TextRAG cardAtkPct/cardBossAtk는 평타 블록에만 연결돼 있음(engine-extension-required). Class_All/Class_Boss 포함 모든 enum 값에 적용."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 4,
+    "bonusDef": 2
+   }
   },
   {
    "id": "rathena-pre-0004-01",
@@ -1117,11 +1139,19 @@
      "reason": "\"bonus bMatk,n; Magical attack power + n\" — P0 matk는 파생값이라 직접 가산 지점 불명확(bonusMAtk와 동일 의미인지 미확정)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "calc": {
+     "matk": [
+      "*",
+      10,
+      "weaponRefine"
+     ]
+    },
+    "castReduction": 0.1
+   }
   },
   {
    "id": "rathena-pre-0010-02",
@@ -1217,7 +1247,10 @@
    "statusReasons": [
     "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
    ],
-   "identityCollision": null
+   "identityCollision": null,
+   "notWorking": [
+    "이동 속도 증가"
+   ]
   },
   {
    "id": "rathena-pre-0012-01",
@@ -1270,21 +1303,42 @@
      "reason": "복합 인자 또는 함수형 표현(rawScript만 보존): bonus2 bSubEle,Ele_Neutral,min(30, getequiprefinerycnt(EQI_G"
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": {
     "collisionTextragKeys": [
      "서바이버로드"
     ],
-    "role": "ambiguous-no-canonical",
-    "canonicalId": null,
+    "role": "canonical",
+    "canonicalId": "rathena-pre-0012-01",
     "memberIds": [
      "rathena-pre-0012-01",
      "rathena-pre-0014-01"
     ],
-    "futurePromotionBlock": true
+    "futurePromotionBlock": false
+   },
+   "fields": {
+    "maxHp": 300,
+    "calc": {
+     "matkPct": [
+      "min",
+      5,
+      [
+       "-",
+       "weaponRefine",
+       5
+      ]
+     ],
+     "elemReduce.무속성": [
+      "min",
+      30,
+      [
+       "*",
+       "garmentRefine",
+       3
+      ]
+     ]
+    }
    }
   },
   {
@@ -1459,16 +1513,16 @@
      "reason": "\"bonus bMatkRate,min(...)/getequiprefinerycnt(...)\" (동적 표현식) — 값을 평가하지 않으므로 unsupported 유지. 리터럴 1-인자 `bonus bMatkRate,n` 형태는 VERIFIED_SIMPLE_BONUS(matkPct) 참조(P2-A.5)."
     }
    ],
-   "status": "unsupported",
+   "status": "runtime-blocked",
    "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
+    "게임의 재료는 rathena-pre-0012-01 쪽 아이템이다(IDENTITY_COLLISION_JUDGMENTS actual). 이 variant의 재료는 게임에 없다."
    ],
    "identityCollision": {
     "collisionTextragKeys": [
      "서바이버로드"
     ],
-    "role": "ambiguous-no-canonical",
-    "canonicalId": null,
+    "role": "other-alias",
+    "canonicalId": "rathena-pre-0012-01",
     "memberIds": [
      "rathena-pre-0012-01",
      "rathena-pre-0014-01"
@@ -1731,11 +1785,12 @@
      "reason": "\"bonus bLongAtkRate,n; Increases damage of long ranged attacks by n%\" — 실코드 재확인(calcStats: `isRangedWeapon = ['활','악기','채찍'].includes(p.weaponType)` 구조 데이터는 존재하나, 이 값을 조건으로 ATK%를 가산하는 기존 소비처가 없음) — engine-extension-required이나 필요 데이터가 이미 있어 저복잡도(P2-A.4 §18, engine-extension-backlog 참조)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "rangedAtkPct": 25
+   }
   },
   {
    "id": "rathena-pre-0019-01",
@@ -1780,11 +1835,19 @@
      "reason": "\"bonus2/3 bAddEff,eff,n; n/100% chance...\" — 실코드 재확인(_triggerOnHitEvent case inflict: stun/confusion/random_debuff 3종 고정 필드만 존재, turns도 하드코딩) 결과 Eff_Stun/Eff_Confusion 리터럴 2-인자 형태는 이론상 안전할 수 있으나 콤보 데이터에 실제 사례가 0건이고, 실제 관측된 Eff_Stone/Eff_Curse/Eff_Blind 등은 그 3종에 없어 engine-extension-required(P2-A.4 §14). 3-인자 ATF 공격타입 필터 형태는 그 개념 자체가 P0에 없어 항상 미지원."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "rangedAtkPct": 25,
+    "hitStatus": [
+     {
+      "se": "stoneCurse",
+      "chance": 0.1,
+      "turns": 20
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0020-01",
@@ -1875,11 +1938,12 @@
      "reason": "\"bonus bLongAtkRate,n; Increases damage of long ranged attacks by n%\" — 실코드 재확인(calcStats: `isRangedWeapon = ['활','악기','채찍'].includes(p.weaponType)` 구조 데이터는 존재하나, 이 값을 조건으로 ATK%를 가산하는 기존 소비처가 없음) — engine-extension-required이나 필요 데이터가 이미 있어 저복잡도(P2-A.4 §18, engine-extension-backlog 참조)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "rangedAtkPct": 50
+   }
   },
   {
    "id": "rathena-pre-0022-01",
@@ -1924,11 +1988,19 @@
      "reason": "\"bonus2/3 bAddEff,eff,n; n/100% chance...\" — 실코드 재확인(_triggerOnHitEvent case inflict: stun/confusion/random_debuff 3종 고정 필드만 존재, turns도 하드코딩) 결과 Eff_Stun/Eff_Confusion 리터럴 2-인자 형태는 이론상 안전할 수 있으나 콤보 데이터에 실제 사례가 0건이고, 실제 관측된 Eff_Stone/Eff_Curse/Eff_Blind 등은 그 3종에 없어 engine-extension-required(P2-A.4 §14). 3-인자 ATF 공격타입 필터 형태는 그 개념 자체가 P0에 없어 항상 미지원."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "hitStatus": [
+     {
+      "se": "curse",
+      "chance": 0.02,
+      "turns": 30
+     }
+    ],
+    "bonusAtk": 25
+   }
   },
   {
    "id": "rathena-pre-0023-01",
@@ -2263,11 +2335,24 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "조건부(if/else) 구간이 있어 canonical 변환에서 제외됨(rawScript/conditionalRaw 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 2,
+    "mdef": 5,
+    "cond": [
+     {
+      "if": {
+       "jobLine": [
+        "검사"
+       ]
+      },
+      "bonusDef": 6
+     }
+    ],
+    "bonusDef": 5
+   }
   },
   {
    "id": "rathena-pre-0026-01",
@@ -2321,11 +2406,31 @@
      "reason": "복합 인자 또는 함수형 표현(rawScript만 보존): bonus bMdef,5+getequiprefinerycnt(EQI_HAND_L)+getequiprefine"
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "calc": {
+     "def": [
+      "-",
+      [
+       "-",
+       2,
+       "shieldRefine"
+      ],
+      "headRefine"
+     ],
+     "mdef": [
+      "+",
+      [
+       "+",
+       5,
+       "shieldRefine"
+      ],
+      "headRefine"
+     ]
+    }
+   }
   },
   {
    "id": "rathena-pre-0026-02",
@@ -2379,11 +2484,31 @@
      "reason": "복합 인자 또는 함수형 표현(rawScript만 보존): bonus bMdef,5+getequiprefinerycnt(EQI_HAND_L)+getequiprefine"
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "calc": {
+     "def": [
+      "-",
+      [
+       "-",
+       2,
+       "shieldRefine"
+      ],
+      "headRefine"
+     ],
+     "mdef": [
+      "+",
+      [
+       "+",
+       5,
+       "shieldRefine"
+      ],
+      "headRefine"
+     ]
+    }
+   }
   },
   {
    "id": "rathena-pre-0027-01",
@@ -2465,11 +2590,20 @@
      "reason": "\"bonus3 bAutoSpellWhenHit,sk,y,n;\" — 실코드 재확인(events.onDamaged는 항상 빈 배열, 집계 코드 자체가 없음, ITEM_EFFECT_P0_CLOSEOUT.md 재확인) 결과 trigger-model-missing으로 확정(P2-A.4 §13). bAutoSpell과 별개로, 이쪽은 스킬 식별 문제 이전에 트리거 자체가 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "maxHp": 900,
+    "maxSp": 100,
+    "hurtSpell": [
+     {
+      "skill": "아숨프티오",
+      "lv": 1,
+      "rate": 0.03
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0028-01",
@@ -2558,11 +2692,13 @@
      "reason": "\"bonus bShortWeaponDamageReturn,n;\" — 반사 메커닉, P0 vocabulary 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "aspdRatePct": 10,
+    "meleeReflectPct": 5
+   }
   },
   {
    "id": "rathena-pre-0030-01",
@@ -2607,11 +2743,27 @@
      "reason": "\"autobonus <script>,rate,ms,flag,<icon-script>;\" — 공격 시 확률적 자기 버프 스크립트 실행 메커닉 자체가 P0에 없음(중첩 스크립트 내부는 파싱하지 않음, §16/§20)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "hitStatus": [
+     {
+      "se": "blind",
+      "chance": 0.05,
+      "turns": 30
+     }
+    ],
+    "autoBuff": [
+     {
+      "rate": 0.2,
+      "turns": 10,
+      "give": {
+       "flee": 20
+      }
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0031-01",
@@ -2655,7 +2807,10 @@
    "statusReasons": [
     "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
    ],
-   "identityCollision": null
+   "identityCollision": null,
+   "notWorking": [
+    "처치 시 호박 파이 획득"
+   ]
   },
   {
    "id": "rathena-pre-0032-01",
@@ -3463,11 +3618,21 @@
    ],
    "effects": [],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "조건부(if/else) 구간이 있어 canonical 변환에서 제외됨(rawScript/conditionalRaw 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "cond": [
+     {
+      "if": {
+       "baseMin": {
+        "dex": 70
+       }
+      },
+      "spCostRatePct": -10
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0039-02",
@@ -3503,11 +3668,21 @@
    ],
    "effects": [],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "조건부(if/else) 구간이 있어 canonical 변환에서 제외됨(rawScript/conditionalRaw 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "cond": [
+     {
+      "if": {
+       "baseMin": {
+        "dex": 70
+       }
+      },
+      "spCostRatePct": -10
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0040-01",
@@ -3953,11 +4128,21 @@
      "reason": "\"skill \"SKILL_ID\",lv;\" — bonus 계열이 아닌 별도 스크립트 명령(직접 스킬 부여). P0 grantSkill과 트리거는 유사하나 rAthena 스킬 ID(예: WZ_FROSTNOVA)가 TextRAG DB.skills 키와 대응하지 않음 — bAutoSpell과 동일한 identity-mapping-gap."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 10
+    },
+    "maxHpPct": 20,
+    "immune": [
+     "freeze"
+    ],
+    "grantSkill": {
+     "프로스트 노바": 10
+    }
+   }
   },
   {
    "id": "rathena-pre-0044-01",
@@ -4152,11 +4337,31 @@
      "reason": "\"autobonus2 <script>,rate,ms,flag,<icon-script>;\" — 위와 동일 사유(피격 시 버전)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "vit": 3,
+    "maxHpPct": 12,
+    "healRecvPct": 10,
+    "itemHeal": {
+     "*": 10
+    },
+    "autoBuff": [
+     {
+      "rate": 0.005,
+      "turns": 10,
+      "give": {
+       "hpTick": 6000
+      },
+      "hurt": true
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0046-01",
@@ -4257,11 +4462,30 @@
      "reason": "복합 인자 또는 함수형 표현(rawScript만 보존): bonus bUnbreakableArmor"
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "str": 3,
+    "maxHpPct": 12,
+    "skillDmg": {
+     "매머나이트": 20
+    },
+    "skillHeal": {
+     "포션 피쳐": 10
+    },
+    "skillHealRecv": {
+     "포션 피쳐": 10,
+     "힐": 10
+    }
+   },
+   "notWorking": [
+    "갑옷 파괴 방지"
+   ]
   },
   {
    "id": "rathena-pre-0047-01",
@@ -4354,11 +4578,28 @@
      "reason": "\"autobonus <script>,rate,ms,flag,<icon-script>;\" — 공격 시 확률적 자기 버프 스크립트 실행 메커닉 자체가 P0에 없음(중첩 스크립트 내부는 파싱하지 않음, §16/§20)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "agi": 3,
+    "maxHpPct": 12,
+    "crit": 5,
+    "aspdRatePct": 5,
+    "autoBuff": [
+     {
+      "rate": 0.01,
+      "turns": 10,
+      "give": {
+       "hpTick": 3000
+      }
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0048-01",
@@ -4444,11 +4685,30 @@
      "reason": "\"autobonus2 <script>,rate,ms,flag,<icon-script>;\" — 위와 동일 사유(피격 시 버전)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "int": 3,
+    "maxHpPct": 12,
+    "statusResist": {
+     "stun": 20.0
+    },
+    "autoBuff": [
+     {
+      "rate": 0.03,
+      "turns": 10,
+      "give": {
+       "armorElement": "염속성"
+      },
+      "hurt": true
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0049-01",
@@ -4539,11 +4799,31 @@
      "reason": "\"autobonus2 <script>,rate,ms,flag,<icon-script>;\" — 위와 동일 사유(피격 시 버전)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "int": 3,
+    "maxHpPct": 12,
+    "healPower": 6,
+    "autoBuff": [
+     {
+      "rate": 0.03,
+      "turns": 10,
+      "give": {
+       "armorElement": "염속성"
+      },
+      "hurt": true
+     }
+    ]
+   },
+   "notWorking": [
+    "홀리 라이트 캐스팅 시간 감소"
+   ]
   },
   {
    "id": "rathena-pre-0050-01",
@@ -4629,11 +4909,19 @@
      "reason": "\"bonus bDelayRate,n; Attack delay + n%\" — P0에 공격 딜레이 %가산 vocabulary 없음(aspd와 별개 필드)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "dex": 3,
+    "maxHpPct": 12,
+    "rangedDmgReduce": 10,
+    "delayReduction": 0.25
+   }
   },
   {
    "id": "rathena-pre-0050-02",
@@ -4719,11 +5007,19 @@
      "reason": "\"bonus bDelayRate,n; Attack delay + n%\" — P0에 공격 딜레이 %가산 vocabulary 없음(aspd와 별개 필드)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "raceDmgReduce": {
+     "인간형": 300,
+     "모든 종족": -300
+    },
+    "dex": 3,
+    "maxHpPct": 12,
+    "rangedDmgReduce": 10,
+    "delayReduction": 0.25
+   }
   },
   {
    "id": "rathena-pre-0051-01",
@@ -4919,11 +5215,21 @@
      "reason": "\"bonus2 bSkillHeal2,sk,n;\" — P0 healBoost 자체가 의미 미확정 상태(원작검증필요)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 5,
+    "immune": [
+     "freeze"
+    ],
+    "skillHealRecv": {
+     "포션 피쳐": 3,
+     "힐": 3,
+     "생츄어리": 3
+    }
+   }
   },
   {
    "id": "rathena-pre-0054-01",
@@ -5029,11 +5335,16 @@
      "reason": "\"bonus2 bAddDefMonster,mid,x;\" — 몬스터 ID 단위 조건, P0 vocabulary 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "mobDmgReduce": {
+     "스켈 프리즈너": 20,
+     "좀비 프리즈너": 20
+    },
+    "bonusAtk": 50
+   }
   },
   {
    "id": "rathena-pre-0056-01",
@@ -5525,11 +5836,18 @@
      "reason": "\"bonus bNoCastCancel;\" — 인자 없는 플래그형 보너스, P0 vocabulary 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "int": 5,
+    "mdef": 11,
+    "maxSpPct": 20,
+    "castReduction": -0.25
+   },
+   "notWorking": [
+    "캐스팅 중단 없음"
+   ]
   },
   {
    "id": "rathena-pre-0061-01",
@@ -5672,11 +5990,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-02",
@@ -5729,11 +6052,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-03",
@@ -5786,11 +6114,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-04",
@@ -5843,11 +6176,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-05",
@@ -5900,11 +6238,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-06",
@@ -5957,11 +6300,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-07",
@@ -7255,11 +7603,18 @@
      "reason": "\"bonus2 bAddEffWhenHit,eff,n;\" — bAutoSpellWhenHit과 동일 사유(events.onDamaged 집계 코드 없음) — trigger-model-missing(P2-A.4 §15)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "hurtStatus": [
+     {
+      "se": "sleep",
+      "chance": 0.06,
+      "turns": 30
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0072-01",
@@ -7539,11 +7894,40 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 6,
+    "agi": 4,
+    "skillDmg": {
+     "백 스탭": 10
+    },
+    "cond": [
+     {
+      "if": {
+       "skillMin": {
+        "스트립 아머": 5
+       }
+      },
+      "hitSpell": [
+       {
+        "skill": "스트립 아머",
+        "lv": 5,
+        "rate": 0.05
+       }
+      ]
+     },
+     {
+      "if": {
+       "job": [
+        "Job_Rogue"
+       ]
+      },
+      "spCostRatePct": -20
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0076-01",
@@ -7583,11 +7967,18 @@
      "reason": "\"bonus2 bAddEffWhenHit,eff,n;\" — bAutoSpellWhenHit과 동일 사유(events.onDamaged 집계 코드 없음) — trigger-model-missing(P2-A.4 §15)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "hurtStatus": [
+     {
+      "se": "blind",
+      "chance": 0.06,
+      "turns": 30
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0077-01",
@@ -7627,11 +8018,12 @@
      "reason": "\"bonus bPerfectHitAddRate,n;\" — P0에 대응 vocabulary 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "perfectHitPct": 20
+   }
   },
   {
    "id": "rathena-pre-0078-01",
@@ -7671,11 +8063,18 @@
      "reason": "\"bonus2 bAddEffWhenHit,eff,n;\" — bAutoSpellWhenHit과 동일 사유(events.onDamaged 집계 코드 없음) — trigger-model-missing(P2-A.4 §15)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "hurtStatus": [
+     {
+      "se": "curse",
+      "chance": 0.06,
+      "turns": 30
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0079-01",
@@ -7729,11 +8128,21 @@
      "reason": "\"bonus2 bAddEle,e,x; +x% physical damage vs attack element e\" — P0에 \"공격 시 속성별 가산\" vocabulary 없음(elemAtk는 카드 elemAtk와 트리거가 다름, 대조 전)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "killDrop": [
+     {
+      "item": "회",
+      "rate": 30.0,
+      "race": "어류"
+     }
+    ],
+    "elemAtk": {
+     "수속성": 30
+    }
+   }
   },
   {
    "id": "rathena-pre-0080-01",
@@ -7978,11 +8387,33 @@
      "reason": "\"bonus bPerfectHitAddRate,n;\" — P0에 대응 vocabulary 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "agi": 5,
+    "dex": 3,
+    "rangedAtkPct": 20,
+    "perfectHitPct": 20,
+    "cond": [
+     {
+      "if": {
+       "jobLine": [
+        "궁수"
+       ]
+      },
+      "expRace": {
+       "동물": 5
+      },
+      "comaRace": [
+       {
+        "race": "동물",
+        "rate": 0.01
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0083-01",
@@ -8033,7 +8464,7 @@
      "aegisName": "Ferus__Card",
      "rathenaItemId": 4381,
      "rathenaName": "Green Ferus Card",
-     "textragKey": "레드 페러스 카드",
+     "textragKey": "그린 페러스 카드",
      "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
@@ -8069,11 +8500,36 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "dex": 5,
+    "skillDmg": {
+     "화살 감아 던지기": 10,
+     "뮤지컬 스트라이크": 10
+    },
+    "cond": [
+     {
+      "if": {
+       "job": [
+        "Job_Bard",
+        "Job_Dancer"
+       ]
+      },
+      "hurtSpell": [
+       {
+        "skill": "타로카드 운명의 수레바퀴",
+        "lv": 2,
+        "rate": 0.05
+       }
+      ]
+     }
+    ]
+   },
+   "notWorking": [
+    "애로우 발칸 피해 증가"
+   ]
   },
   {
    "id": "rathena-pre-0084-01",
@@ -8158,11 +8614,31 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "조건부(if/else) 구간이 있어 canonical 변환에서 제외됨(rawScript/conditionalRaw 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "vit": 10,
+    "castReduction": 0.1,
+    "spCostRatePct": -10,
+    "cond": [
+     {
+      "if": {
+       "jobLine": [
+        "복사"
+       ]
+      },
+      "expRace": {
+       "언데드": 5,
+       "악마": 5
+      },
+      "raceDmgReduce": {
+       "언데드": 30,
+       "악마": 30
+      }
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0085-01",
@@ -8249,11 +8725,37 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 3,
+    "maxSp": 80,
+    "hitSpell": [
+     {
+      "skill": "시그넘 크루시스",
+      "lv": 5,
+      "rate": 0.01
+     }
+    ],
+    "skillDmg": {
+     "아수라 패황권": 10
+    },
+    "cond": [
+     {
+      "if": {
+       "job": [
+        "Job_Monk"
+       ]
+      },
+      "spCostRatePct": -10
+     }
+    ],
+    "bonusAtk": 25
+   },
+   "notWorking": [
+    "캐스팅 중단 없음"
+   ]
   },
   {
    "id": "rathena-pre-0086-01",
@@ -8449,11 +8951,30 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "maxHp": 500,
+    "mdef": 5,
+    "skillDmg": {
+     "콜드 볼트": 10,
+     "화이어 볼트": 10,
+     "라이트닝 볼트": 10
+    },
+    "cond": [
+     {
+      "if": {
+       "jobLine": [
+        "마법사"
+       ]
+      },
+      "matkPct": 3,
+      "castReduction": 0.15
+     }
+    ],
+    "bonusDef": 5
+   }
   },
   {
    "id": "rathena-pre-0088-01",
@@ -8751,11 +9272,42 @@
      "reason": "\"bonus2 bAddMonsterDropItem,iid,n;\" — P0 dropBonus는 기존 드롭 테이블 가산일 뿐 \"신규 드롭 추가\" 메커닉이 P0에 없음."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 10,
+    "maxHpPct": 20,
+    "hpRegenPct": 50,
+    "hitSpell": [
+     {
+      "skill": "웨폰 퍼펙션",
+      "lv": 1,
+      "rate": 0.003
+     }
+    ],
+    "killDrop": [
+     {
+      "item": "빨간포션",
+      "rate": 5.0
+     }
+    ],
+    "cond": [
+     {
+      "if": {
+       "jobLine": [
+        "검사"
+       ]
+      },
+      "itemHeal": {
+       "빨간포션": 50,
+       "주홍포션": 50,
+       "노란포션": 50,
+       "하얀포션": 50
+      }
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0092-01",
@@ -9024,11 +9576,30 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "int": 1,
+    "str": 1,
+    "spRegenPct": 10,
+    "castReduction": 0.1,
+    "cond": [
+     {
+      "if": {
+       "job": [
+        "Job_Crusader"
+       ]
+      },
+      "armorElement": "성속성"
+     }
+    ],
+    "bonusDef": 2
+   },
+   "notWorking": [
+    "쉴드 체인 피해 증가",
+    "세크리파이스 피해 증가"
+   ]
   },
   {
    "id": "rathena-pre-0096-01",
@@ -9124,11 +9695,17 @@
      "reason": "종족 enum \"RC_Player_Human\"이 TextRAG 확인된 10종에 없음 — 추측 금지"
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "killGain": [
+     {
+      "race": "인간형",
+      "sp": 2
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0098-01",
@@ -9388,11 +9965,21 @@
      "reason": "\"autobonus <script>,rate,ms,flag,<icon-script>;\" — 공격 시 확률적 자기 버프 스크립트 실행 메커닉 자체가 P0에 없음(중첩 스크립트 내부는 파싱하지 않음, §16/§20)."
     }
    ],
-   "status": "unsupported",
-   "statusReasons": [
-    "모든 효과가 canonical 변환 불가(unsupportedEffects 참조)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "aspdRatePct": 5,
+    "autoBuff": [
+     {
+      "rate": 0.005,
+      "turns": 10,
+      "give": {
+       "bonusAtk": 50
+      }
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0103-01",

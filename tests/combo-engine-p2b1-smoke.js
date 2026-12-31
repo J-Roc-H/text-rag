@@ -119,11 +119,7 @@ function req(textragKey, isAmmo) { return { textragKey: textragKey, resolved: tr
 {
   const unsupported = { id: 't-f', status: 'unsupported', requiredItems: [req('테스트콤보검'), req('테스트콤보투구')], effects: [{ type: 'stat', key: 'str', subKey: null, value: 99 }] };
   const sourceNeeded = { id: 't-g', status: 'source-needed', requiredItems: [req('테스트콤보검'), req('테스트콤보투구')], effects: [{ type: 'stat', key: 'agi', subKey: null, value: 99 }] };
-  // ammo: status가 verified로(잘못) 태깅된 데이터가 와도 두 겹으로 막힌다 -- (1) 구조적으로
-  // getActiveLoadout이 애초에 ammo를 절대 수집하지 않고(p.activeAmmo 자체가 없음),
-  // (2) matchCombos 자체도 requiredItems.isAmmo===true를 만나면 하드 블록한다(요구사항:
-  // "activeAmmo 정본 전까지 matcher에서 무조건 false"). isAmmo:true를 실제로 표시해야
-  // (2)번 방어선을 제대로 태운다 -- 표시 안 하면 (1)번만 검증하는 셈이 된다.
+  // 화살이 재료인 세트는 활로 그 화살을 쓰고 있을 때만 켜진다(작동하는 쪽은 set-effects-smoke.js).
   const ammo = makeCombo('t-h', [req('테스트콤보검'), req('테스트화살', true)], [{ type: 'stat', key: 'dex', subKey: null, value: 99 }]);
 
   const DB = makeDB({
@@ -135,13 +131,13 @@ function req(textragKey, isAmmo) { return { textragKey: textragKey, resolved: tr
   const s = runCalcStats(DB, { player: makePlayer({ 무기: '테스트콤보검', 투구_상단: '테스트콤보투구' }) });
   assert.strictEqual(comboLedgerEntries(s, 't-f').length, 0, 'F: unsupported combo는 적용되지 않음');
   assert.strictEqual(comboLedgerEntries(s, 't-g').length, 0, 'G: source-needed combo는 적용되지 않음');
-  assert.strictEqual(comboLedgerEntries(s, 't-h').length, 0, 'H: ammo(isAmmo:true 요구항목) combo는 적용되지 않음(구조적 배제 + matchCombos 하드 블록)');
+  assert.strictEqual(comboLedgerEntries(s, 't-h').length, 0, 'H: 활이 아니면 화살 세트는 켜지지 않음');
   assert.strictEqual(s.str, 1, 'F: STR 기본값 그대로(99 미적용)');
   assert.strictEqual(s.agi, 1, 'G: AGI 기본값 그대로(99 미적용)');
   assert.strictEqual(s.dex, 1, 'H: DEX 기본값 그대로(99 미적용)');
   console.log('OK - F: unsupported combo 적용 0');
   console.log('OK - G: source-needed combo 적용 0');
-  console.log('OK - H: ammo combo 적용 0');
+  console.log('OK - H: 활 없이 화살 세트 적용 0');
 }
 
 // ══════════════════════════════════════════════
@@ -213,7 +209,7 @@ function req(textragKey, isAmmo) { return { textragKey: textragKey, resolved: tr
   const entries = comboLedgerEntries(s, 't-l-stable-id');
   assert.strictEqual(entries.length, 1, 'L: ledger에 콤보 entry 1개');
   assert.strictEqual(entries[0].sourceType, 'combo', 'L: sourceType=combo');
-  assert.strictEqual(entries[0].source, 't-l-stable-id', 'L: source=stable combo id');
+  assert.strictEqual(entries[0].source, '테스트콤보검·테스트콤보투구 세트', 'L: source=화면에 보이는 세트 이름');
   assert.strictEqual(entries[0].sourceId, 't-l-stable-id', 'L: sourceId=stable combo id(source와 별개 필드로도 조회 가능)');
   assert.deepStrictEqual(entries[0].value, { 드래곤: 9 }, 'L: subKey 효과는 {subKey:value} 맵으로 기록(기존 raceAtk 관례와 동일)');
   console.log('OK - L: ledger sourceType=combo, stable combo id');
@@ -415,14 +411,11 @@ function req(textragKey, isAmmo) { return { textragKey: textragKey, resolved: tr
   const comboUnresolved = { id: 'unit-2', status: 'verified', requiredItems: [{ textragKey: null }, req('유닛무기')], effects: [] };
   assert.strictEqual(api.matchCombos(loadout, [comboUnresolved]).length, 0, 'matcher: textragKey가 null(미해결 identity)이면 절대 매칭하지 않음');
 
-  // matchCombos의 isAmmo 하드 블록을 getActiveLoadout 우회 없이 직접 증명한다: 가상의
-  // loadout에 ammo textragKey가 "이미 들어있다고" 가정해도(현실에는 절대 없지만) status가
-  // verified이고 요구 아이템 수가 채워지면 matchCombos 자체가 isAmmo:true 하나만으로
-  // 여전히 차단해야 한다(구조적 방어와 별개인 두 번째 방어선).
-  const fakeLoadoutWithAmmo = loadout.concat([{ key: '유닛화살', kind: 'equipment', source: '유닛화살' }]);
+  // 화살도 loadout에 있으면 다른 재료와 똑같이 센다.
   const comboAmmo = { id: 'unit-3', status: 'verified', requiredItems: [req('유닛무기'), req('유닛화살', true)], effects: [] };
-  assert.strictEqual(api.matchCombos(fakeLoadoutWithAmmo, [comboAmmo]).length, 0, 'matcher: loadout에 요구 아이템이 다 있어도 isAmmo:true면 matchCombos가 하드 블록');
-  console.log('OK - matcher 단위 테스트: getActiveLoadout/matchCombos 계약(isAmmo 하드 블록 포함)');
+  assert.strictEqual(api.matchCombos(loadout, [comboAmmo]).length, 0, 'matcher: 화살이 없으면 매칭 안 됨');
+  assert.strictEqual(api.matchCombos(loadout.concat([{ key: '유닛화살', kind: 'ammo', source: '유닛화살' }]), [comboAmmo]).length, 1, 'matcher: 화살까지 있으면 매칭');
+  console.log('OK - matcher 단위 테스트: getActiveLoadout/matchCombos 계약(화살 재료 포함)');
 }
 
 console.log('ALL TESTS PASS - combo-engine-p2b1-smoke');

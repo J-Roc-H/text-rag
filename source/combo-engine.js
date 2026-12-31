@@ -59,7 +59,20 @@ function getActiveLoadout(p, DB, parseItem) {
     }
   });
 
+  // 사용 중인 화살: calcStats의 화살 계산과 같은 규칙(활을 들었을 때 인벤토리의 첫 화살)
+  var bow = p.equip['무기'] && parseItem(p.equip['무기']);
+  if (bow && bow.base && bow.base.wType === '활') {
+    var arrow = Object.keys(p.inventory || {}).find(function (n) { return DB.items[n] && DB.items[n].ammo && p.inventory[n] > 0; });
+    if (arrow) loadout.push({ key: arrow, kind: 'ammo', source: arrow });
+  }
+
   return loadout;
+}
+
+// 화면·전투 기록에 보이는 세트 이름. 재료가 셋 이상이면 첫 재료와 개수로 줄인다.
+function comboLabel(combo) {
+  var names = (combo.requiredItems || []).map(function (r) { return r.textragKey; });
+  return (names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개' : names.join('·')) + ' 세트';
 }
 
 function _countByKey(list) {
@@ -84,12 +97,6 @@ function matchCombos(loadout, comboList) {
   return comboList.filter(function (combo) {
     if (!combo || combo.status !== 'verified') return false;
     if (!Array.isArray(combo.requiredItems) || combo.requiredItems.length < 2) return false;
-    // ammo 하드 블록: activeAmmo 정본이 없는 한 requiredItems에 isAmmo:true가 하나라도
-    // 있으면 무조건 false. getActiveLoadout이 애초에 ammo를 절대 수집하지 않아 구조적으로도
-    // 매칭될 수 없지만, status 필드가 잘못 verified로 태깅된 데이터가 들어와도 안전하도록
-    // 여기서도 명시적으로 한 번 더 막는다(방어적 이중 확인, canonicalize_combos.py의
-    // any_ammo→runtime-blocked 강등과는 별개의 런타임 계층).
-    if (combo.requiredItems.some(function (ri) { return ri.isAmmo === true; })) return false;
 
     var requiredCounts = {};
     for (var i = 0; i < combo.requiredItems.length; i++) {
@@ -118,23 +125,23 @@ function matchCombos(loadout, comboList) {
 // drop된다. 그래서 event.autoSpell 하나만 기존 P0 fx.events.onHit 큐에 넣는 전용 adapter를 둔다 --
 // 다른 event key(soulgain 등)는 이 기회에 켜지 않는다(여전히 drop). 실행은 기존 P0
 // triggerItemEffects/_triggerOnHitEvent의 autoSpell executor가 그대로 소비한다.
-function _applyComboAutoSpellEvent(fx, comboId, effect) {
+function _applyComboAutoSpellEvent(fx, combo, effect) {
   var v = effect.value;
   if (!v || typeof v.skill !== 'string' || !(v.lv >= 1) || !(v.rate > 0)) return;
   if (!fx.events || !Array.isArray(fx.events.onHit)) return;
   fx.events.onHit.push({
-    source: comboId, sourceId: comboId, sourceType: 'combo', kind: 'autoSpell',
+    source: comboLabel(combo), sourceId: combo.id, sourceType: 'combo', kind: 'autoSpell',
     skill: v.skill, lv: v.lv, rate: v.rate,
   });
   fx.ledger.push({
-    source: comboId, sourceId: comboId, sourceType: 'combo', type: 'event', key: 'autoSpell',
+    source: comboLabel(combo), sourceId: combo.id, sourceType: 'combo', type: 'event', key: 'autoSpell',
     value: { skill: v.skill, lv: v.lv, rate: v.rate }, active: true,
   });
 }
 
-function _applyComboEffect(fx, comboId, effect) {
+function _applyComboEffect(fx, combo, effect) {
   if (effect && effect.type === 'event' && effect.key === 'autoSpell' && effect.subKey == null) {
-    _applyComboAutoSpellEvent(fx, comboId, effect);
+    _applyComboAutoSpellEvent(fx, combo, effect);
     return;
   }
   if (!effect || !effect.type || !fx[effect.type]) return;
@@ -144,14 +151,14 @@ function _applyComboEffect(fx, comboId, effect) {
     if (!bucket[effect.key]) bucket[effect.key] = {};
     bucket[effect.key][effect.subKey] = (bucket[effect.key][effect.subKey] || 0) + effect.value;
     fx.ledger.push({
-      source: comboId, sourceId: comboId, sourceType: 'combo', type: effect.type, key: effect.key,
+      source: comboLabel(combo), sourceId: combo.id, sourceType: 'combo', type: effect.type, key: effect.key,
       value: (function () { var o = {}; o[effect.subKey] = effect.value; return o; })(),
       active: true,
     });
   } else {
     bucket[effect.key] = (bucket[effect.key] || 0) + effect.value;
     fx.ledger.push({
-      source: comboId, sourceId: comboId, sourceType: 'combo', type: effect.type, key: effect.key,
+      source: comboLabel(combo), sourceId: combo.id, sourceType: 'combo', type: effect.type, key: effect.key,
       value: effect.value, active: true,
     });
   }
@@ -169,10 +176,15 @@ function applyComboEffects(p, DB, fx, parseItem) {
   var matched = matchCombos(loadout, DB.combos);
 
   matched.forEach(function (combo) {
-    (combo.effects || []).forEach(function (effect) {
-      _applyComboEffect(fx, combo.id, effect);
+    if (!combo.fields) (combo.effects || []).forEach(function (effect) {
+      _applyComboEffect(fx, combo, effect);
     });
   });
+  // effects 어휘로 옮길 수 없는 세트(발동·조건·계산식)는 카드·장비와 같은 필드(fields)로 적용한다.
+  var sets = matched.filter(function (c) { return c.fields; }).map(function (c) {
+    return { id: c.id, label: comboLabel(c), fields: Object.assign({ notWorking: c.notWorking }, c.fields) };
+  });
+  if (sets.length) collectItemEffects(p, DB, parseItem, { fx: fx, list: sets });
 
   return fx;
 }

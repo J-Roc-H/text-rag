@@ -146,7 +146,7 @@ def main():
 
     # ══════════════════════════════════════════════
     # I -- identity map으로 해결된 ammo 아이템은 item 자체는 resolved=True/isAmmo=True지만
-    # 콤보 status는 runtime-blocked로 남는다(activeAmmo 미구현, identity != runtime 활성화).
+    # 콤보도 verified다(사용 중인 화살을 재료로 센다, 2026-12-31).
     # ══════════════════════════════════════════════
     rathena_lookup_i = {'New_Arrow': {'id': 5002, 'name': 'New Arrow', 'type': 'Ammo'}}
     body_i = [{'Combos': [{'Combo': ['New_Arrow']}], 'Script': 'bonus bStr,2;'}]
@@ -154,7 +154,7 @@ def main():
     combos_i = cc.canonicalize(body_i, {}, {}, rathena_lookup_i, identity_verified_i)
     check('I: ammo 아이템도 identity map으로 resolved=True', combos_i[0]['requiredItems'][0]['resolved'] is True)
     check('I: isAmmo 플래그 유지', combos_i[0]['requiredItems'][0]['isAmmo'] is True)
-    check('I: 콤보 status는 runtime-blocked(효과 지원 + identity 해결 되어도 activeAmmo 미구현)', combos_i[0]['status'] == 'runtime-blocked')
+    check('I: 화살 콤보 status는 verified', combos_i[0]['status'] == 'verified')
 
     # ══════════════════════════════════════════════
     # J -- fuzzy/수작업 candidate(MANUAL_CARD_CANDIDATES)는 candidate로만 남고

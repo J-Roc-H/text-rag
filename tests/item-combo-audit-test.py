@@ -99,13 +99,13 @@ def main():
     # ══════════════════════════════════════════════
     # F — unsupported script -> rawScript 유지 + reason 보존
     # ══════════════════════════════════════════════
-    body = [{'Combos': [{'Combo': ['Dragon_Slayer', 'Dragon_Breath']}], 'Script': 'bonus bAspdRate,10;'}]
+    body = [{'Combos': [{'Combo': ['Dragon_Slayer', 'Dragon_Breath']}], 'Script': 'bonus bSpeedRate,10;'}]
     combos = cc.canonicalize(body, unique_index, ambiguous_index, rathena_lookup)
     c = combos[0]
     check('F: effects 없음', c['effects'] == [])
     check('F: unsupportedEffects 1개', len(c['unsupportedEffects']) == 1)
-    check('F: reason 보존', 'bAspdRate' in c['unsupportedEffects'][0]['reason'] or c['unsupportedEffects'][0]['constant'] == 'bAspdRate')
-    check('F: rawScript 그대로', c['rawScript'] == 'bonus bAspdRate,10;')
+    check('F: reason 보존', 'bSpeedRate' in c['unsupportedEffects'][0]['reason'] or c['unsupportedEffects'][0]['constant'] == 'bSpeedRate')
+    check('F: rawScript 그대로', c['rawScript'] == 'bonus bSpeedRate,10;')
     check('F: status=unsupported', c['status'] == 'unsupported')
 
     # ══════════════════════════════════════════════
@@ -117,7 +117,7 @@ def main():
     c = combos[0]
     check('G: effects 1개(bStr)', len(c['effects']) == 1 and c['effects'][0]['key'] == 'str')
     check('G: unsupportedEffects 1개(bAspdRate)', len(c['unsupportedEffects']) == 1)
-    check('G: 둘 다 보존 -> status=unsupported(partial, verified로 뭉개지 않음)', c['status'] == 'unsupported')
+    check('G: 해석 기록은 둘 다 보존하고, 적용은 fields가 맡는다', c['status'] == 'verified' and c['fields'] == {'str': 2, 'aspdRatePct': 10})
 
     # ══════════════════════════════════════════════
     # H — duplicate ID gate: build.audit_item_combos()가 FAIL 내야 한다
@@ -167,7 +167,7 @@ def main():
     check('H: 정상 구조는 FAIL 0', fails == [])
 
     # ══════════════════════════════════════════════
-    # I — ammo combo -> runtime-blocked (그 외 전부 verified 조건을 만족시켜야 승격됨)
+    # I — 화살이 재료인 combo도 verified(사용 중인 화살을 센다, 2026-12-31)
     # ══════════════════════════════════════════════
     ammo_index_items = {
         '보우오브루드라': {'type': '무기', '_aegis': 'Bow_Of_Rudra'},
@@ -176,9 +176,8 @@ def main():
     ammo_unique, ammo_ambiguous = cc.build_textrag_aegis_index(ammo_index_items)
     body = [{'Combos': [{'Combo': ['Bow_Of_Rudra', 'Steel_Arrow']}], 'Script': 'bonus bStr,1;'}]
     combos = cc.canonicalize(body, ammo_unique, ammo_ambiguous, rathena_lookup)
-    check('I: ammo 포함 -> runtime-blocked', combos[0]['status'] == 'runtime-blocked')
+    check('I: 화살 포함 -> verified', combos[0]['status'] == 'verified')
     check('I: isAmmo 플래그', any(r['isAmmo'] for r in combos[0]['requiredItems']))
-    check('I: statusReasons 존재', len(combos[0]['statusReasons']) > 0)
 
     # ══════════════════════════════════════════════
     # 부가: split_statements가 조건문을 안전하게 분리하는지(§20/§16 핵심 안전장치)

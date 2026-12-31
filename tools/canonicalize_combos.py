@@ -38,6 +38,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import card_script  # noqa: E402
+
 try:
     import yaml
 except ImportError:
@@ -576,6 +579,8 @@ IDENTITY_COLLISION_JUDGMENTS = {
     "서바이버로드": {
         "aegisNames": frozenset({"Survival_Rod_", "Survival_Rod2_"}),
         "judgment": "exclusive-alias",
+        # 게임의 서바이버로드는 DEX +3 / Max HP +400 / MATK +15% = Survival_Rod_(1618)이다(equip-scripts.json, 2026-12-31)
+        "actual": "Survival_Rod_",
         "evidence": "item_db_equip.yml: 둘 다 Type=Weapon/SubType=Staff, Locations.Right_Hand=true,"
                     " Jobs 동일(7개 마법계열), Attack=50/Range=1/WeaponLevel=3/EquipLevelMin=24/"
                     "Slots=1 전부 동일해 같은 무기 슬롯을 두고 동시 장착 자체가 불가능하다는"
@@ -714,18 +719,25 @@ def resolve_global_identity_collisions(combos):
         else:
             # case 3 -- script가 다르다: 어느 alias인지 구분할 정보가 없어 canonical을
             # 고르지 않는다. 이 그룹 중 하나라도(원래는) verified였다면 전부 runtime-blocked로.
+            # 단, 게임 아이템이 어느 alias인지 근거가 있으면(judgment["actual"]) 그 variant만 남긴다.
             any_would_be_verified = any(m["status"] == "verified" for m in members)
+            actual = {IDENTITY_COLLISION_JUDGMENTS[k].get("actual") for k in collision_keys_used}
+            real = [m for m in members if None not in actual and actual <= {ri["aegisName"] for ri in m["requiredItems"]}]
+            real = real[0] if len(real) == 1 else None
             for m in members:
                 m["identityCollision"] = {
                     "collisionTextragKeys": sorted(collision_keys_used),
-                    "role": "ambiguous-no-canonical",
-                    "canonicalId": None,
+                    "role": "ambiguous-no-canonical" if real is None else "canonical" if m is real else "other-alias",
+                    "canonicalId": real and real["id"],
                     "memberIds": member_ids,
-                    "futurePromotionBlock": True,
+                    "futurePromotionBlock": m is not real,
                 }
-                if any_would_be_verified and m["status"] == "verified":
+                if any_would_be_verified and m is not real and (real or m["status"] == "verified"):
                     m["status"] = "runtime-blocked"
-                    m["statusReasons"] = m["statusReasons"] + [
+                    m.pop("notWorking", None)
+                    m["statusReasons"] = [
+                        f"게임의 재료는 {real['id']} 쪽 아이템이다(IDENTITY_COLLISION_JUDGMENTS actual). 이 variant의 재료는 게임에 없다."
+                    ] if real else m["statusReasons"] + [
                         "identity collision(ambiguous): requiredItems는 TextRAG identity 기준"
                         f" {member_ids}와 동일해졌지만 rawScript가 서로 달라(어느 alias를 실제로"
                         " 가졌는지에 따라 결과가 달라짐) canonical을 고를 수 없다(§구분할 정보"
@@ -778,6 +790,31 @@ def make_combo_id(entry_idx, variant_idx):
     return f"rathena-pre-{entry_idx:04d}-{variant_idx:02d}"
 
 
+# 제련도는 세트 안의 부위마다 다르다(장비 한 개의 getrefine()과 달리 자기 제련도가 없다)
+_REFINE_SLOT = {"EQI_HAND_L": "shieldRefine", "EQI_GARMENT": "garmentRefine", "EQI_HEAD_TOP": "headRefine"}
+
+
+def combo_fields(script):
+    """세트 Script -> (아이템형 필드, 게임에 없어 작동하지 않는 부분). 규칙은 카드·장비와 같은 card_script가 소유한다."""
+    for slot, var in _REFINE_SLOT.items():
+        script = script.replace(f"getequiprefinerycnt({slot})", var)
+    fields, left = card_script.convert(script, gear=True)
+
+    def tidy(f):
+        # 원작에서 확률이 0 이하인 자동 시전은 한 번도 발동하지 않는다(pc_autospell: rnd()%1000 >= rate)
+        if "hitSpell" in f:
+            f["hitSpell"] = [e for e in f["hitSpell"] if e["rate"] > 0]
+            if not f["hitSpell"]:
+                del f["hitSpell"]
+        # bSubRace,RC_All은 해당 종족 수치와 더한 뒤 한 번에 적용한다(battle.cpp subrace[race]+subrace[RC_ALL])
+        if "dmgReduceAll" in f:
+            f.setdefault("raceDmgReduce", {})["모든 종족"] = f.pop("dmgReduceAll")
+        for c in f.get("cond", []):
+            tidy(c)
+    tidy(fields)
+    return fields, left
+
+
 def canonicalize(source_body, unique_index, ambiguous_index, rathena_lookup, identity_verified=None):
     combos = []
     for entry_idx, entry in enumerate(source_body, 1):
@@ -808,7 +845,6 @@ def canonicalize(source_body, unique_index, ambiguous_index, rathena_lookup, ide
 
             any_unresolved = any(not r["resolved"] for r in required_items)
             any_ambiguous = any(r["ambiguousTextragKeys"] for r in required_items)
-            any_ammo = any(r["isAmmo"] for r in required_items)
 
             if any_unresolved or any_ambiguous:
                 status = "source-needed"
@@ -826,9 +862,15 @@ def canonicalize(source_body, unique_index, ambiguous_index, rathena_lookup, ide
                 status = "verified"
                 status_reasons = []
 
-            if any_ammo and status == "verified":
-                status = "runtime-blocked"
-                status_reasons = ["ammo(화살 등) 포함 combo — TextRAG는 activeAmmo를 명시적으로 관리하지 않고 인벤토리 첫 ammo를 쓰는 구조라 아직 활성화 불가"]
+            # 재료가 모두 게임에 있는데 effects 어휘로 못 옮긴 세트는 카드·장비와 같은 필드로 적용한다(2026-12-31).
+            # fields가 있으면 엔진은 그것만 쓴다. effects/unsupportedEffects는 원문 해석 기록으로 남는다.
+            fields, not_working = {}, []
+            if status != "verified" and not any_unresolved and not any_ambiguous:
+                fields, not_working = combo_fields(script)
+                if fields and "조건부 효과" not in not_working:
+                    status, status_reasons = "verified", []
+                else:
+                    fields = {}
 
             combos.append({
                 "id": make_combo_id(entry_idx, variant_idx),
@@ -841,6 +883,8 @@ def canonicalize(source_body, unique_index, ambiguous_index, rathena_lookup, ide
                 "status": status,
                 "statusReasons": status_reasons,
                 "identityCollision": None,
+                **({"fields": fields} if fields else {}),
+                **({"notWorking": not_working} if not_working else {}),
             })
 
     # P2-A.6: entry 경계와 무관하게 전체 combos를 대상으로 한 번에 검사한다(§보완지시 1:

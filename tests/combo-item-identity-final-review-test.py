@@ -156,12 +156,12 @@ def main():
           sum(v for k, v in type_mix.items() if k != ('Card',)) > 0)
 
     # ══════════════════════════════════════════════
-    # L -- ammo는 identity 5/5 verified여도 여전히 runtime-ready(verified combo)에서 제외.
+    # L -- 재료가 모두 있는 화살 세트는 작동한다(2026-12-31).
     # ══════════════════════════════════════════════
     ammo_verified_aegis = {a for a, it in by_aegis.items() if it['rathenaType'] == 'Ammo' and it['status'] == 'verified'}
     check('L: ammo 5개 전부 identity verified(P2-A.3에서도 불변)', len(ammo_verified_aegis) == 5)
     ammo_combo_statuses = {c['status'] for c in real_combos['combos'] if any(r['aegisName'] in ammo_verified_aegis for r in c['requiredItems'])}
-    check('L: ammo 포함 콤보 중 verified(runtime-ready) 0건 유지', 'verified' not in ammo_combo_statuses)
+    check('L: 화살 세트는 verified 또는 재료 미확정', ammo_combo_statuses == {'verified', 'source-needed'})
 
     # 최종 -- gameplay parity 관련 파일(db-items.json)이 이번 단계에서 전혀 바뀌지 않았는지는
     # git status로 별도 확인(이 테스트 파일의 책임 밖) -- 여기서는 identity/review/backlog

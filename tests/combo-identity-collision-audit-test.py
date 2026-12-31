@@ -100,11 +100,11 @@ def main():
           set(by_id['rathena-pre-0036-01']['identityCollision']['memberIds']) ==
           {'rathena-pre-0036-01', 'rathena-pre-0036-02'})
 
-    # entry 2(롱혼, unsupported)도 문서화만 되고 status는 그대로(이미 다른 사유로 unsupported).
+    # entry 2(롱혼)도 효과가 작동하게 되면서 다른 쌍과 같이 하나만 남는다(2026-12-31).
     c2a, c2b = by_id['rathena-pre-0002-01'], by_id['rathena-pre-0002-02']
-    check('C: 0002-01/02(unsupported)도 identityCollision 문서화됨', c2a['identityCollision'] is not None and c2b['identityCollision'] is not None)
-    check('C: 0002-01/02는 원래 status(unsupported) 유지(이미 verified가 아니었으므로 강등 대상 아님)',
-          c2a['status'] == 'unsupported' and c2b['status'] == 'unsupported')
+    check('C: 0002-01/02도 identityCollision 문서화됨', c2a['identityCollision'] is not None and c2b['identityCollision'] is not None)
+    check('C: 0002-01만 작동하고 02는 중복이라 막힘',
+          c2a['status'] == 'verified' and c2b['status'] == 'runtime-blocked')
 
     # 짝 없는 단독 참조(0003-01)는 identityCollision이 없어야 한다.
     check('C: 0003-01(짝 없는 롱혼 단독 참조)은 identityCollision 없음', by_id['rathena-pre-0003-01']['identityCollision'] is None)
@@ -120,10 +120,10 @@ def main():
     for c in real_combos['combos']:
         counts[c['status']] = counts.get(c['status'], 0) + 1
     check('D: 전체 variant 수 156(불변)', sum(counts.values()) == 156)
-    check('D: verified 43건(47 - identity collision duplicate 6건 + P3-A AutoSpell 2건)', counts.get('verified') == 43)
-    check('D: runtime-blocked 6건(identity collision duplicate 6건, ammo는 현재 0건)', counts.get('runtime-blocked') == 6)
-    check('D: unsupported 50건(identity collision은 상태를 바꾸지 않음; 51 - P3-A AutoSpell 2건 + 퍼씰 세트 재료 확정 1건)', counts.get('unsupported') == 50)
-    check('D: source-needed 57건(퍼씰 카드 추가로 1건 해소)', counts.get('source-needed') == 57)
+    check('D: verified 93건(43 + 세트 60개 원작 대조 50건, 2026-12-31)', counts.get('verified') == 93)
+    check('D: runtime-blocked 8건(identity collision duplicate 7건 + 게임에 없는 서바이버로드 판본 1건)', counts.get('runtime-blocked') == 8)
+    check('D: unsupported 2건(이동 속도 · 호박 파이 드롭)', counts.get('unsupported') == 2)
+    check('D: source-needed 53건(조건문 세트 4건 해소)', counts.get('source-needed') == 53)
     check('D: meta.statusCounts가 재계산 값과 일치', real_combos['meta']['statusCounts'] == counts)
     check('D: meta.identityCollisionKeys가 6종 전부 포함', set(real_combos['meta']['identityCollisionKeys']) == expected_keys)
     check('D: meta.identityCollisionGroupCount == 8(case 2 pair 7건: 9/13/34/35/36×2/2 + case 3 cross-entry pair 1건: 12+14)',
@@ -134,20 +134,19 @@ def main():
     # (entry 14, Survival_Rod2_)는 서로 다른 source entry이지만 requiredItems가 TextRAG
     # identity 기준으로 같아진다(둘 다 서바이버로드+생존의망토). 그러나 rawScript가 서로
     # 다르므로(0012-01은 min() 래핑, 0014-01은 if/else) case 2(canonical 선택)가 아니라
-    # case 3(ambiguous-no-canonical)로 처리돼야 한다 -- "효과가 다르면 canonical 선택 금지".
+    # case 3이다. 게임의 서바이버로드는 능력치(DEX +3)로 보아 Survival_Rod_이므로 0012-01만 남긴다(2026-12-31).
     # ══════════════════════════════════════════════
     e12, e14 = by_id['rathena-pre-0012-01'], by_id['rathena-pre-0014-01']
     check('E: 0012-01/0014-01은 서로 다른 source entry(12/14)', e12['source']['entry'] != e14['source']['entry'])
     check('E: 0012-01/0014-01의 rawScript는 서로 다름(min() vs if/else)', e12['rawScript'] != e14['rawScript'])
     check('E: 0012-01/0014-01의 requiredItems textragKey multiset은 동일(서바이버로드+생존의망토)',
           sorted(ri['textragKey'] for ri in e12['requiredItems']) == sorted(ri['textragKey'] for ri in e14['requiredItems']))
-    check('E: 0012-01의 identityCollision.role == ambiguous-no-canonical(canonical 선택 안 함)',
-          e12['identityCollision']['role'] == 'ambiguous-no-canonical')
-    check('E: 0014-01도 role == ambiguous-no-canonical', e14['identityCollision']['role'] == 'ambiguous-no-canonical')
-    check('E: 0012-01.identityCollision.canonicalId는 None(canonical 없음)', e12['identityCollision']['canonicalId'] is None)
+    check('E: 0012-01이 게임의 서바이버로드(Survival_Rod_) 쪽', e12['identityCollision']['role'] == 'canonical')
+    check('E: 0014-01은 게임에 없는 판본', e14['identityCollision']['role'] == 'other-alias')
+    survivor = json.load(open(os.path.join(ROOT, 'source/data/db-items.json'), encoding='utf-8'))['서바이버로드']
+    check('E: 근거 -- 게임 아이템이 DEX +3(INT 판본 아님)', survivor.get('dex') == 3 and 'int' not in survivor)
     check('E: 0012-01/0014-01이 서로를 memberIds로 참조', set(e12['identityCollision']['memberIds']) == {'rathena-pre-0012-01', 'rathena-pre-0014-01'})
-    check('E: futurePromotionBlock 플래그가 켜져 있음', e12['identityCollision'].get('futurePromotionBlock') is True and e14['identityCollision'].get('futurePromotionBlock') is True)
-    check('E: 지금은 둘 다 이미 다른 사유로 unsupported -- status를 건드리지 않음', e12['status'] == 'unsupported' and e14['status'] == 'unsupported')
+    check('E: 0012-01만 작동', e12['status'] == 'verified' and e14['status'] == 'runtime-blocked')
 
     # ══════════════════════════════════════════════
     # F(보완지시) — future promotion block이 실제로 작동하는지: 합성 데이터로 0012-01/
@@ -156,6 +155,11 @@ def main():
     # 직접 호출해, 결과가 전부 runtime-blocked로 강등되는지 확인한다(재생성 시점마다 항상
     # 재평가되므로 "이후 otherwise-verified가 되면 둘 다 runtime-blocked"가 보장된다).
     # ══════════════════════════════════════════════
+    # 아래 F는 「어느 alias인지 모르는」 경우의 규칙이라, 확정 근거(actual)를 뺀 사본으로 본다.
+    unknown = dict(cc.IDENTITY_COLLISION_JUDGMENTS)
+    unknown['서바이버로드'] = {k: v for k, v in unknown['서바이버로드'].items() if k != 'actual'}
+    cc.IDENTITY_COLLISION_JUDGMENTS = unknown
+
     def make_fake(cid, entry, variant, aegis, script, status):
         return {
             'id': cid,

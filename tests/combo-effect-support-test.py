@@ -113,8 +113,8 @@ def main():
     check('F: reason에 scope 불일치 근거 명시', '평타' in payload_f['reason'] or 'scope' in payload_f['reason'].lower() or '스킬' in payload_f['reason'])
     check('F: 실데이터 rathena-pre-0003-01은 atkPct effect를 만들지 않음',
           not any(k == 'atkPct' for _, k, _, _ in effects_of('rathena-pre-0003-01')))
-    check('F: rathena-pre-0003-01의 status가 verified에서 unsupported로 되돌아감',
-          by_id['rathena-pre-0003-01']['status'] == 'unsupported')
+    check('F: rathena-pre-0003-01은 물리 피해 필드로 적용(2026-12-31)',
+          by_id['rathena-pre-0003-01']['fields'] == {'physicalDamagePct': 4, 'bonusDef': 2})
 
     # ══════════════════════════════════════════════
     # G(정정) -- bAddClass,Class_Boss도 같은 이유(scope-mismatch)로 unsupported다.
@@ -142,7 +142,8 @@ def main():
     check('I: RC_All 인스턴스가 unsupportedEffects에 남음(rawStatement로 구분)',
           any(u['constant'] == 'bSubRace' and 'RC_All' in u['rawStatement'] for u in by_id['rathena-pre-0045-01']['unsupportedEffects']))
     check('I: 같은 콤보의 RC_Player_Human도 여전히 unsupported', 'bSubRace' in c45)
-    check('I: 콤보 status는 여전히 unsupported', by_id['rathena-pre-0045-01']['status'] == 'unsupported')
+    check('I: RC_All은 종족 수치와 더하는 칸으로 적용(2026-12-31)',
+          by_id['rathena-pre-0045-01']['fields']['raceDmgReduce'] == {'인간형': 300, '모든 종족': -300})
 
     # ══════════════════════════════════════════════
     # J -- fallback 정밀화(§124, 이번 정정과 무관하게 유지): 동적 표현식 bDef/bMdef

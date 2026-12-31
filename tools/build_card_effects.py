@@ -40,7 +40,7 @@ def plan():
 def new_desc(old, f, left):
     combo = [p for p in re.split(r' / ', old) if '카드 착용 시' in p or '카드 세트' in p]
     # 세트 설명은 여러 조각으로 이어질 수 있다: 첫 세트 조각부터 끝까지 보존
-    if combo: combo = [old[old.index(combo[0]):]]
+    if combo: combo = [old[old.index(combo[0]):].split(' ※ 아직 작동 안 함')[0]]
     parts = cs.describe(f) + combo
     s = ' / '.join(parts)
     if left: s += (' ' if s else '') + '※ 아직 작동 안 함: ' + ', '.join(left)

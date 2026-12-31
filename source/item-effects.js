@@ -96,7 +96,7 @@ var _ITEM_EFF_SIMPLE_COMBAT_KEYS = [
 ];
 var _ITEM_EFF_COUNTER_KEYS = ['raceAtk', 'elemAtk', 'sizeAtk', 'magicRaceAtk', 'raceDmgReduce', 'elemReduce',
   'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace', 'statusResist',
-  'itemHeal', 'skillHeal', 'mobAtk', 'defIgnoreRacePct',
+  'itemHeal', 'skillHeal', 'skillHealRecv', 'mobAtk', 'defIgnoreRacePct',
   'mobDmgReduce', 'mdefIgnorePct', 'skillCast'];
 
 // P0 종료감사: _ITEM_EFF_SIMPLE_COMBAT_KEYS 중 소비처가 없는 키 -> unsupported[] 사유.
@@ -118,6 +118,7 @@ var CARD_JOB_LINES = {
 // rAthena BaseJob은 전승 직업을 원래 직업으로 되돌린 값이다.
 var CARD_JOBS = {
   Job_Priest: ['프리스트', '하이프리스트'], Job_Rogue: ['로그', '스토커'], Job_Sage: ['세이지', '프로페서'],
+  Job_Monk: ['몽크', '챔피언'], Job_Crusader: ['크루세이더', '팔라딘'], Job_Bard: ['바드', '클로운'],
   Job_Assassin: ['어쌔신', '어쌔신크로스'], Job_Dancer: ['댄서', '집시'], Job_Novice: ['노비스', '하이노비스', '하이 노비스'], Job_SuperNovice: ['슈퍼노비스', '슈퍼 노비스'],
 };
 // 제련도에 따라 달라지는 자동 시전: lvRefine = 제련도가 곧 레벨(전기뱀장어), perRefine = 제련도 1당 확률
@@ -163,6 +164,7 @@ function evalGearExpr(e, vars) {
   var a = evalGearExpr(e[1], vars), b = evalGearExpr(e[2], vars);
   switch (e[0]) {
     case '+': return a + b; case '-': return a - b; case '*': return a * b;
+    case 'min': return Math.min(a, b);
     case '/': return Math.trunc(a / b); case '>': return a > b ? 1 : 0;
   }
   return 0;
@@ -180,11 +182,13 @@ function gearBuffOn(p, id) {
   return !!(g && g.on && id in g.on && g.turns > g.on[id]);
 }
 
-function collectItemEffects(p, DB, parseItem) {
-  var fx = makeEmptyItemEffects();
+// sets: combo-engine.js만 넘긴다. {fx, list:[{id,label,fields}]} 이미 모은 fx에 세트 효과를 카드·장비와 같은 규칙으로 더한다.
+function collectItemEffects(p, DB, parseItem, sets) {
+  var fx = sets ? sets.fx : makeEmptyItemEffects();
   if (!p || !p.equip || typeof parseItem !== 'function' || !DB || !DB.items) return fx;
 
-  function ledger(entry) { fx.ledger.push(entry); }
+  var setId = null;
+  function ledger(entry) { if (setId) entry.sourceId = setId; fx.ledger.push(entry); }
 
   function collectSimpleFields(it, source, sourceType) {
     ['defRatioAttack','splashRange'].forEach(function(key){
@@ -382,7 +386,9 @@ function collectItemEffects(p, DB, parseItem) {
     // 계산식 효과. 'raceAtk.인간형'처럼 점이 있으면 종족·크기·스킬별 값이다.
     if (card.calc) {
       var wp = p.equip['무기'] && parseItem(p.equip['무기']);
-      var vars = { refine: refine || 0, weaponRefine: (wp && wp.refine) || 0, lv: Number(p.baseLv) || 1, jobLv: Number(p.jobLv) || 1 };
+      var slotRefine = function (slot) { var it = p.equip[slot] && parseItem(p.equip[slot]); return (it && it.refine) || 0; };
+      var vars = { shieldRefine: slotRefine('방패'), garmentRefine: slotRefine('걸칠것'), headRefine: slotRefine('투구_상단'),
+        refine: refine || 0, weaponRefine: (wp && wp.refine) || 0, lv: Number(p.baseLv) || 1, jobLv: Number(p.jobLv) || 1 };
       _ITEM_EFF_SIMPLE_STAT_KEYS.forEach(function (k) { vars[k] = Number(p[k]) || 1; });
       Object.keys(card.calc).forEach(function (path) {
         var n = evalGearExpr(card.calc[path], vars), at = path.split('.'), one = {};
@@ -476,7 +482,8 @@ function collectItemEffects(p, DB, parseItem) {
     }
   }
 
-  Object.keys(p.equip).forEach(function (eqKey) {
+  if (sets) sets.list.forEach(function (s) { setId = s.id; collectCardFields(s.fields, s.label, 0, 'combo'); });
+  else Object.keys(p.equip).forEach(function (eqKey) {
     var itemName = p.equip[eqKey];
     if (!itemName) return;
     var parsed = parseItem(itemName);
@@ -515,7 +522,7 @@ function collectItemEffects(p, DB, parseItem) {
 
   // 레거시 경로 전체 → proc 경로 전체 순서로 합친다(원본 processTurn의 두 별도 루프 순서와
   // 동일 -- 위 onHitEvent 주석 참조). 각 버퍼 내부는 이미 장비→카드 순서 그대로다.
-  fx.events.onHit = onHitLegacyBuffer.concat(onHitProcBuffer);
+  fx.events.onHit = fx.events.onHit.concat(onHitLegacyBuffer, onHitProcBuffer);
 
   return fx;
 }
@@ -645,8 +652,8 @@ function applyIncomingItemReduction(damage, context, stats) {
   var all = stats.cardDmgReduceAll;
   if (all) result *= (1 - all / 100);
   var raceMap = stats.cardRaceDmgReduce;
-  if (raceMap && ctx.attackerRace != null && raceMap[ctx.attackerRace]) {
-    result *= (1 - raceMap[ctx.attackerRace] / 100);
+  if (raceMap && ctx.attackerRace != null) { // 원작: subrace[종족] + subrace[RC_ALL]을 더한 뒤 한 번 적용
+    result *= (1 - ((raceMap[ctx.attackerRace] || 0) + (raceMap['모든 종족'] || 0)) / 100);
   }
   var elemMap = stats.cardElemReduce;
   if (elemMap && ctx.element != null) result *= (1 - elemMapValue(elemMap, ctx.element) / 100);
@@ -1649,7 +1656,7 @@ function applySelfDrain(p,stats,sec,log){
 // skill: 그 스킬에만 붙는 회복량(bSkillHeal). received: 자신이 받는 회복이면 받는 힐 증가(bHealpower2)까지
 function healPowerMul(stats,skill,received){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return 1;
-  return (1+((c.healPower||0)+((c.skillHeal&&c.skillHeal[skill])||0))/100)*(received?1+(c.healRecvPct||0)/100:1);
+  return (1+((c.healPower||0)+((c.skillHeal&&c.skillHeal[skill])||0))/100)*(received?1+((c.healRecvPct||0)+((c.skillHealRecv&&c.skillHealRecv[skill])||0))/100:1); // skillHealRecv: bSkillHeal2
 }
 // 회복 아이템의 HP 회복량(bAddItemHealRate)
 function itemHealMul(stats,name){
