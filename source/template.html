@@ -3594,6 +3594,17 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "거친 바람": "러프 윈드",
   "위대한 자연": "그레이트 네이쳐",
   "베리언트슈즈": "배리언트슈즈",
+  // 같은 원작 카드의 다른 표기 → 정식 카드 하나로 합친다 (2026-12-31)
+  "와일드로즈 카드": "와일드 로즈 카드",
+  "스카이 페티트 카드": "비행 쁘띠 카드",
+  "그린 페티트 카드": "지상 쁘띠 카드",
+  "쉘피쉬 카드": "조개 카드",
+  "스팀 고블린 카드": "고블린스팀라이더 카드",
+  "피치 트리 카드": "생도목 카드",
+  "에이션트 미라 카드": "에인션트미이라 카드",
+  "가름 카드": "하티 카드",
+  "언그라이언트 카드": "운골리안트 카드",
+  "폐수 난로 카드": "고철난로 카드",
   "바이슨혼": "들소의뿔",
   "데스노트": "죽음의 장부",
   "디스트럭션로드": "파괴의 지팡이"
@@ -3611,7 +3622,8 @@ function migrateItemKey(key){
   const original = m[2].trim();
   const baseName = canonicalItemName(original);
   const originalCards = m[4] ? m[4].split(',').map(s=>s.trim()) : [];
-  const cards = originalCards.map(c=>canonicalItemName(c));
+  // 박힌 카드는 ' 카드'를 뺀 이름으로 저장된다(<드레이크>). 이름표는 ' 카드'가 붙은 키다
+  const cards = originalCards.map(c=>{ const to=ITEM_KEY_ALIASES[c.endsWith(' 카드')?c:c+' 카드']; return to?to.replace(/ 카드$/,''):c; });
   const cardsChanged = cards.some((c,i)=>c!==originalCards[i]);
   if(baseName===original && !cardsChanged) return key;
   if(!m[1] && !m[3] && !m[4]) return baseName;
