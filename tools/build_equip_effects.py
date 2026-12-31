@@ -22,6 +22,8 @@ def plan():
         assert items[k]['type'] not in ('카드', '소모품', '재료', '잡템'), k
         f, left = cs.convert(r['script'], gear=True)
         assert not {'atk', 'def', 'matk'} & set(f), ('기본 성능과 겹치는 필드', k)
+        # base: 예전에 효과 몫까지 합쳐 적혀 있던 기본 성능의 원작 값(None = 없음). 그대로 두면 이중으로 더해진다.
+        for x, y in r.get('base', {}).items(): assert items[k].get(x) == y or '--write' in sys.argv or __name__ == '__main__', ('기본 성능', k, x)
         out[k] = (f, left)
     return items, ref, out
 
@@ -31,9 +33,12 @@ def current(v): return {x: v[x] for x in v if x not in META and x != 'notWorking
 
 def new_desc(old, f, left):
     """첫 문장(장비 소개)과 끝의 「(상·중·하단 겸용)」은 두고, 효과 설명만 새로 쓴다."""
-    head = re.match(r'[^.]*\.', old)[0]
+    head = re.match(r'[^.]*\.', old)
+    head = head[0] if head else ''
+    if '한글명 미정' in old and '한글명 미정' not in head: head += ' 한글명 미정.'
+    if f and re.search(r'\d ?%|[A-Z]\s?[+-]\d|(증가|감소|상승)(한다)?\.$', head): head = ''   # 소개 없이 효과만 적혀 있던 첫 문장
     tail = re.search(r'\([^()]*겸용\)\s*$', old)
-    s = head + (' ' + ' / '.join(cs.describe(f)) if f else '')
+    s = (head + (' ' + ' / '.join(cs.describe(f)) if f else '')).strip()
     if left: s += ' ※ 아직 작동 안 함: ' + ', '.join(left)
     return s + (' ' + tail[0].strip() if tail else '')
 
@@ -45,10 +50,11 @@ def main():
     before = json.loads(raw); changed = []
     for k, (f, left) in p.items():
         v = items[k]
-        if current(v) == f and v.get('notWorking', []) == left: continue
+        base = {x: y for x, y in ref[k].get('base', {}).items() if v.get(x) != y}
+        if current(v) == f and v.get('notWorking', []) == left and not base: continue
         nv = {}
         for x in v:
-            if x in META: nv[x] = v[x]
+            if x in META and base.get(x, 0) is not None: nv[x] = base.get(x, v[x])
             if x == 'desc':
                 nv['desc'] = new_desc(v['desc'], f, left); nv.update(f)
                 if left: nv['notWorking'] = left

@@ -88,10 +88,13 @@ var _ITEM_EFF_SIMPLE_COMBAT_KEYS = [
   // 누적 + ledger 기록 + mergeItemEffectsIntoBonus 병합까지 재사용한다.
   'matkPct', 'spCostRatePct', 'physicalDamagePct', 'attackSpCost',
   'aspdRatePct', 'rangedAtkPct', 'rangedCrit', 'critDmgPct', 'meleeReflectPct', 'magicReflectPct', 'delayReduction',
+  // 2차(542종): 10초마다 회복, 장비·VIT 방어 %, 받는 힐 %, 경험치 %, 물리 피해 감소 %, 즉사(HP 1) 확률, 명중률 %
+  'hpTick', 'spTick', 'defRatePct', 'healRecvPct', 'expPct', 'physDmgReduce', 'coma', 'hitPct',
   'spDrainSelf', 'healPower', // 장비 원작 대조(2026-12-31): 10초마다 SP 감소, 힐·생츄어리 회복량 %
 ];
 var _ITEM_EFF_COUNTER_KEYS = ['raceAtk', 'elemAtk', 'sizeAtk', 'magicRaceAtk', 'raceDmgReduce', 'elemReduce',
-  'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace', 'statusResist'];
+  'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace', 'statusResist',
+  'itemHeal', 'skillHeal', 'mobAtk', 'defIgnoreRacePct'];
 
 // P0 종료감사: _ITEM_EFF_SIMPLE_COMBAT_KEYS 중 소비처가 없는 키 -> unsupported[] 사유.
 // 값 자체는 여전히 정상 집계된다(위 forEach는 그대로 실행); 여기 있는 키만 "집계는 되지만
@@ -129,9 +132,40 @@ function isCardConditionMet(cond, p, refine) {
       case 'jobLineNot': return !inAny(CARD_JOB_LINES, v);
       case 'job': return inAny(CARD_JOBS, v);
       case 'jobNot': return !inAny(CARD_JOBS, v);
+      case 'jobNow': return v.indexOf(job) !== -1;                      // Class == Job_X (전승·상위 직업은 해당 없음)
+      case 'lvMax': return (Number(p.baseLv) || 1) <= v;
+      case 'jobLvMax': return (Number(p.jobLv) || 1) <= v;
+      case 'skillMin': return Object.keys(v).every(function (x) { return ((p.skills && p.skills[x]) || 0) >= v[x]; });
+      case 'skillBelow': return Object.keys(v).every(function (x) { return ((p.skills && p.skills[x]) || 0) < v[x]; });
+      case 'any': return v.some(function (x) { return isCardConditionMet(x, p, refine); });
+      case 'date': var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); return md >= v[0] && md <= v[1];
       default: return false; // 모르는 조건은 켜지 않는다
     }
   });
+}
+
+// 장비의 계산식(tools/card_script.py _expr): 숫자 | 변수 이름 | [연산자, 왼쪽, 오른쪽]. 나눗셈은 소수점을 버린다.
+function evalGearExpr(e, vars) {
+  if (typeof e === 'number') return e;
+  if (typeof e === 'string') return vars[e] || 0;
+  var a = evalGearExpr(e[1], vars), b = evalGearExpr(e[2], vars);
+  switch (e[0]) {
+    case '+': return a + b; case '-': return a - b; case '*': return a * b;
+    case '/': return Math.trunc(a / b); case '>': return a > b ? 1 : 0;
+  }
+  return 0;
+}
+// 장비의 일시 강화. 여러 장비가 겹쳐도 각자 남은 시간을 센다: on[id] = 전체 남은 초가 이 값 이하가 되면 끝.
+function startGearBuff(p, id, secs) {
+  if (!p.statusEffects) p.statusEffects = {};
+  var g = p.statusEffects.gearBuff, old = g ? g.turns : 0, on = {}, t = Math.max(old, secs);
+  if (g) Object.keys(g.on || {}).forEach(function (k) { if (old > g.on[k]) on[k] = g.on[k] + t - old; });
+  on[id] = t - secs;
+  p.statusEffects.gearBuff = { turns: t, on: on };
+}
+function gearBuffOn(p, id) {
+  var g = p.statusEffects && p.statusEffects.gearBuff;
+  return !!(g && g.on && id in g.on && g.turns > g.on[id]);
 }
 
 function collectItemEffects(p, DB, parseItem) {
@@ -182,6 +216,16 @@ function collectItemEffects(p, DB, parseItem) {
     if (sourceType === 'card' && it.matk) { // rAthena bMatk: calcStats의 flat MATK 자리(bonus.matk)
       fx.combat.matk = (fx.combat.matk || 0) + Number(it.matk);
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'matk', value: Number(it.matk), active: true });
+    }
+    // 장비가 효과로 더하는 ATK·DEF·MATK(기본 성능 atk·def와 구분한 이름)
+    [['bonusAtk', 'atk'], ['bonusDef', 'def'], ['bonusMatk', 'matk']].forEach(function (k) {
+      if (!it[k[0]]) return;
+      fx.combat[k[1]] = (fx.combat[k[1]] || 0) + Number(it[k[0]]);
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: k[1], value: Number(it[k[0]]), active: true });
+    });
+    if (it.weaponElement) {
+      fx.combat.weaponElement = it.weaponElement;
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'weaponElement', value: it.weaponElement, active: true });
     }
     if (it.doubleAtk) {
       var daN = Number(it.doubleAtk);
@@ -316,9 +360,22 @@ function collectItemEffects(p, DB, parseItem) {
     }
     // 순수 능력치·Job 레벨 N당 1 (rAthena readparam(bX)/N, JobLevel/N)
     Object.entries(card.statPer || {}).forEach(function (pair) {
-      var sum = [].concat(pair[1].from).reduce(function (a, k) { return a + (Number(p[k]) || 1); }, 0);
+      var sum = [].concat(pair[1].from).reduce(function (a, k) { return a + (Number(p[k === 'lv' ? 'baseLv' : k]) || 1); }, 0);
       addScaled(pair[0], Math.floor(sum / pair[1].per));
     });
+    // 계산식 효과. 'raceAtk.인간형'처럼 점이 있으면 종족·크기·스킬별 값이다.
+    if (card.calc) {
+      var wp = p.equip['무기'] && parseItem(p.equip['무기']);
+      var vars = { refine: refine || 0, weaponRefine: (wp && wp.refine) || 0, lv: Number(p.baseLv) || 1, jobLv: Number(p.jobLv) || 1 };
+      _ITEM_EFF_SIMPLE_STAT_KEYS.forEach(function (k) { vars[k] = Number(p[k]) || 1; });
+      Object.keys(card.calc).forEach(function (path) {
+        var n = evalGearExpr(card.calc[path], vars), at = path.split('.'), one = {};
+        if (at.length === 1) { addScaled(path, n); return; }
+        if (!n) return;
+        one[at[0]] = {}; one[at[0]][at[1]] = n;
+        collectSimpleFields(one, source, kind);
+      });
+    }
     if (kind === 'equipment') { // 카드는 collectLegacyDirectFields가 모은다
       if (card.hpDrain) onHitEvent(source, kind, 'hpDrain', card.hpDrain);
       if (card.spDrain) onHitEvent(source, kind, 'spDrain', card.spDrain);
@@ -331,9 +388,13 @@ function collectItemEffects(p, DB, parseItem) {
     });
     (card.skillSpell || []).forEach(function (e) { onHitEvent(source, kind, 'skillSpell', e); });
     (card.autoBuff || []).forEach(function (e, i) {
-      var id = source + '#' + i, on = p.statusEffects && p.statusEffects.gearBuff;
-      onHitEvent(source, kind, 'autoBuff', { id: id, rate: e.rate, turns: e.turns });
-      if (on && on.id === id) collectCardFields(e.give, source, refine, kind);
+      var id = source + '#' + i, payload = { id: id, rate: e.rate, turns: e.turns };
+      ['by', 'hurt', 'on'].forEach(function (k) { if (e[k]) payload[k] = e[k]; });
+      onHitEvent(source, kind, 'autoBuff', payload);
+      if (gearBuffOn(p, id)) collectCardFields(e.give, source, refine, kind);
+    });
+    ['skillGain', 'hitSp', 'selfStatus'].forEach(function (k) {
+      (card[k] || []).forEach(function (e) { onHitEvent(source, kind, k, e); });
     });
     [['hurtStatus', 'onDamaged'], ['hurtSpell', 'onDamaged'], ['killGain', 'onKill'], ['killDrop', 'onKill']].forEach(function (k) {
       (card[k[0]] || []).forEach(function (e) {
@@ -573,6 +634,8 @@ function applyIncomingItemReduction(damage, context, stats) {
   }
   var elemMap = stats.cardElemReduce;
   if (elemMap && ctx.element != null) result *= (1 - elemMapValue(elemMap, ctx.element) / 100);
+  var physCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.physDmgReduce;
+  if (physCut) result *= (1 - physCut / 100);
   var sizeMap = stats.itemEffects && stats.itemEffects.combat.sizeDmgReduce;
   if (sizeMap && sizeMap[ctx.attackerSize]) result *= (1 - sizeMap[ctx.attackerSize] / 100);
   var classMap = stats.itemEffects && stats.itemEffects.combat.classDmgReduce;
@@ -682,6 +745,7 @@ function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
   if (stats.cardBossAtk && target.isMvp) mul += stats.cardBossAtk / 100;
   var c = stats.itemEffects && stats.itemEffects.combat;
   if (c && c.groupAtk && target.group && c.groupAtk[target.group]) mul += c.groupAtk[target.group] / 100;
+  if (c && c.mobAtk && c.mobAtk[target.name]) mul += c.mobAtk[target.name] / 100;
   if (c && c.rangedAtkPct && stats.isRangedWeapon) mul += c.rangedAtkPct / 100;
   return mul;
 }
@@ -772,7 +836,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
       break;
     case 'seProc':
       // 원본: 이벤트가 존재하면(=원래 cardEff.seProc가 있었으면) 항상 random() 1회 호출.
-      applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.lv, srcLuk: context.stats && context.stats.luk, log: log, random: random });
+      applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.baseLv, srcLuk: context.stats && context.stats.luk, log: log, random: random });
       break;
     case 'lifesteal':
       // 원본 가드(chance&&spRate)는 이미 collectCardEffectObject가 이벤트를 만들 때
@@ -801,12 +865,12 @@ function _triggerOnHitEvent(context, evt, log, random) {
     case 'inflict':
       // 원본은 stun/confusion/random_debuff 각각 자기 하위 필드가 있을 때만 random()을
       // 부른다(세 필드가 모두 있으면 최대 3~4회 호출) -- 하위 필드 존재 여부로 개별 가드.
-      if (evt.stun) applyMobStatus(t, 'stun', { chance: evt.stun, srcLv: p.lv, log: log, random: random });
-      if (evt.confusion) applyMobStatus(t, 'chaos', { chance: evt.confusion, srcLv: p.lv, log: log, random: random });
+      if (evt.stun) applyMobStatus(t, 'stun', { chance: evt.stun, srcLv: p.baseLv, log: log, random: random });
+      if (evt.confusion) applyMobStatus(t, 'chaos', { chance: evt.confusion, srcLv: p.baseLv, log: log, random: random });
       if (evt.random_debuff && random() < evt.random_debuff) {
         var dbs = ['stun', 'silence', 'sleep', 'blind', 'confusion'];
         var d = dbs[Math.floor(random() * dbs.length)];
-        applyMobStatus(t, d, { srcLv: p.lv, log: log, random: random });
+        applyMobStatus(t, d, { srcLv: p.baseLv, log: log, random: random });
       }
       break;
     case 'autoSpell':
@@ -1019,8 +1083,11 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
   else if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
+    // 침투(방어 비례 피해)는 종족별 부분 방어 무시와 겹치지 않는다
     return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
   }
+  var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
+  if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
   return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
 }
 function normalWeaponDamage(p,s,t,se,DB,isC){
@@ -1069,7 +1136,9 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
+// known: 익힌 레벨로 나가고, 배우지 않았으면 lv(원작 max(getskilllv("X"),1))
 function cardSpellLevel(evt,p){
+  if(evt.known) return Math.max(evt.lv,(p.skills&&p.skills[evt.skill])||0);
   return evt.masterLv && ((p.skills&&p.skills[evt.skill])||0)>=evt.masterLv ? evt.masterLv : evt.lv;
 }
 // 종족별 크리티컬(bCriticalAddRace)·원거리 크리티컬(bCriticalLong)
@@ -1112,10 +1181,11 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
     var back=Math.max(1,Math.floor(damage*fx.combat.meleeReflectPct/100));
     m.currentHp-=back; log('🔄 <b>[피해 반사]</b> '+m.name+'에게 '+back+' 반사!','dmg-dealt');
   }
+  rollGearBuff(p,s,log,random,function(e){ return e.hurt&&(e.by||'physical')===kind; });
   (fx.events.onDamaged||[]).forEach(function(evt){
     if(m.currentHp<=0) return;
     if(evt.kind==='hurtStatus'&&kind==='physical'){
-      applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.lv,srcLuk:s&&s.luk,log:log,random:random});
+      applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.baseLv,srcLuk:s&&s.luk,log:log,random:random});
     } else if(evt.kind==='hurtSpell'&&(evt.by==='all'||(evt.by||'physical')===kind)){
       if(random()<evt.rate){
         var sk=DB&&DB.skills&&DB.skills[evt.skill];
@@ -1143,27 +1213,56 @@ function getCardKillDrops(mon,stats){
 }
 // 종족별 처치 경험치(bExpAddRace)
 function getCardExpMul(mon,stats){
-  var m=stats&&stats.itemEffects&&stats.itemEffects.combat.expRace;
-  return 1+((m&&m[mon.race])||0)/100;
+  var c=stats&&stats.itemEffects&&stats.itemEffects.combat, m=c&&c.expRace;
+  return 1+(((m&&m[mon.race])||0)+((c&&c.expPct)||0))/100;
 }
 // Trigger once per successful physical attack, never recursively from an auto-spell.
+function rollGearBuff(p,s,log,random,match){
+  (s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
+    if(e.kind!=='autoBuff'||!match(e)||!(random()<e.rate)) return;
+    startGearBuff(p,e.id,e.turns);
+    log('💪 <b>['+e.source+']</b> '+e.turns+'초 동안 힘이 솟습니다!','level-up');
+  });
+}
+// 플레이어 자신에게 걸리는 상태이상(무라마사의 저주 등). 면역·내성을 거치고, 저주는 LUK만큼 덜 걸린다.
+function applySelfStatus(p,s,key,chance,DB,log,random){
+  if(isStatusImmune(key,s)) return false;
+  var rate=chance*statusResistMul(key,s)*(key==='curse'?Math.max(0,1-(s.luk||0)/100):1);
+  if(!(random()<rate)) return false;
+  var d=DB&&DB.statusEffects&&DB.statusEffects[key];
+  (p.statusEffects=p.statusEffects||{})[key]={turns:(MOB_STATUS_DEF[key]||{}).secs||(d&&d.duration)||30};
+  log('⚠️ <b>[장비 부작용]</b> '+((d&&d.name)||key)+' 상태에 걸렸습니다!','warning');
+  return true;
+}
+// 물리 공격이 아닌 스킬을 쓴 뒤: 스킬별 발동(크로체스태프·앤젤릭링)과 마법 공격 시 일시 강화
+function triggerSkillCardUse(p,s,t,DB,log,name,skill,dealt,random){
+  random=random||Math.random;
+  rollGearBuff(p,s,log,random,function(e){ return e.on===name||(e.by==='magic'&&!e.hurt&&dealt&&skill&&skill.damageType!=='physical'); });
+  (s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
+    if(e.on!==name||(e.kind!=='skillGain'&&e.kind!=='skillSpell')) return;
+    if(e.kind==='skillSpell'&&skill&&skill.damageType==='physical') return; // 물리 스킬은 triggerWeaponCardHit이 맡는다
+    if(!(random()<e.rate)) return;
+    if(e.kind==='skillGain'){ p.sp=Math.min(p.maxSp,p.sp+e.sp); log('💜 <b>['+e.source+']</b> SP +'+e.sp,'heal'); return; }
+    var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&sk.effect(p,s,t,cardSpellLevel(e,p));
+    if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
+  });
+}
 function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
   random=random||Math.random;
+  rollGearBuff(p,s,log,random,function(e){ return !e.by&&!e.hurt&&!e.on; });
   (s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
-    if(e.kind==='autoBuff'){
-      if(random()<e.rate){
-        (p.statusEffects=p.statusEffects||{}).gearBuff={turns:e.turns,id:e.id};
-        log('💪 <b>['+e.source+']</b> '+e.turns+'초 동안 힘이 솟습니다!','level-up');
-      }
-    } else if(skillName&&e.on===skillName&&t&&t.currentHp>0){
-      if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.lv,srcLuk:s.luk,log:log,random:random});
+    if(e.kind==='selfStatus') applySelfStatus(p,s,e.se,e.chance,DB,log,random);
+    else if(e.kind==='hitSp'){ if(t&&t.race===e.race) p.sp=Math.min(p.maxSp,p.sp+e.sp); }
+    else if(skillName&&e.on===skillName&&t&&t.currentHp>0){
+      if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.baseLv,srcLuk:s.luk,log:log,random:random});
       else if(e.kind==='skillSpell'&&random()<e.rate){
-        var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&sk.effect(p,s,t,e.lv);
+        var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&sk.effect(p,s,t,cardSpellLevel(e,p));
         if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
       }
     }
   });
   var c=s.itemEffects&&s.itemEffects.combat||{};
+  if(c.coma&&t&&!t.isMvp&&t.currentHp>1&&random()<c.coma){ t.currentHp=1; log('☠️ <b>[코마]</b> '+t.name+'의 HP가 1이 되었습니다!','crit'); } // bComaClass
   if(c.attackSpCost) p.sp=Math.max(0,Math.min(Math.max(p.maxSp||0,p.sp),p.sp-c.attackSpCost)); // 음수 = 공격마다 SP 회복
   if(includeAutoSpell){
     var events=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='autoSpell' && e.onPhysicalSkill);
@@ -1177,10 +1276,19 @@ function applySelfDrain(p,stats,sec,log){
   var h=c.hpDrainSelf>0?due(c.hpDrainSelf):0, sp=c.spDrainSelf>0?due(c.spDrainSelf):0;
   if(h>0) p.hp=Math.max(1,p.hp-h);
   if(sp>0) p.sp=Math.max(0,p.sp-sp);
+  var gh=c.hpTick>0&&p.hp>0?Math.min(due(c.hpTick),p.maxHp-p.hp):0, gs=c.spTick>0?Math.min(due(c.spTick),p.maxSp-p.sp):0; // bHPRegenRate·bSPRegenRate
+  if(gh>0) p.hp+=gh;
+  if(gs>0) p.sp+=gs;
   if(h>0||sp>0) log('💀 <b>[장비 부작용]</b>'+(h>0?' HP -'+h:'')+(sp>0?' SP -'+sp:''),'dmg-recv');
 }
 // 힐·생츄어리 회복량 증가(bHealPower)
-function healPowerMul(stats){
-  var c=stats&&stats.itemEffects&&stats.itemEffects.combat;
-  return 1+((c&&c.healPower)||0)/100;
+// skill: 그 스킬에만 붙는 회복량(bSkillHeal). received: 자신이 받는 회복이면 받는 힐 증가(bHealpower2)까지
+function healPowerMul(stats,skill,received){
+  var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return 1;
+  return (1+((c.healPower||0)+((c.skillHeal&&c.skillHeal[skill])||0))/100)*(received?1+(c.healRecvPct||0)/100:1);
+}
+// 회복 아이템의 HP 회복량(bAddItemHealRate)
+function itemHealMul(stats,name){
+  var m=stats&&stats.itemEffects&&stats.itemEffects.combat.itemHeal;
+  return m?1+((m['*']||0)+(m[name]||0))/100:1;
 }

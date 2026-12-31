@@ -208,7 +208,7 @@ function runUseSkill(DB, G, name) {
     'parseItem', 'log', 'closeModal',
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
-    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul',
+    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse',
     consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
       useSkillSrc + '\nreturn useSkill;'
   );
@@ -218,7 +218,8 @@ function runUseSkill(DB, G, name) {
     (msg, type) => logs.push({ msg, type }), () => {},
     () => false, () => {}, () => {}, () => 1, () => {}, () => {},
     () => {}, () => 1, () => {}, () => {}, () => {}, () => {}, () => {},
-    makeCardApi().applyCardSkillBonus, makeCardApi().applyCardKillGain, makeCardApi().getCardExpMul
+    makeCardApi().applyCardSkillBonus, makeCardApi().applyCardKillGain, makeCardApi().getCardExpMul,
+    new Function(itemEffectsSrc + '\nreturn triggerSkillCardUse;')()
   );
   useSkillFn(name);
   return logs;

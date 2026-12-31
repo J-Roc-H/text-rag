@@ -6,7 +6,7 @@ convert(script) -> (fields, left)
 convert(script, gear=True)는 장비용이다(tools/build_equip_effects.py). 무기 속성·상태 내성처럼 장비에만 연 규칙이 더 있다.
 값은 원작 Script에서만 가져온다. 해석하지 못한 문장은 추측하지 않고 left로 보낸다.
 """
-import re
+import ast, re
 
 RACE = {'Brute': '동물', 'Demon': '악마', 'DemiHuman': '인간형', 'Insect': '곤충', 'Plant': '식물',
         'Undead': '언데드', 'Fish': '어류', 'Dragon': '드래곤', 'Angel': '천사', 'Formless': '무형'}
@@ -50,10 +50,35 @@ SKILL = {
 # 장비(gear=True)에서만 쓰는 스킬 이름
 GEAR_SKILL = {'SA_FROSTWEAPON': '프로스트 웨폰', 'SA_LIGHTNINGLOADER': '라이트닝 로더', 'SA_SEISMICWEAPON': '사이즈믹 웨폰',
               'SA_FLAMELAUNCHER': '프레임 런쳐', 'KN_PIERCE': '피어스', 'HT_FLASHER': '플래셔', 'AC_CHARGEARROW': '차지 애로우',
-              'BS_HAMMERFALL': '해머폴', 'RG_RAID': '기습'}
+              'BS_HAMMERFALL': '해머폴', 'RG_RAID': '기습', 'PR_TURNUNDEAD': '턴 언데드', 'PR_MAGNIFICAT': '마니피캇',
+              'AL_ANGELUS': '안젤루스', 'SM_RECOVERY': 'HP 회복력 향상', 'MG_SRECOVERY': 'SP 회복력 향상', 'AC_OWL': '올빼미의 눈',
+              'MC_OVERCHARGE': '오버챠지', 'WZ_ESTIMATION': '몬스터 정보', 'AL_RUWACH': '루아흐', 'MC_IDENTIFY': '아이템 감정',
+              'MC_LOUD': '고성방가', 'DC_DONTFORGETME': '나를 잊지 말아요', 'DC_SCREAM': '비명지르기', 'SA_DELUGE': '델쥬르',
+              'PR_ASPERSIO': '아스페르시오', 'BS_GREED': '탐욕', 'BS_WEAPONPERFECT': '웨폰 퍼펙션', 'PR_STRECOVERY': '리커버리',
+              'NV_FIRSTAID': '응급치료', 'HW_MAGICPOWER': '마법력 증폭', 'RG_BACKSTAP': '백 스탭', 'AM_ACIDTERROR': '애시드 테러',
+              'AM_DEMONSTRATION': '데몬스트레이션', 'MO_EXPLOSIONSPIRITS': '폭기', 'AS_SPLASHER': '베넘 스플래셔',
+              'CG_TAROTCARD': '타로카드 운명의 수레바퀴'}
+# 장비 Script는 같은 이름을 대소문자 다르게 적은 곳이 있다(원작은 구분하지 않는다)
+GEAR_ITEMS = {'1765': '오리데오콘 화살', '1753': '강철의 화살', '608': '이그드라실의 씨앗', '622': '무지개 당근', '530': '캔디 스트라이퍼',
+              '510': '파란허브', '605': '안티 페인멘트', '617': '오래된보라상자', '579': '맛있는 생선', '12018': '폭죽', '501': '빨간포션',
+              '502': '주홍포션', '503': '노란포션', '504': '하얀포션', '505': '파란포션', '547': '화이트 슬림 포션', '528': '몬스터 사료'}
+GEAR_ITEM_KO = {'12280': '성속성 두루마리', '12279': '불사속성 두루마리', '12354': '크리스마스 케이크', '6187': '빈 카드', '7618': '몬스터 크리스탈',
+                '12065': '그린 샐러드', '12069': '고대 입술 찜'}
+GEAR_MOB = {'2047': '나가'}   # 원작 몬스터 번호 -> 게임 몬스터 이름
+JOB_NOW = {'Job_Swordman': ['검사', '소드맨'], 'Job_Merchant': ['상인'], 'Job_Thief': ['도둑'], 'Job_Mage': ['마법사'], 'Job_Archer': ['궁수'],
+           'Job_Acolyte': ['복사'], 'Job_Whitesmith': ['화이트스미스'], 'Job_Creator': ['크리에이터'], 'Job_Lord_Knight': ['로드나이트']}
+NO_JOB = {'Job_Taekwon', 'Job_Ninja', 'Job_Gunslinger', 'Job_Soul_Linker'}   # 게임에 없는 직업
 SKILL_KO = {'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
             'WZ_FIREPILLAR': '파이어 필라', 'AL_HOLYLIGHT': '홀리 라이트', 'NPC_EARTHQUAKE': '어스퀘이크', 'LK_BERSERK': '버서크',
-            'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오'}
+            'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오',
+            'NPC_CRITICALWOUND': '치명적인 상처', 'NPC_ANTIMAGIC': '안티 매직', 'NPC_MAGICMIRROR': '매직 미러', 'NPC_STONESKIN': '스톤 스킨',
+            'NPC_PULSESTRIKE': '펄스 스트라이크', 'NPC_DARKSTRIKE': '다크 스트라이크', 'NPC_HELLPOWER': '헬 파워', 'NPC_VAMPIRE_GIFT': '뱀파이어 기프트',
+            'NPC_WIDESOULDRAIN': '와이드 소울 드레인', 'LK_JOINTBEAT': '조인트 비트', 'SN_SHARPSHOOTING': '샤프 슈팅', 'GS_SPREADATTACK': '스프레드 어택',
+            'GS_GLITTERING': '플립 더 코인', 'ITM_TOMAHAWK': '토마호크 던지기', 'RG_GANGSTER': '갱스터 파라다이스', 'RG_GRAFFITI': '그래피티',
+            'CR_FULLPROTECTION': '풀 케미컬 프로텍션', 'ST_FULLSTRIP': '풀 스트립', 'PA_SHIELDCHAIN': '쉴드 체인', 'PA_PRESSURE': '프레셔',
+            'WS_CARTTERMINATION': '카트 터미네이션', 'CG_ARROWVULCAN': '애로우 발칸', 'CH_SOULCOLLECT': '정신구 한꺼번에 모으기',
+            'TK_RUN': '달리기', 'TK_HIGHJUMP': '높이뛰기', 'TF_BACKSLIDING': '백 슬라이딩', 'ALL_WEWISH': '크리스마스 캐럴',
+            'WE_MALE': '부부 전용(남)', 'WE_FEMALE': '부부 전용(여)', 'WE_CALLPARTNER': '배우자 부르기'}
 # 원작 아이템 번호 -> 게임 아이템 이름(실존 여부는 build_card_effects.py가 확인)
 ITEMS = {'909': '젤로피', '7126': '라지 젤로피', '603': '오래된파란상자', '644': '선물상자', '715': '옐로우 젬스톤', '716': '레드 젬스톤',
          '717': '블루 젬스톤', '990': '레드 블러드', '991': '크리스탈 블루', '992': '윈드 오브 버듀어', '993': '그린 라이브',
@@ -84,7 +109,11 @@ NOT_KO = {
  'bAddMonsterDropItemGroup': '처치 시 무작위 아이템 획득', 'bAddDamageClass': '특정 몬스터 추가 피해', 'bAddDefMonster': '특정 몬스터 피해 변화',
  'bAddSkillBlow': '넉백', 'bHPRegenRate': '주기적 HP 회복', 'bSPRegenRate': '주기적 SP 회복', 'bSPRegenRate': '주기적 SP 회복', 'bRestartFullRecover': '부활 시 완전 회복',
  'bUnbreakableHelm': '투구 파괴 방지', 'bSplashRange': '스플래시', 'bWeaponComaRace': '즉사(코마)', 'bPerfectHitRate': '필중', 'bNoKnockback': '넉백 없음', 'bAddEff2': '자신에게 상태이상',
+ 'bUnbreakableShield': '방패 파괴 방지', 'bUnbreakableGarment': '걸칠것 파괴 방지', 'bUnbreakableShoes': '신발 파괴 방지',
+ 'bSpeedAddRate': '이동 속도 증가', 'bAddMonsterIdDropItem': '특정 몬스터 추가 획득',
 }
+CANON = {k.lower(): k for k in list(SIMPLE) + list(NOT_KO) + ['bAllStats', 'bCastrate', 'bAutoSpell', 'bAutoSpellWhenHit', 'bHitRate',
+         'bHealPower2', 'bMaxHPrate', 'bMaxSPrate', 'bSubClass', 'bAddClass']}
 
 
 def _split(src):
@@ -129,6 +158,15 @@ def _block(s):
             d += {'{': 1, '}': -1}.get(c, 0)
             if d == 0:
                 return s[1:i], s[i + 1:]
+    if re.match(r'if\s*\(', s):   # else if가 이어지면 끝까지 한 덩어리로 넘긴다
+        i = s.index('('); d = 0
+        for j in range(i, len(s)):
+            d += {'(': 1, ')': -1}.get(s[j], 0)
+            if d == 0: break
+        _, rest = _block(s[j + 1:])
+        m = re.match(r'\s*else\b', rest)
+        if m: _, rest = _block(rest[m.end():])
+        return s[:len(s) - len(rest)], rest
     k = _end(s)
     return s[:k + 1], s[k + 1:]
 
@@ -142,6 +180,52 @@ def _args(s):
             d += {'(': 1, ')': -1}.get(c, 0); cur += c
     out.append(cur.strip())
     return [a.strip('"') for a in out]
+
+
+def _gear_cond(c):
+    """장비에만 연 조건. 게임에 없는 직업만 가리키면 'never'."""
+    c = c.strip()
+    m = re.fullmatch(r'(BaseLevel|JobLevel)\s*<\s*(\d+)', c)
+    if m: return {'lvMax' if m[1] == 'BaseLevel' else 'jobLvMax': int(m[2]) - 1}
+    m = re.fullmatch(r'getskilllv\("(\w+)"\)\s*(==|<|>)\s*(\d+)', c)
+    if m:
+        ko, n = GEAR_SKILL.get(m[1]) or SKILL.get(m[1]), int(m[3])
+        if not ko: return 'never'
+        return {'skillBelow': {ko: n}} if m[2] == '<' else {'skillMin': {ko: n + (m[2] == '>')}}
+    m = re.fullmatch(r'gettime\(DT_MONTH\)\s*==\s*SEPTEMBER\s*&&\s*gettime\(DT_DAYOFMONTH\)>=(\d+)\s*&&\s*gettime\(DT_DAYOFMONTH\)<=(\d+)', c)
+    if m: return {'date': ['09-%02d' % int(m[1]), '09-%02d' % int(m[2])]}
+    c = re.sub(r'\|\|\s*\(BaseJob == Job_Taekwon && Class!=Job_Soul_Linker\)', '', c)
+    parts = [x.strip() for x in c.split('||')]
+    if len(parts) > 1 and all(x.startswith('readparam') for x in parts): return {'any': [_cond(x) for x in parts]}
+    jobs = [re.fullmatch(r'(\w+)\s*==\s*(Job_\w+)', x) for x in parts]
+    if not all(jobs): return None
+    jobs = [(m[1].lower(), m[2]) for m in jobs if m[2] not in NO_JOB]
+    if not jobs: return 'never'
+    if all(k == 'baseclass' for k, _ in jobs): return {'jobLine': [JOB[j] for _, j in jobs]}
+    if all(k == 'class' for k, _ in jobs): return {'jobNow': sum((JOB_NOW[j] for _, j in jobs), [])}
+    if all(k == 'basejob' for k, _ in jobs): return {'job': [j for _, j in jobs]}
+    return None
+
+
+_OPS = {ast.Add: '+', ast.Sub: '-', ast.Mult: '*', ast.Div: '/', ast.Gt: '>'}
+
+
+def _expr(x):
+    """원작 계산식 -> 숫자 | 변수 이름 | [연산자, 왼쪽, 오른쪽]. 읽지 못하면 None. 나눗셈은 원작처럼 소수점을 버린다."""
+    x = re.sub(r'getequiprefinerycnt\(EQI_HAND_R\)', 'weaponRefine', x.strip())
+    x = re.sub(r'getrefine\(\)|getequiprefinerycnt\(EQI_(?:GARMENT|SHOES|ARMOR)\)', 'refine', x)
+    x = re.sub(r'readparam\(b(\w+)\)', lambda m: m[1].lower(), x)
+    x = re.sub(r'\bBaseLevel\b', 'lv', x); x = re.sub(r'\bJobLevel\b', 'jobLv', x)
+    names = {'refine', 'weaponRefine', 'lv', 'jobLv', 'str', 'agi', 'vit', 'int', 'dex', 'luk'}
+    def go(n):
+        if isinstance(n, ast.Constant) and isinstance(n.value, int): return n.value
+        if isinstance(n, ast.Name) and n.id in names: return n.id
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return ['-', 0, go(n.operand)]
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return [_OPS[type(n.op)], go(n.left), go(n.right)]
+        if isinstance(n, ast.Compare) and len(n.ops) == 1 and type(n.ops[0]) in _OPS: return ['>', go(n.left), go(n.comparators[0])]
+        raise ValueError
+    try: return go(ast.parse(x, mode='eval').body)
+    except (SyntaxError, ValueError): return None
 
 
 def _cond(c):
@@ -163,6 +247,9 @@ def _negate(w):
     if 'refineMax' in w: return {'refineMin': w['refineMax'] + 1}
     if 'refineMin' in w: return {'refineMax': w['refineMin'] - 1}
     if 'baseMin' in w: return {'baseBelow': w['baseMin']}
+    if 'jobLine' in w: return {'jobLineNot': w['jobLine']}
+    if 'skillMin' in w: return {'skillBelow': w['skillMin']}
+    if 'skillBelow' in w: return {'skillMin': w['skillBelow']}
     raise ValueError(w)
 
 
@@ -204,12 +291,79 @@ def _refine_rate(x):
     return (int(m[1]), int(m[2] or m[3])) if m else None
 
 
+SELF_STATUS = {'Curse', 'Blind', 'Silence', 'Poison', 'Bleeding'}   # 플레이어에게 걸었을 때 게임에서 실제로 작동하는 상태
+
+
 def _gear(f, kind, b, a, no):
     """장비에만 연 규칙. 처리했으면 True."""
     strip = lambda x: re.sub(r'^(RC2?|Ele|Eff|Size|Class)_', '', x)
     n = _num(a[-1]) if a else None
     skill = lambda x: GEAR_SKILL.get(x) or SKILL.get(x)
+    def calc(path, x):
+        e = _expr(x)
+        if e is None: return False
+        assert path not in f.get('calc', {}), path
+        f.setdefault('calc', {})[path] = e; return True
+    if b == 'bAllStats' and n is None: return all([calc(k, a[0]) for k in ('str', 'agi', 'vit', 'int', 'dex', 'luk')])
+    race = lambda x: strip(x)[:1].upper() + strip(x)[1:]
     if b == 'bAtkEle': f['element'] = ELE[strip(a[0])]
+    elif kind == 'bonus' and b in SIMPLE and n is None and not re.fullmatch(
+            r'\(?readparam\(b\w+\)/\d+\)?|\(JobLevel/\d+\)|getrefine\(\)(?:\*-?\d+)?|-\(readparam\(bAgi\)\+BaseLevel\)', a[0]):
+        return calc(SIMPLE[b], a[0])
+    elif b in ('bAddRace', 'bSubRace') and len(a) == 2 and n is None and race(a[0]) in PLAYER_RACE: pass
+    elif b in ('bAddRace', 'bSubRace') and len(a) == 2 and n is None and race(a[0]) in RACE:
+        return calc(('raceAtk.' if b == 'bAddRace' else 'raceDmgReduce.') + RACE[race(a[0])], a[1])
+    elif b == 'bSubSize' and n is None: return calc('sizeDmgReduce.' + SIZE[strip(a[0])], a[1])
+    elif b == 'bSubSize' and a[0] in ('0', '1', '2'): _add(f, 'sizeDmgReduce', list(SIZE.values())[int(a[0])], n)
+    elif b == 'bSkillAtk' and skill(a[0]) and n is None: return calc('skillDmg.' + skill(a[0]), a[1])
+    elif b == 'bSkillAtk' and a[0] in GEAR_SKILL: _add(f, 'skillDmg', GEAR_SKILL[a[0]], n)
+    elif b == 'bSubEle' and len(a) == 3 and strip(a[0]) == 'All' and a[2] == 'BF_WEAPON': f['physDmgReduce'] = _num(a[1])
+    elif b in ('bAddEle', 'bSubEle') and len(a) == 2 and strip(a[0]).capitalize() in ELE:
+        _add(f, 'elemAtk' if b == 'bAddEle' else 'elemReduce', ELE[strip(a[0]).capitalize()], n)
+    elif b == 'bExpAddRace' and strip(a[0]) != race(a[0]): _add(f, 'expRace', RACE[race(a[0])], n)
+    elif b == 'bExpAddClass' and strip(a[0]) == 'All': f['expPct'] = n
+    elif b == 'bSubClass' and strip(a[0]) == 'All': f['dmgReduceAll'] = f.get('dmgReduceAll', 0) + n
+    elif b in ('bAddRace2', 'bSubRace2') and strip(a[0]) == 'Ninja': no('닌자 무리(게임에 없는 몬스터)에게 주고받는 피해')
+    elif b == 'bIgnoreDefRaceRate':
+        if race(a[0]) not in PLAYER_RACE: _add(f, 'defIgnoreRacePct', RACE[race(a[0])], n)
+    elif b == 'bIgnoreMdefClassRate': no('MDEF 무시')
+    elif b == 'bDefRate' and n is not None: f['defRatePct'] = n
+    elif b == 'bDef2Rate' and n is not None:
+        assert f.get('defRatePct') == n, '두 방어 비율이 다르다'
+    elif b == 'bHitRate' and n is not None: f['hitPct'] = n
+    elif b in ('bHPRegenRate', 'bSPRegenRate') and int(a[0]) * 10000 % int(a[1]) == 0:
+        f['hpTick' if b[1] == 'H' else 'spTick'] = int(a[0]) * 10000 // int(a[1])
+    elif b == 'bHealPower2' and n is not None: f['healRecvPct'] = n
+    elif b == 'bSkillHeal' and a[0] == 'AL_HEAL': _add(f, 'skillHeal', '힐', n)
+    elif b == 'bAddItemHealRate': 
+        if len(a) == 1: _add(f, 'itemHeal', '*', n)
+        elif a[0] in GEAR_ITEMS: _add(f, 'itemHeal', GEAR_ITEMS[a[0]], n)
+        else: return False
+    elif b == 'bAddItemGroupHealRate' and a[0] == 'IG_Potion':   # 원작 묶음 POTION의 구성품
+        for x in ('501', '502', '503', '504'): _add(f, 'itemHeal', GEAR_ITEMS[x], n)
+    elif b == 'bSPDrainValueRace': f.setdefault('hitSp', []).append({'race': RACE[race(a[0])], 'sp': n})
+    elif b == 'bComaClass' and strip(a[0]) == 'Normal': f['coma'] = n / 10000
+    elif b == 'bAddDamageClass' and a[0] in GEAR_MOB: _add(f, 'mobAtk', GEAR_MOB[a[0]], n)
+    elif b == 'bAddDamageClass' and a[0] in ('1916', '1917'): no('사탄 모로크(게임에 없는 몬스터)에게 주는 피해 증가')
+    elif b == 'bAddEff2' and strip(a[0]) in SELF_STATUS: f.setdefault('selfStatus', []).append({'se': STATUS[strip(a[0])], 'chance': n / 10000})
+    elif b == 'bAddEff2': no('공격 시 자신에게 ' + STATUS_KO[strip(a[0])])
+    elif b == 'bAddEff' and len(a) == 3 and 'ATF_SELF' in a[2] and strip(a[0]) in SELF_STATUS and strip(a[0]) in MOB_STATUS and _num(a[1]):
+        e = strip(a[0]); se, turns = MOB_STATUS[e]; c = int(a[1]) / 10000
+        if 'ATF_TARGET' in a[2]: f.setdefault('hitStatus', []).append({'se': se, 'chance': c, 'turns': turns})
+        f.setdefault('selfStatus', []).append({'se': STATUS[e], 'chance': c})
+    elif b == 'bAddMonsterDropItem' and a[0] in GEAR_ITEMS:
+        e = {'item': GEAR_ITEMS[a[0]], 'rate': n / 100}
+        if len(a) == 3: e['race'] = RACE[race(a[1])]
+        f.setdefault('killDrop', []).append(e)
+    elif b == 'bAddMonsterDropItem' and a[0] in GEAR_ITEM_KO: no('처치 시 ' + GEAR_ITEM_KO[a[0]] + ' 획득')
+    elif b == 'bAutoSpellOnSkill' and skill(a[0]) and skill(a[1]) and a[2].startswith('max(getskilllv('):
+        f.setdefault('skillSpell', []).append({'on': skill(a[0]), 'skill': skill(a[1]), 'lv': 1, 'known': True, 'rate': int(a[3]) / 1000})
+    elif b in ('bAutoSpell', 'bAutoSpellWhenHit') and skill(a[0]) and _num(a[2]) and (a[0] in GEAR_SKILL or _num(a[1]) is None) \
+            and (_num(a[1]) or re.fullmatch(r'getskilllv\("\w+"\)|max\((?:1,getskilllv\("\w+"\)|getskilllv\("\w+"\),1)\)', a[1])):
+        e = {'skill': skill(a[0]), 'lv': _num(a[1]) or 1, 'rate': int(a[2]) / 1000}
+        if _num(a[1]) is None: e['known'] = True
+        if len(a) > 3 and 'BF_MAGIC' in a[3]: e['by'] = 'all' if 'BF_WEAPON' in a[3] else 'magic'
+        f.setdefault('hitSpell' if b == 'bAutoSpell' else 'hurtSpell', []).append(e)
     elif b == 'bResEff' and _refine_rate(a[1]) and _refine_rate(a[1])[0] < 10000:
         v, per = _refine_rate(a[1]); k = STATUS[strip(a[0])]
         _add(f, 'statusResist', k, v / 100)
@@ -256,24 +410,45 @@ def convert(script, items=None, gear=False):
                     else: c[k] = c.get(k, 0) + v
                 return
         conds.append(dict({'if': w}, **sub))
+    if gear:
+        for m in re.finditer(r'(\.@\w+)\s*=\s*([^;]+);', script or ''): script = script.replace(m[0], '').replace(m[1], m[2].strip())
     for st in _split(script or ''):
         if st[0] == 'if':
             _, c, body, els = st
             if re.fullmatch(r'!isequipped\([\d,\s]+\)', c.strip()):   # 네 장 세트를 다 꽂으면 꺼지는 조건: 세트는 콤보 엔진 소관
                 f2, l2 = convert(body, items, gear); f.update(f2); [no(x) for x in l2]; continue
+            if gear and 'strcharinfo' in c: no('특정 지역에서만 받는 효과'); continue
             if gear and 'vip_status' in c: no('VIP 서버 전용 추가 효과'); continue
-            w = _cond(c)
+            w = _gear_cond(c) if gear else None
+            if w == 'never':
+                no('게임에 없는 직업 전용 효과' if 'getskilllv' not in c else SKILL_KO[re.search(r'"(\w+)"', c)[1]] + ' 관련 효과')
+                if els: f2, l2 = convert(els, items, gear); f.update(f2); [no(x) for x in l2]
+                continue
+            w = w or _cond(c)
             for ww, b in ((w, body), (_negate(w) if w and els else None, els)):
                 if not b: continue
                 if ww is None: no('조건부 효과'); continue
                 f2, l2 = convert(b, items, gear); [no(x) for x in l2]
-                if f2: when(ww, f2)
+                if 'jobLineNot' in ww and set(f2) == {'cond'} and all({'jobLine', 'job'} & set(x['if']) for x in f2['cond']):
+                    for x in f2['cond']: when(x['if'], {k: v for k, v in x.items() if k != 'if'})   # else if로 이어진 직업별 효과
+                elif f2: when(ww, f2)
             continue
         s = st[1]
         if not s: continue
-        m = re.match(r'(bonus[2-5]?|skill|autobonus2?)\s+(.*)$', s, re.S)
+        if gear and re.match(r'sc_start SC_WINDWEAPON\b', s): f['weaponElement'] = '풍속성'; continue
+        m = re.match(r'(bonus[2-5]?|skill|autobonus[23]?)\s+(.*)$', re.sub(r'^Skill\b', 'skill', s) if gear else s, re.S)
         if not m: no('특수 효과'); continue
         kind, a = m[1], _args(m[2])
+        if gear and kind.startswith('autobonus'):
+            body = a[0].replace('\\"', '"').strip().strip('{}').strip(); f2, l2 = convert(body, items, True)
+            e = {'rate': int(a[1]) / 1000, 'turns': max(1, int(a[2]) // 1000), 'give': f2}
+            sp = re.search(r'\bheal 0,(\d+);', a[4]) if len(a) > 4 else None
+            if kind == 'autobonus3' and not body and sp: f.setdefault('skillGain', []).append({'on': SKILL[a[3]], 'rate': e['rate'], 'sp': int(sp[1])}); continue
+            if not f2 or l2 or (kind == 'autobonus3' and a[3] not in SKILL and a[3] not in ('PR_SANCTUARY', 'AM_POTIONPITCHER')): no('일시 강화 발동'); continue
+            if kind == 'autobonus2': e['hurt'] = True
+            if kind == 'autobonus3': e['on'] = {'PR_SANCTUARY': '생츄어리', 'AM_POTIONPITCHER': '포션 피쳐'}.get(a[3]) or SKILL[a[3]]
+            elif 'MAGIC' in a[3]: e['by'] = 'magic'
+            f.setdefault('autoBuff', []).append(e); continue
         if kind.startswith('autobonus'):
             f2, l2 = convert(a[0].replace('\\"', '"').strip().strip('{}'), items, gear) if gear and kind == 'autobonus' else ({}, [1])
             if f2 and not l2 and 'WEAPON' in a[3]: f.setdefault('autoBuff', []).append({'rate': int(a[1]) / 1000, 'turns': int(a[2]) // 1000, 'give': f2})
@@ -285,7 +460,7 @@ def convert(script, items=None, gear=False):
             else: no((SKILL_KO.get(a[0], a[0])) + ' 스킬 사용')
             continue
         b, a = a[0], a[1:]
-        if gear and b == 'bMaxHPRate': b = 'bMaxHPrate'
+        if gear: b = CANON.get(b.lower(), b)
         if gear and _gear(f, kind, b, a, no): continue
         strip = lambda x: re.sub(r'^(RC2?|Ele|Eff|Size|Class)_', '', x)
         n = _num(a[-1]) if a else None
@@ -382,6 +557,9 @@ def convert(script, items=None, gear=False):
             f.setdefault('killDrop', []).append(e)
         else: no(NOT_KO.get(b, b))
     if conds: f['cond'] = conds
+    if gear:   # 장비의 atk·def는 기본 성능이라, 효과로 더하는 값은 이름을 나눈다
+        for k in ('atk', 'def', 'matk'):
+            if k in f: f['bonus' + k.capitalize()] = f.pop(k)
     f = {k: v for k, v in f.items() if v not in (0, {}, [], None)}
     return f, left
 
@@ -413,7 +591,36 @@ def _grp(d, fmt):
 def _rn(names): return '·'.join(n if n.endswith('형') else n + '형' for n in names.split('·'))
 
 
+VAR_KO = {'refine': '제련도', 'weaponRefine': '무기 제련도', 'lv': '레벨', 'jobLv': 'Job 레벨'}
+
+
+def _say(e, top=True):
+    if isinstance(e, (int, str)): return VAR_KO.get(e) or (f'순수 {e.upper()}' if isinstance(e, str) else str(e))
+    op, a, b = e
+    if op == '-' and a == 0: return '-' + _say(b, False)
+    if op == '>': return f'{_say(a, False)} {b + 1} 이상이면'
+    if op == '*' and isinstance(b, list) and b[0] == '>': return f'({_say(b)} {_say(a)})'
+    else: t = f"{_say(a, not isinstance(a, list) or op in '+-' or a[0] in '*/')}{ {'*': '×', '/': '÷'}.get(op, op)}{_say(b, op == '+' and isinstance(b, list) and b[0] in '*/')}"
+    return t if top else f'({t})'
+
+
+def _calc_ko(k, e):
+    k, _, sub = k.partition('.'); v = _say(e)
+    if sub: return {'raceAtk': f'{_rn(sub)} 몬스터에게 주는 물리 피해 +({v})%', 'raceDmgReduce': f'{_rn(sub)}에게 받는 피해 -({v})%',
+                    'sizeDmgReduce': f'{sub}에게 받는 피해 -({v})%', 'skillDmg': f'{sub} 피해 +({v})%'}[k]
+    if k == 'meleeReflectPct': return f'근접 물리 피해의 ({v})% 반사'
+    if isinstance(e, list) and e[0] == '-' and e[1] == 0: return f'{STAT_KO[k]} {v}'
+    return f'{STAT_KO[k]} +({v})' if k in STAT_KO else f'{PCT_KO[k]} +({v})%'
+
+
 def _when(w):
+    if 'any' in w: return ' 또는 '.join(_when(x) for x in w['any'])
+    if 'lvMax' in w: return f"레벨 {w['lvMax']} 이하"
+    if 'jobLvMax' in w: return f"Job 레벨 {w['jobLvMax']} 이하"
+    if 'skillMin' in w: return '·'.join(f'{k} Lv.{v} 이상 습득' for k, v in w['skillMin'].items())
+    if 'skillBelow' in w: return '·'.join(f'{k} Lv.{v} 미만' for k, v in w['skillBelow'].items())
+    if 'jobNow' in w: return '·'.join(x for x in w['jobNow'] if x != '소드맨') + ' 직업일 때'
+    if 'date' in w: return f"매년 {int(w['date'][0][:2])}월 {int(w['date'][0][3:])}일~{int(w['date'][1][3:])}일"
     if 'refineMax' in w: return f"제련도 {w['refineMax']}이하"
     if 'refineMin' in w: return f"제련도 {w['refineMin']}이상"
     for k, t in (('baseMin', '이상'), ('baseBelow', '미만')):
@@ -433,10 +640,18 @@ def describe(f):
     else: skip = set()
     for k, t in STAT_KO.items():
         if k in f and k not in skip: o.append(f'{t} {_sg(f[k])}')
+    for k, t in (('bonusAtk', 'ATK'), ('bonusDef', 'DEF'), ('bonusMatk', 'MATK')):
+        if k in f: o.append(f'{t} {_sg(f[k])}')
+    for k, t in (('hitPct', '명중률'), ('defRatePct', '방어력(DEF·VIT 방어)'), ('expPct', '처치 경험치'), ('healRecvPct', '받는 힐 회복량')):
+        if k in f: o.append(f'{t} {_sg(f[k])}%')
+    calc = dict(f.get('calc', {}))
+    if all(calc.get(k) == calc.get('str') is not None for k in ('str', 'agi', 'vit', 'int', 'dex', 'luk')):
+        o.append(f"모든 능력치 +({_say(calc['str'])})"); [calc.pop(k) for k in ('str', 'agi', 'vit', 'int', 'dex', 'luk')]
+    for k, e in calc.items(): o.append(_calc_ko(k, e))
     for k, t in PCT_KO.items():
         if k in f: o.append(f'{t} {_sg(f[k])}%')
     for k, v in f.get('refineStat', {}).items():
-        o.append(f"제련도 1당 {'변동 캐스팅 ' + _sg(-v * 100) + '%' if k == 'castReduction' else '마법 반사 확률 +' + str(v) + '%' if k == 'magicReflectPct' else '힐 회복량 ' + _sg(v) + '%' if k == 'healPower' else STAT_KO[k] + ' ' + _sg(v)}")
+        o.append(f"제련도 1당 {'변동 캐스팅 ' + _sg(-v * 100) + '%' if k == 'castReduction' else '마법 반사 확률 +' + str(v) + '%' if k == 'magicReflectPct' else '힐 회복량 ' + _sg(v) + '%' if k == 'healPower' else '근접 물리 피해 반사 ' + _sg(v) + '%' if k == 'meleeReflectPct' else PCT_KO[k] + ' ' + _sg(v) + '%' if k in PCT_KO else STAT_KO[k] + ' ' + _sg(v)}")
     for k, v in f.get('statPer', {}).items():
         if v['from'] == ['agi', 'lv']: o.append(f'{STAT_KO[k]}이 순수 AGI와 레벨의 합만큼 감소'); continue
         o.append((f"Job 레벨 {v['per']}당" if v['from'] == 'jobLv' else f"순수 {v['from'].upper()} {v['per']}당") + f" {STAT_KO.get(k) or PCT_KO[k]} +1{'' if k in STAT_KO else '%'}")
@@ -446,6 +661,17 @@ def describe(f):
     if f.get('defIgnore'): o.append('모든 몬스터의 방어력 무시' if f['defIgnore'] is True else '일반 몬스터의 방어력 무시')
     if f.get('defIgnoreRace'): o.append(f"{_rn('·'.join(f['defIgnoreRace']))} 몬스터의 방어력 무시")
     if 'healPower' in f: o.append(f"힐 회복량 {_sg(f['healPower'])}%")
+    for k, v in f.get('skillHeal', {}).items(): o.append(f'{k} 스킬 회복량 {_sg(v)}%')
+    o += _grp(f.get('itemHeal', {}), lambda n, v: ('회복 아이템' if n == '*' else n) + f'의 HP 회복량 {_sg(v)}%')
+    o += _grp(f.get('mobAtk', {}), lambda n, v: f'{n}에게 주는 물리 피해 {_sg(v)}%')
+    o += _grp(f.get('defIgnoreRacePct', {}), lambda n, v: f'{_rn(n)} 몬스터의 방어력 {v}% 무시')
+    if 'physDmgReduce' in f: o.append(f"받는 물리 피해 {_sg(-f['physDmgReduce'])}%")
+    if 'weaponElement' in f: o.append(f"무기를 {f['weaponElement']}으로 변경")
+    if 'coma' in f: o.append(f"물리 공격 시 {_pc(f['coma'])} 확률로 일반 몬스터의 HP를 1로 만듦")
+    for e in f.get('hitSp', []): o.append(f"{_rn(e['race'])} 몬스터를 물리 공격할 때마다 SP {_sg(e['sp'])}")
+    for e in f.get('selfStatus', []): o.append(f"물리 공격 시 {_pc(e['chance'])} 확률로 자신에게 {IMM_KO[e['se']]}")
+    for k, t in (('hpTick', 'HP'), ('spTick', 'SP')):
+        if k in f: o.append(f'10초마다 {t} {_sg(f[k])}')
     if f.get('defRatioAttack'): o.append('적 방어력에 비례한 물리 피해')
     if f.get('splashRange'): o.append(f"일반 공격 스플래시(거리 {f['splashRange']})")
     c = f.get('attackSpCost')
@@ -474,15 +700,16 @@ def describe(f):
         for e in f.get(k, []): o.append(f"{t} {_pc(e['chance'])} 확률로 적에게 {MOB_KO[e['se']]}")
     for e in f.get('skillStatus', []):
         o.append(f"{e['on']} 명중 시 {_pc(e['chance'])} 확률로 적에게 {MOB_KO[e['se']]}" + (f"(제련도 1당 +{_pc(e['perRefine'])})" if 'perRefine' in e else ''))
-    for e in f.get('skillSpell', []): o.append(f"{e['on']} 명중 시 {_pc(e['rate'])} 확률로 {e['skill']} Lv.{e['lv']} 자동 시전")
-    for e in f.get('autoBuff', []): o.append(f"물리 공격 시 {_pc(e['rate'])} 확률로 {e['turns']}초 동안 {', '.join(describe(e['give']))}")
+    for e in f.get('skillSpell', []): o.append(f"{e['on']} {'사용' if e['on'] == '힐' else '명중'} 시 {_pc(e['rate'])} 확률로 {e['skill']} Lv.{e['lv']} 자동 시전" if not e.get('known') else f"{e['on']} 사용 시 {_pc(e['rate'])} 확률로 {e['skill']} 자동 시전(익힌 레벨, 없으면 Lv.1)")
+    for e in f.get('skillGain', []): o.append(f"{e['on']} 사용 시 {_pc(e['rate'])} 확률로 SP +{e['sp']}")
+    for e in f.get('autoBuff', []): o.append(f"{e['on'] + ' 사용' if 'on' in e else ('마법 ' if e.get('by') else '물리 ') + ('피격' if e.get('hurt') else '공격')} 시 {_pc(e['rate'])} 확률로 {e['turns']}초 동안 {', '.join(describe(e['give']))}")
     for k, t in (('hpDrain', 'HP'), ('spDrain', 'SP')):
         if k in f: o.append(f"일반 공격 시 {_pc(f[k]['rate'])} 확률로 피해량의 {_pc(f[k]['pct'])}를 {t}로 흡수")
     for k, t in (('hitSpell', '일반 공격 시'), ('hurtSpell', '피격 시')):
         for e in f.get(k, []):
             t2 = {'magic': '마법 ', 'all': '물리·마법 '}.get(e.get('by'), '물리 ' if k == 'hurtSpell' else '') + t
             top = f"(Lv.{e['masterLv']} 습득 시 Lv.{e['masterLv']})" if 'masterLv' in e else ''
-            o.append(f"{t2} {_pc(e['rate'])} 확률로 {e['skill']} Lv.{e['lv']}{top} 자동 시전")
+            o.append(f"{t2} {_pc(e['rate'])} 확률로 {e['skill']} " + ('자동 시전(익힌 레벨, 없으면 Lv.1)' if e.get('known') else f"Lv.{e['lv']}{top} 자동 시전"))
     for e in f.get('killGain', []):
         o.append(f"{'마법으로' if e.get('by') == 'magic' else '근접 물리로'} {_rn(e['race']) + ' ' if 'race' in e else ''}처치 시 " + '·'.join(f'{k.upper()} +{e[k]}' for k in ('hp', 'sp') if k in e))
     by = {}
