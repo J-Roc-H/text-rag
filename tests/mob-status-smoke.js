@@ -94,4 +94,50 @@ assert.ok(html.includes('s.hit-mobFlee(t)') && html.includes("held==='sleep'?2:1
 assert.strictEqual(html.match(/elementMatrix[^\n]{0,60}\[[tm]\.element\]/), null, '피해 속성은 mobElem으로 읽는다');
 { const m = mob(); F.triggerCardHurt({ hp: 1, lv: 50 }, { itemEffects: { events: { onDamaged: [{ kind: 'hurtStatus', se: 'blind', chance: 1, turns: 30 }] }, combat: {} } }, m, {}, () => {}, 10, 'physical', () => 0); assert.ok(m.statusEffects.blind > 0); }
 Object.values(items).forEach(v => { if (v.hitEffect && F.MOB_STATUS_DEF[v.hitEffect.se]) assert.strictEqual(v.hitEffect.turns, F.MOB_STATUS_DEF[v.hitEffect.se].secs); });
+
+// ── 아이스 월·속성 배율·빠졌던 상태 효과: 실제 스킬 코드를 그대로 돌린다 ──
+{
+  const elementMatrix = JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const cut = (name, end) => { const i = html.indexOf('"' + name + '":{ rank'); return html.slice(i, html.indexOf(end, i) + end.length); };
+  const one = name => cut(name, '\n').trim().replace(/,$/, '');
+  const many = name => cut(name, '\n}}');
+  let rnd = 0;
+  const run = new Function('Date', 'Math', 'G', 'DB', 'log', src + '\nreturn { api: { raiseIceWall, canIceWallBlock, mobCanApproach, tickMobStatus, skillElem, applyMobStatus }, skills: {' +
+    [one('아이스 월'), one('프로스트 노바'), one('스톰 가스트'), one('메테오 스톰'), one('네이팜 비트'), many('그랜드 크로스'), many('홀리 크로스')].join(',\n') + '} };');
+  const G = { battles: [] }, DB = { elementMatrix };
+  const M = Object.create(Math, { random: { value: () => rnd } }); ['floor', 'max', 'min', 'round', 'trunc'].forEach(k => { M[k] = Math[k]; });
+  const { api, skills } = run({ now: () => now }, M, G, DB, () => {});
+  const s = { matk: 500, baseAtk: 300, weaponAtk: 200, luk: 0, itemEffects: null }, p = { lv: 50, hp: 1000, maxHp: 1000, skills: {}, statusEffects: {} };
+  const cast = (name, m, lv, r) => { rnd = r === undefined ? 0 : r; G.battles = [].concat(m); return skills[name].effect(p, s, G.battles[0], lv); };
+
+  // 얼음벽: 4+4×Lv초, 거리가 있는 일반 몬스터만
+  const far = mob({ distance: 5 }), near = mob({ distance: 1 }), boss = mob({ distance: 5, isMvp: true });
+  assert.ok(cast('아이스 월', [far, near, boss], 10).msg.includes('1마리')); assert.strictEqual(far.statusEffects.iceWall, 44);
+  assert.ok(!near.statusEffects.iceWall && !boss.statusEffects.iceWall); assert.ok(!far.inflict, '몬스터가 플레이어를 얼리지 않는다');
+  assert.strictEqual(api.mobCanApproach(far), false); assert.strictEqual(api.mobCanApproach(boss), true);
+  far.currentHp -= 100; pass(far, 10); assert.strictEqual(far.statusEffects.iceWall, 34); cast('아이스 월', [far], 10); assert.strictEqual(far.statusEffects.iceWall, 34, '겹쳐 세울 수 없음');
+  pass(far, 34); assert.ok(!('iceWall' in far.statusEffects)); assert.strictEqual(api.mobCanApproach(far), true);
+
+  // 속성 0배는 피해 0, 표에 없는 속성은 100%, 유령=염
+  assert.strictEqual(api.skillElem(DB, '성속성', { element: '성속성' }), 0);
+  assert.strictEqual(api.skillElem(DB, '염속성', { element: '유령속성' }), 1.25);
+  assert.strictEqual(api.skillElem(DB, '화속성', { element: '없는속성' }), 1);
+  for (const n of ['그랜드 크로스', '홀리 크로스']) {
+    const holy = mob({ element: '성속성' }), dark = mob({ element: '암속성' }); cast(n, holy, 10); cast(n, dark, 10);
+    assert.strictEqual(holy.currentHp, 10000, n + ' 성→성 0'); assert.ok(dark.currentHp < 10000, n + ' 성→암');
+  }
+  // 상태 효과
+  const nova = (r, lv) => { const m = mob({ luk: 0 }); cast('프로스트 노바', m, lv, r); return m.statusEffects.freeze || 0; };
+  assert.strictEqual(nova(0.82, 10), 15); assert.strictEqual(nova(0.84, 10), 0); assert.strictEqual(nova(0.37, 1), 2);
+  const gust = (o, r) => { const m = mob(Object.assign({ luk: 0 }, o)); cast('스톰 가스트', m, 10, r); return m; };
+  assert.strictEqual(gust({}, 0.99).statusEffects.freeze, 12);
+  assert.ok(gust({ mdef: 30 }, 0.99).statusEffects.freeze > 0, '150%라 MDEF 30까지는 확정'); assert.ok(!gust({ mdef: 50 }, 0.76).statusEffects.freeze);
+  assert.ok(!gust({ isMvp: true }, 0).statusEffects.freeze);
+  { const m = gust({}, 0), hp = m.currentHp; cast('스톰 가스트', m, 10); cast('프로스트 노바', m, 10); assert.strictEqual(m.currentHp, hp, '언 적은 때리지 않음'); assert.ok(m.statusEffects.freeze); }
+  const met = r => { const m = mob({ luk: 0 }); cast('메테오 스톰', m, 10, r); return m.statusEffects.stun || 0; };
+  assert.strictEqual(met(0.29), 5); assert.strictEqual(met(0.31), 0);
+}
+assert.strictEqual(html.match(/elementMatrix\[[^\]]+\]\[[^\]]+\]\s*\|\|\s*100/), null, '0배 속성을 100%로 바꾸는 ||100 금지');
+assert.strictEqual((html.match(/!G\.battles\.some\(canIceWallBlock\)/g) || []).length, 2, '막을 적이 없으면 자동 사냥이 아이스 월을 고르지 않는다');
+console.log('OK - 아이스 월·속성 배율·동빙과 스턴 효과');
 console.log('ALL TESTS PASS - mob-status-smoke');

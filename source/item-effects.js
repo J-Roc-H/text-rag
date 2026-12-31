@@ -800,9 +800,31 @@ var MOB_STATUS_DEF = {
   stoneCurse: { name: '석화', emoji: '🗿', secs: 20, hold: true, wake: true },
   stoneWait:  { name: '석화 진행', emoji: '🗿', secs: 5 },   // 공격·스킬만 못 하고, 끝나면 석화가 된다
 };
+// 얼음벽(WZ_ICEWALL): 체력 200+200×Lv이 1초에 50씩 줄어 4+4×Lv초를 버틴다. 거리가 있는 적만 가로막고,
+// 보스는 돌아서 온다. 이미 막힌 적에게 겹쳐 세울 수 없다.
+MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
+function canIceWallBlock(m) { return m.currentHp > 0 && !m.isMvp && (m.distance || 1) > 1 && !_mobHas(m, 'iceWall'); }
+function raiseIceWall(mobs, lv) {
+  var hit = mobs.filter(canIceWallBlock);
+  hit.forEach(function (m) {
+    if (!m.statusEffects) m.statusEffects = {};
+    startMobClock(m);
+    m.statusEffects.iceWall = 4 + 4 * lv;
+  });
+  return hit.length;
+}
+function startMobClock(m) {
+  if (!Object.keys(MOB_STATUS_DEF).some(function (k) { return m.statusEffects[k] > 0; })) m._seAt = Date.now();
+}
+// 스킬의 속성 배율(1 = 100%). 0이면 전혀 통하지 않는다. 속성표에 없는 속성만 100%로 본다.
+function skillElem(DB, elem, m) {
+  var row = DB.elementMatrix && DB.elementMatrix[elem], e = mobElem(m);
+  var v = row && row[e === '유령속성' ? '염속성' : e];
+  return (v == null ? 100 : v) / 100;
+}
 var MOB_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stoneCurse', 'stoneWait'];
 // status_get_sc_def: 대상 능력치로 확률과 지속시간이 줄어든다. 걸린 초를 돌려준다(0 = 안 걸림).
-// opt: { chance:0~1(기본 1), secs, srcLv, srcLuk(동빙 시간), wait(석화가 굳기까지 초), log, random }
+// opt: { chance:0~1(기본 1, 1.5처럼 넘기면 저항을 그만큼 더 뚫는다), secs, srcLv, srcLuk(동빙 시간), wait(석화가 굳기까지 초), quiet(실패 안내 생략), log, random }
 function applyMobStatus(m, key, opt) {
   if (key === 'confusion') key = 'chaos';
   var def = MOB_STATUS_DEF[key]; if (!def || !m || m.currentHp <= 0) return 0;
@@ -813,7 +835,7 @@ function applyMobStatus(m, key, opt) {
   if (se[key] > 0 || (key === 'stoneCurse' && se.stoneWait > 0)) return 0; // 걸려 있는 동안은 다시 걸리지 않는다
   if ((key === 'freeze' || key === 'stoneCurse') && MOB_HOLD_KEYS.some(function (k) { return se[k] > 0; })) return 0; // 이미 묶인 적은 얼거나 굳지 않는다
   var full = !(opt.chance < 1);
-  if (m.isMvp) { if (full) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
+  if (m.isMvp) { if (full && !opt.quiet) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
   var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
   var srcLv = opt.srcLv || m.lv || 1, ms = (opt.secs || def.secs) * 1000;
   var scDef = vit * 100, scDef2 = luk * 10 + ((m.lv || 1) - srcLv) * 10, tickDef = null, tickDef2 = luk * 10;
@@ -826,20 +848,20 @@ function applyMobStatus(m, key, opt) {
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
   else if (key === 'sleep') scDef = int * 100;
   else if (key === 'freeze' || key === 'stoneCurse') {
-    if (m.element === '불사속성') { if (full) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
+    if (m.element === '불사속성') { if (full && !opt.quiet) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
     scDef = (m.mdef || 0) * 100;
     if (key === 'freeze') tickDef2 = -(opt.srcLuk || 0) * 10;  // 시전자 LUK만큼 오래 언다
     else { tickDef = 0; tickDef2 = 0; }
   }
   scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
-  var rate = Math.round((full ? 1 : opt.chance) * 10000);
+  var rate = Math.round((full ? Math.max(1, opt.chance || 1) : opt.chance) * 10000);
   rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
-  if (rate < 10000 && (rate <= 0 || random() * 10000 >= rate)) { if (full) log(tag + ' — 저항했습니다.', 'miss'); return 0; }
+  if (rate < 10000 && (rate <= 0 || random() * 10000 >= rate)) { if (full && !opt.quiet) log(tag + ' — 저항했습니다.', 'miss'); return 0; }
   ms = ms - ms * (tickDef === null ? scDef : Math.min(tickDef, 10000)) / 10000 - tickDef2;
   var secs = Math.max(1, Math.round(ms / 1000));
   if (key === 'bleeding') m._bleedSec = 0;
-  if (!Object.keys(MOB_STATUS_DEF).some(function (k) { return se[k] > 0; })) m._seAt = Date.now();
   m.statusEffects = se;
+  startMobClock(m);
   if (def.hold) {
     MOB_HOLD_KEYS.forEach(function (k) { delete se[k]; });    // 행동 불능끼리는 새 것이 앞의 것을 밀어낸다
     m._holdHp = m.currentHp;
@@ -889,6 +911,7 @@ function tickMobStatus(m, log, random) {
         log('🗿 <b>[석화]</b> ' + m.name + ' 돌로 굳었습니다! (' + se.stoneCurse + '초)', 'system');
         return;
       }
+      if (k === 'iceWall' && se[k] === 1) { delete se[k]; log('🧊 ' + m.name + ' 앞의 얼음벽이 무너졌습니다.', 'system'); return; }
       if (se[k] > 0 && --se[k] <= 0) { delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
     });
   }
@@ -914,7 +937,7 @@ function mobFlee(m) { return _mobHas(m, 'blind') ? mobCut25(m.flee || 0) : (m.fl
 function mobCanCast(m) { return !_mobHas(m, 'silence'); }
 // 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못하고, 저주면 이동 속도가 1/4이다
 function mobCanApproach(m) {
-  if (_mobHas(m, 'chaos')) return false;
+  if (_mobHas(m, 'iceWall') || _mobHas(m, 'chaos')) return false;
   if (!_mobHas(m, 'curse')) return true;
   m._slowStep = (m._slowStep || 0) + 1;
   return m._slowStep % 4 === 0;
