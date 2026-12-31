@@ -83,3 +83,13 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | commit | `b8c1634` |
 | 내용 | 공격 속성 × 방어 속성 × 방어 속성 레벨(1~4) 피해 배율. 원문 그대로 |
 | 쓰는 곳 | `template.html`의 `db-element`가 같은 값이며 `tests/element-level-smoke.js`가 대조한다 |
+
+## equip-scripts.json (2026-12-31 추가, 장비 효과)
+
+| 항목 | 값 |
+|---|---|
+| source | https://github.com/rathena/rathena `db/pre-re/item_db_equip.yml` |
+| commit | `b8c1634` |
+| 내용 | 게임 장비 137종의 원작 ID·AegisName·Script 원문(효과가 연결되지 않았던 무기 44·장비 93) |
+| 짝 확인 | 한글화 표의 원작 ID와 공격력·방어력·무게·슬롯·레벨·가격 대조. `나간`·`날개 지팡이`·`불꽃의 기타`는 이름·공격력·가격으로 확인 |
+| 쓰는 곳 | `tools/build_equip_effects.py` -> `source/data/db-items.json`, `tests/equip-canon-audit-test.py`가 대조한다 |

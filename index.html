@@ -19011,7 +19011,13 @@ body.work-mode p {
   "나간": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "연속 이중 공격 능력을 부여하는 신비로운 한손검. 대인 피해가 증가한다.",
+    "desc": "연속 이중 공격 능력을 부여하는 신비로운 한손검. 인간형 몬스터에게 주는 물리 피해 +5% / 더블 어택 Lv.5 사용 가능",
+    "grantSkill": {
+      "더블 어택": 5
+    },
+    "raceAtk": {
+      "인간형": 5
+    },
     "buy": 20,
     "sell": 10,
     "atk": 120,
@@ -19174,7 +19180,13 @@ body.work-mode p {
   "드래곤 슬레이어": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "용을 처치하기 위해 제작된 검. 용족의 방어력을 무시하고 추가 피해를 입힌다.",
+    "desc": "용을 처치하기 위해 제작된 검. 드래곤형 몬스터의 방어력 무시 / 드래곤형 몬스터에게 주는 물리 피해 +15%",
+    "defIgnoreRace": [
+      "드래곤"
+    ],
+    "raceAtk": {
+      "드래곤": 15
+    },
     "buy": 20,
     "sell": 10,
     "atk": 150,
@@ -19695,7 +19707,14 @@ body.work-mode p {
   "마그마 피스트": {
     "type": "무기",
     "emoji": "👊",
-    "desc": "공격 시 화염 속성 부여 주문이 발동될 수 있는 너클.",
+    "desc": "공격 시 화염 속성 부여 주문이 발동될 수 있는 너클. 일반 공격 시 1% 확률로 프레임 런쳐 Lv.5 자동 시전",
+    "hitSpell": [
+      {
+        "skill": "프레임 런쳐",
+        "lv": 5,
+        "rate": 0.01
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 80,
@@ -19808,7 +19827,9 @@ body.work-mode p {
   "날개 지팡이": {
     "type": "무기",
     "emoji": "🪄",
-    "desc": "마법 공격력 상승 및 시전 지연 감소 효과의 고급 지팡이.",
+    "desc": "마법 공격력 상승 및 시전 지연 감소 효과의 고급 지팡이. MATK +15% / 변동 캐스팅 -5%",
+    "matkPct": 15,
+    "castReduction": 0.05,
     "buy": 20,
     "sell": 10,
     "atk": 60,
@@ -20238,7 +20259,21 @@ body.work-mode p {
   "블러디 로어": {
     "type": "무기",
     "emoji": "⚡",
-    "desc": "인간형 적의 방어력을 무시하는 카타르.",
+    "desc": "인간형 적의 방어력을 무시하는 카타르. HP 자연 회복력 -100% / SP 자연 회복력 -100% / 회피율이 순수 AGI와 레벨의 합만큼 감소 / 인간형 몬스터의 방어력 무시",
+    "defIgnoreRace": [
+      "인간형"
+    ],
+    "statPer": {
+      "flee": {
+        "from": [
+          "agi",
+          "lv"
+        ],
+        "per": -1
+      }
+    },
+    "hpRegenPct": -100,
+    "spRegenPct": -100,
     "buy": 20,
     "sell": 10,
     "atk": 120,
@@ -20330,7 +20365,8 @@ body.work-mode p {
   "불꽃의 기타": {
     "type": "무기",
     "emoji": "🎸",
-    "desc": "화염 속성이 부여된 기타.",
+    "desc": "화염 속성이 부여된 기타. 무기 속성: 화속성",
+    "element": "화속성",
     "buy": 20,
     "sell": 10,
     "atk": 110,
@@ -20532,7 +20568,10 @@ body.work-mode p {
   "장식용꽃": {
     "type": "투구_상단",
     "emoji": "🌸",
-    "desc": "머리에 꽂는 화려한 꽃. 식물형 내성 10%.",
+    "desc": "머리에 꽂는 화려한 꽃. 식물형에게 받는 피해 -10%",
+    "raceDmgReduce": {
+      "식물": 10
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -20796,7 +20835,10 @@ body.work-mode p {
   "장식용해바라기": {
     "type": "투구_상단",
     "emoji": "🌻",
-    "desc": "머리에 꽂는 해바라기. 곤충형 내성 10%.",
+    "desc": "머리에 꽂는 해바라기. 곤충형에게 받는 피해 -10%",
+    "raceDmgReduce": {
+      "곤충": 10
+    },
     "def": 1,
     "slots": 1,
     "buy": 20,
@@ -20971,7 +21013,10 @@ body.work-mode p {
   "영혼고리": {
     "type": "투구_상단",
     "emoji": "😇",
-    "desc": "머리 위에 떠 있는 빛의 고리. 성속성 내성 15%.",
+    "desc": "머리 위에 떠 있는 빛의 고리. 성속성 공격에 받는 피해 -15%",
+    "elemReduce": {
+      "성속성": 15
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -20982,7 +21027,10 @@ body.work-mode p {
   "귀마개": {
     "type": "투구_상단",
     "emoji": "🎧",
-    "desc": "따뜻한 귀마개. 저주 내성.",
+    "desc": "따뜻한 귀마개. 저주 내성 +10%",
+    "statusResist": {
+      "curse": 10.0
+    },
     "def": 3,
     "slots": 0,
     "buy": 20,
@@ -21016,7 +21064,10 @@ body.work-mode p {
   "거시기": {
     "type": "투구_상단",
     "emoji": "💩",
-    "desc": "설마 그건 아니겠지. 인간형 내성 10%.",
+    "desc": "설마 그건 아니겠지. 인간형에게 받는 피해 -10%",
+    "raceDmgReduce": {
+      "인간형": 10
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -21545,7 +21596,10 @@ body.work-mode p {
   "귀찮은너구리": {
     "type": "투구_상단",
     "emoji": "🦝",
-    "desc": "머리 위에서 조는 너구리. 수면 내성.",
+    "desc": "머리 위에서 조는 너구리. 수면 내성 +20%",
+    "statusResist": {
+      "sleep": 20.0
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -21602,7 +21656,10 @@ body.work-mode p {
   "방한모자": {
     "type": "투구_상단",
     "emoji": "🧊",
-    "desc": "따뜻한 방한모. 동빙 내성.",
+    "desc": "따뜻한 방한모. 동빙 내성 +10%",
+    "statusResist": {
+      "freeze": 10.0
+    },
     "def": 3,
     "slots": 0,
     "buy": 20,
@@ -21624,7 +21681,10 @@ body.work-mode p {
   "미스틱로즈": {
     "type": "투구_상단",
     "emoji": "🌹",
-    "desc": "신비한 장미 장식. 식물형 내성 2%.",
+    "desc": "신비한 장미 장식. 식물형에게 받는 피해 -2%",
+    "raceDmgReduce": {
+      "식물": 2
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -21646,7 +21706,10 @@ body.work-mode p {
   "엔젤링모자": {
     "type": "투구_상단",
     "emoji": "😇",
-    "desc": "엔젤링을 본뜬 모자. 인간형 내성 10%.",
+    "desc": "엔젤링을 본뜬 모자. 인간형에게 받는 피해 -10%",
+    "raceDmgReduce": {
+      "인간형": 10
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -21668,7 +21731,10 @@ body.work-mode p {
   "호박모자": {
     "type": "투구_상단",
     "emoji": "🎃",
-    "desc": "할로윈 호박 모자. 악마형 내성 5%.",
+    "desc": "할로윈 호박 모자. 악마형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "악마": 5
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -21785,7 +21851,10 @@ body.work-mode p {
   "베레모": {
     "type": "투구_상단",
     "emoji": "🎨",
-    "desc": "예술가의 베레모. 인간형 내성 10%.",
+    "desc": "예술가의 베레모. 인간형에게 받는 피해 -10%",
+    "raceDmgReduce": {
+      "인간형": 10
+    },
     "def": 0,
     "slots": 0,
     "buy": 30000,
@@ -22301,7 +22370,10 @@ body.work-mode p {
   "프레이야의크라운": {
     "type": "투구_상단",
     "emoji": "👑",
-    "desc": "여신 프레이야의 왕관. 인간형 내성 5%.",
+    "desc": "여신 프레이야의 왕관. 인간형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "인간형": 5
+    },
     "def": 12,
     "slots": 0,
     "buy": 0,
@@ -22335,7 +22407,13 @@ body.work-mode p {
   "반짝전구머리띠": {
     "type": "투구_상단",
     "emoji": "💡",
-    "desc": "반짝이는 전구 머리띠. 암속성 내성 10%, 사이트 사용 가능.",
+    "desc": "반짝이는 전구 머리띠. 암속성 공격에 받는 피해 -10% / 사이트 Lv.1 사용 가능",
+    "elemReduce": {
+      "암속성": 10
+    },
+    "grantSkill": {
+      "사이트": 1
+    },
     "def": 3,
     "slots": 1,
     "buy": 20,
@@ -22469,7 +22547,8 @@ body.work-mode p {
   "무슬림남자모": {
     "type": "투구_상단",
     "emoji": "🕌",
-    "desc": "무슬림 남성용 모자. 캐스팅 5% 감소.",
+    "desc": "무슬림 남성용 모자. 변동 캐스팅 -5%",
+    "castReduction": 0.05,
     "def": 2,
     "slots": 0,
     "buy": 0,
@@ -22480,7 +22559,8 @@ body.work-mode p {
   "무슬림여자모": {
     "type": "투구_상단",
     "emoji": "🧕",
-    "desc": "무슬림 여성용 스카프. 캐스팅 5% 감소.",
+    "desc": "무슬림 여성용 스카프. 변동 캐스팅 -5%",
+    "castReduction": 0.05,
     "def": 2,
     "slots": 0,
     "buy": 0,
@@ -22491,7 +22571,13 @@ body.work-mode p {
   "호박모자_H": {
     "type": "투구_상단",
     "emoji": "🎃",
-    "desc": "축제용 호박 모자. 악마형 내성 5%, 악마형 데미지 5% 증가.",
+    "desc": "축제용 호박 모자. 악마형 몬스터에게 주는 물리 피해 +5% / 악마형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "악마": 5
+    },
+    "raceAtk": {
+      "악마": 5
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -22636,7 +22722,10 @@ body.work-mode p {
   "파란양갈래산타모자": {
     "type": "투구_상단",
     "emoji": "🎅",
-    "desc": "파란 양갈래 산타 모자. 동빙 내성 30%.",
+    "desc": "파란 양갈래 산타 모자. 동빙 내성 +30%",
+    "statusResist": {
+      "freeze": 30.0
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -22747,7 +22836,10 @@ body.work-mode p {
   "팝콘모자": {
     "type": "투구_상단",
     "emoji": "🍿",
-    "desc": "팝콘이 튀는 모자. 풍속성 내성 10%.",
+    "desc": "팝콘이 튀는 모자. 풍속성 공격에 받는 피해 -10%",
+    "elemReduce": {
+      "풍속성": 10
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -22758,7 +22850,17 @@ body.work-mode p {
   "캠프파이어모자": {
     "type": "투구_상단",
     "emoji": "🔥",
-    "desc": "캠프파이어 모자. 화속성 내성 10%.",
+    "desc": "캠프파이어 모자. 화속성 공격에 받는 피해 -10% / 물리 피격 시 10% 확률로 화이어 볼 Lv.5 자동 시전",
+    "elemReduce": {
+      "화속성": 10
+    },
+    "hurtSpell": [
+      {
+        "skill": "화이어 볼",
+        "lv": 5,
+        "rate": 0.1
+      }
+    ],
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -22875,7 +22977,13 @@ body.work-mode p {
   "성화관": {
     "type": "투구_상단",
     "emoji": "🔥",
-    "desc": "성화가 타오르는 관. 화속성 내성 20%, 파이어볼트 사용 가능.",
+    "desc": "성화가 타오르는 관. 화속성 공격에 받는 피해 -20% / 화이어 볼트 Lv.5 사용 가능",
+    "elemReduce": {
+      "화속성": 20
+    },
+    "grantSkill": {
+      "화이어 볼트": 5
+    },
     "def": 3,
     "slots": 0,
     "buy": 20,
@@ -23684,7 +23792,10 @@ body.work-mode p {
   "헤드폰": {
     "type": "투구_상단",
     "emoji": "🎧",
-    "desc": "음악이 흐르는 헤드폰. 저주 내성.",
+    "desc": "음악이 흐르는 헤드폰. 저주 내성 +10%",
+    "statusResist": {
+      "curse": 10.0
+    },
     "def": 3,
     "slots": 0,
     "buy": 20,
@@ -23765,7 +23876,13 @@ body.work-mode p {
   "계란후라이": {
     "type": "투구_상단",
     "emoji": "🍳",
-    "desc": "머리 위 계란 후라이. 스턴 내성, 플래셔 사용 가능.",
+    "desc": "머리 위 계란 후라이. 스턴 내성 +5% / 플래셔 Lv.1 사용 가능",
+    "statusResist": {
+      "stun": 5.0
+    },
+    "grantSkill": {
+      "플래셔": 1
+    },
     "def": 3,
     "slots": 1,
     "buy": 20,
@@ -23928,7 +24045,18 @@ body.work-mode p {
   "마제스틱데빌혼": {
     "type": "투구_상단",
     "emoji": "😈",
-    "desc": "장엄한 악마의 뿔. 악마형 내성 3%, 공격 시 HP·SP를 흡수하기도 한다.",
+    "desc": "장엄한 악마의 뿔. 악마형에게 받는 피해 -3% / 일반 공격 시 0.3% 확률로 피해량의 15%를 HP로 흡수 / 일반 공격 시 0.1% 확률로 피해량의 7%를 SP로 흡수",
+    "raceDmgReduce": {
+      "악마": 3
+    },
+    "hpDrain": {
+      "rate": 0.003,
+      "pct": 0.15
+    },
+    "spDrain": {
+      "rate": 0.001,
+      "pct": 0.07
+    },
     "def": 1,
     "slots": 0,
     "buy": 0,
@@ -24073,7 +24201,19 @@ body.work-mode p {
   "무속인의모자": {
     "type": "투구_상단",
     "emoji": "🔮",
-    "desc": "무속인의 모자. 여러 속성 내성 3%.",
+    "desc": "무속인의 모자. 모든 속성 공격에 받는 피해 -3%",
+    "elemReduce": {
+      "무속성": 3,
+      "수속성": 3,
+      "지속성": 3,
+      "화속성": 3,
+      "풍속성": 3,
+      "독속성": 3,
+      "성속성": 3,
+      "암속성": 3,
+      "염속성": 3,
+      "불사속성": 3
+    },
     "def": 1,
     "slots": 1,
     "buy": 20,
@@ -24375,7 +24515,11 @@ body.work-mode p {
   "예쁜리본": {
     "type": "투구_상단",
     "emoji": "🎀",
-    "desc": "매력적인 리본. 언데드·악마형 내성 5%.",
+    "desc": "매력적인 리본. 언데드형·악마형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "언데드": 5,
+      "악마": 5
+    },
     "def": 1,
     "slots": 1,
     "buy": 20,
@@ -25031,7 +25175,10 @@ body.work-mode p {
   "선장의모자": {
     "type": "투구_상단",
     "emoji": "⚓",
-    "desc": "선장의 모자. 수속성 내성 5%.",
+    "desc": "선장의 모자. 수속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "수속성": 5
+    },
     "def": 4,
     "slots": 0,
     "buy": 20,
@@ -25174,7 +25321,10 @@ body.work-mode p {
   "뱀머리모자": {
     "type": "투구_상단",
     "emoji": "🐍",
-    "desc": "뱀 머리 모자. 더블어택 사용 가능.",
+    "desc": "뱀 머리 모자. 더블 어택 Lv.5 사용 가능",
+    "grantSkill": {
+      "더블 어택": 5
+    },
     "def": 1,
     "slots": 1,
     "buy": 20,
@@ -25437,7 +25587,16 @@ body.work-mode p {
   "라이드워드모자": {
     "type": "투구_상단",
     "emoji": "📖",
-    "desc": "라이드워드 모자. 공격 시 HP·SP를 흡수하지만 가끔 HP가 새어나간다.",
+    "desc": "라이드워드 모자. 10초마다 HP -20 / 일반 공격 시 5% 확률로 피해량의 8%를 HP로 흡수 / 일반 공격 시 1% 확률로 피해량의 4%를 SP로 흡수",
+    "hpDrain": {
+      "rate": 0.05,
+      "pct": 0.08
+    },
+    "spDrain": {
+      "rate": 0.01,
+      "pct": 0.04
+    },
+    "hpDrainSelf": 20,
     "def": 2,
     "slots": 1,
     "buy": 20,
@@ -25746,7 +25905,10 @@ body.work-mode p {
   "용의해골": {
     "type": "투구_상단",
     "emoji": "🐲",
-    "desc": "용의 해골 투구. 용족 내성 5%.",
+    "desc": "용의 해골 투구. 드래곤형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "드래곤": 5
+    },
     "def": 5,
     "slots": 0,
     "buy": 20,
@@ -25758,7 +25920,10 @@ body.work-mode p {
   "우산모자": {
     "type": "투구_상단",
     "emoji": "☂️",
-    "desc": "우산 모자. 수속성 내성 3%.",
+    "desc": "우산 모자. 수속성 공격에 받는 피해 -3%",
+    "elemReduce": {
+      "수속성": 3
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -26245,7 +26410,10 @@ body.work-mode p {
   "본헬름": {
     "type": "투구_상단",
     "emoji": "💀",
-    "desc": "뼈로 만든 투구. 암속성 피해 15% 증가하는 저주가 걸려 있다.",
+    "desc": "뼈로 만든 투구. 암속성 공격에 받는 피해 +15%",
+    "elemReduce": {
+      "암속성": -15
+    },
     "def": 7,
     "slots": 1,
     "buy": 20,
@@ -26706,7 +26874,10 @@ body.work-mode p {
   "선글래스": {
     "type": "투구_중단",
     "emoji": "🕶️",
-    "desc": "멋진 선글라스. 암흑 내성.",
+    "desc": "멋진 선글라스. 암흑 내성 +5%",
+    "statusResist": {
+      "blind": 5.0
+    },
     "def": 0,
     "slots": 1,
     "buy": 5000,
@@ -26761,7 +26932,10 @@ body.work-mode p {
   "고급선글래스": {
     "type": "투구_중단",
     "emoji": "🕶️",
-    "desc": "보라빛 고급 선글라스. 암흑 내성.",
+    "desc": "보라빛 고급 선글라스. 암흑 내성 +10%",
+    "statusResist": {
+      "blind": 10.0
+    },
     "def": 1,
     "slots": 0,
     "buy": 24000,
@@ -26772,7 +26946,10 @@ body.work-mode p {
   "스핀글래스": {
     "type": "투구_중단",
     "emoji": "🤓",
-    "desc": "빙글빙글 스핀 안경. 암흑 내성.",
+    "desc": "빙글빙글 스핀 안경. 암흑 내성 +15%",
+    "statusResist": {
+      "blind": 15.0
+    },
     "def": 1,
     "slots": 0,
     "buy": 20000,
@@ -26882,7 +27059,13 @@ body.work-mode p {
   "검은눈가리개": {
     "type": "투구_중단",
     "emoji": "🙈",
-    "desc": "검은 눈가리개. 암흑에 걸리지 않으며 스턴 내성.",
+    "desc": "검은 눈가리개. 암흑 면역 / 스턴 내성 +2%",
+    "immune": [
+      "blind"
+    ],
+    "statusResist": {
+      "stun": 2.0
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -26928,7 +27111,10 @@ body.work-mode p {
   "요정의선글래스": {
     "type": "투구_중단",
     "emoji": "🧝",
-    "desc": "요정의 선글라스. 암흑 내성.",
+    "desc": "요정의 선글라스. 암흑 내성 +5%",
+    "statusResist": {
+      "blind": 5.0
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -27018,7 +27204,13 @@ body.work-mode p {
   "검은눈가리개_C": {
     "type": "투구_중단",
     "emoji": "🙈",
-    "desc": "특제 검은 눈가리개. 암흑에 걸리지 않으며 스턴 내성.",
+    "desc": "특제 검은 눈가리개. 암흑 면역 / 스턴 내성 +5%",
+    "immune": [
+      "blind"
+    ],
+    "statusResist": {
+      "stun": 5.0
+    },
     "def": 1,
     "slots": 0,
     "buy": 1,
@@ -27029,7 +27221,13 @@ body.work-mode p {
   "스쿠버마스크": {
     "type": "투구_중단",
     "emoji": "🤿",
-    "desc": "스쿠버 마스크. 수속성 내성 10%.",
+    "desc": "스쿠버 마스크. 수속성 공격에 받는 피해 -10% ※ 아직 작동 안 함: 투구 파괴 방지",
+    "elemReduce": {
+      "수속성": 10
+    },
+    "notWorking": [
+      "투구 파괴 방지"
+    ],
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27040,7 +27238,10 @@ body.work-mode p {
   "새신랑의수줍음": {
     "type": "투구_중단",
     "emoji": "😊",
-    "desc": "새신랑의 발그레한 볼. 인간형 내성 3%.",
+    "desc": "새신랑의 발그레한 볼. 인간형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "인간형": 3
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27387,7 +27588,10 @@ body.work-mode p {
   "마스크": {
     "type": "투구_하단",
     "emoji": "😷",
-    "desc": "감기 예방 마스크. 침묵 내성.",
+    "desc": "감기 예방 마스크. 침묵 내성 +10%",
+    "statusResist": {
+      "silence": 10.0
+    },
     "def": 0,
     "slots": 0,
     "buy": 300,
@@ -27442,7 +27646,10 @@ body.work-mode p {
   "시위용마스크": {
     "type": "투구_하단",
     "emoji": "😷",
-    "desc": "얼굴을 가리는 마스크. 침묵 내성.",
+    "desc": "얼굴을 가리는 마스크. 침묵 내성 +15%",
+    "statusResist": {
+      "silence": 15.0
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27453,7 +27660,10 @@ body.work-mode p {
   "담배": {
     "type": "투구_하단",
     "emoji": "🚬",
-    "desc": "입에 문 담배. 곤충형 내성 3%.",
+    "desc": "입에 문 담배. 곤충형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "곤충": 3
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27464,7 +27674,10 @@ body.work-mode p {
   "파이프담배": {
     "type": "투구_하단",
     "emoji": "🪈",
-    "desc": "고풍스러운 파이프. 곤충형 내성 3%.",
+    "desc": "고풍스러운 파이프. 곤충형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "곤충": 3
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27475,7 +27688,10 @@ body.work-mode p {
   "꽃잎": {
     "type": "투구_하단",
     "emoji": "🌹",
-    "desc": "입에 문 장미꽃. 식물형 내성 3%.",
+    "desc": "입에 문 장미꽃. 식물형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "식물": 3
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27486,7 +27702,10 @@ body.work-mode p {
   "풀잎": {
     "type": "투구_하단",
     "emoji": "🌿",
-    "desc": "입에 문 풀잎. 식물형 내성 3%.",
+    "desc": "입에 문 풀잎. 식물형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "식물": 3
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27497,7 +27716,10 @@ body.work-mode p {
   "산소마스크": {
     "type": "투구_하단",
     "emoji": "😷",
-    "desc": "산소 마스크. 독 내성.",
+    "desc": "산소 마스크. 독 내성 +20%",
+    "statusResist": {
+      "poison": 20.0
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27575,7 +27797,13 @@ body.work-mode p {
   "이벤트_광대코": {
     "type": "투구_하단",
     "emoji": "🦌",
-    "desc": "루돌프의 빨간 코. 암흑 내성.",
+    "desc": "루돌프의 빨간 코. 암흑 내성 +30% ※ 아직 작동 안 함: 처치 시 쿠키 주머니 획득",
+    "statusResist": {
+      "blind": 30.0
+    },
+    "notWorking": [
+      "처치 시 쿠키 주머니 획득"
+    ],
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27586,7 +27814,10 @@ body.work-mode p {
   "하얀꽃잎": {
     "type": "투구_하단",
     "emoji": "🌼",
-    "desc": "입에 문 하얀 꽃. 식물형 내성 3%.",
+    "desc": "입에 문 하얀 꽃. 식물형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "식물": 3
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27609,7 +27840,10 @@ body.work-mode p {
   "앤티크담뱃대": {
     "type": "투구_하단",
     "emoji": "🪈",
-    "desc": "신사의 담뱃대. 인간형 내성 2%.",
+    "desc": "신사의 담뱃대. 인간형에게 받는 피해 -2%",
+    "raceDmgReduce": {
+      "인간형": 2
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -27711,7 +27945,10 @@ body.work-mode p {
   "꽃잎_C": {
     "type": "투구_하단",
     "emoji": "🌹",
-    "desc": "강철 장미. 식물형 내성 3%.",
+    "desc": "강철 장미. 식물형에게 받는 피해 -3%",
+    "raceDmgReduce": {
+      "식물": 3
+    },
     "def": 1,
     "slots": 0,
     "buy": 1,
@@ -28021,7 +28258,10 @@ body.work-mode p {
   "무낙모자": {
     "type": "투구_상단",
     "emoji": "🧟",
-    "desc": "무낙의 모자. 언데드 내성 10%. (상·중·하단 겸용)",
+    "desc": "무낙의 모자. 언데드형에게 받는 피해 -10% (상·중·하단 겸용)",
+    "raceDmgReduce": {
+      "언데드": 10
+    },
     "def": 5,
     "slots": 1,
     "buy": 20,
@@ -28076,7 +28316,10 @@ body.work-mode p {
   "가스마스크": {
     "type": "투구_중단",
     "emoji": "😷",
-    "desc": "가스 마스크. 독 내성. (중·하단 겸용)",
+    "desc": "가스 마스크. 독 내성 +30% (중·하단 겸용)",
+    "statusResist": {
+      "poison": 30.0
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -28111,7 +28354,10 @@ body.work-mode p {
   "알람가면": {
     "type": "투구_중단",
     "emoji": "⏰",
-    "desc": "알람 가면. 암흑 내성. (중·하단 겸용)",
+    "desc": "알람 가면. 암흑 내성 +50% (중·하단 겸용)",
+    "statusResist": {
+      "blind": 50.0
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -28207,7 +28453,10 @@ body.work-mode p {
   "귀마개모자": {
     "type": "투구_상단",
     "emoji": "🧢",
-    "desc": "귀마개 달린 방한모. 동빙 내성. (상·중단 겸용)",
+    "desc": "귀마개 달린 방한모. 동빙 내성 +10% (상·중단 겸용)",
+    "statusResist": {
+      "freeze": 10.0
+    },
     "def": 2,
     "slots": 1,
     "buy": 20,
@@ -28396,7 +28645,10 @@ body.work-mode p {
   "빵봉투1": {
     "type": "투구_상단",
     "emoji": "🍞",
-    "desc": "RWC 기념 빵봉투. 인간형 내성 12%. (상·중·하단 겸용)",
+    "desc": "RWC 기념 빵봉투. 인간형에게 받는 피해 -12% (상·중·하단 겸용)",
+    "raceDmgReduce": {
+      "인간형": 12
+    },
     "def": 0,
     "slots": 0,
     "buy": 0,
@@ -28453,7 +28705,17 @@ body.work-mode p {
   "마왕의투구": {
     "type": "투구_상단",
     "emoji": "😈",
-    "desc": "마왕의 투구. 석화·동빙 내성. (상·중·하단 겸용)",
+    "desc": "마왕의 투구. 스턴·동빙·석화 내성 +20% / 제련도 1당 스턴·동빙·석화 내성 +2% (상·중·하단 겸용)",
+    "statusResist": {
+      "stone": 20.0,
+      "freeze": 20.0,
+      "stun": 20.0
+    },
+    "refineResist": {
+      "stone": 2.0,
+      "freeze": 2.0,
+      "stun": 2.0
+    },
     "def": 5,
     "slots": 1,
     "buy": 20,
@@ -28599,7 +28861,20 @@ body.work-mode p {
   "아티아티모자": {
     "type": "투구_상단",
     "emoji": "🎋",
-    "desc": "아티아티 모자. 여러 속성 내성 1%. (상·중·하단 겸용)",
+    "desc": "아티아티 모자. 수속성·지속성·화속성·풍속성 공격에 받는 피해 -1% / 물리 공격 시 3% 확률로 적에게 저주 (상·중·하단 겸용)",
+    "elemReduce": {
+      "수속성": 1,
+      "지속성": 1,
+      "화속성": 1,
+      "풍속성": 1
+    },
+    "hitStatus": [
+      {
+        "se": "curse",
+        "chance": 0.03,
+        "turns": 30
+      }
+    ],
     "def": 1,
     "slots": 1,
     "buy": 20,
@@ -28636,7 +28911,10 @@ body.work-mode p {
   "가부키가면": {
     "type": "투구_상단",
     "emoji": "🎭",
-    "desc": "가부키 가면. 침묵 내성. (상·중·하단 겸용)",
+    "desc": "가부키 가면. 침묵 내성 +30% (상·중·하단 겸용)",
+    "statusResist": {
+      "silence": 30.0
+    },
     "def": 5,
     "slots": 1,
     "buy": 20,
@@ -28763,7 +29041,10 @@ body.work-mode p {
   "용접마스크": {
     "type": "투구_중단",
     "emoji": "🏭",
-    "desc": "용접 마스크. 화속성 내성 10%. (중·하단 겸용)",
+    "desc": "용접 마스크. 화속성 공격에 받는 피해 -10% (중·하단 겸용)",
+    "elemReduce": {
+      "화속성": 10
+    },
     "def": 2,
     "slots": 0,
     "buy": 20,
@@ -28815,7 +29096,13 @@ body.work-mode p {
   "맹목모": {
     "type": "투구_상단",
     "emoji": "🙈",
-    "desc": "맹목의 모자. 저주 내성, 암흑에 걸리지 않는다. (상·중·하단 겸용)",
+    "desc": "맹목의 모자. 암흑 면역 / 저주 내성 +7% (상·중·하단 겸용)",
+    "statusResist": {
+      "curse": 7.0
+    },
+    "immune": [
+      "blind"
+    ],
     "def": 4,
     "slots": 1,
     "buy": 20,
@@ -29406,7 +29693,27 @@ body.work-mode p {
   "리큐퍼레이티브아머": {
     "type": "갑옷",
     "emoji": "♻️",
-    "desc": "자연 회복을 봉인하는 대신 적 처치 시 HP60/SP6을 흡수하는 갑옷.",
+    "desc": "자연 회복을 봉인하는 대신 적 처치 시 HP60/SP6을 흡수하는 갑옷. HP·SP 자연 회복 없음 / 근접 물리로 처치 시 HP +60 / 근접 물리로 처치 시 SP +6 / 마법으로 처치 시 HP +60 / 마법으로 처치 시 SP +6",
+    "noRegen": [
+      "hp",
+      "sp"
+    ],
+    "killGain": [
+      {
+        "hp": 60
+      },
+      {
+        "sp": 6
+      },
+      {
+        "hp": 60,
+        "by": "magic"
+      },
+      {
+        "sp": 6,
+        "by": "magic"
+      }
+    ],
     "def": 12,
     "slots": 0,
     "buy": 20,
@@ -29700,7 +30007,11 @@ body.work-mode p {
   "메테오플레이트": {
     "type": "갑옷",
     "emoji": "☄️",
-    "desc": "운석으로 벼려낸 플레이트. 스턴·동빙 내성 30%.",
+    "desc": "운석으로 벼려낸 플레이트. 스턴·동빙 내성 +30%",
+    "statusResist": {
+      "stun": 30.0,
+      "freeze": 30.0
+    },
     "def": 10,
     "slots": 1,
     "buy": 20,
@@ -29712,7 +30023,11 @@ body.work-mode p {
   "오를레앙의제복": {
     "type": "갑옷",
     "emoji": "🧥",
-    "desc": "오를레앙 가문의 제복. 시전이 끊기지 않지만 캐스팅 시간 15% 증가.",
+    "desc": "오를레앙 가문의 제복. 변동 캐스팅 +15% ※ 아직 작동 안 함: 캐스팅 중단 없음",
+    "castReduction": -0.15,
+    "notWorking": [
+      "캐스팅 중단 없음"
+    ],
     "def": 2,
     "slots": 1,
     "buy": 20,
@@ -29724,7 +30039,14 @@ body.work-mode p {
   "디바인클로스": {
     "type": "갑옷",
     "emoji": "✨",
-    "desc": "신성한 천으로 지은 옷. 저주·침묵 내성.",
+    "desc": "신성한 천으로 지은 옷. 스턴·석화·저주·침묵·수면 내성 +5%",
+    "statusResist": {
+      "curse": 5.0,
+      "silence": 5.0,
+      "stun": 5.0,
+      "stone": 5.0,
+      "sleep": 5.0
+    },
     "def": 6,
     "slots": 1,
     "buy": 20,
@@ -29909,9 +30231,10 @@ body.work-mode p {
   "캐스팅의로브": {
     "type": "갑옷",
     "emoji": "🔮",
-    "desc": "주문 시전을 돕는 로브. MDEF+4.",
-    "def": 5,
+    "desc": "주문 시전을 돕는 로브. MDEF +4 / 변동 캐스팅 -3%",
+    "castReduction": 0.03,
     "mdef": 4,
+    "def": 5,
     "slots": 1,
     "buy": 124800,
     "sell": 62400,
@@ -30200,14 +30523,24 @@ body.work-mode p {
   "쉘터레지스턴스": {
     "type": "방패",
     "emoji": "🐚",
-    "desc": "저항의 껍질. 전 스탯+1.",
+    "desc": "저항의 껍질. 모든 속성 공격에 받는 피해 -20% / 근접 물리 피해의 1% 반사 ※ 아직 작동 안 함: VIP 서버 전용 추가 효과",
+    "elemReduce": {
+      "무속성": 20,
+      "수속성": 20,
+      "지속성": 20,
+      "화속성": 20,
+      "풍속성": 20,
+      "독속성": 20,
+      "성속성": 20,
+      "암속성": 20,
+      "염속성": 20,
+      "불사속성": 20
+    },
+    "meleeReflectPct": 1,
+    "notWorking": [
+      "VIP 서버 전용 추가 효과"
+    ],
     "def": 9,
-    "str": 1,
-    "agi": 1,
-    "vit": 1,
-    "int": 1,
-    "dex": 1,
-    "luk": 1,
     "slots": 0,
     "buy": 20,
     "sell": 10,
@@ -30249,7 +30582,10 @@ body.work-mode p {
   "천사의보호": {
     "type": "방패",
     "emoji": "😇",
-    "desc": "노비스를 지키는 천사의 방패. 악마형 내성 5%.",
+    "desc": "노비스를 지키는 천사의 방패. 악마형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "악마": 5
+    },
     "def": 3,
     "slots": 1,
     "buy": 10000,
@@ -30273,7 +30609,16 @@ body.work-mode p {
   "초보자용쉴드": {
     "type": "방패",
     "emoji": "🛡️",
-    "desc": "노비스 전용 쉴드. 수·지·화속성 내성 20%.",
+    "desc": "노비스 전용 쉴드. 수속성·지속성·화속성·풍속성·독속성·염속성·불사속성 공격에 받는 피해 -20%",
+    "elemReduce": {
+      "수속성": 20,
+      "지속성": 20,
+      "화속성": 20,
+      "풍속성": 20,
+      "독속성": 20,
+      "염속성": 20,
+      "불사속성": 20
+    },
     "def": 3,
     "slots": 1,
     "buy": 5000,
@@ -30350,7 +30695,10 @@ body.work-mode p {
   "스톤버클러": {
     "type": "방패",
     "emoji": "🪨",
-    "desc": "돌을 깎아 만든 버클러. 대형 몬스터 내성 5%.",
+    "desc": "돌을 깎아 만든 버클러. 대형에게 받는 피해 -5%",
+    "sizeDmgReduce": {
+      "대형": 5
+    },
     "def": 3,
     "slots": 1,
     "buy": 30000,
@@ -30455,7 +30803,20 @@ body.work-mode p {
   "스트롱쉴드": {
     "type": "방패",
     "emoji": "💪",
-    "desc": "넉백당하지 않는 견고한 방패. 대신 무·화속성 피해 20% 증가.",
+    "desc": "넉백당하지 않는 견고한 방패. 무속성·화속성·수속성·풍속성·지속성·암속성·성속성·염속성 공격에 받는 피해 +20% ※ 아직 작동 안 함: 넉백 없음",
+    "elemReduce": {
+      "무속성": -20,
+      "화속성": -20,
+      "수속성": -20,
+      "풍속성": -20,
+      "지속성": -20,
+      "암속성": -20,
+      "성속성": -20,
+      "염속성": -20
+    },
+    "notWorking": [
+      "넉백 없음"
+    ],
     "def": 4,
     "slots": 1,
     "buy": 20,
@@ -30578,7 +30939,10 @@ body.work-mode p {
   "초보자용후드": {
     "type": "걸칠것",
     "emoji": "🧣",
-    "desc": "노비스 전용 후드. 무속성 내성 20%.",
+    "desc": "노비스 전용 후드. 무속성 공격에 받는 피해 -20%",
+    "elemReduce": {
+      "무속성": 20
+    },
     "def": 2,
     "slots": 0,
     "buy": 1,
@@ -30589,7 +30953,10 @@ body.work-mode p {
   "프레이야의망토": {
     "type": "걸칠것",
     "emoji": "✨",
-    "desc": "여신 프레이야의 망토. 인간형 내성 15%.",
+    "desc": "여신 프레이야의 망토. 인간형에게 받는 피해 -15%",
+    "raceDmgReduce": {
+      "인간형": 15
+    },
     "def": 10,
     "slots": 0,
     "buy": 0,
@@ -30649,7 +31016,15 @@ body.work-mode p {
   "텐드릴리온의가죽": {
     "type": "걸칠것",
     "emoji": "🐆",
-    "desc": "텐드릴리온의 가죽. 수·지속성 내성 5%.",
+    "desc": "텐드릴리온의 가죽. 식물형·동물형에게 받는 피해 -5% / 수속성·지속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "수속성": 5,
+      "지속성": 5
+    },
+    "raceDmgReduce": {
+      "식물": 5,
+      "동물": 5
+    },
     "def": 3,
     "slots": 1,
     "buy": 20,
@@ -30774,7 +31149,10 @@ body.work-mode p {
   "초보자용망토": {
     "type": "걸칠것",
     "emoji": "🧣",
-    "desc": "노비스 전용 망토. 무속성 내성 10%.",
+    "desc": "노비스 전용 망토. 무속성 공격에 받는 피해 -10%",
+    "elemReduce": {
+      "무속성": 10
+    },
     "def": 2,
     "slots": 1,
     "buy": 50000,
@@ -30786,7 +31164,10 @@ body.work-mode p {
   "드래곤의숨결": {
     "type": "걸칠것",
     "emoji": "🐉",
-    "desc": "용의 숨결이 깃든 망토. 용족 내성 15%.",
+    "desc": "용의 숨결이 깃든 망토. 드래곤형에게 받는 피해 -15%",
+    "raceDmgReduce": {
+      "드래곤": 15
+    },
     "def": 4,
     "slots": 1,
     "buy": 20,
@@ -30904,7 +31285,10 @@ body.work-mode p {
   "발리의망토": {
     "type": "걸칠것",
     "emoji": "🧥",
-    "desc": "복수의 신 발리의 망토. 무속성 내성 15%.",
+    "desc": "복수의 신 발리의 망토. 무속성 공격에 받는 피해 -15%",
+    "elemReduce": {
+      "무속성": 15
+    },
     "def": 4,
     "slots": 0,
     "buy": 30000,
@@ -31078,7 +31462,11 @@ body.work-mode p {
   "크리거머플러1": {
     "type": "걸칠것",
     "emoji": "🎖️",
-    "desc": "전장의 영웅에게 주어지는 머플러. MaxHP+5%, 인간형 내성 5%.",
+    "desc": "전장의 영웅에게 주어지는 머플러. Max HP +5% / 인간형에게 받는 피해 -5%",
+    "maxHpPct": 5,
+    "raceDmgReduce": {
+      "인간형": 5
+    },
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -31129,7 +31517,17 @@ body.work-mode p {
   "머플러_C": {
     "type": "걸칠것",
     "emoji": "🧣",
-    "desc": "특제 머플러. 인간형 내성 10%.",
+    "desc": "특제 머플러. Max HP +10% / 인간형에게 받는 피해 -10% / 수속성·화속성·성속성·암속성 공격에 받는 피해 -5%",
+    "raceDmgReduce": {
+      "인간형": 10
+    },
+    "maxHpPct": 10,
+    "elemReduce": {
+      "수속성": 5,
+      "화속성": 5,
+      "성속성": 5,
+      "암속성": 5
+    },
     "def": 5,
     "slots": 0,
     "buy": 0,
@@ -31244,7 +31642,10 @@ body.work-mode p {
   "프레이야의장화": {
     "type": "신발",
     "emoji": "👢",
-    "desc": "여신 프레이야의 장화. 인간형 내성 5%.",
+    "desc": "여신 프레이야의 장화. 인간형에게 받는 피해 -5%",
+    "raceDmgReduce": {
+      "인간형": 5
+    },
     "def": 10,
     "slots": 0,
     "buy": 0,
@@ -31471,7 +31872,10 @@ body.work-mode p {
   "타이달슈즈": {
     "type": "신발",
     "emoji": "🌊",
-    "desc": "파도의 힘이 깃든 신발. 수속성 내성 5%.",
+    "desc": "파도의 힘이 깃든 신발. 수속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "수속성": 5
+    },
     "def": 3,
     "slots": 1,
     "buy": 20,
@@ -31641,7 +32045,18 @@ body.work-mode p {
   "크리거슈즈1": {
     "type": "신발",
     "emoji": "🎖️",
-    "desc": "전장의 영웅에게 주어지는 신발. MaxHP+10%, 인간형 내성 4%.",
+    "desc": "전장의 영웅에게 주어지는 신발. Max HP +10% / 인간형에게 받는 피해 -4% / 물리 피격 시 1% 확률로 민첩성 증가 Lv.1 자동 시전",
+    "maxHpPct": 10,
+    "raceDmgReduce": {
+      "인간형": 4
+    },
+    "hurtSpell": [
+      {
+        "skill": "민첩성 증가",
+        "lv": 1,
+        "rate": 0.01
+      }
+    ],
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -33053,7 +33468,10 @@ body.work-mode p {
   "물의반지": {
     "type": "Accessory",
     "emoji": "💧",
-    "desc": "물의 정령이 깃든 반지. 수속성 내성 5%.",
+    "desc": "물의 정령이 깃든 반지. 수속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "수속성": 5
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -33065,7 +33483,10 @@ body.work-mode p {
   "불의반지": {
     "type": "Accessory",
     "emoji": "🔥",
-    "desc": "불의 정령이 깃든 반지. 화속성 내성 5%.",
+    "desc": "불의 정령이 깃든 반지. 화속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "화속성": 5
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -33077,7 +33498,10 @@ body.work-mode p {
   "바람의반지": {
     "type": "Accessory",
     "emoji": "💨",
-    "desc": "바람의 정령이 깃든 반지. 풍속성 내성 5%.",
+    "desc": "바람의 정령이 깃든 반지. 풍속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "풍속성": 5
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -33089,7 +33513,10 @@ body.work-mode p {
   "대지의반지": {
     "type": "Accessory",
     "emoji": "⛰️",
-    "desc": "대지의 정령이 깃든 반지. 지속성 내성 5%.",
+    "desc": "대지의 정령이 깃든 반지. 지속성 공격에 받는 피해 -5%",
+    "elemReduce": {
+      "지속성": 5
+    },
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -33299,7 +33726,14 @@ body.work-mode p {
   "듀라한아이": {
     "type": "Accessory",
     "emoji": "👁️",
-    "desc": "듀라한의 눈. 독에 걸리지 않으며 언데드 내성 4%.",
+    "desc": "듀라한의 눈. 언데드형·악마형에게 받는 피해 -4% / 독 면역",
+    "immune": [
+      "poison"
+    ],
+    "raceDmgReduce": {
+      "언데드": 4,
+      "악마": 4
+    },
     "def": 0,
     "slots": 0,
     "buy": 90000,
@@ -33674,7 +34108,9 @@ body.work-mode p {
   "스프린트반지": {
     "type": "Accessory",
     "emoji": "💍",
-    "desc": "질주의 반지. 캐스팅 10% 감소, 스킬 딜레이 5% 증가.",
+    "desc": "질주의 반지. 변동 캐스팅 -10% / 스킬 후딜레이 +5%",
+    "castReduction": 0.1,
+    "delayReduction": -0.05,
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -45909,7 +46345,14 @@ body.work-mode p {
   "아이시클피스트": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "아이시클피스트. bonus3 bAutoSpell,\"SA_FROSTWEAPON\",5,10;",
+    "desc": "아이시클피스트. 일반 공격 시 1% 확률로 프로스트 웨폰 Lv.5 자동 시전",
+    "hitSpell": [
+      {
+        "skill": "프로스트 웨폰",
+        "lv": 5,
+        "rate": 0.01
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 80,
@@ -45924,7 +46367,14 @@ body.work-mode p {
   "일렉트릭피스트": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "일렉트릭피스트. bonus3 bAutoSpell,\"SA_LIGHTNINGLOADER\",5,10;",
+    "desc": "일렉트릭피스트. 일반 공격 시 1% 확률로 라이트닝 로더 Lv.5 자동 시전",
+    "hitSpell": [
+      {
+        "skill": "라이트닝 로더",
+        "lv": 5,
+        "rate": 0.01
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 80,
@@ -45939,7 +46389,14 @@ body.work-mode p {
   "사이즈믹피스트": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "사이즈믹피스트. bonus3 bAutoSpell,\"SA_SEISMICWEAPON\",5,10;",
+    "desc": "사이즈믹피스트. 일반 공격 시 1% 확률로 사이즈믹 웨폰 Lv.5 자동 시전",
+    "hitSpell": [
+      {
+        "skill": "사이즈믹 웨폰",
+        "lv": 5,
+        "rate": 0.01
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 80,
@@ -45954,7 +46411,11 @@ body.work-mode p {
   "무라사메": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "무라사메. bonus bAtkEle,Ele_Water;\nbonus2 bCriticalAddRace,RC_DemiHuman,10;\nbonus2 bCritic",
+    "desc": "무라사메. 무기 속성: 수속성 / 인간형 몬스터에게 크리티컬 +10",
+    "element": "수속성",
+    "critRace": {
+      "인간형": 10
+    },
     "buy": 20,
     "sell": 10,
     "atk": 95,
@@ -45999,7 +46460,14 @@ body.work-mode p {
   "수크사마드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "수크사마드. bonus2 bAddEle,Ele_Earth,10;\nbonus2 bAddEle,Ele_Wind,10;\nbonus bUnbreakableWeapo",
+    "desc": "수크사마드. 지속성·풍속성 몬스터에게 주는 물리 피해 +10% ※ 아직 작동 안 함: 무기 파괴 방지",
+    "elemAtk": {
+      "지속성": 10,
+      "풍속성": 10
+    },
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 140,
@@ -46029,7 +46497,24 @@ body.work-mode p {
   "바이나": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "바이나. bonus3 bAddEffOnSkill,\"RG_RAID\",Eff_Poison,1000;\nautobonus \"{ bonus2 bAddClass,C",
+    "desc": "바이나. 기습 명중 시 10% 확률로 적에게 독 / 물리 공격 시 0.5% 확률로 5초 동안 물리 피해 +10%",
+    "skillStatus": [
+      {
+        "on": "기습",
+        "se": "poison",
+        "chance": 0.1,
+        "turns": 60
+      }
+    ],
+    "autoBuff": [
+      {
+        "rate": 0.005,
+        "turns": 5,
+        "give": {
+          "physicalDamagePct": 10
+        }
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 135,
@@ -46044,7 +46529,14 @@ body.work-mode p {
   "메스": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "메스. bonus2 bAddEff,Eff_Bleeding,500;",
+    "desc": "메스. 물리 공격 시 5% 확률로 적에게 출혈",
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 120,
@@ -46059,7 +46551,10 @@ body.work-mode p {
   "투스블레이드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "투스블레이드. if (getrefine()>=9) {\n   bonus3 bAutoSpell,\"NPC_SLOWCAST\",2,70;\n} else\n   bonus3",
+    "desc": "투스블레이드. ※ 아직 작동 안 함: 공격 시 슬로우 캐스트 자동 시전",
+    "notWorking": [
+      "공격 시 슬로우 캐스트 자동 시전"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 130,
@@ -46074,7 +46569,13 @@ body.work-mode p {
   "드래곤킬러": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "드래곤킬러. bonus bIgnoreDefRace,RC_Dragon;\nbonus2 bExpAddRace,RC_Dragon,10;",
+    "desc": "드래곤킬러. 드래곤형 몬스터의 방어력 무시 / 드래곤형 처치 경험치 +10%",
+    "defIgnoreRace": [
+      "드래곤"
+    ],
+    "expRace": {
+      "드래곤": 10
+    },
     "buy": 20,
     "sell": 10,
     "atk": 110,
@@ -46089,7 +46590,15 @@ body.work-mode p {
   "포이즌나이프": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "포이즌나이프. bonus bAtkEle,Ele_Poison;\nbonus2 bAddEff,Eff_Poison,3000;",
+    "desc": "포이즌나이프. 무기 속성: 독속성 / 물리 공격 시 30% 확률로 적에게 독",
+    "element": "독속성",
+    "hitStatus": [
+      {
+        "se": "poison",
+        "chance": 0.3,
+        "turns": 60
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 64,
@@ -46104,7 +46613,18 @@ body.work-mode p {
   "간눙가가프": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "간눙가가프. bonus bAtkEle,Ele_Dark;\nbonus2 bAddEff,Eff_Blind,500;\nbonus2 bAddEff2,Eff_Blind,",
+    "desc": "간눙가가프. 무기 속성: 암속성 / 물리 공격 시 5% 확률로 적에게 암흑 ※ 아직 작동 안 함: 자신에게 상태이상",
+    "element": "암속성",
+    "hitStatus": [
+      {
+        "se": "blind",
+        "chance": 0.05,
+        "turns": 30
+      }
+    ],
+    "notWorking": [
+      "자신에게 상태이상"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 148,
@@ -46134,7 +46654,14 @@ body.work-mode p {
   "저주받은단검": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "저주받은단검. bonus2 bAddEff,Eff_Curse,5000;",
+    "desc": "저주받은단검. 물리 공격 시 50% 확률로 적에게 저주",
+    "hitStatus": [
+      {
+        "se": "curse",
+        "chance": 0.5,
+        "turns": 30
+      }
+    ],
     "buy": 80000,
     "sell": 40000,
     "atk": 55,
@@ -46209,7 +46736,19 @@ body.work-mode p {
   "황야의무법자": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "황야의무법자. bonus bHit,readparam(bAgi)/10;\nbonus bAspdRate,readparam(bAgi)/14;\nbonus2 bAddCl",
+    "desc": "황야의무법자. MATK +10% / 물리 피해 +10% / 순수 AGI 10당 명중률 +1 / 순수 AGI 14당 공격속도 +1%",
+    "statPer": {
+      "hit": {
+        "from": "agi",
+        "per": 10
+      },
+      "aspdRatePct": {
+        "from": "agi",
+        "per": 14
+      }
+    },
+    "physicalDamagePct": 10,
+    "matkPct": 10,
     "buy": 20,
     "sell": 10,
     "atk": 100,
@@ -46299,7 +46838,10 @@ body.work-mode p {
   "즈바이핸더": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "즈바이핸더. bonus bUnbreakableWeapon;",
+    "desc": "즈바이핸더. ※ 아직 작동 안 함: 무기 파괴 방지",
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 200,
@@ -46329,7 +46871,21 @@ body.work-mode p {
   "근육절단기": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "근육절단기. bonus2 bAddEff,Eff_Bleeding,800;\nbonus3 bAutoSpell,\"AL_DECAGI\",1,30;",
+    "desc": "근육절단기. 물리 공격 시 8% 확률로 적에게 출혈 / 일반 공격 시 3% 확률로 민첩성 감소 Lv.1 자동 시전",
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.08,
+        "turns": 120
+      }
+    ],
+    "hitSpell": [
+      {
+        "skill": "민첩성 감소",
+        "lv": 1,
+        "rate": 0.03
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 160,
@@ -46374,7 +46930,12 @@ body.work-mode p {
   "투핸드액스": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "투핸드액스. bonus2 bAddSize,Size_All,40;",
+    "desc": "투핸드액스. 소형·중형·대형 몬스터에게 주는 물리 피해 +40%",
+    "sizeAtk": {
+      "소형": 40,
+      "중형": 40,
+      "대형": 40
+    },
     "buy": 0,
     "sell": 0,
     "atk": 220,
@@ -46389,7 +46950,17 @@ body.work-mode p {
   "그레이트액스": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "그레이트액스. bonus2 bAddSkillBlow,\"MC_MAMMONITE\",5;\nbonus2 bAddEff,Eff_Stun,1500;",
+    "desc": "그레이트액스. 물리 공격 시 15% 확률로 적에게 스턴 ※ 아직 작동 안 함: 넉백",
+    "hitStatus": [
+      {
+        "se": "stun",
+        "chance": 0.15,
+        "turns": 5
+      }
+    ],
+    "notWorking": [
+      "넉백"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 187,
@@ -46419,7 +46990,11 @@ body.work-mode p {
   "버디슈": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "버디슈. bonus2 bSubSize,Size_Medium,13;\nbonus2 bSubSize,Size_Large,15;",
+    "desc": "버디슈. 중형에게 받는 피해 -13% / 대형에게 받는 피해 -15%",
+    "sizeDmgReduce": {
+      "중형": 13,
+      "대형": 15
+    },
     "buy": 20,
     "sell": 10,
     "atk": 200,
@@ -46449,7 +47024,16 @@ body.work-mode p {
   "브라디움돌망치": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "브라디움돌망치. bonus3 bAddEffOnSkill,\"BS_HAMMERFALL\",Eff_Stun,500+(200*getrefine());",
+    "desc": "브라디움돌망치. 해머폴 명중 시 5% 확률로 적에게 스턴(제련도 1당 +2%)",
+    "skillStatus": [
+      {
+        "on": "해머폴",
+        "se": "stun",
+        "chance": 0.05,
+        "turns": 5,
+        "perRefine": 0.02
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 210,
@@ -46479,7 +47063,12 @@ body.work-mode p {
   "랜스": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "랜스. bonus2 bAddSize,Size_All,50;",
+    "desc": "랜스. 소형·중형·대형 몬스터에게 주는 물리 피해 +50%",
+    "sizeAtk": {
+      "소형": 50,
+      "중형": 50,
+      "대형": 50
+    },
     "buy": 0,
     "sell": 0,
     "atk": 220,
@@ -46494,7 +47083,18 @@ body.work-mode p {
   "알슈피스": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "알슈피스. bonus bIgnoreDefClass,Class_Normal;\nbonus bIgnoreDefClass,Class_Boss;\nbonus2 bAd",
+    "desc": "알슈피스. 모든 몬스터의 방어력 무시 / 인간형 몬스터에게 주는 물리 피해 +10% / 일반 공격 시 3% 확률로 피어스 Lv.5 자동 시전",
+    "defIgnore": true,
+    "raceAtk": {
+      "인간형": 10
+    },
+    "hitSpell": [
+      {
+        "skill": "피어스",
+        "lv": 5,
+        "rate": 0.03
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 135,
@@ -46569,7 +47169,10 @@ body.work-mode p {
   "디스트로이어": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "디스트로이어. bonus bBreakArmorRate,200;",
+    "desc": "디스트로이어. ※ 아직 작동 안 함: 방어구 파괴",
+    "notWorking": [
+      "방어구 파괴"
+    ],
     "buy": 110000,
     "sell": 55000,
     "atk": 220,
@@ -46629,7 +47232,8 @@ body.work-mode p {
   "물의책": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "물의책. bonus bAtkEle,Ele_Water;",
+    "desc": "물의책. 무기 속성: 수속성",
+    "element": "수속성",
     "buy": 35000,
     "sell": 17500,
     "atk": 90,
@@ -46644,7 +47248,8 @@ body.work-mode p {
   "땅의책": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "땅의책. bonus bAtkEle,Ele_Earth;",
+    "desc": "땅의책. 무기 속성: 지속성",
+    "element": "지속성",
     "buy": 35000,
     "sell": 17500,
     "atk": 90,
@@ -46659,7 +47264,8 @@ body.work-mode p {
   "바람의책": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "바람의책. bonus bAtkEle,Ele_Wind;",
+    "desc": "바람의책. 무기 속성: 풍속성",
+    "element": "풍속성",
     "buy": 35000,
     "sell": 17500,
     "atk": 90,
@@ -46674,7 +47280,8 @@ body.work-mode p {
   "불의책": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "불의책. bonus bAtkEle,Ele_Fire;",
+    "desc": "불의책. 무기 속성: 화속성",
+    "element": "화속성",
     "buy": 35000,
     "sell": 17500,
     "atk": 90,
@@ -46689,7 +47296,15 @@ body.work-mode p {
   "묵시록": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "묵시록. bonus bAtkEle,Ele_Dark;\nbonus2 bAddEle,Ele_Holy,5;\nbonus2 bAddEle,Ele_Water,7;\nb",
+    "desc": "묵시록. 무기 속성: 암속성 / 성속성 몬스터에게 주는 물리 피해 +5% / 수속성·지속성·화속성·풍속성 몬스터에게 주는 물리 피해 +7%",
+    "element": "암속성",
+    "elemAtk": {
+      "성속성": 5,
+      "수속성": 7,
+      "지속성": 7,
+      "화속성": 7,
+      "풍속성": 7
+    },
     "buy": 60000,
     "sell": 30000,
     "atk": 120,
@@ -46704,7 +47319,10 @@ body.work-mode p {
   "소녀의일기장": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "소녀의일기장. bonus2 bAddDamageClass,1188,150;",
+    "desc": "소녀의일기장. ※ 아직 작동 안 함: 봉건(게임에 없는 몬스터)에게 주는 피해 증가",
+    "notWorking": [
+      "봉건(게임에 없는 몬스터)에게 주는 피해 증가"
+    ],
     "buy": 1500,
     "sell": 750,
     "atk": 60,
@@ -46764,7 +47382,8 @@ body.work-mode p {
   "고대의마법": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "고대의마법. bonus bMatkRate,15;",
+    "desc": "고대의마법. MATK +15%",
+    "matkPct": 15,
     "buy": 20,
     "sell": 10,
     "atk": 30,
@@ -46794,7 +47413,15 @@ body.work-mode p {
   "불의카타르": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "불의카타르. bonus bAtkEle,Ele_Fire;\nbonus2 bAddEff,Eff_Silence,500;",
+    "desc": "불의카타르. 무기 속성: 화속성 / 물리 공격 시 5% 확률로 적에게 침묵",
+    "element": "화속성",
+    "hitStatus": [
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      }
+    ],
     "buy": 45000,
     "sell": 22500,
     "atk": 105,
@@ -46809,7 +47436,15 @@ body.work-mode p {
   "바람의카타르": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "바람의카타르. bonus bAtkEle,Ele_Wind;\nbonus2 bAddEff,Eff_Sleep,500;",
+    "desc": "바람의카타르. 무기 속성: 풍속성 / 물리 공격 시 5% 확률로 적에게 수면",
+    "element": "풍속성",
+    "hitStatus": [
+      {
+        "se": "sleep",
+        "chance": 0.05,
+        "turns": 30
+      }
+    ],
     "buy": 45000,
     "sell": 22500,
     "atk": 105,
@@ -46839,7 +47474,10 @@ body.work-mode p {
   "혈루": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "혈루. if (getrefine()>=9)\n   bonus3 bAutoSpell,\"NPC_WIDEBLEEDING\",2,30;\nelse\n   bonus3",
+    "desc": "혈루. ※ 아직 작동 안 함: 공격 시 와이드 블리딩 자동 시전",
+    "notWorking": [
+      "공격 시 와이드 블리딩 자동 시전"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 120,
@@ -46869,7 +47507,13 @@ body.work-mode p {
   "태양검": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "태양검. bonus bAtkEle,Ele_Fire;\nbonus2 bHPDrainRate,1000,1;\nbonus2 bSPLossRate,15,10000;",
+    "desc": "태양검. 무기 속성: 화속성 / 10초마다 SP -15 / 일반 공격 시 100% 확률로 피해량의 1%를 HP로 흡수",
+    "element": "화속성",
+    "hpDrain": {
+      "rate": 1.0,
+      "pct": 0.01
+    },
+    "spDrainSelf": 15,
     "buy": 2,
     "sell": 1,
     "atk": 120,
@@ -46899,7 +47543,10 @@ body.work-mode p {
   "오키쉬소드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "오키쉬소드. bonus bUnbreakableWeapon;",
+    "desc": "오키쉬소드. ※ 아직 작동 안 함: 무기 파괴 방지",
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 90,
@@ -46959,7 +47606,13 @@ body.work-mode p {
   "무형검": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "무형검. bonus bAtkEle,Ele_Ghost;\nbonus2 bSPVanishRate,30,30;\nbonus bSPDrainValue,-1;\nbon",
+    "desc": "무형검. 무기 속성: 염속성 / 공격 명중 시 SP -1 ※ 아직 작동 안 함: 적 SP 감소, 무기 파괴 방지",
+    "element": "염속성",
+    "attackSpCost": 1,
+    "notWorking": [
+      "적 SP 감소",
+      "무기 파괴 방지"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 140,
@@ -46974,7 +47627,17 @@ body.work-mode p {
   "스타블레이드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "스타블레이드. bonus2 bAddEff,Eff_Stun,500;\nbonus bUnbreakableWeapon;",
+    "desc": "스타블레이드. 물리 공격 시 5% 확률로 적에게 스턴 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "hitStatus": [
+      {
+        "se": "stun",
+        "chance": 0.05,
+        "turns": 5
+      }
+    ],
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 140,
@@ -46989,7 +47652,19 @@ body.work-mode p {
   "루베르": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "루베르. autobonus \"{ bonus2 bSkillAtk,\\\"KN_BOWLINGBASH\\\",20; bonus2 bSkillAtk,\\\"SM_BASH\\",
+    "desc": "루베르. 물리 공격 시 0.5% 확률로 15초 동안 볼링 배쉬·배쉬 피해 +20%",
+    "autoBuff": [
+      {
+        "rate": 0.005,
+        "turns": 15,
+        "give": {
+          "skillDmg": {
+            "볼링 배쉬": 20,
+            "배쉬": 20
+          }
+        }
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 170,
@@ -47019,7 +47694,12 @@ body.work-mode p {
   "오키쉬액스": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "오키쉬액스. bonus2 bAddSize,Size_All,70;",
+    "desc": "오키쉬액스. 소형·중형·대형 몬스터에게 주는 물리 피해 +70%",
+    "sizeAtk": {
+      "소형": 70,
+      "중형": 70,
+      "대형": 70
+    },
     "buy": 0,
     "sell": 0,
     "atk": 110,
@@ -47049,7 +47729,8 @@ body.work-mode p {
   "롯드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "롯드. bonus bMatkRate,15;",
+    "desc": "롯드. MATK +15%",
+    "matkPct": 15,
     "buy": 50,
     "sell": 25,
     "atk": 15,
@@ -47094,7 +47775,12 @@ body.work-mode p {
   "치유의지팡이": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "치유의지팡이. bonus bAtkEle,Ele_Holy;\nbonus bMatkRate,15;\nbonus bHealPower,(getrefine()*3/2);",
+    "desc": "치유의지팡이. 무기 속성: 성속성 / MATK +15% / 제련도 1당 힐 회복량 +1.5%",
+    "element": "성속성",
+    "matkPct": 15,
+    "refineStat": {
+      "healPower": 1.5
+    },
     "buy": 20,
     "sell": 10,
     "atk": 10,
@@ -47184,7 +47870,21 @@ body.work-mode p {
   "롱혼": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "롱혼. bonus bAtkEle,Ele_Holy;\nbonus2 bAddEff,Eff_Bleeding,500;\nskill \"TF_DETOXIFY\",1;",
+    "desc": "롱혼. 무기 속성: 성속성 / 물리 공격 시 5% 확률로 적에게 출혈 / 해독 Lv.1 사용 가능 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "element": "성속성",
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
+      }
+    ],
+    "grantSkill": {
+      "해독": 1
+    },
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 150,
@@ -47229,7 +47929,10 @@ body.work-mode p {
   "불타는활": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "불타는활. bonus2 bSubEle,Ele_Fire,10;",
+    "desc": "불타는활. 화속성 공격에 받는 피해 -10%",
+    "elemReduce": {
+      "화속성": 10
+    },
     "buy": 20,
     "sell": 10,
     "atk": 95,
@@ -47244,7 +47947,14 @@ body.work-mode p {
   "냉각의활": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "냉각의활. bonus2 bAddEff,Eff_Freeze,1000;",
+    "desc": "냉각의활. 물리 공격 시 10% 확률로 적에게 동빙",
+    "hitStatus": [
+      {
+        "se": "freeze",
+        "chance": 0.1,
+        "turns": 12
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 100,
@@ -47289,7 +47999,15 @@ body.work-mode p {
   "네펜데스보우": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "네펜데스보우. bonus4 bAutoSpellOnSkill,\"AC_DOUBLE\",\"AC_CHARGEARROW\",1,20;",
+    "desc": "네펜데스보우. 더블 스트레이핑 명중 시 2% 확률로 차지 애로우 Lv.1 자동 시전",
+    "skillSpell": [
+      {
+        "on": "더블 스트레이핑",
+        "skill": "차지 애로우",
+        "lv": 1,
+        "rate": 0.02
+      }
+    ],
     "buy": 20,
     "sell": 10,
     "atk": 105,
@@ -63660,17 +64378,18 @@ const DB_SKILLS = {
 "디바인 프로텍션":{ rank:1, job:"JOB_ACO", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"악마·불사형 몬스터로부터 받는 피해 감소.", effect:null },
 "데몬 베인":{ rank:1, job:"JOB_ACO", type:"패시브", maxLv:10, spCost:0, req:{"디바인 프로텍션":3}, emoji:"⚡", desc:"악마·불사형 몬스터에게 물리 데미지 증가.", effect:null },
 "힐":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>13+l, cooldown:1500, emoji:"💚", desc:"자신/아군 HP 회복. 불사형에게는 피해.", effect(p,s,t,slv){
-  if(t&&t.element==='불사속성'){
-    let d=Math.max(1,Math.floor(s.matk*(0.8+slv*0.1)));
+  if(t&&mobElem(t)==='불사속성'){
+    let d=elemDmg(DB,"성속성",t,Math.floor(s.matk*(0.8+slv*0.1)*healPowerMul(s)));
     t.currentHp-=d;
     return {msg:`💚 <b>[힐 Lv.${slv}]</b> 언데드에 성스러운 피해! <span class="hl-dmg">${d}</span>!`, type:'crit'};
   }
-  let recover=Math.floor((s.matk*2+s.int*slv)*((200-p.vit)*0.005+1));
+  let recover=Math.floor((s.matk*2+s.int*slv)*((200-p.vit)*0.005+1)*healPowerMul(s));
   p.hp=Math.min(p.maxHp,p.hp+recover);
   return {msg:`💚 <b>[힐 Lv.${slv}]</b> HP +${recover} 회복!`, type:'heal'};
 }},
 "민첩성 증가":{ rank:1, job:"JOB_ACO", type:"버프", maxLv:10, spCost:(l)=>18+l, cooldown:6000, req:{"힐":3}, emoji:"💨", desc:"이동속도 증가·AGI 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
+  if((p.statusEffects.agility||{}).agi>slv) return {msg:`💨 <b>[민첩성 증가 Lv.${slv}]</b> 이미 더 강한 효과를 받고 있습니다.`, type:'system'};
   p.statusEffects.agility={turns:20+slv*10, agi:slv};
   return {msg:`💨 <b>[민첩성 증가 Lv.${slv}]</b> AGI +${slv}! (${20+slv*10}턴)`, type:'level-up'};
 }},
@@ -64136,8 +64855,8 @@ const DB_SKILLS = {
 }}
 ,"생츄어리":{ rank:2, job:"JOB_PRI", type:"버프", maxLv:10, spCost:(l)=>15+l*3, cooldown:8000, req:{"힐":1}, emoji:"🏛️", desc:"5×5 치유 장판 생성. Blue Gem 소모.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.sanctuary={turns:5+slv*2, healPerTurn:Math.floor(s.matk*(0.3+slv*0.1))};
-  let init=Math.floor(s.matk*(0.3+slv*0.1));
+  p.statusEffects.sanctuary={turns:5+slv*2, healPerTurn:Math.floor(s.matk*(0.3+slv*0.1)*healPowerMul(s))};
+  let init=Math.floor(s.matk*(0.3+slv*0.1)*healPowerMul(s));
   p.hp=Math.min(p.maxHp,p.hp+init);
   return {msg:`🏛️ <b>[생츄어리 Lv.${slv}]</b> 치유 장판 생성! HP +${init} 즉시 회복.`, type:'heal'};
 }}
@@ -64156,10 +64875,10 @@ const DB_SKILLS = {
   return {msg:`💥 <b>[렉스 에테르나]</b> 다음 공격 피해 2배!`, type:'level-up'};
 }}
 ,"턴 언데드":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>20, cooldown:3000, req:{"리저렉션":4}, emoji:"☀️", desc:"언데드 즉사 확률 (INT·LUK·BaseLv 기반).", effect(p,s,t,slv){
-  if(t.element==='불사속성'){
+  if(mobElem(t)==='불사속성'){
     let chance=(p.baseLv+s.int+p.luk)*0.001*slv;
     if(Math.random()<chance){ t.currentHp=0; return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성스러운 빛! 언데드 즉사!`, type:'crit'}; }
-    let d=Math.max(1,Math.floor(s.matk*(0.5+slv*0.1)));
+    let d=elemDmg(DB,"성속성",t,Math.floor(s.matk*(0.5+slv*0.1)));
     t.currentHp-=d;
     return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성광 <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
   }
@@ -66708,7 +67427,7 @@ function calcStats(playerOverride){
     bonusMaxHp:bonus.maxHp, bonusMaxSp:bonus.maxSp,
     maxHp:totalMaxHp, maxSp:totalMaxSp,
     // 자연회복
-    hpRegen, spRegen,
+    hpRegen:(fx.combat.noRegen||[]).includes('hp')?0:hpRegen, spRegen:(fx.combat.noRegen||[]).includes('sp')?0:spRegen,
     // 속도
     aspdDelay, aspdDisplay, castReduction, instantCast, bragiDelayReduce,
     // 소지/무게
@@ -66888,6 +67607,14 @@ var EFFECT_LEDGER_FORMATTERS = {
   matkPct:       { group:'공격', fmt:function(v){ return ['마법 공격력 '+_fxPct(v)]; } },
   aspdRatePct:   { group:'공격', fmt:function(v){ return ['공격 속도 '+_fxPct(v)]; } },
   defIgnore:     { group:'공격', fmt:function(v){ return [v==='normal'?'일반 몬스터 DEF 무시':'DEF 무시']; } },
+  defIgnoreRace: { group:'공격', fmt:function(v){ return v.map(function(k){ return k+' DEF 무시'; }); } },
+  healPower:     { group:'자원', fmt:function(v){ return ['힐 회복량 '+_fxPct(v)]; } },
+  spDrainSelf:   { group:'자원', fmt:function(v){ return ['10초마다 SP -'+v]; } },
+  noRegen:       { group:'자원', fmt:function(v){ return [v.map(function(k){ return k.toUpperCase(); }).join('·')+' 자연 회복 없음']; } },
+  statusResist:  { group:'상태', fmt:function(v){ return Object.keys(v).map(function(k){ var d=DB.statusEffects&&DB.statusEffects[k]; return (d?d.name:k)+' 내성 '+_fxPct(v[k]); }); } },
+  skillStatus:   { group:'발동', fmt:function(v){ return [v.on+' 명중 시 '+((MOB_STATUS_DEF[v.se]||{}).name||v.se)+' '+_fxProb(v.chance)]; } },
+  skillSpell:    { group:'발동', fmt:function(v){ return [v.on+' 명중 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
+  autoBuff:      { group:'발동', fmt:function(v){ return ['물리 공격 시 '+_fxProb(v.rate)+' 확률로 '+v.turns+'초 강화']; } },
   noSizePenalty: { group:'공격', fmt:function(){ return ['몬스터 크기에 상관없이 무기 피해 100%']; } },
   dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 '+_fxLess(v)]; } },
   raceDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 '+_fxLess(v[k]); }); } },
@@ -66916,7 +67643,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   autoSpell:     { group:'발동', fmt:function(v){ return ['공격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
   hurtSpell:     { group:'발동', fmt:function(v){ return ['피격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
   hurtStatus:    { group:'발동', fmt:function(v){ return ['피격 시 적에게 '+((MOB_STATUS_DEF[v.se]||{}).name||v.se)+' '+_fxProb(v.chance)]; } },
-  killGain:      { group:'발동', fmt:function(v){ return ['근접 물리로 '+(v.race?v.race+' ':'')+'처치 시'+(v.hp?' HP +'+v.hp:'')+(v.sp?' SP +'+v.sp:'')]; } },
+  killGain:      { group:'발동', fmt:function(v){ return [(v.by==='magic'?'마법으로 ':'근접 물리로 ')+(v.race?v.race+' ':'')+'처치 시'+(v.hp?' HP +'+v.hp:'')+(v.sp?' SP +'+v.sp:'')]; } },
   killDrop:      { group:'기능', fmt:function(v){ return [(v.race?v.race+' ':'')+'처치 시 '+v.item+' '+v.rate+'%']; } },
   groupAtk:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 무리 대상 피해 '+_fxPct(v[k]); }); } },
   magicRaceAtk:  { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 마법 피해 '+_fxPct(v[k]); }); } },
@@ -66932,7 +67659,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   magicImmune:   { group:'방어', fmt:function(){ return ['마법 피해 무효']; } },
   meleeReflectPct:{ group:'방어', fmt:function(v){ return ['근접 물리 피해 '+v+'% 반사']; } },
   magicReflectPct:{ group:'방어', fmt:function(v){ return ['마법 반사 확률 '+v+'%']; } },
-  delayReduction:{ group:'자원', fmt:function(v){ return ['스킬 후딜레이 -'+Math.round(v*100)+'%']; } },
+  delayReduction:{ group:'자원', fmt:function(v){ return ['스킬 후딜레이 '+_fxLess(Math.round(v*100))]; } },
   expRace:       { group:'기능', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 처치 경험치 '+_fxPct(v[k]); }); } },
   soulgain:      { group:'발동', fmt:function(v){ return [v.race+' 처치 시 SP +'+(v.sp||0)]; } },
   grantSkill:    { group:'기능', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' Lv.'+v[k]+' 사용 가능'; }); } },
@@ -66951,16 +67678,17 @@ function _isDeferredLedgerEntry(entry, unsupportedList){
 // 효과이므로 항목별로 별도 행 + 별도 identity를 만든다. identity는 장비 비교(diff)가
 // "같은 효과인가"를 판단하는 유일한 기준이다 -- source(카드/장비 이름) 자체는 넣지 않는다
 // (히드라 카드 +20% → 다른 카드 +20%는 실제 효과 기준으로 무변화여야 하므로).
-var _EFFECT_MAP_VALUE_KEYS = ['raceAtk','elemAtk','sizeAtk','raceDmgReduce','elemReduce','grantSkill','groupAtk','magicRaceAtk','skillDmg','critRace','sizeDmgReduce','classDmgReduce','expRace'];
+var _EFFECT_MAP_VALUE_KEYS = ['raceAtk','elemAtk','sizeAtk','raceDmgReduce','elemReduce','grantSkill','groupAtk','magicRaceAtk','skillDmg','critRace','sizeDmgReduce','classDmgReduce','expRace','statusResist'];
 function _effectIdentityDiscriminator(key, value, idx, subKeys){
   if(subKeys) return subKeys[idx];
-  if(key==='immune') return Array.isArray(value) ? value[idx] : null;
+  if(key==='immune' || key==='defIgnoreRace') return Array.isArray(value) ? value[idx] : null;
   if(key==='raceBonus' || key==='soulgain') return value && value.race;
   if(key==='seProc') return value && value.se;
   if(key==='autoSpell' || key==='hurtSpell') return value && value.skill;
   if(key==='hurtStatus') return value && value.se;
   if(key==='killDrop') return value && value.item;
-  if(key==='killGain') return value && (value.race||'전체');
+  if(key==='killGain') return value && (value.by||'')+(value.race||'전체')+(value.hp?'HP':'SP');
+  if(key==='skillStatus' || key==='skillSpell') return value && value.on;
   return null; // 단일값 키(atkPct/bossAtk/defIgnore/dmgReduceAll/spCostMul/castReduction/
                // hpDrainSelf/lifesteal/hpDrain/spDrain/inflict/dropBonus/matkPct/
                // spCostRatePct)는 key 자체로 충분
@@ -68199,6 +68927,7 @@ function huntTick(){
 }
 // ── 버프/디버프 HUD 렌더러 ──────────────────────────────
 const BUFF_DEFS = {
+  gearBuff:      { emoji:'💪', name:'장비 강화',        cat:'positive', desc:'장비가 잠시 힘을 더함' },
   // ─── 스탯 버프 ───
   blessing:      { emoji:'🌟', name:'블레싱',          cat:'positive', desc:'STR·INT·DEX 대폭 상승' },
   agility:       { emoji:'💨', name:'민첩성 증가',      cat:'positive', desc:'AGI 상승 · 이동속도 증가' },
@@ -68434,8 +69163,8 @@ function procPlayerStatusTick(p){
   p._lastStatusTickAt = now;
 
   let se=p.statusEffects||{};
-  // 카드: 원령무사 HP 자동 감소
-  { let _s2=calcStats(); if(_s2.cardHpDrainSelf>0){ let _p=G.player; let drain=Math.floor(_s2.cardHpDrainSelf/10); _p.hp=Math.max(1,_p.hp-drain); if(drain>0)log(`💀 <b>[원령무사]</b> HP -${drain}`,'dmg-recv'); } }
+  // 10초마다 HP·SP가 줄어드는 장비·카드(원령무사 카드, 태양검 등)
+  G._drainSec=((G._drainSec||0)+1)%10; applySelfDrain(p,calcStats(),G._drainSec,log);
   // 생츄어리: 매 턴 HP 회복
   if(se.sanctuary){ let h=Math.min(se.sanctuary.healPerTurn||0, p.maxHp-p.hp); if(h>0){p.hp+=h;log(`💚 <b>[생츄어리]</b> HP +${h} 회복.`,'heal');} }
   // 맥시마이즈 파워: 매 턴 SP 소모
@@ -68747,7 +69476,7 @@ function processTurn(){
           let isMag=isMagicJobCode(skObj.job);
           let effCd=isMag?Math.floor(skObj.cooldown*(1-s.castReduction*0.5)):skObj.cooldown;
           // 브라기: 스킬 딜레이 전체 감소
-          if(s.bragiDelayReduce>0) effCd=Math.floor(effCd*(1-s.bragiDelayReduce));
+          if(s.bragiDelayReduce) effCd=Math.floor(effCd*(1-s.bragiDelayReduce));
           G.cooldowns[pick]=Math.max(1, Math.round(effCd/s.aspdDelay));
         }
 
@@ -68769,7 +69498,7 @@ function processTurn(){
         let res = skObj.effect(p, s, t, slv);
         if(t._elemZero&&_battleHpBefore.every(_e=>_e[0].currentHp>=_e[1])) noteImmune(t,pick);
         applyCardSkillBonus(pick, skObj, _battleHpBefore, s, log);
-        if(skObj.damageType==='physical' && _battleHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true);
+        if(skObj.damageType==='physical' && _battleHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true,pick);
         _battleHpBefore.forEach(_entry=>{let _m=_entry[0],_before=_entry[1];if(_before>_m.currentHp)recordCombatEvent('damage_dealt',{target:_m.name,amount:_before-_m.currentHp,action:'skill',skill:pick});});
         if(res){
           let spStr = cost > 0 ? ` <span style="font-size:10px;color:#3498db;opacity:0.85;">[-${cost} SP]</span>` : '';
@@ -68798,7 +69527,7 @@ function processTurn(){
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
           {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat');
-          if(skObj.damageType==='physical') applyCardKillGain(p, t, s, log);
+          applyCardKillGain(p, t, s, log, skObj.damageType==='physical'?'':'magic');
           awardKillReward(p, t, set, s);
           if(_endTurnIfBattlesEmpty()) return;
         }
@@ -69121,7 +69850,7 @@ function processTurn(){
           let atkTag = attackCount>1?` <span style="font-size:11px;color:var(--gold)">[${ac+1}/${attackCount}타]</span>`:'';
           atkTag += speedInfo; log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv');
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
-        if(m.inflict) Object.keys(m.inflict).forEach(k=>{ if(Math.random()<m.inflict[k]){ if(isStatusImmune(k,s)){ log(`🛡️ ${k} 면역!`,'system'); return; } if(!p.statusEffects) p.statusEffects={}; p.statusEffects[k]={turns:DB.statusEffects[k]?DB.statusEffects[k].duration:3}; log(`⚠️ ${k} 감염!`,'warning'); } });
+        if(m.inflict) Object.keys(m.inflict).forEach(k=>{ if(Math.random()<m.inflict[k]*statusResistMul(k,s)){ if(isStatusImmune(k,s)){ log(`🛡️ ${k} 면역!`,'system'); return; } if(!p.statusEffects) p.statusEffects={}; p.statusEffects[k]={turns:DB.statusEffects[k]?DB.statusEffects[k].duration:3}; log(`⚠️ ${k} 감염!`,'warning'); } });
         if(p.hp<=0){dd=true;break;} 
       }
       if(dd) break;
@@ -71466,7 +72195,7 @@ function useSkill(name){
   let cardHpBefore=G.battles.map(m=>[m,m.currentHp]);
   let result = sk.effect(p, s, t, slv);
   applyCardSkillBonus(name, sk, cardHpBefore, s, log);
-  if(sk.damageType==='physical' && cardHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true);
+  if(sk.damageType==='physical' && cardHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true,name);
 
   if(result){ log(result.msg, result.type || 'combat'); spawnDmg(name, 'enemy'); }
 
@@ -71476,7 +72205,7 @@ function useSkill(name){
     // P0-C4: soulgain 직접 재파싱(카드 DB 재조회) 제거 -- s.itemEffects.events.onKill만 소비.
     // 기존 동작 그대로 useSkill()의 수동 처치 경로에만 적용(범위 확대 없음, patch notes 참조).
     triggerItemEffects('onKill', { player:p, target:t, stats:s, log:log }, (s.itemEffects&&s.itemEffects.events.onKill)||[]);
-    if(sk.damageType==='physical') applyCardKillGain(p, t, s, log);
+    applyCardKillGain(p, t, s, log, sk.damageType==='physical'?'':'magic');
     p.totalKills = (p.totalKills||0) + 1;
     if(!p.killCount) p.killCount = {}; p.killCount[t.name] = (p.killCount[t.name] || 0) + 1; // ⚔️ 스킬 처치 기록!
     noteBossDefeat(t); // [보스 기척]
@@ -79503,6 +80232,8 @@ function makeEmptyItemEffects() {
       armorElement: null, immune: null, magicImmune: false,
       spCostMul: 1, healBoost: 0, castReduction: 0, doubleAtkCard: 0,
       defIgnore: false, hpDrainSelf: 0, dropBonus: null,
+      // 장비 원작 대조(2026-12-31): 종족 방어 무시·상태 내성(%)·자연 회복 없음
+      defIgnoreRace: null, statusResist: null, noRegen: null,
       // P2-A.5: bMatkRate/bUseSPrate(rAthena pre-RE `sd->matk_rate`/`sd->dsprate`,
       // 둘 다 100 기준 additive accumulator) 대응 신규 필드. "10 = 10%"(형제
       // %필드와 같은 관례) additive 누적, 기존 spCostMul(곱연산 배율, 기본값 1)과는
@@ -79550,9 +80281,10 @@ var _ITEM_EFF_SIMPLE_COMBAT_KEYS = [
   // 누적 + ledger 기록 + mergeItemEffectsIntoBonus 병합까지 재사용한다.
   'matkPct', 'spCostRatePct', 'physicalDamagePct', 'attackSpCost',
   'aspdRatePct', 'rangedAtkPct', 'rangedCrit', 'critDmgPct', 'meleeReflectPct', 'magicReflectPct', 'delayReduction',
+  'spDrainSelf', 'healPower', // 장비 원작 대조(2026-12-31): 10초마다 SP 감소, 힐·생츄어리 회복량 %
 ];
 var _ITEM_EFF_COUNTER_KEYS = ['raceAtk', 'elemAtk', 'sizeAtk', 'magicRaceAtk', 'raceDmgReduce', 'elemReduce',
-  'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace'];
+  'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace', 'statusResist'];
 
 // P0 종료감사: _ITEM_EFF_SIMPLE_COMBAT_KEYS 중 소비처가 없는 키 -> unsupported[] 사유.
 // 값 자체는 여전히 정상 집계된다(위 forEach는 그대로 실행); 여기 있는 키만 "집계는 되지만
@@ -79665,6 +80397,11 @@ function collectItemEffects(p, DB, parseItem) {
       fx.combat.defIgnore = (fx.combat.defIgnore === true || it.defIgnore !== 'normal') ? true : 'normal';
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'defIgnore', value: it.defIgnore, active: true });
     }
+    ['defIgnoreRace', 'noRegen'].forEach(function (key) {
+      if (!it[key]) return;
+      fx.combat[key] = (fx.combat[key] || []).concat(it[key]);
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: key, value: it[key], active: true });
+    });
     if (it.noSizePenalty) { // 드레이크 카드 (rAthena bNoSizeFix)
       fx.combat.noSizePenalty = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noSizePenalty', value: true, active: true });
@@ -79750,31 +80487,56 @@ function collectItemEffects(p, DB, parseItem) {
 
   // 카드 한 장(또는 카드의 조건부 묶음 cond[i])의 필드를 모은다. 값의 근거는 전부 원작 Script이고
   // 변환 규칙은 tools/card_script.py가 소유한다.
-  function collectCardFields(card, source, refine) {
-    collectSimpleFields(card, source, 'card');
+  // 장비 자신의 효과(tools/build_equip_effects.py)도 같은 필드를 쓰므로 이 함수를 함께 쓴다(kind='equipment').
+  function collectCardFields(card, source, refine, kind) {
+    kind = kind || 'card';
+    collectSimpleFields(card, source, kind);
     function addScaled(key, n) {
       if (!n) return;
       if (key in fx.stat) fx.stat[key] += n;
       else { var ck = key === 'perfectFlee' ? 'pd' : key; fx.combat[ck] = (fx.combat[ck] || 0) + n; }
-      ledger({ source: source, sourceType: 'card', type: key in fx.stat ? 'stat' : 'combat', key: key, value: n, active: true });
+      ledger({ source: source, sourceType: kind, type: key in fx.stat ? 'stat' : 'combat', key: key, value: n, active: true });
     }
     // 꽂힌 장비의 제련도 1당 (rAthena getrefine())
-    Object.entries(card.refineStat || {}).forEach(function (pair) { addScaled(pair[0], Number(pair[1]) * (refine || 0)); });
+    Object.entries(card.refineStat || {}).forEach(function (pair) {
+      var n = Number(pair[1]) * (refine || 0);
+      addScaled(pair[0], pair[0] === 'healPower' ? Math.floor(n) : n);
+    });
+    if (card.refineResist && refine) {
+      var rr = {};
+      Object.keys(card.refineResist).forEach(function (k) { rr[k] = card.refineResist[k] * refine; });
+      collectSimpleFields({ statusResist: rr }, source, kind);
+    }
     // 순수 능력치·Job 레벨 N당 1 (rAthena readparam(bX)/N, JobLevel/N)
     Object.entries(card.statPer || {}).forEach(function (pair) {
-      addScaled(pair[0], Math.floor((Number(p[pair[1].from]) || 1) / pair[1].per));
+      var sum = [].concat(pair[1].from).reduce(function (a, k) { return a + (Number(p[k]) || 1); }, 0);
+      addScaled(pair[0], Math.floor(sum / pair[1].per));
     });
-    (card.hitStatus || []).forEach(function (e) { onHitEvent(source, 'card', 'seProc', e); });
-    (card.hitSpell || []).forEach(function (e) { onHitEvent(source, 'card', 'autoSpell', e); });
+    if (kind === 'equipment') { // 카드는 collectLegacyDirectFields가 모은다
+      if (card.hpDrain) onHitEvent(source, kind, 'hpDrain', card.hpDrain);
+      if (card.spDrain) onHitEvent(source, kind, 'spDrain', card.spDrain);
+    }
+    (card.hitStatus || []).forEach(function (e) { onHitEvent(source, kind, 'seProc', e); });
+    (card.hitSpell || []).forEach(function (e) { onHitEvent(source, kind, 'autoSpell', e); });
+    // 장비 전용: 정한 스킬을 맞혔을 때(skillStatus·skillSpell), 물리 공격으로 잠시 강해지기(autoBuff)
+    (card.skillStatus || []).forEach(function (e) {
+      onHitEvent(source, kind, 'skillStatus', { on: e.on, se: e.se, turns: e.turns, chance: e.chance + (e.perRefine || 0) * (refine || 0) });
+    });
+    (card.skillSpell || []).forEach(function (e) { onHitEvent(source, kind, 'skillSpell', e); });
+    (card.autoBuff || []).forEach(function (e, i) {
+      var id = source + '#' + i, on = p.statusEffects && p.statusEffects.gearBuff;
+      onHitEvent(source, kind, 'autoBuff', { id: id, rate: e.rate, turns: e.turns });
+      if (on && on.id === id) collectCardFields(e.give, source, refine, kind);
+    });
     [['hurtStatus', 'onDamaged'], ['hurtSpell', 'onDamaged'], ['killGain', 'onKill'], ['killDrop', 'onKill']].forEach(function (k) {
       (card[k[0]] || []).forEach(function (e) {
-        fx.events[k[1]].push(Object.assign({ source: source, sourceType: 'card', kind: k[0] }, e));
-        ledger({ source: source, sourceType: 'card', type: 'event', key: k[0], value: e, active: true });
+        fx.events[k[1]].push(Object.assign({ source: source, sourceType: kind, kind: k[0] }, e));
+        ledger({ source: source, sourceType: kind, type: 'event', key: k[0], value: e, active: true });
       });
     });
-    (card.cond || []).forEach(function (c) { if (isCardConditionMet(c.if, p, refine)) collectCardFields(c, source, refine); });
+    (card.cond || []).forEach(function (c) { if (isCardConditionMet(c.if, p, refine)) collectCardFields(c, source, refine, kind); });
     // 원작에는 있으나 게임에 아직 대응 기능이 없는 부분
-    (card.notWorking || []).forEach(function (label) { fx.unsupported.push({ source: source, sourceType: 'card', label: label }); });
+    (card.notWorking || []).forEach(function (label) { fx.unsupported.push({ source: source, sourceType: kind, label: label }); });
   }
 
   function collectCardEffectObject(card, source) {
@@ -79841,7 +80603,7 @@ function collectItemEffects(p, DB, parseItem) {
       fx.pending.push({ source: itemName, reason: '_pendingVerification' });
       ledger({ source: itemName, sourceType: 'equipment', type: 'pending', reason: '_pendingVerification', active: false });
     } else {
-      collectSimpleFields(base, itemName, 'equipment');
+      collectCardFields(base, itemName, parsed.refine || 0, 'equipment');
     }
 
     if (Array.isArray(parsed.cards)) {
@@ -80023,6 +80785,11 @@ function applyIncomingItemReduction(damage, context, stats) {
 // _pendingVerification 표시 면역 효과는 collectItemEffects 단계에서 애초에
 // stats.cardImmune에 들어가지 않으므로(파이프라인 구조상 도달 불가), 여기서 별도로
 // pending을 걸러낼 필요가 없다.
+// 상태 내성(bResEff): 걸릴 확률에 곱한다. 원작은 확률에서 그 비율만큼 덜어 낸다(status_get_sc_def).
+function statusResistMul(status, stats) {
+  var c = stats && stats.itemEffects && stats.itemEffects.combat, r = c && c.statusResist && c.statusResist[status];
+  return r ? Math.max(0, 1 - r / 100) : 1;
+}
 function isStatusImmune(status, stats) {
   var list = stats && stats.cardImmune;
   return !!(list && list.indexOf(status) !== -1);
@@ -80119,9 +80886,14 @@ function getOutgoingAtkPctMul(stats) {
 
 // DEF 무시 -- 기존 effSoftDef/effHardDef 그대로. soft/hard DEF를 완전히 0으로 만드는 전부
 // 아니면 전무(all-or-nothing) 방식이며(부분 무시 아님), 이 기존 동작을 그대로 옮긴다.
-function getOutgoingDefIgnore(target, stats) {
+function ignoresDef(target, stats) {
   var di = stats && stats.cardDefIgnore;
-  var ignore = di === true || (di === 'normal' && !(target && target.isMvp));
+  if (di === true || (di === 'normal' && !(target && target.isMvp))) return true;
+  var c = stats && stats.itemEffects && stats.itemEffects.combat;
+  return !!(c && c.defIgnoreRace && target && c.defIgnoreRace.indexOf(target.race) !== -1);
+}
+function getOutgoingDefIgnore(target, stats) {
+  var ignore = ignoresDef(target, stats);
   return {
     softDef: ignore ? 0 : ((target && target.softDef) || 0),
     hardDef: ignore ? 0 : ((target && target.def) || 0),
@@ -80438,7 +81210,8 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   softDef=mobPhysDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
-  if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
+  if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
+  else if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
     return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
   }
   return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
@@ -80545,10 +81318,11 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
   });
 }
 // 근접 물리 처치 회복(bSPGainRace/bSPGainValue/bHPGainValue)
-function applyCardKillGain(p,mon,stats,log){
-  if(!stats||stats.isRangedWeapon) return;
+// by가 없으면 근접 물리 처치, 'magic'이면 마법 처치(bMagicHPGainValue)
+function applyCardKillGain(p,mon,stats,log,by){
+  if(!stats||(by!=='magic'&&stats.isRangedWeapon)) return;
   ((stats.itemEffects&&stats.itemEffects.events.onKill)||[]).forEach(function(evt){
-    if(evt.kind!=='killGain'||(evt.race&&evt.race!==mon.race)) return;
+    if(evt.kind!=='killGain'||(evt.by==='magic')!==(by==='magic')||(evt.race&&evt.race!==mon.race)) return;
     if(evt.hp) p.hp=Math.min(p.maxHp,p.hp+evt.hp);
     if(evt.sp) p.sp=Math.min(p.maxSp,p.sp+evt.sp);
     log('💜 <b>['+evt.source+']</b> 처치 회복'+(evt.hp?' HP +'+evt.hp:'')+(evt.sp?' SP +'+evt.sp:''),'heal');
@@ -80566,13 +81340,42 @@ function getCardExpMul(mon,stats){
   return 1+((m&&m[mon.race])||0)/100;
 }
 // Trigger once per successful physical attack, never recursively from an auto-spell.
-function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell){
+function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
+  random=random||Math.random;
+  (s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
+    if(e.kind==='autoBuff'){
+      if(random()<e.rate){
+        (p.statusEffects=p.statusEffects||{}).gearBuff={turns:e.turns,id:e.id};
+        log('💪 <b>['+e.source+']</b> '+e.turns+'초 동안 힘이 솟습니다!','level-up');
+      }
+    } else if(skillName&&e.on===skillName&&t&&t.currentHp>0){
+      if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.lv,srcLuk:s.luk,log:log,random:random});
+      else if(e.kind==='skillSpell'&&random()<e.rate){
+        var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&sk.effect(p,s,t,e.lv);
+        if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
+      }
+    }
+  });
   var c=s.itemEffects&&s.itemEffects.combat||{};
   if(c.attackSpCost) p.sp=Math.max(0,Math.min(Math.max(p.maxSp||0,p.sp),p.sp-c.attackSpCost)); // 음수 = 공격마다 SP 회복
   if(includeAutoSpell){
     var events=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='autoSpell' && e.onPhysicalSkill);
     triggerItemEffects('onHit',{player:p,target:t,stats:s,DB:DB,log:log},events);
   }
+}
+// 10초마다 HP·SP가 줄어드는 장비·카드(bHPLossRate·bSPLossRate). 1초마다 불러 10초 동안 정확히 그만큼 줄인다.
+function applySelfDrain(p,stats,sec,log){
+  var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return;
+  function due(n){ var k=sec%10; return Math.floor(n*(k+1)/10)-Math.floor(n*k/10); }
+  var h=c.hpDrainSelf>0?due(c.hpDrainSelf):0, sp=c.spDrainSelf>0?due(c.spDrainSelf):0;
+  if(h>0) p.hp=Math.max(1,p.hp-h);
+  if(sp>0) p.sp=Math.max(0,p.sp-sp);
+  if(h>0||sp>0) log('💀 <b>[장비 부작용]</b>'+(h>0?' HP -'+h:'')+(sp>0?' SP -'+sp:''),'dmg-recv');
+}
+// 힐·생츄어리 회복량 증가(bHealPower)
+function healPowerMul(stats){
+  var c=stats&&stats.itemEffects&&stats.itemEffects.combat;
+  return 1+((c&&c.healPower)||0)/100;
 }
 </script>
 <script id="combo-engine-v1">

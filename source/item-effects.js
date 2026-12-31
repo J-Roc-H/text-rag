@@ -39,6 +39,8 @@ function makeEmptyItemEffects() {
       armorElement: null, immune: null, magicImmune: false,
       spCostMul: 1, healBoost: 0, castReduction: 0, doubleAtkCard: 0,
       defIgnore: false, hpDrainSelf: 0, dropBonus: null,
+      // 장비 원작 대조(2026-12-31): 종족 방어 무시·상태 내성(%)·자연 회복 없음
+      defIgnoreRace: null, statusResist: null, noRegen: null,
       // P2-A.5: bMatkRate/bUseSPrate(rAthena pre-RE `sd->matk_rate`/`sd->dsprate`,
       // 둘 다 100 기준 additive accumulator) 대응 신규 필드. "10 = 10%"(형제
       // %필드와 같은 관례) additive 누적, 기존 spCostMul(곱연산 배율, 기본값 1)과는
@@ -86,9 +88,10 @@ var _ITEM_EFF_SIMPLE_COMBAT_KEYS = [
   // 누적 + ledger 기록 + mergeItemEffectsIntoBonus 병합까지 재사용한다.
   'matkPct', 'spCostRatePct', 'physicalDamagePct', 'attackSpCost',
   'aspdRatePct', 'rangedAtkPct', 'rangedCrit', 'critDmgPct', 'meleeReflectPct', 'magicReflectPct', 'delayReduction',
+  'spDrainSelf', 'healPower', // 장비 원작 대조(2026-12-31): 10초마다 SP 감소, 힐·생츄어리 회복량 %
 ];
 var _ITEM_EFF_COUNTER_KEYS = ['raceAtk', 'elemAtk', 'sizeAtk', 'magicRaceAtk', 'raceDmgReduce', 'elemReduce',
-  'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace'];
+  'groupAtk', 'critRace', 'sizeDmgReduce', 'classDmgReduce', 'expRace', 'statusResist'];
 
 // P0 종료감사: _ITEM_EFF_SIMPLE_COMBAT_KEYS 중 소비처가 없는 키 -> unsupported[] 사유.
 // 값 자체는 여전히 정상 집계된다(위 forEach는 그대로 실행); 여기 있는 키만 "집계는 되지만
@@ -201,6 +204,11 @@ function collectItemEffects(p, DB, parseItem) {
       fx.combat.defIgnore = (fx.combat.defIgnore === true || it.defIgnore !== 'normal') ? true : 'normal';
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'defIgnore', value: it.defIgnore, active: true });
     }
+    ['defIgnoreRace', 'noRegen'].forEach(function (key) {
+      if (!it[key]) return;
+      fx.combat[key] = (fx.combat[key] || []).concat(it[key]);
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: key, value: it[key], active: true });
+    });
     if (it.noSizePenalty) { // 드레이크 카드 (rAthena bNoSizeFix)
       fx.combat.noSizePenalty = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noSizePenalty', value: true, active: true });
@@ -286,31 +294,56 @@ function collectItemEffects(p, DB, parseItem) {
 
   // 카드 한 장(또는 카드의 조건부 묶음 cond[i])의 필드를 모은다. 값의 근거는 전부 원작 Script이고
   // 변환 규칙은 tools/card_script.py가 소유한다.
-  function collectCardFields(card, source, refine) {
-    collectSimpleFields(card, source, 'card');
+  // 장비 자신의 효과(tools/build_equip_effects.py)도 같은 필드를 쓰므로 이 함수를 함께 쓴다(kind='equipment').
+  function collectCardFields(card, source, refine, kind) {
+    kind = kind || 'card';
+    collectSimpleFields(card, source, kind);
     function addScaled(key, n) {
       if (!n) return;
       if (key in fx.stat) fx.stat[key] += n;
       else { var ck = key === 'perfectFlee' ? 'pd' : key; fx.combat[ck] = (fx.combat[ck] || 0) + n; }
-      ledger({ source: source, sourceType: 'card', type: key in fx.stat ? 'stat' : 'combat', key: key, value: n, active: true });
+      ledger({ source: source, sourceType: kind, type: key in fx.stat ? 'stat' : 'combat', key: key, value: n, active: true });
     }
     // 꽂힌 장비의 제련도 1당 (rAthena getrefine())
-    Object.entries(card.refineStat || {}).forEach(function (pair) { addScaled(pair[0], Number(pair[1]) * (refine || 0)); });
+    Object.entries(card.refineStat || {}).forEach(function (pair) {
+      var n = Number(pair[1]) * (refine || 0);
+      addScaled(pair[0], pair[0] === 'healPower' ? Math.floor(n) : n);
+    });
+    if (card.refineResist && refine) {
+      var rr = {};
+      Object.keys(card.refineResist).forEach(function (k) { rr[k] = card.refineResist[k] * refine; });
+      collectSimpleFields({ statusResist: rr }, source, kind);
+    }
     // 순수 능력치·Job 레벨 N당 1 (rAthena readparam(bX)/N, JobLevel/N)
     Object.entries(card.statPer || {}).forEach(function (pair) {
-      addScaled(pair[0], Math.floor((Number(p[pair[1].from]) || 1) / pair[1].per));
+      var sum = [].concat(pair[1].from).reduce(function (a, k) { return a + (Number(p[k]) || 1); }, 0);
+      addScaled(pair[0], Math.floor(sum / pair[1].per));
     });
-    (card.hitStatus || []).forEach(function (e) { onHitEvent(source, 'card', 'seProc', e); });
-    (card.hitSpell || []).forEach(function (e) { onHitEvent(source, 'card', 'autoSpell', e); });
+    if (kind === 'equipment') { // 카드는 collectLegacyDirectFields가 모은다
+      if (card.hpDrain) onHitEvent(source, kind, 'hpDrain', card.hpDrain);
+      if (card.spDrain) onHitEvent(source, kind, 'spDrain', card.spDrain);
+    }
+    (card.hitStatus || []).forEach(function (e) { onHitEvent(source, kind, 'seProc', e); });
+    (card.hitSpell || []).forEach(function (e) { onHitEvent(source, kind, 'autoSpell', e); });
+    // 장비 전용: 정한 스킬을 맞혔을 때(skillStatus·skillSpell), 물리 공격으로 잠시 강해지기(autoBuff)
+    (card.skillStatus || []).forEach(function (e) {
+      onHitEvent(source, kind, 'skillStatus', { on: e.on, se: e.se, turns: e.turns, chance: e.chance + (e.perRefine || 0) * (refine || 0) });
+    });
+    (card.skillSpell || []).forEach(function (e) { onHitEvent(source, kind, 'skillSpell', e); });
+    (card.autoBuff || []).forEach(function (e, i) {
+      var id = source + '#' + i, on = p.statusEffects && p.statusEffects.gearBuff;
+      onHitEvent(source, kind, 'autoBuff', { id: id, rate: e.rate, turns: e.turns });
+      if (on && on.id === id) collectCardFields(e.give, source, refine, kind);
+    });
     [['hurtStatus', 'onDamaged'], ['hurtSpell', 'onDamaged'], ['killGain', 'onKill'], ['killDrop', 'onKill']].forEach(function (k) {
       (card[k[0]] || []).forEach(function (e) {
-        fx.events[k[1]].push(Object.assign({ source: source, sourceType: 'card', kind: k[0] }, e));
-        ledger({ source: source, sourceType: 'card', type: 'event', key: k[0], value: e, active: true });
+        fx.events[k[1]].push(Object.assign({ source: source, sourceType: kind, kind: k[0] }, e));
+        ledger({ source: source, sourceType: kind, type: 'event', key: k[0], value: e, active: true });
       });
     });
-    (card.cond || []).forEach(function (c) { if (isCardConditionMet(c.if, p, refine)) collectCardFields(c, source, refine); });
+    (card.cond || []).forEach(function (c) { if (isCardConditionMet(c.if, p, refine)) collectCardFields(c, source, refine, kind); });
     // 원작에는 있으나 게임에 아직 대응 기능이 없는 부분
-    (card.notWorking || []).forEach(function (label) { fx.unsupported.push({ source: source, sourceType: 'card', label: label }); });
+    (card.notWorking || []).forEach(function (label) { fx.unsupported.push({ source: source, sourceType: kind, label: label }); });
   }
 
   function collectCardEffectObject(card, source) {
@@ -377,7 +410,7 @@ function collectItemEffects(p, DB, parseItem) {
       fx.pending.push({ source: itemName, reason: '_pendingVerification' });
       ledger({ source: itemName, sourceType: 'equipment', type: 'pending', reason: '_pendingVerification', active: false });
     } else {
-      collectSimpleFields(base, itemName, 'equipment');
+      collectCardFields(base, itemName, parsed.refine || 0, 'equipment');
     }
 
     if (Array.isArray(parsed.cards)) {
@@ -559,6 +592,11 @@ function applyIncomingItemReduction(damage, context, stats) {
 // _pendingVerification 표시 면역 효과는 collectItemEffects 단계에서 애초에
 // stats.cardImmune에 들어가지 않으므로(파이프라인 구조상 도달 불가), 여기서 별도로
 // pending을 걸러낼 필요가 없다.
+// 상태 내성(bResEff): 걸릴 확률에 곱한다. 원작은 확률에서 그 비율만큼 덜어 낸다(status_get_sc_def).
+function statusResistMul(status, stats) {
+  var c = stats && stats.itemEffects && stats.itemEffects.combat, r = c && c.statusResist && c.statusResist[status];
+  return r ? Math.max(0, 1 - r / 100) : 1;
+}
 function isStatusImmune(status, stats) {
   var list = stats && stats.cardImmune;
   return !!(list && list.indexOf(status) !== -1);
@@ -655,9 +693,14 @@ function getOutgoingAtkPctMul(stats) {
 
 // DEF 무시 -- 기존 effSoftDef/effHardDef 그대로. soft/hard DEF를 완전히 0으로 만드는 전부
 // 아니면 전무(all-or-nothing) 방식이며(부분 무시 아님), 이 기존 동작을 그대로 옮긴다.
-function getOutgoingDefIgnore(target, stats) {
+function ignoresDef(target, stats) {
   var di = stats && stats.cardDefIgnore;
-  var ignore = di === true || (di === 'normal' && !(target && target.isMvp));
+  if (di === true || (di === 'normal' && !(target && target.isMvp))) return true;
+  var c = stats && stats.itemEffects && stats.itemEffects.combat;
+  return !!(c && c.defIgnoreRace && target && c.defIgnoreRace.indexOf(target.race) !== -1);
+}
+function getOutgoingDefIgnore(target, stats) {
+  var ignore = ignoresDef(target, stats);
   return {
     softDef: ignore ? 0 : ((target && target.softDef) || 0),
     hardDef: ignore ? 0 : ((target && target.def) || 0),
@@ -974,7 +1017,8 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   softDef=mobPhysDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
-  if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
+  if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
+  else if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
     return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
   }
   return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
@@ -1081,10 +1125,11 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
   });
 }
 // 근접 물리 처치 회복(bSPGainRace/bSPGainValue/bHPGainValue)
-function applyCardKillGain(p,mon,stats,log){
-  if(!stats||stats.isRangedWeapon) return;
+// by가 없으면 근접 물리 처치, 'magic'이면 마법 처치(bMagicHPGainValue)
+function applyCardKillGain(p,mon,stats,log,by){
+  if(!stats||(by!=='magic'&&stats.isRangedWeapon)) return;
   ((stats.itemEffects&&stats.itemEffects.events.onKill)||[]).forEach(function(evt){
-    if(evt.kind!=='killGain'||(evt.race&&evt.race!==mon.race)) return;
+    if(evt.kind!=='killGain'||(evt.by==='magic')!==(by==='magic')||(evt.race&&evt.race!==mon.race)) return;
     if(evt.hp) p.hp=Math.min(p.maxHp,p.hp+evt.hp);
     if(evt.sp) p.sp=Math.min(p.maxSp,p.sp+evt.sp);
     log('💜 <b>['+evt.source+']</b> 처치 회복'+(evt.hp?' HP +'+evt.hp:'')+(evt.sp?' SP +'+evt.sp:''),'heal');
@@ -1102,11 +1147,40 @@ function getCardExpMul(mon,stats){
   return 1+((m&&m[mon.race])||0)/100;
 }
 // Trigger once per successful physical attack, never recursively from an auto-spell.
-function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell){
+function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
+  random=random||Math.random;
+  (s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
+    if(e.kind==='autoBuff'){
+      if(random()<e.rate){
+        (p.statusEffects=p.statusEffects||{}).gearBuff={turns:e.turns,id:e.id};
+        log('💪 <b>['+e.source+']</b> '+e.turns+'초 동안 힘이 솟습니다!','level-up');
+      }
+    } else if(skillName&&e.on===skillName&&t&&t.currentHp>0){
+      if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.lv,srcLuk:s.luk,log:log,random:random});
+      else if(e.kind==='skillSpell'&&random()<e.rate){
+        var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&sk.effect(p,s,t,e.lv);
+        if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
+      }
+    }
+  });
   var c=s.itemEffects&&s.itemEffects.combat||{};
   if(c.attackSpCost) p.sp=Math.max(0,Math.min(Math.max(p.maxSp||0,p.sp),p.sp-c.attackSpCost)); // 음수 = 공격마다 SP 회복
   if(includeAutoSpell){
     var events=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='autoSpell' && e.onPhysicalSkill);
     triggerItemEffects('onHit',{player:p,target:t,stats:s,DB:DB,log:log},events);
   }
+}
+// 10초마다 HP·SP가 줄어드는 장비·카드(bHPLossRate·bSPLossRate). 1초마다 불러 10초 동안 정확히 그만큼 줄인다.
+function applySelfDrain(p,stats,sec,log){
+  var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return;
+  function due(n){ var k=sec%10; return Math.floor(n*(k+1)/10)-Math.floor(n*k/10); }
+  var h=c.hpDrainSelf>0?due(c.hpDrainSelf):0, sp=c.spDrainSelf>0?due(c.spDrainSelf):0;
+  if(h>0) p.hp=Math.max(1,p.hp-h);
+  if(sp>0) p.sp=Math.max(0,p.sp-sp);
+  if(h>0||sp>0) log('💀 <b>[장비 부작용]</b>'+(h>0?' HP -'+h:'')+(sp>0?' SP -'+sp:''),'dmg-recv');
+}
+// 힐·생츄어리 회복량 증가(bHealPower)
+function healPowerMul(stats){
+  var c=stats&&stats.itemEffects&&stats.itemEffects.combat;
+  return 1+((c&&c.healPower)||0)/100;
 }

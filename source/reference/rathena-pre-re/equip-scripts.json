@@ -1,0 +1,694 @@
+{
+ "source": "https://github.com/rathena/rathena",
+ "commit": "b8c1634",
+ "file": "db/pre-re/item_db_equip.yml",
+ "license": "GPL-3.0",
+ "note": "게임 장비 -> 원작 장비 짝과 원작 Script 원문. tools/build_equip_effects.py와 tests/equip-canon-audit-test.py가 읽는다.",
+ "items": {
+  "간눙가가프": {
+   "id": 13002,
+   "aegis": "Ginnungagap",
+   "script": "bonus bAtkEle,Ele_Dark; bonus2 bAddEff,Eff_Blind,500; bonus2 bAddEff2,Eff_Blind,50;"
+  },
+  "고대의마법": {
+   "id": 1573,
+   "aegis": "Ancient_Magic",
+   "script": "bonus bMatkRate,15;"
+  },
+  "그레이트액스": {
+   "id": 1364,
+   "aegis": "Great_Axe",
+   "script": "bonus2 bAddSkillBlow,\"MC_MAMMONITE\",5; bonus2 bAddEff,Eff_Stun,1500;"
+  },
+  "근육절단기": {
+   "id": 1176,
+   "aegis": "Muscle_Cutter",
+   "script": "bonus2 bAddEff,Eff_Bleeding,800; bonus3 bAutoSpell,\"AL_DECAGI\",1,30;"
+  },
+  "냉각의활": {
+   "id": 1731,
+   "aegis": "Frozen_Bow",
+   "script": "bonus2 bAddEff,Eff_Freeze,1000;"
+  },
+  "네펜데스보우": {
+   "id": 1740,
+   "aegis": "Nepenthes_Bow",
+   "script": "bonus4 bAutoSpellOnSkill,\"AC_DOUBLE\",\"AC_CHARGEARROW\",1,20;"
+  },
+  "드래곤킬러": {
+   "id": 13001,
+   "aegis": "Dragon_Killer",
+   "script": "bonus bIgnoreDefRace,RC_Dragon; bonus2 bExpAddRace,RC_Dragon,10;"
+  },
+  "디스트로이어": {
+   "id": 13160,
+   "aegis": "Destroyer",
+   "script": "bonus bBreakArmorRate,200;"
+  },
+  "땅의책": {
+   "id": 1554,
+   "aegis": "Book_Of_Mother_Earth",
+   "script": "bonus bAtkEle,Ele_Earth;"
+  },
+  "랜스": {
+   "id": 1487,
+   "aegis": "Lance_C",
+   "script": "bonus2 bAddSize,Size_All,50;"
+  },
+  "롯드": {
+   "id": 1601,
+   "aegis": "Rod",
+   "script": "bonus bMatkRate,15;"
+  },
+  "롱혼": {
+   "id": 1420,
+   "aegis": "Long_Horn",
+   "script": "bonus bAtkEle,Ele_Holy; bonus2 bAddEff,Eff_Bleeding,500; skill \"TF_DETOXIFY\",1; bonus bUnbreakableWeapon;"
+  },
+  "루베르": {
+   "id": 13421,
+   "aegis": "Ruber",
+   "script": "autobonus \"{ bonus2 bSkillAtk,\\\"KN_BOWLINGBASH\\\",20; bonus2 bSkillAtk,\\\"SM_BASH\\\",20; }\",5,15000,BF_WEAPON,\"{ specialeffect2 EF_ENHANCE; }\";"
+  },
+  "메스": {
+   "id": 13027,
+   "aegis": "Scalpel",
+   "script": "bonus2 bAddEff,Eff_Bleeding,500;"
+  },
+  "무라사메": {
+   "id": 13012,
+   "aegis": "Murasame",
+   "script": "bonus bAtkEle,Ele_Water; bonus2 bCriticalAddRace,RC_DemiHuman,10; bonus2 bCriticalAddRace,RC_Player_Human,10;"
+  },
+  "무형검": {
+   "id": 1141,
+   "aegis": "Immaterial_Sword",
+   "script": "bonus bAtkEle,Ele_Ghost; bonus2 bSPVanishRate,30,30; bonus bSPDrainValue,-1; bonus bUnbreakableWeapon;"
+  },
+  "묵시록": {
+   "id": 1557,
+   "aegis": "Book_Of_The_Apocalypse",
+   "script": "bonus bAtkEle,Ele_Dark; bonus2 bAddEle,Ele_Holy,5; bonus2 bAddEle,Ele_Water,7; bonus2 bAddEle,Ele_Earth,7; bonus2 bAddEle,Ele_Fire,7; bonus2 bAddEle,Ele_Wind,7;"
+  },
+  "물의책": {
+   "id": 1553,
+   "aegis": "Book_Of_Billows",
+   "script": "bonus bAtkEle,Ele_Water;"
+  },
+  "바람의책": {
+   "id": 1556,
+   "aegis": "Book_Of_Gust_Of_Wind",
+   "script": "bonus bAtkEle,Ele_Wind;"
+  },
+  "바람의카타르": {
+   "id": 1259,
+   "aegis": "Katar_Of_Piercing_Wind",
+   "script": "bonus bAtkEle,Ele_Wind; bonus2 bAddEff,Eff_Sleep,500;"
+  },
+  "바이나": {
+   "id": 13047,
+   "aegis": "Weihna",
+   "script": "bonus3 bAddEffOnSkill,\"RG_RAID\",Eff_Poison,1000; autobonus \"{ bonus2 bAddClass,Class_All,10; }\",5,5000,BF_WEAPON|BF_SHORT,\"{ specialeffect2 EF_POTION_BERSERK; }\";"
+  },
+  "버디슈": {
+   "id": 1375,
+   "aegis": "Berdysz",
+   "script": "bonus2 bSubSize,Size_Medium,13; bonus2 bSubSize,Size_Large,15;"
+  },
+  "불의책": {
+   "id": 1570,
+   "aegis": "Book_Of_Blazing_Sun_",
+   "script": "bonus bAtkEle,Ele_Fire;"
+  },
+  "불의카타르": {
+   "id": 1258,
+   "aegis": "Katar_Of_Raging_Blaze",
+   "script": "bonus bAtkEle,Ele_Fire; bonus2 bAddEff,Eff_Silence,500;"
+  },
+  "불타는활": {
+   "id": 1730,
+   "aegis": "Burning_Bow",
+   "script": "bonus2 bSubEle,Ele_Fire,10;"
+  },
+  "브라디움돌망치": {
+   "id": 1385,
+   "aegis": "Bradium_Stonehammer",
+   "script": "bonus3 bAddEffOnSkill,\"BS_HAMMERFALL\",Eff_Stun,500+(200*getrefine());"
+  },
+  "사이즈믹피스트": {
+   "id": 1821,
+   "aegis": "Seismic_Fist",
+   "script": "bonus3 bAutoSpell,\"SA_SEISMICWEAPON\",5,10;"
+  },
+  "소녀의일기장": {
+   "id": 1558,
+   "aegis": "Girl's_Diary",
+   "script": "bonus2 bAddDamageClass,1188,150;"
+  },
+  "수크사마드": {
+   "id": 1236,
+   "aegis": "Sucsamad",
+   "script": "bonus2 bAddEle,Ele_Earth,10; bonus2 bAddEle,Ele_Wind,10; bonus bUnbreakableWeapon;"
+  },
+  "스타블레이드": {
+   "id": 1148,
+   "aegis": "Star_Dust_Blade",
+   "script": "bonus2 bAddEff,Eff_Stun,500; bonus bUnbreakableWeapon;"
+  },
+  "아이시클피스트": {
+   "id": 1819,
+   "aegis": "Icicle_Fist",
+   "script": "bonus3 bAutoSpell,\"SA_FROSTWEAPON\",5,10;"
+  },
+  "알슈피스": {
+   "id": 1488,
+   "aegis": "Ahlspiess_C",
+   "script": "bonus bIgnoreDefClass,Class_Normal; bonus bIgnoreDefClass,Class_Boss; bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Player_Human,10; bonus3 bAutoSpell,\"KN_PIERCE\",5,30;"
+  },
+  "오키쉬소드": {
+   "id": 1124,
+   "aegis": "Orcish_Sword",
+   "script": "bonus bUnbreakableWeapon;"
+  },
+  "오키쉬액스": {
+   "id": 1312,
+   "aegis": "Orcish_Axe_C",
+   "script": "bonus2 bAddSize,Size_All,70;"
+  },
+  "일렉트릭피스트": {
+   "id": 1820,
+   "aegis": "Electric_Fist",
+   "script": "bonus3 bAutoSpell,\"SA_LIGHTNINGLOADER\",5,10;"
+  },
+  "저주받은단검": {
+   "id": 1241,
+   "aegis": "Cursed_Dagger",
+   "script": "bonus2 bAddEff,Eff_Curse,5000;"
+  },
+  "즈바이핸더": {
+   "id": 1168,
+   "aegis": "Zweihander",
+   "script": "bonus bUnbreakableWeapon;"
+  },
+  "치유의지팡이": {
+   "id": 1625,
+   "aegis": "Healing_Staff",
+   "script": "bonus bAtkEle,Ele_Holy; bonus bMatkRate,15; bonus bHealPower,(getrefine()*3/2);"
+  },
+  "태양검": {
+   "id": 13403,
+   "aegis": "Solar_Sword_C",
+   "script": "bonus bAtkEle,Ele_Fire; bonus2 bHPDrainRate,1000,1; bonus2 bSPLossRate,15,10000;"
+  },
+  "투스블레이드": {
+   "id": 13028,
+   "aegis": "Tooth_Blade",
+   "script": "if (getrefine()>=9) { bonus3 bAutoSpell,\"NPC_SLOWCAST\",2,70; } else bonus3 bAutoSpell,\"NPC_SLOWCAST\",1,50;"
+  },
+  "투핸드액스": {
+   "id": 1388,
+   "aegis": "Two_Handed_Axe_C",
+   "script": "bonus2 bAddSize,Size_All,40;"
+  },
+  "포이즌나이프": {
+   "id": 1239,
+   "aegis": "Poison_Knife",
+   "script": "bonus bAtkEle,Ele_Poison; bonus2 bAddEff,Eff_Poison,3000;"
+  },
+  "혈루": {
+   "id": 1271,
+   "aegis": "Blood_Tears",
+   "script": "if (getrefine()>=9) bonus3 bAutoSpell,\"NPC_WIDEBLEEDING\",2,30; else bonus3 bAutoSpell,\"NPC_WIDEBLEEDING\",1,30;"
+  },
+  "황야의무법자": {
+   "id": 13109,
+   "aegis": "Wasteland_Outlaw_C",
+   "script": "bonus bHit,readparam(bAgi)/10; bonus bAspdRate,readparam(bAgi)/14; bonus2 bAddClass,Class_All,10; bonus bMatkRate,10;"
+  },
+  "가부키가면": {
+   "id": 5143,
+   "aegis": "Kabuki_Mask",
+   "script": "bonus2 bResEff,Eff_Silence,3000;"
+  },
+  "가스마스크": {
+   "id": 5005,
+   "aegis": "Gas_Mask",
+   "script": "bonus2 bResEff,Eff_Poison,3000;"
+  },
+  "거시기": {
+   "id": 2289,
+   "aegis": "Poo_Poo_Hat",
+   "script": "bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;"
+  },
+  "검은눈가리개": {
+   "id": 5104,
+   "aegis": "Dark_Blindfold",
+   "script": "bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Stun,200;"
+  },
+  "검은눈가리개_C": {
+   "id": 5329,
+   "aegis": "Dark_Blindfold_C",
+   "script": "bonus2 bResEff,Eff_Blind,10000; bonus2 bResEff,Eff_Stun,500;"
+  },
+  "계란후라이": {
+   "id": 5365,
+   "aegis": "Fried_Egg",
+   "script": "bonus2 bResEff,Eff_Stun,500; skill \"HT_FLASHER\",1;"
+  },
+  "고급선글래스": {
+   "id": 2242,
+   "aegis": "Luxury_Sunglasses",
+   "script": "bonus2 bResEff,Eff_Blind,1000;"
+  },
+  "귀마개": {
+   "id": 2283,
+   "aegis": "Ear_Mufs",
+   "script": "bonus2 bResEff,Eff_Curse,1000;"
+  },
+  "귀마개모자": {
+   "id": 5243,
+   "aegis": "Chullos",
+   "script": "bonus2 bResEff,Eff_Freeze,1000;"
+  },
+  "귀찮은너구리": {
+   "id": 5084,
+   "aegis": "Lazy_Raccoon",
+   "script": "bonus2 bResEff,Eff_Sleep,2000;"
+  },
+  "꽃잎": {
+   "id": 2269,
+   "aegis": "Centimental_Flower",
+   "script": "bonus2 bSubRace,RC_Plant,3;"
+  },
+  "꽃잎_C": {
+   "id": 2687,
+   "aegis": "Steel_Flower_C",
+   "script": "bonus2 bSubRace,RC_Plant,3;"
+  },
+  "나간": {
+   "id": 1130,
+   "aegis": "Nagan",
+   "script": "skill \"TF_DOUBLE\",5; bonus2 bAddRace,RC_DemiHuman,5; bonus2 bAddRace,RC_Player_Human,5;"
+  },
+  "날개 지팡이": {
+   "id": 1616,
+   "aegis": "Staff_Of_Wing",
+   "script": "bonus bMatkRate,15; bonus bCastrate,-5;"
+  },
+  "담배": {
+   "id": 2267,
+   "aegis": "Cigar",
+   "script": "bonus2 bSubRace,RC_Insect,3;"
+  },
+  "대지의반지": {
+   "id": 2685,
+   "aegis": "Ring_Of_Earth",
+   "script": "bonus2 bSubEle,Ele_Earth,5;"
+  },
+  "듀라한아이": {
+   "id": 2614,
+   "aegis": "An_Eye_Of_Dullahan",
+   "script": "bonus2 bResEff,Eff_Poison,10000; bonus2 bSubRace,RC_Undead,4; bonus2 bSubRace,RC_Demon,4;"
+  },
+  "드래곤 슬레이어": {
+   "id": 1166,
+   "aegis": "Dragon_Slayer",
+   "script": "bonus bIgnoreDefRace,RC_Dragon; bonus2 bAddRace,RC_Dragon,15;"
+  },
+  "드래곤의숨결": {
+   "id": 2527,
+   "aegis": "Dragon_Breath",
+   "script": "bonus2 bSubRace,RC_Dragon,15;"
+  },
+  "디바인클로스": {
+   "id": 2366,
+   "aegis": "Divine_Cloth",
+   "script": "bonus2 bResEff,Eff_Curse,500; bonus2 bResEff,Eff_Silence,500; bonus2 bResEff,Eff_Stun,500; bonus2 bResEff,Eff_Stone,500; bonus2 bResEff,Eff_Sleep,500;"
+  },
+  "라이드워드모자": {
+   "id": 5208,
+   "aegis": "Rideword_Hat",
+   "script": "bonus2 bHPDrainRate,50,8; bonus2 bSPDrainRate,10,4; bonus2 bHPLossRate,10,5000;"
+  },
+  "리큐퍼레이티브아머": {
+   "id": 2385,
+   "aegis": "Recuperative_Armor",
+   "script": "bonus bNoRegen,1; bonus bNoRegen,2; bonus bHPGainValue,60; bonus bSPGainValue,6; bonus bMagicHPGainValue,60; bonus bMagicSPGainValue,6;"
+  },
+  "마그마 피스트": {
+   "id": 1818,
+   "aegis": "Magma_Fist",
+   "script": "bonus3 bAutoSpell,\"SA_FLAMELAUNCHER\",5,10;"
+  },
+  "마스크": {
+   "id": 2218,
+   "aegis": "Flu_Mask",
+   "script": "bonus2 bResEff,Eff_Silence,1000;"
+  },
+  "마왕의투구": {
+   "id": 5808,
+   "aegis": "Diabolus_Helmet",
+   "script": "bonus2 bResEff,Eff_Stone,2000+(getrefine()*200); bonus2 bResEff,Eff_Freeze,2000+(getrefine()*200); bonus2 bResEff,Eff_Stun,2000+(getrefine()*200);"
+  },
+  "마제스틱데빌혼": {
+   "id": 5584,
+   "aegis": "Majestic_Evil_Horn",
+   "script": "bonus2 bSubRace,RC_Demon,3; bonus2 bHPDrainRate,3,15; bonus2 bSPDrainRate,1,7;"
+  },
+  "맹목모": {
+   "id": 5304,
+   "aegis": "Cap_Of_Blindness",
+   "script": "bonus2 bResEff,Eff_Curse,700; bonus2 bResEff,Eff_Blind,10000;"
+  },
+  "머플러_C": {
+   "id": 2548,
+   "aegis": "Muffler_C",
+   "script": "bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10; bonus bMaxHPrate,10; bonus2 bSubEle,Ele_Water,5; bonus2 bSubEle,Ele_Fire,5; bonus2 bSubEle,Ele_Holy,5; bonus2 bSubEle,Ele_Dark,5;"
+  },
+  "메테오플레이트": {
+   "id": 2364,
+   "aegis": "Meteo_Plate_Armor",
+   "script": "bonus2 bResEff,Eff_Stun,3000; bonus2 bResEff,Eff_Freeze,3000;"
+  },
+  "무낙모자": {
+   "id": 5167,
+   "aegis": "Munak_Turban_",
+   "script": "bonus2 bSubRace,RC_Undead,10;"
+  },
+  "무속인의모자": {
+   "id": 5665,
+   "aegis": "Shaman_Hat",
+   "script": "bonus2 bSubEle,Ele_Neutral,3; bonus2 bSubEle,Ele_Water,3; bonus2 bSubEle,Ele_Earth,3; bonus2 bSubEle,Ele_Fire,3; bonus2 bSubEle,Ele_Wind,3; bonus2 bSubEle,Ele_Poison,3; bonus2 bSubEle,Ele_Holy,3; bonus2 bSubEle,Ele_Dark,3; bonus2 bSubEle,Ele_Ghost,3; bonus2 bSubEle,Ele_Undead,3;"
+  },
+  "무슬림남자모": {
+   "id": 5354,
+   "aegis": "Muslim_Hat_M",
+   "script": "bonus bCastrate,-5;"
+  },
+  "무슬림여자모": {
+   "id": 5355,
+   "aegis": "Muslim_Hat_F",
+   "script": "bonus bCastrate,-5;"
+  },
+  "물의반지": {
+   "id": 2682,
+   "aegis": "Ring_Of_Water",
+   "script": "bonus2 bSubEle,Ele_Water,5;"
+  },
+  "미스틱로즈": {
+   "id": 5117,
+   "aegis": "Mistic_Rose",
+   "script": "bonus2 bSubRace,RC_Plant,2;"
+  },
+  "바람의반지": {
+   "id": 2684,
+   "aegis": "Ring_Of_Wind",
+   "script": "bonus2 bSubEle,Ele_Wind,5;"
+  },
+  "반짝전구머리띠": {
+   "id": 5310,
+   "aegis": "Bulb_Hairband",
+   "script": "bonus2 bSubEle,Ele_Dark,10; skill \"MG_SIGHT\",1;"
+  },
+  "발리의망토": {
+   "id": 2517,
+   "aegis": "Vali's_Manteau",
+   "script": "bonus2 bSubEle,Ele_Neutral,15;"
+  },
+  "방한모자": {
+   "id": 5115,
+   "aegis": "Winter_Hat",
+   "script": "bonus2 bResEff,Eff_Freeze,1000;"
+  },
+  "뱀머리모자": {
+   "id": 5388,
+   "aegis": "Snake_Head",
+   "script": "skill \"TF_DOUBLE\",5;"
+  },
+  "베레모": {
+   "id": 5172,
+   "aegis": "Beret",
+   "script": "bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;"
+  },
+  "본헬름": {
+   "id": 5162,
+   "aegis": "Bone_Helm_",
+   "script": "bonus2 bSubEle,Ele_Dark,-15;"
+  },
+  "불꽃의 기타": {
+   "id": 1914,
+   "aegis": "Guitar_Of_Passion",
+   "script": "bonus bAtkEle,Ele_Fire;"
+  },
+  "불의반지": {
+   "id": 2683,
+   "aegis": "Ring_Of_Fire",
+   "script": "bonus2 bSubEle,Ele_Fire,5;"
+  },
+  "블러디 로어": {
+   "id": 1265,
+   "aegis": "Bloody_Roar",
+   "script": "bonus bIgnoreDefRace,RC_DemiHuman; bonus bIgnoreDefRace,RC_Player_Human; bonus bFlee,-(readparam(bAgi)+BaseLevel); bonus bHPrecovRate,-100; bonus bSPrecovRate,-100;"
+  },
+  "빵봉투1": {
+   "id": 5428,
+   "aegis": "Bread_Bag1",
+   "script": "bonus2 bSubRace,RC_DemiHuman,12; bonus2 bSubRace,RC_Player_Human,12;"
+  },
+  "산소마스크": {
+   "id": 5004,
+   "aegis": "Oxygen_Mask",
+   "script": "bonus2 bResEff,Eff_Poison,2000;"
+  },
+  "새신랑의수줍음": {
+   "id": 5800,
+   "aegis": "Blush_Of_Groom",
+   "script": "bonus2 bSubRace,RC_DemiHuman,3; bonus2 bSubRace,RC_Player_Human,3;"
+  },
+  "선글래스": {
+   "id": 2202,
+   "aegis": "Sunglasses_",
+   "script": "bonus2 bResEff,Eff_Blind,500;"
+  },
+  "선장의모자": {
+   "id": 5184,
+   "aegis": "Captain_Hat",
+   "script": "bonus2 bSubEle,Ele_Water,5;"
+  },
+  "성화관": {
+   "id": 5430,
+   "aegis": "Sacred_Torch_Coronet",
+   "script": "bonus2 bSubEle,Ele_Fire,20; skill \"MG_FIREBOLT\",5;"
+  },
+  "쉘터레지스턴스": {
+   "id": 2132,
+   "aegis": "Shelter_Resistance",
+   "script": "bonus2 bSubEle,Ele_All,20; bonus bShortWeaponDamageReturn,1; if (vip_status(VIP_STATUS_ACTIVE)) { bonus bAllStats,1; }"
+  },
+  "스쿠버마스크": {
+   "id": 5397,
+   "aegis": "Scuba_Mask",
+   "script": "bonus2 bSubEle,Ele_Water, 10; bonus bUnbreakableHelm, 0;"
+  },
+  "스톤버클러": {
+   "id": 2114,
+   "aegis": "Stone_Buckler",
+   "script": "bonus2 bSubSize,Size_Large,5;"
+  },
+  "스트롱쉴드": {
+   "id": 2125,
+   "aegis": "Strong_Shield",
+   "script": "bonus bNoKnockback; bonus2 bSubEle,Ele_Neutral,-20; bonus2 bSubEle,Ele_Fire,-20; bonus2 bSubEle,Ele_Water,-20; bonus2 bSubEle,Ele_Wind,-20; bonus2 bSubEle,Ele_Earth,-20; bonus2 bSubEle,Ele_Dark,-20; bonus2 bSubEle,Ele_Holy,-20; bonus2 bSubEle,Ele_Ghost,-20;"
+  },
+  "스프린트반지": {
+   "id": 2744,
+   "aegis": "Sprint_Ring",
+   "script": "bonus bCastrate,-10; bonus bDelayRate,5;"
+  },
+  "스핀글래스": {
+   "id": 2243,
+   "aegis": "Spinning_Eyes",
+   "script": "bonus2 bResEff,Eff_Blind,1500;"
+  },
+  "시위용마스크": {
+   "id": 2265,
+   "aegis": "Ganster_Mask",
+   "script": "bonus2 bResEff,Eff_Silence,1500;"
+  },
+  "아티아티모자": {
+   "id": 5263,
+   "aegis": "Ati_Atihan_Hat",
+   "script": "bonus2 bSubEle,Ele_Water,1; bonus2 bSubEle,Ele_Earth,1; bonus2 bSubEle,Ele_Fire,1; bonus2 bSubEle,Ele_Wind,1; bonus2 bAddEff,Eff_Curse,300;"
+  },
+  "알람가면": {
+   "id": 5086,
+   "aegis": "Alarm_Mask",
+   "script": "bonus2 bResEff,Eff_Blind,5000;"
+  },
+  "앤티크담뱃대": {
+   "id": 5377,
+   "aegis": "Antique_Pipe",
+   "script": "bonus2 bSubRace,RC_DemiHuman,2; bonus2 bSubRace,RC_Player_Human,2;"
+  },
+  "엔젤링모자": {
+   "id": 5132,
+   "aegis": "Angeling_Hat",
+   "script": "bonus2 bSubRace,RC_DemiHuman,10; bonus2 bSubRace,RC_Player_Human,10;"
+  },
+  "영혼고리": {
+   "id": 2282,
+   "aegis": "Spirit_Chain",
+   "script": "bonus2 bSubEle,Ele_Holy,15;"
+  },
+  "예쁜리본": {
+   "id": 5140,
+   "aegis": "Charming_Ribbon",
+   "script": "bonus2 bSubRace,RC_Undead,5; bonus2 bSubRace,RC_Demon,5;"
+  },
+  "오를레앙의제복": {
+   "id": 2365,
+   "aegis": "Orleans_Gown",
+   "script": "bonus bCastrate,15; bonus bNoCastCancel;"
+  },
+  "요정의선글래스": {
+   "id": 5245,
+   "aegis": "Elven_Sunglasses",
+   "script": "bonus2 bResEff,Eff_Blind,500;"
+  },
+  "용의해골": {
+   "id": 5292,
+   "aegis": "Dragon_Skull",
+   "script": "bonus2 bSubRace,RC_Dragon,5;"
+  },
+  "용접마스크": {
+   "id": 2292,
+   "aegis": "Welding_Mask",
+   "script": "bonus2 bSubEle,Ele_Fire,10;"
+  },
+  "우산모자": {
+   "id": 5316,
+   "aegis": "Umbrella_Hat",
+   "script": "bonus2 bSubEle,Ele_Water,3;"
+  },
+  "이벤트_광대코": {
+   "id": 5204,
+   "aegis": "Event_Pierrot_Nose",
+   "script": "bonus2 bResEff,Eff_Blind,3000; bonus2 bAddMonsterDropItem,12130,30;"
+  },
+  "장식용꽃": {
+   "id": 2207,
+   "aegis": "Fancy_Flower",
+   "script": "bonus2 bSubRace,RC_Plant,10;"
+  },
+  "장식용해바라기": {
+   "id": 5351,
+   "aegis": "Sunflower_",
+   "script": "bonus2 bSubRace,RC_Insect,10;"
+  },
+  "천사의보호": {
+   "id": 2116,
+   "aegis": "Angel's_Safeguard",
+   "script": "bonus2 bSubRace,RC_Demon,5;"
+  },
+  "초보자용망토": {
+   "id": 2512,
+   "aegis": "Novice_Manteau",
+   "script": "bonus2 bSubEle,Ele_Neutral,10;"
+  },
+  "초보자용쉴드": {
+   "id": 2113,
+   "aegis": "Novice_Shield",
+   "script": "bonus2 bSubEle,Ele_Water,20; bonus2 bSubEle,Ele_Earth,20; bonus2 bSubEle,Ele_Fire,20; bonus2 bSubEle,Ele_Wind,20; bonus2 bSubEle,Ele_Poison,20; bonus2 bSubEle,Ele_Ghost,20; bonus2 bSubEle,Ele_Undead,20;"
+  },
+  "초보자용후드": {
+   "id": 2510,
+   "aegis": "Novice_Hood",
+   "script": "bonus2 bSubEle,Ele_Neutral,20;"
+  },
+  "캐스팅의로브": {
+   "id": 2360,
+   "aegis": "Robe_Of_Casting_",
+   "script": "bonus bCastrate,-3; bonus bMdef,4;"
+  },
+  "캠프파이어모자": {
+   "id": 5414,
+   "aegis": "Campfire_Hat",
+   "script": "bonus2 bSubEle,Ele_Fire,10; bonus4 bAutoSpellWhenHit,\"MG_FIREBALL\",5,100,1;"
+  },
+  "크리거머플러1": {
+   "id": 2549,
+   "aegis": "Krieger_Muffler1",
+   "script": "bonus bMaxHPRate,5; bonus2 bSubRace,RC_DemiHuman,5; bonus2 bSubRace,RC_Player_Human,5;"
+  },
+  "크리거슈즈1": {
+   "id": 2444,
+   "aegis": "Krieger_Shoes1",
+   "script": "bonus bMaxHPRate,10; bonus2 bSubRace,RC_DemiHuman,4; bonus2 bSubRace,RC_Player_Human,4; bonus3 bAutoSpellWhenHit,\"AL_INCAGI\",1,10;"
+  },
+  "타이달슈즈": {
+   "id": 2424,
+   "aegis": "Tidal_Shoes",
+   "script": "bonus2 bSubEle,Ele_Water,5;"
+  },
+  "텐드릴리온의가죽": {
+   "id": 2544,
+   "aegis": "Leather_Of_Tendrilion",
+   "script": "bonus2 bSubEle,Ele_Water,5; bonus2 bSubEle,Ele_Earth,5; bonus2 bSubRace,RC_Plant,5; bonus2 bSubRace,RC_Brute,5; bonus2 bSubRace,RC_Player_Doram,5;"
+  },
+  "파란양갈래산타모자": {
+   "id": 5390,
+   "aegis": "Santa_Hat_2",
+   "script": "bonus2 bResEff, Eff_Freeze, 3000;"
+  },
+  "파이프담배": {
+   "id": 2268,
+   "aegis": "Smoking_Pipe",
+   "script": "bonus2 bSubRace,RC_Insect,3;"
+  },
+  "팝콘모자": {
+   "id": 5413,
+   "aegis": "Popcorn_Hat",
+   "script": "bonus2 bSubEle,Ele_Wind, 10;"
+  },
+  "풀잎": {
+   "id": 2270,
+   "aegis": "Centimental_Leaf",
+   "script": "bonus2 bSubRace,RC_Plant,3;"
+  },
+  "프레이야의망토": {
+   "id": 2533,
+   "aegis": "Freyja_Cape",
+   "script": "bonus2 bSubRace,RC_DemiHuman,15; bonus2 bSubRace,RC_Player_Human,15;"
+  },
+  "프레이야의장화": {
+   "id": 2428,
+   "aegis": "Freyja_Boots",
+   "script": "bonus2 bSubRace,RC_DemiHuman,5; bonus2 bSubRace,RC_Player_Human,5;"
+  },
+  "프레이야의크라운": {
+   "id": 5306,
+   "aegis": "Freyja_Crown",
+   "script": "bonus2 bSubRace,RC_DemiHuman,5; bonus2 bSubRace,RC_Player_Human,5;"
+  },
+  "하얀꽃잎": {
+   "id": 5206,
+   "aegis": "Romantic_White_Flower",
+   "script": "bonus2 bSubRace,RC_Plant,3;"
+  },
+  "헤드폰": {
+   "id": 5001,
+   "aegis": "Headset",
+   "script": "bonus2 bResEff,Eff_Curse,1000;"
+  },
+  "호박모자": {
+   "id": 5134,
+   "aegis": "Pumpkin_Hat",
+   "script": "bonus2 bSubRace,RC_Demon,5;"
+  },
+  "호박모자_H": {
+   "id": 5356,
+   "aegis": "Pumpkin_Hat_H",
+   "script": "bonus2 bSubRace,RC_Demon,5; bonus2 bAddRace,RC_Demon,5;"
+  }
+ }
+}
