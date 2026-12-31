@@ -119,7 +119,7 @@ var CARD_JOB_LINES = {
 var CARD_JOBS = {
   Job_Priest: ['프리스트', '하이프리스트'], Job_Rogue: ['로그', '스토커'], Job_Sage: ['세이지', '프로페서'],
   Job_Monk: ['몽크', '챔피언'], Job_Crusader: ['크루세이더', '팔라딘'], Job_Bard: ['바드', '클로운'],
-  Job_Assassin: ['어쌔신', '어쌔신크로스'], Job_Dancer: ['댄서', '집시'], Job_Novice: ['노비스', '하이노비스', '하이 노비스'], Job_SuperNovice: ['슈퍼노비스', '슈퍼 노비스'],
+  Job_Alchemist: ['알케미스트', '크리에이터'], Job_Assassin: ['어쌔신', '어쌔신크로스'], Job_Dancer: ['댄서', '집시'], Job_Novice: ['노비스', '하이노비스', '하이 노비스'], Job_SuperNovice: ['슈퍼노비스', '슈퍼 노비스'],
 };
 // 제련도에 따라 달라지는 자동 시전: lvRefine = 제련도가 곧 레벨(전기뱀장어), perRefine = 제련도 1당 확률
 function refineSpell(e, refine) {
@@ -392,7 +392,7 @@ function collectItemEffects(p, DB, parseItem, sets) {
       _ITEM_EFF_SIMPLE_STAT_KEYS.forEach(function (k) { vars[k] = Number(p[k]) || 1; });
       Object.keys(card.calc).forEach(function (path) {
         var n = evalGearExpr(card.calc[path], vars), at = path.split('.'), one = {};
-        if (at.length === 1) { addScaled(path, n); return; }
+        if (at.length === 1) { addScaled(path, path === 'castReduction' ? n / 100 : n); return; }
         if (!n) return;
         one[at[0]] = {}; one[at[0]][at[1]] = n;
         collectSimpleFields(one, source, kind);
@@ -1365,6 +1365,12 @@ function skillCastReduction(stats,name){
 }
 // 맞았을 때 카드가 대신 써 주는 스킬 가운데 직업 스킬 목록에 없거나 몬스터 차례에 그대로 쓸 수 없는 것
 var CARD_SPELLS = {
+  // 이미 걸린 공격속도 강화가 더 세거나 더 오래가면 덮지 않는다
+  '아드레날린 러쉬': function(p,s,m,lv,DB){
+    var b=p.statusEffects&&p.statusEffects.aspdBuff, d=b?Math.round((b.rate-0.1-lv*0.05)*1000):-1;
+    if(d>0||d===0&&b.turns>30+lv*10) return null;
+    return DB.skills['아드레날린 러쉬'].effect(p,s,m,lv);
+  },
   // 전투를 바로 비우면 몬스터 차례가 끊기므로 표시만 해 두고, 차례가 끝난 뒤 processTurn이 이동시킨다
   '텔레포트': function(p){ p._cardWarp=true; return {msg:'<b>[텔레포트]</b> 몸이 흐려집니다!'}; },
   '뉴마': function(p){ (p.statusEffects=p.statusEffects||{}).pneuma={turns:10}; return {msg:'💨 <b>[뉴마]</b> 10초 동안 원거리 물리 공격을 막습니다!'}; },

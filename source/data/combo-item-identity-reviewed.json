@@ -2064,16 +2064,6 @@
    ]
   },
   {
-   "aegisName": "Novus__Card",
-   "textragKey": null,
-   "decision": "missing",
-   "evidenceCase": null,
-   "reviewed": true,
-   "evidence": [
-    "P2-A.1이 이름 의역 후보로 남긴 '황색 노버스 카드'를 실제 rAthena Script와 대조: rAthena Novus__Card(Id 4382)의 실제 효과는 `bonus bMaxHPrate,10;`(MaxHP % 증가)인데, '황색 노버스 카드'의 TextRAG desc는 'HP+500(고정치)/HP회복력+10%'로 단위·성격이 전혀 다름 -- candidate 기각."
-   ]
-  },
-  {
    "aegisName": "Fur_Seal_Card",
    "textragKey": "퍼씰 카드",
    "decision": "verified",
@@ -2105,6 +2095,356 @@
     "rAthena Id 4381 (Green Ferus Card)",
     "card-scripts.json: 그린 페러스 카드 = Ferus__Card(VIT +1 / Max HP +10%)",
     "레드 페러스 카드는 Ferus_Card(4380)라 앞선 연결이 틀렸다(2026-12-31)"
+   ]
+  },
+  {
+   "aegisName": "Burning_Bow",
+   "textragKey": "불타는활",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 1730 (Burning Bow), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Angeling_Hairpin",
+   "textragKey": "엔젤링핀",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5153 (Angeling Hairpin), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Diabolus_Ring",
+   "textragKey": "마왕의링",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2729 (Diabolus Ring), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Sprint_Ring",
+   "textragKey": "스프린트반지",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2744 (Sprint Ring), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Dragon_Vest",
+   "textragKey": "드래곤베스트",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2399 (Dragon Vest), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Beach_Manteau",
+   "textragKey": "비치망토",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2546 (Beach Manteau), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Rosary_",
+   "textragKey": "로자리오",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2626 (Rosary), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)",
+    "로자리는 Rosary(2608) 세트가 이미 쓴다. 두 세트의 효과가 같고 둘을 함께 갖추면 반지를 낄 칸이 없어 겹치지 않는다"
+   ]
+  },
+  {
+   "aegisName": "Cold_Heart",
+   "textragKey": "냉정한마음",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2746 (Cold Heart), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Black_Cat",
+   "textragKey": "블랙캣",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2747 (Black Cat), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Ring_Of_Flame_Lord",
+   "textragKey": "플레임로드링",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2678 (Ring Of Flame Lord), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Swordman",
+   "textragKey": "훈장_검사",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2720 (Medal of Honor), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Thief",
+   "textragKey": "훈장_도둑",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2721 (Medal of Honor), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Acolyte",
+   "textragKey": "훈장_복사",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2722 (Medal of Honor), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Mage",
+   "textragKey": "훈장_마법사",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2723 (Medal of Honor), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Archer",
+   "textragKey": "훈장_궁수",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2724 (Medal of Honor), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Merchant",
+   "textragKey": "훈장_상인",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2725 (Medal of Honor), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Medal_Gunner",
+   "textragKey": "훈장_건너",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2733 (Sheriff Badge), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Icarus_Wing",
+   "textragKey": "이카루스의날개",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2726 (Icarus Wings), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Shaman_Earing",
+   "textragKey": "샤먼이어링",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 2778 (Shaman Earrings), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Shaman's_Hair_Ornament",
+   "textragKey": "샤먼의머리장식",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5479 (Shaman's Hair Decoration), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Dark_Knight_Mask",
+   "textragKey": "다크나이트마스크",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5482 (Dark Knight Mask), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Dark_Knight_MaskB",
+   "textragKey": "다크나이트마스크B",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5577 (Dark Knight Mask), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Raggler_Card",
+   "textragKey": "레글러 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 4186 (Raggler Card), 고정 판본 원문 대조(2026-12-31)",
+    "card-scripts.json: 레글러 카드 = Raggler_Card",
+    "부위(신발)와 효과가 원문과 같다"
+   ]
+  },
+  {
+   "aegisName": "Novus__Card",
+   "textragKey": "황색 노버스 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 4382 (Yellow Novus Card), 고정 판본 원문 대조(2026-12-31)",
+    "card-scripts.json: 황색 노버스 카드 = Novus__Card",
+    "부위(갑옷)와 효과가 원문과 같다",
+    "앞선 기각 근거(MaxHP % 증가)는 원문과 다르다. 원문은 MaxHP +500 / HP 회복력 +10%"
+   ]
+  },
+  {
+   "aegisName": "Ear_Of_Devil's_Wing",
+   "textragKey": "악마날개귀",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5068 (Evil Wing Ears), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Ear_Of_Angel's_Wing",
+   "textragKey": "천사날개귀",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5074 (Angel Wing Ears), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Alarm_Mask",
+   "textragKey": "알람가면",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5086 (Alarm Mask), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Pecopeco_Wing_Ears",
+   "textragKey": "페코페코날개귀",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5358 (Peco Ears), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
+   ]
+  },
+  {
+   "aegisName": "Black_Glasses",
+   "textragKey": "검은뿔테안경",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "rAthena Id 5401 (Black Frame Glasses), 고정 판본 원문 대조(2026-12-31)",
+    "부위·방어력·공격력·슬롯이 같다 · 무게 · 착용 레벨도 같다",
+    "효과가 원작 Script와 같다(equip-scripts.json이 이 짝을 계속 대조)"
    ]
   }
  ]

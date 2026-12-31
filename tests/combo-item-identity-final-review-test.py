@@ -88,11 +88,13 @@ def main():
 
     # ══════════════════════════════════════════════
     # E -- rAthena Script mismatch로 candidate 기각 유지: Live_Peach_Tree_Card/
-    # Novus__Card는 P2-A.2에서 이미 Script 내용 불일치로 기각됐고, 이번
-    # 단계에서도 새 증거 없이는 재판정하지 않는다는 원칙대로 missing 유지.
+    # Novus__Card는 원문을 잘못 옮겨 적어 기각됐던 것을 고정 판본 원문으로 바로잡았다(2026-12-31).
     # ══════════════════════════════════════════════
     check('E: Live_Peach_Tree_Card는 원작 Script가 같은 생도목 카드로 확정(피치 트리 카드는 통합됨)', by_aegis['Live_Peach_Tree_Card']['textragKey'] == '생도목 카드')
-    check('E: Novus__Card는 Script mismatch로 여전히 missing', by_aegis['Novus__Card']['status'] == 'missing')
+    yellow = json.load(open(os.path.join(ROOT, 'source/reference/rathena-pre-re/card-scripts.json'), encoding='utf-8'))['cards']['황색 노버스 카드']
+    check('E: Novus__Card는 원문(MaxHP +500 / HP 회복력 +10%)이 같은 황색 노버스 카드로 확정',
+          by_aegis['Novus__Card']['textragKey'] == '황색 노버스 카드' and yellow['aegis'] == 'Novus__Card'
+          and 'bMaxHP,500' in yellow['script'] and 'bHPrecovRate,10' in yellow['script'])
 
     # ══════════════════════════════════════════════
     # F -- 동점 후보 + negative evidence로 하나만 verified: "전장 세트" 3자
@@ -105,11 +107,11 @@ def main():
     check('F: 3자 동점이 서로 다른 key로 확정(충돌 없음)', len(set(trio_keys.values())) == 3)
 
     # ══════════════════════════════════════════════
-    # G -- 동점 후보 + 새 증거 없음 -> unresolved 유지: Alarm_Mask(3자 동점,
-    # reqLv 등 결정적 증거 없음)는 P2-A.3에서도 재판정하지 않고 그대로 보류.
+    # G -- 동점 후보 + 새 증거 없음 -> unresolved 유지: Blush는 게임에서 짝을 찾지 못해
+    # 그대로 보류한다. Alarm_Mask는 부위·방어력·효과가 원문과 같아 확정됐다(2026-12-31).
     # ══════════════════════════════════════════════
-    check('G: Alarm_Mask는 새 증거 없어 unresolved-existing 유지', by_aegis['Alarm_Mask']['status'] == 'unresolved-existing')
-    check('G: Alarm_Mask는 review manifest에 등재되지 않음(억지 확정 없음)', 'Alarm_Mask' not in review_by_aegis)
+    check('G: Blush는 새 증거 없어 unresolved-existing 유지', by_aegis['Blush']['status'] == 'unresolved-existing')
+    check('G: Blush는 review manifest에 등재되지 않음(억지 확정 없음)', 'Blush' not in review_by_aegis)
 
     # ══════════════════════════════════════════════
     # H -- true missing 유지: Hollgrehenn_Hammer는 이번 단계에서도 TextRAG에

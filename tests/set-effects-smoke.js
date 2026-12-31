@@ -1,5 +1,5 @@
 'use strict';
-// 재료가 모두 게임에 있는데 작동하지 않던 세트 50개와 픽키(알) 카드 (2026-12-31)
+// 원작 세트 125개와 픽키(알) 카드 (2026-12-31)
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const { html, items, runCalcStats, makePlayer, makeDB } = require('./_item-effect-harness');
 const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', f), 'utf8'));
@@ -16,15 +16,16 @@ function dress(set, over, skip, refine) {
     else if (it.ammo) p.inventory[k] = 10;
     else { const slot = it.type === 'Accessory' ? acc.shift() : it.type; assert(slot && !p.equip[slot], k + ' 부위 겹침'); p.equip[slot] = (refine && refine[slot] ? '+' + refine[slot] + ' ' : '') + k; if (slot === '무기') p.weaponType = it.wType; }
   });
+  if (refine && refine['무기'] && !p.equip['무기']) p.equip['무기'] = '+' + refine['무기'] + ' 나이프'; // 재료에 무기가 없어도 든 무기의 제련도를 쓰는 세트가 있다
   if (cards.length) p.equip['무기'] = '시험틀 [9] <' + cards.join(', ') + '>';
   return p;
 }
 const stats = p => runCalcStats(DB, { player: p });
 const mine = (s, id) => s.itemEffects.ledger.filter(e => e.sourceId === id);
 
-// 1. 작동하는 세트 93개: 다 갖추면 켜지고, 하나라도 빠지면 꺼진다
+// 1. 작동하는 세트 125개: 다 갖추면 켜지고, 하나라도 빠지면 꺼진다
 const on = combos.filter(c => c.status === 'verified'), made = on.filter(c => c.fields);
-assert.strictEqual(on.length, 93); assert.strictEqual(made.length, 50);
+assert.strictEqual(on.length, 125); assert(made.length > 70);
 const keys = new Set(['cond', 'if', 'calc', 'autoBuff', 'hitStatus', 'hurtStatus', 'hitSpell', 'hurtSpell', 'killGain', 'killDrop', 'comaRace']);
 for (const c of on) {
   const over = { job: '로그', dex: 99, skills: { '스트립 아머': 5 } }, s = stats(dress(c, over, -1, { 무기: 10, 걸칠것: 10, 방패: 1, 투구_상단: 1 }));
@@ -84,4 +85,28 @@ assert(by('0083-01').requiredItems.some(r => r.textragKey === '그린 페러스 
 }
 // 10. 이미 작동하는 카드에 「아직 작동 안 함」 안내가 남지 않는다
 for (const [k, v] of Object.entries(items)) assert(!/아직 작동 안 함/.test(v.desc || '') || v.notWorking, k + ' 낡은 안내');
-console.log('OK - 세트 93개 발동·판본 중복·제련식·조건·화살·전장 피해·회복, 픽키(알) 카드');
+// 11. 재료 이름을 새로 연결한 세트 32개. 기대값은 원작 item_combos.yml에서 옮겼다
+{
+  const v = (id, over, r) => { const o = {}; mine(stats(dress(by(id), over, -1, r)), by(id).id).forEach(e => { o[e.key] = e.value; }); return o; }, has = (id, want, over, r) => { const o = v(id, over, r); for (const k of Object.keys(want)) assert.deepStrictEqual(o[k], want[k], id + ' ' + k); };
+  has('0018-01', { rangedAtkPct: 25 }); has('0042-01', { luk: 6, flee: 5, int: 2 }); has('0054-01', { agi: 5, flee: 15 }); has('0059-01', { flee: 5 });
+  for (const n of ['1', '2']) has('0044-0' + n, { physicalDamagePct: 3, matkPct: 3 });
+  has('0051-01', { maxHpPct: 7, maxSpPct: 7, castReduction: 0.03, delayReduction: 0.15 });
+  for (const n of [7, 8, 9]) has('0062-0' + n, { spRegenPct: 9, skillDmg: { 힐: 50, '마그누스 엑소르시스무스': 30 } });
+  has('0063-01', { sizeAtk: { 중형: 8 }, aspdRatePct: 3 }, null, { 무기: 7 });
+  has('0064-01', { sizeAtk: { 대형: 8 }, hit: 3, castReduction: 0.03 }, null, { 무기: 7 }); assert(!('hit' in v('0064-01')));
+  for (const n of [1, 2, 3, 4, 5, 6, 7]) has('0066-0' + n, { physicalDamagePct: 5, matkPct: 3, healPower: 5 });
+  has('0067-01', { spCostRatePct: -25 }); has('0068-01', { maxHp: 300, matkPct: 5, elemReduce: { 무속성: 5 } });
+  for (const n of ['1', '2']) has('0069-0' + n, { matkPct: 10, int: 5, raceDmgReduce: { 천사: 10 } });
+  has('0099-01', { str: 1 }); has('0100-01', { str: 1, aspdRatePct: 2 }); has('0103-01', { agi: 1, flee: 3 }); has('0104-01', { int: 1, matkPct: 2 });
+  has('0101-01', { itemHeal: { '잘 구워진 쿠키': 100 } });
+  // 직업 조건
+  assert(!('magicReflectPct' in v('0089-01'))); has('0089-01', { magicReflectPct: 20, castReduction: 0.2 }, { job: '세이지' }); has('0086-01', { luk: 10 }); has('0086-01', { magicReflectPct: 20 }, { job: '알케미스트' });
+  for (const [job, n] of [['알케미스트', 1], ['크리에이터', 1], ['블랙스미스', 0]]) assert.strictEqual(+('killDrop' in v('0074-01', { job })), n, job);
+  // 자동 시전하는 스킬이 게임에 있고, 약한 공격속도 강화가 센 것을 덮지 않는다
+  for (const sk of ['침투경', '아드레날린 러쉬', '아수라 패황권', '렉스 에테르나', '소닉 블로우']) assert(new RegExp('^,?\\s*"' + sk + '":\\{ ?rank', 'm').test(html), sk);
+  const c2 = { Math, Object }; vm.createContext(c2); vm.runInContext(src + '\nthis.S=CARD_SPELLS;', c2); const db = { skills: { '아드레날린 러쉬': { effect: (p, s, t, l) => { p.statusEffects = { aspdBuff: { turns: 30 + l * 10, rate: 0.1 + l * 0.05 } }; return { msg: 'ok' }; } } } }, cast = b => { const p = { statusEffects: b ? { aspdBuff: b } : {} }; const r = c2.S['아드레날린 러쉬'](p, null, null, 1, db); return [!!r, p.statusEffects.aspdBuff.turns]; };
+  assert.deepStrictEqual(cast(null), [true, 40]); assert.deepStrictEqual(cast({ rate: 0.35, turns: 5 }), [false, 5]); assert.deepStrictEqual(cast({ rate: 0.15, turns: 90 }), [false, 90]); assert.deepStrictEqual(cast({ rate: 0.15, turns: 3 }), [true, 40]);
+  // 세트가 떨어뜨리거나 회복을 늘리는 아이템이 모두 게임에 있다
+  for (const c of on) (function walk(f) { (f.killDrop || []).forEach(d => assert(items[d.item], c.id + d.item)); Object.keys(f.itemHeal || {}).forEach(k => assert(k === '*' || items[k], k)); (f.cond || []).forEach(walk); })(c.fields || {});
+}
+console.log('OK - 세트 125개 발동·판본 중복·제련식·조건·화살·전장 피해·회복, 픽키(알) 카드');

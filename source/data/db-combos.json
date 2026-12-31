@@ -8,13 +8,13 @@
   "totalSourceEntries": 105,
   "totalVariants": 156,
   "statusCounts": {
-   "verified": 93,
-   "source-needed": 53,
+   "verified": 125,
+   "source-needed": 21,
    "runtime-blocked": 8,
    "unsupported": 2
   },
   "identityMapUsed": true,
-  "identityVerifiedItemCount": 227,
+  "identityVerifiedItemCount": 256,
   "identityCollisionKeys": [
    "닌자슈츠",
    "런닝셔츠",
@@ -1716,8 +1716,8 @@
      "aegisName": "Burning_Bow",
      "rathenaItemId": 1730,
      "rathenaName": "Burning Bow",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "불타는활",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -1741,11 +1741,12 @@
      "reason": "\"bonus bLongAtkRate,n; Increases damage of long ranged attacks by n%\" — 실코드 재확인(calcStats: `isRangedWeapon = ['활','악기','채찍'].includes(p.weaponType)` 구조 데이터는 존재하나, 이 값을 조건으로 ATK%를 가산하는 기존 소비처가 없음) — engine-extension-required이나 필요 데이터가 이미 있어 저복잡도(P2-A.4 §18, engine-extension-backlog 참조)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "rangedAtkPct": 25
+   }
   },
   {
    "id": "rathena-pre-0018-02",
@@ -4009,8 +4010,8 @@
      "aegisName": "Angeling_Hairpin",
      "rathenaItemId": 5153,
      "rathenaName": "Angeling Hairpin",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "엔젤링핀",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -4041,10 +4042,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -4166,8 +4165,8 @@
      "aegisName": "Diabolus_Ring",
      "rathenaItemId": 2729,
      "rathenaName": "Diabolus Ring",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "마왕의링",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -4190,11 +4189,13 @@
      "reason": "\"bonus2 bAddClass,c,x;\" — scope 불일치로 SAFE 취소(P2-A.4-정정): rAthena battle_calc_cardfix는 평타+물리 스킬(+마법 스킬 별도)에 광범위하게 적용되는데 TextRAG cardAtkPct/cardBossAtk는 평타 블록에만 연결돼 있음(engine-extension-required). Class_All/Class_Boss 포함 모든 enum 값에 적용."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 3,
+    "matkPct": 3
+   }
   },
   {
    "id": "rathena-pre-0044-02",
@@ -4218,8 +4219,8 @@
      "aegisName": "Diabolus_Ring",
      "rathenaItemId": 2729,
      "rathenaName": "Diabolus Ring",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "마왕의링",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -4242,11 +4243,13 @@
      "reason": "\"bonus2 bAddClass,c,x;\" — scope 불일치로 SAFE 취소(P2-A.4-정정): rAthena battle_calc_cardfix는 평타+물리 스킬(+마법 스킬 별도)에 광범위하게 적용되는데 TextRAG cardAtkPct/cardBossAtk는 평타 블록에만 연결돼 있음(engine-extension-required). Class_All/Class_Boss 포함 모든 enum 값에 적용."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 3,
+    "matkPct": 3
+   }
   },
   {
    "id": "rathena-pre-0045-01",
@@ -5052,8 +5055,8 @@
      "aegisName": "Sprint_Ring",
      "rathenaItemId": 2744,
      "rathenaName": "Sprint Ring",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "스프린트반지",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -5090,11 +5093,15 @@
      "reason": "알려지지 않은 rAthena bonus 상수(rawScript만 보존): bDelayrate"
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "maxHpPct": 7,
+    "maxSpPct": 7,
+    "castReduction": 0.03,
+    "delayReduction": 0.15
+   }
   },
   {
    "id": "rathena-pre-0052-01",
@@ -5244,8 +5251,8 @@
      "aegisName": "Dragon_Vest",
      "rathenaItemId": 2399,
      "rathenaName": "Dragon Vest",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "드래곤베스트",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -5278,10 +5285,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -5727,8 +5732,8 @@
      "aegisName": "Beach_Manteau",
      "rathenaItemId": 2546,
      "rathenaName": "Beach Manteau",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "비치망토",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -5745,10 +5750,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -6324,8 +6327,8 @@
      "aegisName": "Rosary_",
      "rathenaItemId": 2626,
      "rathenaName": "Rosary",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "로자리오",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6362,11 +6365,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-08",
@@ -6381,8 +6389,8 @@
      "aegisName": "Rosary_",
      "rathenaItemId": 2626,
      "rathenaName": "Rosary",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "로자리오",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6419,11 +6427,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0062-09",
@@ -6438,8 +6451,8 @@
      "aegisName": "Rosary_",
      "rathenaItemId": 2626,
      "rathenaName": "Rosary",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "로자리오",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6476,11 +6489,16 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "힐": 50,
+     "마그누스 엑소르시스무스": 30
+    },
+    "spRegenPct": 9
+   }
   },
   {
    "id": "rathena-pre-0063-01",
@@ -6504,8 +6522,8 @@
      "aegisName": "Cold_Heart",
      "rathenaItemId": 2746,
      "rathenaName": "Cold Heart",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "냉정한마음",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -6525,11 +6543,21 @@
      "reason": "\"bonus bAspdRate,n; Attack speed + n%\" — P0의 flat aspd(스탯포인트류, *20ms)와 단위/의미가 다른 %기반 공격속도 보너스. 대응 vocabulary 없음."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "sizeAtk": {
+     "중형": 8
+    },
+    "calc": {
+     "aspdRatePct": [
+      "/",
+      "weaponRefine",
+      2
+     ]
+    }
+   }
   },
   {
    "id": "rathena-pre-0064-01",
@@ -6553,8 +6581,8 @@
      "aegisName": "Black_Cat",
      "rathenaItemId": 2747,
      "rathenaName": "Black Cat",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "블랙캣",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -6579,11 +6607,26 @@
      "reason": "\"bonus2 bCastrate,\"SKILL\",n;\" (스킬 지정 2-인자 형태) — P0 castReduction은 스킬 전체에 일괄 적용되는 값이라 스킬별 캐스팅 소비처가 없음(engine-extension-required, P2-A.4 §10). 리터럴 1-인자 `bonus bCastrate,n` 형태는 VERIFIED_SIMPLE_BONUS 참조."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "sizeAtk": {
+     "대형": 8
+    },
+    "calc": {
+     "hit": [
+      "/",
+      "weaponRefine",
+      2
+     ],
+     "castReduction": [
+      "/",
+      "weaponRefine",
+      2
+     ]
+    }
+   }
   },
   {
    "id": "rathena-pre-0065-01",
@@ -6598,8 +6641,8 @@
      "aegisName": "Ring_Of_Flame_Lord",
      "rathenaItemId": 2678,
      "rathenaName": "Ring Of Flame Lord",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "플레임로드링",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6643,11 +6686,36 @@
      "reason": "\"bonus3/4 bAutoSpell,sk,y,n;\" — 실코드 재확인(_triggerOnHitEvent case autoSpell: `DB.skills[evt.skill]`) 결과 onHit 트리거 자체는 존재하나, rAthena 스킬 ID(예: NJ_HUUJIN)가 TextRAG DB.skills의 어떤 키와도 대응하지 않음(전수 grep 0건) — identity-mapping-gap(P2-A.4 §12, 스킬명 추측 금지)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "hitSpell": [
+     {
+      "skill": "아수라 패황권",
+      "lv": 1,
+      "rate": 0.003
+     },
+     {
+      "skill": "렉스 에테르나",
+      "lv": 1,
+      "rate": 0.02
+     },
+     {
+      "skill": "소닉 블로우",
+      "lv": 5,
+      "rate": 0.05
+     },
+     {
+      "skill": "침투경",
+      "lv": 5,
+      "rate": 0.02
+     }
+    ]
+   },
+   "notWorking": [
+    "공격 시 메테오 어썰트 자동 시전"
+   ]
   },
   {
    "id": "rathena-pre-0066-01",
@@ -6662,8 +6730,8 @@
      "aegisName": "Medal_Swordman",
      "rathenaItemId": 2720,
      "rathenaName": "Medal of Honor",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_검사",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6700,11 +6768,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0066-02",
@@ -6719,8 +6790,8 @@
      "aegisName": "Medal_Thief",
      "rathenaItemId": 2721,
      "rathenaName": "Medal of Honor",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_도둑",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6757,11 +6828,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0066-03",
@@ -6776,8 +6850,8 @@
      "aegisName": "Medal_Acolyte",
      "rathenaItemId": 2722,
      "rathenaName": "Medal of Honor",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_복사",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6814,11 +6888,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0066-04",
@@ -6833,8 +6910,8 @@
      "aegisName": "Medal_Mage",
      "rathenaItemId": 2723,
      "rathenaName": "Medal of Honor",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_마법사",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6871,11 +6948,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0066-05",
@@ -6890,8 +6970,8 @@
      "aegisName": "Medal_Archer",
      "rathenaItemId": 2724,
      "rathenaName": "Medal of Honor",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_궁수",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6928,11 +7008,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0066-06",
@@ -6947,8 +7030,8 @@
      "aegisName": "Medal_Merchant",
      "rathenaItemId": 2725,
      "rathenaName": "Medal of Honor",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_상인",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -6985,11 +7068,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0066-07",
@@ -7004,8 +7090,8 @@
      "aegisName": "Medal_Gunner",
      "rathenaItemId": 2733,
      "rathenaName": "Sheriff Badge",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "훈장_건너",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -7042,11 +7128,14 @@
      "reason": "\"bonus bHealPower,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "physicalDamagePct": 5,
+    "matkPct": 3,
+    "healPower": 5
+   }
   },
   {
    "id": "rathena-pre-0067-01",
@@ -7061,8 +7150,8 @@
      "aegisName": "Icarus_Wing",
      "rathenaItemId": 2726,
      "rathenaName": "Icarus Wings",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "이카루스의날개",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -7088,10 +7177,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -7116,8 +7203,8 @@
      "aegisName": "Shaman_Earing",
      "rathenaItemId": 2778,
      "rathenaName": "Shaman Earrings",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "샤먼이어링",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -7125,8 +7212,8 @@
      "aegisName": "Shaman's_Hair_Ornament",
      "rathenaItemId": 5479,
      "rathenaName": "Shaman's Hair Decoration",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "샤먼의머리장식",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -7157,10 +7244,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -7194,8 +7279,8 @@
      "aegisName": "Dark_Knight_Mask",
      "rathenaItemId": 5482,
      "rathenaName": "Dark Knight Mask",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "다크나이트마스크",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -7226,10 +7311,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -7263,8 +7346,8 @@
      "aegisName": "Dark_Knight_MaskB",
      "rathenaItemId": 5577,
      "rathenaName": "Dark Knight Mask",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "다크나이트마스크B",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -7295,10 +7378,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -7733,8 +7814,8 @@
      "aegisName": "Raggler_Card",
      "rathenaItemId": 4186,
      "rathenaName": "Raggler Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "레글러 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -7805,11 +7886,44 @@
      "reason": "\"bonus bSPDrainValue,n; Heals +n SP with a normal attack\" — P0에 평타 SP회복 vocabulary 없음."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 4,
+    "maxHpPct": 7,
+    "maxSpPct": 7,
+    "skillDmg": {
+     "매머나이트": 20
+    },
+    "attackSpCost": -1,
+    "cond": [
+     {
+      "if": {
+       "job": [
+        "Job_Alchemist"
+       ]
+      },
+      "hitSpell": [
+       {
+        "skill": "아드레날린 러쉬",
+        "lv": 1,
+        "rate": 0.01
+       }
+      ],
+      "killDrop": [
+       {
+        "item": "코팅약",
+        "rate": 0.03
+       },
+       {
+        "item": "식물의 줄기",
+        "rate": 0.1
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0075-01",
@@ -8770,8 +8884,8 @@
      "aegisName": "Raggler_Card",
      "rathenaItemId": 4186,
      "rathenaName": "Raggler Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "레글러 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -8837,11 +8951,32 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "luk": 10,
+    "attackSpCost": -2,
+    "skillDmg": {
+     "매머나이트": 20
+    },
+    "cond": [
+     {
+      "if": {
+       "jobLine": [
+        "상인"
+       ]
+      },
+      "killDrop": [
+       {
+        "item": "오래된보라상자",
+        "rate": 0.05
+       }
+      ],
+      "magicReflectPct": 20
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0087-01",
@@ -9076,8 +9211,8 @@
      "aegisName": "Novus__Card",
      "rathenaItemId": 4382,
      "rathenaName": "Yellow Novus Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "황색 노버스 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -9107,11 +9242,37 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "int": 3,
+    "skillDmg": {
+     "헤븐즈 드라이브": 10,
+     "썬더 스톰": 10
+    },
+    "cond": [
+     {
+      "if": {
+       "job": [
+        "Job_Sage"
+       ]
+      },
+      "magicReflectPct": 20,
+      "killDrop": [
+       {
+        "item": "레드 젬스톤",
+        "rate": 1.0
+       },
+       {
+        "item": "옐로우 젬스톤",
+        "rate": 1.0
+       }
+      ],
+      "castReduction": 0.2
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0090-01",
@@ -9772,8 +9933,8 @@
      "aegisName": "Ear_Of_Devil's_Wing",
      "rathenaItemId": 5068,
      "rathenaName": "Evil Wing Ears",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "악마날개귀",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -9805,11 +9966,12 @@
      "reason": "알려지지 않은 rAthena bonus 상수(rawScript만 보존): bAtkRate"
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 1
+   }
   },
   {
    "id": "rathena-pre-0100-01",
@@ -9824,8 +9986,8 @@
      "aegisName": "Ear_Of_Angel's_Wing",
      "rathenaItemId": 5074,
      "rathenaName": "Angel Wing Ears",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "천사날개귀",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -9857,11 +10019,13 @@
      "reason": "\"bonus bAspdRate,n; Attack speed + n%\" — P0의 flat aspd(스탯포인트류, *20ms)와 단위/의미가 다른 %기반 공격속도 보너스. 대응 vocabulary 없음."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "str": 1,
+    "aspdRatePct": 2
+   }
   },
   {
    "id": "rathena-pre-0101-01",
@@ -9876,8 +10040,8 @@
      "aegisName": "Alarm_Mask",
      "rathenaItemId": 5086,
      "rathenaName": "Alarm Mask",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "알람가면",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -9916,11 +10080,24 @@
      "reason": "\"bonus bAddItemHealRate,n;\" — 위와 동일 사유(healBoost 계열)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "killDrop": [
+     {
+      "item": "잘 구워진 쿠키",
+      "rate": 0.01
+     }
+    ],
+    "itemHeal": {
+     "잘 구워진 쿠키": 100
+    }
+   },
+   "notWorking": [
+    "처치 시 호박 파이 획득",
+    "음식 회복량 증가"
+   ]
   },
   {
    "id": "rathena-pre-0102-01",
@@ -9994,8 +10171,8 @@
      "aegisName": "Pecopeco_Wing_Ears",
      "rathenaItemId": 5358,
      "rathenaName": "Peco Ears",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "페코페코날개귀",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -10028,10 +10205,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -10047,8 +10222,8 @@
      "aegisName": "Black_Glasses",
      "rathenaItemId": 5401,
      "rathenaName": "Black Frame Glasses",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "검은뿔테안경",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -10081,10 +10256,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {

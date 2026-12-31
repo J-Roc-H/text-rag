@@ -58,14 +58,15 @@ GEAR_SKILL = {'MO_TRIPLEATTACK': '육합권', 'MO_CHAINCOMBO': '연환전신장'
               'PR_ASPERSIO': '아스페르시오', 'BS_GREED': '탐욕', 'BS_WEAPONPERFECT': '웨폰 퍼펙션', 'PR_STRECOVERY': '리커버리',
               'NV_FIRSTAID': '응급치료', 'HW_MAGICPOWER': '마법력 증폭', 'RG_BACKSTAP': '백 스탭', 'AM_ACIDTERROR': '애시드 테러',
               'AM_DEMONSTRATION': '데몬스트레이션', 'MO_EXPLOSIONSPIRITS': '폭기', 'AS_SPLASHER': '베넘 스플래셔',
-              'PR_MAGNUS': '마그누스 엑소르시스무스', 'MO_EXTREMITYFIST': '아수라 패황권',
+              'PR_MAGNUS': '마그누스 엑소르시스무스', 'MO_INVESTIGATE': '침투경', 'BS_ADRENALINE': '아드레날린 러쉬', 'MO_EXTREMITYFIST': '아수라 패황권',
               'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립'}
 # 장비 Script는 같은 이름을 대소문자 다르게 적은 곳이 있다(원작은 구분하지 않는다)
 GEAR_ITEMS = {'1765': '오리데오콘 화살', '1753': '강철의 화살', '608': '이그드라실의 씨앗', '622': '무지개 당근', '530': '캔디 스트라이퍼',
               '510': '파란허브', '605': '안티 페인멘트', '617': '오래된보라상자', '579': '맛있는 생선', '12018': '폭죽', '501': '빨간포션',
               '502': '주홍포션', '503': '노란포션', '504': '하얀포션', '505': '파란포션', '547': '화이트 슬림 포션', '528': '몬스터 사료',
               '12280': '성속성 스크롤', '12279': '불사속성 스크롤', '12354': '부쉬 드 노엘', '12130': '과자주머니', '6187': '백지 카드', '7618': '몬스터 크리스탈',
-              '12065': '녹색의 샐러드', '12069': '고대어 요리', '12043': '봄버 스테이크', '6152': '빛나는 수정'}
+              '12065': '녹색의 샐러드', '12069': '고대어 요리', '12043': '봄버 스테이크', '6152': '빛나는 수정',
+              '538': '잘 구워진 쿠키', '905': '식물의 줄기', '7139': '코팅약'}
 # 장비가 스스로 쓰는 스킬 가운데 배우는 스킬이 아닌 것(item-effects.js CARD_SPELLS)
 GEAR_SPELL = {'NPC_CRITICALWOUND': '치명적인 상처', 'LK_JOINTBEAT': '조인트 비트', 'NPC_PULSESTRIKE': '펄스 스트라이크', 'GS_SPREADATTACK': '스프레드 어택',
               'NPC_VAMPIRE_GIFT': '뱀파이어 기프트', 'CG_ARROWVULCAN': '애로우 발칸', 'PA_PRESSURE': '프레셔', 'CH_SOULCOLLECT': '정신구 한꺼번에 모으기',
@@ -89,7 +90,7 @@ SKILL_KO = {'PA_SACRIFICE': '세크리파이스', 'NPC_SLOWCAST': '슬로우 캐
             'CR_FULLPROTECTION': '풀 케미컬 프로텍션', 'ST_FULLSTRIP': '풀 스트립', 'PA_SHIELDCHAIN': '쉴드 체인', 'PA_PRESSURE': '프레셔',
             'WS_CARTTERMINATION': '카트 터미네이션', 'CG_ARROWVULCAN': '애로우 발칸', 'CH_SOULCOLLECT': '정신구 한꺼번에 모으기',
             'TK_RUN': '달리기', 'TK_HIGHJUMP': '높이뛰기', 'TF_BACKSLIDING': '백 슬라이딩', 'ALL_WEWISH': '크리스마스 캐럴',
-            'WE_MALE': '부부 전용(남)', 'WE_FEMALE': '부부 전용(여)', 'WE_CALLPARTNER': '배우자 부르기'}
+            'ASC_METEORASSAULT': '메테오 어썰트', 'WE_MALE': '부부 전용(남)', 'WE_FEMALE': '부부 전용(여)', 'WE_CALLPARTNER': '배우자 부르기'}
 # 원작 아이템 번호 -> 게임 아이템 이름(실존 여부는 build_card_effects.py가 확인)
 ITEMS = {'909': '젤로피', '7126': '라지 젤로피', '603': '오래된파란상자', '644': '선물상자', '715': '옐로우 젬스톤', '716': '레드 젬스톤',
          '717': '블루 젬스톤', '990': '레드 블러드', '991': '크리스탈 블루', '992': '윈드 오브 버듀어', '993': '그린 라이브',
@@ -137,7 +138,7 @@ NOT_KO = {
  'bSpeedAddRate': '이동 속도 증가', 'bAddMonsterIdDropItem': '특정 몬스터 추가 획득',
 }
 CANON = {k.lower(): k for k in list(SIMPLE) + list(NOT_KO) + ['bAllStats', 'bCastrate', 'bAutoSpell', 'bAutoSpellWhenHit', 'bHitRate',
-         'bHealPower2', 'bMaxHPrate', 'bMaxSPrate', 'bSubClass', 'bAddClass']}
+         'bHealPower2', 'bMaxHPrate', 'bMaxSPrate', 'bSubClass', 'bAddClass', 'bDelayRate']}
 
 
 def _split(src):
@@ -352,6 +353,9 @@ def _gear(f, kind, b, a, no):
     elif b == 'bPerfectHitAddRate': f['perfectHitPct'] = f.get('perfectHitPct', 0) + n   # 원작은 bPerfectHitRate 위에 더한다
     elif b == 'bSubEle' and len(a) == 2 and n is None: return calc('elemReduce.' + ELE[strip(a[0])], a[1])
     elif b in ('bSkillHeal', 'bSkillHeal2') and a[0] in HEAL_SKILL: _add(f, 'skillHeal' if b == 'bSkillHeal' else 'skillHealRecv', HEAL_SKILL[a[0]], n)
+    elif b == 'bAtkRate': pass   # 원작 pre-re는 지원하지 않는다(pc.cpp SP_ATK_RATE: "not supported in Pre-Renewal mode")
+    elif b == 'bCastrate' and len(a) == 1 and n is None and a[0] != 'getrefine()*-1':   # 값은 감소 %(엔진이 100으로 나눈다)
+        return calc('castReduction', (re.fullmatch(r'-([\w()]+/\d+)', a[0]) or [0, f'-({a[0]})'])[1])
     elif b == 'bCastrate' and len(a) == 2 and a[0] == 'AL_HOLYLIGHT': no('홀리 라이트 캐스팅 시간 감소')
     elif b == 'bAddDefMonster' and a[0] == '2048': no('게임에 없는 몬스터에게 받는 피해 증가')
     elif b == 'bAddMonsterIdDropItem': f.setdefault('killDrop', []).append({'item': GEAR_ITEMS[a[0]], 'rate': n / 100, 'mob': GEAR_MOB[a[1]]})
@@ -669,7 +673,7 @@ PCT_KO = {'maxHpPct': 'Max HP', 'maxSpPct': 'Max SP', 'hpRegenPct': 'HP 자연 �
 MOB_KO = {se: STATUS_KO[k] for k, (se, _) in MOB_STATUS.items()}
 IMM_KO = {v: STATUS_KO[k] for k, v in STATUS.items()}
 JOB_KO = {'Job_Priest': '프리스트', 'Job_Novice': '노비스', 'Job_SuperNovice': '슈퍼노비스', 'Job_Rogue': '로그', 'Job_Sage': '세이지',
-          'Job_Assassin': '어쌔신', 'Job_Dancer': '댄서'}
+          'Job_Assassin': '어쌔신', 'Job_Dancer': '댄서', 'Job_Alchemist': '알케미스트'}
 
 
 def _sg(n): return f'{n:+g}'
@@ -703,6 +707,7 @@ def _calc_ko(k, e):
     k, _, sub = k.partition('.'); v = _say(e)
     if sub: return {'raceAtk': f'{_rn(sub)} 몬스터에게 주는 물리 피해 +({v})%', 'raceDmgReduce': f'{_rn(sub)}에게 받는 피해 -({v})%',
                     'sizeDmgReduce': f'{sub}에게 받는 피해 -({v})%', 'skillDmg': f'{sub} 피해 +({v})%', 'mdefIgnorePct': f'{sub} 몬스터의 마법 방어 ({v})% 무시'}[k]
+    if k == 'castReduction': return f'변동 캐스팅 -({v})%'
     if k == 'meleeReflectPct': return f'근접 물리 피해의 ({v})% 반사'
     if isinstance(e, list) and e[0] == '-' and e[1] == 0: return f'{STAT_KO[k]} {v}'
     return f'{STAT_KO[k]} +({v})' if k in STAT_KO else f'{PCT_KO[k]} +({v})%'
