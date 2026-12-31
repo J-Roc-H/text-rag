@@ -33545,15 +33545,20 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "광대한 대지의 기타": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "광활한 대지의 기타": {
+    "type": "무기",
+    "emoji": "🎸",
+    "desc": "땅의 기운이 서린 기타. 무기 속성: 지속성",
+    "element": "지속성",
+    "buy": 20,
     "sell": 10,
+    "atk": 110,
+    "wType": "악기",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 27,
     "weight": 90,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "구멍난 빨간양말": {
     "type": "잡템",
@@ -33564,15 +33569,20 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "구울의 다리": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "날카롭게 깎은 구울의 다리뼈": {
+    "type": "무기",
+    "emoji": "🦴",
+    "desc": "구울의 다리뼈를 깎아 만든 카타르. 무기 속성: 불사속성",
+    "element": "불사속성",
+    "buy": 52500,
     "sell": 26250,
+    "atk": 150,
+    "wType": "카타르",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 65,
     "weight": 170,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "군고구마": {
     "type": "소모품",
@@ -34163,14 +34173,19 @@
     "_stub": true
   },
   "대지의 채찍": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🪢",
+    "desc": "땅의 기운이 서린 채찍. 무기 속성: 지속성",
+    "element": "지속성",
+    "buy": 20,
     "sell": 10,
+    "atk": 110,
+    "wType": "채찍",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 30,
     "weight": 70,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "덜익은 사과": {
     "type": "소모품",
@@ -34412,14 +34427,25 @@
     "weightSrc": "official"
   },
   "라이트 엡실론": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🪓",
+    "desc": "성스러운 기운이 서린 양손도끼. 무기 속성: 성속성 / 악마형 몬스터에게 주는 물리 피해 +3% / 힐 Lv.3 사용 가능",
+    "element": "성속성",
+    "grantSkill": {
+      "힐": 3
+    },
+    "raceAtk": {
+      "악마": 3
+    },
+    "buy": 20,
     "sell": 10,
+    "atk": 180,
+    "wType": "도끼",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 44,
     "weight": 230,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "라쿤 잎": {
     "type": "잡템",
@@ -34745,14 +34771,33 @@
     "_stub": true
   },
   "바다마녀의 발": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🪢",
+    "desc": "바다마녀의 이름이 붙은 채찍. 물리 피격 시 5% 확률로 프로스트 노바 Lv.3 자동 시전 / 근접 물리로 처치 시 SP +5 ※ 아직 작동 안 함: 공격 시 와이드 사일런스 자동 시전",
+    "killGain": [
+      {
+        "sp": 5
+      }
+    ],
+    "hurtSpell": [
+      {
+        "skill": "프로스트 노바",
+        "lv": 3,
+        "rate": 0.05
+      }
+    ],
+    "notWorking": [
+      "공격 시 와이드 사일런스 자동 시전"
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 110,
+    "wType": "채찍",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 70,
     "weight": 150,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "바람 스크롤 LV3": {
     "type": "잡템",
@@ -34867,14 +34912,33 @@
     "weightSrc": "official"
   },
   "베이스 기타": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🎸",
+    "desc": "낮은 소리를 내는 기타. 물리 피격 시 3% 확률로 헤븐즈 드라이브 Lv.3 자동 시전 / 근접 물리로 처치 시 SP +3 ※ 아직 작동 안 함: 공격 시 와이드 컨퓨즈 자동 시전",
+    "killGain": [
+      {
+        "sp": 3
+      }
+    ],
+    "hurtSpell": [
+      {
+        "skill": "헤븐즈 드라이브",
+        "lv": 3,
+        "rate": 0.03
+      }
+    ],
+    "notWorking": [
+      "공격 시 와이드 컨퓨즈 자동 시전"
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 130,
+    "wType": "악기",
+    "weaponLv": 3,
+    "slots": 1,
+    "reqLv": 70,
     "weight": 150,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "별의 조각": {
     "type": "잡템",
@@ -35117,15 +35181,20 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "붉은 화염의 채찍": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "홍염의 채찍": {
+    "type": "무기",
+    "emoji": "🪢",
+    "desc": "불의 기운이 서린 채찍. 무기 속성: 화속성",
+    "element": "화속성",
+    "buy": 20,
     "sell": 10,
+    "atk": 110,
+    "wType": "채찍",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 30,
     "weight": 70,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "브라우니 루트": {
     "type": "잡템",
@@ -35266,14 +35335,19 @@
     "_aegis": "Candy"
   },
   "산들바람의 기타": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🎸",
+    "desc": "바람의 기운이 서린 기타. 무기 속성: 풍속성",
+    "element": "풍속성",
+    "buy": 20,
     "sell": 10,
+    "atk": 110,
+    "wType": "악기",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 27,
     "weight": 90,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "산호초": {
     "type": "잡템",
@@ -35440,14 +35514,40 @@
     "weightSrc": "official"
   },
   "스패너": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🔧",
+    "desc": "볼트를 죄는 공구이자 둔기. 물리 공격 시 1% 확률로 적에게 암흑 / 물리 공격 시 1% 확률로 적에게 스턴 / 물리 공격 시 1% 확률로 적에게 독 / 물리 공격 시 1% 확률로 적에게 동빙",
+    "hitStatus": [
+      {
+        "se": "blind",
+        "chance": 0.01,
+        "turns": 30
+      },
+      {
+        "se": "stun",
+        "chance": 0.01,
+        "turns": 5
+      },
+      {
+        "se": "poison",
+        "chance": 0.01,
+        "turns": 60
+      },
+      {
+        "se": "freeze",
+        "chance": 0.01,
+        "turns": 12
+      }
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 115,
+    "wType": "둔기",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 55,
     "weight": 250,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "스포아인형": {
     "type": "잡템",
@@ -35604,24 +35704,57 @@
     "_aegis": "Ice_Cream"
   },
   "아이스 팔시온": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "차가운 기운이 서린 한손검. 무기 속성: 수속성 / 물리 공격 시 5% 확률로 적에게 동빙 / 일반 공격 시 10% 확률로 콜드 볼트 Lv.3 자동 시전 / 콜드 볼트 Lv.3 사용 가능 ※ 아직 작동 안 함: 공격 시 자신에게 동빙",
+    "element": "수속성",
+    "hitStatus": [
+      {
+        "se": "freeze",
+        "chance": 0.05,
+        "turns": 12
+      }
+    ],
+    "grantSkill": {
+      "콜드 볼트": 3
+    },
+    "hitSpell": [
+      {
+        "skill": "콜드 볼트",
+        "lv": 3,
+        "rate": 0.1
+      }
+    ],
+    "notWorking": [
+      "공격 시 자신에게 동빙"
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 100,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 40,
     "weight": 60,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
-  "아틀라스 웨폰": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "아트로스의 흉기": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "아트로스가 휘두르던 양손검. 크리티컬 +10 ※ 아직 작동 안 함: 방어구 파괴",
+    "crit": 10,
+    "notWorking": [
+      "방어구 파괴"
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 200,
+    "wType": "양손검",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 55,
     "weight": 350,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "악마의 서": {
     "type": "소모품",
@@ -35774,15 +35907,23 @@
     "weightSrc": "stub",
     "_stub": true
   },
-  "어쌔신 대거": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "어새신대거": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "어쌔신이 쓰는 단검. 무기 속성: 암속성 / Max HP +20% / Max SP +15% / 공격속도 +2%",
+    "maxHpPct": 20,
+    "maxSpPct": 15,
+    "aspdRatePct": 2,
+    "element": "암속성",
+    "buy": 20,
     "sell": 10,
+    "atk": 140,
+    "wType": "단검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 36,
     "weight": 60,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "얼어붙은 마음": {
     "type": "잡템",
@@ -35822,15 +35963,27 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "엄마의 식칼": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "식칼": {
+    "type": "무기",
+    "emoji": "🔪",
+    "desc": "부엌에서 쓰는 칼. 크리티컬 +30 / 동물형 처치 시 50% 확률로 고기 획득",
+    "crit": 30,
+    "killDrop": [
+      {
+        "item": "고기",
+        "rate": 50.0,
+        "race": "동물"
+      }
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 75,
+    "wType": "단검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 36,
     "weight": 50,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "엉킨 사슬": {
     "type": "잡템",
@@ -35901,15 +36054,22 @@
     "weightSrc": "official",
     "_aegis": "Tropical_Banana"
   },
-  "영혼의 지팡이": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "스태프 오브 소울": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "영혼의 힘이 깃든 양손지팡이. AGI +2 / INT +5 / MATK +15%",
+    "int": 5,
+    "agi": 2,
+    "matkPct": 15,
+    "buy": 20,
     "sell": 10,
+    "atk": 25,
+    "wType": "지팡이",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 73,
     "weight": 140,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "그린 라이브": {
     "type": "잡템",
@@ -36115,15 +36275,22 @@
     "weight": 30,
     "weightSrc": "official"
   },
-  "위저드리 스태프": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "위자드리 스태프": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "마법사를 위한 양손지팡이. INT +6 / DEX +2 / MATK +15%",
+    "int": 6,
+    "dex": 2,
+    "matkPct": 15,
+    "buy": 20,
     "sell": 10,
+    "atk": 120,
+    "wType": "지팡이",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 90,
     "weight": 240,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "유령 스크롤 LV3": {
     "type": "잡템",
@@ -36201,15 +36368,32 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "익시온 윙": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "익시온의 날개": {
+    "type": "무기",
+    "emoji": "🏹",
+    "desc": "익시온의 날개로 만든 활. 물리 공격 시 1%(제련도 1당 +0.2%) 확률로 7초 동안 공격속도 +7% ※ 아직 작동 안 함: 넉백",
+    "autoBuff": [
+      {
+        "rate": 0.01,
+        "perRefine": 0.002,
+        "turns": 7,
+        "give": {
+          "aspdRatePct": 7
+        }
+      }
+    ],
+    "notWorking": [
+      "넉백"
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 135,
+    "wType": "활",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 70,
     "weight": 30,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "인텔리전스 정식10": {
     "type": "소모품",
@@ -36364,14 +36548,19 @@
     "weightSrc": "official"
   },
   "줄넘기": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🪢",
+    "desc": "채찍처럼 휘두르는 줄넘기. 크리티컬 +20",
+    "crit": 20,
+    "buy": 20,
     "sell": 10,
+    "atk": 120,
+    "wType": "채찍",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 30,
     "weight": 40,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "줄무늬 양말": {
     "type": "잡템",
@@ -36509,14 +36698,31 @@
     "_stub": true
   },
   "차크람": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "둥근 날을 가진 카타르류 무기. 카타르 수련 Lv.10 이상 습득: 명중률 +10 ※ 아직 작동 안 함: 메테오 어썰트 피해 증가",
+    "cond": [
+      {
+        "if": {
+          "skillMin": {
+            "카타르 수련": 10
+          }
+        },
+        "hit": 10
+      }
+    ],
+    "notWorking": [
+      "메테오 어썰트 피해 증가"
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 130,
+    "wType": "카타르",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 50,
     "weight": 100,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "처녀의 치마": {
     "type": "잡템",
@@ -36567,15 +36773,21 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "축복받은 완드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "신관의 지팡이": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "신관이 쓰던 지팡이. INT +3 / MATK +15%",
+    "int": 3,
+    "matkPct": 15,
+    "buy": 20,
     "sell": 10,
+    "atk": 75,
+    "wType": "지팡이",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 24,
     "weight": 70,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "카르보데일니롤": {
     "type": "잡템",
@@ -36650,14 +36862,29 @@
     "weightSrc": "official"
   },
   "크리그": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "뒤를 노리는 데 알맞은 단검. 백 스탭 피해 +15% / 백 스탭 명중 시 10% 확률로 적에게 출혈",
+    "skillStatus": [
+      {
+        "on": "백 스탭",
+        "se": "bleeding",
+        "chance": 0.1,
+        "turns": 120
+      }
+    ],
+    "skillDmg": {
+      "백 스탭": 15
+    },
+    "buy": 20,
     "sell": 10,
+    "atk": 110,
+    "wType": "단검",
+    "weaponLv": 2,
+    "slots": 3,
+    "reqLv": 50,
     "weight": 50,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "크리스탈 거울": {
     "type": "잡템",
@@ -36872,15 +37099,30 @@
     "weightSrc": "official",
     "_aegis": "Panacea"
   },
-  "파이어 브랜드": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "화이어 브랜드": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "불의 기운이 서린 한손검. 무기 속성: 화속성 / 일반 공격 시 10% 확률로 화이어 볼트 Lv.3 자동 시전 / 화이어 볼트 Lv.3 사용 가능",
+    "element": "화속성",
+    "grantSkill": {
+      "화이어 볼트": 3
+    },
+    "hitSpell": [
+      {
+        "skill": "화이어 볼트",
+        "lv": 3,
+        "rate": 0.1
+      }
+    ],
+    "buy": 20,
     "sell": 10,
+    "atk": 100,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 40,
     "weight": 50,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "페코 날개깃": {
     "type": "잡템",
@@ -37208,25 +37450,55 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "후우마 블레이즈": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "풍마수리검 열화": {
+    "type": "무기",
+    "emoji": "✴️",
+    "desc": "불의 기운이 서린 풍마수리검. 무기 속성: 화속성 / DEX -2 / 일반 공격 시 3% 확률로 화이어 볼 Lv.5 자동 시전 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "element": "화속성",
+    "dex": -2,
+    "hitSpell": [
+      {
+        "skill": "화이어 볼",
+        "lv": 5,
+        "rate": 0.03
+      }
+    ],
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
+    "buy": 78000,
     "sell": 39000,
+    "atk": 185,
+    "wType": "풍마수리검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 55,
     "weight": 150,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
-  "후우마 자이언트 휠": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
+  "풍마수리검 대차륜": {
+    "type": "무기",
+    "emoji": "✴️",
+    "desc": "닌자가 쓰는 커다란 풍마수리검. 물리 공격 시 1% 확률로 적에게 출혈 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.01,
+        "turns": 120
+      }
+    ],
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
+    "buy": 40000,
     "sell": 20000,
+    "atk": 50,
+    "wType": "풍마수리검",
+    "weaponLv": 4,
+    "slots": 3,
+    "reqLv": 42,
     "weight": 250,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "휘석": {
     "type": "잡템",

@@ -410,7 +410,7 @@ function collectItemEffects(p, DB, parseItem, sets) {
     });
     (card.skillSpell || []).forEach(function (e) { onHitEvent(source, kind, 'skillSpell', e); });
     (card.autoBuff || []).forEach(function (e, i) {
-      var id = source + '#' + i, payload = { id: id, rate: e.rate, turns: e.turns };
+      var id = source + '#' + i, payload = { id: id, rate: e.rate + (e.perRefine || 0) * (refine || 0), turns: e.turns };
       ['by', 'hurt', 'on'].forEach(function (k) { if (e[k]) payload[k] = e[k]; });
       onHitEvent(source, kind, 'autoBuff', payload);
       if (gearBuffOn(p, id)) collectCardFields(e.give, source, refine, kind);

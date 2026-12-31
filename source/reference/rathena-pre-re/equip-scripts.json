@@ -5055,6 +5055,121 @@
    "id": 1388,
    "aegis": "Two_Handed_Axe_C",
    "script": "bonus2 bAddSize,Size_All,40;"
-  }
+  },
+    "아이스 팔시온": {
+      "id": 1131,
+      "aegis": "Ice_Falchon",
+      "script": "bonus bAtkEle,Ele_Water; bonus2 bAddEff,Eff_Freeze,500; bonus2 bAddEff2,Eff_Freeze,10; skill \"MG_COLDBOLT\",3; bonus3 bAutoSpell,\"MG_COLDBOLT\",3,100;"
+    },
+    "화이어 브랜드": {
+      "id": 1133,
+      "aegis": "Fire_Brand",
+      "script": "bonus bAtkEle,Ele_Fire; skill \"MG_FIREBOLT\",3; bonus3 bAutoSpell,\"MG_FIREBOLT\",3,100;"
+    },
+    "아트로스의 흉기": {
+      "id": 1175,
+      "aegis": "Altas_Weapon",
+      "script": "bonus bCritical,10; if (readparam(bStr)>=80) bonus bBreakArmorRate,500;"
+    },
+    "식칼": {
+      "id": 1229,
+      "aegis": "Mama's_Knife",
+      "script": "bonus bCritical,30; bonus3 bAddMonsterDropItem,517,RC_Brute,5000;"
+    },
+    "어새신대거": {
+      "id": 1232,
+      "aegis": "Assasin_Dagger",
+      "script": "bonus bMaxHPrate,20; bonus bMaxSPrate,15; bonus bAspdRate,2; bonus bAtkEle,Ele_Dark;"
+    },
+    "날카롭게 깎은 구울의 다리뼈": {
+      "id": 1260,
+      "aegis": "Ghoul_Leg",
+      "script": "bonus bAtkEle,Ele_Undead;"
+    },
+    "차크람": {
+      "id": 1285,
+      "aegis": "Cakram",
+      "script": "if (getskilllv(\"AS_KATAR\") == 10) { bonus bHit,10; } bonus2 bSkillAtk,\"ASC_METEORASSAULT\",20;"
+    },
+    "라이트 엡실론": {
+      "id": 1366,
+      "aegis": "Right_Epsilon",
+      "script": "bonus bAtkEle,Ele_Holy; skill \"AL_HEAL\",3; bonus2 bAddRace,RC_Demon,3;"
+    },
+    "스태프 오브 소울": {
+      "id": 1472,
+      "aegis": "Staff_Of_Soul",
+      "script": "bonus bInt,5; bonus bAgi,2; bonus bMatkRate,15;"
+    },
+    "위자드리 스태프": {
+      "id": 1473,
+      "aegis": "Wizardy_Staff",
+      "script": "bonus bInt,6; bonus bDex,2; bonus bMatkRate,15;"
+    },
+    "스패너": {
+      "id": 1531,
+      "aegis": "Spanner",
+      "script": "bonus2 bAddEff,Eff_Blind,100; bonus2 bAddEff,Eff_Stun,100; bonus2 bAddEff,Eff_Poison,100; bonus2 bAddEff,Eff_Freeze,100;"
+    },
+    "신관의 지팡이": {
+      "id": 1614,
+      "aegis": "Blessed_Wand",
+      "script": "bonus bInt,3; bonus bMatkRate,15;"
+    },
+    "익시온의 날개": {
+      "id": 1737,
+      "aegis": "Ixion_Wing",
+      "script": "autobonus \"{ bonus bAspdRate,7; }\",10+(getrefine()*2),7000,BF_WEAPON,\"{ specialeffect2 EF_HASTEUP; }\"; bonus2 bAddSkillBlow,\"AC_CHARGEARROW\",3;"
+    },
+    "광활한 대지의 기타": {
+      "id": 1916,
+      "aegis": "Guitar_Of_Vast_Land",
+      "script": "bonus bAtkEle,Ele_Earth;"
+    },
+    "산들바람의 기타": {
+      "id": 1917,
+      "aegis": "Guitar_Of_Gentle_Breeze",
+      "script": "bonus bAtkEle,Ele_Wind;"
+    },
+    "베이스 기타": {
+      "id": 1919,
+      "aegis": "Base_Guitar",
+      "script": "bonus bSPGainValue,3; bonus4 bAutoSpellWhenHit,\"WZ_HEAVENDRIVE\",3,30,1; bonus3 bAutoSpell,\"NPC_WIDECONFUSE\",2,100;"
+    },
+    "홍염의 채찍": {
+      "id": 1965,
+      "aegis": "Whip_Of_Red_Flame",
+      "script": "bonus bAtkEle,Ele_Fire;"
+    },
+    "대지의 채찍": {
+      "id": 1967,
+      "aegis": "Whip_Of_Earth",
+      "script": "bonus bAtkEle,Ele_Earth;"
+    },
+    "줄넘기": {
+      "id": 1968,
+      "aegis": "Jump_Rope",
+      "script": "bonus bCritical,20;"
+    },
+    "바다마녀의 발": {
+      "id": 1973,
+      "aegis": "Sea_Witch_Foot",
+      "script": "bonus bSPGainValue,5; bonus4 bAutoSpellWhenHit,\"WZ_FROSTNOVA\",3,50,1; bonus3 bAutoSpell,\"NPC_WIDESILENCE\",2,100;"
+    },
+    "크리그": {
+      "id": 13046,
+      "aegis": "Krieg",
+      "script": "bonus3 bAddEffOnSkill,\"RG_BACKSTAP\",Eff_Bleeding,1000; bonus2 bSkillAtk,\"RG_BACKSTAP\",15;"
+    },
+    "풍마수리검 대차륜": {
+      "id": 13301,
+      "aegis": "Huuma_Giant_Wheel",
+      "script": "bonus bUnbreakableWeapon; bonus2 bAddEff,Eff_Bleeding,100;"
+    },
+    "풍마수리검 열화": {
+      "id": 13303,
+      "aegis": "Huuma_Blaze",
+      "script": "bonus bUnbreakableWeapon; bonus bAtkEle,Ele_Fire; bonus bDex,-2; bonus3 bAutoSpell,\"MG_FIREBALL\",5,30;"
+    }
  }
 }

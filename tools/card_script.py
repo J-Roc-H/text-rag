@@ -59,7 +59,7 @@ GEAR_SKILL = {'MO_TRIPLEATTACK': '육합권', 'MO_CHAINCOMBO': '연환전신장'
               'NV_FIRSTAID': '응급치료', 'HW_MAGICPOWER': '마법력 증폭', 'RG_BACKSTAP': '백 스탭', 'AM_ACIDTERROR': '애시드 테러',
               'AM_DEMONSTRATION': '데몬스트레이션', 'MO_EXPLOSIONSPIRITS': '폭기', 'AS_SPLASHER': '베넘 스플래셔',
               'PR_MAGNUS': '마그누스 엑소르시스무스', 'MO_INVESTIGATE': '침투경', 'BS_ADRENALINE': '아드레날린 러쉬', 'MO_EXTREMITYFIST': '아수라 패황권',
-              'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립'}
+              'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립', 'AS_KATAR': '카타르 수련'}
 # 장비 Script는 같은 이름을 대소문자 다르게 적은 곳이 있다(원작은 구분하지 않는다)
 GEAR_ITEMS = {'1765': '오리데오콘 화살', '1753': '강철의 화살', '608': '이그드라실의 씨앗', '622': '무지개 당근', '530': '캔디 스트라이퍼',
               '510': '파란허브', '605': '안티 페인멘트', '617': '오래된 보라색 상자', '579': '맛있는 생선', '12018': '폭죽', '501': '빨간포션',
@@ -80,7 +80,7 @@ JOB_NOW = {'Job_Swordman': ['검사', '소드맨'], 'Job_Merchant': ['상인'], 
            'Job_Acolyte': ['복사'], 'Job_Whitesmith': ['화이트스미스'], 'Job_Creator': ['크리에이터'], 'Job_Lord_Knight': ['로드나이트']}
 NO_JOB = {'Job_Taekwon', 'Job_Ninja', 'Job_Gunslinger', 'Job_Soul_Linker'}   # 게임에 없는 직업
 # PA_SACRIFICE는 게임의 「희생」(사망 1회 방지)과 이름만 같은 다른 스킬이라 잇지 않는다
-SKILL_KO = {'PA_SACRIFICE': '세크리파이스', 'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
+SKILL_KO = {'NPC_WIDECONFUSE': '와이드 컨퓨즈', 'NPC_WIDESILENCE': '와이드 사일런스', 'PA_SACRIFICE': '세크리파이스', 'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
             'WZ_FIREPILLAR': '파이어 필라', 'AL_HOLYLIGHT': '홀리 라이트', 'NPC_EARTHQUAKE': '어스퀘이크', 'LK_BERSERK': '버서크',
             'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오',
             'NPC_CRITICALWOUND': '치명적인 상처', 'NPC_ANTIMAGIC': '안티 매직', 'NPC_MAGICMIRROR': '매직 미러', 'NPC_STONESKIN': '스톤 스킨',
@@ -536,7 +536,8 @@ def convert(script, items=None, gear=False, card=False):
         kind, a = m[1], _args(m[2])
         if gear and kind.startswith('autobonus'):
             body = a[0].replace('\\"', '"').strip().strip('{}').strip(); f2, l2 = convert(body, items, True, card)
-            e = {'rate': int(a[1]) / 1000, 'turns': max(1, int(a[2]) // 1000), 'give': f2}
+            rf = re.fullmatch(r'(\d+)\+\(getrefine\(\)\*(\d+)\)', a[1])   # 익시온의 날개: 제련도에 따라 오르는 확률
+            e = {'rate': int(rf[1] if rf else a[1]) / 1000, **({'perRefine': int(rf[2]) / 1000} if rf else {}), 'turns': max(1, int(a[2]) // 1000), 'give': f2}
             sp = re.search(r'\bheal 0,(\d+);', a[4]) if len(a) > 4 else None
             if kind == 'autobonus3' and not body and sp: f.setdefault('skillGain', []).append({'on': SKILL[a[3]], 'rate': e['rate'], 'sp': int(sp[1])}); continue
             if not f2 or l2 or (kind == 'autobonus3' and a[3] not in SKILL and a[3] not in ('PR_SANCTUARY', 'AM_POTIONPITCHER')): no('일시 강화 발동'); continue
@@ -811,7 +812,7 @@ def describe(f):
         o.append(f"{e['on']} 명중 시 {_pc(e['chance'])} 확률로 적에게 {MOB_KO[e['se']]}" + (f"(제련도 1당 +{_pc(e['perRefine'])})" if 'perRefine' in e else ''))
     for e in f.get('skillSpell', []): o.append(f"{e['on']} {'사용' if e['on'] == '힐' else '명중'} 시 {_pc(e['rate'])} 확률로 {e['skill']} Lv.{e['lv']} 자동 시전" if not e.get('known') else f"{e['on']} 사용 시 {_pc(e['rate'])} 확률로 {e['skill']} 자동 시전(익힌 레벨, 없으면 Lv.1)")
     for e in f.get('skillGain', []): o.append(f"{e['on']} 사용 시 {_pc(e['rate'])} 확률로 SP +{e['sp']}")
-    for e in f.get('autoBuff', []): o.append(f"{e['on'] + ' 사용' if 'on' in e else ({'magic': '마법 ', 'all': '물리·마법 '}.get(e.get('by'), '물리 ')) + ('피격' if e.get('hurt') else '공격')} 시 {_pc(e['rate'])} 확률로 {e['turns']}초 동안 {', '.join(describe(e['give']))}")
+    for e in f.get('autoBuff', []): o.append(f"{e['on'] + ' 사용' if 'on' in e else ({'magic': '마법 ', 'all': '물리·마법 '}.get(e.get('by'), '물리 ')) + ('피격' if e.get('hurt') else '공격')} 시 {_pc(e['rate'])}{'(제련도 1당 +' + _pc(e['perRefine']) + ')' if 'perRefine' in e else ''} 확률로 {e['turns']}초 동안 {', '.join(describe(e['give']))}")
     for k, t in (('hpDrain', 'HP'), ('spDrain', 'SP')):
         if k in f: o.append(f"일반 공격 시 {_pc(f[k]['rate'])} 확률로 피해량의 {_pc(f[k]['pct'])}를 {t}로 흡수")
     for k, t in (('hitSpell', '일반 공격 시'), ('hurtSpell', '피격 시')):
