@@ -23,6 +23,8 @@ function makeEnv(opts) {
   opts = opts || {};
   const DB = { items: JSON.parse(JSON.stringify(items)), monsters, npcs: { x: {} } };
   // 퀘스트 아이템 시험용 (현행 데이터엔 없다)
+  // 무게 계산 시험이 원작 수치 변경에 흔들리지 않게 표본 무게를 고정한다
+  for (const k of ['오리데오콘', '젤로피']) DB.items[k] = Object.assign({}, DB.items[k], { weight: 10 });
   DB.items['시험용 퀘스트품'] = { type: '퀘스트아이템', weight: 30, sell: 0, emoji: '📜' };
   const store = { map: {}, writes: 0, failWrites: false };
   const localStorage = {
