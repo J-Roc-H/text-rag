@@ -3777,7 +3777,37 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "스파이크 힐": "뾰족구두",
   "고블린 가면04": "고블린가면4호",
   "판다 캡": "팬더곰모자",
-  "독수리의 눈": "도끼눈"
+  "독수리의 눈": "도끼눈",
+  // 영어·임시 이름 → 같은 원작 아이템의 한글 이름 (2026-12-31)
+  "Agate": "마노석",
+  "알콜": "알코올",
+  "진통제": "안티 페인멘트",
+  "어둠의 화살": "그림자의 화살",
+  "Blade Lost in Darkness": "어둠에 잠긴 검",
+  "Bloody Rune": "피의 룬",
+  "카디널 주얼": "저주받은 루비",
+  "Claw of Monkey": "원숭이의 발톱",
+  "Level 6 Cookbook": "요리책06",
+  "Dragon Skin": "드래곤의 가죽",
+  "Dragon Canine": "드래곤의 송곳니",
+  "Dragon Tail": "드래곤 트레인",
+  "Necklace of Oblivion": "얼어붙은 마음",
+  "Frozen Rose": "얼어붙은 장미",
+  "Professional Cooking Kit": "고급 요리도구",
+  "예리한 화살": "날카로운 화살",
+  "Dragon Breath Cocktail": "인텔리전스 정식10",
+  "Izidor": "이지도르",
+  "오리데콘 화살": "오리데오콘 화살",
+  "침묵의 화살": "사일런스 애로우",
+  "Sticky Poison": "끈적한 독",
+  "Tongue": "가늘고 긴 혀",
+  "Turquoise": "터키석",
+  "화이트 포션": "하얀포션",
+  "Will of the Darkness": "어둠의 의지",
+  "금": "황금",
+  "햇": "모자",
+  "등뒤를베는자": "익스필트레이터",
+  "왕관": "크라운"
 });
 function canonicalItemName(baseName){
   const mapped = ITEM_KEY_ALIASES[baseName];
@@ -14366,18 +14396,18 @@ const TUTORIAL_QUESTS = {
     title: "약 심부름",
     npc: "앨런 슈웰",
     type: "gather",
-    target: "화이트 포션",
+    target: "하얀포션",
     count: 1,
     reward: { exp: 5000 },
     dialog: [
-      { speaker:"앨런 슈웰", text:"아버지가 많이 편찮으세요. 화이트 포션이 필요한데 구하기가 너무 어렵습니다... 혹시 1개만 구해다 주실 수 있나요?" },
+      { speaker:"앨런 슈웰", text:"아버지가 많이 편찮으세요. 하얀포션이 필요한데 구하기가 너무 어렵습니다... 혹시 1개만 구해다 주실 수 있나요?" },
       { speaker:"player", choices:[
         { label:"제가 구해 드리겠습니다.", next:"accept" },
         { label:"죄송합니다, 저도 없네요.", next:"later" }
       ]}
     ],
     dialog_later: [{ speaker:"앨런 슈웰", text:"...아버지가 걱정됩니다." }],
-    dialog_progress: "화이트 포션이 {count}개 더 필요합니다.",
+    dialog_progress: "하얀포션이 {count}개 더 필요합니다.",
     dialog_complete: [{ speaker:"앨런 슈웰", text:"감사합니다! 아버지께 드리겠습니다. 덕분에 아버지가 나으셨으면 좋겠어요." }]
   },
 

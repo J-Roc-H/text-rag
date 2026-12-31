@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_equip_effects as b
 
 items, ref, plan = b.plan()
-assert len(ref) == 1003, len(ref)
+assert len(ref) == 1000, len(ref)
 diff = [k for k, (f, left) in plan.items() if b.current(items[k]) != f or items[k].get('notWorking', []) != left]
 assert not diff, ('원작과 다름', diff[:10])
 for k, r in ref.items():   # 예전에 효과 몫까지 합쳐 적혀 있던 기본 성능

@@ -50,11 +50,6 @@
    "aegis": "Book_Of_Mother_Earth",
    "script": "bonus bAtkEle,Ele_Earth;"
   },
-  "랜스": {
-   "id": 1487,
-   "aegis": "Lance_C",
-   "script": "bonus2 bAddSize,Size_All,50;"
-  },
   "롱혼": {
    "id": 1420,
    "aegis": "Long_Horn",
@@ -156,19 +151,14 @@
    "script": "bonus3 bAutoSpell,\"SA_FROSTWEAPON\",5,10;"
   },
   "알슈피스": {
-   "id": 1488,
-   "aegis": "Ahlspiess_C",
+   "id": 1478,
+   "aegis": "Ahlspiess",
    "script": "bonus bIgnoreDefClass,Class_Normal; bonus bIgnoreDefClass,Class_Boss; bonus2 bAddRace,RC_DemiHuman,10; bonus2 bAddRace,RC_Player_Human,10; bonus3 bAutoSpell,\"KN_PIERCE\",5,30;"
   },
   "오키쉬소드": {
    "id": 1124,
    "aegis": "Orcish_Sword",
    "script": "bonus bUnbreakableWeapon;"
-  },
-  "오키쉬액스": {
-   "id": 1312,
-   "aegis": "Orcish_Axe_C",
-   "script": "bonus2 bAddSize,Size_All,70;"
   },
   "일렉트릭피스트": {
    "id": 1820,
@@ -191,8 +181,8 @@
    "script": "bonus bAtkEle,Ele_Holy; bonus bMatkRate,15; bonus bHealPower,(getrefine()*3/2);"
   },
   "태양검": {
-   "id": 13403,
-   "aegis": "Solar_Sword_C",
+   "id": 1136,
+   "aegis": "Solar_Sword",
    "script": "bonus bAtkEle,Ele_Fire; bonus2 bHPDrainRate,1000,1; bonus2 bSPLossRate,15,10000;"
   },
   "투스블레이드": {
@@ -211,9 +201,9 @@
    "script": "if (getrefine()>=9) bonus3 bAutoSpell,\"NPC_WIDEBLEEDING\",2,30; else bonus3 bAutoSpell,\"NPC_WIDEBLEEDING\",1,30;"
   },
   "황야의무법자": {
-   "id": 13109,
-   "aegis": "Wasteland_Outlaw_C",
-   "script": "bonus bHit,readparam(bAgi)/10; bonus bAspdRate,readparam(bAgi)/14; bonus2 bAddClass,Class_All,10; bonus bMatkRate,10;"
+   "id": 13107,
+   "aegis": "Wasteland_Outlaw",
+   "script": "bonus bHit,readparam(bAgi)/10; bonus bAspdRate,readparam(bAgi)/14;"
   },
   "가부키가면": {
    "id": 5143,
@@ -4727,8 +4717,8 @@
    "script": "bonus bMaxHP,200; bonus2 bSkillAtk,\"AM_ACIDTERROR\",20; bonus2 bSkillAtk,\"AM_DEMONSTRATION\",20; bonus2 bAddMonsterDropItem,501,50; bonus2 bAddMonsterDropItem,502,20; bonus2 bAddMonsterDropItem,503,20; bonus2 bAddMonsterDropItem,504,20; bonus2 bAddMonsterDropItem,505,10; if (readparam(bStr)>=95) bonus2 bAddEff,Eff_Stun,500;"
   },
   "레버액션라이플": {
-   "id": 13175,
-   "aegis": "Lever_Action_Rifle_C",
+   "id": 13170,
+   "aegis": "Lever_Action_Rifle",
    "script": "bonus bHit,20; bonus bCritical,50; bonus bAspdRate,-5;"
   },
   "골드룩스": {
@@ -4767,9 +4757,9 @@
    "script": "bonus bStr,5; bonus bAgi,2; bonus bFlee2,20; bonus3 bAutoSpell,\"NPC_HELLPOWER\",1,10; bonus4 bAutoSpell,\"NPC_HELLPOWER\",1,10,0; if (getrefine()>8) bonus3 bAutoSpell,\"NPC_VAMPIRE_GIFT\",2,20; else bonus3 bAutoSpell,\"NPC_VAMPIRE_GIFT\",1,20;"
   },
   "둠슬레이어": {
-   "id": 1386,
-   "aegis": "Doom_Slayer_I",
-   "script": "if (readparam(bStr)>=95) { bonus bBaseAtk,400; bonus2 bAddEff,Eff_Stun,3000; bonus bAspdRate,-25; bonus bUseSPrate,100; bonus bBreakArmorRate,500; }"
+   "id": 1371,
+   "aegis": "Doom_Slayer_",
+   "script": "bonus bAspdRate,-40; bonus bUseSPrate,100; if (readparam(bStr)>=95) { bonus bBaseAtk,340; bonus2 bAddEff,Eff_Stun,3000; bonus bBreakArmorRate,500; }"
   },
   "기간트액스": {
    "id": 1387,
@@ -4826,11 +4816,6 @@
    "aegis": "Encyclopedia",
    "script": "bonus bMatkRate,15; bonus bInt,3; bonus bDex,2; bonus bCritical,20+((readparam(bLuk)*2)/10);"
   },
-  "등뒤를베는자": {
-   "id": 1267,
-   "aegis": "Infiltrator_C",
-   "script": "bonus2 bAddRace,RC_DemiHuman,70; bonus2 bAddRace,RC_Player_Human,70; bonus bDef,3; bonus bFlee,5; bonus bFlee2,2; bonus bAspdRate,5;"
-  },
   "드릴카타르": {
    "id": 1270,
    "aegis": "Drill_Katar",
@@ -4852,9 +4837,9 @@
    "script": "bonus bDex,2; bonus bLuk,2;"
   },
   "마이트스태프": {
-   "id": 1623,
-   "aegis": "Mighty_Staff_C",
-   "script": "bonus bStr,10; bonus bInt,4; bonus bMatkRate,20; bonus bSPDrainValue,-1;"
+   "id": 1613,
+   "aegis": "Mighty_Staff",
+   "script": "bonus bStr,10; bonus bMatkRate,15; bonus bSPDrainValue,-2;"
   },
   "최면술사지팡이": {
    "id": 1621,
@@ -4872,8 +4857,8 @@
    "script": "bonus bMatkRate,20; bonus bInt,3; bonus bDex,2; bonus bSPrecovRate,8; if (getrefine()>9 ) bonus5 bAutoSpell,\"NPC_WIDESOULDRAIN\",3,5,BF_MAGIC,0; else bonus5 bAutoSpell,\"NPC_WIDESOULDRAIN\",1,5,BF_MAGIC,0;"
   },
   "폴액스": {
-   "id": 1419,
-   "aegis": "Pole_Axe_C",
+   "id": 1417,
+   "aegis": "Pole_Axe",
    "script": "bonus bStr,1; bonus bInt,2; bonus bDex,1;"
   },
   "궁그닐": {

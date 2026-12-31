@@ -476,6 +476,17 @@ CARD_NAME_EXCEPTIONS = {
     "하이프리스트 마가레타(일반)": "하이프리스트 마가레타 카드",
     "호드렘림": "호드렘린 카드",
     "화이트스미스 하워드(일반)": "하워드알트아이젠 카드",
+    "어쌔신크로스 에레메스": "어쌔신크로스 카드",  # 원작 1647 B_Eremes_Card (보스)
+    "하이프리스트 마가레타": "하이프리스트 카드",  # 원작 1649 B_Magaleta_Card (보스)
+    "개미 알": "앙드레 알 카드",  # 원작 1097 Ant_Egg_Card
+    "어절터": "어썰터 카드",  # 원작 1315 Assulter_Card
+    "젤로투스": "지르타스 카드",  # 원작 1200 Zherlthsh_Card
+    "마저루스": "메이저우로스 카드",  # 원작 1310 Majoruros_Card
+    "비틀 킹": "투구벌레 카드",  # 원작 1494 Kind_Of_Beetle_Card
+    "아노펠레스": "위레스 카드",  # 원작 1627 Anopheles_Card
+    "라우렐 바인더": "라우렐뷘더 카드",  # 원작 1657 Rawrel_Card
+    "데임 오브 센티넬": "감시하는 자 카드",  # 원작 1700 Observation_Card
+    "미스트리스 오브 셸터": "안식을주는자 카드",  # 원작 1701 Shelter_Card
 }
 # 원작에서 여러 형태가 한 카드를 같이 드롭: 괄호 뗀 이름의 카드 (tools/add_pilot_monsters.py SHARED_CARDS와 같음)
 CARD_SHARED_BASES = {"플라즈마"}
