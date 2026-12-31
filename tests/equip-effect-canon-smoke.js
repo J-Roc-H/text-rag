@@ -42,7 +42,7 @@ console.log('OK - 장비', Object.keys(ref).length, '종 장착 계산 이상 �
 console.log('OK - 무기 속성');
 
 // 3. 공격·방어 수치
-near(api.applyOutgoingRaceElemSizeBossAtk(1, mob(), wear('오키쉬액스').s), 1, '오키쉬액스는 대여용(_C) 효과가 없다');
+near(api.applyOutgoingRaceElemSizeBossAtk(1, mob(), wear('오키쉬 액스').s), 1, '오키쉬액스는 대여용(_C) 효과가 없다');
 assert.strictEqual(api.getCardCritBonus(mob({ race: '인간형' }), wear('무라사메').s), 10);
 near(api.getCardExpMul(mob({ race: '드래곤' }), wear('드래곤킬러').s), 1.1, '드래곤킬러 경험치');
 { const ctx = o => Object.assign({ kind: 'physical', element: '무속성', elementMatrix: DB.elementMatrix, attackerRace: '동물', attackerSize: '중형', ranged: false, boss: false }, o);

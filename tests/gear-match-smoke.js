@@ -57,7 +57,7 @@ assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurt
 }
 // 5. 착용 부위와 이름: 옛 세이브의 장비가 사라지지 않고 가방으로 돌아온다
 {
-  const type = { 리본: '투구_상단', 도끼눈: '투구_중단', '메모라이즈 북': '방패', '도적의 반지': 'Accessory', '저주받은 손': 'Accessory', '라이더 휘장': '걸칠것', 그리브: '신발', 윙오브이글: '걸칠것', 피묻은철구: 'Accessory', 아이언케인: '투구_하단', 영혼고리: '투구_상단', 천상의로브: '걸칠것' };
+  const type = { 리본: '투구_상단', 도끼눈: '투구_중단', '메모라이즈 북': '방패', '도적의 반지': 'Accessory', '저주받은 손': 'Accessory', '라이더 휘장': '걸칠것', 그리브: '신발', '윙 오브 이글': '걸칠것', '피묻은 철구': 'Accessory', '아이언 케인': '투구_하단', 영혼고리: '투구_상단', 천상의로브: '걸칠것' };
   for (const k in type) assert.strictEqual(items[k].type, type[k], k);
   const load = new Function('DB', 'COMBAT_RECORD_LIMIT', 'VEND_SALES_LOG_LIMIT', 'migrateSkillKeys', 'normalizeBossMode',
     html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) + 'function migrateMonsterLedger(){} function migrateBossRecords(){}\n' +

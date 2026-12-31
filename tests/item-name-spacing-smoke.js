@@ -36,4 +36,8 @@ for (const k of Object.keys(items)) assert(!/[\[\]<>]/.test(k), k);
 for (const [o, n] of Object.entries({ 불의갑옷: '루시우스의 화산의 격렬함', 프리스트의모자: '빨간 날개 모자', 크리거슈트1: '글로리어스 슈트', '파괴의 지팡이': '스태프 오브 디스트럭션', 나간: '네이건', 게이트키퍼DD: '게이트 키퍼-DD', RWC우승자전용: 'RWC여신상(우승자)' })) {
   assert.strictEqual(mig(o), n); const x = ctx.parseItem(mig(`+7 ${o} [1] <스프링래빗>`)); assert(x.base && x.refine === 7 && x.baseName === n && x.cards[0] === '스프링 래빗', o);
 }
+// 7. 무기 종류와 이름이 같던 도끼·책·채찍: 아이템 이름만 바뀌고 무기 종류는 그대로다
+for (const [o, n, w] of [['도끼', '액스', '도끼'], ['책', '북', '책'], ['채찍', '라인', '채찍']]) { assert.strictEqual(mig(`+4 ${o} [3]`), `+4 ${n} [3]`); assert.strictEqual(items[n].wType, w); }
+// 8. 「투핸드소드」「투핸드액스」는 옛 세이브에서 다른 무기의 이름이라 새 이름으로 쓰지 않는다
+assert(items['투 핸드 소드'] && items['투 핸드 액스'] && mig('투핸드소드') === '카타나' && mig('투핸드액스') === '투핸드액스_C');
 console.log('item-name-spacing-smoke OK');

@@ -17,9 +17,10 @@ for (const [o, aegis] of Object.entries(MERGED)) {
   const bare = to.replace(/ 카드$/, ''), key = ctx.migrateItemKey(`+7 나이프 [3] <${o}, 드레이크>`);
   assert.strictEqual(key, `+7 나이프 [3] <${bare}, 드레이크>`); assert.strictEqual(ctx.migrateItemKey(key), key); assert.strictEqual(ctx.migrateItemKey(o + ' 카드'), to);
 }
+// (「출입 카드」는 카드가 아니라 장신구 「연구소 출입카드」의 옛 이름)
 // 앞서 정리한 빈 카드도 박힌 채로 이관된다. 이름표의 카드 짝은 모두 카드로 끝난다
 assert.strictEqual(ctx.migrateItemKey('나이프 [3] <드롭프스>'), '나이프 [3] <드롭스>');
-for (const [o, c] of Object.entries(ctx.A)) if (o.endsWith(' 카드')) assert(c.endsWith(' 카드') && items[c], o);
+for (const [o, c] of Object.entries(ctx.A)) if (o.endsWith(' 카드') && o !== '출입 카드') assert(c.endsWith(' 카드') && items[c], o);
 // 카드가 아닌 옛 이름과 같은 글자가 박혀 있어도 건드리지 않는다
 assert.strictEqual(ctx.migrateItemKey('나이프 [3] <안경>'), '나이프 [3] <안경>');
 assert.deepStrictEqual(['조개', '하티', '고블린스팀라이더'].map(n => Object.keys(monsters.find(m => m.name === n).drops).find(k => k.endsWith(' 카드'))), ['조개 카드', '하티 카드', '고블린스팀라이더 카드']);
