@@ -829,6 +829,12 @@ function skillElem(DB, elem, m) {
   if (v === 0) m._elemZero = true; // 이번 공격이 속성 때문에 막혔다는 표시(noteImmune)
   return v;
 }
+// 물리 스킬의 마지막 단계: 방어력까지 뺀 피해에 속성 배율을 곱한다. elem은 원작 skill_db의 Element
+// (Weapon이면 p.weaponElement). 카트 레볼루션·매직 크래셔는 무기 속성 뒤 무속성, 인베넘은 독속성을 두 번 거친다.
+function elemDmg(DB, elem, m, dmg) {
+  var v = skillElem(DB, elem || '무속성', m);
+  return v > 0 && dmg > 0 ? Math.max(1, Math.floor(dmg * v)) : 0;
+}
 // 자동 사냥이 통하지 않는 공격만 되풀이하지 않게 한다: 막힌 스킬은 그 적에게 다시 고르지 않고,
 // 평타까지 IMMUNE_LEAVE번 막히면 true(전투에서 물러난다). 피해가 한 번이라도 들어가면 다시 센다.
 var IMMUNE_LEAVE = 3;
