@@ -549,8 +549,7 @@ function applyIncomingItemReduction(damage, context, stats) {
   if (stats.cardRangedDmgReduce && ctx.kind === 'physical' && ctx.ranged) result *= (1 - stats.cardRangedDmgReduce / 100);
   // 갑옷 속성(bDefEle): 게임이 이미 쓰는 속성표를 방어 쪽에 그대로 적용한다
   var armor = stats.itemEffects && stats.itemEffects.combat.armorElement;
-  var row = armor && ctx.elementMatrix && ctx.elementMatrix[ctx.element === '유령속성' ? '염속성' : ctx.element];
-  if (row && row[armor] != null) result *= row[armor] / 100;
+  if (armor && ctx.element != null) result *= elemRate(ctx.elementMatrix, ctx.element, armor, 1); // 갑옷 속성은 항상 1레벨
   return result;
 }
 
@@ -816,11 +815,28 @@ function raiseIceWall(mobs, lv) {
 function startMobClock(m) {
   if (!Object.keys(MOB_STATUS_DEF).some(function (k) { return m.statusEffects[k] > 0; })) m._seAt = Date.now();
 }
-// 스킬의 속성 배율(1 = 100%). 0이면 전혀 통하지 않는다. 속성표에 없는 속성만 100%로 본다.
+// 속성표(원작 attr_fix: [방어 속성 레벨 1~4][공격 속성][방어 속성])를 읽는 유일한 함수. 1 = 100%.
+// 음수는 원작 기본 설정(attribute_recover: no)대로 0으로 본다. 표에 없는 속성은 100%.
+function elemRate(matrix, atk, def, lv) {
+  var ghost = function (e) { return e === '유령속성' ? '염속성' : e; };
+  var t = matrix && matrix[Math.min(4, Math.max(1, Math.floor(lv) || 1))];
+  var v = t && t[ghost(atk)] && t[ghost(atk)][ghost(def)];
+  return v == null ? 1 : Math.max(0, v) / 100;
+}
+// 몬스터가 받는 속성 배율(평타·스킬 공용). 0이면 전혀 통하지 않는다.
 function skillElem(DB, elem, m) {
-  var row = DB.elementMatrix && DB.elementMatrix[elem], e = mobElem(m);
-  var v = row && row[e === '유령속성' ? '염속성' : e];
-  return (v == null ? 100 : v) / 100;
+  var v = elemRate(DB.elementMatrix, elem, mobElem(m), mobElemLv(m));
+  if (v === 0) m._elemZero = true; // 이번 공격이 속성 때문에 막혔다는 표시(noteImmune)
+  return v;
+}
+// 자동 사냥이 통하지 않는 공격만 되풀이하지 않게 한다: 막힌 스킬은 그 적에게 다시 고르지 않고,
+// 평타까지 IMMUNE_LEAVE번 막히면 true(전투에서 물러난다). 피해가 한 번이라도 들어가면 다시 센다.
+var IMMUNE_LEAVE = 3;
+function noteImmune(m, skill) {
+  if (m._immuneHp !== m.currentHp) { m._immuneHp = m.currentHp; m._immuneHits = 0; }
+  if (skill) { (m._immuneSkills = m._immuneSkills || {})[skill] = true; return false; }
+  m._immuneHits++;
+  return m._immuneHits >= IMMUNE_LEAVE;
 }
 var MOB_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stoneCurse', 'stoneWait'];
 // status_get_sc_def: 대상 능력치로 확률과 지속시간이 줄어든다. 걸린 초를 돌려준다(0 = 안 걸림).
@@ -928,6 +944,8 @@ function mobHeldBy(m) {
 }
 // 얼면 수속성, 굳으면 지속성으로 바뀐다
 function mobElem(m) { return _mobHas(m, 'freeze') ? '수속성' : _mobHas(m, 'stoneCurse') ? '지속성' : m.element; }
+// 동빙·석화로 바뀐 속성은 1레벨이다
+function mobElemLv(m) { return _mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse') ? 1 : m.elementLv || 1; }
 function mobCut25(v) { return v - Math.trunc(v * 25 / 100); }
 // 저주: 물리 공격력 -25% / 암흑: 명중·회피 -25%
 function mobAtk(m) { return _mobHas(m, 'curse') ? m.atk * 0.75 : m.atk; }
@@ -968,11 +986,10 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let wpNegated = false;
   if(p.statusEffects?.weaponPerfect && szP !== 1){ szP = 1; wpNegated = true; }
   if(s.itemEffects?.combat?.noSizePenalty) szP = 1; // 드레이크 카드
-  let elRow = DB.elementMatrix[wElem] || DB.elementMatrix['무속성'];
-  let elM = ((elRow[mobElem(t)] ?? 100)) / 100;
+  let elM = skillElem(DB, wElem, t);
   // 원작 피해 공식
-  // 앞뎀(STR 기반) + 뒷뎀(무기ATK) → 크기패널티 → 속성배율 → 저주디버프
-  // → softDef 감산 → (1 - hardDef/100) 곱산 → 크리 1.4배
+  // 앞뎀(STR 기반) + 뒷뎀(무기ATK) → 크기패널티 → 저주디버프
+  // → softDef 감산 → (1 - hardDef/100) 곱산 → 크리 1.4배 → 속성배율(원작처럼 방어력 뒤)
   let curseMul = se.curse ? 0.75 : 1;
   // C. 종족 특화 데미지: 데몬 베인(암/불사), 비스트 베인(지속/화속)
   let raceMul=1;
@@ -993,10 +1010,11 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let _defIgnore = getOutgoingDefIgnore(t, s);
   let effSoftDef = _defIgnore.softDef;
   let effHardDef = _defIgnore.hardDef;
-  let rawAtk = Math.floor((s.baseAtk + s.weaponAtk) * szP * elM * curseMul * raceMul * cardAtkMul);
+  let rawAtk = Math.floor((s.baseAtk + s.weaponAtk) * szP * curseMul * raceMul * cardAtkMul);
   let tot = physicalCardDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * 1.4 * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
+  tot = elM > 0 ? Math.max(1, Math.floor(tot * elM)) : 0;
   return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──

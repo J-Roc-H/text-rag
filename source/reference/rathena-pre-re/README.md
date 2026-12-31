@@ -74,3 +74,12 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | blob SHA | `7d560b5b62c9477f4da8cee432217277501a09a9` (23,114 bytes; 저장본은 줄바꿈 CRLF라 크기가 다름) |
 | 쓰는 곳 | `tools/build_pet_db.py` -> `source/data/db-pets.json` |
 | 함께 읽은 소스(복제 안 함) | `src/map/pet.hpp` e_pet_intimate_level·e_pet_hungry, `src/map/pet.cpp` pet_food()·pet_hungry() |
+
+## attr_fix.yml (2026-12-31 추가, 속성 레벨)
+
+| 항목 | 값 |
+|---|---|
+| source | https://github.com/rathena/rathena `db/pre-re/attr_fix.yml` |
+| commit | `b8c1634` |
+| 내용 | 공격 속성 × 방어 속성 × 방어 속성 레벨(1~4) 피해 배율. 원문 그대로 |
+| 쓰는 곳 | `template.html`의 `db-element`가 같은 값이며 `tests/element-level-smoke.js`가 대조한다 |

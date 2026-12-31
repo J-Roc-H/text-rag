@@ -64,7 +64,7 @@ console.log('OK - 공격 시 상태이상');
 const inc = (c, ctx) => api.applyIncomingItemReduction(1000, Object.assign({ kind: 'physical', element: '무속성', elementMatrix: DB.elementMatrix, attackerRace: '동물', attackerSize: '중형', ranged: false, boss: false }, ctx), stats(c).s);
 assert.strictEqual(Math.round(inc('오우거투스 카드', {})), 750);
 assert.strictEqual(Math.round(inc('오우거투스 카드', { attackerSize: '대형' })), 1000);
-assert.strictEqual(Math.round(inc('소드피쉬 카드', { element: '화속성' })), DB.elementMatrix['화속성']['수속성'] * 10, '갑옷 속성은 속성표를 따름');
+assert.strictEqual(Math.round(inc('소드피쉬 카드', { element: '화속성' })), DB.elementMatrix[1]['화속성']['수속성'] * 10, '갑옷 속성은 속성표를 따름');
 {
   const s = stats('__x 카드').s; s.cardMagicImmune = true;
   assert.strictEqual(api.resolveCardMagicDefense(500, mob(), s, log), 0);
