@@ -26,7 +26,7 @@ Object.keys(ref).forEach(k => {
 console.log('OK - 장비', Object.keys(ref).length, '종 장착 계산 이상 없음');
 // 자료에 적힌 효과 필드가 하나도 빠짐없이 집계에 나타나는지(태양검 HP 흡수가 조용히 빠졌던 일의 재발 방지)
 { const as = { hitStatus: 'seProc', hitSpell: 'autoSpell', bonusAtk: 'atk', bonusDef: 'def', bonusMatk: 'matk', perfectFlee: 'pd' };
-  const skip = new Set('type emoji desc buy sell weight weightSrc slots atk def wType weaponLv reqLv _src _krPending _aegis _stub price jobs notWorking element cond'.split(' '));
+  const skip = new Set('type emoji desc buy sell weight weightSrc slots atk def wType hands weaponLv reqLv _src _krPending _aegis _stub price jobs notWorking element cond'.split(' '));
   let n = 0;
   Object.keys(ref).forEach(k => { const L = wear(k, 9, { agi: 70, jobLv: 40 }).s.itemEffects.ledger.filter(e => e.source.includes(k)).map(e => e.key);
     Object.keys(items[k]).filter(f => !skip.has(f)).forEach(f => { n++;

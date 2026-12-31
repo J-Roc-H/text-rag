@@ -114,7 +114,7 @@ HEAL_GROUP = {'IG_Herb': ['507', '508', '509'], 'IG_Meat': ['517', '528'], 'IG_F
 DROP_GROUP = {'IG_Recovery': '회복', 'IG_Food': '음식'}   # 구성품과 확률은 item-effects.js CARD_DROP_GROUPS
 SKILL_ID = {'47': 'AC_SHOWER', '62': 'KN_BOWLINGBASH'}
 CARD_SPELL = {'AL_TELEPORT': '텔레포트', 'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오', 'NPC_EARTHQUAKE': '어스퀘이크'}   # item-effects.js CARD_SPELLS
-WEAPON_VIEW = {'W_STAFF': ['지팡이', '한손지팡이'], 'W_BOW': ['활'], 'W_1HSWORD': ['한손검'], 'W_2HSWORD': ['양손검']}
+WEAPON_VIEW = {'W_STAFF': ['지팡이'], 'W_BOW': ['활'], 'W_1HSWORD': ['한손검'], 'W_2HSWORD': ['양손검']}
 JOB = {'Job_Swordman': '검사', 'Job_Merchant': '상인', 'Job_Thief': '도둑', 'Job_Mage': '마법사', 'Job_Archer': '궁수',
        'Job_Acolyte': '복사'}
 JOB_EXACT = {'Job_Priest', 'Job_Novice', 'Job_SuperNovice', 'Job_Rogue', 'Job_Sage', 'Job_Assassin', 'Job_Dancer'}
@@ -715,7 +715,7 @@ def _calc_ko(k, e):
 
 
 def _when(w):
-    if 'weapon' in w: return '·'.join(dict.fromkeys(x.replace('한손지팡이', '지팡이') for x in w['weapon'])) + ' 착용 시'
+    if 'weapon' in w: return '·'.join(dict.fromkeys(w['weapon'])) + ' 착용 시'
     if 'any' in w: return ' 또는 '.join(_when(x) for x in w['any'])
     if 'lvMax' in w: return f"레벨 {w['lvMax']} 이하"
     if 'jobLvMax' in w: return f"Job 레벨 {w['jobLvMax']} 이하"
