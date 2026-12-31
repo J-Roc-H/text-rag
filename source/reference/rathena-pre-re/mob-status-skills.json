@@ -125,7 +125,7 @@
   "249": [1719, "DETALE", "이름확정"],
   "250": [1685, "APOCALIPS_H", "카드"],
   "252": [1512, "HYEGUN", "지문"],
-  "253": [1519, "CHUNG_E", "지문(기본형)"],
+  "253": [1631, "CHUNG_E_", "드롭 짝"],
   "257": [1583, "TAO_GUNKA", "지문"],
   "259": [1783, "GALION", "지문"],
   "261": [1781, "DROSERA", "지문"],
@@ -177,7 +177,7 @@
   "331": [1638, "SHECIL", "이름확정"],
   "332": [1637, "MAGALETA", "이름확정"],
   "333": [1636, "HARWORD", "이름확정"],
-  "334": [1920, "MOROCC_3", "이름확정"],
+  "334": [1918, "MOROCC_1", "드롭 짝"],
   "335": [1920, "MOROCC_3", "이름확정"],
   "336": [1920, "MOROCC_3", "이름확정"],
   "337": [1920, "MOROCC_3", "이름확정"],
@@ -210,6 +210,7 @@
   "396": [1418, "DARK_SNAKE_LORD", "드롭 짝"],
   "397": [1515, "GARM_BABY", "이름+카드"],
   "398": [1775, "SNOWIER", "카드"],
+  "401": [1920, "MOROCC_3", "드롭 짝"],
   "402": [1390, "VIOLY", "지문"],
   "403": [1261, "WILD_ROSE", "지문"],
   "405": [1144, "MARSE", "이름확정"],
@@ -277,7 +278,9 @@
   "530": [1694, "PLASMA_R", "지문"],
   "531": [1695, "PLASMA_G", "지문"],
   "532": [1696, "PLASMA_P", "지문"],
-  "533": [1697, "PLASMA_B", "지문"]
+  "533": [1697, "PLASMA_B", "지문"],
+  "537": [1412, "EVIL_CLOUD_HERMIT", "드롭 짝"],
+  "538": [1990, "HARDROCK_MOMMOTH", "드롭 짝"]
  },
  "skills": {
   "NPC_STUNATTACK": {"type": "Weapon", "status": "Stun", "element": "Weapon", "range": -7, "splash": null, "duration1": null, "duration2": 5000, "target": "Attack"},
@@ -442,7 +445,7 @@
   "1719": [["NPC_DRAGONFEAR", 5, "chase", 10000, 30000, "self", "always", "0", ""], ["NPC_DRAGONFEAR", 5, "attack", 2000, 20000, "self", "myhpltmaxrate", "80", ""], ["WZ_METEOR", 11, "attack", 2000, 2000, "target", "always", "0", ""], ["WZ_METEOR", 11, "chase", 2000, 2000, "target", "always", "0", ""], ["WZ_VERMILION", 21, "attack", 2000, 2000, "target", "always", "0", ""], ["WZ_VERMILION", 21, "chase", 2000, 2000, "target", "always", "0", ""]],
   "1685": [["WZ_METEOR", 11, "attack", 500, 20000, "target", "always", "0", ""]],
   "1512": [["AS_SONICBLOW", 5, "attack", 500, 30000, "target", "always", "0", ""]],
-  "1519": [["CR_SHIELDCHARGE", 5, "attack", 5000, 5000, "target", "always", "0", ""], ["PR_LEXDIVINA", 1, "chase", 2000, 5000, "target", "always", "0", ""], ["TF_POISON", 10, "attack", 1000, 5000, "target", "always", "0", ""]],
+  "1631": [["CR_SHIELDCHARGE", 5, "attack", 5000, 5000, "target", "always", "0", ""], ["PR_LEXDIVINA", 1, "chase", 2000, 5000, "target", "always", "0", ""], ["TF_POISON", 10, "attack", 1000, 5000, "target", "always", "0", ""]],
   "1583": [["NPC_STUNATTACK", 5, "attack", 2000, 5000, "target", "always", "0", ""], ["NPC_STUNATTACK", 5, "chase", 2000, 5000, "target", "always", "0", ""]],
   "1783": [["AS_SONICBLOW", 5, "attack", 500, 5000, "target", "always", "0", ""]],
   "1781": [["NPC_SLEEPATTACK", 5, "attack", 500, 5000, "target", "always", "0", ""]],
@@ -493,6 +496,7 @@
   "1638": [["NPC_STUNATTACK", 5, "attack", 1000, 5000, "target", "always", "0", ""]],
   "1637": [["PR_LEXDIVINA", 10, "attack", 2000, 5000, "target", "always", "0", ""], ["PR_LEXDIVINA", 10, "chase", 2000, 5000, "target", "always", "0", ""], ["PR_LEXDIVINA", 10, "idle", 10000, 5000, "target", "casttargeted", "", ""], ["PR_LEXDIVINA", 10, "attack", 5000, 5000, "target", "casttargeted", "", ""], ["PR_LEXDIVINA", 10, "chase", 5000, 5000, "target", "casttargeted", "", ""], ["NPC_STUNATTACK", 5, "attack", 1000, 5000, "target", "always", "0", ""]],
   "1636": [["BS_HAMMERFALL", 5, "chase", 2000, 5000, "target", "always", "0", ""], ["BS_HAMMERFALL", 5, "attack", 2000, 5000, "target", "always", "0", ""]],
+  "1918": [["NPC_GRANDDARKNESS", 5, "attack", 10000, 30000, "self", "myhpltmaxrate", "80", ""], ["NPC_WIDECURSE", 5, "chase", 5000, 5000, "self", "always", "0", ""], ["NPC_WIDECURSE", 5, "attack", 5000, 5000, "self", "always", "0", ""]],
   "1920": [["NPC_WIDESILENCE", 5, "chase", 10000, 20000, "self", "myhpltmaxrate", "80", ""], ["NPC_WIDESILENCE", 5, "attack", 10000, 20000, "self", "myhpltmaxrate", "80", ""]],
   "1917": [["NPC_DRAGONFEAR", 10, "chase", 10000, 600000, "self", "myhpltmaxrate", "5", ""], ["NPC_DRAGONFEAR", 10, "attack", 10000, 600000, "self", "myhpltmaxrate", "5", ""], ["NPC_WIDESTONE", 5, "chase", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["NPC_WIDESTONE", 5, "attack", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["WZ_METEOR", 5, "chase", 10000, 60000, "target", "myhpltmaxrate", "40", ""], ["WZ_METEOR", 5, "attack", 10000, 60000, "target", "myhpltmaxrate", "40", ""], ["NPC_EVILLAND", 10, "chase", 10000, 50000, "target", "myhpltmaxrate", "50", ""], ["NPC_EVILLAND", 10, "attack", 10000, 50000, "target", "myhpltmaxrate", "50", ""], ["NPC_WIDESLEEP", 5, "chase", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["NPC_WIDESLEEP", 5, "attack", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["NPC_HELLJUDGEMENT", 5, "chase", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["NPC_HELLJUDGEMENT", 5, "attack", 10000, 35000, "self", "myhpltmaxrate", "60", ""], ["MG_STONECURSE", 10, "chase", 10000, 20000, "target", "myhpltmaxrate", "80", ""], ["MG_STONECURSE", 10, "attack", 10000, 20000, "target", "myhpltmaxrate", "80", ""], ["MG_FROSTDIVER", 40, "chase", 10000, 20000, "target", "myhpltmaxrate", "80", ""], ["MG_FROSTDIVER", 40, "attack", 10000, 20000, "target", "myhpltmaxrate", "80", ""]],
   "2024": [["NPC_STUNATTACK", 4, "attack", 500, 5000, "target", "always", "0", ""]],
@@ -566,6 +570,8 @@
   "1694": [["NPC_SLEEPATTACK", 5, "chase", 1000, 5000, "target", "always", "0", ""], ["NPC_SLEEPATTACK", 5, "attack", 1000, 5000, "target", "always", "0", ""]],
   "1695": [["MG_STONECURSE", 8, "chase", 2000, 5000, "target", "always", "0", ""], ["MG_STONECURSE", 8, "attack", 2000, 5000, "target", "always", "0", ""]],
   "1696": [["NPC_CURSEATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_CURSEATTACK", 3, "chase", 500, 5000, "target", "always", "0", ""]],
-  "1697": [["MG_FROSTDIVER", 9, "chase", 2000, 5000, "target", "always", "0", ""], ["MG_FROSTDIVER", 9, "attack", 2000, 5000, "target", "always", "0", ""]]
+  "1697": [["MG_FROSTDIVER", 9, "chase", 2000, 5000, "target", "always", "0", ""], ["MG_FROSTDIVER", 9, "attack", 2000, 5000, "target", "always", "0", ""]],
+  "1412": [["NPC_BLINDATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_BLINDATTACK", 3, "chase", 500, 5000, "target", "always", "0", ""]],
+  "1990": [["NPC_DRAGONFEAR", 2, "attack", 500, 10000, "self", "myhpltmaxrate", "50", ""]]
  }
 }

@@ -31,8 +31,9 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // + 게펜 필드 15·게펜 지하 던전 3·오크 던전 2 + 묘르닐 산맥 12·폐광 던전 3 + 글래스트 헤임 17 + 알데바란 시계탑 8
 // + 아인베흐 광산 2·니플헤임 필드 2 + 코모도 필드 9·코모도 동굴 3 + 움발라 필드 4·움발라 던전 2 + 유노 필드 12 + 아인브로크 필드 10
 // + 생체연구소 3 + 타나토스 타워 12 + 마그마 던전 2·휘겔 필드 7·리히타르젠 필드 3
-// + 어비스 호수 3·오딘 신전 3 + 라헬 필드 13·얼음 동굴 3·아루나펠츠 신전 성역 5 + 베인스 필드 7·토르 화산 3)
-assert.strictEqual(pilotIds.length, 243);
+// + 어비스 호수 3·오딘 신전 3 + 라헬 필드 13·얼음 동굴 3·아루나펠츠 신전 성역 5 + 베인스 필드 7·토르 화산 3 + 게페니아 4
+// + 옛 지역 6곳 21: 차원 균열 2·이름없는 섬 4·쿤룬 4·모스코비아 4·마누크 필드 3·끝없는 탑 4)
+assert.strictEqual(pilotIds.length, 264);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -76,7 +77,7 @@ for (const [a, b] of [['모로크', 'moc_fild07'], ['모로크', 'moc_fild12'], 
   ['prt_fild09', 'moc_fild20'], ['moc_fild03', 'pay_fild01']]) {
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 }
-assert(!api.getMap('moc_fild21') && !api.getMap('moc_prydb1'), '이벤트 맵·통로 맵은 만들지 않음');
+assert(!api.getMap('mosk_que') && !api.getMap('moc_prydb1'), '이벤트 맵·통로 맵은 만들지 않음');
 for (const [id, mvp] of [['moc_pryd04', 138], ['in_sphinx5', 139], ['tur_dun04', 164], ['treasure02', 479]]) assert.strictEqual(api.getMap(id).hasMvp, mvp, id);
 assert.strictEqual(api.getMap('moc_fild01').type, '필드');
 assert.strictEqual(api.getMap('anthell01').type, '던전');
@@ -185,7 +186,30 @@ for (const [a, b] of [['라헬', 've_fild02'], ['ve_fild01', 've_fild02'], ['ve_
 }
 for (const [old, id] of [['베인스 필드', 've_fild03'], ['토르 화산', 'thor_v01']]) assert.strictEqual(api.mapKey(old), id, old);
 assert(!api.mapConnections('ve_fild02').some((k) => /aru_gld/.test(k)), '공성 필드 없음');
-assert(linked('이름없는 섬', 've_fild03') && linked('ve_fild03', '이름없는 섬'), '미변환 이웃(이름없는 섬)은 대표 맵으로');
+// ── 옛 지역 6곳(2026-12-31) ──
+for (const [old, id] of [['차원 균열', 'moc_fild21'], ['이름없는 섬', 'nameless_n'], ['쿤룬(곤륜)', 'gon_fild01'], ['모스코비아', 'mosk_fild02'],
+  ['마누크 필드', 'man_fild01'], ['끝없는 탑(엔드레스타워)', '1@tower']]) assert.strictEqual(api.mapKey(old), id, old);
+for (const [a, b] of [['ve_fild07', 'nameless_n'], ['nameless_n', 'abbey01'], ['abbey01', 'abbey02'], ['abbey02', 'abbey03'],
+  ['로컬라이징 투어', 'gon_fild01'], ['로컬라이징 투어', 'gon_dun01'], ['gon_dun01', 'gon_dun02'], ['gon_dun02', 'gon_dun03'],
+  ['로컬라이징 투어', 'mosk_fild02'], ['mosk_fild02', 'mosk_dun01'], ['mosk_dun01', 'mosk_dun02'], ['mosk_dun02', 'mosk_dun03'],
+  ['이세계 캠프(아쉬바쿰)', 'man_fild01'], ['man_fild01', 'man_fild02'], ['man_fild01', 'man_fild03'], ['man_fild01', '말랑도 심해'],
+  ['moc_fild20', 'moc_fild21'], ['moc_fild21', 'moc_fild22'], ['알베르타', '1@tower'], ['1@tower', '2@tower'], ['3@tower', '4@tower']]) {
+  assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
+}
+assert(!linked('ve_fild03', 'nameless_n'), '이름없는 섬 뱃길은 원작대로 베인스 필드 07');
+assert(linked('moc_fild22', '이세계 캠프(아쉬바쿰)') && linked('이세계 캠프(아쉬바쿰)', 'moc_fild20') && !linked('moc_fild20', '이세계 캠프(아쉬바쿰)'),
+  '이세계 캠프는 차원 균열을 지나 들어가고 사막으로 나온다');
+assert.deepStrictEqual(['abbey02', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fild03', 'moc_fild22', '1@tower'].map((k) => api.getMap(k).hasMvp),
+  [282, 283, 396, 290, 538, 339, 399], '보스는 원작 자리에 하나씩');
+{
+  // 일반 출현에 원작 MVP가 섞이지 않는다(옛 지역은 흑사왕·앨리스 자리에 보스가 일반 출현이었다)
+  const mvps = new Set(Object.keys(D('db-mvp-respawn.json')).map(Number));
+  pilotIds.forEach((id) => api.getMap(id).monsters.forEach((m) => assert(!mvps.has(m), `${id}: MVP ${m}이 일반 출현`)));
+  assert(api.getMap('moc_fild21').monsters.includes(401) && api.getMap('moc_fild22').monsters.includes(401), '모로크 수복 작전 처치 대상');
+  // 출현지를 잃는 몬스터가 없게 옮긴 네 종
+  const home = (mid) => Object.values(DB.maps).some((m) => (m.monsters || []).includes(mid));
+  [254, 255, 296, 318].forEach((m) => assert(home(m), `${m} 출현지 없음`));
+}
 // 게페니아(2026-12-12): 게펜 분수 → 1~4층 무작위(원작 스크립트) = 게펜 ↔ 네 층 모두, 층끼리 1↔2·4, 2↔3, 3↔4
 for (const [a, b] of [['게펜', 'gefenia01'], ['게펜', 'gefenia02'], ['게펜', 'gefenia03'], ['게펜', 'gefenia04'],
   ['gefenia01', 'gefenia02'], ['gefenia01', 'gefenia04'], ['gefenia02', 'gefenia03'], ['gefenia03', 'gefenia04']]) {
@@ -229,7 +253,7 @@ for (const [old, id] of [['게펜 필드', 'gef_fild00'], ['오크 마을', 'gef
 const seen = new Set([api.mapKey('프론테라')]), q = [...seen];
 while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { if (!seen.has(n)) { seen.add(n); q.push(n); } }); }
 ['페이욘 숲 북부', '게펜', '묘르닐 산맥', '이즈루드', 'prt_maze03', 'prt_sewb4', 'prt_fild11', 'pay_fild05', 'pay_fild04', 'iz_dun04', 'pay_dun04', '알베르타',
-  'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', '차원 균열', '코모도',
+  'moc_fild16', 'moc_pryd06', 'in_sphinx5', 'anthell02', 'treasure02', 'tur_dun04', 'tur_dun05', 'moc_fild22', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fild03', '4@tower', '이세계 캠프(아쉬바쿰)', '스플렌디드 필드', '말랑도 심해', '엘 디카스테스', '코모도',
   'gef_fild06', 'gef_fild12', 'gef_fild14', 'gef_dun02', 'orcsdun02', '글래스트 헤임 지하수로', '게페니아', 'gefenia03',
   'mjolnir_05', 'mjolnir_11', 'mjo_dun03', '알데바란', '루티에', '유노', 'yuno_fild05', 'yuno_fild10', '휘겔', 'mag_dun02', 'hu_fild03', 'lhz_fild03', 'abyss_03', 'odin_tem03', 'ra_fild10', 'ice_dun03', 'ra_san05', '베인스', 've_fild07', 'thor_v03', 'ein_fild01', 'ein_fild10', '리히타르젠', 'lhz_dun03', 'tha_t12', 'gl_dun02', 'gl_prison1', 'gl_step', 'alde_dun04', 'c_tower4', 'ein_dun02', 'nif_fild01', 'cmd_fild05', 'cmd_fild07', 'beach_dun2', '움발라', 'um_fild01', 'um_dun02']
   .forEach((k) => assert(seen.has(api.mapKey(k)), `프론테라에서 못 감: ${k}`));

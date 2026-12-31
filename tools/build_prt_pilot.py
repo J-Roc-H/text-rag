@@ -14,7 +14,7 @@ import csv
 import json
 import os
 import re
-import subprocess
+import urllib.request
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,12 +56,22 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                "npc/pre-re/mobs/dungeons/ra_san.txt", "npc/pre-re/mobs/fields/veins.txt",
                "npc/pre-re/mobs/dungeons/thor_v.txt",
                # 게페니아 확대 (2026-12-12) — 마지막 옛 압축 묶음. 입구는 게펜 분수(the_sign_quest.txt)
-               "npc/pre-re/mobs/dungeons/gefenia.txt"]
+               "npc/pre-re/mobs/dungeons/gefenia.txt",
+               # 옛 지역 6곳 (2026-12-31) — 이름없는 섬 수도원·쿤룬·모스코비아·마누크. 차원 균열은 morocc.txt의 moc_fild21·22, 끝없는 탑은 TOWER_FILE
+               "npc/pre-re/mobs/dungeons/abbey.txt", "npc/pre-re/mobs/fields/gonryun.txt", "npc/pre-re/mobs/dungeons/gon_dun.txt",
+               "npc/pre-re/mobs/fields/moscovia.txt", "npc/pre-re/mobs/dungeons/mosk_dun.txt", "npc/pre-re/mobs/fields/manuk.txt"]
+
+# 끝없는 탑(2026-12-31): 출현 파일이 없고 인스턴스 스크립트가 층마다 부른다. 원작처럼 25층씩 한 맵(1@tower~4@tower)으로 모으고
+# 층 보스(MVP)는 일반 출현에서 뺀다. 5·6층 맵(100층 이후 연출)은 만들지 않는다
+TOWER_FILE = "npc/instances/EndlessTower.txt"
+TOWER_MVP = {"1038", "1039", "1046", "1059", "1086", "1087", "1112", "1147", "1150", "1157", "1159", "1190", "1272", "1312", "1418", "1492", "1511", "1630", "1658", "1751", "1785", "1832", "1871"}
+TOWER_BOSS = {"1@tower": "1086"}  # 5층 황금도둑벌레 — 옛 지역의 보스를 그대로 둔다
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
-                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d)$")
+                   r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d"
+                   r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower)$")
 
 
 def group_of(map_id):
@@ -84,6 +94,8 @@ def group_of(map_id):
     if map_id.startswith("tur_dun"):
         names = {"tur_dun01": "거북섬 던전", "tur_dun02": "거북이 섬 던전", "tur_dun03": "양거촌", "tur_dun04": "구양궁"}
         return "거북섬", names.get(map_id, f"거북섬 {int(map_id[-2:])}")
+    if map_id in ("moc_fild21", "moc_fild22"):
+        return "차원 균열", f"차원 균열 {int(map_id[-2:]) - 20}"
     if map_id.startswith("moc_fild"):
         return "소그라트 사막 필드", f"소그라트 사막 {map_id[-2:]}"
     if map_id.startswith("anthell"):
@@ -170,6 +182,24 @@ def group_of(map_id):
         return "토르 화산", f"토르 화산 {int(map_id[-2:])}층"
     if map_id.startswith("gefenia"):
         return "게페니아", f"게페니아 {int(map_id[-2:])}층"
+    # 옛 지역 6곳(2026-12-31): 옛 이름을 묶음으로. 수도원 층은 옛 설명 「저주받은 수도원」에서
+    if map_id == "nameless_n":
+        return "이름없는 섬", "이름없는 섬"
+    if map_id.startswith("abbey"):
+        return "이름없는 섬", f"저주받은 수도원 {int(map_id[-2:])}층"
+    if map_id == "gon_fild01":
+        return "쿤룬 필드", "쿤룬 필드"
+    if map_id.startswith("gon_dun"):
+        return "쿤룬 던전", f"쿤룬 던전 {int(map_id[-2:])}층"
+    if map_id == "mosk_fild02":
+        return "모스코비아 필드", "모스코비아 필드"
+    if map_id.startswith("mosk_dun"):
+        return "모스코비아 던전", f"모스코비아 던전 {int(map_id[-2:])}층"
+    if map_id.startswith("man_fild"):
+        return "마누크 필드", f"마누크 필드 {map_id[-2:]}"
+    if map_id.endswith("@tower"):
+        n = int(map_id[0])
+        return "끝없는 탑", f"끝없는 탑 {n * 25 - 24}~{min(n * 25, 99)}층"
     raise ValueError(map_id)
 
 
@@ -201,6 +231,10 @@ BRIDGE_RULES = [
     (r"^einbech$", "아인브로크"),      # 아인베흐(광산 마을, TextRag에 없음) — 광산 입구를 아인브로크에 바로 잇는다
     (r"^niflheim$", "니플헤임"),       # 마을은 TextRag 마을(안전 지역)로 둔다 — 원작 마을 안 출현(큐브·룻더 등)은 필드에도 있다
     (r"^yggdrasil01$", "이그드라실 줄기"),
+    # 쿤룬·모스코비아 마을(TextRag에 없음, 원작은 알베르타에서 배) — 기존 항구 「로컬라이징 투어」로 잇는다
+    (r"^gonryun$", "로컬라이징 투어"),
+    (r"^moscovia$", "로컬라이징 투어"),
+    (r"^mid_camp$", "이세계 캠프(아쉬바쿰)"),
 ]
 # 몬스터 없는 통로 맵(다리 대상도 아님): 양쪽 이웃을 바로 잇는다. 피라미드 지하 연결 통로(1층 <-> 5층)
 # 오크 마을 집 안(in_orcs01, 게펜 필드 10의 오크 던전 입구 건물)도 몬스터 없는 통로라 접는다
@@ -209,19 +243,23 @@ BRIDGE_RULES = [
 # 레켄버 건물(lhz_in01, 몬스터 없음)은 리히타르젠 <-> 생체연구소 1층 통로라 접는다
 # 타나토스 타워 계단(thana_step, 몬스터 없음)은 상층부 방 07~12를 잇는 통로라 접는다
 # 타나토스 타워 연출 맵(tha_scene01, 몬스터 없음)은 휘겔 필드 01 <-> 타워 1층 통로라 접는다
-PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "thana_step", "tha_scene01"}
-# 변환하지 않는 원작 맵: 모로크 파괴 이벤트 맵(출현이 모로크의 현신·상처받은 모로크뿐, TextRag 몬스터로 못 맞춤)
+PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "thana_step", "tha_scene01",
+               "nameless_i", "nameless_in", "mosk_fild01"}  # 이름없는 섬의 낮·건물 안, 모스코비아 고래섬 앞(몬스터 없음)
+# 같은 곳의 다른 판본 맵: 원정대가 들어온 뒤의 차원 균열(moc_fild22b)은 차원 균열 2로 본다
+SAME_MAP = {"moc_fild22b": "moc_fild22"}
+# 변환하지 않는 원작 맵
 # 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
 # 주피로스 입구 동굴(jupe_cave)은 TextRag에 대응 지역이 없어 유노 필드 07의 그 워프를 잇지 않는다(2026-12-11)
 # 생체연구소 큐브(lhz_cube, 퀘스트 퍼즐 방)·타나토스의 사념체 방(thana_boss, 스크립트 소환 MVP 방)은 출현 파일에 없어 잇지 않는다
 # 휘겔 퀘스트 맵(que_hugel, 오딘 신전 북쪽의 퀘스트 이동)도 잇지 않는다
 # 라헬 퀘스트 맵 — 얼음 동굴 4층(ice_dun04, 퀘스트로만 가는 방, 원작 pre-re 출현 없음)·성역 이미르 방(que_san04)
-EXCLUDE = {"moc_fild21", "moc_fild22", "gef_dun03", "jupe_cave", "lhz_cube", "thana_boss", "que_hugel",
+EXCLUDE = {"mosk_que", "mosk_in", "manuk", "gef_dun03", "jupe_cave", "lhz_cube", "thana_boss", "que_hugel",
            "ice_dun04", "que_san04",
            "aru_gld"}  # 아루나펠츠 공성 영지(베인스 필드 02 출구, 2026-12-12) — TextRag에 공성전 없음
 # 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
 # Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
-EXCLUDE_MOBS = {"1918", "1919", "1920", "1921"}
+# 차원 균열(moc_fild21·22)에는 넣는다(2026-12-31): 1918은 종족이 천사인 유일한 형태라 334, 나머지 셋은 원작 이름 그대로 401
+EXCLUDE_MOBS = {("moc_fild20", x) for x in ("1918", "1919", "1920", "1921")}
 # 스크립트가 여럿 중 하나를 무작위로 부르는 MVP(출현 파일의 boss_monster 줄이 없다) — 맵의 mvpPool로 둔다(2026-12-12).
 # 생체연구소 3층: summon_boss_lt가 100~130분마다 rand(1646,1651) 하나를 소환, 죽으면 타이머 재시작(npc/pre-re/mobs/dungeons/lhz_dun.txt)
 MVP_POOLS = {"lhz_dun03": ["1646", "1647", "1648", "1649", "1650", "1651"]}
@@ -231,29 +269,46 @@ MVP_POOLS = {"lhz_dun03": ["1646", "1647", "1648", "1649", "1650", "1651"]}
 # 게페니아는 게펜 분수의 「Geffenia Warp」가 1~4층 중 무작위 한 층으로 보낸다(npc/quests/the_sign_quest.txt) — 4층 모두 입구.
 # 이 파일은 다른 워프(발키리 워프 등 퀘스트 맵)가 많아 게펜에서 나가는 워프만 쓴다(QUEST_WARP_SRC)
 QUEST_WARP_FILES = ["npc/quests/thana_quest.txt", "npc/quests/quests_hugel.txt", "npc/quests/quests_rachel.txt",
-                    "npc/quests/the_sign_quest.txt"]
-QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"}}
+                    "npc/quests/the_sign_quest.txt",
+                    # 옛 지역 6곳(2026-12-31): 이름없는 섬 뱃길, 모스코비아 고래섬, 차원 균열 입구
+                    "npc/quests/quests_nameless.txt", "npc/quests/quests_moscovia.txt",
+                    "npc/quests/quests_morocc.txt", "npc/quests/quests_13_1.txt"]
+QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"},
+                  "npc/quests/quests_nameless.txt": {"ve_fild07", "nameless_i", "nameless_in", "nameless_n"},
+                  "npc/quests/quests_moscovia.txt": {"moscovia", "mosk_fild01", "mosk_dun01", "mosk_dun02"},
+                  "npc/quests/quests_morocc.txt": {"moc_fild20"},
+                  "npc/quests/quests_13_1.txt": {"moc_fild20", "moc_fild22b", "mid_camp"}}
+# 스크립트 변수로 이동해 자료에서 읽히지 않는 원작 길: 차원 균열의 시공의 틈(1 -> 2), 끝없는 탑 입구와 층 이동
+EXTRA_EDGES = [("moc_fild21", "moc_fild22"), ("moc_fild22", "moc_fild21"), ("alberta", "1@tower"), ("1@tower", "alberta")] + \
+              [e for n in (1, 2, 3) for e in ((f"{n}@tower", f"{n + 1}@tower"), (f"{n + 1}@tower", f"{n}@tower"))]
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
 SCRIPT_HEAD = re.compile(r"^([a-z0-9_]+),\d+,\d+,\d+\tscript\t")
 WARP_CMD = re.compile(r'warp\s+"([a-z0-9_]+)"')
 SPAWN = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+,\d+)?\t(boss_)?monster\t([^\t]+)\t(\d+),(\d+)")
 
 
+# 원작 판본을 고정한다 — 다시 돌려도 같은 결과. 받은 파일은 TEXTRAG_RATHENA_CACHE 폴더에 둔다(없으면 매번 받음)
+REV = "1c33058"
+CACHE = os.environ.get("TEXTRAG_RATHENA_CACHE")
+
+
+def fetch(url, name):
+    p = os.path.join(CACHE, name.replace("/", "_")) if CACHE else None
+    if p and os.path.exists(p):
+        return open(p, "rb").read()
+    data = urllib.request.urlopen(url, timeout=60).read()
+    if p:
+        open(p, "wb").write(data)
+    return data
+
+
 def gh_text(path):
-    out = subprocess.run(["gh", "api", f"repos/{REPO}/contents/{path}", "-H", "Accept: application/vnd.github.raw"],
-                         check=True, capture_output=True)
-    return out.stdout.decode("utf-8", "replace").splitlines()
+    return fetch(f"https://raw.githubusercontent.com/{REPO}/{REV}/{path}", path).decode("utf-8", "replace").splitlines()
 
 
 def gh_tree():
-    out = subprocess.run(["gh", "api", f"repos/{REPO}/git/trees/master?recursive=1", "--jq", ".tree[].path"],
-                         check=True, capture_output=True)
-    return out.stdout.decode().splitlines()
-
-
-def gh_head():
-    out = subprocess.run(["gh", "api", f"repos/{REPO}/commits/master", "--jq", ".sha"], check=True, capture_output=True)
-    return out.stdout.decode().strip()
+    tree = json.loads(fetch(f"https://api.github.com/repos/{REPO}/git/trees/{REV}?recursive=1", "_tree.json"))
+    return [x["path"] for x in tree["tree"]]
 
 
 def read_csv(path):
@@ -269,7 +324,7 @@ def num(v):
 
 
 # 같은 원작 몬스터가 게임에 둘 이상일 때 원작 맵에 놓을 쪽
-SPAWN_PREFER = {"1047": "480", "1072": "488", "1074": "437", "1096": "462", "1099": "467", "1158": "482", "1166": "483", "1167": "481", "1194": "418", "1200": "512", "1204": "421", "1205": "420", "1208": "404", "1261": "403", "1264": "77", "1278": "489", "1280": "440", "1297": "419", "1315": "504", "1388": "490", "1493": "487", "1494": "520", "1509": "515", "1616": "485", "1617": "464", "1618": "431", "1622": "422", "1635": "329", "1636": "333", "1637": "332", "1638": "331", "1657": "526", "1658": "326", "1681": "525", "1700": "527", "1701": "528", "1705": "321", "1714": "299", "1773": "425", "1775": "247", "1780": "417"}
+SPAWN_PREFER = {"1410": "411", "1513": "210", "1864": "278", "1869": "276", "1919": "401", "1920": "401", "1921": "401", "1986": "344", "1047": "480", "1072": "488", "1074": "437", "1096": "462", "1099": "467", "1158": "482", "1166": "483", "1167": "481", "1194": "418", "1200": "512", "1204": "421", "1205": "420", "1208": "404", "1261": "403", "1264": "77", "1278": "489", "1280": "440", "1297": "419", "1315": "504", "1388": "490", "1493": "487", "1494": "520", "1509": "515", "1616": "485", "1617": "464", "1618": "431", "1622": "422", "1635": "329", "1636": "333", "1637": "332", "1638": "331", "1657": "526", "1658": "326", "1681": "525", "1700": "527", "1701": "528", "1705": "321", "1714": "299", "1773": "425", "1775": "247", "1780": "417"}
 
 
 def monster_index(vault_db):
@@ -310,8 +365,9 @@ def monster_index(vault_db):
     for gid, p in pairs.items():
         by_ro.setdefault(str(p[0]), []).append(gid)
     for ro, gids in by_ro.items():
-        if len(gids) == 1 or ro in SPAWN_PREFER:
-            ro_to_tr[ro] = SPAWN_PREFER.get(ro, gids[0])
+        if len(gids) == 1:
+            ro_to_tr[ro] = gids[0]
+    ro_to_tr.update(SPAWN_PREFER)
     return ro_to_tr, monsters
 
 
@@ -333,7 +389,7 @@ def main():
             if not m or not PILOT.match(m.group(1)) or m.group(1) in EXCLUDE:
                 continue
             map_id, boss, ro_name, ro_id, count = m.group(1), bool(m.group(2)), m.group(3), m.group(4), int(m.group(5))
-            if ro_id in EXCLUDE_MOBS:
+            if (map_id, ro_id) in EXCLUDE_MOBS:
                 continue
             g, disp = group_of(map_id)
             e = maps.setdefault(map_id, {"group": g, "displayName": disp, "spawns": {}, "mvp": None, "warps": set()})
@@ -345,6 +401,27 @@ def main():
                 unmapped.append(f"{map_id} {ro_name}({ro_id})x{count}")
                 continue
             e["spawns"][tr] = e["spawns"].get(tr, 0) + count
+
+    # 끝없는 탑: F_Tower_Monster의 case n(층)마다 areamonster 줄
+    level = 0
+    body = "\n".join(gh_text(TOWER_FILE)).split("F_Tower_Monster\t{")[1].split("F_Tower_Warp\t{")[0]
+    for line in body.split("\n"):
+        m = re.match(r"\s*case (\d+):", line)
+        if m:
+            level = int(m.group(1))
+        m = re.search(r'areamonster .*?"([^"]+)",(\d+),(\d+)', line)
+        if not m or m.group(2) in TOWER_MVP or m.group(2) in mvp_ro:
+            continue
+        map_id = f"{(level - 1) // 25 + 1}@tower"
+        g, disp = group_of(map_id)
+        e = maps.setdefault(map_id, {"group": g, "displayName": disp, "spawns": {}, "mvp": None, "warps": set()})
+        tr = {**ro_to_tr, "1275": "296", "1519": "253"}.get(m.group(2))  # 앨리스 둘은 같은 몬스터, 1519는 청이(1631)의 이벤트판
+        if tr:
+            e["spawns"][tr] = e["spawns"].get(tr, 0) + int(m.group(3))
+        else:
+            unmapped.append(f"{map_id} {m.group(1)}({m.group(2)})x{m.group(3)}")
+    for map_id, ro_id in TOWER_BOSS.items():
+        maps[map_id]["mvp"] = mvp_ro[ro_id]
 
     for map_id, pool in MVP_POOLS.items():
         if map_id in maps:
@@ -372,17 +449,22 @@ def main():
                 pair = (src, w.group(1))
             if pair and f in QUEST_WARP_SRC and pair[0] not in QUEST_WARP_SRC[f]:
                 continue
+            if pair:
+                pair = tuple(SAME_MAP.get(x, x) for x in pair)
             if pair and pair[0] != pair[1] and not (EXCLUDE & set(pair)) and \
                     (PILOT.match(pair[0]) or PILOT.match(pair[1]) or PASSTHROUGH & set(pair)):
                 edges.add(pair)
+    edges |= set(EXTRA_EDGES)
     # 통로 맵 접기: A -> 통로 -> B 를 A -> B 로
     for p_ in PASSTHROUGH:
         ins = {a for a, b in edges if b == p_ and a != p_}
         outs = {b for a, b in edges if a == p_ and b != p_}
         edges = {e for e in edges if p_ not in e} | {(a, b) for a in ins for b in outs if a != b}
     # 출구가 하나도 없는 맵(원작 자료에 나가는 워프가 없음, 예: moc_fild20)은 들어온 맵으로 되돌아 나간다 — 갇히지 않게
-    for x in [k for k in maps if not any(a == k for a, _ in edges)]:
-        edges |= {(x, a) for a, b in list(edges) if b == x}
+    # moc_fild20은 퀘스트 길(차원 균열·모로크)만 있고 걸어서 나가는 워프가 없으므로 같은 규칙을 쓴다(2026-12-31)
+    for x in [k for k in maps if k == "moc_fild20" or not any(a == k for a, _ in edges)]:
+        # 이세계 캠프 -> moc_fild20은 원작도 나오는 길뿐이다(들어갈 때는 차원 균열을 지난다)
+        edges |= {(x, a) for a, b in list(edges) if b == x and a != "mid_camp"}
     # 반대로 들어오는 워프가 없는 맵(원작은 NPC 대화로 들어감, 예: tur_dun05)은 나가는 곳에서 들어온다 — 못 가는 맵이 없게
     for x in [k for k in maps if not any(b == k for _, b in edges)]:
         edges |= {(b, x) for a, b in list(edges) if a == x}
@@ -448,9 +530,8 @@ def main():
     if bridge_out:
         print("  다리로 한 방향 출구:", " ".join(f"{a_}->{b_}" for a_, b_ in bridge_out))
 
-    head = gh_head()
     out = {
-        "src": f"rathena {head[:7]} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,

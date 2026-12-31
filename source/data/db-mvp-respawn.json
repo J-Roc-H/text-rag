@@ -16,7 +16,6 @@
   "138": {"name": "오시리스", "originalId": 1038, "status": "verified", "delayMs": 3600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/moc_pryd.txt moc_pryd04 Osiris"},
   "194": {"name": "아몬 라", "originalId": 1511, "status": "verified", "delayMs": 3600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/moc_pryd.txt moc_pryd06 Amon Ra"},
   "139": {"name": "파라오", "originalId": 1157, "status": "verified", "delayMs": 3600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/in_sphinx.txt in_sphinx5 Pharaoh"},
-  "278": {"name": "좀비 슬러터", "originalId": 1864, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "173": {"name": "로드 오브 데스", "originalId": 1373, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "178": {"name": "다크 로드", "originalId": 1272, "status": "verified", "delayMs": 3600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/glastheim.txt gl_chyard Dark Lord"},
   "146": {"name": "아울 바론", "originalId": 1295, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
@@ -37,11 +36,14 @@
   "270": {"name": "글룸 언더 나이트", "originalId": 1768, "status": "verified", "delayMs": 18000000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ra_san.txt ra_san05 Gloom Under Night"},
   "271": {"name": "크툴라눅스", "originalId": 1779, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "274": {"name": "이프리트", "originalId": 1832, "status": "verified", "delayMs": 39600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/thor_v.txt thor_v03 Ifrit"},
-  "283": {"name": "베르제브브", "originalId": 1874, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
+  "283": {"name": "베르제브브", "originalId": 1873, "status": "verified", "delayMs": 43200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/abbey.txt abbey03 Beelzebub", "note": "원작은 1873을 잡으면 1874로 다시 나타난다. 게임은 한 마리로 합쳐 드롭이 있는 1874의 자료를 쓴다"},
   "186": {"name": "원령무사", "originalId": 1492, "status": "verified", "delayMs": 5460000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ama_dun.txt ama_dun03 Samurai Specter"},
   "396": {"name": "흑사왕", "originalId": 1418, "status": "verified", "delayMs": 5650000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/gon_dun.txt gon_dun03 Evil Snake Lord"},
   "256": {"name": "백소진", "originalId": 1630, "status": "verified", "delayMs": 7000000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/lou_dun.txt lou_dun03 White Lady"},
   "293": {"name": "프루스", "originalId": 1753, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
   "290": {"name": "고피니치", "originalId": 1885, "status": "verified", "delayMs": 7200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/mosk_dun.txt mosk_dun03 Gopinich"},
-  "307": {"name": "RSX-0806", "originalId": 1623, "status": "verified", "delayMs": 7500000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ein_dun.txt ein_dun02 RSX-0806"}
+  "307": {"name": "RSX-0806", "originalId": 1623, "status": "verified", "delayMs": 7500000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ein_dun.txt ein_dun02 RSX-0806"},
+  "282": {"name": "타락한 대신관 히밤", "originalId": 1871, "status": "verified", "delayMs": 7200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/abbey.txt abbey02 Fallen Bishop Hibram"},
+  "339": {"name": "상처받은 모로크", "originalId": 1917, "status": "verified", "delayMs": 43200000, "varianceMs": 3600000, "ref": "npc/pre-re/mobs/fields/morocc.txt moc_fild22 Wounded Morocc"},
+  "538": {"name": "하드락 맘모스", "originalId": 1990, "status": "verified", "delayMs": 14400000, "varianceMs": 0, "ref": "npc/pre-re/mobs/fields/manuk.txt man_fild03 Hardrock Mammoth"}
 }

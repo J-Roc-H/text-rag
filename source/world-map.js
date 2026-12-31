@@ -73,7 +73,6 @@
     'pay_fild11':[745,835], 'pay_fild02':[840,835], 'pay_fild03':[935,835], '알베르타':[1030,835],
     'pay_fild05':[840,925], 'pay_fild06':[935,925],
     'pay_fild04':[745,565],
-    '로컬라이징 투어':[1180,875],
 
     '이즈루드':[745,475],
     // 소그라트 사막 원작 필드 11장(2026-11-24): 같은 칸 체계, 원작 워프 가장자리 기준.
@@ -100,16 +99,21 @@
     '니플헤임':[1035,1020],
 
     // 새 세계 묶음(로컬라이징 투어 포함): 2026-12-12 베인스 필드 자리(원작 라헬 남쪽)를 비우려 225 아래 빈 칸으로
-    '차원 균열':[1210,970],
+    // 옛 지역 6곳(2026-12-31): 차원 균열은 옛 칸과 그 남쪽, 쿤룬·모스코비아 필드는 항구(로컬라이징 투어) 동쪽,
+    // 항구 묶음은 알베르타 둘레가 꽉 차 던전 입구들이 밀려나므로 지도 맨 아래 두 줄로 모았다(화면을 아래로 넓힘).
+    // 마누크 필드는 원작 워프대로 01의 동쪽이 02·서쪽이 03
+    'moc_fild21':[1210,970], 'moc_fild22':[1210,1060],
+    '아마쯔':[1000,1150], '로컬라이징 투어':[1100,1150], 'gon_fild01':[1200,1150], 'mosk_fild02':[1300,1150],
+    '용지성':[1000,1235], '포트말라야':[1100,1235], 'gon_dun01':[1200,1235], 'mosk_dun01':[1300,1235],
     '이세계 캠프(아쉬바쿰)':[1340,970],
     '스플렌디드 필드':[1450,890],
-    '마누크 필드':[1450,1040]
+    'man_fild01':[1450,1040], 'man_fild02':[1545,1040], 'man_fild03':[1355,1040]
   };
 
   const WM_REGION_LABELS = [
     {x:700,y:-575,text:'룬 미드가츠 · 슈발츠발드'},
     {x:1450,y:140,text:'아루나펠츠'},
-    {x:1325,y:835,text:'이세계'}
+    {x:1450,y:1120,text:'이세계'}
   ];
   // 던전 입구는 본 지도 안에서 도시·필드 곁에 보인다. 실제 층별 맵은 선택
   // 패널에서만 펼친다. 모든 층을 전역 캔버스에 뿌려 지도를 망가뜨리지 않는다.
@@ -527,7 +531,7 @@
       </g>`;
     }).join('');
 
-    return `<svg class="wm-svg" viewBox="-160 -610 1760 1710" role="img" aria-label="룬 미드가츠 세계지도">
+    return `<svg class="wm-svg" viewBox="-160 -610 1760 1900" role="img" aria-label="룬 미드가츠 세계지도">
       ${labels}<g class="wm-edges">${edges.join('')}</g><g class="wm-flights">${flights.join('')}</g><g class="wm-nodes">${nodes}</g>
     </svg>`;
   }
@@ -583,10 +587,10 @@
     const x=Number(node.getAttribute('data-x'));
     const y=Number(node.getAttribute('data-y'));
     if(!Number.isFinite(x) || !Number.isFinite(y)) return;
-    // ViewBox is 1760×1710 from x=-160/y=-610 (svg viewBox above). Convert that stable map coordinate
+    // ViewBox is 1760×1900 from x=-160/y=-610 (svg viewBox above). Convert that stable map coordinate
     // to the scrollable SVG width so the same focus works on desktop and mobile.
     canvas.scrollLeft=Math.max(0,((x+160)/1760)*canvas.scrollWidth-canvas.clientWidth/2);
-    canvas.scrollTop=Math.max(0,((y+610)/1710)*canvas.scrollHeight-canvas.clientHeight/2);
+    canvas.scrollTop=Math.max(0,((y+610)/1900)*canvas.scrollHeight-canvas.clientHeight/2);
   }
 
   window.worldMapSelect=function(name){

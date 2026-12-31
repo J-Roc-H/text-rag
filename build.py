@@ -433,6 +433,8 @@ def audit_monster_drops(monsters, items):
 
 # 이름과 다른 카드를 드롭하는 것이 원작 그대로인 몬스터 (rAthena 드롭표 근거, 2026-12-11)
 CARD_NAME_EXCEPTIONS = {
+    "타락한 대신관 히밤": "히밤 카드",  # 원작 1871 Fallen_Bishop_Card
+    "모로크의 현신(천사형)": "현신(천사형) 카드",  # 원작에 없는 카드(기존 유지)
     "피에르": "앙드레 카드",      # 원작 1160 Pierre -> Andre_Card
     "데니로": "앙드레 카드",      # 원작 1105 Deniro -> Andre_Card
     "드롭프스": "드롭스 카드",  # 원작 1113 Drops_Card
@@ -507,7 +509,8 @@ def audit_monster_cards(pilot, monsters, items):
 
     card_keys = {}
     for k in items:
-        if k.endswith("카드"):
+        # 「원작에 없는 카드」(효과 없음)는 원작대로 드롭하지 않는 것이 맞다(2026-12-31)
+        if k.endswith("카드") and not str((items[k] or {}).get("desc", "")).startswith("원작에 없는 카드"):
             card_keys.setdefault(key(k), k)
             card_keys.setdefault(frozenset([flat(k)]), k)
     ids = {str(i) for m in pilot.get("maps", {}).values() for i, _ in m.get("spawns", [])}

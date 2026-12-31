@@ -138,7 +138,7 @@ const points=Array.from(fullHtml.matchAll(/data-name="([^"]+)"[^>]*? transform="
 assert(points.length>100, `node positions parsed (${points.length})`);
 for(const [name,x,y] of points){
   const map=live.getMap(name);
-  if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=-595 && y<=1080, `${name}: dungeon entrance stays inside overview bounds (world-map.js WM_BOUNDS)`);
+  if(map && map.type==='던전') assert(x>=100 && x<=1600 && y>=-595 && y<=1240, `${name}: dungeon entrance stays inside overview bounds (world-map.js WM_BOUNDS)`);
 }
 for(let i=0;i<points.length;i++) for(let j=i+1;j<points.length;j++) {
   const [a,ax,ay]=points[i], [b,bx,by]=points[j];

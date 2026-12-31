@@ -1359,7 +1359,10 @@ const PILOT_LEGACY_MAP = Object.freeze({
   // 베인스 필드: 옛 지역의 토르 화산 입구가 있는 맵(ve_fild03)
   "베인스 필드":"ve_fild03",
   // 게페니아(2026-12-12): 마지막 옛 압축 묶음 → 1층(원작 게펜 분수는 1~4층 중 무작위, 입장 잠금은 묶음 이름으로)
-  "게페니아":"gefenia01"
+  "게페니아":"gefenia01",
+  // 옛 지역 6곳(2026-12-31): 섬·필드·첫 층으로. 끝없는 탑은 원작 인스턴스를 25층씩 네 맵으로
+  "차원 균열":"moc_fild21", "이름없는 섬":"nameless_n", "쿤룬(곤륜)":"gon_fild01", "모스코비아":"mosk_fild02",
+  "마누크 필드":"man_fild01", "끝없는 탑(엔드레스타워)":"1@tower"
 });
 
 function rebuildMapIndex(){
@@ -9842,12 +9845,12 @@ function showWorldMapModal() {
 <span style="color:#81ecec;">🏰 프론테라</span> ── <span style="color:#55efc4;">🌿 프론테라 남쪽 평원</span>
 ┣━ <span style="color:#55efc4;">🌲 페이욘 숲</span> ── <span style="color:#81ecec;">🏹 페이욘</span> ── <span style="color:#ff7675;">⚰️ 페이욘 동굴</span>
 ┃    └── <span style="color:#81ecec;">⚓ 알베르타</span> ── <span style="color:#ff7675;">🐢 거북섬</span> / <span style="color:#ff7675;">🗼 끝없는 탑</span>
-┃         └── <span style="color:#81ecec;">🚢 로컬라이징 투어</span> ── <span style="color:#ff7675;">🌸 아마쯔 / ☁ 쿤룬 / 🐉 용지성 / 🦇 포트말라야</span>
+┃         └── <span style="color:#81ecec;">🚢 로컬라이징 투어</span> ── <span style="color:#ff7675;">🌸 아마쯔 / ☁ 쿤룬 / 🐉 용지성 / 🦇 포트말라야 / 🌲 모스코비아</span>
 ┗━ <span style="color:#55efc4;">🐪 모로크 사막</span> ── <span style="color:#81ecec;">🏜 모로크</span> ── <span style="color:#ff7675;">🔺 피라미드 / 🛕 스핑크스 / 🐜 개미지옥</span>
      ┣━ <span style="color:#55efc4;">🌴 코모도 필드</span> ── <span style="color:#81ecec;">🌙 코모도</span> ── <span style="color:#55efc4;">🌿 움발라 필드</span> ── <span style="color:#81ecec;">🗿 움발라</span> ── <span style="color:#ff7675;">🌳 이그드라실 줄기</span> ── <span style="color:#81ecec;">👻 니플헤임</span>
      ┗━ <span style="color:#ff7675;">🌌 차원 균열</span> <span style="color:#e74c3c;">(마왕 모로크)</span>
           ┗━ <span style="color:#81ecec;">⛺ 이세계 캠프(아쉬바쿰)</span>
-               ┣━ <span style="color:#55efc4;">🧚‍♀️ 스플렌디드 필드</span> ── <span style="color:#ff7675;">🌲 모스코비아</span>
+               ┣━ <span style="color:#55efc4;">🧚‍♀️ 스플렌디드 필드</span>
                ┣━ <span style="color:#55efc4;">🪨 마누크 필드</span> ── <span style="color:#ff7675;">🐟 말랑도 심해</span>
                ┗━ <span style="color:#ff7675;">🪲 엘 디카스테스</span>
 </div>`;
