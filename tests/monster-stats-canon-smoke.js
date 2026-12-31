@@ -19,7 +19,7 @@ for (const [id, row] of Object.entries(ref.stats)) {
   });
 }
 assert.deepStrictEqual(diff, [], '원작과 다른 능력치');
-assert(Object.keys(ref.stats).length >= 511);
+assert(Object.keys(ref.stats).length >= 460);
 
 // 기준표가 없는 것은 원작 형태를 가릴 수 없는 모로크 현신 셋뿐(천사형=1918, 모로크 인카네이션=1920)
 assert.deepStrictEqual(Object.keys(pairs).filter(id => !ref.stats[id]).sort(), ['335', '336', '337']);

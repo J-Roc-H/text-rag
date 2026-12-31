@@ -84,7 +84,7 @@ convertedIds.forEach(mapId=>{
   assert.strictEqual(map.spawnSource, 'rathena-pre-re', `${mapId}: original pilot map`);
   assert(map.monsters.length && map.monsters.every(id=>monsters[String(id)]), `${mapId}: spawns bound to TextRag monsters`);
 });
-assert([296, 313].every(id=>!runtime.getMap('gl_knt01').monsters.includes(id) && !runtime.getMap('gl_knt02').monsters.includes(id)), 'Alice collision remains blocked');
+assert(['gl_knt01', 'gl_knt02'].every(id=>runtime.getMap(id).monsters.includes(296)) && !monsters['313'], '앨리스 둘을 296으로 합쳐 기사단에 원작대로 나온다(2026-12-31)');
 
 for (const to of ['알데바란', 'c_tower2', 'alde_dun01']) assert(runtime.mapConnections('c_tower1').includes(runtime.mapKey(to)), `c_tower1 -> ${to} (original warp)`);
 assert(runtime.mapConnections('c_tower3').includes('c_tower4'), 'c_tower3 -> c_tower4 (original key NPC)');
@@ -105,7 +105,7 @@ const legacyRefs = Object.entries(runtime.DB.maps).flatMap(([mapKey, map]) =>
 );
 assert.deepStrictEqual(legacyRefs, [], 'legacy Bathory/Arclouze records are never active map spawns');
 assert(!monsters['141'], '바토리 duplicate remains canonically removed');
-assert(monsters['151'], 'unbound Arclouze record remains available for compatibility inspection');
+assert(!monsters['151'], '아크로우즈는 418 아크라우스로 합쳤다(2026-12-31)');
 
 // 마지막 옛 묶음(게페니아) 저장: 이제 묶음 보류 없이 1층으로 바로 옮긴다(옛 해금도 묶음 잠금의 해금 키 gefenia01로)
 const gefSave = {

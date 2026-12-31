@@ -184,7 +184,7 @@ function withMap(ctx, links, locked, needKey) {
   assert.strictEqual(ctx.companionJosa('게펜 평원', '으로', '로'), '으로');
   assert.strictEqual(ctx.companionJosa('프론테라 들', '으로', '로'), '로');   // ㄹ 받침
   assert.strictEqual(ctx.companionJosa('소그라트 사막', '으로', '로'), '으로');
-  assert.strictEqual(ctx.companionJosa('세비지 베베', '과', '와'), '와');
+  assert.strictEqual(ctx.companionJosa('새비지 베베', '과', '와'), '와');
 }
 
 // talk_band_by_hunger: 일상 대사는 배고픔 구간에서 뽑힘

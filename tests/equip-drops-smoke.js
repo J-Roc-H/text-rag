@@ -11,7 +11,7 @@ for (const [id, d] of Object.entries(ref.drops)) for (const [k, [, rate]] of Obj
   assert(ref.pairs[id] && items[k], id + k); assert(!items[k]._stub && !items[k]._krPending, k);
   assert.strictEqual(mons[id].drops[k], k.endsWith('카드') ? 0.04 : rate, `${mons[id].name} ${k}`); n++; all.add(k);
 }
-assert(n >= 110 && all.size >= 70, `${n} ${all.size}`);
+assert(n >= 104 && all.size >= 70, `${n} ${all.size}`);
 // 기준 자료 밖의 몬스터가 새 장비를 다른 확률로 떨어뜨리지 않는다(이미 다른 몬스터가 떨어뜨리던 장비는 제외)
 for (const k of ['천사의재래', '생존의망토', '골든 메이스', '아이스픽', '유리구두']) for (const [id, m] of Object.entries(mons)) if (k in m.drops) assert(ref.drops[id] && ref.drops[id][k], m.name + k);
 

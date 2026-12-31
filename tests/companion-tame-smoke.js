@@ -103,6 +103,6 @@ function env(inventory, battles, roll) {
     assert(kills[d.name] < 10000, `${d.name}: ${kills[d.name]}`);
   }
   assert.strictEqual(kills['포링'], 333); assert.strictEqual(kills['데비루치'], 3333);
-  assert.strictEqual(kills['젤로투스'], 5556); assert.strictEqual(kills['서큐버스'], 5556); assert.strictEqual(kills['바포메트 주니어'], 8333);
+  assert.strictEqual(kills['지르타스'], 5556); assert.strictEqual(kills['서큐버스'], 5556); assert.strictEqual(kills['바포메트 주니어'], 8333);
 }
 console.log('companion-tame-smoke OK');

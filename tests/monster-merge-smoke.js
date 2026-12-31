@@ -1,0 +1,41 @@
+'use strict';
+// 같은 원작 몬스터 50쌍 통합 (2026-12-31): 짝은 하나뿐이고, 옛 저장의 처치·조우·보스 기록이 합산되어 남는다
+const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const { extractFunction, html, items } = require('./_item-effect-harness');
+const data = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', f), 'utf8').replace(/^\uFEFF/, ''));
+const monsters = data('data/db-monsters.json'), ref = data('reference/rathena-pre-re/monster-drops.json'), pilot = data('data/db-prt-pilot.json').maps, maps = data('data/db-maps.json');
+const ctx = {}; vm.createContext(ctx);
+vm.runInContext(html.slice(html.indexOf('const MONSTER_NAME_ALIASES'), html.indexOf('function migrateMonsterLedger')) + extractFunction(html, 'function migrateMonsterLedger(ledger){')
+  + extractFunction(html, 'function migrateBossRecords(d){') + 'this.N=MONSTER_NAME_ALIASES;this.I=MONSTER_ID_ALIASES;', ctx);
+const plain = o => JSON.parse(JSON.stringify(o));
+
+// 1. 원작 하나에 게임 몬스터 하나. 예외는 형태가 다른 모로크의 현신(1920)뿐. 이름도 하나씩이다
+const by = {};
+for (const [g, p] of Object.entries(ref.pairs)) { assert(monsters[g], g); assert.strictEqual(monsters[g].name, p[2]); (by[p[0]] = by[p[0]] || []).push(g); }
+assert.deepStrictEqual(Object.keys(by).filter(o => by[o].length > 1), ['1920']);
+const names = Object.values(monsters).map(m => m.name); assert.strictEqual(new Set(names).size, names.length);
+
+// 2. 옮길 곳이 실제로 있고, 옛 이름·번호는 남지 않는다. 한 번에 끝난다(연쇄 없음)
+assert.strictEqual(Object.keys(ctx.I).length, 50);
+for (const [o, to] of Object.entries(ctx.I)) assert(!monsters[o] && monsters[to], `${o}->${to}`);
+for (const [o, to] of Object.entries(ctx.N)) assert(!names.includes(o) && names.includes(to) && !ctx.N[to], `${o}->${to}`);
+for (const [k, m] of [...Object.entries(maps), ...Object.entries(pilot)]) for (const id of [...(m.monsters || []), ...(m.spawns || []).map(s => s[0]), ...(m.hasMvp ? [m.hasMvp] : [])]) assert(monsters[id], `${k}: ${id}`);
+
+// 3. 처치 기록은 더해지고 두 번 불러도 같다
+const k = { '잎사귀 캣': 3, '리프캣': 4, '세비지': 2, '새비지': 5, '페러스': 1, '포링': 9 };
+ctx.migrateMonsterLedger(k); ctx.migrateMonsterLedger(k);
+assert.deepStrictEqual(k, { '리프캣': 7, '새비지': 7, '레드 페러스': 1, '포링': 9 });
+
+// 4. 보스 기록: 횟수 합산, 처음은 이른 쪽, 마지막·재출현은 늦은 쪽
+const d = { 'boss:158': { type: 'boss', id: '158', maps: ['가'], sightings: 2, charges: 1, defeats: 1, firstSeenAt: 10, lastSeenAt: 90, lastDefeatAt: null, respawnAt: 50, priorityPending: false },
+  'boss:463': { type: 'boss', id: '463', maps: ['가', '나'], sightings: 1, charges: 0, defeats: 2, firstSeenAt: 20, lastSeenAt: 30, lastDefeatAt: 30, respawnAt: 80, priorityPending: true },
+  'boss:453': { type: 'boss', id: '453', maps: [], sightings: 1, charges: 0, defeats: 0, firstSeenAt: 5, lastSeenAt: 5, lastDefeatAt: null, respawnAt: 0, priorityPending: false } };
+ctx.migrateBossRecords(d); const once = plain(d); ctx.migrateBossRecords(d); assert.deepStrictEqual(plain(d), once);
+assert.deepStrictEqual(once['boss:463'], { type: 'boss', id: '463', maps: ['가', '나'], sightings: 3, charges: 1, defeats: 3, firstSeenAt: 10, lastSeenAt: 90, lastDefeatAt: 30, respawnAt: 80, priorityPending: true });
+assert.strictEqual(once['boss:173'].id, '173'); assert.deepStrictEqual(Object.keys(once).sort(), ['boss:173', 'boss:463']);
+
+// 5. 원작 기사단의 앨리스가 돌아왔고, 카드 이름은 몬스터 이름과 띄어쓰기까지 같다
+assert(Object.entries(pilot).some(([id, m]) => /^gl_/.test(id) && m.spawns.some(s => String(s[0]) === '296')), '글래스트 헤임 앨리스');
+assert(items['타니 아가씨 카드'] && items['타니 아가씨 인형'] && !items['타니아 가씨 카드'] && !items['타니아가씨인형']);
+assert('타니 아가씨 카드' in Object.values(monsters).find(m => m.name === '타니 아가씨').drops);
+console.log('monster-merge-smoke OK');

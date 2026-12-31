@@ -3592,6 +3592,9 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "거친 바람": "러프 윈드",
   "위대한 자연": "그레이트 네이쳐",
   "베리언트슈즈": "배리언트슈즈",
+  "타니아 가씨 카드": "타니 아가씨 카드",
+  "타니아가씨인형": "타니 아가씨 인형",
+  "마네이터 루트": "메네이터의 뿌리",
   // 같은 원작 카드의 다른 표기 → 정식 카드 하나로 합친다 (2026-12-31)
   "와일드로즈 카드": "와일드 로즈 카드",
   "스카이 페티트 카드": "비행 쁘띠 카드",
@@ -3851,7 +3854,41 @@ function migrateItemLedger(ledger, mergeCount=true){
 }
 
 // 잠정 이름이던 몬스터를 정식 이름으로 바꿀 때 처치·조우 기록(이름 키)을 옮긴다. 합산·멱등.
-const MONSTER_NAME_ALIASES = Object.freeze({ "로타르 자이로": "로터자이로", "씰": "퍼씰", "펜다크": "휀다르크" });
+const MONSTER_NAME_ALIASES = Object.freeze({ "로타르 자이로": "로터자이로", "씰": "퍼씰", "펜다크": "휀다르크",
+  // 같은 원작 몬스터가 두 번호로 나뉘어 있던 50쌍을 하나로, 이름은 게임 안의 카드 이름에 맞춤 (2026-12-31)
+  "세비지 베베": "새비지 베베", "세비지": "새비지", "아르지오프": "아르기오페", "페코페코 알": "페코페코알",
+  "스터랙틱 고렘": "스터락타이트 고렘", "펜": "휀", "반어인": "머맨", "앙겔링": "엔젤링",
+  "아크 엔젤링": "아크앙겔링", "쉘피쉬": "조개", "핏맨": "피트맨", "아크로우즈": "아크라우스",
+  "가름": "하티", "어절터": "어썰터", "룻더": "루드", "로드 오브 데스": "죽은자의주인",
+  "드라이어드": "드리어드", "와일드로즈": "와일드 로즈", "엑스큐서너": "엑서큐서너", "오거투스": "오우거투스",
+  "인면도화": "묘괴", "카호": "카하오", "호드렘림": "호드렘린", "스노우어": "설인",
+  "잎사귀 캣": "리프캣", "무스시펠라": "머스키퓰라", "플레임스컬": "플레임 스컬", "페러스": "레드 페러스",
+  "언그라이언트": "운골리안트", "데임 오브 센티넬": "감시하는 자", "타나토스의절망": "타나토스의 절망", "타나토스의 사념체": "타나토스의기억",
+  "보스이그니젬": "이그니젬 세니아(일반)", "어쌔신크로스": "어쌔신크로스 에레메스(일반)", "셰실디먼": "스나이퍼 세실(일반)", "하이프리스트(일반)": "하이프리스트 마가레타(일반)",
+  "하워드알트아이젠": "화이트스미스 하워드(일반)", "타타초": "따따초", "스팀 고블린": "고블린스팀라이더", "방황하는 자": "배회하는자",
+  "인챈트 피치 트리": "생도목", "테디베어": "곰인형", "폐수 난로": "고철난로", "쌍둥이-S58": "제미니-S58",
+  "에이션트 미라": "에인션트미이라", "젤로투스": "지르타스", "비틀 킹": "투구벌레", "라우렐 바인더": "라우렐뷘더",
+  "미스트리스 오브 셸터": "안식을주는자"
+});
+// 없앤 번호 → 남긴 번호. 보스 기록이 번호 키(boss:<id>)라 함께 옮긴다
+const MONSTER_ID_ALIASES = Object.freeze({
+  34: 481, 35: 483, 47: 467, 70: 480, 72: 489, 73: 482, 78: 77, 92: 462, 93: 490, 116: 437, 134: 485, 151: 418,
+  158: 463, 161: 504, 166: 515, 453: 173, 193: 487, 205: 403, 208: 420, 209: 421, 211: 210, 226: 488, 236: 425, 398: 247,
+  255: 427, 262: 417, 426: 276, 313: 296, 300: 299, 306: 431, 316: 527, 423: 321, 451: 323, 476: 326, 407: 329, 446: 331,
+  466: 332, 445: 333, 424: 344, 351: 440, 356: 404, 368: 411, 373: 422, 374: 464, 375: 525, 394: 419, 412: 512, 444: 520,
+  450: 526, 469: 528
+});
+function migrateBossRecords(d){
+  Object.entries(MONSTER_ID_ALIASES).forEach(([old,to])=>{
+    const o=d['boss:'+old]; if(!o) return;
+    const n=d['boss:'+to], pick=(k,f)=>{ const v=[o[k],n&&n[k]].filter(Boolean); return v.length?f(...v):null; };
+    d['boss:'+to]=Object.assign({},o,n,{ id:String(to), maps:[...new Set([...((n&&n.maps)||[]),...(o.maps||[])])],
+      firstSeenAt:pick('firstSeenAt',Math.min), lastSeenAt:pick('lastSeenAt',Math.max), lastDefeatAt:pick('lastDefeatAt',Math.max),
+      respawnAt:pick('respawnAt',Math.max)||0, priorityPending:!!(o.priorityPending||(n&&n.priorityPending)) });
+    ['sightings','charges','defeats'].forEach(k=>{ d['boss:'+to][k]=(Number(o[k])||0)+(Number(n&&n[k])||0); });
+    delete d['boss:'+old];
+  });
+}
 function migrateMonsterLedger(ledger){
   if(!ledger || typeof ledger !== 'object') return;
   Object.keys(MONSTER_NAME_ALIASES).forEach(old=>{
@@ -3986,6 +4023,7 @@ function normalizeSave(p){
   // [보스 기척] 보스 옵션 값 이관(normal→기척기록, 보스만사냥→보스우선탐사) + 발견 기록 보강
   if(p.options && 'bossMode' in p.options) p.options.bossMode = normalizeBossMode(p.options.bossMode);
   if(!p.discoveries || typeof p.discoveries !== 'object' || Array.isArray(p.discoveries)) p.discoveries = {};
+  migrateBossRecords(p.discoveries);
   // [동반자] 펫·호문쿨루스 상태 보강 (source/companion.js, P3-10)
   if(typeof companionNormalize==='function') companionNormalize(p);
 
@@ -14280,12 +14318,12 @@ const TUTORIAL_QUESTS = {
     type: "gather_multi",
     targets: [
       { item: "강철",       count: 5 },
-      { item: "마네이터 루트", count: 5 },
+      { item: "메네이터의 뿌리", count: 5 },
       { item: "얼음 심장", count: 2 }
     ],
     reward: { exp: 300000, items: { "에르늄": 3 } },
     dialog: [
-      { speaker:"아바사르", text:"베인스 연구소에 납품할 재료가 부족합니다. 강철 5개, 마네이터 루트 5개, 얼음 심장 2개를 구해다 주시면 크게 보답하겠습니다!" },
+      { speaker:"아바사르", text:"베인스 연구소에 납품할 재료가 부족합니다. 강철 5개, 메네이터의 뿌리 5개, 얼음 심장 2개를 구해다 주시면 크게 보답하겠습니다!" },
       { speaker:"player", choices:[
         { label:"재료를 구해 오겠습니다!", next:"accept" },
         { label:"나중에요.", next:"later" }
@@ -17986,7 +18024,7 @@ async function runValidationGate(){
     let ledgerErrors=validateMapRestorationLedger();
     add('①','지도·스폰·연결 정본 원장 게이트', ledgerErrors.length===0, ledgerErrors);
 
-    const legacyMonsterRefs={141:486,151:418};
+    const legacyMonsterRefs=Object.assign({141:486},MONSTER_ID_ALIASES);
     let badLegacyMonsterRef=[];
     Object.entries(DB.maps).forEach(([mapName, md])=>{
       (md.monsters||[]).forEach(id=>{
@@ -18174,15 +18212,15 @@ async function runValidationGate(){
       p.maxHp=p.maxHp||100; p.hp=Math.max(1,p.maxHp-1);
       G.autoHunt=false; G.combatRecord=null; G.combatWorld=null; G.combatTick=0; G.cooldowns={}; G.itemCooldowns={};
       let eggBase=DB.monsters['480'];
-      if(!eggBase) throw new Error('페코페코 알(480) 데이터 없음');
+      if(!eggBase) throw new Error('페코페코알(480) 데이터 없음');
       let egg=createCombatMonster('480',eggBase,{currentHp:100000000,maxHp:100000000,atk:999999,statusEffects:{},distance:9});
       G.battles=[egg];
       processTurn();
       let entity=G.combatWorld&&G.combatWorld.entities[egg.entityId];
       if(!entity || entity.sourceId!=='480') detail.push('combatWorld monster entity/sourceId 누락');
       if(!entity || entity.profile.wiringState!=='enabled') detail.push('검증 profile 연결 실패');
-      if(G.combatRecord&&G.combatRecord.rawEvents.some(e=>e.type==='damage_taken'&&e.monster===egg.name)) detail.push('무반격 페코페코 알이 플레이어에게 피해를 줌');
-      if(egg.distance!==9) detail.push('고정형 페코페코 알이 이동함');
+      if(G.combatRecord&&G.combatRecord.rawEvents.some(e=>e.type==='damage_taken'&&e.monster===egg.name)) detail.push('무반격 페코페코알이 플레이어에게 피해를 줌');
+      if(egg.distance!==9) detail.push('고정형 페코페코알이 이동함');
       if(!G.combatRecord||!G.combatRecord.rawEvents.some(e=>e.type==='monster_action_skipped'&&e.reason==='cannot_counterattack')) detail.push('무반격 decision event 누락');
     }catch(e){detail.push(String(e));}
     finally{Object.keys(G).forEach(k=>delete G[k]);Object.assign(G,JSON.parse(JSON.stringify(snapshot)));}

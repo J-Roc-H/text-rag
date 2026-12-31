@@ -22,7 +22,7 @@ assert.strictEqual(ctx.migrateItemKey('나이프 [3] <드롭프스>'), '나이�
 for (const [o, c] of Object.entries(ctx.A)) if (o.endsWith(' 카드')) assert(c.endsWith(' 카드') && items[c], o);
 // 카드가 아닌 옛 이름과 같은 글자가 박혀 있어도 건드리지 않는다
 assert.strictEqual(ctx.migrateItemKey('나이프 [3] <안경>'), '나이프 [3] <안경>');
-assert.deepStrictEqual(['쉘피쉬', '가름', '스팀 고블린'].map(n => Object.keys(monsters.find(m => m.name === n).drops).find(k => k.endsWith(' 카드'))), ['조개 카드', '하티 카드', '고블린스팀라이더 카드']);
+assert.deepStrictEqual(['조개', '하티', '고블린스팀라이더'].map(n => Object.keys(monsters.find(m => m.name === n).drops).find(k => k.endsWith(' 카드'))), ['조개 카드', '하티 카드', '고블린스팀라이더 카드']);
 
 // 2. 이관한 장비에서 원작 효과가 실제로 난다
 {

@@ -563,6 +563,7 @@
       html[data-theme="dark"] .wm-node.town .wm-core{fill:#183027} html[data-theme="dark"] .wm-node.field .wm-core{fill:#172c39} html[data-theme="dark"] .wm-node.dungeon .wm-core{fill:#352020}
       .wm-node.current .wm-ring{stroke:#d39a35}.wm-node.selected .wm-ring{stroke:#3979a8;stroke-dasharray:3 2}.wm-node.current.selected .wm-ring{stroke:#d39a35;stroke-dasharray:none}
       .wm-emoji{font-size:16px;pointer-events:none}.wm-label{font-size:11px;fill:var(--text);font-weight:600;pointer-events:none}.wm-node.compact .wm-label{font-size:10px;font-weight:500}.wm-mvp{font-size:11px;fill:#a34f4f;pointer-events:none}
+      #wm-detail{position:sticky;top:8px}
       .wm-side{border:1px solid var(--border);border-radius:8px;background:var(--bg-dark);padding:12px;align-self:stretch}.wm-side h4{font-size:11px;color:var(--text-dim);margin:0 0 10px}.wm-detail-head{display:flex;align-items:center;gap:9px}.wm-detail-head b{font-size:14px}.wm-detail-icon{font-size:26px}.wm-sub{font-size:10px;color:var(--text-dim);margin-top:2px}.wm-badges{margin:9px 0 4px}.wm-badge{display:inline-block;font-size:9px;padding:2px 5px;border:1px solid var(--border);border-radius:10px;margin-right:4px}.wm-badge.safe{color:#3b745d}.wm-badge.danger{color:#9a4c4c}.wm-desc{font-size:11px;line-height:1.55;color:var(--text);min-height:34px}.wm-dungeon-list{margin:10px 0;padding:8px;background:var(--bg-panel);border-radius:5px}.wm-list-title{font-size:10px;font-weight:700;color:var(--text-dim);margin-bottom:5px}.wm-dungeon-list ul{margin:0;padding:0;list-style:none;max-height:190px;overflow:auto}.wm-dungeon-list li{padding:5px 0;border-top:1px solid var(--border);font-size:10px;line-height:1.4}.wm-dungeon-list li:first-child{border-top:0}.wm-dungeon-list li b{display:block;color:var(--text)}.wm-dungeon-list li span{display:block;color:var(--text-dim);font-size:9px}.wm-route-label{font-size:10px;color:var(--text-dim);margin-top:14px}.wm-route{font-size:11px;line-height:1.5;margin:4px 0 12px;padding:7px;background:var(--bg-panel);border-radius:5px;word-break:keep-all}.wm-action{width:100%;padding:7px;border-radius:5px;border:1px solid var(--border);background:var(--bg-panel);color:var(--text);font-size:11px}.wm-action.primary{background:var(--blue-light);border-color:var(--blue-light);color:#fff;cursor:pointer}.wm-action:disabled{opacity:.6}
       .wm-note{grid-column:1/-1;color:var(--text-dim);font-size:10px;margin-top:-5px}
       .wm-quick{display:none}
@@ -585,7 +586,8 @@
     const current=(typeof G!=='undefined' && G.currentMap) ? G.currentMap : '프론테라';
     const name=target==='current' ? current : WM_STATE.selected;
     if(!name || typeof document==='undefined' || typeof document.querySelector!=='function') return;
-    const node=document.querySelector(`.wm-node[data-name="${String(name).replace(/"/g,'\\"')}"]`);
+    const node=document.querySelector(`.wm-node[data-name="${String(name).replace(/"/g,'\\"')}"]`)
+      || document.querySelector(target==='current' ? '.wm-node.current' : '.wm-node.selected'); // 던전 안쪽 층은 지도에 없으므로 표시된 입구로
     const canvas=document.querySelector('.wm-canvas');
     if(!node || !canvas) return;
     const x=Number(node.getAttribute('data-x'));
@@ -595,6 +597,11 @@
     // to the scrollable SVG width so the same focus works on desktop and mobile.
     canvas.scrollLeft=Math.max(0,((x+160)/1760)*canvas.scrollWidth-canvas.clientWidth/2);
     canvas.scrollTop=Math.max(0,((y+610)/1985)*canvas.scrollHeight-canvas.clientHeight/2);
+    // 지도 칸은 세로로 다 펼쳐져 있고 실제로 세로로 움직이는 것은 바깥 창이다. 그 창도 현재 위치까지 내린다.
+    const body=typeof canvas.closest==='function' ? canvas.closest('.modal-body') : null;
+    if(!body || typeof node.getBoundingClientRect!=='function') return;
+    const n=node.getBoundingClientRect(), b=body.getBoundingClientRect();
+    body.scrollTop=Math.max(0,body.scrollTop+(n.top+n.height/2)-(b.top+b.height/2));
   }
 
   window.worldMapSelect=function(name){

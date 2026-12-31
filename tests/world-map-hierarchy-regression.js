@@ -18,6 +18,7 @@ assert(source.includes('overviewDungeonEntries()'), 'overview must build the ent
 assert(source.includes('detailDungeonMaps(name)'), 'physical floors belong in the selected-dungeon detail');
 assert(source.includes('worldMapToggleEntrances'), 'overview must offer a non-destructive entrance visibility control');
 assert(source.includes('worldMapFocus'), 'overview must offer current/selected-map focus controls');
+assert(/closest\('\.modal-body'\)[\s\S]{0,400}body\.scrollTop=/.test(source), '세로로는 바깥 창을 현재 위치까지 내린다(2026-12-31)');
 assert(!source.includes("'group'"), 'legacy compression-group handling removed');
 assert(!source.includes('worldMapOpenGroup'), 'world map must not reopen legacy compression-group detail');
 new Function(source);

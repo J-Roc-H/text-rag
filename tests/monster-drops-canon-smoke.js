@@ -19,14 +19,14 @@ for (const [id, d] of Object.entries(ref.drops)) {
   }
   for (const k of Object.keys(have)) assert(d[k] || keep.has(k), `원작에 없는 드롭: ${mons[id].name} ${k}`);
 }
-assert(Object.keys(ref.pairs).length >= 510 && n >= 2500, `${n}`);
+assert(Object.keys(ref.pairs).length >= 460 && n >= 2500, `${n}`);
 for (const m of Object.values(mons)) for (const [k, r] of Object.entries(m.drops)) assert(r > 0 && r <= 100, `${m.name} ${k} ${r}`);
 
 // 2. 이번에 고친 대표 오류
 const d = id => mons[id].drops;
 assert(d(240)['어쌔신크로스 카드'] && !d(240)['어쌔신크로스 에레메스 카드'], '에레메스(보스)');
 assert(d(242)['하이프리스트 카드'] && !d(242)['하이프리스트 마가레타 카드'], '마가레타(보스)');
-assert(!d(407)['어쌔신크로스 카드'] && !d(466)['하이프리스트 카드'], '일반형은 보스 카드를 떨어뜨리지 않는다');
+assert(!d(329)['어쌔신크로스 카드'] && !d(332)['하이프리스트 카드'], '일반형은 보스 카드를 떨어뜨리지 않는다');
 assert(!d(214)['무라사메'] && d(214)['신선초 카드'], '신선초'); assert.strictEqual(d(353)['수갑'], 35);
 
 // 3. 떨어지는 장비가 대여용 복제품(_C 등)이 아니다
