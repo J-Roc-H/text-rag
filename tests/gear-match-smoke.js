@@ -17,15 +17,15 @@ function wear(item, refine, over) {
 const ev = (n, k, kind, r) => wear(n, r).s.itemEffects.events[k].filter(e => e.kind === kind).map(e => [e.skill, e.lv, +e.rate.toFixed(4)]);
 
 // 1. 자동 시전과 제련도에 비례하는 확률
-assert.deepStrictEqual(ev('인버스스케일', 'onHit', 'autoSpell'), [['드래곤 피어', 1, 0.03]]);
-assert.deepStrictEqual(ev('리치의 뼈 완드', 'onDamaged', 'hurtSpell'), [['와이드 커스', 5, 0.01]]);
-assert.deepStrictEqual(ev('리치의 뼈 완드', 'onDamaged', 'hurtSpell', 9), [['와이드 커스', 5, 0.019]]);
-assert.deepStrictEqual(ev('파괴의 지팡이', 'onDamaged', 'hurtSpell'), [['유피텔 썬더', 5, 0]]);
-assert.deepStrictEqual(ev('파괴의 지팡이', 'onDamaged', 'hurtSpell', 7), [['유피텔 썬더', 5, 0.14]]);
+assert.deepStrictEqual(ev('인버스 스케어', 'onHit', 'autoSpell'), [['드래곤 피어', 1, 0.03]]);
+assert.deepStrictEqual(ev('리치의 해골지팡이', 'onDamaged', 'hurtSpell'), [['와이드 커스', 5, 0.01]]);
+assert.deepStrictEqual(ev('리치의 해골지팡이', 'onDamaged', 'hurtSpell', 9), [['와이드 커스', 5, 0.019]]);
+assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurtSpell'), [['유피텔 썬더', 5, 0]]);
+assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurtSpell', 7), [['유피텔 썬더', 5, 0.14]]);
 {
-  const x = wear('파괴의 지팡이'), t = mob(); let n = 0; DB.skills = { '유피텔 썬더': { effect: () => (n++, { msg: '' }) } };
+  const x = wear('스태프 오브 디스트럭션'), t = mob(); let n = 0; DB.skills = { '유피텔 썬더': { effect: () => (n++, { msg: '' }) } };
   F.triggerCardHurt(x.p, x.s, t, DB, log, 10, 'physical', () => 0); assert.strictEqual(n, 0, '제련하지 않으면 나가지 않는다');
-  const y = wear('파괴의 지팡이', 7); F.triggerCardHurt(y.p, y.s, t, DB, log, 10, 'physical', () => 0.139); assert.strictEqual(n, 1);
+  const y = wear('스태프 오브 디스트럭션', 7); F.triggerCardHurt(y.p, y.s, t, DB, log, 10, 'physical', () => 0.139); assert.strictEqual(n, 1);
 }
 // 2. 헬 저지먼트·와이드 커스·드래곤 피어, 무속성으로 때리는 두 스킬
 {
@@ -43,14 +43,14 @@ assert.deepStrictEqual(ev('파괴의 지팡이', 'onDamaged', 'hurtSpell', 7), [
 }
 // 3. 종족별 코마: 그 종족만, 보스 제외
 {
-  const { p, s } = wear('기요틴'), hit = (o, r) => { const m = mob(o); F.triggerWeaponCardHit(p, s, m, DB, log, false, null, () => r); return m.currentHp; };
+  const { p, s } = wear('길로틴'), hit = (o, r) => { const m = mob(o); F.triggerWeaponCardHit(p, s, m, DB, log, false, null, () => r); return m.currentHp; };
   assert.strictEqual(hit({}, 0.0029), 1); assert.strictEqual(hit({}, 0.0031), 1e6); assert.strictEqual(hit({ race: '동물' }, 0), 1e6); assert.strictEqual(hit({ isMvp: true }, 0), 1e6);
   const m = mob(); m.currentHp = 0; F.triggerWeaponCardHit(p, s, m, DB, log, false, null, () => 0); assert.strictEqual(m.currentHp, 0, '쓰러진 적을 살리지 않는다');
 }
 // 4. 나머지 효과
 {
   const c = n => wear(n).s.itemEffects.combat;
-  assert.deepStrictEqual(wear('콤보 배틀 글러브').s.itemEffects.skill.skillDmg, { 육합권: 15, 연환전신장: 15, 맹룡과강: 20 });
+  assert.deepStrictEqual(wear('연격의 투갑').s.itemEffects.skill.skillDmg, { 육합권: 15, 연환전신장: 15, 맹룡과강: 20 });
   assert.strictEqual(c('소녀의 일기장').mobAtk['본건'], 150);
   assert.ok(wear('지팡이', 0, { int: 90 }).s.matk > wear('나이프', 0, { int: 90 }).s.matk); assert.strictEqual(items['로드'].matkPct, 15);
   assert.strictEqual(wear('루드라의 활').s.itemEffects.skill.grantSkill['큐어'], 1);
@@ -63,10 +63,10 @@ assert.deepStrictEqual(ev('파괴의 지팡이', 'onDamaged', 'hurtSpell', 7), [
     html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) + 'function migrateMonsterLedger(){} function migrateBossRecords(){}\n' +
     ['function canonicalItemName(', 'function buildEquipKey(', 'function parseItem(', 'function migrateItemKey(', 'function migrateItemLedger(', 'function normalizeSave('].map(h => extractFunction(html, h)).join('\n') + '\nreturn normalizeSave;')({ items }, 100, 100, () => {}, x => x);
   const p = load({ inventory: { 데스노트: 1, '바이슨혼': 2 }, equip: { 갑옷: '+7 Greaves', 투구_상단: '바이슨혼', 신발: '베리언트슈즈', 무기: '+5 디스트럭션로드', 악세1: '들소의 뿔', 걸칠것: '머플러' } });
-  assert.deepStrictEqual(p.equip, { 신발: '배리언트 슈즈', 무기: Object.values(p.equip).find(x => /파괴의 지팡이/.test(x)), 악세1: '들소의 뿔', 걸칠것: '머플러' });
-  assert.match(p.equip['무기'], /^\+5 파괴의 지팡이/); assert.strictEqual(p.inventory['+7 그리브 [1]'], 1); assert.strictEqual(p.inventory['들소의 뿔'], 3); assert.strictEqual(p.inventory['죽음의 장부'], 1);
+  assert.deepStrictEqual(p.equip, { 신발: '배리언트 슈즈', 무기: Object.values(p.equip).find(x => /스태프 오브 디스트럭션/.test(x)), 악세1: '들소의 뿔', 걸칠것: '머플러' });
+  assert.match(p.equip['무기'], /^\+5 스태프 오브 디스트럭션/); assert.strictEqual(p.inventory['+7 그리브 [1]'], 1); assert.strictEqual(p.inventory['들소의 뿔'], 3); assert.strictEqual(p.inventory['사신의 명부'], 1);
   const once = JSON.stringify(p); assert.strictEqual(JSON.stringify(load(JSON.parse(once))), once, '두 번 불러도 같다');
   const boss = Object.values(JSON.parse(read('source/data/db-monsters.json'))).find(m => m.name === '베르제브브').drops;
-  for (const [k, v] of Object.entries({ '부서진 왕관': 90, '배리언트 슈즈': 20, '죽음의 장부': 20, '파괴의 지팡이': 20, '들소의 뿔': 20 })) { assert.strictEqual(boss[k], v); assert.ok(!items[k]._stub, k); }
+  for (const [k, v] of Object.entries({ '부서진 왕관': 90, '배리언트 슈즈': 20, '사신의 명부': 20, '스태프 오브 디스트럭션': 20, '들소의 뿔': 20 })) { assert.strictEqual(boss[k], v); assert.ok(!items[k]._stub, k); }
 }
 console.log('OK - 새로 짝지은 장비: 자동 시전·제련 확률·종족 코마·속성·착용 부위·이름 이관');

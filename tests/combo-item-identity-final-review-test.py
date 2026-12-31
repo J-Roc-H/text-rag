@@ -43,7 +43,7 @@ def main():
     # ══════════════════════════════════════════════
     dr = by_aegis['Diabolus_Robe']
     check('A: Diabolus_Robe verified (Case D, 세트-context corroboration 포함)', dr['status'] == 'verified')
-    check('A: textragKey == 마왕의로브', dr['textragKey'] == '마왕의로브')
+    check('A: textragKey == 마왕의로브', dr['textragKey'] == '디아볼루스 로브')
     rev = review_by_aegis['Diabolus_Robe']
     check('A: review evidence에 세트 테마(마왕) 언급 존재', any('마왕' in e for e in rev['evidence']))
 
@@ -73,7 +73,7 @@ def main():
     cands = bci.generate_structural_candidates(valk_shield_rec, json.load(open(os.path.join(ROOT, 'source/data/db-items.json'), encoding='utf-8')))
     check("C: Valkyrja's_Shield 후보 목록에 투구류(울 캡)가 더 이상 섞이지 않음",
           all(c['textragKey'] != '울 캡' for c in cands))
-    check("C: 최상위 후보가 실제 방패(발키리아쉴드)", cands[0]['textragKey'] == '발키리아쉴드')
+    check("C: 최상위 후보가 실제 방패(발키리아쉴드)", cands[0]['textragKey'] == '발키리아의 쉴드')
 
     # ══════════════════════════════════════════════
     # D -- required level(EquipLevelMin/reqLv) mismatch로 candidate 기각:

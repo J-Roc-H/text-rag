@@ -29,7 +29,7 @@ assert.strictEqual(JSON.stringify(bag), JSON.stringify({ '실크 로브 [1]': 3,
 // 5. 합친 값은 원작과 같다
 const like = (k, o) => { for (const x in o) assert.deepStrictEqual(items[k][x], o[x], k + ' ' + x); };
 like('실크 로브', { def: 3, mdef: 10, weight: 40, slots: 1 }); like('실버 로브', { def: 4, weight: 70 }); like('코이프', { def: 5, reqLv: 65 }); like('배틀액스', { atk: 80, buy: 5400, weaponLv: 1, slots: 4 });
-like('롱기누스의 창', { weight: 250, wType: '양손창' }); like('하드커버 북', { wType: '책', str: 3, dex: 2 }); like('포츈소드', { atk: 90, perfectFlee: 20 }); like('모자', { def: 2, slots: 1, type: '투구_상단' }); like('케이크 조각', { healMin: 270, healMax: 330 });
+like('롱기누스의 창', { weight: 250, wType: '양손창' }); like('양장본', { wType: '책', str: 3, dex: 2 }); like('포츈소드', { atk: 90, perfectFlee: 20 }); like('모자', { def: 2, slots: 1, type: '투구_상단' }); like('케이크 조각', { healMin: 270, healMax: 330 });
 assert(items['코르누투스 카드'].target === '갑옷' && items['루드 카드'].target === 'Accessory');
 // 6. 500z짜리를 사서 비싸게 되파는 길이 없다: 상점에는 카타나가 있고 투 핸드 소드는 팔지 않는다
 const shops = JSON.stringify([data('data/db-npcs.json'), data('data/db-shops.json')]); assert(shops.includes('"카타나"') && !shops.includes('투핸드소드') && !shops.includes('투 핸드 소드'));

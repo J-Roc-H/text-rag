@@ -30,4 +30,10 @@ for (const m of Object.values(data('db-monsters.json'))) for (const k of Object.
 const code = html.slice(0, html.indexOf('const ITEM_KEY_ALIASES')) + html.slice(html.indexOf('function canonicalItemName'));
 for (const m of code.matchAll(/["'`]([^"'`\n]{2,20})["'`]/g)) assert(!old.has(m[1]), `코드의 옛 이름 ${m[1]}`);
 for (const f of ['db-combos.json', 'db-shops.json', 'db-npcs.json', 'db-production.json']) for (const m of JSON.stringify(data(f)).matchAll(/"([^"]{2,20})"/g)) assert(!old.has(m[1]), `${f} ${m[1]}`);
+// 6. 한국 서버 이름으로 바꾼 장비(원작 번호로 대조). 대괄호·부등호가 든 이름은 슬롯·카드 표기로 읽혀 장비가 깨지므로 쓰지 않는다
+vm.runInContext(extractFunction(html, 'function parseItem(name) {'), ctx);
+for (const k of Object.keys(items)) assert(!/[\[\]<>]/.test(k), k);
+for (const [o, n] of Object.entries({ 불의갑옷: '루시우스의 화산의 격렬함', 프리스트의모자: '빨간 날개 모자', 크리거슈트1: '글로리어스 슈트', '파괴의 지팡이': '스태프 오브 디스트럭션', 나간: '네이건', 게이트키퍼DD: '게이트 키퍼-DD', RWC우승자전용: 'RWC여신상(우승자)' })) {
+  assert.strictEqual(mig(o), n); const x = ctx.parseItem(mig(`+7 ${o} [1] <스프링래빗>`)); assert(x.base && x.refine === 7 && x.baseName === n && x.cards[0] === '스프링 래빗', o);
+}
 console.log('item-name-spacing-smoke OK');

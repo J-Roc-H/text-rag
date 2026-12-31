@@ -74,7 +74,7 @@ function allRows(groups) {
   {
     const p = { agi: 20, statusEffects: {} };
     const s = { jobAgi: 0, bonusAgi: -4, itemEffects: { ledger: [
-      { active: true, type: 'stat', key: 'agi', value: -4, sourceType: 'equipment', source: '스켈레톤망토' },
+      { active: true, type: 'stat', key: 'agi', value: -4, sourceType: 'equipment', source: '스켈레톤의 망토' },
     ] } };
     const br = api.getStatBonusBreakdown('agi', s, p);
     assert.strictEqual(br.equip, -4);
