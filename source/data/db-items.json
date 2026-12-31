@@ -17652,7 +17652,7 @@
     "hitEffect": {
       "se": "poison",
       "chance": 0.1,
-      "turns": 8
+      "turns": 60
     },
     "buy": 10,
     "sell": 5,
@@ -17724,7 +17724,7 @@
     "hitEffect": {
       "se": "blind",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -17742,7 +17742,7 @@
     "hitEffect": {
       "se": "silence",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -17760,7 +17760,7 @@
     "hitEffect": {
       "se": "curse",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -20163,9 +20163,13 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "카오스",
-    "desc": "※ 아직 작동 안 함: 공격 시 혼란",
-    "notWorking": [
-      "공격 시 혼란"
+    "desc": "물리 공격 시 5% 확률로 적에게 혼란",
+    "hitStatus": [
+      {
+        "se": "chaos",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -20177,19 +20181,35 @@
     "emoji": "🃏",
     "target": "무기",
     "suffix": "오브 데스",
-    "desc": "물리 공격 시 5% 확률로 적에게 스턴 ※ 아직 작동 안 함: 공격 시 저주, 공격 시 침묵, 공격 시 독, 공격 시 출혈, 즉사(코마)",
+    "desc": "물리 공격 시 5% 확률로 적에게 스턴 / 물리 공격 시 5% 확률로 적에게 저주 / 물리 공격 시 5% 확률로 적에게 침묵 / 물리 공격 시 5% 확률로 적에게 독 / 물리 공격 시 5% 확률로 적에게 출혈 ※ 아직 작동 안 함: 즉사(코마)",
     "hitStatus": [
       {
         "se": "stun",
         "chance": 0.05,
         "turns": 3
+      },
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "poison",
+        "chance": 0.05,
+        "turns": 60
+      },
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
       }
     ],
     "notWorking": [
-      "공격 시 저주",
-      "공격 시 침묵",
-      "공격 시 독",
-      "공격 시 출혈",
       "즉사(코마)"
     ],
     "buy": 0,
@@ -20281,11 +20301,15 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "커싱",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 저주",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 저주"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 저주",
+    "hitStatus": [
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -20296,11 +20320,15 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "사일러스",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 침묵",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 침묵"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 침묵",
+    "hitStatus": [
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -20533,11 +20561,15 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "언터처블",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 독",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 독"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 독",
+    "hitStatus": [
+      {
+        "se": "poison",
+        "chance": 0.05,
+        "turns": 60
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -20827,11 +20859,15 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "베노머스",
-    "desc": "ATK +10 ※ 아직 작동 안 함: 공격 시 독",
-    "atk": 10,
-    "notWorking": [
-      "공격 시 독"
+    "desc": "ATK +10 / 물리 공격 시 4% 확률로 적에게 독",
+    "hitStatus": [
+      {
+        "se": "poison",
+        "chance": 0.04,
+        "turns": 60
+      }
     ],
+    "atk": 10,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -21009,11 +21045,15 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "블링크",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 암흑",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 암흑"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 암흑",
+    "hitStatus": [
+      {
+        "se": "blind",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -21445,10 +21485,14 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "블러딩",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 출혈",
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 출혈",
     "atk": 5,
-    "notWorking": [
-      "공격 시 출혈"
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -21460,19 +21504,35 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "크라이시스",
-    "desc": "물리 공격 시 5% 확률로 적에게 스턴 ※ 아직 작동 안 함: 공격 시 저주, 공격 시 침묵, 공격 시 독, 공격 시 출혈, 즉사(코마)",
+    "desc": "물리 공격 시 5% 확률로 적에게 스턴 / 물리 공격 시 5% 확률로 적에게 저주 / 물리 공격 시 5% 확률로 적에게 침묵 / 물리 공격 시 5% 확률로 적에게 독 / 물리 공격 시 5% 확률로 적에게 출혈 ※ 아직 작동 안 함: 즉사(코마)",
     "hitStatus": [
       {
         "se": "stun",
         "chance": 0.05,
         "turns": 3
+      },
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "poison",
+        "chance": 0.05,
+        "turns": 60
+      },
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
       }
     ],
     "notWorking": [
-      "공격 시 저주",
-      "공격 시 침묵",
-      "공격 시 독",
-      "공격 시 출혈",
       "즉사(코마)"
     ],
     "buy": 0,
@@ -21485,9 +21545,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 블라인드",
-    "desc": "※ 아직 작동 안 함: 피격 시 암흑",
-    "notWorking": [
-      "피격 시 암흑"
+    "desc": "물리 피격 시 3% 확률로 적에게 암흑",
+    "hurtStatus": [
+      {
+        "se": "blind",
+        "chance": 0.03,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -21524,9 +21588,36 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 사일런스",
-    "desc": "※ 아직 작동 안 함: 피격 시 침묵",
-    "notWorking": [
-      "피격 시 침묵"
+    "desc": "순수 VIT 77미만: 물리 피격 시 3% 확률로 적에게 침묵 / 순수 VIT 77이상: 물리 피격 시 9% 확률로 적에게 침묵",
+    "cond": [
+      {
+        "if": {
+          "baseBelow": {
+            "vit": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "silence",
+            "chance": 0.03,
+            "turns": 30
+          }
+        ]
+      },
+      {
+        "if": {
+          "baseMin": {
+            "vit": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "silence",
+            "chance": 0.09,
+            "turns": 30
+          }
+        ]
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -24445,9 +24536,36 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 패닉",
-    "desc": "※ 아직 작동 안 함: 피격 시 혼란",
-    "notWorking": [
-      "피격 시 혼란"
+    "desc": "순수 STR 77미만: 물리 피격 시 3% 확률로 적에게 혼란 / 순수 STR 77이상: 물리 피격 시 9% 확률로 적에게 혼란",
+    "cond": [
+      {
+        "if": {
+          "baseBelow": {
+            "str": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "chaos",
+            "chance": 0.03,
+            "turns": 30
+          }
+        ]
+      },
+      {
+        "if": {
+          "baseMin": {
+            "str": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "chaos",
+            "chance": 0.09,
+            "turns": 30
+          }
+        ]
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -24723,9 +24841,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 징크스",
-    "desc": "나이트메어 카드 착용 시 더 높은 확률 ※ 아직 작동 안 함: 피격 시 저주",
-    "notWorking": [
-      "피격 시 저주"
+    "desc": "물리 피격 시 3% 확률로 적에게 저주 / 나이트메어 카드 착용 시 더 높은 확률 ※ 아직 작동 안 함: 피격 시 저주",
+    "hurtStatus": [
+      {
+        "se": "curse",
+        "chance": 0.03,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -25719,12 +25841,22 @@
     "emoji": "🃏",
     "target": "방패",
     "prefix": "아나데마",
-    "desc": "물리 피격 시 5% 확률로 적에게 스턴 / 물리 피격 시 5% 확률로 적에게 석화 ※ 아직 작동 안 함: 암흑 내성 30%, 스턴 내성 30%, 저주 내성 30%, 석화 내성 30%, 피격 시 암흑, 피격 시 저주",
+    "desc": "물리 피격 시 5% 확률로 적에게 암흑 / 물리 피격 시 5% 확률로 적에게 스턴 / 물리 피격 시 5% 확률로 적에게 저주 / 물리 피격 시 5% 확률로 적에게 석화 ※ 아직 작동 안 함: 암흑 내성 30%, 스턴 내성 30%, 저주 내성 30%, 석화 내성 30%",
     "hurtStatus": [
+      {
+        "se": "blind",
+        "chance": 0.05,
+        "turns": 30
+      },
       {
         "se": "stun",
         "chance": 0.05,
         "turns": 3
+      },
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
       },
       {
         "se": "stoneCurse",
@@ -25736,9 +25868,7 @@
       "암흑 내성 30%",
       "스턴 내성 30%",
       "저주 내성 30%",
-      "석화 내성 30%",
-      "피격 시 암흑",
-      "피격 시 저주"
+      "석화 내성 30%"
     ],
     "buy": 0,
     "sell": 10,
@@ -25795,11 +25925,17 @@
     "emoji": "🃏",
     "target": "Accessory",
     "prefix": "광견의",
-    "desc": "명중률 +1 ※ 아직 작동 안 함: 음식 회복량 증가, 공격 시 출혈",
+    "desc": "명중률 +1 / 물리 공격 시 0.5% 확률로 적에게 출혈 ※ 아직 작동 안 함: 음식 회복량 증가",
     "hit": 1,
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.005,
+        "turns": 120
+      }
+    ],
     "notWorking": [
-      "음식 회복량 증가",
-      "공격 시 출혈"
+      "음식 회복량 증가"
     ],
     "buy": 0,
     "sell": 10,
@@ -26023,10 +26159,16 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 카오틱 블리딩",
-    "desc": "※ 아직 작동 안 함: 피격 시 출혈(자신에게도), 피격 시 출혈",
+    "desc": "물리 피격 시 30% 확률로 적에게 출혈 ※ 아직 작동 안 함: 피격 시 출혈(자신에게도)",
+    "hurtStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.3,
+        "turns": 120
+      }
+    ],
     "notWorking": [
-      "피격 시 출혈(자신에게도)",
-      "피격 시 출혈"
+      "피격 시 출혈(자신에게도)"
     ],
     "buy": 0,
     "sell": 10,
@@ -26203,10 +26345,16 @@
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "카오틱",
-    "desc": "※ 아직 작동 안 함: 피격 시 혼란(자신에게도), 피격 시 혼란",
+    "desc": "물리 피격 시 30% 확률로 적에게 혼란 ※ 아직 작동 안 함: 피격 시 혼란(자신에게도)",
+    "hurtStatus": [
+      {
+        "se": "chaos",
+        "chance": 0.3,
+        "turns": 30
+      }
+    ],
     "notWorking": [
-      "피격 시 혼란(자신에게도)",
-      "피격 시 혼란"
+      "피격 시 혼란(자신에게도)"
     ],
     "buy": 0,
     "sell": 10,
@@ -26928,9 +27076,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 블랙아웃",
-    "desc": "※ 아직 작동 안 함: 피격 시 암흑",
-    "notWorking": [
-      "피격 시 암흑"
+    "desc": "물리 피격 시 6% 확률로 적에게 암흑",
+    "hurtStatus": [
+      {
+        "se": "blind",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27096,10 +27248,16 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 카오틱베넘",
-    "desc": "※ 아직 작동 안 함: 피격 시 독(자신에게도), 피격 시 독",
+    "desc": "물리 피격 시 30% 확률로 적에게 독 ※ 아직 작동 안 함: 피격 시 독(자신에게도)",
+    "hurtStatus": [
+      {
+        "se": "poison",
+        "chance": 0.3,
+        "turns": 60
+      }
+    ],
     "notWorking": [
-      "피격 시 독(자신에게도)",
-      "피격 시 독"
+      "피격 시 독(자신에게도)"
     ],
     "buy": 0,
     "sell": 10,
@@ -27352,9 +27510,36 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 포이즌챠지",
-    "desc": "※ 아직 작동 안 함: 피격 시 독",
-    "notWorking": [
-      "피격 시 독"
+    "desc": "어쌔신 외: 물리 피격 시 3% 확률로 적에게 독 / 어쌔신: 물리 피격 시 9% 확률로 적에게 독",
+    "cond": [
+      {
+        "if": {
+          "jobNot": [
+            "Job_Assassin"
+          ]
+        },
+        "hurtStatus": [
+          {
+            "se": "poison",
+            "chance": 0.03,
+            "turns": 60
+          }
+        ]
+      },
+      {
+        "if": {
+          "job": [
+            "Job_Assassin"
+          ]
+        },
+        "hurtStatus": [
+          {
+            "se": "poison",
+            "chance": 0.09,
+            "turns": 60
+          }
+        ]
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27366,9 +27551,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "무언의",
-    "desc": "※ 아직 작동 안 함: 피격 시 침묵",
-    "notWorking": [
-      "피격 시 침묵"
+    "desc": "물리 피격 시 6% 확률로 적에게 침묵",
+    "hurtStatus": [
+      {
+        "se": "silence",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27426,9 +27615,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 베넘",
-    "desc": "※ 아직 작동 안 함: 피격 시 독",
-    "notWorking": [
-      "피격 시 독"
+    "desc": "물리 피격 시 6% 확률로 적에게 독",
+    "hurtStatus": [
+      {
+        "se": "poison",
+        "chance": 0.06,
+        "turns": 60
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27459,9 +27652,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 카오스",
-    "desc": "※ 아직 작동 안 함: 피격 시 혼란",
-    "notWorking": [
-      "피격 시 혼란"
+    "desc": "물리 피격 시 6% 확률로 적에게 혼란",
+    "hurtStatus": [
+      {
+        "se": "chaos",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27473,9 +27670,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 블리딩",
-    "desc": "※ 아직 작동 안 함: 피격 시 출혈",
-    "notWorking": [
-      "피격 시 출혈"
+    "desc": "물리 피격 시 6% 확률로 적에게 출혈",
+    "hurtStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.06,
+        "turns": 120
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27708,9 +27909,13 @@
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "불운의",
-    "desc": "※ 아직 작동 안 함: 피격 시 저주",
-    "notWorking": [
-      "피격 시 저주"
+    "desc": "물리 피격 시 6% 확률로 적에게 저주",
+    "hurtStatus": [
+      {
+        "se": "curse",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,

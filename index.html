@@ -82,6 +82,7 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 
 .status-row{padding:3px 8px;display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--border);min-height:20px;background:#fff;}
 .s-badge{padding:1px 4px;border:1px solid;font-size:11px;font-family:'Cinzel',serif;border-radius:2px;}
+.mon-name .s-badge{display:inline-block;white-space:nowrap;line-height:1.3;font-weight:400;}
 
 .stats-sec{padding:5px 8px;background:#fff;}
 .stat-r{display:flex;justify-content:space-between;align-items:center;padding:2px 0;border-bottom:1px dashed #e0e8ed;}
@@ -34654,7 +34655,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "poison",
       "chance": 0.1,
-      "turns": 8
+      "turns": 60
     },
     "buy": 10,
     "sell": 5,
@@ -34726,7 +34727,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "blind",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -34744,7 +34745,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "silence",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -34762,7 +34763,7 @@ body.work-mode p {
     "hitEffect": {
       "se": "curse",
       "chance": 0.1,
-      "turns": 3
+      "turns": 30
     },
     "buy": 10,
     "sell": 5,
@@ -37165,9 +37166,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "카오스",
-    "desc": "※ 아직 작동 안 함: 공격 시 혼란",
-    "notWorking": [
-      "공격 시 혼란"
+    "desc": "물리 공격 시 5% 확률로 적에게 혼란",
+    "hitStatus": [
+      {
+        "se": "chaos",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -37179,19 +37184,35 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "suffix": "오브 데스",
-    "desc": "물리 공격 시 5% 확률로 적에게 스턴 ※ 아직 작동 안 함: 공격 시 저주, 공격 시 침묵, 공격 시 독, 공격 시 출혈, 즉사(코마)",
+    "desc": "물리 공격 시 5% 확률로 적에게 스턴 / 물리 공격 시 5% 확률로 적에게 저주 / 물리 공격 시 5% 확률로 적에게 침묵 / 물리 공격 시 5% 확률로 적에게 독 / 물리 공격 시 5% 확률로 적에게 출혈 ※ 아직 작동 안 함: 즉사(코마)",
     "hitStatus": [
       {
         "se": "stun",
         "chance": 0.05,
         "turns": 3
+      },
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "poison",
+        "chance": 0.05,
+        "turns": 60
+      },
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
       }
     ],
     "notWorking": [
-      "공격 시 저주",
-      "공격 시 침묵",
-      "공격 시 독",
-      "공격 시 출혈",
       "즉사(코마)"
     ],
     "buy": 0,
@@ -37283,11 +37304,15 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "커싱",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 저주",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 저주"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 저주",
+    "hitStatus": [
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -37298,11 +37323,15 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "사일러스",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 침묵",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 침묵"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 침묵",
+    "hitStatus": [
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -37535,11 +37564,15 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "언터처블",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 독",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 독"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 독",
+    "hitStatus": [
+      {
+        "se": "poison",
+        "chance": 0.05,
+        "turns": 60
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -37829,11 +37862,15 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "베노머스",
-    "desc": "ATK +10 ※ 아직 작동 안 함: 공격 시 독",
-    "atk": 10,
-    "notWorking": [
-      "공격 시 독"
+    "desc": "ATK +10 / 물리 공격 시 4% 확률로 적에게 독",
+    "hitStatus": [
+      {
+        "se": "poison",
+        "chance": 0.04,
+        "turns": 60
+      }
     ],
+    "atk": 10,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -38011,11 +38048,15 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "블링크",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 암흑",
-    "atk": 5,
-    "notWorking": [
-      "공격 시 암흑"
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 암흑",
+    "hitStatus": [
+      {
+        "se": "blind",
+        "chance": 0.05,
+        "turns": 30
+      }
     ],
+    "atk": 5,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -38447,10 +38488,14 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "블러딩",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 공격 시 출혈",
+    "desc": "ATK +5 / 물리 공격 시 5% 확률로 적에게 출혈",
     "atk": 5,
-    "notWorking": [
-      "공격 시 출혈"
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -38462,19 +38507,35 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "크라이시스",
-    "desc": "물리 공격 시 5% 확률로 적에게 스턴 ※ 아직 작동 안 함: 공격 시 저주, 공격 시 침묵, 공격 시 독, 공격 시 출혈, 즉사(코마)",
+    "desc": "물리 공격 시 5% 확률로 적에게 스턴 / 물리 공격 시 5% 확률로 적에게 저주 / 물리 공격 시 5% 확률로 적에게 침묵 / 물리 공격 시 5% 확률로 적에게 독 / 물리 공격 시 5% 확률로 적에게 출혈 ※ 아직 작동 안 함: 즉사(코마)",
     "hitStatus": [
       {
         "se": "stun",
         "chance": 0.05,
         "turns": 3
+      },
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "silence",
+        "chance": 0.05,
+        "turns": 30
+      },
+      {
+        "se": "poison",
+        "chance": 0.05,
+        "turns": 60
+      },
+      {
+        "se": "bleeding",
+        "chance": 0.05,
+        "turns": 120
       }
     ],
     "notWorking": [
-      "공격 시 저주",
-      "공격 시 침묵",
-      "공격 시 독",
-      "공격 시 출혈",
       "즉사(코마)"
     ],
     "buy": 0,
@@ -38487,9 +38548,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 블라인드",
-    "desc": "※ 아직 작동 안 함: 피격 시 암흑",
-    "notWorking": [
-      "피격 시 암흑"
+    "desc": "물리 피격 시 3% 확률로 적에게 암흑",
+    "hurtStatus": [
+      {
+        "se": "blind",
+        "chance": 0.03,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -38526,9 +38591,36 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 사일런스",
-    "desc": "※ 아직 작동 안 함: 피격 시 침묵",
-    "notWorking": [
-      "피격 시 침묵"
+    "desc": "순수 VIT 77미만: 물리 피격 시 3% 확률로 적에게 침묵 / 순수 VIT 77이상: 물리 피격 시 9% 확률로 적에게 침묵",
+    "cond": [
+      {
+        "if": {
+          "baseBelow": {
+            "vit": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "silence",
+            "chance": 0.03,
+            "turns": 30
+          }
+        ]
+      },
+      {
+        "if": {
+          "baseMin": {
+            "vit": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "silence",
+            "chance": 0.09,
+            "turns": 30
+          }
+        ]
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -41447,9 +41539,36 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 패닉",
-    "desc": "※ 아직 작동 안 함: 피격 시 혼란",
-    "notWorking": [
-      "피격 시 혼란"
+    "desc": "순수 STR 77미만: 물리 피격 시 3% 확률로 적에게 혼란 / 순수 STR 77이상: 물리 피격 시 9% 확률로 적에게 혼란",
+    "cond": [
+      {
+        "if": {
+          "baseBelow": {
+            "str": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "chaos",
+            "chance": 0.03,
+            "turns": 30
+          }
+        ]
+      },
+      {
+        "if": {
+          "baseMin": {
+            "str": 77
+          }
+        },
+        "hurtStatus": [
+          {
+            "se": "chaos",
+            "chance": 0.09,
+            "turns": 30
+          }
+        ]
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -41725,9 +41844,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 징크스",
-    "desc": "나이트메어 카드 착용 시 더 높은 확률 ※ 아직 작동 안 함: 피격 시 저주",
-    "notWorking": [
-      "피격 시 저주"
+    "desc": "물리 피격 시 3% 확률로 적에게 저주 / 나이트메어 카드 착용 시 더 높은 확률 ※ 아직 작동 안 함: 피격 시 저주",
+    "hurtStatus": [
+      {
+        "se": "curse",
+        "chance": 0.03,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -42721,12 +42844,22 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "방패",
     "prefix": "아나데마",
-    "desc": "물리 피격 시 5% 확률로 적에게 스턴 / 물리 피격 시 5% 확률로 적에게 석화 ※ 아직 작동 안 함: 암흑 내성 30%, 스턴 내성 30%, 저주 내성 30%, 석화 내성 30%, 피격 시 암흑, 피격 시 저주",
+    "desc": "물리 피격 시 5% 확률로 적에게 암흑 / 물리 피격 시 5% 확률로 적에게 스턴 / 물리 피격 시 5% 확률로 적에게 저주 / 물리 피격 시 5% 확률로 적에게 석화 ※ 아직 작동 안 함: 암흑 내성 30%, 스턴 내성 30%, 저주 내성 30%, 석화 내성 30%",
     "hurtStatus": [
+      {
+        "se": "blind",
+        "chance": 0.05,
+        "turns": 30
+      },
       {
         "se": "stun",
         "chance": 0.05,
         "turns": 3
+      },
+      {
+        "se": "curse",
+        "chance": 0.05,
+        "turns": 30
       },
       {
         "se": "stoneCurse",
@@ -42738,9 +42871,7 @@ body.work-mode p {
       "암흑 내성 30%",
       "스턴 내성 30%",
       "저주 내성 30%",
-      "석화 내성 30%",
-      "피격 시 암흑",
-      "피격 시 저주"
+      "석화 내성 30%"
     ],
     "buy": 0,
     "sell": 10,
@@ -42797,11 +42928,17 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "Accessory",
     "prefix": "광견의",
-    "desc": "명중률 +1 ※ 아직 작동 안 함: 음식 회복량 증가, 공격 시 출혈",
+    "desc": "명중률 +1 / 물리 공격 시 0.5% 확률로 적에게 출혈 ※ 아직 작동 안 함: 음식 회복량 증가",
     "hit": 1,
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.005,
+        "turns": 120
+      }
+    ],
     "notWorking": [
-      "음식 회복량 증가",
-      "공격 시 출혈"
+      "음식 회복량 증가"
     ],
     "buy": 0,
     "sell": 10,
@@ -43025,10 +43162,16 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 카오틱 블리딩",
-    "desc": "※ 아직 작동 안 함: 피격 시 출혈(자신에게도), 피격 시 출혈",
+    "desc": "물리 피격 시 30% 확률로 적에게 출혈 ※ 아직 작동 안 함: 피격 시 출혈(자신에게도)",
+    "hurtStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.3,
+        "turns": 120
+      }
+    ],
     "notWorking": [
-      "피격 시 출혈(자신에게도)",
-      "피격 시 출혈"
+      "피격 시 출혈(자신에게도)"
     ],
     "buy": 0,
     "sell": 10,
@@ -43205,10 +43348,16 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "카오틱",
-    "desc": "※ 아직 작동 안 함: 피격 시 혼란(자신에게도), 피격 시 혼란",
+    "desc": "물리 피격 시 30% 확률로 적에게 혼란 ※ 아직 작동 안 함: 피격 시 혼란(자신에게도)",
+    "hurtStatus": [
+      {
+        "se": "chaos",
+        "chance": 0.3,
+        "turns": 30
+      }
+    ],
     "notWorking": [
-      "피격 시 혼란(자신에게도)",
-      "피격 시 혼란"
+      "피격 시 혼란(자신에게도)"
     ],
     "buy": 0,
     "sell": 10,
@@ -43930,9 +44079,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 블랙아웃",
-    "desc": "※ 아직 작동 안 함: 피격 시 암흑",
-    "notWorking": [
-      "피격 시 암흑"
+    "desc": "물리 피격 시 6% 확률로 적에게 암흑",
+    "hurtStatus": [
+      {
+        "se": "blind",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -44098,10 +44251,16 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 카오틱베넘",
-    "desc": "※ 아직 작동 안 함: 피격 시 독(자신에게도), 피격 시 독",
+    "desc": "물리 피격 시 30% 확률로 적에게 독 ※ 아직 작동 안 함: 피격 시 독(자신에게도)",
+    "hurtStatus": [
+      {
+        "se": "poison",
+        "chance": 0.3,
+        "turns": 60
+      }
+    ],
     "notWorking": [
-      "피격 시 독(자신에게도)",
-      "피격 시 독"
+      "피격 시 독(자신에게도)"
     ],
     "buy": 0,
     "sell": 10,
@@ -44354,9 +44513,36 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 포이즌챠지",
-    "desc": "※ 아직 작동 안 함: 피격 시 독",
-    "notWorking": [
-      "피격 시 독"
+    "desc": "어쌔신 외: 물리 피격 시 3% 확률로 적에게 독 / 어쌔신: 물리 피격 시 9% 확률로 적에게 독",
+    "cond": [
+      {
+        "if": {
+          "jobNot": [
+            "Job_Assassin"
+          ]
+        },
+        "hurtStatus": [
+          {
+            "se": "poison",
+            "chance": 0.03,
+            "turns": 60
+          }
+        ]
+      },
+      {
+        "if": {
+          "job": [
+            "Job_Assassin"
+          ]
+        },
+        "hurtStatus": [
+          {
+            "se": "poison",
+            "chance": 0.09,
+            "turns": 60
+          }
+        ]
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -44368,9 +44554,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "무언의",
-    "desc": "※ 아직 작동 안 함: 피격 시 침묵",
-    "notWorking": [
-      "피격 시 침묵"
+    "desc": "물리 피격 시 6% 확률로 적에게 침묵",
+    "hurtStatus": [
+      {
+        "se": "silence",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -44428,9 +44618,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 베넘",
-    "desc": "※ 아직 작동 안 함: 피격 시 독",
-    "notWorking": [
-      "피격 시 독"
+    "desc": "물리 피격 시 6% 확률로 적에게 독",
+    "hurtStatus": [
+      {
+        "se": "poison",
+        "chance": 0.06,
+        "turns": 60
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -44461,9 +44655,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 카오스",
-    "desc": "※ 아직 작동 안 함: 피격 시 혼란",
-    "notWorking": [
-      "피격 시 혼란"
+    "desc": "물리 피격 시 6% 확률로 적에게 혼란",
+    "hurtStatus": [
+      {
+        "se": "chaos",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -44475,9 +44673,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "suffix": "오브 블리딩",
-    "desc": "※ 아직 작동 안 함: 피격 시 출혈",
-    "notWorking": [
-      "피격 시 출혈"
+    "desc": "물리 피격 시 6% 확률로 적에게 출혈",
+    "hurtStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.06,
+        "turns": 120
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -44710,9 +44912,13 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "불운의",
-    "desc": "※ 아직 작동 안 함: 피격 시 저주",
-    "notWorking": [
-      "피격 시 저주"
+    "desc": "물리 피격 시 6% 확률로 적에게 저주",
+    "hurtStatus": [
+      {
+        "se": "curse",
+        "chance": 0.06,
+        "turns": 30
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -63279,7 +63485,7 @@ const DB_SKILLS = {
   let el=(DB.elementMatrix["성속성"]&&DB.elementMatrix["성속성"][t.element]||100)/100;
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(0.9+slv*0.1)*el,t,s,t.softDef,0,true)*2;
   t.currentHp-=d;
-  if(Math.random()<0.15+slv*0.02){ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.blind=3; }
+  applyMobStatus(t,'blind',{chance:0.15+slv*0.02,srcLv:p.lv,log});
   return {msg:`✝️ <b>[홀리 크로스 Lv.${slv}]</b> 성십자 2연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
 "그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", maxLv:10, spCost:(l)=>60+l*5, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"HP를 깎아 주변 십자 범위에 성속성 대피해.", effect(p,s,t,slv){
@@ -63395,10 +63601,10 @@ const DB_SKILLS = {
   const effects=[
     ()=>{ if(t.isMvp){let d=Math.floor(t.currentHp*0.5);t.currentHp-=d;return `즉사 무효 (MVP: HP 50% 감소 -${d})`;}t.currentHp=0;return "즉사!"; },
     ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.stun=3; return "스턴!"; },
-    ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.curse=5; return "저주!"; },
-    ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.blind=4; return "암흑!"; },
+    ()=>{ applyMobStatus(t,'curse',{srcLv:p.lv,log}); return "저주!"; },
+    ()=>{ applyMobStatus(t,'blind',{srcLv:p.lv,log}); return "암흑!"; },
     ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.sleep=3; return "수면!"; },
-    ()=>{ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.poison=8; return "독!"; },
+    ()=>{ applyMobStatus(t,'poison',{secs:30,srcLv:p.lv,log}); return "독!"; },
     ()=>{ let d=Math.floor(t.hp*0.5); t.currentHp-=d; return `HP 50% 감소! (${d})`; },
     ()=>{ let d=Math.floor(t.hp*0.2); t.currentHp-=d; return `HP 20% 감소! (${d})`; },
     ()=>{ t.def=0; t.softDef=0; return "방어력 0!"; },
@@ -63540,7 +63746,7 @@ const DB_SKILLS = {
 "인베넘":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:2000, emoji:"☠️", desc:"무속성 물리 피해 및 독 부여.", effect(p,s,t,slv){
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(0.8+slv*0.1),t,s,t.softDef,0,true);
   t.currentHp-=d;
-  if(Math.random()<0.2+slv*0.05){ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.poison=8; }
+  applyMobStatus(t,'poison',{chance:0.2+slv*0.05,srcLv:p.lv,log});
   return {msg:`☠️ <b>[인베넘 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해! 독 부여 시도.`, type:'crit'};
 }},
 "해독":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:10, cooldown:1000, req:{"인베넘":3}, emoji:"💚", desc:"자신/파티원의 독 상태이상 해제.", effect(p,s,t,slv){
@@ -63585,7 +63791,7 @@ const DB_SKILLS = {
     let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(1.5+slv*0.1),m,s,m.softDef,0,true);
     m.currentHp-=d;
     if(!m.statusEffects)m.statusEffects={};
-    m.statusEffects.stun=2; m.statusEffects.blind=3;
+    m.statusEffects.stun=2; applyMobStatus(m,'blind',{srcLv:p.lv,log});
   });
   if(p.statusEffects&&p.statusEffects.hiding) delete p.statusEffects.hiding;
   return {msg:`💥 <b>[기습 Lv.${slv}]</b> 은신 기습! 스턴·암흑!`, type:'crit'};
@@ -63921,9 +64127,8 @@ const DB_SKILLS = {
   return {msg:`🌠 <b>[글로리아 Lv.${slv}]</b> 파티 LUK +30! (${5+slv*3}턴)`, type:'level-up'};
 }}
 ,"렉스 디비나":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>20, cooldown:5000, req:{"루아흐":1}, emoji:"🤐", desc:"침묵 상태 부여 30~60초.", effect(p,s,t,slv){
-  if(!t.statusEffects)t.statusEffects={};
-  t.statusEffects.silence=5+slv*3;
-  return {msg:`🤐 <b>[렉스 디비나 Lv.${slv}]</b> 침묵! 적 스킬 사용 불가 (${5+slv*3}턴)`, type:'system'};
+  applyMobStatus(t,'silence',{secs:Math.min(60,slv<=5?25+slv*5:60),srcLv:p.lv,log});
+  return {msg:`🤐 <b>[렉스 디비나 Lv.${slv}]</b> 적의 스킬을 봉인합니다!`, type:'system'};
 }}
 ,"렉스 에테르나":{ rank:2, job:"JOB_PRI", type:"버프", maxLv:1, spCost:10, cooldown:3000, req:{"렉스 디비나":5}, emoji:"💥", desc:"다음 공격 피해 2배.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -64050,8 +64255,8 @@ const DB_SKILLS = {
   return {msg:`🪤 <b>[앵클 스네어 Lv.${slv}]</b> 적 전체 이동 불가! (${3+slv}턴)`, type:'system'};
 }}
 ,"플래셔":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"실명 함정 설치.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.blind=4+slv; });
-  return {msg:`🪤 <b>[플래셔 Lv.${slv}]</b> 실명 함정! 적 전체 암흑! (${4+slv}턴)`, type:'system'};
+  G.battles.forEach(m=>applyMobStatus(m,'blind',{srcLv:p.lv,log}));
+  return {msg:`🪤 <b>[플래셔 Lv.${slv}]</b> 실명 함정! 섬광이 터집니다!`, type:'system'};
 }}
 ,"쇼크웨이브 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:4000, req:{"앵클 스네어":1}, emoji:"🪤", desc:"SP 흡수 함정 설치.", effect(p,s,t,slv){
   let steal=slv*30;
@@ -64145,9 +64350,9 @@ const DB_SKILLS = {
   return {msg:`🍎 <b>[이둔의 사과 Lv.${slv}]</b> Max HP +${slv*100}! (${20+slv*5}턴)`, type:'level-up'};
 }}
 ,"팽 보이스":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:1, spCost:25, cooldown:5000, emoji:"📢", desc:"괴성으로 혼란 및 출혈. 보스 무효.", effect(p,s,t,slv){
-  if(!t.statusEffects)t.statusEffects={};
-  t.statusEffects.chaos=3; t.statusEffects.bleeding=5;
-  return {msg:`📢 <b>[팽 보이스]</b> 괴성! 혼란+출혈!`, type:'system'};
+  
+  applyMobStatus(t,'chaos',{srcLv:p.lv,log}); applyMobStatus(t,'bleeding',{srcLv:p.lv,log});
+  return {msg:`📢 <b>[팽 보이스]</b> 괴성을 지릅니다!`, type:'system'};
 }}
 ,"심연속으로":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:5, spCost:(l)=>40+l*5, cooldown:20000, req:{"자장가":1}, emoji:"🌌", desc:"심연의 기운으로 적 전체를 공격. 피해량의 50%를 HP로 흡수. Lv당 위력 증가.", effect(p,s,t,slv){
   let totalDmg=0;
@@ -64160,11 +64365,11 @@ const DB_SKILLS = {
   return {msg:`🌌 <b>[심연속으로 Lv.${slv}]</b> 심연의 물결! 적 전체 <span class="hl-dmg">${totalDmg}</span> 피해, HP +${heal} 흡수!`, type:'crit'};
 }}
 ,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:50, cooldown:15000, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)범위 내 스킬 사용 불가.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.silence=10; });
+  G.battles.forEach(m=>applyMobStatus(m,'silence',{secs:60,srcLv:p.lv,log}));
   return {msg:`🐺 <b>[울부짖는 로키]</b> (앙상블) 범위 내 스킬 사용 불가!`, type:'system'};
 }}
 ,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:50, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)범위 내 SP 자연회복 불가, 이동속도 감소.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.chaos=10; });
+  G.battles.forEach(m=>applyMobStatus(m,'chaos',{secs:60,srcLv:p.lv,log}));
   return {msg:`🌀 <b>[영원의 혼돈]</b> (앙상블) 범위 내 혼돈!`, type:'system'};
 }}
 ,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>50, cooldown:15000, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)속성 저항 증가.", effect(p,s,t,slv){
@@ -64199,8 +64404,8 @@ const DB_SKILLS = {
   return {msg:`💃 <b>[막춤 Lv.${slv}]</b> SP 기반 범위 피해! <span class="hl-dmg">${Math.floor(p.sp*0.05*slv)}</span>!`, type:'crit'};
 }}
 ,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:5, spCost:(l)=>25, cooldown:5000, req:{"앵콜":1}, emoji:"😱", desc:"광역 혼란.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.chaos=3+slv; });
-  return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 적 전체 혼란! (${3+slv}턴)`, type:'system'};
+  G.battles.forEach(m=>applyMobStatus(m,'chaos',{srcLv:p.lv,log}));
+  return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 날카로운 비명!`, type:'system'};
 }}
 ,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"막춤":3}, emoji:"🎶", desc:"범위 내 플레이어 명중률 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -64234,7 +64439,7 @@ const DB_SKILLS = {
   let el=(DB.elementMatrix&&DB.elementMatrix["지속성"]&&DB.elementMatrix["지속성"][t.element]||100)/100;
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*1.25*el,t,s,t.softDef,0,true);
   t.currentHp-=d;
-  if(Math.random()<0.15){ if(!t.statusEffects)t.statusEffects={}; t.statusEffects.blind=3; }
+  applyMobStatus(t,'blind',{chance:0.15,srcLv:p.lv,log});
   return {msg:`🏜️ <b>[모래 뿌리기]</b> <span class="hl-dmg">${d}</span> 피해! 실명 확률!`, type:'crit'};
 }}
 ,"돌 줍기":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:0, cooldown:2000, emoji:"🪨", desc:"돌 1개 획득.", effect(p,s,t,slv){
@@ -64265,7 +64470,7 @@ const DB_SKILLS = {
 }}
 ,"인챈트 포이즌":{ rank:2, job:"JOB_ASN", type:"버프", maxLv:10, spCost:(l)=>30, cooldown:6000, req:{"인베넘":1}, emoji:"☠️", desc:"무기에 독속성 부여. 독 상태이상 확률.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.enchantPoison={turns:20+slv*10, poisonChance:0.05+slv*0.03};
+  p.statusEffects.enchantPoison={turns:20+slv*10, poisonChance:0.05+slv*0.03, poisonSecs:slv*10};
   return {msg:`☠️ <b>[인챈트 포이즌 Lv.${slv}]</b> 무기에 독속성 부여! 독 확률 ${Math.floor((0.05+slv*0.03)*100)}%!`, type:'level-up'};
 }}
 ,"포이즌 리액트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>40, cooldown:6000, req:{"인챈트 포이즌":3}, emoji:"☠️", desc:"독속성 공격 반격 또는 비독속성 최대 5회 반격.", effect(p,s,t,slv){
@@ -64274,21 +64479,21 @@ const DB_SKILLS = {
   return {msg:`☠️ <b>[포이즌 리액트 Lv.${slv}]</b> 독 반격 준비! ${slv}회`, type:'level-up'};
 }}
 ,"베넘 더스트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>30, cooldown:5000, req:{"인챈트 포이즌":5}, emoji:"☠️", desc:"2×2 독 장판 설치. Red Gem 소모.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.poison=5+slv*2; });
-  return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성! 적 전체 독!`, type:'system'};
+  G.battles.forEach(m=>applyMobStatus(m,'poison',{srcLv:p.lv,log}));
+  return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성!`, type:'system'};
 }}
 ,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>40+(l*3), cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"독 폭탄 설치 후 지연 폭발 ATK 최대 1400%.", effect(p,s,t,slv){
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*(8.0+slv*0.6),t,s,t.softDef,0,true);
   t.currentHp-=d;
-  if(!t.statusEffects)t.statusEffects={}; t.statusEffects.poison=8;
-  return {msg:`💀 <b>[베넘 스플래셔 Lv.${slv}]</b> 독 폭발! <span class="hl-dmg">${d}</span>! 독 부여!`, type:'crit'};
+  applyMobStatus(t,'poison',{srcLv:p.lv,log});
+  return {msg:`💀 <b>[베넘 스플래셔 Lv.${slv}]</b> 독 폭발! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
 ,"소닉 가속":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:1, spCost:0, emoji:"⚡", desc:"소닉 블로우 명중 +90%, 피해 +90%.", effect:null }
 ,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:35, cooldown:4000, emoji:"🗡️", desc:"장착한 베넘 나이프 투척. ATK 500%+ 독 부여.", effect(p,s,t,slv){
   let d=physicalCardDamage((s.baseAtk+s.weaponAtk)*5,t,s,t.softDef,0,true);
   t.currentHp-=d;
-  if(!t.statusEffects)t.statusEffects={}; t.statusEffects.poison=8;
-  return {msg:`🗡️ <b>[베넘 나이프]</b> 나이프 투척! <span class="hl-dmg">${d}</span>! 독!`, type:'crit'};
+  applyMobStatus(t,'poison',{srcLv:p.lv,log});
+  return {msg:`🗡️ <b>[베넘 나이프]</b> 나이프 투척! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
 
 // ══════════════════════════════════════════════
@@ -67206,6 +67411,13 @@ function renderInvPanel(){
 
 // [UI-⑥] 속성 앞글자 → 아이콘
 const ELEM_ICO={'무':'⚪','화':'🔥','수':'💧','풍':'💨','지':'⛰️','독':'☠️','성':'✨','암':'🌑','염':'👻','불':'💀'};
+function mobStatusBadges(m){
+  let se=m.statusEffects||{};
+  return Object.keys(se).filter(k=>se[k]>0).map(k=>{
+    let d=DB.statusEffects[k==='stoneCurse'?'stone':k]; if(!d) return '';
+    return ` <span class="s-badge ${d.cssClass}" title="${d.name}">${d.emoji}${d.name} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
+  }).join('');
+}
 function renderMonsters(){
   if(G.silentMode) return; // [P0-02③] 무음 모드
   let ml=$('mon-list'); if(!ml)return;
@@ -67218,7 +67430,7 @@ function renderMonsters(){
     let eIco=ELEM_ICO[eStr[0]]||'⚪';
     let meta=`Lv.${m.lv||'?'} · ${eIco}${eStr.replace('속성','')}${m.elementLv||''} · ${(m.size||'?')} · ${m.race||'?'}`;
     let dist=(m.distance&&m.distance>1)?`<span class="mon-dist" title="거리 ${m.distance} — 원거리/접근 중">↔${m.distance}</span>`:'';
-    h+=`<div class="mon-card${i===0?' active':''}${m.isMvp?' mvp':''}${i>=3?' mon-extra':''}"><div class="mon-emoji">${m.emoji}</div><div class="mon-info"><div class="mon-name">${m.name}${m.isMvp?' <span class="mvp-badge">👑MVP</span>':''}${dist}</div><div class="mon-meta">${meta}</div><div class="mon-hp-track"><div class="mon-hp-fill" style="width:${pct}%"></div></div><div class="mon-hp-txt">${m.currentHp}/${m.hp}</div></div></div>`;
+    h+=`<div class="mon-card${i===0?' active':''}${m.isMvp?' mvp':''}${i>=3?' mon-extra':''}"><div class="mon-emoji">${m.emoji}</div><div class="mon-info"><div class="mon-name">${m.name}${m.isMvp?' <span class="mvp-badge">👑MVP</span>':''}${dist}${mobStatusBadges(m)}</div><div class="mon-meta">${meta}</div><div class="mon-hp-track"><div class="mon-hp-fill" style="width:${pct}%"></div></div><div class="mon-hp-txt">${m.currentHp}/${m.hp}</div></div></div>`;
   });
   // [P1-13] 모바일 상황 카드는 CSS로 최대 3마리 — 나머지는 한 줄로 요약
   if(G.battles.length>3) h+=`<div class="mon-more">외 ${G.battles.length-3}마리</div>`;
@@ -68550,11 +68762,11 @@ function processTurn(){
         if(p.statusEffects&&p.statusEffects.lexAeterna) delete p.statusEffects.lexAeterna;
         // 인챈트 포이즌: 스킬 명중 시 독 부여 확률
         if(t&&t.currentHp>0&&p.statusEffects&&p.statusEffects.enchantPoison){
-          if(Math.random()<(p.statusEffects.enchantPoison.poisonChance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects.poison=8;log(`☠️ <b>[인챈트 포이즌]</b> ${t.name} 독 감염!`,'system');}
+          applyMobStatus(t,'poison',{chance:p.statusEffects.enchantPoison.poisonChance||0,secs:p.statusEffects.enchantPoison.poisonSecs,srcLv:p.lv,log});
         }
         // 화살 hitEffect: 스킬 명중 시 장착 화살 상태이상 확률 발동
         if(s.usesArrow&&t&&t.currentHp>0){
-          for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;if(Math.random()<(_he.chance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects[_he.se]=_he.turns;const _seN={poison:'☠️ 독',stun:'😵 스턴',sleep:'💤 수면',freeze:'🧊 동빙',blind:'🌑 암흑',silence:'🤐 침묵',curse:'👻 저주'};log(`${_seN[_he.se]||_he.se} <b>[${_ai.emoji||'🏹'}${_an}]</b> ${t.name} ${_seN[_he.se]||_he.se} 부여!`,'system');}break;}}
+          for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;if(MOB_STATUS_DEF[_he.se])applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.lv,log});else if(Math.random()<(_he.chance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects[_he.se]=_he.turns;const _seN={poison:'☠️ 독',stun:'😵 스턴',sleep:'💤 수면',freeze:'🧊 동빙',blind:'🌑 암흑',silence:'🤐 침묵',curse:'👻 저주'};log(`${_seN[_he.se]||_he.se} <b>[${_ai.emoji||'🏹'}${_an}]</b> ${t.name} ${_seN[_he.se]||_he.se} 부여!`,'system');}break;}}
         }
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
@@ -68589,7 +68801,7 @@ function processTurn(){
 
       // ── [ 플레이어: 평타 및 크리티컬 처리 ] ──
       if(!sUsed){
-        let hr=Math.max(5,Math.min(95,80+(s.hit-(t.flee||0)))); if(se.blind)hr=Math.floor(hr*0.75);
+        let hr=Math.max(5,Math.min(95,80+(s.hit-mobFlee(t)))); if(se.blind)hr=Math.floor(hr*0.75);
         if(Math.random()*100<=hr){
           let isC=Math.random()*100 < Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor(t.lv/5));
           let {tot,rawAtk,effSoftDef,effHardDef,szP,elM,wpNegated}=normalWeaponDamage(p,s,t,se,DB,isC);
@@ -68659,11 +68871,11 @@ function processTurn(){
           else { log(`⚔ <b>[일반 공격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span> 피해.${advStr}${wpStr}${dmgBrkStr}`,'dmg-dealt'); }
           // 인챈트 포이즌: 평타 명중 시 독 부여 확률
           if(t.currentHp>0&&p.statusEffects&&p.statusEffects.enchantPoison){
-            if(Math.random()<(p.statusEffects.enchantPoison.poisonChance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects.poison=8;log(`☠️ <b>[인챈트 포이즌]</b> ${t.name} 독 감염!`,'system');}
+            applyMobStatus(t,'poison',{chance:p.statusEffects.enchantPoison.poisonChance||0,secs:p.statusEffects.enchantPoison.poisonSecs,srcLv:p.lv,log});
           }
           // 화살 hitEffect: 평타 명중 시 장착 화살 상태이상 확률 발동
           if(s.usesArrow&&t.currentHp>0){
-            for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;if(Math.random()<(_he.chance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects[_he.se]=_he.turns;const _seN={poison:'☠️ 독',stun:'😵 스턴',sleep:'💤 수면',freeze:'🧊 동빙',blind:'🌑 암흑',silence:'🤐 침묵',curse:'👻 저주'};log(`${_seN[_he.se]||_he.se} <b>[${_ai.emoji||'🏹'}${_an}]</b> ${t.name} ${_seN[_he.se]||_he.se} 부여!`,'system');}break;}}
+            for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;if(MOB_STATUS_DEF[_he.se])applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.lv,log});else if(Math.random()<(_he.chance||0)){if(!t.statusEffects)t.statusEffects={};t.statusEffects[_he.se]=_he.turns;const _seN={poison:'☠️ 독',stun:'😵 스턴',sleep:'💤 수면',freeze:'🧊 동빙',blind:'🌑 암흑',silence:'🤐 침묵',curse:'👻 저주'};log(`${_seN[_he.se]||_he.se} <b>[${_ai.emoji||'🏹'}${_an}]</b> ${t.name} ${_seN[_he.se]||_he.se} 부여!`,'system');}break;}}
           }
           // 오토 스펠: 평타 명중 시 확률로 마법 자동 발동
           if(t.currentHp>0&&p.statusEffects&&p.statusEffects.autoSpell&&Math.random()<(p.statusEffects.autoSpell.rate||0)){
@@ -68712,6 +68924,7 @@ function processTurn(){
   for(let i=0;i<G.battles.length;i++){
     let m=G.battles[i];
     if(m.currentHp<=0) continue; // 사망 몬스터 공격 차단
+    tickMobStatus(m, log); // 독·출혈 피해와 상태이상 남은 시간
     let aiDecision=evaluateMonsterAi(m);
     if(!aiDecision.canCounterattack){
       m.aiState='idle';
@@ -68762,6 +68975,10 @@ function processTurn(){
         recordCombatEvent('monster_action_skipped',{entityId:m.entityId,monster:m.name||'',reason:'immobile',sourceId:m.sourceId||null});
         continue;
       }
+      if(!mobCanApproach(m)){
+        log(m.statusEffects.chaos>0?`🌀 <b>${m.name}</b>${josa(m.name,'이가')} 혼란에 빠져 엉뚱한 곳을 헤맵니다.`:`👻 <b>${m.name}</b>${josa(m.name,'이가')} 저주로 느리게 다가옵니다.`,'system');
+        continue;
+      }
       m.distance--;
       m.aiState='chase'; if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='chase';
       log(`🏃 <b>${m.name}</b>${josa(m.name,'이가')} 접근 중... <span style="color:var(--text-dim)">(거리 ${m.distance+1} → ${m.distance})</span>`,'system');
@@ -68787,7 +69004,7 @@ function processTurn(){
       log(`✨ <b>[완전 회피]</b> ${m.name}의 공격을 모두 흘려냈습니다! (PD ${s.pd}%)`,'miss'); continue;
     }
     if(attackCount === 0){ continue; } // 플레이어가 빨라서 몬스터 공격 기회 없음
-    let mh=Math.max(5,Math.min(95,80+((m.hit||0)-fl)));
+    let mh=Math.max(5,Math.min(95,80+(mobHit(m)-fl)));
     
     for(let ac=0; ac<attackCount; ac++){
       if(m.currentHp<=0) break; // 반사·피격 발동으로 쓰러진 몬스터는 이어 때리지 않는다
@@ -68795,7 +69012,7 @@ function processTurn(){
       else { 
         let skillUsed = false;
         // 🦇 [보스 & 속성 스킬] 15% 확률로 몬스터 전용 스킬 시전!
-        if(Math.random() < 0.15 && ac === 0) {
+        if(Math.random() < 0.15 && ac === 0 && mobCanCast(m)) {
             let skName = "배쉬", skDesc = "무기로 강력한 타격을 날립니다!", mul = 1.4;
             if(m.hp >= 40000) {
                 let bossSkills = [ {n:"헬 저지먼트", d:"지옥의 심판이 떨어집니다! (치명적 광역)", m:2.2}, {n:"어스 퀘이크", d:"대지가 비명을 지르며 진동합니다!", m:2.0}, {n:"맥스 페인", d:"받은 고통을 배로 갚아주는 반격!", m:1.8} ];
@@ -68815,7 +69032,7 @@ function processTurn(){
           if(isSkillMagic){
             mdg = Math.max(1, Math.floor((m.atk * mul - s.softMDef) * (1 - s.hardMDef/100)));
           } else {
-            mdg = Math.max(1, Math.floor((m.atk * mul - s.softDef) * (1 - s.hardDef/100)));
+            mdg = Math.max(1, Math.floor((mobAtk(m) * mul - s.softDef) * (1 - s.hardDef/100)));
           }
           if(p.statusEffects&&p.statusEffects.devotion) mdg=Math.max(1,Math.floor(mdg*(1-p.statusEffects.devotion.dmgReduce)));
           // C. 디바인 프로텍션: 암/불사 속성 몬스터 피해 감소
@@ -68845,7 +69062,7 @@ function processTurn(){
             if(Math.random()<(p.statusEffects.autoGuard.rate||0)){log(`🛡️ <b>[오토 가드]</b> 공격 차단!`,'system');continue;}
           }
           // 몬스터 물리 피해: (ATK - softDef) * (1 - hardDef/100)
-          let mraw = Math.floor(m.atk*(0.9+Math.random()*0.2));
+          let mraw = Math.floor(mobAtk(m)*(0.9+Math.random()*0.2));
           let mdg = Math.max(1, Math.floor((mraw - s.softDef) * (1 - s.hardDef/100))); if(p.statusEffects&&p.statusEffects.devotion)mdg=Math.max(1,Math.floor(mdg*(1-p.statusEffects.devotion.dmgReduce)));
           // C. 디바인 프로텍션: 암/불사 속성 피해 감소
           { let dvLv=(p.skills&&p.skills["디바인 프로텍션"])||0;
@@ -79961,6 +80178,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
       break;
     case 'seProc':
       // 원본: 이벤트가 존재하면(=원래 cardEff.seProc가 있었으면) 항상 random() 1회 호출.
+      if (MOB_STATUS_DEF[evt.se]) { applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.lv, log: log, random: random }); break; }
       if (random() < evt.chance) {
         if (!t.statusEffects) t.statusEffects = {};
         t.statusEffects[evt.se] = evt.turns;
@@ -80000,15 +80218,12 @@ function _triggerOnHitEvent(context, evt, log, random) {
         t.statusEffects.stun = 3;
         log('⚡ <b>[스턴]</b> ' + t.name + ' 스턴!', 'system');
       }
-      if (evt.confusion && random() < evt.confusion) {
-        if (!t.statusEffects) t.statusEffects = {};
-        t.statusEffects.confusion = 5;
-        log('😵 <b>[혼란]</b> ' + t.name + ' 혼란!', 'system');
-      }
+      if (evt.confusion) applyMobStatus(t, 'chaos', { chance: evt.confusion, srcLv: p.lv, log: log, random: random });
       if (evt.random_debuff && random() < evt.random_debuff) {
         var dbs = ['stun', 'silence', 'sleep', 'blind', 'confusion'];
         var d = dbs[Math.floor(random() * dbs.length)];
         if (!t.statusEffects) t.statusEffects = {};
+        if (d !== 'stun' && d !== 'sleep') { applyMobStatus(t, d, { srcLv: p.lv, log: log, random: random }); break; }
         t.statusEffects[d] = 3;
         log('💀 <b>[로드오브데스]</b> ' + t.name + ' [' + d + ']!', 'system');
       }
@@ -80031,11 +80246,99 @@ function _triggerOnHitEvent(context, evt, log, random) {
 
 // rAthena pre-RE e985006: bAddClass applies to weapon damage; penetration replaces
 // ordinary DEF reduction with (hard DEF + soft DEF)/100. Critical hits do not pierce.
+// ── 몬스터에게 걸리는 독·저주·침묵·혼란·암흑·출혈 (2026-12-31, rAthena pre-re b8c1634 status.cpp) ──
+// 값 = 남은 초. 스턴·수면·동빙·석화는 이 표에 없고 예전 방식(몬스터 차례 수) 그대로다.
+var MOB_STATUS_DEF = {
+  poison:   { name: '독',   emoji: '☠️', secs: 60 },
+  curse:    { name: '저주', emoji: '👻', secs: 30 },
+  silence:  { name: '침묵', emoji: '🤐', secs: 30 },
+  chaos:    { name: '혼란', emoji: '🌀', secs: 30 },
+  blind:    { name: '암흑', emoji: '🌑', secs: 30 },
+  bleeding: { name: '출혈', emoji: '🩸', secs: 120 },
+};
+// status_get_sc_def: 대상 능력치로 확률과 지속시간이 줄어든다. 걸린 초를 돌려준다(0 = 안 걸림).
+// opt: { chance:0~1(기본 1), secs, srcLv, log, random }
+function applyMobStatus(m, key, opt) {
+  if (key === 'confusion') key = 'chaos';
+  var def = MOB_STATUS_DEF[key]; if (!def || !m || m.currentHp <= 0) return 0;
+  opt = opt || {};
+  var log = opt.log || function () {}, random = opt.random || Math.random;
+  var tag = def.emoji + ' <b>[' + def.name + ']</b> ' + (m.emoji || '') + m.name;
+  var se = m.statusEffects || (m.statusEffects = {});
+  if (se[key] > 0) return 0;                                  // 걸려 있는 동안은 다시 걸리지 않는다
+  var full = !(opt.chance < 1);
+  if (m.isMvp) { if (full) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
+  var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
+  var srcLv = opt.srcLv || m.lv || 1, ms = (opt.secs || def.secs) * 1000;
+  var scDef = vit * 100, scDef2 = luk * 10 + ((m.lv || 1) - srcLv) * 10, tickDef = null, tickDef2 = luk * 10;
+  if (key === 'poison') { ms /= 2; tickDef = vit * 200 / 3; tickDef2 = 0; }
+  else if (key === 'curse') {
+    if (m.luk === 0) return 0;                                // LUK 0이면 저주 면역
+    scDef = luk * 100; scDef2 = luk * 10 - srcLv * 10; tickDef = vit * 100;
+  }
+  else if (key === 'blind') scDef = (vit + int) * 50;
+  else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
+  scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
+  var rate = Math.round((full ? 1 : opt.chance) * 10000);
+  rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
+  if (rate < 10000 && (rate <= 0 || random() * 10000 >= rate)) { if (full) log(tag + ' — 저항했습니다.', 'miss'); return 0; }
+  ms = ms - ms * (tickDef === null ? scDef : Math.min(tickDef, 10000)) / 10000 - tickDef2;
+  var secs = Math.max(1, Math.round(ms / 1000));
+  if (key === 'bleeding') m._bleedSec = 0;
+  if (!Object.keys(MOB_STATUS_DEF).some(function (k) { return se[k] > 0; })) m._seAt = Date.now();
+  se[key] = secs;
+  log(tag + ' ' + def.name + ' 상태! (' + secs + '초)', 'system');
+  return secs;
+}
+// 실제 1초마다 지속 피해와 남은 시간을 처리한다(플레이어 쪽 procPlayerStatusTick과 같은 시계).
+function tickMobStatus(m, log, random) {
+  var se = m.statusEffects; if (!se) return;
+  var keys = Object.keys(MOB_STATUS_DEF).filter(function (k) { return se[k] > 0; });
+  if (!keys.length) return;
+  random = random || Math.random;
+  var now = Date.now();
+  if (!m._seAt || m._seAt > now) m._seAt = now;
+  var n = Math.floor((now - m._seAt) / 1000); if (n < 1) return;
+  if (n > 5) { n = 5; m._seAt = now; } else m._seAt += n * 1000; // 사냥을 멈춰 둔 시간은 세지 않는다
+  var maxHp = m.maxHp || m.hp, pTotal = 0;
+  while (n-- > 0) {
+    if (se.poison > 0) {                                      // 초당 2 + 최대 HP 0.5%, HP 25%에서 멈춤
+      var d = 2 + Math.floor(maxHp / 200);
+      if (m.currentHp > Math.max(Math.floor(maxHp / 4), d)) { m.currentHp -= d; pTotal += d; }
+    }
+    if (se.bleeding > 0 && (m._bleedSec = (m._bleedSec || 0) + 1) % 10 === 0) { // 10초마다 200~799, 죽이지는 않음
+      var b = Math.min(200 + Math.floor(random() * 600), m.currentHp - 1);
+      if (b > 0) { m.currentHp -= b; log('🩸 <b>[출혈]</b> ' + m.name + ' <span class="hl-dmg">' + b + '</span> 피해!', 'combat'); }
+    }
+    keys.forEach(function (k) {
+      if (se[k] > 0 && --se[k] <= 0) { delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
+    });
+  }
+  if (pTotal > 0) log('☠️ <b>[독]</b> ' + m.name + ' <span class="hl-dmg">' + pTotal + '</span> 피해!', 'combat');
+}
+function _mobHas(m, key) { return !!(m && m.statusEffects && m.statusEffects[key] > 0); }
+function mobCut25(v) { return v - Math.trunc(v * 25 / 100); }
+// 저주: 물리 공격력 -25% / 암흑: 명중·회피 -25%
+function mobAtk(m) { return _mobHas(m, 'curse') ? m.atk * 0.75 : m.atk; }
+function mobHit(m) { return _mobHas(m, 'blind') ? mobCut25(m.hit || 0) : (m.hit || 0); }
+function mobFlee(m) { return _mobHas(m, 'blind') ? mobCut25(m.flee || 0) : (m.flee || 0); }
+// 침묵: 스킬을 쓰지 못한다
+function mobCanCast(m) { return !_mobHas(m, 'silence'); }
+// 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못하고, 저주면 이동 속도가 1/4이다
+function mobCanApproach(m) {
+  if (_mobHas(m, 'chaos')) return false;
+  if (!_mobHas(m, 'curse')) return true;
+  m._slowStep = (m._slowStep || 0) + 1;
+  return m._slowStep % 4 === 0;
+}
+// 독: 물리 방어(곱·감산 둘 다) 25% 감소
+function mobPhysDef(m, v) { return _mobHas(m, 'poison') && v > 0 ? Math.floor(v * 75 / 100) : v; }
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
+  softDef=mobPhysDef(target,softDef); hardDef=mobPhysDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
-    return Math.max(1,Math.floor(boosted*(Math.min(100,target.def||0)+(target.softDef||0))/100));
+    return Math.max(1,Math.floor(boosted*(Math.min(100,mobPhysDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
   }
   return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
 }
@@ -80081,7 +80384,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let tot = physicalCardDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * 1.4 * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
-  return {tot,rawAtk,effSoftDef,effHardDef,szP,elM,wpNegated};
+  return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobPhysDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
@@ -80129,6 +80432,7 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
   (fx.events.onDamaged||[]).forEach(function(evt){
     if(m.currentHp<=0) return;
     if(evt.kind==='hurtStatus'&&kind==='physical'){
+      if(MOB_STATUS_DEF[evt.se]){ applyMobStatus(m,evt.se,{chance:evt.chance,secs:evt.turns,srcLv:p.lv,log:log,random:random}); return; }
       if(random()<evt.chance){
         if(!m.statusEffects) m.statusEffects={};
         m.statusEffects[evt.se]=evt.turns;
@@ -80142,7 +80446,7 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
     }
   });
 }
-var CARD_MOB_STATUS_NAME={stun:'스턴',freeze:'동빙',sleep:'수면',stoneCurse:'석화'};
+var CARD_MOB_STATUS_NAME={poison:'독',curse:'저주',silence:'침묵',chaos:'혼란',blind:'암흑',bleeding:'출혈',stun:'스턴',freeze:'동빙',sleep:'수면',stoneCurse:'석화'};
 // 근접 물리 처치 회복(bSPGainRace/bSPGainValue/bHPGainValue)
 function applyCardKillGain(p,mon,stats,log){
   if(!stats||stats.isRangedWeapon) return;

@@ -18,8 +18,11 @@ STATUS = {'Poison': 'poison', 'Stun': 'stun', 'Freeze': 'freeze', 'Stone': 'ston
           'Blind': 'blind', 'Silence': 'silence', 'Sleep': 'sleep', 'Bleeding': 'bleeding', 'Confusion': 'chaos'}
 STATUS_KO = {'Poison': '독', 'Stun': '스턴', 'Freeze': '동빙', 'Stone': '석화', 'Curse': '저주', 'Blind': '암흑',
              'Silence': '침묵', 'Sleep': '수면', 'Bleeding': '출혈', 'Confusion': '혼란'}
-# 몬스터에게 걸었을 때 실제로 행동을 막는 상태만(processTurn 몬스터 턴이 읽는 키, 턴 수는 기존 스킬 관례).
-MOB_STATUS = {'Stun': ('stun', 3), 'Freeze': ('freeze', 3), 'Sleep': ('sleep', 3), 'Stone': ('stoneCurse', 4)}
+# 몬스터에게 걸었을 때 실제로 작동하는 상태. 앞의 넷은 몬스터 차례 수(기존 스킬 관례).
+MOB_STATUS = {'Stun': ('stun', 3), 'Freeze': ('freeze', 3), 'Sleep': ('sleep', 3), 'Stone': ('stoneCurse', 4),
+              # 아래 여섯은 초 단위(원작 NPC_* Duration2). 저항 계산은 source/item-effects.js applyMobStatus
+              'Poison': ('poison', 60), 'Curse': ('curse', 30), 'Silence': ('silence', 30), 'Confusion': ('chaos', 30),
+              'Blind': ('blind', 30), 'Bleeding': ('bleeding', 120)}
 GROUP = {'Goblin': '고블린', 'Kobold': '코볼트', 'Orc': '오크', 'Golem': '골렘', '3': '오크'}
 SKILL = {
  'TF_DOUBLE': '더블 어택', 'TF_POISON': '인베넘', 'TF_DETOXIFY': '해독', 'TF_HIDING': '하이딩', 'TF_STEAL': '스틸',
@@ -331,7 +334,7 @@ STAT_KO = {'str': 'STR', 'agi': 'AGI', 'vit': 'VIT', 'int': 'INT', 'dex': 'DEX',
 PCT_KO = {'maxHpPct': 'Max HP', 'maxSpPct': 'Max SP', 'hpRegenPct': 'HP 자연 회복력', 'spRegenPct': 'SP 자연 회복력', 'matkPct': 'MATK',
           'spCostRatePct': '스킬 SP 소모', 'aspdRatePct': '공격속도', 'rangedAtkPct': '원거리 무기 공격 피해', 'critDmgPct': '크리티컬 피해',
           'physicalDamagePct': '물리 피해', 'bossAtk': '보스형 몬스터에게 주는 피해'}
-MOB_KO = {'stun': '스턴', 'freeze': '동빙', 'sleep': '수면', 'stoneCurse': '석화'}
+MOB_KO = {se: STATUS_KO[k] for k, (se, _) in MOB_STATUS.items()}
 IMM_KO = {v: STATUS_KO[k] for k, v in STATUS.items()}
 JOB_KO = {'Job_Priest': '프리스트', 'Job_Novice': '노비스', 'Job_SuperNovice': '슈퍼노비스', 'Job_Rogue': '로그', 'Job_Sage': '세이지',
           'Job_Assassin': '어쌔신', 'Job_Dancer': '댄서'}
