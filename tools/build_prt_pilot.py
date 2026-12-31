@@ -59,7 +59,11 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                "npc/pre-re/mobs/dungeons/gefenia.txt",
                # 옛 지역 6곳 (2026-12-31) — 이름없는 섬 수도원·쿤룬·모스코비아·마누크. 차원 균열은 morocc.txt의 moc_fild21·22, 끝없는 탑은 TOWER_FILE
                "npc/pre-re/mobs/dungeons/abbey.txt", "npc/pre-re/mobs/fields/gonryun.txt", "npc/pre-re/mobs/dungeons/gon_dun.txt",
-               "npc/pre-re/mobs/fields/moscovia.txt", "npc/pre-re/mobs/dungeons/mosk_dun.txt", "npc/pre-re/mobs/fields/manuk.txt"]
+               "npc/pre-re/mobs/fields/moscovia.txt", "npc/pre-re/mobs/dungeons/mosk_dun.txt", "npc/pre-re/mobs/fields/manuk.txt",
+               # 옛 지역 5곳 (2026-12-31) — 루티에·킬 하이르·아마쯔·용지성·스플렌디드. 포트말라야는 리뉴얼 지역이라 pre-re 자료가 없어 옛 배치를 둔다
+               "npc/pre-re/mobs/fields/lutie.txt", "npc/pre-re/mobs/dungeons/xmas_dun.txt", "npc/pre-re/mobs/dungeons/kh_dun.txt",
+               "npc/pre-re/mobs/fields/amatsu.txt", "npc/pre-re/mobs/dungeons/ama_dun.txt",
+               "npc/pre-re/mobs/fields/louyang.txt", "npc/pre-re/mobs/dungeons/lou_dun.txt", "npc/pre-re/mobs/fields/splendide.txt"]
 
 # 끝없는 탑(2026-12-31): 출현 파일이 없고 인스턴스 스크립트가 층마다 부른다. 원작처럼 25층씩 한 맵(1@tower~4@tower)으로 모으고
 # 층 보스(MVP)는 일반 출현에서 뺀다. 5·6층 맵(100층 이후 연출)은 만들지 않는다
@@ -72,7 +76,8 @@ PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
                    r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d"
-                   r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower)$")
+                   r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower"
+                   r"|xmas_fild01|xmas_dun0\d|kh_dun0\d|ama_fild01|ama_dun0\d|lou_fild01|lou_dun0\d|spl_fild0\d)$")
 
 
 def group_of(map_id):
@@ -198,6 +203,23 @@ def group_of(map_id):
         return "모스코비아 던전", f"모스코비아 던전 {int(map_id[-2:])}층"
     if map_id.startswith("man_fild"):
         return "마누크 필드", f"마누크 필드 {map_id[-2:]}"
+    # 옛 지역 5곳(2026-12-31)
+    if map_id == "xmas_fild01":
+        return "루티에 필드", "루티에 필드"
+    if map_id.startswith("xmas_dun"):
+        return "루티에 장난감 공장", f"장난감 공장 {int(map_id[-2:])}층"
+    if map_id.startswith("kh_dun"):
+        return "기계인형 던전(킬 하이르)", f"기계인형 던전 {int(map_id[-2:])}층"
+    if map_id == "ama_fild01":
+        return "아마쯔 필드", "아마쯔 필드"
+    if map_id.startswith("ama_dun"):
+        return "아마쯔 던전", f"아마쯔 던전 {int(map_id[-2:])}층"
+    if map_id == "lou_fild01":
+        return "용지성 필드", "용지성 필드"
+    if map_id.startswith("lou_dun"):
+        return "용지성 던전", f"용지성 던전 {int(map_id[-2:])}층"
+    if map_id.startswith("spl_fild"):
+        return "스플렌디드 필드", f"스플렌디드 필드 {map_id[-2:]}"
     if map_id.endswith("@tower"):
         n = int(map_id[0])
         return "끝없는 탑", f"끝없는 탑 {n * 25 - 24}~{min(n * 25, 99)}층"
@@ -235,6 +257,8 @@ BRIDGE_RULES = [
     # 쿤룬·모스코비아 마을(TextRag에 없음, 원작은 알베르타에서 배) — 기존 항구 「로컬라이징 투어」로 잇는다
     (r"^gonryun$", "로컬라이징 투어"),
     (r"^moscovia$", "로컬라이징 투어"),
+    (r"^(?:amatsu|louyang)$", "로컬라이징 투어"),
+    (r"^xmas$", "루티에"),
     (r"^mid_camp$", "이세계 캠프(아쉬바쿰)"),
 ]
 # 몬스터 없는 통로 맵(다리 대상도 아님): 양쪽 이웃을 바로 잇는다. 피라미드 지하 연결 통로(1층 <-> 5층)
@@ -245,7 +269,8 @@ BRIDGE_RULES = [
 # 타나토스 타워 계단(thana_step, 몬스터 없음)은 상층부 방 07~12를 잇는 통로라 접는다
 # 타나토스 타워 연출 맵(tha_scene01, 몬스터 없음)은 휘겔 필드 01 <-> 타워 1층 통로라 접는다
 PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "thana_step", "tha_scene01",
-               "nameless_i", "nameless_in", "mosk_fild01"}  # 이름없는 섬의 낮·건물 안, 모스코비아 고래섬 앞(몬스터 없음)
+               "nameless_i", "nameless_in", "mosk_fild01",
+               "ama_in01"}  # 이름없는 섬의 낮·건물 안, 모스코비아 고래섬 앞(몬스터 없음)
 # 같은 곳의 다른 판본 맵: 원정대가 들어온 뒤의 차원 균열(moc_fild22b)은 차원 균열 2로 본다
 SAME_MAP = {"moc_fild22b": "moc_fild22"}
 # 변환하지 않는 원작 맵
@@ -256,6 +281,7 @@ SAME_MAP = {"moc_fild22b": "moc_fild22"}
 # 라헬 퀘스트 맵 — 얼음 동굴 4층(ice_dun04, 퀘스트로만 가는 방, 원작 pre-re 출현 없음)·성역 이미르 방(que_san04)
 EXCLUDE = {"mosk_que", "mosk_in", "manuk", "gef_dun03", "jupe_cave", "lhz_cube", "thana_boss", "que_hugel",
            "ice_dun04", "que_san04",
+           "splendide",  # 스플렌디드 마을(TextRag에 없음) — 필드 02에서 이세계 캠프로만 오간다
            "aru_gld"}  # 아루나펠츠 공성 영지(베인스 필드 02 출구, 2026-12-12) — TextRag에 공성전 없음
 # 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
 # Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
@@ -281,7 +307,10 @@ QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"},
                   "npc/quests/quests_morocc.txt": {"moc_fild20"},
                   "npc/quests/quests_13_1.txt": {"moc_fild20", "moc_fild22b", "mid_camp"}}
 # 스크립트 변수로 이동해 자료에서 읽히지 않는 원작 길: 차원 균열의 시공의 틈(1 -> 2), 끝없는 탑 입구와 층 이동
-EXTRA_EDGES = [("moc_fild21", "moc_fild22"), ("moc_fild22", "moc_fild21"), ("alberta", "1@tower"), ("1@tower", "alberta")] + \
+# 산타(알데바란 → 루티에 필드), 킬 하이르 공장 입구와 승강기, 아마쯔 성의 던전 입구도 스크립트 길이다
+EXTRA_EDGES = [("aldebaran", "xmas_fild01"), ("yuno_fild08", "kh_dun01"), ("kh_dun01", "kh_dun02"), ("kh_dun02", "kh_dun01"),
+               ("amatsu", "ama_dun01"), ("ama_dun01", "amatsu"),
+               ("moc_fild21", "moc_fild22"), ("moc_fild22", "moc_fild21"), ("alberta", "1@tower"), ("1@tower", "alberta")] + \
               [e for n in (1, 2, 3) for e in ((f"{n}@tower", f"{n + 1}@tower"), (f"{n + 1}@tower", f"{n}@tower"))]
 WARP = re.compile(r"^([a-z0-9_]+),\d+,\d+(?:,\d+)?\t(?:warp2?)\t[^\t]+\t\d+,\d+,([a-z0-9_]+),\d+,\d+")
 SCRIPT_HEAD = re.compile(r"^([a-z0-9_]+),\d+,\d+,\d+\tscript\t")
@@ -398,7 +427,8 @@ def main():
             if ro_id in mvp_ro:
                 e["mvp"] = mvp_ro[ro_id]
                 continue
-            tr = ro_to_tr.get(ro_id)
+            # 앨리스(1275)는 게임에 둘(296·313)이라 다른 맵에서는 보류 중이다. 킬 하이르에만 296을 놓는다(2026-12-31)
+            tr = "296" if ro_id == "1275" and map_id.startswith("kh_dun") else ro_to_tr.get(ro_id)
             if not tr:
                 unmapped.append(f"{map_id} {ro_name}({ro_id})x{count}")
                 continue
@@ -533,7 +563,7 @@ def main():
         print("  다리로 한 방향 출구:", " ".join(f"{a_}->{b_}" for a_, b_ in bridge_out))
 
     out = {
-        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower·lutie·xmas_dun·kh_dun·amatsu·ama_dun·louyang·lou_dun·splendide) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,
