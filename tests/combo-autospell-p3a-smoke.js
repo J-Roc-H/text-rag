@@ -33,7 +33,7 @@ function comboLedger(s, id) {
   assert.deepStrictEqual(LB.effects, [{ type: 'event', key: 'autoSpell', subKey: null, value: { skill: '라이트닝 볼트', lv: 5, rate: 0.02 }, reason: LB.effects[0].reason }]);
   assert.deepStrictEqual(FD.effects[0].value, { skill: '프로스트 다이버', lv: 3, rate: 0.25 });
   const m = combosData.meta.statusCounts;
-  assert.deepStrictEqual([m.verified, m.unsupported, m['source-needed'], m['runtime-blocked']], [43, 49, 58, 6]);
+  assert.deepStrictEqual([m.verified, m.unsupported, m['source-needed'], m['runtime-blocked']], [43, 50, 57, 6]);
   ['rathena-pre-0065-01', 'rathena-pre-0085-01', 'rathena-pre-0091-01', 'rathena-pre-0020-01'].forEach(id => {
     assert.notStrictEqual(byId[id].status, 'verified', id + ' 승격 금지');
   });

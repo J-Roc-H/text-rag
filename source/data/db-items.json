@@ -25347,6 +25347,79 @@
     "weight": 10,
     "weightSrc": "type"
   },
+  "팬저고블린 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "prefix": "페이탈 이블",
+    "desc": "크리티컬 피해 +10% / 악마형 몬스터에게 크리티컬 +7",
+    "critDmgPct": 10,
+    "critRace": {
+      "악마": 7
+    },
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
+  },
+  "로터자이로 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "prefix": "페이탈 파이시즈",
+    "desc": "크리티컬 피해 +10% / 어류형 몬스터에게 크리티컬 +7",
+    "critDmgPct": 10,
+    "critRace": {
+      "어류": 7
+    },
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
+  },
+  "퍼씰 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "prefix": "스피릿",
+    "desc": "명중률 +10 / 회피율 +3 / 복사계열: 언데드형·악마형 몬스터에게 크리티컬 +9",
+    "flee": 3,
+    "hit": 10,
+    "cond": [
+      {
+        "if": {
+          "jobLine": [
+            "복사"
+          ]
+        },
+        "critRace": {
+          "언데드": 9,
+          "악마": 9
+        }
+      }
+    ],
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
+  },
+  "휀다르크 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "prefix": "소울게인",
+    "desc": "근접 물리로 인간형 처치 시 SP +5",
+    "killGain": [
+      {
+        "race": "인간형",
+        "sp": 5
+      }
+    ],
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
+  },
   "고블린스팀라이더 카드": {
     "type": "카드",
     "emoji": "🃏",

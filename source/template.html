@@ -3644,6 +3644,16 @@ function migrateItemLedger(ledger, mergeCount=true){
   return true;
 }
 
+// 잠정 이름이던 몬스터를 정식 이름으로 바꿀 때 처치·조우 기록(이름 키)을 옮긴다. 합산·멱등.
+const MONSTER_NAME_ALIASES = Object.freeze({ "로타르 자이로": "로터자이로", "씰": "퍼씰", "펜다크": "휀다르크" });
+function migrateMonsterLedger(ledger){
+  if(!ledger || typeof ledger !== 'object') return;
+  Object.keys(MONSTER_NAME_ALIASES).forEach(old=>{
+    if(!(old in ledger)) return;
+    const to=MONSTER_NAME_ALIASES[old]; ledger[to]=(Number(ledger[to])||0)+(Number(ledger[old])||0); delete ledger[old];
+  });
+}
+
 // 스킬 이름을 원작 정본명으로 바꿀 때 기존 세이브의 습득 레벨·토글·핫바를 잃지 않도록
 // 옛 키를 정본 키로 치환한다(ITEM_KEY_ALIASES의 스킬판). 새 이름 변경은 여기 한 줄 추가.
 const SKILL_KEY_ALIASES = Object.freeze({
@@ -3752,6 +3762,7 @@ function normalizeSave(p){
 
   migrateItemLedger(p.inventory);
   migrateItemLedger(p.cardCodex, false);
+  migrateMonsterLedger(p.killCount); migrateMonsterLedger(p.seenCount);
   migrateItemLedger(p.sellLocked, false);
   if(p.equip) Object.keys(p.equip).forEach(slot=>{ p.equip[slot]=migrateItemKey(p.equip[slot]); });
   Object.values(p.hotbar).forEach(slot=>{ if(slot && slot.type==='item') slot.name=migrateItemKey(slot.name); });

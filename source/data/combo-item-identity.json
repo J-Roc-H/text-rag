@@ -2,10 +2,10 @@
  "sourceCommit": "e985006171d2eb320ee512a653f4c83aea3d81b6",
  "totalItems": 278,
  "statusCounts": {
-  "verified": 225,
+  "verified": 227,
   "unresolved-existing": 46,
   "ambiguous": 1,
-  "missing": 6
+  "missing": 4
  },
  "items": [
   {
@@ -143,18 +143,18 @@
      ]
     },
     {
-     "textragKey": "콤보 배틀 글러브",
+     "textragKey": "글라디우스",
      "signals": [
-      "buy",
-      "atk-exact",
+      "weight",
+      "slots",
       "weaponLv"
      ]
     },
     {
-     "textragKey": "리치의 뼈 완드",
+     "textragKey": "콤보 배틀 글러브",
      "signals": [
       "buy",
-      "slots",
+      "atk-exact",
       "weaponLv"
      ]
     }
@@ -279,6 +279,14 @@
     },
     {
      "textragKey": "실크로브",
+     "signals": [
+      "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "스카풀라",
      "signals": [
       "weight",
       "def-exact",
@@ -1191,6 +1199,7 @@
      "textragKey": "이블 본 완드",
      "signals": [
       "buy",
+      "weight",
       "atk-exact",
       "slots",
       "weaponLv"
@@ -2737,15 +2746,6 @@
    ],
    "candidates": [
     {
-     "textragKey": "천상의로브",
-     "signals": [
-      "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "드래곤베스트",
      "signals": [
       "buy",
@@ -2787,6 +2787,14 @@
      "signals": [
       "buy",
       "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "카멜레온아머",
+     "signals": [
+      "buy",
       "def-exact",
       "slots"
      ]
@@ -3270,6 +3278,14 @@
      ]
     },
     {
+     "textragKey": "카멜레온아머",
+     "signals": [
+      "buy",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
      "textragKey": "플래티넘쉴드",
      "signals": [
       "buy",
@@ -3656,11 +3672,12 @@
    "rathenaItemId": 4312,
    "rathenaName": "Seal Card",
    "rathenaType": "Card",
-   "textragKey": null,
-   "status": "missing",
-   "evidenceCase": null,
+   "textragKey": "퍼씰 카드",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "드롭 원작 몬스터 ID [1317] 전부 MONSTER_AI_AUDIT.md에 확정된 원작 ID로 등재돼 있지 않음(몬스터 identity 감사가 이 ID들까지 아직 안 갔음 — 이번 아이템 identity 작업의 범위 밖)"
+    "card-scripts.json: 퍼씰 카드 = Fur_Seal_Card(Id 4312)",
+    "한국판 카드 자료(볼트 카드_무기 db.md)의 퍼씰 카드 효과가 원작 Script와 일치"
    ],
    "candidates": []
   },
@@ -4722,13 +4739,21 @@
    "rathenaItemId": 4217,
    "rathenaName": "Enchanted Peach Tree Card",
    "rathenaType": "Card",
-   "textragKey": null,
-   "status": "missing",
-   "evidenceCase": null,
+   "textragKey": "생도목 카드",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "P2-A.1이 이름 의역 후보로 남긴 '피치 트리 카드'를 실제 rAthena Script와 대조: rAthena Live_Peach_Tree_Card(Id 4217)의 실제 효과는 `bonus3 bAutoSpell,\"AL_HEAL\",1+9*(getskilllv(\"AL_HEAL\")==10),20;`(힐 오토스펠)인데, '피치 트리 카드'의 TextRAG effect는 raceBonus(식물형 +20% 피해)로 전혀 다른 효과 -- 이름만 비슷한 다른 카드로 판단, candidate 기각."
+    "card-scripts.json: 생도목 카드의 원작 Script가 Live_Peach_Tree_Card(Id 4217)와 동일(힐 자동 시전)",
+    "피치 트리 카드는 같은 카드의 다른 표기로 확정해 생도목 카드로 통합(2026-12-31)"
    ],
-   "candidates": []
+   "candidates": [
+    {
+     "textragKey": "피치 트리 카드",
+     "signals": [
+      "manual-paraphrase-review"
+     ]
+    }
+   ]
   },
   {
    "aegisName": "Loli_Ruri_Card",
@@ -5059,6 +5084,14 @@
       "buy",
       "weight",
       "def-exact"
+     ]
+    },
+    {
+     "textragKey": "카멜레온아머",
+     "signals": [
+      "buy",
+      "def-exact",
+      "slots"
      ]
     }
    ]
@@ -5724,14 +5757,6 @@
      ]
     },
     {
-     "textragKey": "천상의로브",
-     "signals": [
-      "buy",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "드래곤베스트",
      "signals": [
       "buy",
@@ -5741,6 +5766,14 @@
     },
     {
      "textragKey": "나가의비늘갑옷",
+     "signals": [
+      "buy",
+      "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "본플레이트",
      "signals": [
       "buy",
       "weight",
@@ -7314,7 +7347,7 @@
      ]
     },
     {
-     "textragKey": "텐드릴리온의가죽",
+     "textragKey": "천상의로브",
      "signals": [
       "buy",
       "weight",
@@ -7322,10 +7355,10 @@
      ]
     },
     {
-     "textragKey": "드래곤의숨결",
+     "textragKey": "텐드릴리온의가죽",
      "signals": [
       "buy",
-      "def-exact",
+      "weight",
       "slots"
      ]
     }
@@ -7533,6 +7566,14 @@
    "candidates": [
     {
      "textragKey": "로자리",
+     "signals": [
+      "buy",
+      "weight",
+      "slots"
+     ]
+    },
+    {
+     "textragKey": "로자리오",
      "signals": [
       "buy",
       "weight",
@@ -8287,14 +8328,6 @@
      ]
     },
     {
-     "textragKey": "천상의로브",
-     "signals": [
-      "buy",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
      "textragKey": "드래곤베스트",
      "signals": [
       "buy",
@@ -8665,7 +8698,16 @@
      "textragKey": "서바이버스 로드",
      "signals": [
       "buy",
+      "weight",
       "atk-exact",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "아르발레스트",
+     "signals": [
+      "weight",
+      "slots",
       "weaponLv"
      ]
     },
@@ -8719,7 +8761,16 @@
      "textragKey": "서바이버스 로드",
      "signals": [
       "buy",
+      "weight",
       "atk-exact",
+      "weaponLv"
+     ]
+    },
+    {
+     "textragKey": "아르발레스트",
+     "signals": [
+      "weight",
+      "slots",
       "weaponLv"
      ]
     },
@@ -9312,6 +9363,14 @@
    ],
    "candidates": [
     {
+     "textragKey": "천상의로브",
+     "signals": [
+      "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
      "textragKey": "텐드릴리온의가죽",
      "signals": [
       "weight",
@@ -9402,14 +9461,6 @@
      "textragKey": "발키리아쉴드",
      "signals": [
       "buy",
-      "weight",
-      "def-exact",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "천상의로브",
-     "signals": [
       "weight",
       "def-exact",
       "slots"
@@ -9682,11 +9733,10 @@
    "rathenaType": "Card",
    "textragKey": "와일드 로즈 카드",
    "status": "verified",
-   "evidenceCase": "B-card",
+   "evidenceCase": "D",
    "evidence": [
-    "rAthena mob_db.yml Drops/MvpDrops: 원작 몬스터 ID [1261]가 'Wild_Rose_Card'를 직접 드롭 목록에 명시(AegisName exact, 이름 유사도 추측 아님)",
-    "MONSTER_AI_AUDIT.md(pre-re@e985006)가 이미 검증한 원작 ID ['1261'] -> TextRAG 한글명 '와일드로즈'",
-    "TextRAG db-items.json에 '와일드로즈 카드'(type=카드)가 정확히 존재"
+    "card-scripts.json: 와일드 로즈 카드 = Wild_Rose_Card(Id 4257)",
+    "와일드로즈 카드는 같은 카드의 다른 표기로 와일드 로즈 카드에 통합(2026-12-31)"
    ],
    "candidates": []
   },
@@ -9857,6 +9907,15 @@
    ],
    "candidates": [
     {
+     "textragKey": "천상의로브",
+     "signals": [
+      "buy",
+      "weight",
+      "def-exact",
+      "slots"
+     ]
+    },
+    {
      "textragKey": "텐드릴리온의가죽",
      "signals": [
       "buy",
@@ -9888,14 +9947,6 @@
      "signals": [
       "weight",
       "def-exact",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "라이더휘장",
-     "signals": [
-      "buy",
-      "weight",
       "slots"
      ]
     }

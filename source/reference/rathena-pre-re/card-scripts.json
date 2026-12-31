@@ -1952,6 +1952,22 @@
   "세이렌 윈저 카드": {
    "aegis": "Seyren_Card",
    "script": "bonus bStr,getrefine()-6;"
+  },
+  "팬저고블린 카드": {
+   "aegis": "Panzer_Goblin_Card",
+   "script": "bonus bCritAtkRate,10; bonus2 bCriticalAddRace,RC_Demon,7;"
+  },
+  "로터자이로 카드": {
+   "aegis": "Rotar_Zairo_Card",
+   "script": "bonus bCritAtkRate,10; bonus2 bCriticalAddRace,RC_Fish,7;"
+  },
+  "퍼씰 카드": {
+   "aegis": "Fur_Seal_Card",
+   "script": "bonus bFlee,3; bonus bHit,10; if (BaseClass == Job_Acolyte) { bonus2 bCriticalAddRace,RC_Undead,9; bonus2 bCriticalAddRace,RC_Demon,9; }"
+  },
+  "휀다르크 카드": {
+   "aegis": "Phendark_Card",
+   "script": "bonus2 bSPGainRace,RC_DemiHuman,5; bonus2 bSPGainRace,RC_Player_Human,5;"
   }
  }
 }

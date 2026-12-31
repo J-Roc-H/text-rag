@@ -91,7 +91,7 @@ def main():
     # Novus__Card는 P2-A.2에서 이미 Script 내용 불일치로 기각됐고, 이번
     # 단계에서도 새 증거 없이는 재판정하지 않는다는 원칙대로 missing 유지.
     # ══════════════════════════════════════════════
-    check('E: Live_Peach_Tree_Card는 Script mismatch로 여전히 missing', by_aegis['Live_Peach_Tree_Card']['status'] == 'missing')
+    check('E: Live_Peach_Tree_Card는 원작 Script가 같은 생도목 카드로 확정(피치 트리 카드는 통합됨)', by_aegis['Live_Peach_Tree_Card']['textragKey'] == '생도목 카드')
     check('E: Novus__Card는 Script mismatch로 여전히 missing', by_aegis['Novus__Card']['status'] == 'missing')
 
     # ══════════════════════════════════════════════

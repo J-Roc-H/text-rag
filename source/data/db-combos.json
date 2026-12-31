@@ -9,12 +9,12 @@
   "totalVariants": 156,
   "statusCounts": {
    "verified": 43,
-   "source-needed": 58,
-   "unsupported": 49,
+   "source-needed": 57,
+   "unsupported": 50,
    "runtime-blocked": 6
   },
   "identityMapUsed": true,
-  "identityVerifiedItemCount": 225,
+  "identityVerifiedItemCount": 227,
   "identityCollisionKeys": [
    "닌자슈츠",
    "런닝셔츠",
@@ -8097,8 +8097,8 @@
      "aegisName": "Live_Peach_Tree_Card",
      "rathenaItemId": 4217,
      "rathenaName": "Enchanted Peach Tree Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "생도목 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -8124,8 +8124,8 @@
      "aegisName": "Fur_Seal_Card",
      "rathenaItemId": 4312,
      "rathenaName": "Seal Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "퍼씰 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -8160,7 +8160,7 @@
    "unsupportedEffects": [],
    "status": "source-needed",
    "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
+    "조건부(if/else) 구간이 있어 canonical 변환에서 제외됨(rawScript/conditionalRaw 참조)"
    ],
    "identityCollision": null
   },
@@ -8195,8 +8195,8 @@
      "aegisName": "Fur_Seal_Card",
      "rathenaItemId": 4312,
      "rathenaName": "Seal Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "퍼씰 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -8249,9 +8249,9 @@
      "reason": "\"bonus2 bSkillAtk,sk,n; Increases damage of skill sk by n%\" — 실코드 재확인(ITEM_EFFECT_P0_CLOSEOUT.md: skillDmg 소비처 0건, \"명시보류\") 결과 canonical-but-runtime-deferred로 확정(P2-A.4 §6)."
     }
    ],
-   "status": "source-needed",
+   "status": "unsupported",
    "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
+    "일부 효과만 canonical 변환됨 — effects/unsupportedEffects 분리 참조"
    ],
    "identityCollision": null
   },

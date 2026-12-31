@@ -60,7 +60,7 @@ assert.deepStrictEqual(ev('파괴의 지팡이', 'onDamaged', 'hurtSpell', 7), [
   const type = { Ribbon: '투구_상단', 'Angled Glasses': '투구_중단', 'Memory Book': '방패', "Rogue's Treasure": 'Accessory', 'Cursed Hand': 'Accessory', 'Rider Insignia': '걸칠것', Greaves: '신발', 'Eagle Wing': '걸칠것', 'Bloodied Shackle Ball': 'Accessory', 'Iron Cain': '투구_하단', Halo: '투구_상단', 천상의로브: '걸칠것' };
   for (const k in type) assert.strictEqual(items[k].type, type[k], k);
   const load = new Function('DB', 'COMBAT_RECORD_LIMIT', 'VEND_SALES_LOG_LIMIT', 'migrateSkillKeys', 'normalizeBossMode',
-    html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) +
+    html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) + 'function migrateMonsterLedger(){}\n' +
     ['function canonicalItemName(', 'function buildEquipKey(', 'function parseItem(', 'function migrateItemKey(', 'function migrateItemLedger(', 'function normalizeSave('].map(h => extractFunction(html, h)).join('\n') + '\nreturn normalizeSave;')({ items }, 100, 100, () => {}, x => x);
   const p = load({ inventory: { 데스노트: 1, '바이슨혼': 2 }, equip: { 갑옷: '+7 Greaves', 투구_상단: '바이슨혼', 신발: '베리언트슈즈', 무기: '+5 디스트럭션로드', 악세1: '들소의뿔', 걸칠것: '머플러' } });
   assert.deepStrictEqual(p.equip, { 신발: '배리언트슈즈', 무기: Object.values(p.equip).find(x => /파괴의 지팡이/.test(x)), 악세1: '들소의뿔', 걸칠것: '머플러' });

@@ -122,8 +122,8 @@ def main():
     check('D: 전체 variant 수 156(불변)', sum(counts.values()) == 156)
     check('D: verified 43건(47 - identity collision duplicate 6건 + P3-A AutoSpell 2건)', counts.get('verified') == 43)
     check('D: runtime-blocked 6건(identity collision duplicate 6건, ammo는 현재 0건)', counts.get('runtime-blocked') == 6)
-    check('D: unsupported 49건(identity collision은 상태를 바꾸지 않음; 51 - P3-A AutoSpell 2건)', counts.get('unsupported') == 49)
-    check('D: source-needed 58건(불변)', counts.get('source-needed') == 58)
+    check('D: unsupported 50건(identity collision은 상태를 바꾸지 않음; 51 - P3-A AutoSpell 2건 + 퍼씰 세트 재료 확정 1건)', counts.get('unsupported') == 50)
+    check('D: source-needed 57건(퍼씰 카드 추가로 1건 해소)', counts.get('source-needed') == 57)
     check('D: meta.statusCounts가 재계산 값과 일치', real_combos['meta']['statusCounts'] == counts)
     check('D: meta.identityCollisionKeys가 6종 전부 포함', set(real_combos['meta']['identityCollisionKeys']) == expected_keys)
     check('D: meta.identityCollisionGroupCount == 8(case 2 pair 7건: 9/13/34/35/36×2/2 + case 3 cross-entry pair 1건: 12+14)',

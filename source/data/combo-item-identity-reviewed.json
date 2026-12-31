@@ -2054,12 +2054,13 @@
   },
   {
    "aegisName": "Live_Peach_Tree_Card",
-   "textragKey": null,
-   "decision": "missing",
-   "evidenceCase": null,
+   "textragKey": "생도목 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
    "reviewed": true,
    "evidence": [
-    "P2-A.1이 이름 의역 후보로 남긴 '피치 트리 카드'를 실제 rAthena Script와 대조: rAthena Live_Peach_Tree_Card(Id 4217)의 실제 효과는 `bonus3 bAutoSpell,\"AL_HEAL\",1+9*(getskilllv(\"AL_HEAL\")==10),20;`(힐 오토스펠)인데, '피치 트리 카드'의 TextRAG effect는 raceBonus(식물형 +20% 피해)로 전혀 다른 효과 -- 이름만 비슷한 다른 카드로 판단, candidate 기각."
+    "card-scripts.json: 생도목 카드의 원작 Script가 Live_Peach_Tree_Card(Id 4217)와 동일(힐 자동 시전)",
+    "피치 트리 카드는 같은 카드의 다른 표기로 확정해 생도목 카드로 통합(2026-12-31)"
    ]
   },
   {
@@ -2070,6 +2071,28 @@
    "reviewed": true,
    "evidence": [
     "P2-A.1이 이름 의역 후보로 남긴 '황색 노버스 카드'를 실제 rAthena Script와 대조: rAthena Novus__Card(Id 4382)의 실제 효과는 `bonus bMaxHPrate,10;`(MaxHP % 증가)인데, '황색 노버스 카드'의 TextRAG desc는 'HP+500(고정치)/HP회복력+10%'로 단위·성격이 전혀 다름 -- candidate 기각."
+   ]
+  },
+  {
+   "aegisName": "Fur_Seal_Card",
+   "textragKey": "퍼씰 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "card-scripts.json: 퍼씰 카드 = Fur_Seal_Card(Id 4312)",
+    "한국판 카드 자료(볼트 카드_무기 db.md)의 퍼씰 카드 효과가 원작 Script와 일치"
+   ]
+  },
+  {
+   "aegisName": "Wild_Rose_Card",
+   "textragKey": "와일드 로즈 카드",
+   "decision": "verified",
+   "evidenceCase": "D",
+   "reviewed": true,
+   "evidence": [
+    "card-scripts.json: 와일드 로즈 카드 = Wild_Rose_Card(Id 4257)",
+    "와일드로즈 카드는 같은 카드의 다른 표기로 와일드 로즈 카드에 통합(2026-12-31)"
    ]
   }
  ]
