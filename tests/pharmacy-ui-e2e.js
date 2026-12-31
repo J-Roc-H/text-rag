@@ -73,8 +73,8 @@ async function main() {
     await page.locator('#e-dex').fill('99');
     await page.locator('#e-luk').fill('99'); // 성공률 100%로 고정
     await giveItem(page, '일반 포션 제조 메뉴얼', 1);
-    await giveItem(page, '빨간 허브', 5);
-    await giveItem(page, '빈 포션병', 5);
+    await giveItem(page, '빨간허브', 5);
+    await giveItem(page, '빈포션병', 5);
     await giveItem(page, '약사발', 5);
     await page.getByRole('button', { name: '적용', exact: true }).click();
 
@@ -87,7 +87,7 @@ async function main() {
     const craft = page.locator('#modal-overlay');
     await assert.doesNotReject(() => craft.getByText('빨간포션 x1', { exact: false }).waitFor());
     await assert.doesNotReject(() => page.locator('#game-log').getByText(/빨간포션 1회 제조 · 성공 1 \/ 실패 0/).waitFor());
-    await assert.doesNotReject(() => craft.getByText(/빨간 허브 1 \(보유 4\).*빈 포션병 1 \(보유 4\)/).waitFor());
+    await assert.doesNotReject(() => craft.getByText(/빨간허브 1 \(보유 4\).*빈포션병 1 \(보유 4\)/).waitFor());
     await assert.doesNotReject(() => craft.getByText(/공용 소모: 약사발 1 \(보유 4\)/).first().waitFor());
 
     console.log('OK: pharmacy UI click path consumed all materials and made a red potion');

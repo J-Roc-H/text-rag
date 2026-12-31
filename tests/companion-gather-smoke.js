@@ -58,10 +58,10 @@ for (const [mid, t] of Object.entries(GATHER.maps)) assert(pilot.maps[mid] || t.
   for (let i = 0; i < N; i++) if (ctx.companionGatherOnKill(p, {}, rng)) chances++;
   const expect = total / t.monsters;
   assert(Math.abs(chances / N - expect) < 0.01, `기회 비율 ${chances / N} vs 원작 ${expect}`);
-  // 빨간 풀(1078)이 15/18 -> 빨간 허브 55%
-  const herb = p.inventory['빨간 허브'] || 0;
+  // 빨간 풀(1078)이 15/18 -> 빨간허브 55%
+  const herb = p.inventory['빨간허브'] || 0;
   const want = chances * (15 / total) * 0.55;
-  assert(Math.abs(herb - want) / want < 0.08, `빨간 허브 ${herb} vs 기대 ${want}`);
+  assert(Math.abs(herb - want) / want < 0.08, `빨간허브 ${herb} vs 기대 ${want}`);
   assert(logs.some(([m, k]) => k === 'loot' && /^🐾 포링이 (빨간 풀을 뜯어|검은 버섯을 캐) /.test(m)), '채집 로그');
 }
 
@@ -116,7 +116,7 @@ for (const [mid, t] of Object.entries(GATHER.maps)) assert(pilot.maps[mid] || t.
 {
   const { ctx } = env();
   assert.strictEqual(ctx.companionJosa('포링', '이', '가'), '이');
-  assert.strictEqual(ctx.companionJosa('빨간 허브', '을', '를'), '를');
+  assert.strictEqual(ctx.companionJosa('빨간허브', '을', '를'), '를');
   assert.strictEqual(ctx.companionJosa('파란허브', '을', '를'), '를');
   assert.strictEqual(ctx.companionJosa('꿀', '을', '를'), '을');
 }
@@ -166,7 +166,7 @@ for (const [mid, t] of Object.entries(GATHER.maps)) assert(pilot.maps[mid] || t.
   assert.deepStrictEqual(p.inventory, {});
   p.companions.pet = ctx.companionCreatePet('PORING', 0);
   assert(Math.abs(run(20000, 6) - 0.8) < 0.02, '보통 단계 80%');
-  assert(p.inventory['초록허브'] > p.inventory['빨간 허브'] && p.inventory['빨간 허브'] > (p.inventory['파란허브'] || 0), '원작에서 흔한 순서');
+  assert(p.inventory['초록허브'] > p.inventory['빨간허브'] && p.inventory['빨간허브'] > (p.inventory['파란허브'] || 0), '원작에서 흔한 순서');
   ctx.companionGatherAtSpot(p, {}, () => 0);
   assert(/^🐾 포링이 초록 풀을 뜯어 .* 가져왔다!$/.test(logs[logs.length - 1][0]), logs[logs.length - 1][0]);
   assert.strictEqual(ctx.companionGatherInfo(Y).level, '많음');

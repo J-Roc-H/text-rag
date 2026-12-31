@@ -10,7 +10,7 @@ const load = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', n), 'utf8
 const DB = { pets: load('db-pets.json'), items: load('db-items.json'), petTalk: load('db-pet-talk.json') };
 const monsters = load('db-monsters.json');
 const SRC = fs.readFileSync(path.join(ROOT, 'companion.js'), 'utf8');
-const APPLE = '덜 익은 사과';
+const APPLE = '덜익은 사과';
 const mob = (name, pct) => ({ name, hp: 100, maxHp: 100, currentHp: pct });
 
 function env(inventory, battles, roll) {

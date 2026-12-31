@@ -97,22 +97,22 @@ function withStarter(ctx, p) {
 }
 { // worn_accessory_returned
   const { ctx } = env({});
-  const p = { inventory: { '+3 꼭지': 1 }, equip: { 갑옷: '+4 실크리본', 무기: '나이프' } };
+  const p = { inventory: { '+3 꼭지': 1 }, equip: { 갑옷: '+4 실크 리본', 무기: '나이프' } };
   ctx.companionNormalize(p);
   assert.strictEqual(p.equip.갑옷, null);
   assert.strictEqual(p.equip.무기, '나이프');
-  assert.deepStrictEqual(plain(p.inventory), { '꼭지': 1, '실크리본': 1 });
+  assert.deepStrictEqual(plain(p.inventory), { '꼭지': 1, '실크 리본': 1 });
 }
 { // 장신구: 맞는 펫만, 알에 넣어도 유지, 빼면 가방으로
-  const { ctx, p, c } = env({ [INC]: 2, '실크리본': 1, '배낭': 1 });
+  const { ctx, p, c } = env({ [INC]: 2, '실크 리본': 1, '배낭': 1 });
   ctx.companionAddEgg(p, 'LUNATIC'); ctx.companionHatch(p, 0, 0);
   assert.strictEqual(ctx.companionEquipAccessory(p), true);
-  assert.strictEqual(c.pet.equip, '실크리본');
+  assert.strictEqual(c.pet.equip, '실크 리본');
   assert.strictEqual(p.inventory['배낭'], 1);
   assert.strictEqual(ctx.companionEquipAccessory(p), false, '두 번 끼우지 않음');
   ctx.companionReturnToEgg(p, 0); ctx.companionHatch(p, 0, 0);
-  assert.strictEqual(c.pet.equip, '실크리본');
+  assert.strictEqual(c.pet.equip, '실크 리본');
   assert.strictEqual(ctx.companionUnequipAccessory(p), true);
-  assert.strictEqual(p.inventory['실크리본'], 1);
+  assert.strictEqual(p.inventory['실크 리본'], 1);
 }
 console.log('companion-egg-smoke OK');

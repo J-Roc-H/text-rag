@@ -4,7 +4,7 @@
     "category": "일반포션",
     "result": { "item": "빨간포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
-    "materials": [ { "item": "빨간 허브", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "빨간허브", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -13,7 +13,7 @@
     "category": "일반포션",
     "result": { "item": "노란포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
-    "materials": [ { "item": "옐로 허브", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "옐로 허브", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -22,7 +22,7 @@
     "category": "일반포션",
     "result": { "item": "하얀포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
-    "materials": [ { "item": "하얀허브", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "하얀허브", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -31,7 +31,7 @@
     "category": "일반포션",
     "result": { "item": "파란포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
-    "materials": [ { "item": "파란허브", "amount": 1 }, { "item": "셀", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "파란허브", "amount": 1 }, { "item": "셀", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -67,8 +67,8 @@
     "profession": "alchemist",
     "category": "슬림포션",
     "result": { "item": "레드 슬림 포션", "amount": 1 },
-    "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림 포션 제조 메뉴얼" },
-    "materials": [ { "item": "빨간포션", "amount": 1 }, { "item": "빈 시험관", "amount": 1 }, { "item": "선인장의 뾰족한 침", "amount": 1 } ],
+    "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림포션 제조 메뉴얼" },
+    "materials": [ { "item": "빨간포션", "amount": 1 }, { "item": "빈시험관", "amount": 1 }, { "item": "선인장의 뾰족한 침", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -76,8 +76,8 @@
     "profession": "alchemist",
     "category": "슬림포션",
     "result": { "item": "옐로우 슬림 포션", "amount": 1 },
-    "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림 포션 제조 메뉴얼" },
-    "materials": [ { "item": "노란포션", "amount": 1 }, { "item": "빈 시험관", "amount": 1 }, { "item": "두더지의 수염", "amount": 1 } ],
+    "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림포션 제조 메뉴얼" },
+    "materials": [ { "item": "노란포션", "amount": 1 }, { "item": "빈시험관", "amount": 1 }, { "item": "두더지의 수염", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -85,8 +85,8 @@
     "profession": "alchemist",
     "category": "슬림포션",
     "result": { "item": "화이트 슬림 포션", "amount": 1 },
-    "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림 포션 제조 메뉴얼" },
-    "materials": [ { "item": "하얀포션", "amount": 1 }, { "item": "빈 시험관", "amount": 1 }, { "item": "마녀의 별모래", "amount": 1 } ],
+    "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림포션 제조 메뉴얼" },
+    "materials": [ { "item": "하얀포션", "amount": 1 }, { "item": "빈시험관", "amount": 1 }, { "item": "마녀의 별모래", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -95,7 +95,7 @@
     "category": "제조재료",
     "result": { "item": "알코올", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "알콜 제조 메뉴얼" },
-    "materials": [ { "item": "식물의 줄기", "amount": 5 }, { "item": "독버섯 포자", "amount": 5 }, { "item": "빈 시험관", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
+    "materials": [ { "item": "식물의 줄기", "amount": 5 }, { "item": "독버섯 포자", "amount": 5 }, { "item": "빈시험관", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
@@ -120,7 +120,7 @@
   "pharmacy_plant_bottle": {
     "profession": "alchemist",
     "category": "전투약품",
-    "result": { "item": "식인 식물병", "amount": 1 },
+    "result": { "item": "식인식물병", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "식물병 제조 메뉴얼" },
     "materials": [ { "item": "식인수의 꽃", "amount": 2 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -147,36 +147,36 @@
   "pharmacy_resist_fire_potion": {
     "profession": "alchemist",
     "category": "속성포션",
-    "result": { "item": "레지스트 파이어 포션", "amount": 1 },
+    "result": { "item": "레지스트 파이어포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "속성 포션 제조 메뉴얼" },
-    "materials": [ { "item": "도마뱀의 목덜미", "amount": 2 }, { "item": "레드 젬스톤", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "도마뱀의 목덜미", "amount": 2 }, { "item": "레드 젬스톤", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
   "pharmacy_resist_cold_potion": {
     "profession": "alchemist",
     "category": "속성포션",
-    "result": { "item": "레지스트 콜드 포션", "amount": 1 },
+    "result": { "item": "레지스트 콜드포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "속성 포션 제조 메뉴얼" },
-    "materials": [ { "item": "인어의 심장", "amount": 3 }, { "item": "블루 젬스톤", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "인어의 심장", "amount": 3 }, { "item": "블루 젬스톤", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
   "pharmacy_resist_thunder_potion": {
     "profession": "alchemist",
     "category": "속성포션",
-    "result": { "item": "레지스트 썬더 포션", "amount": 1 },
+    "result": { "item": "레지스트 썬더포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "속성 포션 제조 메뉴얼" },
-    "materials": [ { "item": "나방의 날개가루", "amount": 3 }, { "item": "블루 젬스톤", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "나방의 날개가루", "amount": 3 }, { "item": "블루 젬스톤", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   },
   "pharmacy_resist_earth_potion": {
     "profession": "alchemist",
     "category": "속성포션",
-    "result": { "item": "레지스트 어스 포션", "amount": 1 },
+    "result": { "item": "레지스트 어스포션", "amount": 1 },
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "속성 포션 제조 메뉴얼" },
-    "materials": [ { "item": "라지 젤로피", "amount": 2 }, { "item": "옐로우 젬스톤", "amount": 1 }, { "item": "빈 포션병", "amount": 1 } ],
+    "materials": [ { "item": "라지 젤로피", "amount": 2 }, { "item": "옐로우 젬스톤", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   }

@@ -37,7 +37,7 @@ const base = stats(null);
 { // accessory_no_stats
   const p = Object.assign(makePlayer({}), { inventory: {}, quests: {} });
   companionNormalize(p);
-  p.companions.pet = { key: 'LUNATIC', intimacy: 300, hunger: 50, lastAt: 0, equip: '실크리본', starter: false };
+  p.companions.pet = { key: 'LUNATIC', intimacy: 300, hunger: 50, lastAt: 0, equip: '실크 리본', starter: false };
   const s = runCalcStats(db, { player: p, currentMap: '' });
   assert.deepStrictEqual([s.crit, s.atk, s.maxHp, s.hardDef], [base.crit, base.atk, base.maxHp, base.hardDef]);
 }

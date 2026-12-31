@@ -27,9 +27,9 @@ for (const r of child.exchanges) {
   for (const item of r.random.pool) assert(items[item], `교환 출력 아이템 DB 누락: ${item}`);
 }
 
-assert(acceptedDolls.has('바포메트 인형'), '바포메트 인형 교환 누락');
+assert(acceptedDolls.has('바포메트인형'), '바포메트인형 교환 누락');
 const bapho = Object.values(monsters).find(m => m && m.name === '바포메트');
-assert(bapho && bapho.drops && bapho.drops['바포메트 인형'] > 0, '바포메트 인형 실제 획득처 누락');
+assert(bapho && bapho.drops && bapho.drops['바포메트인형'] > 0, '바포메트인형 실제 획득처 누락');
 
 const obtainable = new Set();
 for (const m of Object.values(monsters)) {
