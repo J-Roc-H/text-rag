@@ -3592,7 +3592,11 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "옐로 라이브": "그린 라이브",
   "초록의 바람": "윈드 오브 버듀어",
   "거친 바람": "러프 윈드",
-  "위대한 자연": "그레이트 네이쳐"
+  "위대한 자연": "그레이트 네이쳐",
+  "베리언트슈즈": "배리언트슈즈",
+  "바이슨혼": "들소의뿔",
+  "데스노트": "죽음의 장부",
+  "디스트럭션로드": "파괴의 지팡이"
 });
 function canonicalItemName(baseName){
   const mapped = ITEM_KEY_ALIASES[baseName];
@@ -3739,6 +3743,16 @@ function normalizeSave(p){
   migrateItemLedger(p.sellLocked, false);
   if(p.equip) Object.keys(p.equip).forEach(slot=>{ p.equip[slot]=migrateItemKey(p.equip[slot]); });
   Object.values(p.hotbar).forEach(slot=>{ if(slot && slot.type==='item') slot.name=migrateItemKey(slot.name); });
+  // 착용 부위를 원작대로 고친 장비(Greaves: 갑옷→신발 등)를 옛 칸에 끼고 있으면 가방으로 돌려준다. 멱등.
+  if(p.equip) Object.keys(p.equip).forEach(slot=>{
+    let it=(typeof parseItem==='function' && p.equip[slot]) ? parseItem(p.equip[slot]) : null;
+    if(!it || !it.base) return;
+    let fits = /^악세/.test(slot) ? it.base.type==='Accessory' : it.base.type===slot;
+    if(fits) return;
+    if(!p.inventory) p.inventory={};
+    p.inventory[p.equip[slot]]=(p.inventory[p.equip[slot]]||0)+1;
+    delete p.equip[slot];
+  });
   migrateSkillKeys(p);
   // [보스 기척] 보스 옵션 값 이관(normal→기척기록, 보스만사냥→보스우선탐사) + 발견 기록 보강
   if(p.options && 'bossMode' in p.options) p.options.bossMode = normalizeBossMode(p.options.bossMode);
@@ -5259,6 +5273,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   mobAtk:        { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   defIgnoreRacePct:{ group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' DEF '+v[k]+'% 무시'; }); } },
   skillGain:     { group:'발동', fmt:function(v){ return [v.on+' 사용 시 SP +'+v.sp+' '+_fxProb(v.rate)]; } },
+  comaRace:      { group:'발동', fmt:function(v){ return [v.race+' 물리 공격 시 HP를 1로 '+_fxProb(v.rate)+' (보스 제외)']; } },
   hitSp:         { group:'발동', fmt:function(v){ return [v.race+' 물리 공격 시 SP +'+v.sp]; } },
   selfStatus:    { group:'발동', fmt:function(v){ var d=DB.statusEffects&&DB.statusEffects[v.se]; return ['공격 시 자신에게 '+(d?d.name:v.se)+' '+_fxProb(v.chance)]; } },
   autoBuff:      { group:'발동', fmt:function(v){ return [(v.on?v.on+' 사용':(v.by?'마법 ':'물리 ')+(v.hurt?'피격':'공격'))+' 시 '+_fxProb(v.rate)+' 확률로 '+v.turns+'초 강화']; } },
@@ -5336,7 +5351,7 @@ function _effectIdentityDiscriminator(key, value, idx, subKeys){
   if(key==='killDrop') return value && value.item;
   if(key==='killGain') return value && (value.by||'')+(value.race||'전체')+(value.hp?'HP':'SP');
   if(key==='skillStatus' || key==='skillSpell' || key==='skillGain') return value && value.on;
-  if(key==='hitSp') return value && value.race;
+  if(key==='hitSp'||key==='comaRace') return value && value.race;
   if(key==='selfStatus') return value && value.se;
   if(key==='autoBuff') return value && value.id;
   return null; // 단일값 키(atkPct/bossAtk/defIgnore/dmgReduceAll/spCostMul/castReduction/

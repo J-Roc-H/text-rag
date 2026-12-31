@@ -5015,6 +5015,221 @@
    "id": 2326,
    "aegis": "Saint_Robe_",
    "script": "bonus bMdef,5;"
+  },
+  "서바이버로드": {
+   "id": 1618,
+   "aegis": "Survival_Rod_",
+   "script": "bonus bDex,3; bonus bMatkRate,15; bonus bMaxHP,400;"
+  },
+  "쿠크리": {
+   "id": 13006,
+   "aegis": "Khukri",
+   "script": "bonus bAtkEle,Ele_Dark; bonus2 bAddEff,Eff_Curse,1000;"
+  },
+  "문라이트소드": {
+   "id": 1234,
+   "aegis": "Moonlight_Sword",
+   "script": "bonus bMaxSPrate,10; bonus bSPDrainValue,3;"
+  },
+  "인버스스케일": {
+   "id": 1269,
+   "aegis": "Inverse_Scale",
+   "script": "bonus bAtkEle,Ele_Holy; bonus3 bAutoSpell,\"NPC_DRAGONFEAR\",1,30;"
+  },
+  "게이트키퍼DD": {
+   "id": 13167,
+   "aegis": "Gate_KeeperDD",
+   "script": "bonus bSplashRange,1; bonus3 bAutoSpell,\"GS_SPREADATTACK\",6,50; bonus bDef,getrefine(); bonus bDex,1;"
+  },
+  "가시덩쿨카타르": {
+   "id": 1257,
+   "aegis": "Katar_Of_Thornbush",
+   "script": "bonus bAtkEle,Ele_Earth; bonus2 bAddEff,Eff_Blind,500;"
+  },
+  "젬드크라운": {
+   "id": 5002,
+   "aegis": "Gemmed_Crown",
+   "script": "bonus bInt,2; bonus bLuk,1; bonus bMdef,3;"
+  },
+  "아이스픽": {
+   "id": 1230,
+   "aegis": "House_Auger",
+   "script": "bonus bDefRatioAtkClass,Class_All;"
+  },
+  "갈매기 낫": {
+   "id": 1466,
+   "aegis": "Crescent_Scythe",
+   "script": "bonus bCritical,30; bonus bHit,10;"
+  },
+  "브리오나크": {
+   "id": 1470,
+   "aegis": "Brionac",
+   "script": "bonus bAtkEle,Ele_Holy; skill \"AL_HEAL\",5; bonus3 bAutoSpell,\"MG_SOULSTRIKE\",3,100; bonus2 bAddClass,Class_Boss,5;"
+  },
+  "바람잡이": {
+   "id": 1307,
+   "aegis": "Windhawk",
+   "script": "bonus bAtkEle,Ele_Wind; bonus bAspdRate,5;"
+  },
+  "블러디 액스": {
+   "id": 1363,
+   "aegis": "Brood_Axe",
+   "script": "bonus bStr,10; bonus bSpeedRate,25;"
+  },
+  "기요틴": {
+   "id": 1369,
+   "aegis": "Guillotine",
+   "script": "bonus2 bComaRace,RC_DemiHuman,30; bonus2 bComaRace,RC_Player_Human,30; bonus2 bSPDrainValueRace,RC_DemiHuman,2; bonus2 bSPDrainValueRace,RC_Player_Human,2; bonus2 bSPGainRace,RC_DemiHuman,20; bonus2 bSPGainRace,RC_Player_Human,20;"
+  },
+  "허리케인즈 퓨리": {
+   "id": 1377,
+   "aegis": "Hurricane_Fury",
+   "script": "bonus2 bSubSize,Size_Medium,10+getrefine(); bonus bAspdRate,getrefine(); bonus3 bAutoSpell,\"NPC_PULSESTRIKE\",5,20;"
+  },
+  "클로": {
+   "id": 1810,
+   "aegis": "Claw_",
+   "script": "bonus bStr,2;"
+  },
+  "콤보 배틀 글러브": {
+   "id": 1822,
+   "aegis": "Combo_Battle_Glove",
+   "script": "bonus2 bSkillAtk,\"MO_TRIPLEATTACK\",15; bonus2 bSkillAtk,\"MO_CHAINCOMBO\",15; bonus2 bSkillAtk,\"MO_COMBOFINISH\",20;"
+  },
+  "지팡이": {
+   "id": 1602,
+   "aegis": "Rod_",
+   "script": "bonus bMatkRate,15;"
+  },
+  "로드": {
+   "id": 1601,
+   "aegis": "Rod",
+   "script": "bonus bMatkRate,15;"
+  },
+  "이블 본 완드": {
+   "id": 1615,
+   "aegis": "Bone_Wand",
+   "script": "bonus bInt,4; bonus bAtkEle,Ele_Undead; bonus bMatkRate,15;"
+  },
+  "서바이버스 로드": {
+   "id": 1617,
+   "aegis": "Survival_Rod",
+   "script": "bonus bDex,2; bonus bMatkRate,15; bonus bMaxHP,300;"
+  },
+  "리치의 뼈 완드": {
+   "id": 1624,
+   "aegis": "Lich_Bone_Wand",
+   "script": "bonus bInt,1; bonus bDex,1; bonus bAtkEle,Ele_Undead; bonus bMatkRate,20; .@r = getrefine(); bonus3 bAutoSpellWhenHit,\"NPC_WIDECURSE\",5,10+.@r; if (.@r>=9) { bonus bMatkRate,3; bonus bMaxSP,300; }"
+  },
+  "파괴의 지팡이": {
+   "id": 2000,
+   "aegis": "Destruction_Rod",
+   "script": ".@r = getrefine(); bonus bMatkRate,25+(.@r/2); bonus bInt,3; bonus bAgi,10; bonus bUseSPrate,(.@r*2); bonus3 bAutoSpellWhenHit,\"WZ_JUPITEL\",5,(.@r*20); bonus2 bCastrate,\"HW_MAGICPOWER\",-50;"
+  },
+  "불꽃의 책": {
+   "id": 1555,
+   "aegis": "Book_Of_Blazing_Sun",
+   "script": "bonus bAtkEle,Ele_Fire;"
+  },
+  "어둠의 묵시록": {
+   "id": 1557,
+   "aegis": "Book_Of_The_Apocalypse",
+   "script": "bonus bAtkEle,Ele_Dark; bonus2 bAddEle,Ele_Holy,5; bonus2 bAddEle,Ele_Water,7; bonus2 bAddEle,Ele_Earth,7; bonus2 bAddEle,Ele_Fire,7; bonus2 bAddEle,Ele_Wind,7;"
+  },
+  "소녀의 일기": {
+   "id": 1558,
+   "aegis": "Girl's_Diary",
+   "script": "bonus2 bAddDamageClass,1188,150;"
+  },
+  "하드커버 북": {
+   "id": 1561,
+   "aegis": "Hardback",
+   "script": "bonus bStr,3; bonus bDex,2;"
+  },
+  "죽음의 장부": {
+   "id": 1565,
+   "aegis": "Death_Note",
+   "script": "bonus bMatkRate,15; bonus bStr,3; bonus bInt,3; bonus bLuk,-20; bonus2 bComaRace,RC_DemiHuman,10; bonus2 bComaRace,RC_Player_Human,10; bonus bAspdRate,getrefine(); if (BaseJob == Job_Sage) bonus3 bAutoSpell,\"NPC_HELLJUDGEMENT\",5,20;"
+  },
+  "아르발레스트": {
+   "id": 1713,
+   "aegis": "Arbalest",
+   "script": "bonus bDex,2;"
+  },
+  "루드라 보우": {
+   "id": 1720,
+   "aegis": "Bow_Of_Rudra",
+   "script": "bonus bAtkEle,Ele_Holy; bonus bInt,5; skill \"AL_CURE\",1; skill \"AL_HEAL\",1; bonus2 bResEff,Eff_Poison,5000; bonus2 bResEff,Eff_Curse,5000; bonus2 bResEff,Eff_Silence,5000; bonus2 bResEff,Eff_Confusion,5000; bonus2 bResEff,Eff_Blind,5000;"
+  },
+  "전문 쥬르": {
+   "id": 1264,
+   "aegis": "Various_Jur",
+   "script": "bonus2 bAddEff2,Eff_Bleeding,10;"
+  },
+  "냉기의 카타르": {
+   "id": 1256,
+   "aegis": "Katar_Of_Cold_Icicle",
+   "script": "bonus bAtkEle,Ele_Water; bonus2 bAddEff,Eff_Freeze,500;"
+  },
+  "불꽃의 카타르": {
+   "id": 1258,
+   "aegis": "Katar_Of_Raging_Blaze",
+   "script": "bonus bAtkEle,Ele_Fire; bonus2 bAddEff,Eff_Silence,500;"
+  },
+  "익스필트레이터": {
+   "id": 1261,
+   "aegis": "Infiltrator",
+   "script": "bonus2 bAddRace,RC_DemiHuman,50; bonus2 bAddRace,RC_Player_Human,50; bonus bDef,3; bonus bFlee,5; bonus bFlee2,2;"
+  },
+  "일렉트릭 기타": {
+   "id": 1913,
+   "aegis": "Electronic_Guitar",
+   "script": "skill \"WZ_JUPITEL\",1; bonus3 bAutoSpell,\"WZ_JUPITEL\",1,100; bonus bAtkEle,Ele_Wind; bonus bInt,2; bonus bAgi,1;"
+  },
+  "동양의 류트": {
+   "id": 1918,
+   "aegis": "Oriental_Lute",
+   "script": "bonus2 bSkillAtk,\"CG_ARROWVULCAN\",10; bonus2 bSkillAtk,\"BA_MUSICALSTRIKE\",10;"
+  },
+  "네펜테스의 하프": {
+   "id": 1926,
+   "aegis": "Harp_Of_Nepenthes",
+   "script": "bonus bInt,2; if (getrefine()>9 ) { bonus3 bAddEffOnSkill,\"BA_MUSICALSTRIKE\",Eff_Stun,2000; } else { bonus3 bAddEffOnSkill,\"BA_MUSICALSTRIKE\",Eff_Stun,1000; }"
+  },
+  "꼬리 채찍": {
+   "id": 1959,
+   "aegis": "Tail_",
+   "script": "bonus bLuk,3;"
+  },
+  "켐메티 채찍": {
+   "id": 1964,
+   "aegis": "Chemeti",
+   "script": "bonus bCritical,5; bonus bFlee,10; bonus bFlee2,2;"
+  },
+  "라리앗 채찍": {
+   "id": 1962,
+   "aegis": "Lariat",
+   "script": "bonus bDex,5; bonus bAgi,1;"
+  },
+  "블레이드 채찍": {
+   "id": 1969,
+   "aegis": "Bladed_Whip",
+   "script": "bonus2 bAddEff,Eff_Bleeding,300;"
+  },
+  "퀸즈 채찍": {
+   "id": 1970,
+   "aegis": "Queen's_Whip",
+   "script": "bonus2 bSkillAtk,\"CG_ARROWVULCAN\",10; bonus2 bSkillAtk,\"DC_THROWARROW\",10;"
+  },
+  "로자리오": {
+   "id": 2626,
+   "aegis": "Rosary_",
+   "script": "bonus bMdef,3; bonus bLuk,1;"
+  },
+  "코이프": {
+   "id": 5093,
+   "aegis": "Blue_Coif_",
+   "script": "bonus bMaxSP,100;"
   }
  }
 }

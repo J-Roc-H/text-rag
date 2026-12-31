@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_equip_effects as b
 
 items, ref, plan = b.plan()
-assert len(ref) == 992, len(ref)
+assert len(ref) == 1035, len(ref)
 diff = [k for k, (f, left) in plan.items() if b.current(items[k]) != f or items[k].get('notWorking', []) != left]
 assert not diff, ('원작과 다름', diff[:10])
 for k, r in ref.items():   # 예전에 효과 몫까지 합쳐 적혀 있던 기본 성능
@@ -35,7 +35,7 @@ def walk(f):
     used.update(p.split('.')[1] for p in f.get('calc', {}) if p.startswith('skillDmg.'))
     assert all(n == '*' or n in items for n in f.get('itemHeal', {})) and all(e['item'] in items for e in f.get('killDrop', [])), f
     assert set(f.get('mobAtk', {})) | {e['mob'] for e in f.get('killDrop', []) if 'mob' in e} <= names, f
-    assert {e['race'] for e in f.get('hitSp', [])} <= races, f
+    assert {e['race'] for x in ('hitSp', 'comaRace') for e in f.get(x, [])} <= races, f
     for key in ('raceAtk', 'raceDmgReduce', 'critRace', 'expRace', 'defIgnoreRace', 'defIgnoreRacePct'): assert set(f.get(key, {})) <= races, (key, f)
     for key in ('elemAtk', 'elemReduce'): assert set(f.get(key, {})) <= elems, (key, f)
     if 'element' in f: assert f['element'] in elems, f

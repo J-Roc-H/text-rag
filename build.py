@@ -247,7 +247,7 @@ STRUCTURED_MARKER_KEYS = {"splashRange", "defRatioAttack", "attackSpCost", "phys
                           "element", "statusResist", "refineResist", "defIgnoreRace", "spDrainSelf", "noRegen", "healPower",
                           "skillStatus", "skillSpell", "autoBuff", "calc", "bonusAtk", "bonusDef", "bonusMatk", "hpTick", "spTick", "defRatePct",
                           "hitPct", "healRecvPct", "expPct", "physDmgReduce", "coma", "weaponElement", "itemHeal", "skillHeal", "mobAtk",
-                          "defIgnoreRacePct", "skillGain", "hitSp", "selfStatus",
+                          "defIgnoreRacePct", "skillGain", "hitSp", "selfStatus", "comaRace",
                           "notWorking"}
 # effect.bonus 키 중 최상위 필드와 이름이 다른 별칭(calcStats 카드 보너스 블록 기준).
 EFFECT_BONUS_ALIASES = {"pd": "perfectFlee"}

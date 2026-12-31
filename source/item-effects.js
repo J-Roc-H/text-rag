@@ -120,6 +120,14 @@ var CARD_JOBS = {
   Job_Priest: ['프리스트', '하이프리스트'], Job_Rogue: ['로그', '스토커'], Job_Sage: ['세이지', '프로페서'],
   Job_Assassin: ['어쌔신', '어쌔신크로스'], Job_Dancer: ['댄서', '집시'], Job_Novice: ['노비스', '하이노비스', '하이 노비스'], Job_SuperNovice: ['슈퍼노비스', '슈퍼 노비스'],
 };
+// 제련도에 따라 달라지는 자동 시전: lvRefine = 제련도가 곧 레벨(전기뱀장어), perRefine = 제련도 1당 확률
+function refineSpell(e, refine) {
+  if (!e.lvRefine && !e.perRefine) return e;
+  var o = Object.assign({}, e);
+  if (e.lvRefine) o.lv = Math.max(1, Math.min(10, refine || 0));
+  if (e.perRefine) o.rate = e.rate + e.perRefine * (refine || 0);
+  return o;
+}
 function isCardConditionMet(cond, p, refine) {
   var job = typeof normalizeJob === 'function' ? normalizeJob(p.job) : p.job;
   function inAny(table, keys) { return keys.some(function (k) { return (table[k] || []).indexOf(job) !== -1; }); }
@@ -389,9 +397,7 @@ function collectItemEffects(p, DB, parseItem) {
       if (card.spDrain) onHitEvent(source, kind, 'spDrain', card.spDrain);
     }
     (card.hitStatus || []).forEach(function (e) { onHitEvent(source, kind, 'seProc', e); });
-    (card.hitSpell || []).forEach(function (e) { // lvRefine: 제련도가 곧 레벨(전기뱀장어)
-      onHitEvent(source, kind, 'autoSpell', e.lvRefine ? Object.assign({}, e, { lv: Math.max(1, Math.min(10, refine || 0)) }) : e);
-    });
+    (card.hitSpell || []).forEach(function (e) { onHitEvent(source, kind, 'autoSpell', refineSpell(e, refine)); });
     // 장비 전용: 정한 스킬을 맞혔을 때(skillStatus·skillSpell), 물리 공격으로 잠시 강해지기(autoBuff)
     (card.skillStatus || []).forEach(function (e) {
       onHitEvent(source, kind, 'skillStatus', { on: e.on, se: e.se, turns: e.turns, chance: e.chance + (e.perRefine || 0) * (refine || 0) });
@@ -403,12 +409,12 @@ function collectItemEffects(p, DB, parseItem) {
       onHitEvent(source, kind, 'autoBuff', payload);
       if (gearBuffOn(p, id)) collectCardFields(e.give, source, refine, kind);
     });
-    ['skillGain', 'hitSp', 'selfStatus'].forEach(function (k) {
+    ['skillGain', 'hitSp', 'selfStatus', 'comaRace'].forEach(function (k) {
       (card[k] || []).forEach(function (e) { onHitEvent(source, kind, k, e); });
     });
     [['hurtStatus', 'onDamaged'], ['hurtSelf', 'onDamaged'], ['hurtSpell', 'onDamaged'], ['killGain', 'onKill'], ['killDrop', 'onKill'], ['killGroup', 'onKill'], ['killZeny', 'onKill']].forEach(function (k) {
       (card[k[0]] || []).forEach(function (e) {
-        fx.events[k[1]].push(Object.assign({ source: source, sourceType: kind, kind: k[0] }, e));
+        fx.events[k[1]].push(Object.assign({ source: source, sourceType: kind, kind: k[0] }, refineSpell(e, refine)));
         ledger({ source: source, sourceType: kind, type: 'event', key: k[0], value: e, active: true });
       });
     });
@@ -1383,10 +1389,19 @@ var CARD_SPELLS = {
     r.msg+=' '+JOINT_KO[part]+' 부상!';
     return r;
   },
-  '펄스 스트라이크': function(p,s,m,lv,DB){ return itemAreaHit('💥','펄스 스트라이크',p,s,m,lv,DB,100*lv,7); },
+  '펄스 스트라이크': function(p,s,m,lv,DB){ return itemAreaHit('💥','펄스 스트라이크',p,s,m,lv,DB,100*lv,7,null,'무속성'); }, // 원작 기본값: 무기 속성을 따르지 않는다
+  '헬 저지먼트': function(p,s,m,lv,DB,random){ // 저주 100%는 저항으로 줄어든다
+    var hit=itemTargets(m,14), r=itemAreaHit('🔥','헬 저지먼트',p,s,m,lv,DB,100*lv,14,null,'무속성');
+    hit.forEach(function(x){ if(x.currentHp>0) applyMobStatus(x,'curse',{srcLv:p.baseLv,quiet:true,random:random}); });
+    return r;
+  },
+  '와이드 커스': function(p,s,m,lv,DB,random){
+    var hit=itemTargets(m,3*lv-1).filter(function(x){ return applyMobStatus(x,'curse',{srcLv:p.baseLv,quiet:true,random:random}); });
+    return {msg:'💀 <b>[와이드 커스 Lv.'+lv+']</b> 적 '+hit.length+'마리가 저주에 걸립니다!'};
+  },
   '스프레드 어택': function(p,s,m,lv,DB){ return itemAreaHit('🔫','스프레드 어택',p,s,m,lv,DB,80+20*lv,1+Math.floor((lv-1)/3),m); },
   '뱀파이어 기프트': function(p,s,m,lv,DB){
-    var r=itemAreaHit('🧛','뱀파이어 기프트',p,s,m,lv,DB,100+100*((lv-1)%5+1),3+2*Math.min(5,lv));
+    var r=itemAreaHit('🧛','뱀파이어 기프트',p,s,m,lv,DB,100+100*((lv-1)%5+1),3+2*Math.min(5,lv),null,'무속성');
     if(r&&!isBerserk(p)){ var h=Math.min(r.sum,p.maxHp-p.hp); if(h>0){ p.hp+=h; r.msg+=' HP +'+h; } }
     return r;
   },
@@ -1396,6 +1411,14 @@ var CARD_SPELLS = {
   '와이드 블리딩': function(p,s,m,lv,DB,random){
     var hit=itemTargets(m,3*lv-1).filter(function(x){ return applyMobStatus(x,'bleeding',{srcLv:p.baseLv,quiet:true,random:random}); });
     return {msg:'🩸 <b>[와이드 블리딩 Lv.'+lv+']</b> 적 '+hit.length+'마리가 피를 흘립니다!'};
+  },
+  '드래곤 피어': function(p,s,m,lv,DB,random){ // 적마다 넷 중 하나. 걸리지 않으면 다음 것을 시도한다
+    var se=['stun','silence','chaos','bleeding'], r=random||Math.random;
+    var hit=itemTargets(m,3*lv-1).filter(function(x){
+      for(var i=Math.floor(r()*4),n=0;n<4;n++) if(applyMobStatus(x,se[(i+n)%4],{srcLv:p.baseLv,quiet:true,random:random})) return true;
+      return false;
+    });
+    return {msg:'🐲 <b>[드래곤 피어 Lv.'+lv+']</b> 적 '+hit.length+'마리가 겁에 질립니다!'};
   },
   '다크 스트라이크': function(p,s,m,lv,DB){ // 암속성 마법 100%씩 (Lv+1)/2번
     var el=skillElem(DB,'암속성',m), d=Math.max(el>0?1:0,Math.floor((s.matk-(m.softDef||0))*el))*Math.floor((lv+1)/2);
@@ -1410,8 +1433,13 @@ var JOINT = { ankle:1, wrist:2, knee:4, shoulder:8, waist:16, neck:32 };
 var JOINT_KO = { 1:'발목', 2:'손목', 4:'무릎', 8:'어깨', 16:'허리', 32:'목' };
 function mobJoint(m){ return _mobHas(m,'jointBeat')?(m._joint||0):0; }
 // 장비가 부르는 무기 공격 스킬: 게임의 다른 물리 스킬과 같은 계산(방어 → 속성)
-function itemWeaponHit(p,s,m,DB,pct){
-  var d=elemDmg(DB,p.weaponElement,m,physicalCardDamage((s.baseAtk+s.weaponAtk)*pct/100,m,s,m.softDef,0,true));
+// 코마: 보스가 아닌 적의 HP를 1로
+function comaMob(t,log){
+  if(t.isMvp||!(t.currentHp>1)) return;
+  t.currentHp=1; log('☠️ <b>[코마]</b> '+t.name+'의 HP가 1이 되었습니다!','crit');
+}
+function itemWeaponHit(p,s,m,DB,pct,elem){ // elem을 주지 않으면 무기 속성
+  var d=elemDmg(DB,elem||p.weaponElement,m,physicalCardDamage((s.baseAtk+s.weaponAtk)*pct/100,m,s,m.softDef,0,true));
   m.currentHp-=d; return d;
 }
 function itemHitMsg(emoji,name,lv,d){ return {sum:d,msg:emoji+' <b>['+name+' Lv.'+lv+']</b> <span class="hl-dmg">'+d+'</span> 피해!'}; }
@@ -1420,9 +1448,9 @@ function itemTargets(m,area,center){
   var all=(typeof G!=='undefined'&&G&&G.battles||[]).slice(); if(m&&all.indexOf(m)===-1) all.push(m);
   return all.filter(function(x){ return x.currentHp>0&&(center?Math.abs((x.distance||1)-(center.distance||1)):(x.distance||1))<=area; });
 }
-function itemAreaHit(emoji,name,p,s,m,lv,DB,pct,area,center){
+function itemAreaHit(emoji,name,p,s,m,lv,DB,pct,area,center,elem){
   var hit=itemTargets(m,area,center); if(!hit.length) return null;
-  var r=itemHitMsg(emoji,name,lv,hit.reduce(function(sum,x){ return sum+itemWeaponHit(p,s,x,DB,pct); },0));
+  var r=itemHitMsg(emoji,name,lv,hit.reduce(function(sum,x){ return sum+itemWeaponHit(p,s,x,DB,pct,elem); },0));
   if(hit.length>1) r.msg+=' (적 '+hit.length+'마리)';
   return r;
 }
@@ -1573,6 +1601,7 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
   rollGearBuff(p,s,log,random,function(e){ return (!e.by||e.by==='all')&&!e.hurt&&!e.on; });
   (s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
     if(e.kind==='selfStatus') applySelfStatus(p,s,e.se,e.chance,DB,log,random);
+    else if(e.kind==='comaRace'){ if(t&&t.race===e.race&&random()<e.rate) comaMob(t,log); } // bComaRace
     else if(e.kind==='hitSp'){ if(t&&t.race===e.race) p.sp=Math.min(p.maxSp,p.sp+e.sp); }
     else if(skillName&&e.on===skillName&&t&&t.currentHp>0){
       if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.baseLv,srcLuk:s.luk,log:log,random:random});
@@ -1583,7 +1612,7 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
     }
   });
   var c=s.itemEffects&&s.itemEffects.combat||{};
-  if(c.coma&&t&&!t.isMvp&&t.currentHp>1&&random()<c.coma){ t.currentHp=1; log('☠️ <b>[코마]</b> '+t.name+'의 HP가 1이 되었습니다!','crit'); } // bComaClass
+  if(c.coma&&t&&!t.isMvp&&random()<c.coma) comaMob(t,log); // bComaClass
   if(c.classChange&&t&&!t.isMvp&&t.currentHp>0&&random()<c.classChange) transformMonster(t,DB,log,random); // bClassChange
   if(c.attackSpCost) p.sp=Math.max(0,Math.min(Math.max(p.maxSp||0,p.sp),p.sp-c.attackSpCost)); // 음수 = 공격마다 SP 회복
   if(includeAutoSpell){
