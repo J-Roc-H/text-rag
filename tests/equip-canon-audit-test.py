@@ -34,7 +34,7 @@ def walk(f):
     used.update(e['on'] for key in ('skillGain', 'autoBuff') for e in f.get(key, []) if 'on' in e); used.update(f.get('skillHeal', {}))
     used.update(p.split('.')[1] for p in f.get('calc', {}) if p.startswith('skillDmg.'))
     assert all(n == '*' or n in items for n in f.get('itemHeal', {})) and all(e['item'] in items for e in f.get('killDrop', [])), f
-    assert set(f.get('mobAtk', {})) <= names, f
+    assert set(f.get('mobAtk', {})) | {e['mob'] for e in f.get('killDrop', []) if 'mob' in e} <= names, f
     assert {e['race'] for e in f.get('hitSp', [])} <= races, f
     for key in ('raceAtk', 'raceDmgReduce', 'critRace', 'expRace', 'defIgnoreRace', 'defIgnoreRacePct'): assert set(f.get(key, {})) <= races, (key, f)
     for key in ('elemAtk', 'elemReduce'): assert set(f.get(key, {})) <= elems, (key, f)
@@ -42,6 +42,8 @@ def walk(f):
     for e in f.get('autoBuff', []): walk(e['give'])
     for c in f.get('cond', []): walk(c)
 for f, _ in plan.values(): walk(f)
+fx_js = open(os.path.join(ROOT, 'source', 'item-effects.js'), encoding='utf-8').read()
+used -= set(re.findall(r"^  '([^']+)': function\(p", fx_js.split('var CARD_SPELLS')[1].split('\n};')[0], re.M))   # 배우는 스킬이 아닌 전용 스킬
 missing = [s for s in used if not re.search(r'"' + re.escape(s) + r'"\s*:\s*\{\s*rank', html)]
 assert not missing, missing
 print('OK - 장비가 가리키는 스킬', len(used), '종·종족·속성이 모두 실재')

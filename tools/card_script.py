@@ -57,13 +57,19 @@ GEAR_SKILL = {'SA_FROSTWEAPON': '프로스트 웨폰', 'SA_LIGHTNINGLOADER': '�
               'PR_ASPERSIO': '아스페르시오', 'BS_GREED': '탐욕', 'BS_WEAPONPERFECT': '웨폰 퍼펙션', 'PR_STRECOVERY': '리커버리',
               'NV_FIRSTAID': '응급치료', 'HW_MAGICPOWER': '마법력 증폭', 'RG_BACKSTAP': '백 스탭', 'AM_ACIDTERROR': '애시드 테러',
               'AM_DEMONSTRATION': '데몬스트레이션', 'MO_EXPLOSIONSPIRITS': '폭기', 'AS_SPLASHER': '베넘 스플래셔',
-              'CG_TAROTCARD': '타로카드 운명의 수레바퀴'}
+              'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립'}
 # 장비 Script는 같은 이름을 대소문자 다르게 적은 곳이 있다(원작은 구분하지 않는다)
 GEAR_ITEMS = {'1765': '오리데오콘 화살', '1753': '강철의 화살', '608': '이그드라실의 씨앗', '622': '무지개 당근', '530': '캔디 스트라이퍼',
               '510': '파란허브', '605': '안티 페인멘트', '617': '오래된보라상자', '579': '맛있는 생선', '12018': '폭죽', '501': '빨간포션',
-              '502': '주홍포션', '503': '노란포션', '504': '하얀포션', '505': '파란포션', '547': '화이트 슬림 포션', '528': '몬스터 사료'}
-GEAR_ITEM_KO = {'12280': '성속성 두루마리', '12279': '불사속성 두루마리', '12354': '크리스마스 케이크', '6187': '빈 카드', '7618': '몬스터 크리스탈',
-                '12065': '그린 샐러드', '12069': '고대 입술 찜'}
+              '502': '주홍포션', '503': '노란포션', '504': '하얀포션', '505': '파란포션', '547': '화이트 슬림 포션', '528': '몬스터 사료',
+              '12280': '성속성 스크롤', '12279': '불사속성 스크롤', '12354': '부쉬 드 노엘', '12130': '과자주머니', '6187': '백지 카드', '7618': '몬스터 크리스탈',
+              '12065': '녹색의 샐러드', '12069': '고대어 요리', '12043': '봄버 스테이크', '6152': '빛나는 수정'}
+# 장비가 스스로 쓰는 스킬 가운데 배우는 스킬이 아닌 것(item-effects.js CARD_SPELLS)
+GEAR_SPELL = {'NPC_CRITICALWOUND': '치명적인 상처', 'LK_JOINTBEAT': '조인트 비트', 'NPC_PULSESTRIKE': '펄스 스트라이크', 'GS_SPREADATTACK': '스프레드 어택',
+              'NPC_VAMPIRE_GIFT': '뱀파이어 기프트', 'CG_ARROWVULCAN': '애로우 발칸', 'PA_PRESSURE': '프레셔', 'CH_SOULCOLLECT': '정신구 한꺼번에 모으기',
+              'NPC_WIDEBLEEDING': '와이드 블리딩', 'NPC_DARKSTRIKE': '다크 스트라이크', 'NPC_MAGICMIRROR': '매직 미러', 'NPC_STONESKIN': '스톤 스킨',
+              'NPC_ANTIMAGIC': '안티 매직'}
+GEAR_SPELL_NO = {'NPC_CRITICALWOUND': '치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)', 'NPC_PULSESTRIKE': '넉백'}   # 피해는 들어가지만 뺀 부분
 GEAR_MOB = {'2047': '나가'}   # 원작 몬스터 번호 -> 게임 몬스터 이름
 JOB_NOW = {'Job_Swordman': ['검사', '소드맨'], 'Job_Merchant': ['상인'], 'Job_Thief': ['도둑'], 'Job_Mage': ['마법사'], 'Job_Archer': ['궁수'],
            'Job_Acolyte': ['복사'], 'Job_Whitesmith': ['화이트스미스'], 'Job_Creator': ['크리에이터'], 'Job_Lord_Knight': ['로드나이트']}
@@ -93,7 +99,7 @@ ITEM_KO = {'12027': '낄낄 웃는 상자', '12028': '벼락의 상자', '12029'
 # 카드에만 연 규칙(convert(card=True))이 쓰는 표
 CARD_ITEMS = {'12027': '낄낄 웃는 상자', '12028': '벼락의 상자', '12029': '우울한 상자', '12030': '원한의 상자', '12031': '졸린 상자', '12032': '폭우의 상자',
               '12033': '햇빛의 상자', '12034': '헐떡이는 상자', '12043': '봄버 스테이크', '12048': '허브 꿀차', '12053': '조개탕', '12058': '촉수 치즈 그라탕',
-              '12063': '후르츠 믹스', '12068': '맛탕', '544': '회', '551': '초밥'}
+              '12063': '후르츠 믹스', '12068': '맛탕', '544': '회', '551': '초밥', '12130': '과자주머니'}
 CARD_MOB = {'1026': '무낙', '1073': '게', '1074': '조개', '1266': '에스터', '1899': '소드 가디언', '1900': '보우 가디언',
             '1285': None, '1286': None, '1287': None}   # None = 게임에 없는 몬스터(같은 이름의 짝을 확인하지 못함)
 # 원작 item_group_db의 구성품(회복량 묶음은 구성품마다 풀어 적는다)
@@ -303,7 +309,7 @@ def _refine_rate(x):
     return (int(m[1]), int(m[2] or m[3])) if m else None
 
 
-SELF_STATUS = {'Curse', 'Blind', 'Silence', 'Poison', 'Bleeding'}   # 플레이어에게 걸었을 때 게임에서 실제로 작동하는 상태
+SELF_STATUS = {'Sleep', 'Curse', 'Blind', 'Silence', 'Poison', 'Bleeding'}   # 플레이어에게 걸었을 때 게임에서 실제로 작동하는 상태
 
 
 def _gear(f, kind, b, a, no):
@@ -319,6 +325,17 @@ def _gear(f, kind, b, a, no):
     if b == 'bAllStats' and n is None: return all([calc(k, a[0]) for k in ('str', 'agi', 'vit', 'int', 'dex', 'luk')])
     race = lambda x: strip(x)[:1].upper() + strip(x)[1:]
     if b == 'bAtkEle': f['element'] = ELE[strip(a[0])]
+    elif b in ('bAutoSpell', 'bAutoSpellWhenHit') and a[0] in GEAR_SPELL:
+        lv = _num(a[1]); e = {'skill': GEAR_SPELL[a[0]], 'lv': int(lv or 1), 'rate': int(a[2]) / 1000}
+        if lv is None:
+            assert a[1] == 'getrefine()', a
+            e['lvRefine'] = True   # 제련도가 곧 레벨
+        if len(a) > 3 and 'BF_MAGIC' in a[3]: e['by'] = 'all' if 'BF_WEAPON' in a[3] else 'magic'
+        f.setdefault('hitSpell' if b == 'bAutoSpell' else 'hurtSpell', []).append(e)
+        if a[0] in GEAR_SPELL_NO: no(GEAR_SPELL_NO[a[0]])
+    elif b == 'bPerfectHitRate': f['perfectHitPct'] = n
+    elif b == 'bAddDefMonster' and a[0] == '2048': no('게임에 없는 몬스터에게 받는 피해 증가')
+    elif b == 'bAddMonsterIdDropItem': f.setdefault('killDrop', []).append({'item': GEAR_ITEMS[a[0]], 'rate': n / 100, 'mob': GEAR_MOB[a[1]]})
     elif kind == 'bonus' and b in SIMPLE and n is None and not re.fullmatch(
             r'\(?readparam\(b\w+\)/\d+\)?|\(JobLevel/\d+\)|getrefine\(\)(?:\*-?\d+)?|-\(readparam\(bAgi\)\+BaseLevel\)', a[0]):
         return calc(SIMPLE[b], a[0])
@@ -338,7 +355,7 @@ def _gear(f, kind, b, a, no):
     elif b in ('bAddRace2', 'bSubRace2') and strip(a[0]) == 'Ninja': no('닌자 무리(게임에 없는 몬스터)에게 주고받는 피해')
     elif b == 'bIgnoreDefRaceRate':
         if race(a[0]) not in PLAYER_RACE: _add(f, 'defIgnoreRacePct', RACE[race(a[0])], n)
-    elif b == 'bIgnoreMdefClassRate': no('MDEF 무시')
+    elif b == 'bIgnoreMdefClassRate' and n is None: return calc('mdefIgnorePct.' + {'Normal': '일반', 'Boss': '보스'}[strip(a[0])], a[1])
     elif b == 'bDefRate' and n is not None: f['defRatePct'] = n
     elif b == 'bDef2Rate' and n is not None:
         assert f.get('defRatePct') == n, '두 방어 비율이 다르다'
@@ -367,7 +384,6 @@ def _gear(f, kind, b, a, no):
         e = {'item': GEAR_ITEMS[a[0]], 'rate': n / 100}
         if len(a) == 3: e['race'] = RACE[race(a[1])]
         f.setdefault('killDrop', []).append(e)
-    elif b == 'bAddMonsterDropItem' and a[0] in GEAR_ITEM_KO: no('처치 시 ' + GEAR_ITEM_KO[a[0]] + ' 획득')
     elif b == 'bAutoSpellOnSkill' and skill(a[0]) and skill(a[1]) and a[2].startswith('max(getskilllv('):
         f.setdefault('skillSpell', []).append({'on': skill(a[0]), 'skill': skill(a[1]), 'lv': 1, 'known': True, 'rate': int(a[3]) / 1000})
     elif b in ('bAutoSpell', 'bAutoSpellWhenHit') and skill(a[0]) and _num(a[2]) and (a[0] in GEAR_SKILL or _num(a[1]) is None) \
@@ -516,6 +532,7 @@ def convert(script, items=None, gear=False, card=False):
         if card and _card(f, b, a, no): continue
         # 제련도에 비례하는 카드(getrefine()-5 등)는 예전 표기(refineStat)를 그대로 쓴다
         if gear and not (card and a and re.fullmatch(r'getrefine\(\)(?:\*-?\d+)?[+-]\d+', a[0])) and _gear(f, kind, b, a, no): continue
+        if gear and not card and _card(f, b, a, no): continue   # 카드에서 만든 규칙 가운데 장비 규칙이 다루지 않은 것
         strip = lambda x: re.sub(r'^(RC2?|Ele|Eff|Size|Class)_', '', x)
         n = _num(a[-1]) if a else None
         if kind == 'bonus' and b in SIMPLE:
@@ -661,7 +678,7 @@ def _say(e, top=True):
 def _calc_ko(k, e):
     k, _, sub = k.partition('.'); v = _say(e)
     if sub: return {'raceAtk': f'{_rn(sub)} 몬스터에게 주는 물리 피해 +({v})%', 'raceDmgReduce': f'{_rn(sub)}에게 받는 피해 -({v})%',
-                    'sizeDmgReduce': f'{sub}에게 받는 피해 -({v})%', 'skillDmg': f'{sub} 피해 +({v})%'}[k]
+                    'sizeDmgReduce': f'{sub}에게 받는 피해 -({v})%', 'skillDmg': f'{sub} 피해 +({v})%', 'mdefIgnorePct': f'{sub} 몬스터의 마법 방어 ({v})% 무시'}[k]
     if k == 'meleeReflectPct': return f'근접 물리 피해의 ({v})% 반사'
     if isinstance(e, list) and e[0] == '-' and e[1] == 0: return f'{STAT_KO[k]} {v}'
     return f'{STAT_KO[k]} +({v})' if k in STAT_KO else f'{PCT_KO[k]} +({v})%'
@@ -723,6 +740,7 @@ def describe(f):
     o += _grp(f.get('mobDmgReduce', {}), lambda n, v: f'{n}에게 받는 물리 피해 {_sg(-v)}%')
     o += _grp(f.get('mdefIgnorePct', {}), lambda n, v: f'{n} 몬스터의 마법 방어 {v}% 무시')
     o += _grp(f.get('skillCast', {}), lambda n, v: f'{n} 캐스팅 {_sg(v)}%')
+    if 'perfectHitPct' in f: o.append(f"일반 공격이 {f['perfectHitPct']}% 확률로 반드시 명중")
     if 'classChange' in f: o.append(f"물리 공격 시 {_pc(f['classChange'])} 확률로 보스가 아닌 몬스터를 다른 몬스터로 바꿈")
     if f.get('fullRevive'): o.append('쓰러졌다가 일어날 때 HP·SP 완전 회복')
     if 'physDmgReduce' in f: o.append(f"받는 물리 피해 {_sg(-f['physDmgReduce'])}%")
@@ -770,12 +788,12 @@ def describe(f):
         for e in f.get(k, []):
             t2 = {'magic': '마법 ', 'all': '물리·마법 '}.get(e.get('by'), '물리 ' if k == 'hurtSpell' else '') + t
             top = f"(Lv.{e['masterLv']} 습득 시 Lv.{e['masterLv']})" if 'masterLv' in e else ''
-            o.append(f"{t2} {_pc(e['rate'])} 확률로 {e['skill']} " + ('자동 시전(익힌 레벨, 없으면 Lv.1)' if e.get('known') else f"Lv.{e['lv']}{top} 자동 시전"))
+            o.append(f"{t2} {_pc(e['rate'])} 확률로 {e['skill']} " + ('자동 시전(익힌 레벨, 없으면 Lv.1)' if e.get('known') else (f"Lv.(제련도){top} 자동 시전" if e.get('lvRefine') else f"Lv.{e['lv']}{top} 자동 시전")))
     for e in f.get('killGain', []):
         o.append(f"{'마법으로' if e.get('by') == 'magic' else '근접 물리로'} {_rn(e['race']) + ' ' if 'race' in e else ''}처치 시 " + '·'.join(f'{k.upper()} +{e[k]}' for k in ('hp', 'sp') if k in e))
     by = {}
-    for e in f.get('killDrop', []): by.setdefault((e.get('race'), e['rate']), []).append(e['item'])
-    for (r, n), it in by.items(): o.append(f"{_rn(r) + ' ' if r else ''}처치 시 {n:g}% 확률로 {'·'.join(it)} 획득")
+    for e in f.get('killDrop', []): by.setdefault((_rn(e['race']) if 'race' in e else e.get('mob'), e['rate']), []).append(e['item'])
+    for (r, n), it in by.items(): o.append(f"{r + ' ' if r else ''}처치 시 {n:g}% 확률로 {'·'.join(it)} 획득")
     for e in f.get('killGroup', []): o.append(f"처치 시 낮은 확률로 {e['group']} 아이템 하나 획득")
     for e in f.get('killZeny', []): o.append(f"처치 시 {e['rate']}% 확률로 1~{e['max']}제니 획득")
     o += _grp(f.get('expRace', {}), lambda n, v: f'{_rn(n)} 처치 경험치 {_sg(v)}%')

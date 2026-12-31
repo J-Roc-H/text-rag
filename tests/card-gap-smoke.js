@@ -100,6 +100,6 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
   const p = { food_str: { turns: 9, v: 3 }, atkPotion: { turns: 9, v: 20 }, matkPotion: { turns: 9, v: 20 } }, a = wear('__없음').s, b = wear('__없음', { statusEffects: p }).s;
   assert.ok(b.str === a.str + 3 && b.totalMAtk === a.totalMAtk + 20 && b.weaponAtk + b.baseAtk > a.weaponAtk + a.baseAtk);
   assert.ok(items['봄버 스테이크'].buff.v === 3 && items['봄버 스테이크'].hpPct === 5 && items['초밥'].healMax === 60);
-  Object.values(items).forEach(i => { if (i.buff) assert.ok(html.includes('\n  ' + i.buff.key + ':'), i.buff.key); });
+  Object.values(items).forEach(i => { [].concat(i.buff || []).forEach(b => assert.ok(html.includes('\n  ' + b.key + ':'), b.key)); });
 }
 console.log('OK - 남아 있던 카드 효과: 조건·몬스터별 피해·마법 방어 무시·처치 보상·피격 스킬·변환·버서크·음식');

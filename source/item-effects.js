@@ -91,6 +91,7 @@ var _ITEM_EFF_SIMPLE_COMBAT_KEYS = [
   // 2차(542종): 10초마다 회복, 장비·VIT 방어 %, 받는 힐 %, 경험치 %, 물리 피해 감소 %, 즉사(HP 1) 확률, 명중률 %
   'hpTick', 'spTick', 'defRatePct', 'healRecvPct', 'expPct', 'physDmgReduce', 'coma', 'hitPct',
   'classChange', // 카드 원작 대조(2026-12-31): 물리 공격 시 몬스터 변환 확률
+  'perfectHitPct', // 장비 109종(2026-12-31): 반드시 맞힐 확률(bPerfectHitRate)
   'spDrainSelf', 'healPower', // 장비 원작 대조(2026-12-31): 10초마다 SP 감소, 힐·생츄어리 회복량 %
 ];
 var _ITEM_EFF_COUNTER_KEYS = ['raceAtk', 'elemAtk', 'sizeAtk', 'magicRaceAtk', 'raceDmgReduce', 'elemReduce',
@@ -388,7 +389,9 @@ function collectItemEffects(p, DB, parseItem) {
       if (card.spDrain) onHitEvent(source, kind, 'spDrain', card.spDrain);
     }
     (card.hitStatus || []).forEach(function (e) { onHitEvent(source, kind, 'seProc', e); });
-    (card.hitSpell || []).forEach(function (e) { onHitEvent(source, kind, 'autoSpell', e); });
+    (card.hitSpell || []).forEach(function (e) { // lvRefine: 제련도가 곧 레벨(전기뱀장어)
+      onHitEvent(source, kind, 'autoSpell', e.lvRefine ? Object.assign({}, e, { lv: Math.max(1, Math.min(10, refine || 0)) }) : e);
+    });
     // 장비 전용: 정한 스킬을 맞혔을 때(skillStatus·skillSpell), 물리 공격으로 잠시 강해지기(autoBuff)
     (card.skillStatus || []).forEach(function (e) {
       onHitEvent(source, kind, 'skillStatus', { on: e.on, se: e.se, turns: e.turns, chance: e.chance + (e.perRefine || 0) * (refine || 0) });
@@ -653,7 +656,7 @@ function applyIncomingItemReduction(damage, context, stats) {
   // rAthena BF_LONG: 공격자 사거리 > 3 (battle.cpp is_infinite_defense/range 판정과 같은 기준)
   if (stats.cardRangedDmgReduce && ctx.kind === 'physical' && ctx.ranged) result *= (1 - stats.cardRangedDmgReduce / 100);
   // 갑옷 속성(bDefEle): 게임이 이미 쓰는 속성표를 방어 쪽에 그대로 적용한다
-  var armor = stats.statusElement || (stats.itemEffects && stats.itemEffects.combat.armorElement); // 얼면 수, 굳으면 지속성
+  var armor = stats.statusElement || stats.buffElement || (stats.itemEffects && stats.itemEffects.combat.armorElement); // 얼면 수, 굳으면 지속성
   if (armor && ctx.element != null) result *= elemRate(ctx.elementMatrix, ctx.element, armor, 1); // 갑옷 속성은 항상 1레벨
   return result;
 }
@@ -885,11 +888,8 @@ function _triggerOnHitEvent(context, evt, log, random) {
     case 'autoSpell':
       // 원본: c.autoSpell이 존재하면 항상 random() 1회 호출(rate는 ||0 폴백).
       if (random() < (evt.rate || 0)) {
-        var sk = context.DB && context.DB.skills && context.DB.skills[evt.skill];
-        if (sk && sk.effect) {
-          var r = castWithMdefIgnore(sk, p, context.stats, t, cardSpellLevel(evt, p));
-          if (r) log('✨ <b>[오토스펠]</b> ' + r.msg, 'crit');
-        }
+        var r = castItemSpell(evt, p, context.stats, t, context.DB, random);
+        if (r) log('✨ <b>[오토스펠]</b> ' + r.msg, 'crit');
       }
       break;
     default:
@@ -917,6 +917,9 @@ var MOB_STATUS_DEF = {
 };
 // 얼음벽(WZ_ICEWALL): 체력 200+200×Lv이 1초에 50씩 줄어 4+4×Lv초를 버틴다. 거리가 있는 적만 가로막고,
 // 보스는 돌아서 온다. 이미 막힌 적에게 겹쳐 세울 수 없다.
+// 조인트 비트(부위는 m._joint)는 보스에게도 걸린다. 풀 스트립: 공격력 -25%, 방어력 -15%, VIT·INT -40%
+MOB_STATUS_DEF.jointBeat = { name: '관절 부상', emoji: '🦴', secs: 30, boss: true };
+MOB_STATUS_DEF.fullStrip = { name: '장비 해제', emoji: '🧤', secs: 90 };
 MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
 function canIceWallBlock(m) { return m.currentHp > 0 && !m.isMvp && (m.distance || 1) > 1 && !_mobHas(m, 'iceWall'); }
 function raiseIceWall(mobs, lv) {
@@ -973,8 +976,9 @@ function applyMobStatus(m, key, opt) {
   if (se[key] > 0 || (key === 'stoneCurse' && se.stoneWait > 0)) return 0; // 걸려 있는 동안은 다시 걸리지 않는다
   if ((key === 'freeze' || key === 'stoneCurse') && MOB_HOLD_KEYS.some(function (k) { return se[k] > 0; })) return 0; // 이미 묶인 적은 얼거나 굳지 않는다
   var full = !(opt.chance < 1);
-  if (m.isMvp) { if (full && !opt.quiet) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
+  if (m.isMvp && !def.boss) { if (full && !opt.quiet) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
   var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
+  if (_mobHas(m, 'fullStrip')) { vit = Math.floor(vit * 0.6); int = Math.floor(int * 0.6); }
   var srcLv = opt.srcLv || m.lv || 1, ms = (opt.secs || def.secs) * 1000;
   var scDef = vit * 100, scDef2 = luk * 10 + ((m.lv || 1) - srcLv) * 10, tickDef = null, tickDef2 = luk * 10;
   if (key === 'poison') { ms /= 2; tickDef = vit * 200 / 3; tickDef2 = 0; }
@@ -985,6 +989,8 @@ function applyMobStatus(m, key, opt) {
   else if (key === 'blind') scDef = (vit + int) * 50;
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
   else if (key === 'sleep') scDef = int * 100;
+  else if (key === 'jointBeat') { scDef = scDef2 = tickDef = 0; tickDef2 = 1000 * Math.floor((Math.floor(luk / 2) + Math.floor((m.agi || 0) / 5)) / 2); }
+  else if (key === 'fullStrip') scDef = scDef2 = tickDef = tickDef2 = 0;
   else if (key === 'freeze' || key === 'stoneCurse') {
     if (m.element === '불사속성') { if (full && !opt.quiet) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
     scDef = (m.mdef || 0) * 100;
@@ -1197,7 +1203,9 @@ function mobElem(m) { return _mobHas(m, 'freeze') ? '수속성' : _mobHas(m, 'st
 function mobElemLv(m) { return _mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse') ? 1 : m.elementLv || 1; }
 function mobCut25(v) { return v - Math.trunc(v * 25 / 100); }
 // 저주: 물리 공격력 -25% / 암흑: 명중·회피 -25%
-function mobAtk(m) { return _mobHas(m, 'curse') ? m.atk * 0.75 : m.atk; }
+function mobAtk(m) { return m.atk * (1 - 0.25 * (_mobHas(m, 'curse') + _mobHas(m, 'fullStrip') + !!(mobJoint(m) & JOINT.waist))); }
+// 관절 부상: 손목 25%·무릎 10%만큼 공격이 느려진다
+function mobDelayMul(m) { var j = mobJoint(m); return 1 + (j & JOINT.wrist ? 0.25 : 0) + (j & JOINT.knee ? 0.1 : 0); }
 function mobHit(m) { return _mobHas(m, 'blind') ? mobCut25(m.hit || 0) : (m.hit || 0); }
 function mobFlee(m) { return _mobHas(m, 'blind') ? mobCut25(m.flee || 0) : (m.flee || 0); }
 // 침묵: 스킬을 쓰지 못한다
@@ -1205,22 +1213,39 @@ function mobCanCast(m) { return !_mobHas(m, 'silence'); }
 // 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못하고, 저주면 이동 속도가 1/4이다
 function mobCanApproach(m) {
   if (_mobHas(m, 'iceWall') || _mobHas(m, 'chaos')) return false;
-  if (!_mobHas(m, 'curse')) return true;
+  if (!_mobHas(m, 'curse')) {
+    var j = mobJoint(m), slow = (j & JOINT.ankle ? 50 : 0) + (j & JOINT.knee ? 30 : 0); // 관절 부상: 걸음이 그만큼 느리다
+    if (!slow) return true;
+    m._stepAcc = (m._stepAcc || 0) + 100;
+    if (m._stepAcc < 100 + slow) return false;
+    m._stepAcc -= 100 + slow;
+    return true;
+  }
   m._slowStep = (m._slowStep || 0) + 1;
   return m._slowStep % 4 === 0;
 }
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
+// VIT 방어: 관절 부상 어깨 -50%·허리 -25%, 풀 스트립 -40%
+function mobSoftDef(m, v) {
+  var j = mobJoint(m), n = v > 0 ? v : 0;
+  if (_mobHas(m, 'fullStrip')) v -= Math.ceil(n * 0.4);
+  if (n && j & (JOINT.shoulder | JOINT.waist)) v -= Math.floor(v * ((j & JOINT.shoulder ? 50 : 0) + (j & JOINT.waist ? 25 : 0)) / 100);
+  return mobPhysDef(m, v);
+}
 function mobPhysDef(m, v) { return _mobHas(m, 'poison') && v > 0 ? Math.floor(v * 75 / 100) : v; }
 // 동빙·석화: 곱으로 막는 방어(DEF)만 절반
-function mobHardDef(m, v) { return mobPhysDef(m, (_mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse')) && v > 0 ? Math.floor(v / 2) : v); }
+function mobHardDef(m, v) {
+  if (v > 0 && _mobHas(m, 'fullStrip')) v = Math.floor(v * 85 / 100);
+  return mobPhysDef(m, (_mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse')) && v > 0 ? Math.floor(v / 2) : v);
+}
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
-  softDef=mobPhysDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
+  softDef=mobSoftDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
   else if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
     // 침투(방어 비례 피해)는 종족별 부분 방어 무시와 겹치지 않는다
-    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobPhysDef(target,target.softDef||0))/100));
+    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))/100));
   }
   var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
   if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
@@ -1268,7 +1293,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   if(isC) tot = Math.floor(tot * 1.4 * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
   tot = elM > 0 ? Math.max(1, Math.floor(tot * elM)) : 0;
-  return {tot,rawAtk,effSoftDef:mobPhysDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
+  return {tot,rawAtk,effSoftDef:mobSoftDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
@@ -1298,11 +1323,12 @@ function applyCardSkillBonus(name,skill,hpBefore,stats,log){
   });
 }
 // 마법 면역(bNoMagicDamage)·마법 반사(bMagicDamageReturn). 남은 피해를 돌려준다
-function resolveCardMagicDefense(damage,monster,stats,log,random){
+function resolveCardMagicDefense(damage,monster,stats,log,random,se){
   if(!(damage>0)||!stats) return damage;
   if(stats.cardMagicImmune){ log('🛡️ <b>[마법 면역]</b> '+monster.name+'의 마법을 막았습니다!','system'); return 0; }
   var c=stats.itemEffects&&stats.itemEffects.combat, rate=(c&&c.magicReflectPct)||0;
-  if(rate>0&&(random||Math.random)()*100<rate){
+  var mirror=se&&se.magicMirror&&se.magicMirror.v||0; // 매직 미러(트라이앵글룬캡 등)는 장비 반사와 따로 굴린다
+  if((rate>0&&(random||Math.random)()*100<rate)||(mirror>0&&(random||Math.random)()*100<mirror)){
     monster.currentHp-=damage;
     log('🔄 <b>[마법 반사]</b> '+monster.name+'에게 '+damage+' 피해를 되돌렸습니다!','dmg-dealt');
     return 0;
@@ -1341,7 +1367,86 @@ var CARD_SPELLS = {
     hit.forEach(function(x){ var d=elemDmg(DB,'무속성',x,one)*3; x.currentHp-=d; sum+=d; });
     return {msg:'🌋 <b>[어스퀘이크 Lv.'+lv+']</b> 땅이 갈라집니다! 적 '+hit.length+'마리에게 모두 <span class="hl-dmg">'+sum+'</span> 피해!'};
   },
+  // ── 장비 원작 대조(109종)로 더한 것 ──
+  '치명적인 상처': function(p,s,m,lv,DB){ return itemHitMsg('🩸','치명적인 상처',lv,itemWeaponHit(p,s,m,DB,100)); }, // 회복량 감소는 회복하는 몬스터가 없어 뜻이 없다
+  // (50+10×Lv)%. 목이 부러지면 이 스킬의 피해가 2배이고 다른 부위는 더 부러지지 않는다. 확률 5×(Lv+1)% - 적 STR 100당 27%
+  '조인트 비트': function(p,s,m,lv,DB,random){
+    var old=mobJoint(m), part=old&JOINT.neck?JOINT.neck:1<<Math.floor((random||Math.random)()*6);
+    var r=itemHitMsg('🦴','조인트 비트',lv,itemWeaponHit(p,s,m,DB,(50+10*lv)*(part===JOINT.neck?2:1)));
+    if(old&JOINT.neck||m.currentHp<=0) return r;
+    var left=old&&m.statusEffects.jointBeat, secs;
+    if(old) delete m.statusEffects.jointBeat; // 부위는 겹쳐 쌓인다
+    secs=applyMobStatus(m,'jointBeat',{chance:Math.max(0,50*(lv+1)-Math.floor(270*(m.str||0)/100))/1000,srcLv:p.baseLv,random:random});
+    if(!secs){ if(old) m.statusEffects.jointBeat=left; return r; }
+    m._joint=old|part;
+    if(part===JOINT.neck) applyMobStatus(m,'bleeding',{srcLv:p.baseLv,quiet:true,random:random});
+    r.msg+=' '+JOINT_KO[part]+' 부상!';
+    return r;
+  },
+  '펄스 스트라이크': function(p,s,m,lv,DB){ return itemAreaHit('💥','펄스 스트라이크',p,s,m,lv,DB,100*lv,7); },
+  '스프레드 어택': function(p,s,m,lv,DB){ return itemAreaHit('🔫','스프레드 어택',p,s,m,lv,DB,80+20*lv,1+Math.floor((lv-1)/3),m); },
+  '뱀파이어 기프트': function(p,s,m,lv,DB){
+    var r=itemAreaHit('🧛','뱀파이어 기프트',p,s,m,lv,DB,100+100*((lv-1)%5+1),3+2*Math.min(5,lv));
+    if(r&&!isBerserk(p)){ var h=Math.min(r.sum,p.maxHp-p.hp); if(h>0){ p.hp+=h; r.msg+=' HP +'+h; } }
+    return r;
+  },
+  '애로우 발칸': function(p,s,m,lv,DB){ return itemHitMsg('🏹','애로우 발칸',lv,itemWeaponHit(p,s,m,DB,200+100*lv)); }, // 9번으로 나눠 맞을 뿐 합은 같다
+  '프레셔': function(p,s,m,lv){ var d=500+300*lv; m.currentHp-=d; return itemHitMsg('✝️','프레셔',lv,d); }, // 속성·방어를 따지지 않는 고정 피해
+  '정신구 한꺼번에 모으기': function(p){ (p.statusEffects=p.statusEffects||{}).spiritSphere=5; return {msg:'🔵 <b>[정신구 한꺼번에 모으기]</b> 기 구체 5개!'}; },
+  '와이드 블리딩': function(p,s,m,lv,DB,random){
+    var hit=itemTargets(m,3*lv-1).filter(function(x){ return applyMobStatus(x,'bleeding',{srcLv:p.baseLv,quiet:true,random:random}); });
+    return {msg:'🩸 <b>[와이드 블리딩 Lv.'+lv+']</b> 적 '+hit.length+'마리가 피를 흘립니다!'};
+  },
+  '다크 스트라이크': function(p,s,m,lv,DB){ // 암속성 마법 100%씩 (Lv+1)/2번
+    var el=skillElem(DB,'암속성',m), d=Math.max(el>0?1:0,Math.floor((s.matk-(m.softDef||0))*el))*Math.floor((lv+1)/2);
+    m.currentHp-=d; return itemHitMsg('🌑','다크 스트라이크',lv,d);
+  },
+  // Lv6~10은 Lv1~5의 효과가 2초 동안만 간다
+  '매직 미러': function(p,s,m,lv){ var v=20*((lv-1)%5+1), t=lv>5?2:30; (p.statusEffects=p.statusEffects||{}).magicMirror={turns:t,v:v}; return {msg:'🪞 <b>[매직 미러]</b> '+t+'초 동안 마법을 '+v+'% 확률로 되돌립니다!'}; },
+  '스톤 스킨': function(p,s,m,lv){ return armorChange(p,lv,'🗿','스톤 스킨',1); },
+  '안티 매직': function(p,s,m,lv){ return armorChange(p,lv,'🔮','안티 매직',-1); },
 };
+var JOINT = { ankle:1, wrist:2, knee:4, shoulder:8, waist:16, neck:32 };
+var JOINT_KO = { 1:'발목', 2:'손목', 4:'무릎', 8:'어깨', 16:'허리', 32:'목' };
+function mobJoint(m){ return _mobHas(m,'jointBeat')?(m._joint||0):0; }
+// 장비가 부르는 무기 공격 스킬: 게임의 다른 물리 스킬과 같은 계산(방어 → 속성)
+function itemWeaponHit(p,s,m,DB,pct){
+  var d=elemDmg(DB,p.weaponElement,m,physicalCardDamage((s.baseAtk+s.weaponAtk)*pct/100,m,s,m.softDef,0,true));
+  m.currentHp-=d; return d;
+}
+function itemHitMsg(emoji,name,lv,d){ return {sum:d,msg:emoji+' <b>['+name+' Lv.'+lv+']</b> <span class="hl-dmg">'+d+'</span> 피해!'}; }
+// 거리 area 안의 살아 있는 적. center가 없으면 플레이어 둘레, 있으면 그 적 둘레
+function itemTargets(m,area,center){
+  var all=(typeof G!=='undefined'&&G&&G.battles||[]).slice(); if(m&&all.indexOf(m)===-1) all.push(m);
+  return all.filter(function(x){ return x.currentHp>0&&(center?Math.abs((x.distance||1)-(center.distance||1)):(x.distance||1))<=area; });
+}
+function itemAreaHit(emoji,name,p,s,m,lv,DB,pct,area,center){
+  var hit=itemTargets(m,area,center); if(!hit.length) return null;
+  var r=itemHitMsg(emoji,name,lv,hit.reduce(function(sum,x){ return sum+itemWeaponHit(p,s,x,DB,pct); },0));
+  if(hit.length>1) r.msg+=' (적 '+hit.length+'마리)';
+  return r;
+}
+// 스톤 스킨(물리 -20%×Lv, 마법 +)과 안티 매직(반대)은 같은 상태라 나중 것만 남는다
+function armorChange(p,lv,emoji,name,sign){
+  var v=20*((lv-1)%5+1), t=lv>5?2:30;
+  (p.statusEffects=p.statusEffects||{}).armorChange={turns:t,phys:sign*v,magic:-sign*v};
+  return {msg:emoji+' <b>['+name+']</b> '+t+'초 동안 '+(sign>0?'물리':'마법')+' 피해 -'+v+'%, '+(sign>0?'마법':'물리')+' 피해 +'+v+'%!'};
+}
+function armorChangeDamage(p,damage,isMagic){
+  var a=p.statusEffects&&p.statusEffects.armorChange; if(!a||!(damage>0)) return damage;
+  return Math.max(1,damage-Math.trunc(damage*(isMagic?a.magic:a.phys)/100));
+}
+// 장비·카드가 스스로 쓰는 스킬 한 번: 전용 스킬(CARD_SPELLS)이 먼저, 없으면 게임의 스킬
+function castItemSpell(evt,p,s,t,DB,random){
+  var own=CARD_SPELLS[evt.skill], sk=own?{effect:function(a,b,c,lv){ return own(a,b,c,lv,DB,random); }}:DB&&DB.skills&&DB.skills[evt.skill];
+  return sk&&sk.effect?castWithMdefIgnore(sk,p,s,t,cardSpellLevel(evt,p)):null;
+}
+// 과자주머니: [이름, 비중] 목록에서 n번 뽑는다
+function rollBoxPool(pool,n,random){
+  var total=pool.reduce(function(a,x){ return a+x[1]; },0), out=[];
+  while(n-->0){ var r=(random||Math.random)()*total, i=0; while(i<pool.length-1&&(r-=pool[i][1])>=0) i++; out.push(pool[i][0]); }
+  return out;
+}
 // 뉴마: 원거리 물리 공격만 막는다
 function pneumaBlocks(p,m){ return !!(p.statusEffects&&p.statusEffects.pneuma)&&(m.range||1)>3; }
 // 버서크(로드나이트 세이렌 카드, pre-re): 최대 HP 3배·완전 회복, SP 0, 공격 2배, 공격속도 +30%, 회피 절반, 방어 0,
@@ -1380,9 +1485,7 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
       applyPlayerStatus(p,s,evt.se,{chance:evt.chance*100,secs:MOB_STATUS_DEF[evt.se].secs,srcLv:p.baseLv,srcLuk:s.luk,log:log,random:random},DB);
     } else if(evt.kind==='hurtSpell'&&(evt.by==='all'||(evt.by||'physical')===kind)){
       if(random()<evt.rate){
-        var r, sk=DB&&DB.skills&&DB.skills[evt.skill];
-        if(CARD_SPELLS[evt.skill]) r=CARD_SPELLS[evt.skill](p,s,m,evt.lv,DB);
-        else if(sk&&sk.effect) r=castWithMdefIgnore(sk,p,s,m,cardSpellLevel(evt,p));
+        var r=castItemSpell(evt,p,s,m,DB,random);
         if(r) log('✨ <b>['+evt.source+']</b> '+r.msg,'crit');
       }
     }
@@ -1424,7 +1527,7 @@ function getCardKillDrops(mon,stats,random){
     return [x[0],x[1]/100];
   });
   return groups.concat(kills
-    .filter(function(e){ return e.kind==='killDrop'&&(!e.race||e.race===mon.race); })
+    .filter(function(e){ return e.kind==='killDrop'&&(!e.race||e.race===mon.race)&&(!e.mob||e.mob===mon.name); })
     .map(function(e){ return [e.item,e.rate]; }));
 }
 // 종족별 처치 경험치(bExpAddRace)
@@ -1444,7 +1547,9 @@ function rollGearBuff(p,s,log,random,match){
 function applySelfStatus(p,s,key,chance,DB,log,random){
   if(isStatusImmune(key,s)) return false;
   var rate=chance*statusResistMul(key,s)*(key==='curse'?Math.max(0,1-(s.luk||0)/100):1);
+  if(key==='sleep') rate*=Math.max(0,1-(s.int||0)/100);
   if(!(random()<rate)) return false;
+  if(key==='sleep') return !!applyPlayerStatus(p,s,key,{chance:1000,secs:30,srcLv:p.baseLv,srcLuk:s.luk,log:log,random:random},DB); // 맞으면 깨는 상태라 몬스터가 거는 수면과 같은 길로
   var d=DB&&DB.statusEffects&&DB.statusEffects[key];
   (p.statusEffects=p.statusEffects||{})[key]={turns:(MOB_STATUS_DEF[key]||{}).secs||(d&&d.duration)||30};
   log('⚠️ <b>[장비 부작용]</b> '+((d&&d.name)||key)+' 상태에 걸렸습니다!','warning');
@@ -1459,7 +1564,7 @@ function triggerSkillCardUse(p,s,t,DB,log,name,skill,dealt,random){
     if(e.kind==='skillSpell'&&skill&&skill.damageType==='physical') return; // 물리 스킬은 triggerWeaponCardHit이 맡는다
     if(!(random()<e.rate)) return;
     if(e.kind==='skillGain'){ p.sp=Math.min(p.maxSp,p.sp+e.sp); log('💜 <b>['+e.source+']</b> SP +'+e.sp,'heal'); return; }
-    var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&castWithMdefIgnore(sk,p,s,t,cardSpellLevel(e,p));
+    var r=castItemSpell(e,p,s,t,DB,random);
     if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
   });
 }
@@ -1472,7 +1577,7 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
     else if(skillName&&e.on===skillName&&t&&t.currentHp>0){
       if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.baseLv,srcLuk:s.luk,log:log,random:random});
       else if(e.kind==='skillSpell'&&random()<e.rate){
-        var sk=DB.skills&&DB.skills[e.skill], r=sk&&sk.effect&&castWithMdefIgnore(sk,p,s,t,cardSpellLevel(e,p));
+        var r=castItemSpell(e,p,s,t,DB,random);
         if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
       }
     }

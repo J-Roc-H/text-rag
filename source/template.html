@@ -2231,6 +2231,14 @@ const DB_SKILLS = {
   p.maxHp=calcStats().maxHp; p.hp=p.maxHp; p.sp=0;
   return {msg:`💢 <b>[버서크]</b> 이성을 잃고 광기에 휩싸입니다! HP 완전 회복, SP 0`, type:'level-up'};
 }}
+,"토마호크 던지기":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", cardOnly:true, maxLv:1, spCost:1, cooldown:1000, emoji:"🪓", desc:"도끼를 던져 100% 무기 피해. (토마호크 장비)", effect(p,s,t,slv){
+  return Object.assign(itemHitMsg('🪓','토마호크 던지기',slv,itemWeaponHit(p,s,t,DB,100)),{type:'combat'});
+}}
+,"풀 스트립":{ rank:2, job:"JOB_ROG", type:"액티브", cardOnly:true, maxLv:5, spCost:(l)=>20+l*2, cooldown:1000, emoji:"🧤", desc:"적의 무기·방패·갑옷·투구를 한꺼번에 벗긴다: 공격력 -25%, 방어력 -15%, VIT·INT -40%. 보스에게는 통하지 않는다. (드릴카타르·아후라마즈다)", effect(p,s,t,slv){
+  let gap=(s.dex||0)-(t.dex||0);
+  let secs=applyMobStatus(t,'fullStrip',{chance:(50+20*slv+Math.max(0,2*gap))/1000,secs:75+15*slv+Math.max(0,gap/2),srcLv:p.baseLv,log});
+  return {msg:`🧤 <b>[풀 스트립 Lv.${slv}]</b> ${secs?'적의 장비를 모두 벗겼습니다!':'실패했습니다.'}`, type:secs?'system':'miss'};
+}}
 ,"오토 버서크":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:1, spCost:0, emoji:"💢", desc:"HP 25% 이하 시 프로보크 Lv10 효과 자동 발동.", effect:null }
 ,"이동 중 HP 회복":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:1, spCost:0, emoji:"❤️‍🩹", desc:"이동 중에도 HP 자연회복 (정지 회복의 50%).", effect:null }
 
@@ -4343,7 +4351,7 @@ function rollDrops(p, mon, opts, stats){
       if(window.__dropWarn) console.warn('[drop] 미등록 아이템:', k, '←', mon.name);
       return;
     }
-    let isCard = k.includes('카드');
+    let isCard = k.includes('카드') && it.type!=='잡템'; // 백지 카드는 재료다
     let chance = baseRate * ((isCard ? set.cardRate : set.dropRate) + rich + itemDropBonus) * returnerMult(p);
     if(Math.random()*100 > chance) return;
 
@@ -4681,6 +4689,12 @@ function calcStats(playerOverride){
   ['str','agi','vit','int','dex','luk'].forEach(k=>{ let v=se['food_'+k]; if(v) bonus[k]+=(v.v||0); });
   if(se.atkPotion)     { bonus.atk=(bonus.atk||0)+(se.atkPotion.v||0); }
   if(se.matkPotion)    { bonus.matk=(bonus.matk||0)+(se.matkPotion.v||0); }
+  if(se.food_hit)      { bonus.hit+=(se.food_hit.v||0); }
+  if(se.food_flee)     { bonus.flee+=(se.food_flee.v||0); }
+  if(se.food_atk)      { bonus.atk=(bonus.atk||0)+(se.food_atk.v||0); }
+  if(se.food_matk)     { bonus.matk=(bonus.matk||0)+(se.food_matk.v||0); }
+  if(se.noelCake)      { ['maxHpPct','maxSpPct','hitPct'].forEach(k=>{ bonus[k]=(bonus[k]||0)+se.noelCake.v; }); bonus.crit+=7; } // 부쉬 드 노엘
+  if(se.armorResist)   { bonus.elemReduce=Object.assign({},bonus.elemReduce); ['수속성','지속성','화속성','풍속성'].forEach(k=>{ bonus.elemReduce[k]=(bonus.elemReduce[k]||0)+se.armorResist.v; }); } // 불사속성 스크롤
   if(se.berserk)       { bonus.maxHpPct=(bonus.maxHpPct||0)+200; }
   if(se.whistle)       { bonus.flee+=(se.whistle.flee||0); }
   if(se.humming)       { bonus.hit+=(se.humming.hit||0); }
@@ -5035,7 +5049,7 @@ function calcStats(playerOverride){
     // DEF
     softDef, hardDef, def:hardDef,
     // MDEF
-    softMDef, hardMDef, statusElement,
+    softMDef, hardMDef, statusElement, buffElement:se.holyArmor?se.holyArmor.v:null, // 성속성 스크롤
     // 기타 파생
     hit:totalHit, flee:totalFlee, crit:totalCrit, pd,
     // 장비/카드 기여분 (UI 분리 표시용)
@@ -5233,6 +5247,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   hpTick:        { group:'자원', fmt:function(v){ return ['10초마다 HP +'+v]; } },
   spTick:        { group:'자원', fmt:function(v){ return ['10초마다 SP +'+v]; } },
   defRatePct:    { group:'방어', fmt:function(v){ return ['방어력(DEF·VIT 방어) '+_fxPct(v)]; } },
+  perfectHitPct: { group:'공격', fmt:function(v){ return ['반드시 맞힐 확률 '+v+'%']; } },
   hitPct:        { group:'공격', fmt:function(v){ return ['명중률 '+_fxPct(v)]; } },
   healRecvPct:   { group:'자원', fmt:function(v){ return ['받는 힐 회복량 '+_fxPct(v)]; } },
   expPct:        { group:'기능', fmt:function(v){ return ['처치 경험치 '+_fxPct(v)]; } },
@@ -5276,7 +5291,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   hurtSpell:     { group:'발동', fmt:function(v){ return ['피격 시 '+v.skill+' 자동 시전 '+_fxProb(v.rate)]; } },
   hurtStatus:    { group:'발동', fmt:function(v){ return ['피격 시 적에게 '+((MOB_STATUS_DEF[v.se]||{}).name||v.se)+' '+_fxProb(v.chance)]; } },
   killGain:      { group:'발동', fmt:function(v){ return [(v.by==='magic'?'마법으로 ':'근접 물리로 ')+(v.race?v.race+' ':'')+'처치 시'+(v.hp?' HP +'+v.hp:'')+(v.sp?' SP +'+v.sp:'')]; } },
-  killDrop:      { group:'기능', fmt:function(v){ return [(v.race?v.race+' ':'')+'처치 시 '+v.item+' '+v.rate+'%']; } },
+  killDrop:      { group:'기능', fmt:function(v){ return [(v.race?v.race+' ':v.mob?v.mob+' ':'')+'처치 시 '+v.item+' '+v.rate+'%']; } },
   groupAtk:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 무리 대상 피해 '+_fxPct(v[k]); }); } },
   magicRaceAtk:  { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 마법 피해 '+_fxPct(v[k]); }); } },
   skillDmg:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 피해 '+_fxPct(v[k]); }); } },
@@ -5798,10 +5813,10 @@ const ELEM_ICO={'무':'⚪','화':'🔥','수':'💧','풍':'💨','지':'⛰️
 function mobStatusBadges(m){
   let se=m.statusEffects||{};
   return Object.keys(se).filter(k=>se[k]>0).map(k=>{
-    let d=DB.statusEffects[k==='stoneCurse'||k==='stoneWait'?'stone':k==='iceWall'?'freeze':k]; if(!d) return '';
+    let d=DB.statusEffects[k==='stoneCurse'||k==='stoneWait'?'stone':k==='iceWall'?'freeze':k==='jointBeat'||k==='fullStrip'?'bleeding':k]; if(!d) return '';
     if(MOB_STATUS_DEF[k]&&MOB_STATUS_DEF[k].wake&&!_mobHas(m,k)) return ''; // 방금 맞아서 풀림
     let nm=(MOB_STATUS_DEF[k]||d).name;
-    return ` <span class="s-badge ${d.cssClass}" title="${nm}">${k==='iceWall'?'🧊':d.emoji}${nm} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
+    return ` <span class="s-badge ${d.cssClass}" title="${nm}">${k==='iceWall'||k==='jointBeat'||k==='fullStrip'?MOB_STATUS_DEF[k].emoji:d.emoji}${nm} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
   }).join('');
 }
 function renderMonsters(){
@@ -6631,6 +6646,15 @@ const BUFF_DEFS = {
   atkPotion:     { emoji:'📦', name:'원한의 상자',      cat:'positive', desc:'ATK +20' },
   matkPotion:    { emoji:'📦', name:'졸린 상자',        cat:'positive', desc:'MATK +20' },
   enchantArms:   { emoji:'📦', name:'폭우의 상자',      cat:'positive', desc:'무기에 수속성 부여' },
+  food_hit:      { emoji:'🍪', name:'다식',             cat:'positive', desc:'명중률 증가' },
+  food_flee:     { emoji:'🍯', name:'유과',             cat:'positive', desc:'회피율 증가' },
+  food_atk:      { emoji:'🌈', name:'무지개떡(ATK)',    cat:'positive', desc:'ATK 증가' },
+  food_matk:     { emoji:'🌈', name:'무지개떡(MATK)',   cat:'positive', desc:'MATK 증가' },
+  noelCake:      { emoji:'🎂', name:'부쉬 드 노엘',     cat:'positive', desc:'최대 HP·최대 SP·명중률 +3% · 크리티컬 +7' },
+  armorResist:   { emoji:'📜', name:'불사속성 스크롤',  cat:'positive', desc:'수·지·화·풍속성 피해 20% 감소' },
+  holyArmor:     { emoji:'📜', name:'성속성 스크롤',    cat:'positive', desc:'갑옷이 성속성으로 바뀜' },
+  magicMirror:   { emoji:'🪞', name:'매직 미러',        cat:'positive', desc:'마법을 확률로 되돌림' },
+  armorChange:   { emoji:'🗿', name:'스톤 스킨·안티 매직', cat:'positive', desc:'한쪽 피해가 줄고 다른 쪽 피해가 늘어남' },
   pneuma:        { emoji:'💨', name:'뉴마',             cat:'positive', desc:'원거리 물리 공격 차단' },
   assumptio:     { emoji:'🕊️', name:'아숨프티오',      cat:'positive', desc:'받는 피해 절반' },
   berserk:       { emoji:'💢', name:'버서크',           cat:'positive', desc:'최대 HP 3배·공격 2배 · 방어 0 · 스킬·아이템·회복 불가' },
@@ -7212,6 +7236,7 @@ function processTurn(){
       if(!sUsed){
         let hr=Math.max(5,Math.min(95,80+(s.hit-mobFlee(t))));
         let held=mobHeldBy(t); if(held) hr=100; // 행동 불능인 적에게는 반드시 맞는다
+        else if(s.itemEffects?.combat?.perfectHitPct&&Math.random()*100<s.itemEffects.combat.perfectHitPct) hr=100; // 궁그닐
         if(Math.random()*100<=hr){
           let isC=Math.random()*100 < Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor(t.lv/5))*(held==='sleep'?2:1);
           let {tot,rawAtk,effSoftDef,effHardDef,szP,elM,wpNegated}=normalWeaponDamage(p,s,t,se,DB,isC);
@@ -7395,7 +7420,7 @@ function processTurn(){
     }
     m.aiState='engaged'; if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='engaged';
     // 몬스터 공격속도: lv 기반 (lv1=1400ms, lv99=400ms)
-    let monDelay = Math.max(400, 1800 - m.lv * 14);
+    let monDelay = Math.max(400, 1800 - m.lv * 14) * mobDelayMul(m);
     // 속도 비율: 플레이어 딜레이 / 몬스터 딜레이
     // 비율 2.0 = 몬스터가 2배 빠름 → 2타, 0.5 = 플레이어가 2배 빠름 → 50% 확률로 0타
     let speedRatio = s.aspdDelay / monDelay;
@@ -7463,7 +7488,8 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.godsBless&&m.element==='성속성')mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.godsBless.holyRes||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
           if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:!!m.isMvp, ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s)));
-          if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log);
+          if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log, null, p.statusEffects);
+          mdg=armorChangeDamage(p,mdg,isSkillMagic);
           if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
           p.hp -= mdg; took=mdg;
             if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill'});
@@ -7492,6 +7518,7 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.defender)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소 -- 몬스터 일반 공격은 무속성(rAthena: 몬스터 rhw.ele는 기본값 ELE_NEUTRAL)
           if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:!!m.isMvp, ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical' }, s)));
+          mdg=armorChangeDamage(p,mdg,false);
           if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
           p.hp-=mdg; took=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'attack'});
@@ -7704,11 +7731,12 @@ function useItem(n,auto=false){
   }
   if(it.cureAlso) it.cureAlso.forEach(k=>delete p.statusEffects[k]);
   if(it.selfStatus) it.selfStatus.forEach(e=>applyPlayerStatus(p,calcStats(),e[0],{chance:e[1],secs:e[2],srcLv:p.baseLv,srcLuk:calcStats().luk,log:log},DB));
-  if(it.buff){ // 요리·상자: 더 강한 같은 효과가 있으면 그대로 둔다
-    let old=p.statusEffects[it.buff.key];
-    if(!old||typeof it.buff.v!=='number'||(old.v||0)<=it.buff.v) p.statusEffects[it.buff.key]={turns:it.buff.secs,v:it.buff.v};
-    let bd=BUFF_DEFS[it.buff.key]; log(`${it.emoji||'🍽️'} <b>${n}</b> ${typeof it.buff.v==='number'?'+'+it.buff.v:it.buff.v} (${it.buff.secs}초) — ${bd?bd.desc:''}`,'level-up');
-  }
+  if(it.buff) [].concat(it.buff).forEach(b=>{ // 요리·상자: 더 강한 같은 효과가 있으면 그대로 둔다
+    let old=p.statusEffects[b.key];
+    if(!old||typeof b.v!=='number'||(old.v||0)<=b.v) p.statusEffects[b.key]={turns:b.secs,v:b.v};
+    let bd=BUFF_DEFS[b.key]; log(`${it.emoji||'🍽️'} <b>${n}</b> ${typeof b.v==='number'?'+'+b.v:b.v} (${b.secs}초) — ${bd?bd.desc:''}`,'level-up');
+  });
+  if(it.boxPool) rollBoxPool(it.boxPool,it.boxDraws||1).forEach(k=>{ p.inventory[k]=(p.inventory[k]||0)+1; log(`${it.emoji||'📦'} <b>${n}</b>에서 <b>${DB.items[k].emoji||''}${k}</b>${josa(k,'을를')} 얻었다!`,'loot'); });
   if(it.useSkill){ let us=DB.skills[it.useSkill[0]], ur=us&&us.effect&&us.effect(p,calcStats(),null,it.useSkill[1]); if(ur) log(ur.msg,ur.type||'system'); }
   if(it.effect==='full'){p.hp=p.maxHp;p.sp=p.maxSp;log(`${it.emoji||'🍎'} <b>${n}</b> 완전 회복!`,'heal');G.itemCooldowns[n]=now+10000;}
   else if(it.effect==='half'){let rh=Math.floor(p.maxHp*0.5),rs=Math.floor(p.maxSp*0.5);p.hp=Math.min(p.maxHp,p.hp+rh);p.sp=Math.min(p.maxSp,p.sp+rs);log(`${it.emoji||'🌰'} <b>${n}</b> HP <span style="color:#27ae60">+${rh}</span> / SP <span style="color:#3498db">+${rs}</span>`,'heal');G.itemCooldowns[n]=now+8000;}
