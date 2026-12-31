@@ -37,6 +37,6 @@ for (const k of Object.keys(items)) assert(!ctx.A[k.replace(/\s?\[\d\]$/, '')], 
   vm.createContext(c); vm.runInContext('Math.random=()=>0;' + extractFunction(html, 'function rollDrops(p, mon, opts, stats){') + ';this.roll=rollDrops;', c);
   const got = name => { const p = { inventory: {} }; c.roll(p, Object.values(mons).find(m => m.name === name), { silent: true }, {}); return Object.keys(p.inventory).map(k => k.replace(/ \[\d\]$/, '')); };
   assert(got('보컬').includes('천사의 재래')); assert(got('시노비').includes('시노비의 허리띠')); assert(got('황금도둑벌레').includes('골든 메이스')); assert(got('래글러').includes('레글러 카드'));
-  assert(got('제롬').includes('족쇠') && !got('제롬').includes('수갑')); assert(got('크루이저').includes('수갑'));
+  assert(got('제롬').includes('족쇄') && !got('제롬').includes('수갑')); assert(got('크루이저').includes('수갑'));
 }
 console.log(`OK - 원작 장비 드롭 ${n}줄·${all.size}종, 임시 이름 이관`);

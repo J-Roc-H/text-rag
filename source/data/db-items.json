@@ -660,30 +660,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "천상의로브": {
-    "type": "걸칠것",
-    "emoji": "👕",
-    "desc": "원작 데이터(rAthena pre-re).",
-    "buy": 20,
-    "sell": 10,
-    "def": 3,
-    "slots": 1,
-    "weight": 50,
-    "weightSrc": "official",
-    "_krPending": true
-  },
-  "바이킹헬름": {
-    "type": "투구_상단",
-    "emoji": "🎩",
-    "desc": "원작 데이터(rAthena pre-re).",
-    "buy": 20,
-    "sell": 10,
-    "def": 5,
-    "slots": 0,
-    "weight": 50,
-    "weightSrc": "official",
-    "_krPending": true
-  },
   "드래곤슬레이어": {
     "type": "무기",
     "emoji": "⚔️",
@@ -1600,19 +1576,6 @@
     "weight": 50,
     "weightSrc": "csv"
   },
-  "팔치온": {
-    "type": "무기",
-    "emoji": "⚔️",
-    "desc": "날이 약간 구부러진 경량 한손검.",
-    "buy": 1500,
-    "sell": 750,
-    "atk": 39,
-    "wType": "한손검",
-    "weaponLv": 1,
-    "slots": 4,
-    "weight": 60,
-    "weightSrc": "official"
-  },
   "블레이드": {
     "type": "무기",
     "emoji": "⚔️",
@@ -1651,19 +1614,6 @@
     "slots": 3,
     "weight": 70,
     "weightSrc": "csv"
-  },
-  "링포밀 세이버": {
-    "type": "무기",
-    "emoji": "⚔️",
-    "desc": "손잡이 끝에 고리가 달린 고급 세이버.",
-    "buy": 24000,
-    "sell": 12000,
-    "atk": 100,
-    "wType": "한손검",
-    "weaponLv": 2,
-    "slots": 3,
-    "weight": 90,
-    "weightSrc": "official"
   },
   "츠루기": {
     "type": "무기",
@@ -1883,19 +1833,6 @@
     "weight": 100,
     "weightSrc": "csv"
   },
-  "자블린": {
-    "type": "무기",
-    "emoji": "🔱",
-    "desc": "투척용으로도 사용할 수 있는 짧은 한손창.",
-    "buy": 150,
-    "sell": 75,
-    "atk": 28,
-    "wType": "창",
-    "weaponLv": 1,
-    "slots": 4,
-    "weight": 70,
-    "weightSrc": "official"
-  },
   "스피어": {
     "type": "무기",
     "emoji": "🔱",
@@ -1922,19 +1859,6 @@
     "weight": 100,
     "weightSrc": "csv"
   },
-  "기사란": {
-    "type": "무기",
-    "emoji": "🔱",
-    "desc": "낫과 창이 결합된 형태의 양손 장병기.",
-    "buy": 13000,
-    "sell": 6500,
-    "atk": 84,
-    "wType": "창",
-    "weaponLv": 2,
-    "slots": 3,
-    "weight": 100,
-    "weightSrc": "official"
-  },
   "글레이브": {
     "type": "무기",
     "emoji": "🔱",
@@ -1960,19 +1884,6 @@
     "slots": 2,
     "weight": 200,
     "weightSrc": "csv"
-  },
-  "란스": {
-    "type": "무기",
-    "emoji": "🔱",
-    "desc": "기사가 돌격 시 사용하는 장대형 양손창.",
-    "buy": 60000,
-    "sell": 30000,
-    "atk": 185,
-    "wType": "창",
-    "weaponLv": 3,
-    "slots": 0,
-    "weight": 250,
-    "weightSrc": "official"
   },
   "브류나크": {
     "type": "무기",
@@ -3885,12 +3796,12 @@
     "weight": 10,
     "weightSrc": "csv"
   },
-  "오크족헬름": {
+  "오크족 헬름": {
     "type": "투구_상단",
     "emoji": "🧌",
     "desc": "오크 전사의 투구.",
     "def": 5,
-    "slots": 1,
+    "slots": 0,
     "buy": 20,
     "sell": 10,
     "weight": 50,
@@ -16130,7 +16041,7 @@
     "weight": 70,
     "weightSrc": "csv"
   },
-  "목보호대": {
+  "천상의 날개": {
     "type": "걸칠것",
     "emoji": "🧣",
     "desc": "천상의 처녀가 짠 로브.",
@@ -16378,7 +16289,7 @@
     "weight": 10,
     "weightSrc": "csv"
   },
-  "족쇠": {
+  "족쇄": {
     "type": "신발",
     "emoji": "⛓️",
     "desc": "무거운 쇠사슬 족쇄. 단련용으로 그만이다.",
@@ -22152,15 +22063,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "족쇄": {
-    "type": "잡템",
-    "emoji": "⛓️",
-    "desc": "무거운 쇠 족쇄.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "종유석": {
     "type": "잡템",
     "emoji": "🗿",
@@ -22677,19 +22579,6 @@
     "sell": 500,
     "weight": 7,
     "weightSrc": "type"
-  },
-  "미스터 스마일": {
-    "type": "투구_상단",
-    "emoji": "😊",
-    "desc": "함박웃음이 그려진 탈. DEX +1 / LUK +3.",
-    "def": 0,
-    "dex": 1,
-    "luk": 3,
-    "slots": 0,
-    "buy": 0,
-    "sell": 20000,
-    "weight": 1,
-    "weightSrc": "stub"
   },
   "모로크의 피부 조각": {
     "type": "잡템",
@@ -32199,8 +32088,8 @@
   },
   "랜스": {
     "type": "무기",
-    "emoji": "⚔️",
-    "desc": "랜스.",
+    "emoji": "🔱",
+    "desc": "기사가 돌격 시 사용하는 장대형 양손창.",
     "buy": 60000,
     "sell": 30000,
     "atk": 185,
@@ -32238,14 +32127,14 @@
   },
   "귀삼": {
     "type": "무기",
-    "emoji": "⚔️",
-    "desc": "귀삼.",
+    "emoji": "🔱",
+    "desc": "낫과 창이 결합된 형태의 양손 장병기.",
     "buy": 13000,
     "sell": 6500,
     "atk": 84,
     "wType": "양손창",
     "weaponLv": 2,
-    "slots": 2,
+    "slots": 3,
     "reqLv": 18,
     "weight": 100,
     "weightSrc": "csv",
@@ -32786,13 +32675,13 @@
   "폴쳔": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "폴쳔.",
+    "desc": "날이 약간 구부러진 경량 한손검.",
     "buy": 1500,
     "sell": 750,
     "atk": 39,
     "wType": "한손검",
     "weaponLv": 1,
-    "slots": 3,
+    "slots": 4,
     "reqLv": 2,
     "weight": 60,
     "weightSrc": "csv",
@@ -32819,13 +32708,13 @@
   "환두태도": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "환두태도.",
+    "desc": "손잡이 끝에 고리가 달린 고급 세이버.",
     "buy": 24000,
     "sell": 12000,
     "atk": 100,
     "wType": "한손검",
     "weaponLv": 2,
-    "slots": 2,
+    "slots": 3,
     "reqLv": 14,
     "weight": 90,
     "weightSrc": "csv",
@@ -33105,14 +32994,14 @@
   },
   "쟈벨린": {
     "type": "무기",
-    "emoji": "⚔️",
-    "desc": "쟈벨린.",
+    "emoji": "🔱",
+    "desc": "투척용으로도 사용할 수 있는 짧은 한손창.",
     "buy": 150,
     "sell": 75,
     "atk": 28,
     "wType": "한손창",
     "weaponLv": 1,
-    "slots": 3,
+    "slots": 4,
     "reqLv": 4,
     "weight": 70,
     "weightSrc": "csv",
@@ -37897,17 +37786,6 @@
     "weight": 30,
     "weightSrc": "official",
     "reqLv": 65
-  },
-  "스카풀라": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "성직자가 어깨에 두르는 견대.",
-    "def": 3,
-    "slots": 1,
-    "buy": 6500,
-    "sell": 3250,
-    "weight": 40,
-    "weightSrc": "official"
   },
   "세인트 로브": {
     "type": "갑옷",

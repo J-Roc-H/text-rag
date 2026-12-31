@@ -42,7 +42,7 @@ ARMOR_VERIFIED = {
     "Angel's_Warmth": ("천사의 온기", "AegisName 'Angel's_Warmth'와 TextRAG desc '노비스를 감싸는 천사의 온기'가 직역 일치(rAthena 공식 Name은 'Angelic Cardigan'으로 갱신됐지만 AegisName은 레거시 그대로 유지 -- 같은 천사 세트 부재)"),
     "Black_Leather_Boots": ("생명나무 줄기 슈즈", "rAthena Name 'Black Leather Boots'와 직접적 이름 일치는 약하지만, 이 AegisName은 World Tree(생명의 나무) 세트 신발의 레거시 코드명이며 TextRAG desc '생명 나무 줄기로 엮은 신발'이 그 세트 테마와 정확히 일치 + 구조 신호 4개 전부 일치"),
     "Black_Leather_Boots_": ("검은 가죽부츠", "rAthena Name 'Black Leather Boots' == TextRAG desc '검은 가죽으로 만든 부츠'(직역)"),
-    "Cuffs": ("족쇠", "rAthena Name 'Shackles' == TextRAG desc '무거운 쇠사슬 족쇄'(직역, '족쇠'='shackles')"),
+    "Cuffs": ("족쇄", "rAthena Name 'Shackles' == TextRAG desc '무거운 쇠사슬 족쇄'(직역, '족쇠'='shackles')"),
     "Darkness_Helm_J": ("다크네스헬름_J", "rAthena Name 'Darkness Helm' -> 음역 '다크네스 헬름', AegisName의 '_J' 접미사까지 TextRAG 키에 보존"),
     "Diabolus_Boots": ("디아볼루스 부츠", "rAthena Name 'Diabolus Boots'; TextRAG desc '마왕의 힘이 깃든 부츠'('마왕'='Diabolus/demon king')가 정확히 일치"),
     "Diabolus_Manteau": ("디아볼루스 망토", "Diabolus_Boots와 동일 세트, desc '마왕의 힘이 깃든 망토' 정확히 일치"),
