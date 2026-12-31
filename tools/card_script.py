@@ -90,6 +90,18 @@ ITEM_KO = {'12027': '낄낄 웃는 상자', '12028': '벼락의 상자', '12029'
            '12032': '폭우의 상자', '12033': '햇빛의 상자', '12034': '헐떡이는 상자', '12043': '봄버 스테이크', '12048': '허브꿀차',
            '12053': '조개탕', '12058': '촉수 치즈 그라탕', '12063': '후르츠 믹스', '12068': '맛탕', '528': '괴물의 먹이', '530': '막대사탕', '12130': '쿠키 주머니',
            '544': '회', '551': '초밥'}
+# 카드에만 연 규칙(convert(card=True))이 쓰는 표
+CARD_ITEMS = {'12027': '낄낄 웃는 상자', '12028': '벼락의 상자', '12029': '우울한 상자', '12030': '원한의 상자', '12031': '졸린 상자', '12032': '폭우의 상자',
+              '12033': '햇빛의 상자', '12034': '헐떡이는 상자', '12043': '봄버 스테이크', '12048': '허브 꿀차', '12053': '조개탕', '12058': '촉수 치즈 그라탕',
+              '12063': '후르츠 믹스', '12068': '맛탕', '544': '회', '551': '초밥'}
+CARD_MOB = {'1026': '무낙', '1073': '게', '1074': '조개', '1266': '에스터', '1899': '소드 가디언', '1900': '보우 가디언',
+            '1285': None, '1286': None, '1287': None}   # None = 게임에 없는 몬스터(같은 이름의 짝을 확인하지 못함)
+# 원작 item_group_db의 구성품(회복량 묶음은 구성품마다 풀어 적는다)
+HEAL_GROUP = {'IG_Herb': ['507', '508', '509'], 'IG_Meat': ['517', '528'], 'IG_Fish': ['544', '551'], 'IG_Juice': ['531', '532', '534'], 'IG_Candy': ['529', '530']}
+DROP_GROUP = {'IG_Recovery': '회복', 'IG_Food': '음식'}   # 구성품과 확률은 item-effects.js CARD_DROP_GROUPS
+SKILL_ID = {'47': 'AC_SHOWER', '62': 'KN_BOWLINGBASH'}
+CARD_SPELL = {'AL_TELEPORT': '텔레포트', 'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오', 'NPC_EARTHQUAKE': '어스퀘이크'}   # item-effects.js CARD_SPELLS
+WEAPON_VIEW = {'W_STAFF': ['지팡이', '한손지팡이'], 'W_BOW': ['활'], 'W_1HSWORD': ['한손검'], 'W_2HSWORD': ['양손검']}
 JOB = {'Job_Swordman': '검사', 'Job_Merchant': '상인', 'Job_Thief': '도둑', 'Job_Mage': '마법사', 'Job_Archer': '궁수',
        'Job_Acolyte': '복사'}
 JOB_EXACT = {'Job_Priest', 'Job_Novice', 'Job_SuperNovice', 'Job_Rogue', 'Job_Sage', 'Job_Assassin', 'Job_Dancer'}
@@ -397,7 +409,46 @@ def _gear(f, kind, b, a, no):
     return True
 
 
-def convert(script, items=None, gear=False):
+def _card_cond(c):
+    parts = [re.fullmatch(r'getiteminfo\(getequipid\(EQI_HAND_R\), ITEMINFO_VIEW\) == (W_\w+)', x.strip()) for x in c.split('||')]
+    return {'weapon': sum((WEAPON_VIEW[m[1]] for m in parts), [])} if all(parts) else None
+
+
+def _card(f, b, a, no):
+    """카드에만 연 규칙. 처리했으면 True."""
+    strip = lambda x: re.sub(r'^(RC2?|Ele|Eff|Size|Class)_', '', x)
+    names = {**GEAR_ITEMS, **ITEMS, **CARD_ITEMS}
+    n = _num(a[-1]) if a else None
+    if b in ('bAddDamageClass', 'bAddDefMonster') and a[0] in CARD_MOB:
+        if CARD_MOB[a[0]]: _add(f, 'mobAtk' if b == 'bAddDamageClass' else 'mobDmgReduce', CARD_MOB[a[0]], n)
+    elif b == 'bIgnoreMdefClassRate': _add(f, 'mdefIgnorePct', {'Normal': '일반', 'Boss': '보스'}[strip(a[0])], n)
+    elif b == 'bAddItemGroupHealRate' and a[0] in HEAL_GROUP:
+        for x in HEAL_GROUP[a[0]]: _add(f, 'itemHeal', names[x], n)
+    elif b == 'bAddItemHealRate' and len(a) == 2 and a[0] in names: _add(f, 'itemHeal', names[a[0]], n)
+    elif b == 'bAddMonsterDropItem' and a[0] in names:
+        e = {'item': names[a[0]], 'rate': n / 100}
+        if len(a) == 3: e['race'] = RACE[strip(a[1])]
+        f.setdefault('killDrop', []).append(e)
+    elif b == 'bAddMonsterDropItemGroup' and len(a) == 2 and n == 10000: f.setdefault('killGroup', []).append({'group': DROP_GROUP[a[0]]})
+    elif b == 'bGetZenyNum': f.setdefault('killZeny', []).append({'max': int(a[0]), 'rate': n})
+    elif b == 'bClassChange': f['classChange'] = n / 10000
+    elif b == 'bRestartFullRecover': f['fullRevive'] = True
+    elif b == 'bSkillAtk' and (a[0] in SKILL_ID or a[0] == 'MG_FIREWALL'): _add(f, 'skillDmg', SKILL[SKILL_ID.get(a[0], a[0])], n)
+    elif b == 'bCastrate' and len(a) == 2: _add(f, 'skillCast', SKILL[a[0]], n)
+    elif b == 'bAutoSpellWhenHit' and a[0] in CARD_SPELL:
+        e = {'skill': CARD_SPELL[a[0]], 'lv': int(a[1]), 'rate': int(a[2]) / 1000}
+        if len(a) > 3 and 'BF_MAGIC' in a[3]: e['by'] = 'all'
+        f.setdefault('hurtSpell', []).append(e)
+    elif b == 'bAddEffWhenHit' and len(a) == 3 and 'ATF_SELF' in a[2]:
+        e = strip(a[0]); se, turns = MOB_STATUS[e]
+        if 'ATF_TARGET' in a[2]: f.setdefault('hurtStatus', []).append({'se': se, 'chance': int(a[1]) / 10000, 'turns': turns})
+        f.setdefault('hurtSelf', []).append({'se': STATUS[e], 'chance': int(a[1]) / 10000})
+    else: return False
+    return True
+
+
+def convert(script, items=None, gear=False, card=False):
+    """gear=True: 장비 규칙까지, card=True: 카드에만 연 규칙까지(gear도 함께 켠다)."""
     f, left, conds = {}, [], []
     def no(x):
         if x not in left: left.append(x)
@@ -416,10 +467,10 @@ def convert(script, items=None, gear=False):
         if st[0] == 'if':
             _, c, body, els = st
             if re.fullmatch(r'!isequipped\([\d,\s]+\)', c.strip()):   # 네 장 세트를 다 꽂으면 꺼지는 조건: 세트는 콤보 엔진 소관
-                f2, l2 = convert(body, items, gear); f.update(f2); [no(x) for x in l2]; continue
+                f2, l2 = convert(body, items, gear, card); f.update(f2); [no(x) for x in l2]; continue
             if gear and 'strcharinfo' in c: no('특정 지역에서만 받는 효과'); continue
             if gear and 'vip_status' in c: no('VIP 서버 전용 추가 효과'); continue
-            w = _gear_cond(c) if gear else None
+            w = (card and _card_cond(c)) or (_gear_cond(c) if gear else None)
             if w == 'never':
                 no('게임에 없는 직업 전용 효과' if 'getskilllv' not in c else SKILL_KO[re.search(r'"(\w+)"', c)[1]] + ' 관련 효과')
                 if els: f2, l2 = convert(els, items, gear); f.update(f2); [no(x) for x in l2]
@@ -428,7 +479,7 @@ def convert(script, items=None, gear=False):
             for ww, b in ((w, body), (_negate(w) if w and els else None, els)):
                 if not b: continue
                 if ww is None: no('조건부 효과'); continue
-                f2, l2 = convert(b, items, gear); [no(x) for x in l2]
+                f2, l2 = convert(b, items, gear, card); [no(x) for x in l2]
                 if 'jobLineNot' in ww and set(f2) == {'cond'} and all({'jobLine', 'job'} & set(x['if']) for x in f2['cond']):
                     for x in f2['cond']: when(x['if'], {k: v for k, v in x.items() if k != 'if'})   # else if로 이어진 직업별 효과
                 elif f2: when(ww, f2)
@@ -440,13 +491,14 @@ def convert(script, items=None, gear=False):
         if not m: no('특수 효과'); continue
         kind, a = m[1], _args(m[2])
         if gear and kind.startswith('autobonus'):
-            body = a[0].replace('\\"', '"').strip().strip('{}').strip(); f2, l2 = convert(body, items, True)
+            body = a[0].replace('\\"', '"').strip().strip('{}').strip(); f2, l2 = convert(body, items, True, card)
             e = {'rate': int(a[1]) / 1000, 'turns': max(1, int(a[2]) // 1000), 'give': f2}
             sp = re.search(r'\bheal 0,(\d+);', a[4]) if len(a) > 4 else None
             if kind == 'autobonus3' and not body and sp: f.setdefault('skillGain', []).append({'on': SKILL[a[3]], 'rate': e['rate'], 'sp': int(sp[1])}); continue
             if not f2 or l2 or (kind == 'autobonus3' and a[3] not in SKILL and a[3] not in ('PR_SANCTUARY', 'AM_POTIONPITCHER')): no('일시 강화 발동'); continue
             if kind == 'autobonus2': e['hurt'] = True
-            if kind == 'autobonus3': e['on'] = {'PR_SANCTUARY': '생츄어리', 'AM_POTIONPITCHER': '포션 피쳐'}.get(a[3]) or SKILL[a[3]]
+            if card and 'BF_WEAPON|BF_MAGIC' in a[3]: e['by'] = 'all'
+            elif kind == 'autobonus3': e['on'] = {'PR_SANCTUARY': '생츄어리', 'AM_POTIONPITCHER': '포션 피쳐'}.get(a[3]) or SKILL[a[3]]
             elif 'MAGIC' in a[3]: e['by'] = 'magic'
             f.setdefault('autoBuff', []).append(e); continue
         if kind.startswith('autobonus'):
@@ -455,13 +507,15 @@ def convert(script, items=None, gear=False):
             else: no('일시 강화 발동')
             continue
         if kind == 'skill':
-            ko = SKILL.get(a[0]) or SKILL.get(a[0].strip('"')) or (gear and GEAR_SKILL.get(a[0]))
+            ko = (card and a[0] == 'LK_BERSERK' and '버서크') or SKILL.get(a[0]) or SKILL.get(a[0].strip('"')) or (gear and GEAR_SKILL.get(a[0]))
             if ko: _add(f, 'grantSkill', ko, int(a[1]))
             else: no((SKILL_KO.get(a[0], a[0])) + ' 스킬 사용')
             continue
         b, a = a[0], a[1:]
         if gear: b = CANON.get(b.lower(), b)
-        if gear and _gear(f, kind, b, a, no): continue
+        if card and _card(f, b, a, no): continue
+        # 제련도에 비례하는 카드(getrefine()-5 등)는 예전 표기(refineStat)를 그대로 쓴다
+        if gear and not (card and a and re.fullmatch(r'getrefine\(\)(?:\*-?\d+)?[+-]\d+', a[0])) and _gear(f, kind, b, a, no): continue
         strip = lambda x: re.sub(r'^(RC2?|Ele|Eff|Size|Class)_', '', x)
         n = _num(a[-1]) if a else None
         if kind == 'bonus' and b in SIMPLE:
@@ -557,7 +611,7 @@ def convert(script, items=None, gear=False):
             f.setdefault('killDrop', []).append(e)
         else: no(NOT_KO.get(b, b))
     if conds: f['cond'] = conds
-    if gear:   # 장비의 atk·def는 기본 성능이라, 효과로 더하는 값은 이름을 나눈다
+    if gear and not card:   # 장비의 atk·def는 기본 성능이라, 효과로 더하는 값은 이름을 나눈다
         for k in ('atk', 'def', 'matk'):
             if k in f: f['bonus' + k.capitalize()] = f.pop(k)
     f = {k: v for k, v in f.items() if v not in (0, {}, [], None)}
@@ -614,6 +668,7 @@ def _calc_ko(k, e):
 
 
 def _when(w):
+    if 'weapon' in w: return '·'.join(dict.fromkeys(x.replace('한손지팡이', '지팡이') for x in w['weapon'])) + ' 착용 시'
     if 'any' in w: return ' 또는 '.join(_when(x) for x in w['any'])
     if 'lvMax' in w: return f"레벨 {w['lvMax']} 이하"
     if 'jobLvMax' in w: return f"Job 레벨 {w['jobLvMax']} 이하"
@@ -665,6 +720,11 @@ def describe(f):
     o += _grp(f.get('itemHeal', {}), lambda n, v: ('회복 아이템' if n == '*' else n) + f'의 HP 회복량 {_sg(v)}%')
     o += _grp(f.get('mobAtk', {}), lambda n, v: f'{n}에게 주는 물리 피해 {_sg(v)}%')
     o += _grp(f.get('defIgnoreRacePct', {}), lambda n, v: f'{_rn(n)} 몬스터의 방어력 {v}% 무시')
+    o += _grp(f.get('mobDmgReduce', {}), lambda n, v: f'{n}에게 받는 물리 피해 {_sg(-v)}%')
+    o += _grp(f.get('mdefIgnorePct', {}), lambda n, v: f'{n} 몬스터의 마법 방어 {v}% 무시')
+    o += _grp(f.get('skillCast', {}), lambda n, v: f'{n} 캐스팅 {_sg(v)}%')
+    if 'classChange' in f: o.append(f"물리 공격 시 {_pc(f['classChange'])} 확률로 보스가 아닌 몬스터를 다른 몬스터로 바꿈")
+    if f.get('fullRevive'): o.append('쓰러졌다가 일어날 때 HP·SP 완전 회복')
     if 'physDmgReduce' in f: o.append(f"받는 물리 피해 {_sg(-f['physDmgReduce'])}%")
     if 'weaponElement' in f: o.append(f"무기를 {f['weaponElement']}으로 변경")
     if 'coma' in f: o.append(f"물리 공격 시 {_pc(f['coma'])} 확률로 일반 몬스터의 HP를 1로 만듦")
@@ -698,11 +758,12 @@ def describe(f):
     o += _grp({STATUS_KO[k]: f['refineResist'][v] for k, v in STATUS.items() if v in f.get('refineResist', {})}, lambda n, v: f'제련도 1당 {n} 내성 {_sg(v)}%')
     for k, t in (('hitStatus', '물리 공격 시'), ('hurtStatus', '물리 피격 시')):
         for e in f.get(k, []): o.append(f"{t} {_pc(e['chance'])} 확률로 적에게 {MOB_KO[e['se']]}")
+    for e in f.get('hurtSelf', []): o.append(f"물리 피격 시 {_pc(e['chance'])} 확률로 자신에게도 {IMM_KO[e['se']]}")
     for e in f.get('skillStatus', []):
         o.append(f"{e['on']} 명중 시 {_pc(e['chance'])} 확률로 적에게 {MOB_KO[e['se']]}" + (f"(제련도 1당 +{_pc(e['perRefine'])})" if 'perRefine' in e else ''))
     for e in f.get('skillSpell', []): o.append(f"{e['on']} {'사용' if e['on'] == '힐' else '명중'} 시 {_pc(e['rate'])} 확률로 {e['skill']} Lv.{e['lv']} 자동 시전" if not e.get('known') else f"{e['on']} 사용 시 {_pc(e['rate'])} 확률로 {e['skill']} 자동 시전(익힌 레벨, 없으면 Lv.1)")
     for e in f.get('skillGain', []): o.append(f"{e['on']} 사용 시 {_pc(e['rate'])} 확률로 SP +{e['sp']}")
-    for e in f.get('autoBuff', []): o.append(f"{e['on'] + ' 사용' if 'on' in e else ('마법 ' if e.get('by') else '물리 ') + ('피격' if e.get('hurt') else '공격')} 시 {_pc(e['rate'])} 확률로 {e['turns']}초 동안 {', '.join(describe(e['give']))}")
+    for e in f.get('autoBuff', []): o.append(f"{e['on'] + ' 사용' if 'on' in e else ({'magic': '마법 ', 'all': '물리·마법 '}.get(e.get('by'), '물리 ')) + ('피격' if e.get('hurt') else '공격')} 시 {_pc(e['rate'])} 확률로 {e['turns']}초 동안 {', '.join(describe(e['give']))}")
     for k, t in (('hpDrain', 'HP'), ('spDrain', 'SP')):
         if k in f: o.append(f"일반 공격 시 {_pc(f[k]['rate'])} 확률로 피해량의 {_pc(f[k]['pct'])}를 {t}로 흡수")
     for k, t in (('hitSpell', '일반 공격 시'), ('hurtSpell', '피격 시')):
@@ -715,6 +776,8 @@ def describe(f):
     by = {}
     for e in f.get('killDrop', []): by.setdefault((e.get('race'), e['rate']), []).append(e['item'])
     for (r, n), it in by.items(): o.append(f"{_rn(r) + ' ' if r else ''}처치 시 {n:g}% 확률로 {'·'.join(it)} 획득")
+    for e in f.get('killGroup', []): o.append(f"처치 시 낮은 확률로 {e['group']} 아이템 하나 획득")
+    for e in f.get('killZeny', []): o.append(f"처치 시 {e['rate']}% 확률로 1~{e['max']}제니 획득")
     o += _grp(f.get('expRace', {}), lambda n, v: f'{_rn(n)} 처치 경험치 {_sg(v)}%')
     for k, v in f.get('grantSkill', {}).items(): o.append(f'{k} Lv.{v} 사용 가능')
     for c in f.get('cond', []): o.append(_when(c['if']) + ': ' + ', '.join(describe({k: v for k, v in c.items() if k != 'if'})))

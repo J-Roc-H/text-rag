@@ -24,13 +24,13 @@ def plan():
     """{카드: (필드, notWorking, 새 설명 또는 None)}"""
     items = json.load(open(ITEMS_PATH, encoding='utf-8'))
     ref = json.load(open(REF_PATH, encoding='utf-8'))['cards']
-    for v in cs.ITEMS.values(): assert v in items, '게임에 없는 드롭 아이템: ' + v
+    for v in list(cs.ITEMS.values()) + list(cs.CARD_ITEMS.values()): assert v in items, '게임에 없는 드롭 아이템: ' + v
     out = {}
     for k, r in ref.items():
         v = items[k]
         assert v['type'] == '카드', k
         if k in KEEP: continue
-        f, left = cs.convert(r['script'])
+        f, left = cs.convert(r['script'], gear=True, card=True)
         if '조건부 효과' in left:
             f = {x: v[x] for x in v if x not in META and x != 'notWorking'}
         out[k] = (f, left)

@@ -18,15 +18,25 @@ for k, v in cards.items():
     if v.get('notWorking') and '조건부 효과' not in v['notWorking']: assert '아직 작동 안 함' in v['desc'], k
 print('OK - 짝이 있는 카드 중 조용히 아무 효과도 없는 카드 0장')
 
+fx_js = open(os.path.join(ROOT, 'source', 'item-effects.js'), encoding='utf-8').read()
+spells = set(re.findall(r"^  '([^']+)': function\(p", fx_js.split('var CARD_SPELLS')[1].split('\n};')[0], re.M))
+groups = {g: re.findall(r"\['([^']+)',\d+\]", body) for g, body in re.findall(r"^  '([^']+)': \[(\[.*?\])\],", fx_js.split('var CARD_DROP_GROUPS')[1].split('\n};')[0], re.M | re.S)}
+assert {g: len(v) for g, v in groups.items()} == {'회복': 14, '음식': 22}, groups
+assert not [x for v in groups.values() for x in v if x not in items]
 skills = open(os.path.join(ROOT, 'source', 'template.html'), encoding='utf-8').read()
 used, mons = set(), json.load(open(os.path.join(ROOT, 'source', 'data', 'db-monsters.json'), encoding='utf-8'))
 def walk(f):
     for e in f.get('hitSpell', []) + f.get('hurtSpell', []): used.add(e['skill'])
+    used.update(f.get('skillCast', {}))
     used.update(f.get('grantSkill', {})); used.update(f.get('skillDmg', {}))
     for e in f.get('killDrop', []): assert e['item'] in items, e
+    for x in f.get('itemHeal', {}): assert items[x]['type'] == '소모품', x
+    for r in ('mobAtk', 'mobDmgReduce'):
+        for x in f.get(r, {}): assert any(m['name'] == x for m in mons.values()), x
+    for e in f.get('killGroup', []): assert e['group'] in groups, e
     for c in f.get('cond', []): walk(c)
 for v in cards.values(): walk(v)
-missing = [s for s in used if not re.search(r'"' + re.escape(s) + r'"\s*:\s*\{\s*rank', skills)]
+missing = [s for s in used - spells if not re.search(r'"' + re.escape(s) + r'"\s*:\s*\{\s*rank', skills)]
 assert not missing, missing
 races, elems, sizes = ({m.get(x) for m in mons.values()} for x in ('race', 'element', 'size'))
 norm = {'염속성': '유령속성'}

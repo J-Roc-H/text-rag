@@ -143,12 +143,13 @@ function makeCardApi() {
 function runRollDrops(DB, G, p, mon, stats) {
   const getItemDropBonus = makeGetItemDropBonus();
   const fn = new Function(
-    'G', 'DB', 'ensureSettings', 'returnerMult', 'getItemDropBonus', 'getCardKillDrops',
+    'G', 'DB', 'ensureSettings', 'returnerMult', 'getItemDropBonus', 'getCardKillDrops', 'rollCardKillZeny',
     'registerLegacyAutoPickup', 'recordCombatEvent', 'logEvent', 'log', 'pbReact',
     rollDropsSrc + '\nreturn rollDrops;'
   );
   const rollDropsFn = fn(
     G, DB, (pl) => pl.settings, () => 1, getItemDropBonus, makeCardApi().getCardKillDrops,
+    new Function(itemEffectsSrc + '\nreturn rollCardKillZeny;')(),
     () => {}, () => {}, () => {}, () => {}, () => {}
   );
   rollDropsFn(p, mon, null, stats);
@@ -208,7 +209,7 @@ function runUseSkill(DB, G, name) {
     'parseItem', 'log', 'closeModal',
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
-    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy',
+    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk', 'castWithMdefIgnore',
     consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
       useSkillSrc + '\nreturn useSkill;'
   );
@@ -220,7 +221,9 @@ function runUseSkill(DB, G, name) {
     () => {}, () => 1, () => {}, () => {}, () => {}, () => {}, () => {},
     makeCardApi().applyCardSkillBonus, makeCardApi().applyCardKillGain, makeCardApi().getCardExpMul,
     new Function(itemEffectsSrc + '\nreturn triggerSkillCardUse;')(),
-    new Function(itemEffectsSrc + '\nreturn playerHeldBy;')()
+    new Function(itemEffectsSrc + '\nreturn playerHeldBy;')(),
+    new Function(itemEffectsSrc + '\nreturn isBerserk;')(),
+    new Function(itemEffectsSrc + '\nreturn castWithMdefIgnore;')()
   );
   useSkillFn(name);
   return logs;
