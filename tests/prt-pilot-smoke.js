@@ -208,6 +208,10 @@ assert.deepStrictEqual(['abbey02', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fi
   assert(api.getMap('moc_fild21').monsters.includes(401) && api.getMap('moc_fild22').monsters.includes(401), '모로크 수복 작전 처치 대상');
   // 출현지를 잃는 몬스터가 없게 옮긴 네 종
   const home = (mid) => Object.values(DB.maps).some((m) => (m.monsters || []).includes(mid));
+  assert.strictEqual(api.getMap('moc_fild21').hasMvp, 338, '마왕 모로크는 원작 이벤트 자리(차원 균열 1)의 보스');
+  assert(api.getMap('moc_fild22').monsters.includes(337));
+  // 옛 배치로 남은 지역에도 보스가 일반 출현하지 않는다
+  Object.entries(DB.maps).forEach(([k, m]) => (m.monsters || []).forEach((x) => assert(DB.monsters[x].hp < 500000, `${k}: ${DB.monsters[x].name}`)));
   [254, 255, 296, 318].forEach((m) => assert(home(m), `${m} 출현지 없음`));
 }
 // 게페니아(2026-12-12): 게펜 분수 → 1~4층 무작위(원작 스크립트) = 게펜 ↔ 네 층 모두, 층끼리 1↔2·4, 2↔3, 3↔4

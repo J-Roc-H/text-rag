@@ -38,6 +38,9 @@ ITEMS = {
     "뾰족한 비늘": {"_aegis": "Pointed_Scale", "emoji": "🔺", "desc": "풀줄기에 붙어 있던 끝이 뾰족한 비늘. (한국어 이름 잠정)",
               "sell": 34, "weight": 1, "_krPending": True},  # 이름 근거 없음
 }
+# 몬스터 없이 풀만 있는 원작 맵: 이그드라실 줄기(yggdrasil01, npc/pre-re/mobs/fields/yggdrasil* 식물 17줄).
+# 값은 원작에서 한 시간에 새로 돋는 포기 수(마릿수 ÷ 평균 리스폰) — 어느 풀이 보일지의 비율로만 쓴다.
+SPOTS = {"이그드라실 줄기": {"1080": 1248, "1078": 720, "1083": 41, "1079": 33, "1081": 12, "1082": 12}}
 UNMAPPED = re.compile(r"^(\S+) .+?\((\d+)\)x(\d+)$")
 
 
@@ -122,6 +125,9 @@ def main():
         e["gather"][cid] = e["gather"].get(cid, 0) + n
     for e in maps.values():
         e["gather"] = sorted(([int(k), v] for k, v in e["gather"].items()), key=lambda x: -x[1])
+
+    for mid, g in SPOTS.items():
+        maps[mid] = {"gather": [[int(k), v] for k, v in g.items()], "monsters": 0, "spot": True}
 
     out = {"src": "tools/build_gathering.py <- db-prt-pilot.json unmapped + 몬스터 드롭 아이템.csv (rAthena pre-re)",
            "sources": sources, "maps": dict(sorted(maps.items()))}

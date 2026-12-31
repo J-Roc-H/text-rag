@@ -5891,10 +5891,11 @@ function getUiState(){
 // [P1-13 2차] 주행동 버튼(#hunt-btn)의 문구·동작도 상태에 따라 여기서 정한다 (0.5초 HUD 타이머와 함께 갱신)
 function updateActionStatus(){
   let el=document.getElementById('action-status'); let p=G.player; if(!el||!p) return;
-  let st=getUiState(), parts=[];
+  let st=getUiState(), parts=[], spot=companionGatherSpot(G.currentMap);
   let tgt=G.battles.length?`${G.battles[0].isMvp?'👑 ':''}${G.battles[0].name}${G.battles.length>1?` 외 ${G.battles.length-1}`:''}`:'';
   let kills=(G.huntSess&&G.huntSess.kills)||0;
   if(st==='dead') parts.push('<b style="color:var(--red-light)">전투불능</b> · 휴식 중');
+  else if(spot&&(st==='hunt'||st==='regen')) parts.push('<b>약초 캐는 중</b>');
   else if(st==='hunt') parts.push(`<b>${G.battles.some(m=>m.isMvp)?'MVP 교전 중':'자동사냥 중'}</b>${tgt?` · ${tgt}`:''} · 처치 ${kills}`);
   else if(st==='regen') parts.push(`<b>자동사냥 중</b> · 다음 출현 ${Math.ceil(((G.nextSpawnAt||0)-Date.now())/1000)}초 · 처치 ${kills}`);
   else if(st==='residual') parts.push(`<b>사냥 정지 · 교전 중</b> · ${tgt}`);
@@ -5912,11 +5913,11 @@ function updateActionStatus(){
   let btn=document.getElementById('hunt-btn'); if(!btn) return;
   let lab, on=false, dis=false;
   if(st==='dead'){ lab='💤 휴식 중…'; dis=true; }
-  else if(st==='hunt'||st==='regen'){ lab='⏹ 사냥 중지'; on=true; }
+  else if(st==='hunt'||st==='regen'){ lab=spot?'⏹ 채집 중지':'⏹ 사냥 중지'; on=true; }
   else if(st==='residual'){ lab='▶ 사냥 재개'; }
   else if(st==='airship'){ lab='🛫 비공정 안내'; }
   else if(st==='town'){ lab='🗺 사냥터로 이동'; }
-  else lab='▶ 사냥 시작';
+  else lab=spot?'🌿 약초 캐기':'▶ 사냥 시작';
   if(btn.textContent!==lab) btn.textContent=lab;
   btn.classList.toggle('hunt-on',on); btn.disabled=dis;
 }
@@ -5982,6 +5983,7 @@ function renderSituation(){
   if(ml) ml.style.display=(fighting||!inRight)?'':'none';
   if(fighting) return;
   let st=getUiState(), h='';
+  if(st==='regen'&&companionGatherSpot(G.currentMap)) st='idle'; // 채집 길은 출현 대기가 아니라 지역 정보를 보인다
   if(st==='airship'){
     h=`<div class="panel-hdr">비공정</div><div class="sit-body"><div class="sit-big">${airshipEsc(airshipSummary())}</div><button class="m-btn" onclick="showAirshipModal()">운항·하차 안내</button></div>`;
   } else if(st==='regen'){
@@ -6001,7 +6003,7 @@ function renderSituation(){
       `<div class="sit-sub">${md.type||''}${md.level&&md.level!=='0'?` · 권장 Lv.${md.level}`:''}</div>`+
       (md.desc?`<div class="sit-desc">${md.desc}</div>`:'')+
       (mons.length?`<div class="sit-lbl">출현 몬스터</div>`+mons.slice(0,8).map(m=>`<div class="sit-mon">${m.emoji||'?'} ${m.name} <span>Lv.${m.lv||'?'}</span></div>`).join('')+(mons.length>8?`<div class="sit-sub">외 ${mons.length-8}종</div>`:''):
-        `<div class="sit-sub">${md.safe?'안전 지역 — 몬스터가 출현하지 않습니다':'출현 몬스터 정보 없음'}</div>`)+(typeof companionGatherHtml==='function'?companionGatherHtml(G.player,G.currentMap):'')+`</div>`;
+        `<div class="sit-sub">${md.safe?'안전 지역 — 몬스터가 출현하지 않습니다':companionGatherSpot(G.currentMap)?'몬스터가 살지 않는 길':'출현 몬스터 정보 없음'}</div>`)+(typeof companionGatherHtml==='function'?companionGatherHtml(G.player,G.currentMap):'')+`</div>`;
   }
   if(box._h!==h){ box.innerHTML=h; box._h=h; }
 }
@@ -6834,6 +6836,12 @@ function huntTick(){
     }
     if(Date.now()<(G.nextSpawnAt||0)){
       if(G.autoHunt)scheduleTickAspd(Math.min(1000,Math.max(100,(G.nextSpawnAt-Date.now()))));
+      return;
+    }
+    if(companionGatherSpot(G.currentMap)){ // 채집 길: 몬스터 대신 풀 한 포기
+      if(!(p.companions&&p.companions.pet)){ log('🌿 약초가 무성하지만 혼자서는 캘 수 없다. 함께 다닐 펫이 있으면 캐 올 수 있을 텐데.','system'); toggleHunt(); return; }
+      companionGatherAtSpot(p, { silent:!!G.silentMode, summary:G.silentSummary });
+      G.nextSpawnAt=Date.now()+COMPANION_SPOT_MS; scheduleTickAspd(1000);
       return;
     }
     spawnMonsters(); if(G.autoHunt)scheduleTickAspd();
@@ -13619,6 +13627,11 @@ function processOfflineTicks(elapsedMs, resume = true) {
 // 비율을 곱해 한 번에 더하지 않는 이유: 레벨업 중간 정산과, 0.01% 카드가 표본에 0장이면 영원히 0장이 되는 문제.
 function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
   if(restMs <= 0 || sampleMs <= 0 || summary.huntStopped) return;
+  if(companionGatherSpot(huntMap)){ // 채집 길은 처치가 없다 — 남은 시간만큼 풀을 마저 캔다
+    summary.phase = 'extrapolate';
+    for(let i = Math.floor(restMs / COMPANION_SPOT_MS); i > 0; i--) companionGatherAtSpot(p, { map:huntMap, silent:true, summary });
+    return;
+  }
   let dist = [], sampleKills = 0;   // 표본 처치 분포 (AOE 경로도 killCount는 올리므로 전 경로 포괄)
   // [보스 기척] MVP는 원작 리젠 주기가 있어 표본 비율로 늘리면 안 된다 — 외삽 분포에서 제외
   let mvpNames = new Set([...allMapMvpIds()].map(g=>(DB.monsters[g]||{}).name).filter(Boolean));
@@ -13722,7 +13735,7 @@ function runHeadlessTicks(nTicks, tickMs, summary, huntMap){
       if(!G.battles.length){
         let md = getMap(G.currentMap);
         // 사냥이 불가능한 맵이면 더 돌려도 얻는 게 없다
-        if(!md || md.safe || !((md.monsters && md.monsters.length) || md.hasMvp)){ summary.huntStopped = true; break; }
+        if(!md || md.safe || !((md.monsters && md.monsters.length) || md.hasMvp || companionGatherSpot(G.currentMap))){ summary.huntStopped = true; break; }
       }
       G.silentDead = false;
       huntTick();                                  // ← 온라인과 같은 틱

@@ -45,7 +45,7 @@
   "코모도 동굴": {"level": "45~70", "type": "던전", "emoji": "🦇", "desc": "습하고 어두운 동굴.", "connected": ["코모도"], "monsters": [88, 89, 95, 96, 98, 99, 100], "safe": false},
   "움발라 필드": {"level": "55~75", "type": "필드", "emoji": "🌿", "desc": "울창한 밀림.", "connected": ["코모도 필드", "움발라"], "dirs": {"north": "코모도 필드", "south": "움발라"}, "monsters": [90, 91, 92, 93], "safe": false},
   "움발라": {"level": "0", "type": "마을", "emoji": "🗿", "desc": "우탄족의 신비한 마을.", "connected": ["움발라 필드", "이그드라실 줄기"], "dirs": {"north": "움발라 필드"}, "monsters": [], "safe": true},
-  "이그드라실 줄기": {"level": "70~85", "type": "던전", "emoji": "🌳", "desc": "신목의 뿌리를 타고 걷는 길.", "connected": ["움발라", "니플헤임"], "monsters": [170, 337, 338], "safe": false},
+  "이그드라실 줄기": {"level": "0", "type": "던전", "emoji": "🌳", "desc": "신목의 뿌리를 타고 걷는 길. 몬스터 없이 약초만 무성하다.", "connected": ["움발라", "니플헤임"], "monsters": [], "safe": false},
   "니플헤임": {"level": "0", "type": "마을", "emoji": "👻", "desc": "망자들의 스산한 마을.", "connected": ["이그드라실 줄기", "니플헤임 필드"], "monsters": [], "safe": true},
   "니플헤임 필드": {"level": "80~95", "type": "필드", "emoji": "💀", "desc": "공포와 비명이 가득한 계곡.", "connected": ["니플헤임"], "monsters": [168, 169, 171, 172, 174], "safe": false, "hasMvp": 173},
   "글래스트 헤임 입구": {"level": "50~75", "type": "던전", "emoji": "🌑", "desc": "버려진 옛 수도의 입구.", "connected": ["게펜", "글래스트 헤임 기사단"], "monsters": [80, 152, 165, 166, 167], "safe": false},

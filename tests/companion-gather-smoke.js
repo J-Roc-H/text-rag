@@ -37,7 +37,7 @@ const pilot = JSON.parse(fs.readFileSync(path.join(ROOT, 'source', 'data', 'db-p
 for (const [cid, s] of Object.entries(GATHER.sources)) {
   for (const k of Object.keys(s.drops)) assert(ITEMS[k], `${cid} 결과 ${k}가 db-items에 없음`);
 }
-for (const mid of Object.keys(GATHER.maps)) assert(pilot.maps[mid], `${mid}는 시범 맵이 아님`);
+for (const [mid, t] of Object.entries(GATHER.maps)) assert(pilot.maps[mid] || t.spot, `${mid}는 시범 맵이 아님`);
 
 // ② 채집 자료가 없는 맵: 아무 일도 없다
 {
@@ -149,6 +149,27 @@ for (const mid of Object.keys(GATHER.maps)) assert(pilot.maps[mid], `${mid}는 �
   const rng = lcg(5);
   for (let i = 0; i < 30000; i++) ctx.companionGatherOnKill(p, { silent: true }, rng);
   assert((p.inventory['카르보데일니롤'] || 0) > 0, '카르보데일니롤이 나온다');
+}
+
+// ⑨ 채집 길(이그드라실 줄기): 몬스터가 없고, 여기서도 펫 전용이다
+{
+  const Y = '이그드라실 줄기';
+  const MAPS = JSON.parse(fs.readFileSync(path.join(ROOT, 'source', 'data', 'db-maps.json'), 'utf8').replace(/^\uFEFF/, ''));
+  assert.deepStrictEqual(MAPS[Y].monsters, []); assert(!MAPS[Y].hasMvp && !MAPS[Y].safe);
+  const { ctx, p, logs } = env();
+  ctx.G.currentMap = Y;
+  assert(ctx.companionGatherSpot(Y) && !ctx.companionGatherSpot('pay_dun00') && !ctx.companionGatherSpot('프론테라'));
+  assert.strictEqual(ctx.companionGatherAtSpot(p, { map: 'pay_dun00' }, () => 0), null, '사냥터에서는 시간 채집이 없다');
+  assert.strictEqual(ctx.companionGatherOnKill(p, {}, () => 0), null, '처치 채집과 겹치지 않는다');
+  const run = (n, seed) => { const rng = lcg(seed); let c = 0; for (let i = 0; i < n; i++) if (ctx.companionGatherAtSpot(p, { silent: true }, rng)) c++; return c / n; };
+  assert.strictEqual(run(100, 5), 0, '펫이 없으면 캐지 못한다');
+  assert.deepStrictEqual(p.inventory, {});
+  p.companions.pet = ctx.companionCreatePet('PORING', 0);
+  assert(Math.abs(run(20000, 6) - 0.8) < 0.02, '보통 단계 80%');
+  assert(p.inventory['초록허브'] > p.inventory['빨간 허브'] && p.inventory['빨간 허브'] > (p.inventory['파란허브'] || 0), '원작에서 흔한 순서');
+  ctx.companionGatherAtSpot(p, {}, () => 0);
+  assert(/^🐾 포링이 초록 풀을 뜯어 .* 가져왔다!$/.test(logs[logs.length - 1][0]), logs[logs.length - 1][0]);
+  assert.strictEqual(ctx.companionGatherInfo(Y).level, '많음');
 }
 
 console.log('companion-gather-smoke: PASS');

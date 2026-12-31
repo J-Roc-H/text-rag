@@ -435,6 +435,7 @@ def audit_monster_drops(monsters, items):
 CARD_NAME_EXCEPTIONS = {
     "타락한 대신관 히밤": "히밤 카드",  # 원작 1871 Fallen_Bishop_Card
     "모로크의 현신(천사형)": "현신(천사형) 카드",  # 원작에 없는 카드(기존 유지)
+    "모로크의 현신(물질형)": "현신(물질형) 카드",  # 원작에 없는 카드(기존 유지)
     "피에르": "앙드레 카드",      # 원작 1160 Pierre -> Andre_Card
     "데니로": "앙드레 카드",      # 원작 1105 Deniro -> Andre_Card
     "드롭프스": "드롭스 카드",  # 원작 1113 Drops_Card

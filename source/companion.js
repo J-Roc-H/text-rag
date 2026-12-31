@@ -559,9 +559,9 @@ function companionGatherTable(mapRef) {
 // 지역 정보·세계지도용: 이 맵에서 캘 수 있는 풀·버섯 이름(흔한 순)과 흔한 정도. 채집 없는 맵은 null.
 function companionGatherInfo(mapRef) {
   const t = companionGatherTable(mapRef);
-  if (!t || !t.gather || !t.gather.length || !(t.monsters > 0)) return null;
+  if (!t || !t.gather || !t.gather.length || !(t.spot || t.monsters > 0)) return null;
   const src = (DB.gathering && DB.gathering.sources) || {};
-  const total = t.gather.reduce((a, x) => a + x[1], 0), rate = total / t.monsters;
+  const total = t.gather.reduce((a, x) => a + x[1], 0), rate = t.spot ? 1 : total / t.monsters;
   return {
     names: t.gather.map(([id]) => (src[String(id)] || {}).name).filter(Boolean),
     kinds: t.gather.map(([id]) => (src[String(id)] || {}).kind).filter(Boolean),
@@ -571,13 +571,15 @@ function companionGatherInfo(mapRef) {
 // 지역 정보 칸의 「채집」 줄. 안전 지역·몬스터 없는 맵은 빈 문자열(채집 개념 자체가 없음).
 function companionGatherHtml(p, mapRef) {
   const md = typeof getMap === 'function' ? (getMap(mapRef) || {}) : {};
-  if (md.safe || !(md.monsters && md.monsters.length)) return '';
+  const spot = companionGatherSpot(mapRef);
+  if (md.safe || !(spot || (md.monsters && md.monsters.length))) return '';
   const g = companionGatherInfo(mapRef);
   if (!g) return '<div class="sit-lbl">채집</div><div class="sit-sub">캘 만한 풀·버섯이 없는 곳</div>';
   const icon = (k) => (k === '버섯' ? '🍄' : '🌿');
   const list = g.names.map((n, i) => `${icon(g.kinds[i])} ${n}`).join(' · ');
   const pet = p && p.companions && p.companions.pet;
-  const how = pet ? `🐾 ${companionPetName(p)}${companionJosa(companionPetName(p), '이', '가')} 사냥 틈틈이 캐 옵니다`
+  const how = spot ? (pet ? `🐾 ${companionPetName(p)}${companionJosa(companionPetName(p), '과', '와')} 함께 캡니다` : '펫이 있어야 캘 수 있습니다')
+    : pet ? `🐾 ${companionPetName(p)}${companionJosa(companionPetName(p), '이', '가')} 사냥 틈틈이 캐 옵니다`
     : '펫이 있어야 캘 수 있습니다';
   return `<div class="sit-lbl">채집 <span style="font-weight:normal">· ${g.level}</span></div>`
     + `<div class="sit-sub">${list}</div><div class="sit-sub">${how}</div>`;
@@ -594,9 +596,7 @@ function companionGatherOnKill(p, opts, rng) {
   const pet = p.companions && p.companions.pet;
   const mult = pet ? COMPANION_GATHER_STAGE_MULT[companionStage(pet.intimacy)] : 1;
   if (rng() >= Math.min(1, total / t.monsters) * mult) return null;
-  let r = rng() * total, src = t.gather[0][0];
-  for (const [id, n] of t.gather) { r -= n; if (r < 0) { src = id; break; } }
-  const s = (DB.gathering.sources || {})[String(src)] || { kind: '풀', drops: {} };
+  const s = companionGatherPick(t, total, rng);
   const silent = !!opts.silent || companionIsReplay();
   if (!pet) {
     if (silent) return { kind: s.kind, items: [], wished: false };
@@ -609,6 +609,15 @@ function companionGatherOnKill(p, opts, rng) {
     if (typeof log === 'function') log(`${s.kind === '버섯' ? '🍄' : '🌿'} ${text}`, 'system');
     return { kind: s.kind, items: [], wished: true };
   }
+  return companionGatherTake(p, s, opts, rng, silent);
+}
+function companionGatherPick(t, total, rng) {
+  let r = rng() * total, src = t.gather[0][0];
+  for (const [id, n] of t.gather) { r -= n; if (r < 0) { src = id; break; } }
+  return (DB.gathering.sources || {})[String(src)] || { kind: '풀', drops: {} };
+}
+// 캔 풀·버섯 한 포기의 결과를 가방에 넣는다.
+function companionGatherTake(p, s, opts, rng, silent) {
   const set = typeof ensureSettings === 'function' ? ensureSettings(p) : (p.settings || {});
   const rate = (set.dropRate || 1) * (typeof returnerMult === 'function' ? returnerMult(p) : 1);
   if (!p.inventory) p.inventory = {};
@@ -634,6 +643,25 @@ function companionGatherOnKill(p, opts, rng) {
     log(`🐾 ${pn}${companionJosa(pn, '이', '가')} ${act} <b>${got.join('</b>, <b>')}</b>${companionJosa(got[got.length - 1], '을', '를')} 가져왔다!`, 'loot');
   }
   return { kind: s.kind, items: got, wished: false };
+}
+// ── 채집 길 (2026-12-31, 이그드라실 줄기): 원작에 몬스터 없이 풀만 있는 맵 ──
+// 처치 대신 시간으로 기회가 온다(한 포기 10초 — 설계자 판단). 채집은 여기서도 펫 전용이다(사용자 결정 2026-11-23).
+var COMPANION_SPOT_MS = 10000;
+var COMPANION_SPOT_CHANCE = 0.8;   // 보통 단계의 성공률. 절친(1.25배)이면 매번
+function companionGatherSpot(mapRef) {
+  const t = companionGatherTable(mapRef);
+  return !!(t && t.spot && t.gather && t.gather.length);
+}
+function companionGatherAtSpot(p, opts, rng) {
+  opts = opts || {};
+  rng = rng || Math.random;
+  const mapRef = opts.map != null ? opts.map : (typeof G !== 'undefined' ? G.currentMap : null);
+  const pet = p && p.companions && p.companions.pet;
+  if (!pet || !companionGatherSpot(mapRef)) return null;
+  const t = companionGatherTable(mapRef);
+  if (rng() >= COMPANION_SPOT_CHANCE * COMPANION_GATHER_STAGE_MULT[companionStage(pet.intimacy)]) return null;
+  const s = companionGatherPick(t, t.gather.reduce((a, x) => a + x[1], 0), rng);
+  return companionGatherTake(p, s, opts, rng, !!opts.silent || companionIsReplay());
 }
 
 // ── 2단계: 알 보관·부화 · 원작 테이밍 · 절친 보너스 · 장신구 (계획_펫2단계_v0.1) ─────────────────────

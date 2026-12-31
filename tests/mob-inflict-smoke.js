@@ -17,7 +17,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   const py = ['python3', 'python'].find(c => cp.spawnSync(c, ['--version']).status === 0);
   const r = cp.spawnSync(py, ['-X', 'utf8', path.join(root, 'tools/build_mob_inflict.py'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, 'db-monsters의 inflict가 원작 기준 자료와 다름: ' + r.stdout + r.stderr);
-  const list = Object.values(monsters).filter(m => m.inflict); assert.strictEqual(list.length, 278);
+  const list = Object.values(monsters).filter(m => m.inflict); assert.strictEqual(list.length, 279);
   list.forEach(m => m.inflict.forEach(e => {
     assert.ok(e.skill && ['hit', 'magic', 'only'].includes(e.kind) && e.rate > 0 && e.chance > 0 && e.delay >= 0, m.name);
     (e.oneOf || [e]).forEach(x => assert.ok(F.PLAYER_BAD_KEYS.includes(x.se) && x.secs > 0, m.name + ' ' + x.se));

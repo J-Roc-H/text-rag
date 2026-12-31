@@ -345,6 +345,7 @@
       const row=(typeof DB!=='undefined' && DB.monsters) ? DB.monsters[String(id)] : null;
       return row && row.name;
     }).filter(Boolean);
+    if(!monsters.length && typeof companionGatherSpot==='function' && companionGatherSpot(name)) return `몬스터 없음 · 채집 ${companionGatherInfo(name).names.join(', ')}`;
     if(!monsters.length) return m&&m.spawnVerified ? '출현군 확인 · 기록 없음' : '출현군 근거 보류';
     const gi=(typeof companionGatherInfo==='function') ? companionGatherInfo(name) : null; // [P3-11]
     return `${m&&m.spawnVerified?'출현군 확인':'출현 몬스터'} · ${monsters.join(', ')}${gi?` · 채집 ${gi.names.join(', ')}`:''}`;
