@@ -53,7 +53,7 @@ near(api.getCardExpMul(mob({ race: '드래곤' }), wear('드래곤킬러').s), 1
 { const d = k => api.getOutgoingDefIgnore(mob({ race: '드래곤' }), wear(k).s).hardDef, n = k => api.getOutgoingDefIgnore(mob(), wear(k).s).hardDef;
   assert.strictEqual(d('드래곤슬레이어'), 0); assert.strictEqual(n('드래곤슬레이어'), 50);
   assert.strictEqual(api.getOutgoingDefIgnore(mob({ bossType: '보스형' }), wear('알슈피스').s).hardDef, 0, '알슈피스는 보스 방어도 무시');
-  assert.strictEqual(api.physicalCardDamage(1000, mob({ race: '드래곤' }), wear('드래곤슬레이어').s, 20, 0, true), 1000, '물리 스킬도 무시');
+  assert.strictEqual(api.physicalCardDamage(1000, mob({ race: '드래곤' }), wear('드래곤슬레이어').s, 20, 0, true), 1150, '물리 스킬도 방어 무시 + 드래곤형 추가 피해 15%');
   assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('드래곤슬레이어').s, 20, 0, true), 980); }
 assert.ok(wear('로드', 0, { int: 60 }).s.matk > wear('오키쉬 소드', 0, { int: 60 }).s.matk, 'MATK +15%');
 near(wear('무슬림남자모').s.castReduction - wear().s.castReduction, 0.05, '캐스팅 -5%');
