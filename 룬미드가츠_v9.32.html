@@ -388,6 +388,32 @@ button{touch-action:manipulation;}
 .eq-choice-list summary{cursor:pointer;padding:12px 0;color:var(--text-dim);}
 .eq-choice-list .eq-more{width:100%;margin:6px 0;}
 .eq-section{margin:12px 0 4px;color:var(--text-dim);font-size:12px;}
+.rf-have,.rf-empty,#rf-goal-info,.rf-guide{font-size:12px;line-height:1.6;color:var(--text-dim);font-variant-numeric:tabular-nums}
+.rf-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;width:100%;min-height:44px;padding:6px 2px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.rf-name{font-weight:600;overflow-wrap:anywhere}
+.rf-name small{font-weight:400;color:var(--text-dim)}
+.rf-state{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.rf-row.off,.rf-row.off .rf-name{color:var(--text-dim)}
+.rf-state.risk,.rf-risk,.rf-warn{color:var(--red)}
+.rf-blocked summary,.rf-guide summary{cursor:pointer;padding:12px 0;font-size:12px;color:var(--text-dim)}
+.rf-head{margin-bottom:8px;overflow-wrap:anywhere}
+.rf-head b{font-size:15px}
+.rf-head small{display:block;font-size:12px;color:var(--text-dim)}
+.rf-facts{margin:0;font-variant-numeric:tabular-nums}
+.rf-facts div{display:flex;gap:10px;padding:4px 0}
+.rf-facts dt{flex:0 0 64px;color:var(--text-dim)}
+.rf-facts dd{margin:0}
+.rf-warn{margin-top:6px}
+.rf-said{padding:9px 11px;margin-bottom:10px;border-left:3px solid var(--border-gold);line-height:1.7}
+.rf-result b{font-size:15px}
+.rf-result small{display:block;font-size:12px;color:var(--text-dim)}
+.rf-beats{text-align:center;line-height:2;color:var(--text-dim)}
+.rf-beats .climax{font-size:20px;font-weight:900;color:var(--text)}
+.rf-go{width:100%;min-height:44px;margin:10px 0}
+.rf-auto{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);margin-bottom:6px}
+.rf-auto select{min-height:40px;padding:0 6px;font:inherit}
+.rf-auto .m-btn{flex:1}
+.rf-guide table{width:100%;text-align:left}
 .bag-row,.bag-info,.gear-choices{display:flex;align-items:center;gap:8px}
 .bag-row{padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-panel)}
 .bag-row.worn{border-color:var(--border-gold)}
@@ -20312,14 +20338,14 @@ body.work-mode p {
   "방어구점 상인(페이욘)": {"map": "페이욘", "emoji": "🛡️", "dialog": "호랑이 가죽만큼 질긴 방어구들입니다.", "service": "shop", "sells": ["리본", "두건", "안대", "코튼셔츠", "가죽재킷", "맨틀", "롱 코트", "실크 로브", "우든 메일", "타이즈", "실버 로브", "샌들", "슈즈", "부츠", "후드", "머플러", "망토", "노비스 암릿"]},
   "궁수 길드장": {"map": "페이욘", "emoji": "🏹", "dialog": "활과 화살은 단순한 무기가 아니라네. 자연의 흐름을 읽는 눈이 필요하지.", "service": "job_change", "targetClass": "궁수"},
   "헌터 길드 마스터": {"map": "페이욘", "emoji": "🦅", "dialog": "자연의 사냥꾼이 되고자 하는가? 헌터의 시험은 쉽지 않을 것이다.", "service": "job_change", "targetClass": "헌터"},
-  "대장장이 안토니오": {"map": "페이욘", "emoji": "🔨", "dialog": "오우! 에르늄과 오리데오콘만 가져오면 뭐든 두들겨서 강하게 만들어 주지!", "service": "refine"},
+  "대장장이 안토니오": {"map": "페이욘", "emoji": "🔨", "dialog": "어서 오게. 에르늄이든 오리데오콘이든 챙겨 왔으면 거기 놓고, 차나 한잔하며 기다리게.", "service": "refine"},
   "떠도는 음유시인": {"map": "코모도", "emoji": "🎸", "dialog": "내 노래를 듣고 싶소? 당신의 무용담을 노래로 만들어 주지.", "service": "job_change", "targetClass": "바드"},
   "베테랑 댄서 보르로븐": {"map": "코모도", "emoji": "💃", "dialog": "춤이란 단순한 유흥이 아닐세. 몸과 마음이 하나가 될 때 진정한 힘이 나오지.", "service": "job_change", "targetClass": "댄서"},
   "카프라 직원(모로크)": {"map": "모로크", "emoji": "🧳", "dialog": "사막까지 오셨군요. 모로크 카프라 서비스입니다.", "service": "kafra"},
   "도구점 상인(모로크)": {"map": "모로크", "emoji": "🛒", "dialog": "사막을 건너려면 물약은 필수지.", "service": "shop", "sells": ["빨간포션", "주홍포션", "노란포션", "하얀포션", "초록포션", "파리의 날개", "나비의 날개", "집중의 포션", "각성의 포션", "설치용 트랩", "화살", "고급 선글래스", "파란포션"]},
   "무기점 상인(모로크)": {"map": "모로크", "emoji": "⚔️", "dialog": "날카로운 무기들이 준비되어 있소.", "service": "shop", "sells": ["타운소드", "나이프", "커터", "망고슈", "더크", "대거", "스틸레토", "그라디우스", "다마스커스", "친퀘디아", "쥬르", "카타르", "자마다르", "로드", "보우", "화살", "은화살"]},
   "방어구점 상인(모로크)": {"map": "모로크", "emoji": "🛡️", "dialog": "모래바람을 막아줄 튼튼한 장비들입니다.", "service": "shop", "sells": ["가드", "버클러", "마스크", "코튼셔츠", "가죽재킷", "맨틀", "롱 코트", "실크 로브", "우든 메일", "실버 로브", "씨프 클로스", "샌들", "슈즈", "부츠", "후드", "머플러", "노비스 암릿"]},
-  "대장장이 아라감": {"map": "모로크", "emoji": "🔨", "dialog": "오우! 에르늄과 오리데오콘만 가져오면 뭐든 두들겨서 강하게 만들어 주지!", "service": "refine"},
+  "대장장이 아라감": {"map": "모로크", "emoji": "🔨", "dialog": "에르늄. 오리데오콘. 돈. 셋 다 있으면 두들겨 준다.", "service": "refine"},
   "도둑 길드원": {"map": "moc_pryd01", "emoji": "🗡️", "dialog": "쉿, 발소리를 죽여. 그림자 속에 숨는 법을 배우고 싶나?", "service": "job_change", "targetClass": "도둑"},
   "길드 동료": {"map": "moc_pryd01", "emoji": "🤝", "dialog": "그림자 속에서 기다리고 있었다. 시험을 치르러 왔나?", "service": ""},
   "어쌔신 길드마스터": {"map": "모로크", "emoji": "☠️", "dialog": "살아있다는 것 자체가 이미 시험의 시작이다.", "service": "job_change", "targetClass": "어쌔신"},
@@ -94337,88 +94363,130 @@ function svcRefineMeta(itemKey){
   let rate = rates[cur] == null ? 20 : rates[cur];
   return {key:itemKey, parsed, def:parsed.base, cur, refKey, ore, cost, rate};
 }
+function svcRefineRates(m){
+  return DB.refine?.[m.refKey]?.rates || [100,100,100,100,60,60,50,40,20,10];
+}
+// 지금 제련도에서 goal까지 한 번도 실패하지 않을 확률(%)
+function svcRefineChance(m, goal){
+  let rates = svcRefineRates(m), c = 100;
+  for(let step = m.cur; step < goal; step++) c *= (rates[step] == null ? 20 : rates[step]) / 100;
+  return Number(c.toFixed(c < 1 ? 2 : 1));
+}
 function svcRefineGuide(m){
-  if(m.cur>=10) return '<div>최대 제련도입니다.</div>';
-  let rd=(DB.refine&&DB.refine[m.refKey])||{};
-  let rates=rd.rates||[100,100,100,100,60,60,50,40,20,10];
-  let rows='', cumulative=1;
+  if(m.cur>=10) return '';
+  let rates=svcRefineRates(m), rows='';
   for(let step=m.cur;step<10;step++){
-    let rate=rates[step]==null?20:rates[step];
-    cumulative*=rate/100;
-    rows+=`<tr><td>+${step} → +${step+1}</td><td>${rate}%</td><td>${Number((cumulative*100).toFixed(2))}%</td></tr>`;
+    rows+=`<tr><td>+${step} → +${step+1}</td><td>${rates[step]==null?20:rates[step]}%</td><td>${svcRefineChance(m,step+1)}%</td></tr>`;
   }
-  return `<details style="font-size:11px;margin-top:6px;line-height:1.7;"><summary>단계별 확률·실패 안내</summary>
-    <div>한 번 시도할 때 ${svcHtml(m.ore)} 1개 + ${m.cost.toLocaleString()}z를 사용합니다.<br>
-    성공하면 제련도 +1, 실패하면 해당 장비 1개와 장착된 카드가 함께 사라집니다. 사용한 재료와 제니는 반환되지 않습니다.<br>
-    단계 성공률은 각 시도 기준이며, 연속 성공률은 현재 +${m.cur}부터 한 번도 실패하지 않고 도달할 확률입니다.</div>
-    <table style="width:100%;text-align:left;"><thead><tr><th>단계</th><th>성공률</th><th>연속 성공률</th></tr></thead><tbody>${rows}</tbody></table>
-    <div>자동 제련도 같은 확률로 한 단계씩 시도하며, 실패·재료 부족·제니 부족 시 멈춥니다.</div></details>`;
+  return `<details class="rf-guide"><summary>단계별 확률 보기</summary>
+    <table><thead><tr><th>단계</th><th>성공률</th><th>여기까지 이어서 성공</th></tr></thead><tbody>${rows}</tbody></table></details>`;
 }
-function svcRefineRow(target, label, qty){
-  let p = G.player, m = svcRefineMeta(target.key);
-  if(!m) return '';
-  let oreHave = p.inventory[m.ore] || 0;
-  let maxed = m.cur >= 10;
-  let affordable = !maxed && oreHave > 0 && p.zeny >= m.cost;
-  let idx = window.__svcRefineTargets.push(target) - 1;
-  let q = qty > 1 ? ` <span style="color:var(--text-dim);">x${qty}</span>` : '';
-  let state = maxed
-    ? '<b style="color:var(--gold-light);">MAX +10</b>'
-    : `+${m.cur} → <b>+${m.cur+1}</b> · 성공 ${m.rate}% · ${svcHtml(m.ore)} 1 (${oreHave}) · ${m.cost.toLocaleString()}z`;
-  // 자동 제련: 목표 제련도까지 연타. 안전 한계(safeLimit) 초과 목표는 ⚠ 표시.
-  let auto = '';
-  if(m.cur + 2 <= 10){
-    let rd = (DB.refine && DB.refine[m.refKey]) || {};
-    let safe = Number.isFinite(rd.safeLimit) ? rd.safeLimit : 0;
-    let defGoal = Math.min(10, Math.max(m.cur + 2, safe));
-    let opts = '';
-    for(let g = m.cur + 2; g <= 10; g++){
-      opts += `<option value="${g}"${g === defGoal ? ' selected' : ''}>+${g}${g > safe ? ' ⚠' : ''}</option>`;
-    }
-    auto = `<div style="margin-top:4px;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--text-dim);">
-      목표 <select id="svc-rf-goal-${idx}" style="font-size:11px;padding:1px 2px;" title="⚠ = 안전 한계(+${safe}) 초과 — 실패 시 장비 파괴">${opts}</select>
-      <button class="m-btn" style="padding:2px 8px;font-size:11px;" onclick="serviceRefineAuto(${idx})" ${affordable?'':'disabled'}>⚡ 자동</button>
-    </div>`;
-  }
-  return `<div style="padding:7px 4px;border-bottom:1px dashed var(--border);display:flex;gap:8px;align-items:center;">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${label}${q}</div>
-      <div style="font-size:11px;color:var(--text-dim);">${state}</div>
-      ${auto}
-      ${svcRefineGuide(m)}
-    </div>
-    <button class="m-btn ${affordable?'ok':''}" style="padding:4px 9px;flex-shrink:0;" onclick="serviceRefineTarget(${idx})" ${affordable?'':'disabled'}>제련</button>
-  </div>`;
-}
-window.showRefineModal = function(){
+// 지금 제련할 수 없는 이유. 할 수 있으면 ''
+function svcRefineBlock(m){
   let p = G.player;
+  if(m.cur >= 10) return '최대 제련도';
+  if(!(p.inventory[m.ore] > 0)) return `${m.ore} 없음`;
+  if(p.zeny < m.cost) return '제니 부족';
+  return '';
+}
+function svcRefineName(m){ return svcHtml(getItemDisplayName(m.parsed)); }
+function svcRefineRow(target, note){
+  let m = svcRefineMeta(target.key);
+  if(!m) return '';
+  let idx = window.__svcRefineTargets.push(target) - 1, block = svcRefineBlock(m);
+  let state = m.cur >= 10 ? block : `+${m.cur} → +${m.cur+1} · ${m.rate}%${block ? ` · ${svcHtml(block)}` : ''}`;
+  return `<button type="button" class="rf-row${block ? ' off' : ''}" onclick="svcRefineOpen(${idx})">
+    <span class="rf-name">${svcRefineName(m)}${note ? ` <small>${svcHtml(note)}</small>` : ''}</span>
+    <span class="rf-state${m.rate < 100 && !block ? ' risk' : ''}">${state}</span></button>`;
+}
+function svcRefineList(){
+  let p = G.player, equipRows = '', ready = '', blocked = '', blockedCount = 0, ores = new Set();
   window.__svcRefineTargets = [];
-  let equipRows = '', invRows = '';
-
-  ['무기','방패','갑옷','투구_상단','투구_중단','투구_하단','걸칠것','신발'].forEach(sl=>{
-    let key = p.equip && p.equip[sl];
-    if(!key) return;
-    let pr = parseItem(key);
-    let label = `착용 · ${svcHtml(pr ? getItemDisplayName(pr) : key)}`;
-    equipRows += svcRefineRow({source:'equip', slot:sl, key}, label, 1);
+  const slots = ['무기','방패','갑옷','투구_상단','투구_중단','투구_하단','걸칠것','신발'];
+  slots.forEach(sl=>{
+    let key = p.equip && p.equip[sl], m = key && svcRefineMeta(key);
+    if(!m) return;
+    ores.add(m.ore);
+    equipRows += svcRefineRow({source:'equip', slot:sl, key}, sl.replace('_',' '));
   });
-
-  Object.keys(p.inventory || {}).forEach(key=>{
-    let qty = p.inventory[key] || 0;
-    if(qty <= 0 || !svcRefineMeta(key)) return;
-    let pr = parseItem(key);
-    let label = `가방 · ${svcHtml(pr ? getItemDisplayName(pr) : key)}`;
-    invRows += svcRefineRow({source:'inventory', key}, label, qty);
-  });
-
-  let body = `<div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">
-    장착 장비뿐 아니라 가방 장비도 1개씩 제련합니다. 실패 시 해당 1개가 파괴됩니다.<br>⚡ 자동은 목표 제련도까지 연속으로 제련하며, 실패하거나 재료·제니가 떨어지면 멈춥니다.
-  </div>
-  <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:6px 0;">착용 장비</div>
-  ${equipRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 착용 장비 없음</div>'}
-  <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:10px 0 6px;">가방 장비</div>
-  ${invRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 가방 장비 없음</div>'}`;
+  Object.keys(p.inventory || {}).filter(k=>p.inventory[k] > 0).map(key=>({key, m:svcRefineMeta(key)})).filter(x=>x.m)
+    .sort((a,b)=>slots.indexOf(a.m.def.type)-slots.indexOf(b.m.def.type) || b.m.cur-a.m.cur)
+    .forEach(({key,m})=>{
+      ores.add(m.ore);
+      let qty = p.inventory[key], row = svcRefineRow({source:'inventory', key}, qty > 1 ? `×${qty}` : '');
+      if(svcRefineBlock(m)){ blocked += row; blockedCount++; } else ready += row;
+    });
+  const empty = t => `<div class="rf-empty">${t}</div>`;
+  let have = [`${p.zeny.toLocaleString()}z`, ...[...ores].map(o=>`${svcHtml(o)} ${p.inventory[o]||0}개`)].join(' · ');
+  let body = `<div class="rf-have">보유 ${have}</div>
+  <div class="eq-section">착용 장비</div>${equipRows || empty('제련할 수 있는 착용 장비가 없습니다.')}
+  <div class="eq-section">가방 장비</div>${ready || (blocked ? '' : empty('제련할 수 있는 가방 장비가 없습니다.'))}
+  ${blocked ? `<details class="rf-blocked"${ready ? '' : ' open'}><summary>지금 제련할 수 없는 장비 ${blockedCount}종</summary>${blocked}</details>` : ''}`;
   openModal('🔨 제련', body, [{label:'닫기',action:()=>{}}]);
+}
+// 장비 하나를 제련하는 화면. 결과를 본 뒤에도 같은 장비로 돌아온다.
+function svcRefineDetail(target, said){
+  let p = G.player, m = svcRefineMeta(target.key);
+  window.__svcRefineTargets = [target];
+  let block = svcRefineBlock(m), qty = target.source === 'inventory' ? p.inventory[target.key] : 1;
+  let gain = m.def.type === '무기' ? `ATK +${[0,2,3,5,7][m.def.weaponLv||1]||2}` : 'DEF +1';
+  let body = `${said ? `<div class="rf-said" role="status">${said}</div>` : ''}<div class="rf-head"><b>${svcRefineName(m)}</b><small>${target.source === 'equip' ? '착용 중' : qty > 1 ? `가방 ${qty}개 중 1개만 제련` : '가방'}</small></div>`;
+  if(m.cur >= 10) body += '<div class="rf-empty">최대 제련도입니다.</div>';
+  else{
+    let risk = m.rate < 100;
+    body += `<dl class="rf-facts">
+      <div><dt>다음 단계</dt><dd>+${m.cur} → +${m.cur+1} (${gain})</dd></div>
+      <div><dt>성공률</dt><dd class="${risk ? 'rf-risk' : ''}">${m.rate}%</dd></div>
+      <div><dt>재료</dt><dd>${svcHtml(m.ore)} 1개 (보유 ${p.inventory[m.ore]||0}개)</dd></div>
+      <div><dt>비용</dt><dd>${m.cost.toLocaleString()}z (보유 ${p.zeny.toLocaleString()}z)</dd></div></dl>
+      ${risk ? `<div class="rf-warn">실패하면 이 장비${m.parsed.cards.length ? '와 박힌 카드' : ''}가 사라지고, 쓴 재료와 제니도 돌아오지 않습니다.</div>` : ''}
+      <button type="button" class="m-btn ok rf-go" onclick="serviceRefineTarget(0)" ${block ? 'disabled' : ''}>${block ? svcHtml(block) : `+${m.cur+1} 제련`}</button>`;
+    if(m.cur + 2 <= 10){
+      let safe = DB.refine?.[m.refKey]?.safeLimit || 0, goal = Math.max(m.cur + 2, safe), opts = '';
+      for(let g = m.cur + 2; g <= 10; g++) opts += `<option value="${g}"${g === goal ? ' selected' : ''}>+${g}${g > safe ? ' ⚠' : ''}</option>`;
+      body += `<div class="rf-auto"><label>목표 <select id="svc-rf-goal-0" onchange="svcRefineGoal()">${opts}</select></label>
+        <button type="button" class="m-btn" onclick="svcRefineAutoAsk()" ${block ? 'disabled' : ''}>⚡ 이어서 제련</button></div>
+        <div id="rf-goal-info"></div>`;
+    }
+    body += svcRefineGuide(m);
+  }
+  openModal('🔨 제련', body, [{label:'목록',close:false,action:()=>showRefineModal()},{label:'닫기',action:()=>{}}]);
+  svcRefineGoal();
+}
+function svcRefinePlan(){
+  let m = svcRefineMeta(window.__svcRefineTargets[0].key), goal = Number(document.getElementById('svc-rf-goal-0')?.value);
+  return goal ? {m, goal, n:goal - m.cur, chance:svcRefineChance(m, goal)} : null;
+}
+window.svcRefineGoal = function(){
+  let plan = svcRefinePlan(), el = document.getElementById('rf-goal-info');
+  if(!plan || !el) return;
+  let {m, goal, n, chance} = plan, p = G.player;
+  let short = (p.inventory[m.ore]||0) < n ? `${m.ore}이 모자라 중간에 멈춥니다.` : p.zeny < n * m.cost ? '제니가 모자라 중간에 멈춥니다.' : '';
+  el.innerHTML = `+${goal}까지 성공 <b class="${chance < 100 ? 'rf-risk' : ''}">${chance}%</b> · ${svcHtml(m.ore)} ${n}개 · ${(n*m.cost).toLocaleString()}z${short ? `<br>${svcHtml(short)}` : ''}`;
+};
+// 부서질 수 있는 목표는 한 번 묻고, 100% 구간은 바로 시작한다
+window.svcRefineAutoAsk = function(){
+  let plan = svcRefinePlan(), target = window.__svcRefineTargets[0];
+  if(!plan) return;
+  let {m, goal, chance} = plan;
+  if(chance >= 100){ serviceRefineAuto(0, goal); return; }
+  openModal('🔨 이어서 제련', `<div class="rf-head"><b>${svcRefineName(m)}</b></div>
+    <div class="rf-said">${svcHtml(window.__refineRevealV1.warning(Math.min(...svcRefineRates(m).slice(m.cur, goal))))}</div>
+    <div>+${goal}까지 모두 성공할 확률은 <b class="rf-risk">${chance}%</b>입니다.</div>
+    <div class="rf-warn">도중에 실패하면 이 장비${m.parsed.cards.length ? '와 박힌 카드' : ''}가 사라지고, 쓴 재료와 제니도 돌아오지 않습니다.</div>`, [
+    {label:`+${goal}까지 제련`,cls:'ok',close:false,action:()=>serviceRefineAuto(0, goal)},
+    {label:'돌아가기',close:false,action:()=>showRefineModal(target)}
+  ]);
+};
+window.svcRefineOpen = function(idx){
+  let t = (window.__svcRefineTargets || [])[idx];
+  if(t) showRefineModal(t);
+};
+// said는 방금 끝난 제련의 한마디. focus가 아직 있는 장비면 그 장비 화면, 아니면 목록
+window.showRefineModal = function(focus, said){
+  let p = G.player, key = focus && (focus.source === 'equip' ? p.equip?.[focus.slot] : p.inventory[focus.key] > 0 && focus.key);
+  if(key && svcRefineMeta(key)) svcRefineDetail({source:focus.source, slot:focus.slot, key}, said);
+  else svcRefineList();
 };
 window.serviceRefineTarget = function(idx){
   let p = G.player;
@@ -96589,7 +96657,7 @@ window.__actorInteractionV1={
 </script>
 <script id="refine-reveal-v1">
 // TextRAG refine result reveal v1
-// 공통 비명 → [다음] → 성공/실패 공개. 첫 화면에서는 RNG/비용/장비 상태를 건드리지 않는다.
+// 100% 단계는 바로 끝내고, 부서질 수 있는 단계는 경고 → 뜸 → 결과. 경고 화면에서는 RNG/비용/장비 상태를 건드리지 않는다.
 (function(){
 'use strict';
 
@@ -96639,94 +96707,152 @@ function rrWarn(msg){
   if(typeof log==='function') log(msg,'warning');
   if(typeof showRefineModal==='function') showRefineModal();
 }
-function rrSuspense(target,idx){
-  let live=rrLiveTarget(target);
-  if(!live||!live.meta){ rrWarn('⚠ 제련 대상 장비를 찾을 수 없습니다.'); return; }
-  let m=live.meta, p=G.player;
-  if(m.cur>=10){ rrWarn('⚠ 최대 제련도 +10에 도달했습니다.'); return; }
-  if((p.inventory[m.ore]||0)<=0){ rrWarn(`⚠ ${m.ore}이(가) 부족합니다.`); return; }
-  if(p.zeny<m.cost){ rrWarn(`⚠ 제니가 부족합니다. (필요: ${m.cost.toLocaleString()}z)`); return; }
+// 대장장이마다 다른 말투. easy=100% 단계에서 한마디, warn=부서질 수 있는 단계의 경고(보통·고제련),
+// beats=뜸 들이는 대사(성패와 무관하게 같다), win/lose=결과.
+const RR_VOICES={
+  [RR_HOLGREN]:{
+    easy:['뚝딱! 이런 건 눈 감고도 하지.','자, 됐네. 다음 거 가져오게.','흠, 몸풀기로군.','벌써 끝났네. 뭘 그리 쳐다보나?'],
+    warn:['어흠, 여기서부터는 나도 장담 못 하네. 그래도 하겠나?','이보게... 이쯤에서 만족하는 게 현명한 걸세. 정말 하겠나?'],
+    beats:['자, 불은 좋고...','깡! ...깡!','어? 잠깐, 방금 소리가...','아니야, 괜찮아. 괜찮을 걸세. 아마도.','으허허헉!!!!'],
+    win:['어... 어?','붙었잖아?!','하하하! 봤나? 이게 내 실력이라고!'],
+    lose:['어... 어흠...','실패했네. 면목없네...','장비가 부서졌군...','거... 거보게... 내가 말렸지 않았는가.','나를 원망하진 말아주게...']
+  },
+  '대장장이 안토니오':{
+    easy:['허허, 금방 되지.','톡톡. 다 됐네.','이 정도야 차 식기 전에 끝나네.','옳지, 잘 붙었어.'],
+    warn:['서두를 것 없네. 여기부터는 쇠가 사람 말을 안 들어. 그래도 해 볼 텐가?','나도 이 단계 앞에선 밤잠을 설치네. 아끼는 물건이면 그냥 가져가게나.'],
+    beats:['어디, 쇠 우는 소리부터 좀 듣고...','톡... 톡...','...음?','가만, 가만있게. 숨도 쉬지 말고.','허어어억!'],
+    win:['...후우.','붙었네. 허허, 손이 다 떨리는구먼.'],
+    lose:['...허.','쇠가 먼저 가 버렸네.','미안하이. 차라도 한잔하고 가게.']
+  },
+  '대장장이 아라감':{
+    easy:['됐다.','다음.','받아라. 뜨겁다.','이건 일도 아니다.'],
+    warn:['여기부턴 깨질 수 있다. 깨져도 돈은 안 돌려준다. 할 건가?','여기까지 온 물건은 많이 봤다. 성하게 돌아간 물건은 한 줌이다. 할 건가?'],
+    beats:['......','깡.','...물러서라.','금이... 아니다. 그림자다.','크으윽...!'],
+    win:['...됐다.','오늘은 네 운이 좋군.'],
+    lose:['......','깨졌다.','쇠도 모래로 돌아간다. 사막에선 다들 그렇게 배운다.']
+  }
+};
+const RR_DEFAULT_VOICE={
+  easy:['다 됐네.','이 정도는 금방이지.'],
+  warn:['여기서부터는 부서질 수 있네. 그래도 하겠나?','여기까지 왔으면 아껴 쓰는 것도 방법이네. 정말 하겠나?'],
+  beats:['시작하지...','깡... 깡...','...음?','조금만 더...','이얍!!'],
+  win:['...오!','제대로 붙었군.'],
+  lose:['...이런.','장비가 버티지 못했군.']
+};
+function rrVoice(refiner){ return RR_VOICES[refiner]||RR_DEFAULT_VOICE; }
+// 뜸 들이는 정도: 0=100%라 바로, 1=60% 이상, 2=40% 이상, 3=그 아래
+function rrTier(rate){ return rate>=100?0:rate>=60?1:rate>=40?2:3; }
+function rrWarning(refiner,rate){ return rrVoice(refiner).warn[rrTier(rate)>1?1:0]; }
+function rrBeats(refiner,rate){
+  let b=rrVoice(refiner).beats, tier=rrTier(rate);
+  return [...b.slice(0,tier+1),b[4]];
+}
+const RR_BEAT_MS=[0,650,800,950], RR_HOLD_MS=[0,900,1300,1800];
+let rrPlayTimer=null;
 
-  let refiner=rrRefiner();
-  rrPending={idx,refiner,target:target,key:live.key};
-  let itemName=typeof getItemDisplayName==='function' ? getItemDisplayName(m.parsed) : live.key;
-  let body=`<div style="text-align:center;padding:20px 8px 14px;line-height:1.8;">
-    <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px;">${rrEsc(itemName)}</div>
-    <div style="font-size:12px;margin-bottom:12px;">+${m.cur} → +${m.cur+1} · 성공률 ${m.rate}%<br>${rrEsc(m.ore)} 1개 + ${m.cost.toLocaleString()}z<br>${m.rate<100?'⚠ 실패 시 장비와 장착 카드가 파괴됩니다.':'이번 단계는 성공률 100%입니다.'}</div>
-    <div style="font-size:20px;font-weight:900;letter-spacing:.04em;">으허허헉!!!!</div>
-  </div>`;
-  openModal(`🔨 ${rrEsc(rrRefinerDisplay(refiner))}`,body,[
-    {label:'다음',cls:'ok',close:false,action:()=>rrResolvePending()}
+// 지금 제련할 수 있으면 대상 정보, 아니면 이유를 알리고 null
+function rrReady(target){
+  let live=rrLiveTarget(target), p=G.player;
+  if(!live||!live.meta){ rrWarn('⚠ 제련 대상 장비를 찾을 수 없습니다.'); return null; }
+  let m=live.meta;
+  if(m.cur>=10){ rrWarn('⚠ 최대 제련도 +10에 도달했습니다.'); return null; }
+  if((p.inventory[m.ore]||0)<=0){ rrWarn(`⚠ ${m.ore}이(가) 부족합니다.`); return null; }
+  if(p.zeny<m.cost){ rrWarn(`⚠ 제니가 부족합니다. (필요: ${m.cost.toLocaleString()}z)`); return null; }
+  return live;
+}
+// 100% 단계는 바로 끝내고, 부서질 수 있는 단계는 대장장이가 먼저 말린다. 이 화면에서는 아무것도 쓰지 않는다.
+function rrStart(target){
+  let live=rrReady(target);
+  if(!live) return;
+  let m=live.meta, refiner=rrRefiner();
+  if(m.rate>=100){ rrFinish(refiner,rrRoll(live)); return; }
+  rrPending={refiner,target,key:live.key};
+  openModal(`🔨 ${rrRefinerDisplay(refiner)}`,`<div class="rf-head"><b>${rrEsc(rrDisp(m.parsed,live.key))}</b><small>+${m.cur} → +${m.cur+1} · 성공률 ${m.rate}%</small></div>
+    <div class="rf-said">${rrEsc(rrWarning(refiner,m.rate))}</div>`,[
+    {label:'맡긴다',cls:'ok',close:false,action:()=>rrResolvePending()},
+    {label:'돌아가기',close:false,action:()=>{ rrPending=null; if(typeof showRefineModal==='function') showRefineModal(target); }}
   ]);
 }
-function rrHolgrenLines(success){
-  if(success) return ['어... 어?','붙었잖아?!','하하하! 봤나? 이게 내 실력이라고!'];
-  return ['어... 어흠...','실패했네. 면목없네...','장비가 부서졌군...','거... 거보게... 내가 말렸지 않았는가.','나를 원망하진 말아주게...'];
-}
-function rrFallbackLines(success){
-  return success ? ['...오!','제대로 붙었군.'] : ['...이런.','장비가 버티지 못했군.'];
-}
 function rrResultDialog(refiner,success){
-  let lines=refiner===RR_HOLGREN ? rrHolgrenLines(success) : rrFallbackLines(success);
-  return lines.map(rrEsc).join('<br>');
+  return rrVoice(refiner)[success?'win':'lose'].map(rrEsc).join('<br>');
 }
-function rrShowResult(refiner,success,oldName,newName,rate,newRefine){
-  let result=success
-    ? `<div style="margin-top:12px;padding:9px 11px;border:1px solid var(--border-gold);border-radius:5px;"><b>✅ ${rrEsc(newName)}</b><br><span style="font-size:11px;color:var(--text-dim);">제련 +${newRefine} 성공 · 성공률 ${rate}%</span></div>`
-    : `<div style="margin-top:12px;padding:9px 11px;border:1px solid #c58b8b;border-radius:5px;"><b>💥 ${rrEsc(oldName)} 파괴</b><br><span style="font-size:11px;color:var(--text-dim);">제련 실패 · 성공률 ${rate}%</span></div>`;
-  let body=`<div style="font-size:12px;line-height:1.75;">
-    <div style="padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:rgba(127,127,127,.045);">${rrResultDialog(refiner,success)}</div>
-    ${result}
-  </div>`;
-  openModal(`🔨 ${rrEsc(rrRefinerDisplay(refiner))} · 제련 결과`,body,[
-    {label:'계속 제련한다',cls:'ok',close:false,action:()=>{ if(typeof showRefineModal==='function') showRefineModal(); }},
+// 비용 차감과 판정. 결과는 곧바로 저장하고, 알리는 일은 rrFinish가 맡는다.
+function rrRoll(live){
+  let p=G.player, m=live.meta, target=live.target;
+  p.inventory[m.ore]--;
+  if(p.inventory[m.ore]<=0) delete p.inventory[m.ore];
+  p.zeny-=m.cost;
+  if(target.source==='inventory'){
+    p.inventory[live.key]--;
+    if(p.inventory[live.key]<=0) delete p.inventory[live.key];
+  }
+  let out={m,success:Math.random()*100<m.rate,oldName:rrDisp(m.parsed,live.key),newName:'',newRefine:m.cur+1,next:null};
+  if(out.success){
+    let newKey=buildEquipKey(m.parsed.baseName,m.parsed.slots,m.parsed.cards,out.newRefine);
+    if(typeof carryBagFlags==='function') carryBagFlags(p,live.key,newKey);
+    if(target.source==='equip') p.equip[target.slot]=newKey;
+    else p.inventory[newKey]=(p.inventory[newKey]||0)+1;
+    p._maxRefineEver=Math.max(p._maxRefineEver||0,out.newRefine);
+    out.newName=rrDisp(parseItem(newKey),newKey);
+    out.next={source:target.source,slot:target.slot,key:newKey};
+  }else if(target.source==='equip') p.equip[target.slot]=null;
+  rrSave();
+  return out;
+}
+function rrAnnounce(out){
+  let {m,success,oldName,newName,newRefine}=out;
+  if(typeof log==='function') log(success?`🔨 ${newName} 성공! (성공률 ${m.rate}%)`:`💥 ${oldName} 파괴! (성공률 ${m.rate}%)`,success?'loot':'error');
+  if(typeof notify==='function') notify(success?`제련 +${newRefine} 성공`:'제련 실패 · 파괴',success?'gold':'red');
+  if(typeof updateUI==='function') updateUI();
+}
+function rrFinish(refiner,out){
+  rrAnnounce(out);
+  let {m,success,oldName,newName,newRefine,next}=out, name=rrEsc(rrRefinerDisplay(refiner));
+  if(m.rate>=100){
+    let easy=rrVoice(refiner).easy;
+    if(typeof showRefineModal==='function') showRefineModal(next,`<b>✅ ${rrEsc(newName)}</b><br>${name}: ${rrEsc(easy[m.cur%easy.length])}`);
+    return;
+  }
+  openModal(`🔨 ${rrRefinerDisplay(refiner)} · 제련 결과`,`<div class="rf-said">${rrResultDialog(refiner,success)}</div>
+    <div class="rf-result${success?'':' rf-risk'}"><b>${success?`✅ ${rrEsc(newName)}`:`💥 ${rrEsc(oldName)} 파괴`}</b><small>${success?`제련 +${newRefine} 성공`:'제련 실패'} · 성공률 ${m.rate}%</small></div>`,[
+    {label:'계속 제련한다',cls:'ok',close:false,action:()=>{ if(typeof showRefineModal==='function') showRefineModal(next); }},
     {label:'그만둔다',action:()=>{ if(typeof closeModal==='function') closeModal(); }}
   ]);
 }
 function rrResolvePending(){
   let pending=rrPending; rrPending=null;
   if(!pending) return;
-  let p=G.player, live=rrLiveTarget(pending.target);
-  if(!live||!live.meta||live.key!==pending.key){ rrWarn('⚠ 제련 대상이 바뀌어 시도를 취소했습니다.'); return; }
-  let m=live.meta;
-  if(m.cur>=10){ rrWarn('⚠ 최대 제련도 +10에 도달했습니다.'); return; }
-  if((p.inventory[m.ore]||0)<=0){ rrWarn(`⚠ ${m.ore}이(가) 부족합니다.`); return; }
-  if(p.zeny<m.cost){ rrWarn(`⚠ 제니가 부족합니다. (필요: ${m.cost.toLocaleString()}z)`); return; }
-
-  // [다음]을 누른 이 시점에만 비용 차감과 성공/실패 판정을 수행한다.
-  p.inventory[m.ore]--;
-  if(p.inventory[m.ore]<=0) delete p.inventory[m.ore];
-  p.zeny-=m.cost;
-  if(pending.target.source==='inventory'){
-    p.inventory[live.key]--;
-    if(p.inventory[live.key]<=0) delete p.inventory[live.key];
+  let live=rrReady(pending.target);
+  if(!live) return;
+  if(live.key!==pending.key){ rrWarn('⚠ 제련 대상이 바뀌어 시도를 취소했습니다.'); return; }
+  rrPlay(pending.refiner,rrRoll(live));
+}
+// 대사를 한 줄씩 내며 뜸을 들인다. 대사와 시간은 성공률로만 정해져 결과가 미리 드러나지 않는다.
+function rrPlay(refiner,out){
+  clearTimeout(rrPlayTimer);
+  if(typeof document==='undefined'){ rrFinish(refiner,out); return; }
+  let m=out.m, tier=rrTier(m.rate), beats=rrBeats(refiner,m.rate), i=0, done=false;
+  const finish=()=>{ if(done) return; done=true; clearTimeout(rrPlayTimer); rrFinish(refiner,out); };
+  openModal(`🔨 ${rrRefinerDisplay(refiner)}`,`<div class="rf-head"><b>${rrEsc(out.oldName)}</b><small>+${m.cur} → +${m.cur+1} · 성공률 ${m.rate}%</small></div>
+    <div id="rr-beats" class="rf-beats" aria-live="polite" style="min-height:${beats.length*2+1}em"></div>`,[{label:'건너뛰기',close:false,action:finish}]);
+  let box=document.getElementById('rr-beats');
+  function tick(){
+    if(done) return;
+    // 창을 닫거나 다른 창을 열었으면 결과만 알린다(판정은 이미 저장됨)
+    if(!box||!box.isConnected||!rrAutoIsOpen()){ done=true; rrAnnounce(out); return; }
+    if(i>=beats.length){ finish(); return; }
+    let last=i===beats.length-1, line=document.createElement('div');
+    line.textContent=beats[i++]; if(last) line.className='climax';
+    box.appendChild(line);
+    rrPlayTimer=setTimeout(tick,(last?RR_HOLD_MS:RR_BEAT_MS)[tier]);
   }
-
-  let oldName=typeof getItemDisplayName==='function' ? getItemDisplayName(m.parsed) : live.key;
-  let success=Math.random()*100<m.rate, newName='', newRefine=m.cur+1;
-  if(success){
-    let newKey=buildEquipKey(m.parsed.baseName,m.parsed.slots,m.parsed.cards,newRefine);
-    if(typeof carryBagFlags==='function') carryBagFlags(p,live.key,newKey);
-    if(pending.target.source==='equip') p.equip[pending.target.slot]=newKey;
-    else p.inventory[newKey]=(p.inventory[newKey]||0)+1;
-    p._maxRefineEver=Math.max(p._maxRefineEver||0,newRefine);
-    newName=typeof getItemDisplayName==='function' ? getItemDisplayName(parseItem(newKey)) : newKey;
-    if(typeof log==='function') log(`🔨 ${newName} 성공! (성공률 ${m.rate}%)`,'loot');
-    if(typeof notify==='function') notify(`제련 +${newRefine} 성공`,'gold');
-  }else{
-    if(pending.target.source==='equip') p.equip[pending.target.slot]=null;
-    if(typeof log==='function') log(`💥 ${oldName} 파괴! (성공률 ${m.rate}%)`,'error');
-    if(typeof notify==='function') notify('제련 실패 · 파괴','red');
-  }
-  rrSave();
-  if(typeof updateUI==='function') updateUI();
-  rrShowResult(pending.refiner,success,oldName,newName,m.rate,newRefine);
+  tick();
 }
 
 // ── 자동 제련: 목표 제련도까지 연타 ─────────────────────────────
 // 판정(비용 차감·성공/실패)은 시작 즉시 끝내 상태를 저장하고, 화면은 그 결과를
 // "+1 +2 +3 …" 빠르게 재생한다. 실패하면 파괴(그 개체만), 재료/제니가 떨어지면 중단.
-const RR_AUTO_START_MS=350, RR_AUTO_STEP_MS=110, RR_AUTO_FAIL_MS=650;
+const RR_AUTO_START_MS=350, RR_AUTO_STEP_MS=110, RR_AUTO_RISK_MS=[0,900,1400,2000];
 let rrAutoTimer=null;
 
 function rrDisp(parsed,key){
@@ -96775,6 +96901,7 @@ function rrAutoRun(target,goal){
       break;
     }
   }
+  if(run.reason!=='destroyed') run.next=t;
   return run;
 }
 function rrAutoLog(run){
@@ -96797,7 +96924,10 @@ function rrAutoRender(refiner,run,upto,done){
   let cur=last?(last.ok?last.to:last.from):run.startCur;
   let big='+'+cur, sub=rrEsc(run.startName), color='';
   if(boom){ big='💥 꽝!!'; sub=rrEsc(run.destroyedName)+' 파괴'; color='color:#c0392b;animation:rrShake .35s;'; }
-  else if(!done){ sub='다라라라락…'; }
+  else if(!done){
+    let n=run.steps[upto], b=n&&n.rate<100?rrBeats(refiner,n.rate):null;
+    sub=b?`+${n.to} 도전 · ${n.rate}%<br>${rrEsc(b[upto%b.length])}`:'다라라라락…';
+  }
   else if(run.reason==='goal'){ big='+'+cur+' ✅'; sub='목표 +'+run.goal+' 달성!'; color='color:#2e8b57;'; }
   else{
     big='+'+cur;
@@ -96837,12 +96967,12 @@ function rrAutoPlay(refiner,run){
   let name=rrEsc(rrRefinerDisplay(refiner)), n=run.steps.length, logged=false;
   const keyframes='<style>@keyframes rrShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}</style>';
   const wrap=(i,done)=>`${keyframes}<div id="rr-auto-box">${rrAutoRender(refiner,run,i,done)}</div>`;
-  const logOnce=()=>{ if(!logged){ logged=true; rrAutoLog(run); } };
+  const logOnce=()=>{ if(!logged){ logged=true; rrAutoLog(run); if(typeof updateUI==='function') updateUI(); } };
   function finish(){
     clearTimeout(rrAutoTimer);
     logOnce();
     openModal(`🔨 ${name} · 자동 제련 결과`,wrap(n,true),[
-      {label:'계속 제련한다',cls:'ok',close:false,action:()=>{ if(typeof showRefineModal==='function') showRefineModal(); }},
+      {label:'계속 제련한다',cls:'ok',close:false,action:()=>{ if(typeof showRefineModal==='function') showRefineModal(run.next); }},
       {label:'그만둔다',action:()=>{ if(typeof closeModal==='function') closeModal(); }}
     ]);
     rrAutoScroll();
@@ -96854,7 +96984,8 @@ function rrAutoPlay(refiner,run){
   ]);
   let box=document.getElementById('rr-auto-box'), i=0;
   function next(){
-    let d=run.steps[i].ok ? (i===0?RR_AUTO_START_MS:RR_AUTO_STEP_MS) : RR_AUTO_FAIL_MS;
+    let r=run.steps[i].rate; // 성패가 아니라 성공률로만 뜸을 정한다
+    let d=r<100 ? RR_AUTO_RISK_MS[rrTier(r)] : i===0?RR_AUTO_START_MS:RR_AUTO_STEP_MS;
     rrAutoTimer=setTimeout(tick,d);
   }
   function tick(){
@@ -96887,7 +97018,6 @@ window.serviceRefineAuto=function(idx,goalArg){
   let refiner=rrRefiner();
   let run=rrAutoRun(target,goal);
   rrSave();
-  if(typeof updateUI==='function') updateUI();
   rrAutoPlay(refiner,run);
 };
 
@@ -96898,7 +97028,7 @@ window.serviceRefineTarget=function(idx){
     if(typeof RR_LEGACY_REFINE==='function') return RR_LEGACY_REFINE(idx);
     return;
   }
-  rrSuspense(target,idx);
+  rrStart(target);
 };
 window.refine=function(sl){
   let p=G.player,key=p.equip&&p.equip[sl];
@@ -96906,7 +97036,7 @@ window.refine=function(sl){
   window.__svcRefineTargets=[{source:'equip',slot:sl,key}];
   window.serviceRefineTarget(0);
 };
-window.__refineRevealV1={version:'1.1',currentRefiner:rrRefiner,resolve:rrResolvePending,autoRun:rrAutoRun};
+window.__refineRevealV1={version:'1.1',currentRefiner:rrRefiner,resolve:rrResolvePending,autoRun:rrAutoRun,warning:rate=>rrWarning(rrRefiner(),rate)};
 })();
 </script>
 <script id="airship-v1">

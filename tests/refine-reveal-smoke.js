@@ -35,7 +35,7 @@ global.parseItem=parseKey;
 global.buildEquipKey=(baseName,slots,cards,refine)=>`+${refine} ${baseName}`;
 global.getItemDisplayName=p=>p.refine>0?`+${p.refine} ${p.baseName}`:p.baseName;
 
-global.showRefineModal=()=>{ modal={title:'REFINE_LIST',body:'',actions:[]}; };
+global.showRefineModal=(focus,said)=>{ modal={title:'REFINE_LIST',body:'',actions:[],focus,said}; };
 
 const code=fs.readFileSync('source/refine-reveal.js','utf8');
 vm.runInThisContext(code,{filename:'source/refine-reveal.js'});
@@ -51,34 +51,40 @@ function resetPlayer(key,ore=3,zeny=1000){
   modal=null; logs=[]; notices=[]; updateCount=0; saveCount=0;
 }
 
-// 1) 첫 클릭: 확률 안내와 공통 비명이 보이고 어떤 상태도 변하지 않는다.
+// 1) 100% 단계: 뜸 들이지 않고 바로 끝내고, 한마디와 함께 그 장비 화면으로 돌아간다.
+const RATES=DB.refine['무기1'].rates.slice();
 resetPlayer('나이프');
 assert.strictEqual(window.__refineRevealV1.currentRefiner(),'대장장이 홀그렌');
 const oldRandom=Math.random;
 Math.random=()=>0;
 window.serviceRefineTarget(0);
-assert(modal && modal.body.includes('으허허헉!!!!'));
-assert(modal.body.includes('성공률 100%'));
-assert(!modal.body.includes('제련 +1 성공'));
-assert(!modal.body.includes('제련 실패'));
-assert.strictEqual(G.player.zeny,1000);
-assert.strictEqual(G.player.inventory['프라코니'],3);
-assert.strictEqual(G.player.equip['무기'],'나이프');
-assert.strictEqual(logs.length,0);
-assert.strictEqual(notices.length,0);
-assert.strictEqual(updateCount,0);
-assert.strictEqual(saveCount,0);
-
-// 2) [다음]: 이 순간에 비용 차감 + 성공 판정 + 결과 공개.
-modal.actions[0].action();
+assert.strictEqual(modal.title,'REFINE_LIST');
+assert.strictEqual(modal.focus.key,'+1 나이프');
+assert(modal.said.includes('홀그렌')&&modal.said.includes('+1 나이프'));
 assert.strictEqual(G.player.zeny,900);
 assert.strictEqual(G.player.inventory['프라코니'],2);
-assert.strictEqual(G.player.equip['무기'],'+1 나이프');
-assert(logs.some(x=>x.msg.includes('성공')));
-assert(notices.some(x=>x.msg.includes('성공')));
-assert(modal.title.includes('홀그렌'));
-assert(modal.body.includes('제련 +1 성공'));
+assert(logs.some(x=>x.msg.includes('성공'))&&notices.some(x=>x.msg.includes('성공')));
 assert(updateCount>0 && saveCount>0);
+
+// 2) 부서질 수 있는 단계: 경고 화면에서는 아무것도 변하지 않고, 대장장이마다 말이 다르다.
+DB.refine['무기1'].rates=[60,40,20,0,0,0,0,0,0,0];
+const warns=new Set();
+for(const map of ['프론테라','페이욘','모로크','게펜']) for(const key of ['나이프','+1 나이프']){
+  G.currentMap=map; resetPlayer(key); window.serviceRefineTarget(0);
+  warns.add(modal.body.match(/rf-said">([^<]+)/)[1]);
+  assert(modal.body.includes(key==='나이프'?'60%':'40%'));
+  assert(!/성공!|실패|파괴/.test(modal.body));
+  assert.deepStrictEqual([G.player.zeny,G.player.inventory['프라코니'],G.player.equip['무기'],logs.length,notices.length,updateCount,saveCount],[1000,3,key,0,0,0,0]);
+  const back=modal.actions.find(a=>a.label==='돌아가기'); clickBtn(back);
+  window.__refineRevealV1.resolve(); // 돌아간 뒤에는 판정이 남아 있지 않다
+  assert.strictEqual(G.player.zeny,1000);
+}
+assert.strictEqual(warns.size,8);
+G.currentMap='프론테라';
+resetPlayer('나이프'); window.serviceRefineTarget(0); modal.actions[0].action();
+assert.strictEqual(G.player.equip['무기'],'+1 나이프');
+assert(modal.title.includes('홀그렌')&&modal.body.includes('제련 +1 성공'));
+DB.refine['무기1'].rates=RATES;
 
 // 2-b) 결과창의 [계속 제련한다]: 제련 목록 창이 열린 채로 남아야 한다(버튼 기본 자동닫기에 닫히면 안 됨).
 const cont=modal.actions.find(a=>a.label==='계속 제련한다');
@@ -93,11 +99,10 @@ closeCount=0;
 clickBtn(stop);
 assert(closeCount>=1,'그만둔다는 창을 닫아야 한다');
 
-// 3) 실패도 [다음] 전에는 노출되지 않으며, 이후 장비가 파괴된다.
+// 3) 실패도 [맡긴다] 전에는 노출되지 않으며, 이후 장비가 파괴된다.
 resetPlayer('+1 나이프');
 Math.random=()=>0.5; // +1 단계 성공률 0%
 window.serviceRefineTarget(0);
-assert(modal.body.includes('으허허헉!!!!'));
 assert.strictEqual(G.player.equip['무기'],'+1 나이프');
 assert.strictEqual(G.player.zeny,1000);
 modal.actions[0].action();

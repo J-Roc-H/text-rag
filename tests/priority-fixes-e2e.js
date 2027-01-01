@@ -49,9 +49,9 @@ const {chromium}=require('playwright');
     await page.click('[data-bag-tab=equip]');
     assert.equal(await page.locator('#bag-list').evaluate(e=>e.scrollTop),before);
     console.log('PASS equipment widths; bag detail/equip/unequip retains modal, search, tab, scroll');
-    await page.evaluate(()=>{G.player.equip['무기']='나이프';showRefineModal();});
-    await page.getByText('단계별 확률·실패 안내',{exact:true}).first().click();
-    assert(await page.locator('#modal-body').innerText().then(s=>s.includes('연속 성공률')&&s.includes('반환되지 않습니다')));
+    await page.evaluate(()=>{G.player.equip['무기']='+7 나이프';showRefineModal({source:'equip',slot:'무기'});});
+    await page.getByText('단계별 확률 보기',{exact:true}).first().click();
+    assert(await page.locator('#modal-body').innerText().then(s=>s.includes('이어서 성공')&&s.includes('돌아오지 않습니다')));
     console.log('PASS refine step probabilities and destruction/cost guide');
     const result=await page.evaluate(()=>{
       const p=G.player;

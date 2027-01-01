@@ -52,88 +52,130 @@ function svcRefineMeta(itemKey){
   let rate = rates[cur] == null ? 20 : rates[cur];
   return {key:itemKey, parsed, def:parsed.base, cur, refKey, ore, cost, rate};
 }
+function svcRefineRates(m){
+  return DB.refine?.[m.refKey]?.rates || [100,100,100,100,60,60,50,40,20,10];
+}
+// 지금 제련도에서 goal까지 한 번도 실패하지 않을 확률(%)
+function svcRefineChance(m, goal){
+  let rates = svcRefineRates(m), c = 100;
+  for(let step = m.cur; step < goal; step++) c *= (rates[step] == null ? 20 : rates[step]) / 100;
+  return Number(c.toFixed(c < 1 ? 2 : 1));
+}
 function svcRefineGuide(m){
-  if(m.cur>=10) return '<div>최대 제련도입니다.</div>';
-  let rd=(DB.refine&&DB.refine[m.refKey])||{};
-  let rates=rd.rates||[100,100,100,100,60,60,50,40,20,10];
-  let rows='', cumulative=1;
+  if(m.cur>=10) return '';
+  let rates=svcRefineRates(m), rows='';
   for(let step=m.cur;step<10;step++){
-    let rate=rates[step]==null?20:rates[step];
-    cumulative*=rate/100;
-    rows+=`<tr><td>+${step} → +${step+1}</td><td>${rate}%</td><td>${Number((cumulative*100).toFixed(2))}%</td></tr>`;
+    rows+=`<tr><td>+${step} → +${step+1}</td><td>${rates[step]==null?20:rates[step]}%</td><td>${svcRefineChance(m,step+1)}%</td></tr>`;
   }
-  return `<details style="font-size:11px;margin-top:6px;line-height:1.7;"><summary>단계별 확률·실패 안내</summary>
-    <div>한 번 시도할 때 ${svcHtml(m.ore)} 1개 + ${m.cost.toLocaleString()}z를 사용합니다.<br>
-    성공하면 제련도 +1, 실패하면 해당 장비 1개와 장착된 카드가 함께 사라집니다. 사용한 재료와 제니는 반환되지 않습니다.<br>
-    단계 성공률은 각 시도 기준이며, 연속 성공률은 현재 +${m.cur}부터 한 번도 실패하지 않고 도달할 확률입니다.</div>
-    <table style="width:100%;text-align:left;"><thead><tr><th>단계</th><th>성공률</th><th>연속 성공률</th></tr></thead><tbody>${rows}</tbody></table>
-    <div>자동 제련도 같은 확률로 한 단계씩 시도하며, 실패·재료 부족·제니 부족 시 멈춥니다.</div></details>`;
+  return `<details class="rf-guide"><summary>단계별 확률 보기</summary>
+    <table><thead><tr><th>단계</th><th>성공률</th><th>여기까지 이어서 성공</th></tr></thead><tbody>${rows}</tbody></table></details>`;
 }
-function svcRefineRow(target, label, qty){
-  let p = G.player, m = svcRefineMeta(target.key);
-  if(!m) return '';
-  let oreHave = p.inventory[m.ore] || 0;
-  let maxed = m.cur >= 10;
-  let affordable = !maxed && oreHave > 0 && p.zeny >= m.cost;
-  let idx = window.__svcRefineTargets.push(target) - 1;
-  let q = qty > 1 ? ` <span style="color:var(--text-dim);">x${qty}</span>` : '';
-  let state = maxed
-    ? '<b style="color:var(--gold-light);">MAX +10</b>'
-    : `+${m.cur} → <b>+${m.cur+1}</b> · 성공 ${m.rate}% · ${svcHtml(m.ore)} 1 (${oreHave}) · ${m.cost.toLocaleString()}z`;
-  // 자동 제련: 목표 제련도까지 연타. 안전 한계(safeLimit) 초과 목표는 ⚠ 표시.
-  let auto = '';
-  if(m.cur + 2 <= 10){
-    let rd = (DB.refine && DB.refine[m.refKey]) || {};
-    let safe = Number.isFinite(rd.safeLimit) ? rd.safeLimit : 0;
-    let defGoal = Math.min(10, Math.max(m.cur + 2, safe));
-    let opts = '';
-    for(let g = m.cur + 2; g <= 10; g++){
-      opts += `<option value="${g}"${g === defGoal ? ' selected' : ''}>+${g}${g > safe ? ' ⚠' : ''}</option>`;
-    }
-    auto = `<div style="margin-top:4px;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--text-dim);">
-      목표 <select id="svc-rf-goal-${idx}" style="font-size:11px;padding:1px 2px;" title="⚠ = 안전 한계(+${safe}) 초과 — 실패 시 장비 파괴">${opts}</select>
-      <button class="m-btn" style="padding:2px 8px;font-size:11px;" onclick="serviceRefineAuto(${idx})" ${affordable?'':'disabled'}>⚡ 자동</button>
-    </div>`;
-  }
-  return `<div style="padding:7px 4px;border-bottom:1px dashed var(--border);display:flex;gap:8px;align-items:center;">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${label}${q}</div>
-      <div style="font-size:11px;color:var(--text-dim);">${state}</div>
-      ${auto}
-      ${svcRefineGuide(m)}
-    </div>
-    <button class="m-btn ${affordable?'ok':''}" style="padding:4px 9px;flex-shrink:0;" onclick="serviceRefineTarget(${idx})" ${affordable?'':'disabled'}>제련</button>
-  </div>`;
-}
-window.showRefineModal = function(){
+// 지금 제련할 수 없는 이유. 할 수 있으면 ''
+function svcRefineBlock(m){
   let p = G.player;
+  if(m.cur >= 10) return '최대 제련도';
+  if(!(p.inventory[m.ore] > 0)) return `${m.ore} 없음`;
+  if(p.zeny < m.cost) return '제니 부족';
+  return '';
+}
+function svcRefineName(m){ return svcHtml(getItemDisplayName(m.parsed)); }
+function svcRefineRow(target, note){
+  let m = svcRefineMeta(target.key);
+  if(!m) return '';
+  let idx = window.__svcRefineTargets.push(target) - 1, block = svcRefineBlock(m);
+  let state = m.cur >= 10 ? block : `+${m.cur} → +${m.cur+1} · ${m.rate}%${block ? ` · ${svcHtml(block)}` : ''}`;
+  return `<button type="button" class="rf-row${block ? ' off' : ''}" onclick="svcRefineOpen(${idx})">
+    <span class="rf-name">${svcRefineName(m)}${note ? ` <small>${svcHtml(note)}</small>` : ''}</span>
+    <span class="rf-state${m.rate < 100 && !block ? ' risk' : ''}">${state}</span></button>`;
+}
+function svcRefineList(){
+  let p = G.player, equipRows = '', ready = '', blocked = '', blockedCount = 0, ores = new Set();
   window.__svcRefineTargets = [];
-  let equipRows = '', invRows = '';
-
-  ['무기','방패','갑옷','투구_상단','투구_중단','투구_하단','걸칠것','신발'].forEach(sl=>{
-    let key = p.equip && p.equip[sl];
-    if(!key) return;
-    let pr = parseItem(key);
-    let label = `착용 · ${svcHtml(pr ? getItemDisplayName(pr) : key)}`;
-    equipRows += svcRefineRow({source:'equip', slot:sl, key}, label, 1);
+  const slots = ['무기','방패','갑옷','투구_상단','투구_중단','투구_하단','걸칠것','신발'];
+  slots.forEach(sl=>{
+    let key = p.equip && p.equip[sl], m = key && svcRefineMeta(key);
+    if(!m) return;
+    ores.add(m.ore);
+    equipRows += svcRefineRow({source:'equip', slot:sl, key}, sl.replace('_',' '));
   });
-
-  Object.keys(p.inventory || {}).forEach(key=>{
-    let qty = p.inventory[key] || 0;
-    if(qty <= 0 || !svcRefineMeta(key)) return;
-    let pr = parseItem(key);
-    let label = `가방 · ${svcHtml(pr ? getItemDisplayName(pr) : key)}`;
-    invRows += svcRefineRow({source:'inventory', key}, label, qty);
-  });
-
-  let body = `<div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">
-    장착 장비뿐 아니라 가방 장비도 1개씩 제련합니다. 실패 시 해당 1개가 파괴됩니다.<br>⚡ 자동은 목표 제련도까지 연속으로 제련하며, 실패하거나 재료·제니가 떨어지면 멈춥니다.
-  </div>
-  <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:6px 0;">착용 장비</div>
-  ${equipRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 착용 장비 없음</div>'}
-  <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:10px 0 6px;">가방 장비</div>
-  ${invRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 가방 장비 없음</div>'}`;
+  Object.keys(p.inventory || {}).filter(k=>p.inventory[k] > 0).map(key=>({key, m:svcRefineMeta(key)})).filter(x=>x.m)
+    .sort((a,b)=>slots.indexOf(a.m.def.type)-slots.indexOf(b.m.def.type) || b.m.cur-a.m.cur)
+    .forEach(({key,m})=>{
+      ores.add(m.ore);
+      let qty = p.inventory[key], row = svcRefineRow({source:'inventory', key}, qty > 1 ? `×${qty}` : '');
+      if(svcRefineBlock(m)){ blocked += row; blockedCount++; } else ready += row;
+    });
+  const empty = t => `<div class="rf-empty">${t}</div>`;
+  let have = [`${p.zeny.toLocaleString()}z`, ...[...ores].map(o=>`${svcHtml(o)} ${p.inventory[o]||0}개`)].join(' · ');
+  let body = `<div class="rf-have">보유 ${have}</div>
+  <div class="eq-section">착용 장비</div>${equipRows || empty('제련할 수 있는 착용 장비가 없습니다.')}
+  <div class="eq-section">가방 장비</div>${ready || (blocked ? '' : empty('제련할 수 있는 가방 장비가 없습니다.'))}
+  ${blocked ? `<details class="rf-blocked"${ready ? '' : ' open'}><summary>지금 제련할 수 없는 장비 ${blockedCount}종</summary>${blocked}</details>` : ''}`;
   openModal('🔨 제련', body, [{label:'닫기',action:()=>{}}]);
+}
+// 장비 하나를 제련하는 화면. 결과를 본 뒤에도 같은 장비로 돌아온다.
+function svcRefineDetail(target, said){
+  let p = G.player, m = svcRefineMeta(target.key);
+  window.__svcRefineTargets = [target];
+  let block = svcRefineBlock(m), qty = target.source === 'inventory' ? p.inventory[target.key] : 1;
+  let gain = m.def.type === '무기' ? `ATK +${[0,2,3,5,7][m.def.weaponLv||1]||2}` : 'DEF +1';
+  let body = `${said ? `<div class="rf-said" role="status">${said}</div>` : ''}<div class="rf-head"><b>${svcRefineName(m)}</b><small>${target.source === 'equip' ? '착용 중' : qty > 1 ? `가방 ${qty}개 중 1개만 제련` : '가방'}</small></div>`;
+  if(m.cur >= 10) body += '<div class="rf-empty">최대 제련도입니다.</div>';
+  else{
+    let risk = m.rate < 100;
+    body += `<dl class="rf-facts">
+      <div><dt>다음 단계</dt><dd>+${m.cur} → +${m.cur+1} (${gain})</dd></div>
+      <div><dt>성공률</dt><dd class="${risk ? 'rf-risk' : ''}">${m.rate}%</dd></div>
+      <div><dt>재료</dt><dd>${svcHtml(m.ore)} 1개 (보유 ${p.inventory[m.ore]||0}개)</dd></div>
+      <div><dt>비용</dt><dd>${m.cost.toLocaleString()}z (보유 ${p.zeny.toLocaleString()}z)</dd></div></dl>
+      ${risk ? `<div class="rf-warn">실패하면 이 장비${m.parsed.cards.length ? '와 박힌 카드' : ''}가 사라지고, 쓴 재료와 제니도 돌아오지 않습니다.</div>` : ''}
+      <button type="button" class="m-btn ok rf-go" onclick="serviceRefineTarget(0)" ${block ? 'disabled' : ''}>${block ? svcHtml(block) : `+${m.cur+1} 제련`}</button>`;
+    if(m.cur + 2 <= 10){
+      let safe = DB.refine?.[m.refKey]?.safeLimit || 0, goal = Math.max(m.cur + 2, safe), opts = '';
+      for(let g = m.cur + 2; g <= 10; g++) opts += `<option value="${g}"${g === goal ? ' selected' : ''}>+${g}${g > safe ? ' ⚠' : ''}</option>`;
+      body += `<div class="rf-auto"><label>목표 <select id="svc-rf-goal-0" onchange="svcRefineGoal()">${opts}</select></label>
+        <button type="button" class="m-btn" onclick="svcRefineAutoAsk()" ${block ? 'disabled' : ''}>⚡ 이어서 제련</button></div>
+        <div id="rf-goal-info"></div>`;
+    }
+    body += svcRefineGuide(m);
+  }
+  openModal('🔨 제련', body, [{label:'목록',close:false,action:()=>showRefineModal()},{label:'닫기',action:()=>{}}]);
+  svcRefineGoal();
+}
+function svcRefinePlan(){
+  let m = svcRefineMeta(window.__svcRefineTargets[0].key), goal = Number(document.getElementById('svc-rf-goal-0')?.value);
+  return goal ? {m, goal, n:goal - m.cur, chance:svcRefineChance(m, goal)} : null;
+}
+window.svcRefineGoal = function(){
+  let plan = svcRefinePlan(), el = document.getElementById('rf-goal-info');
+  if(!plan || !el) return;
+  let {m, goal, n, chance} = plan, p = G.player;
+  let short = (p.inventory[m.ore]||0) < n ? `${m.ore}이 모자라 중간에 멈춥니다.` : p.zeny < n * m.cost ? '제니가 모자라 중간에 멈춥니다.' : '';
+  el.innerHTML = `+${goal}까지 성공 <b class="${chance < 100 ? 'rf-risk' : ''}">${chance}%</b> · ${svcHtml(m.ore)} ${n}개 · ${(n*m.cost).toLocaleString()}z${short ? `<br>${svcHtml(short)}` : ''}`;
+};
+// 부서질 수 있는 목표는 한 번 묻고, 100% 구간은 바로 시작한다
+window.svcRefineAutoAsk = function(){
+  let plan = svcRefinePlan(), target = window.__svcRefineTargets[0];
+  if(!plan) return;
+  let {m, goal, chance} = plan;
+  if(chance >= 100){ serviceRefineAuto(0, goal); return; }
+  openModal('🔨 이어서 제련', `<div class="rf-head"><b>${svcRefineName(m)}</b></div>
+    <div class="rf-said">${svcHtml(window.__refineRevealV1.warning(Math.min(...svcRefineRates(m).slice(m.cur, goal))))}</div>
+    <div>+${goal}까지 모두 성공할 확률은 <b class="rf-risk">${chance}%</b>입니다.</div>
+    <div class="rf-warn">도중에 실패하면 이 장비${m.parsed.cards.length ? '와 박힌 카드' : ''}가 사라지고, 쓴 재료와 제니도 돌아오지 않습니다.</div>`, [
+    {label:`+${goal}까지 제련`,cls:'ok',close:false,action:()=>serviceRefineAuto(0, goal)},
+    {label:'돌아가기',close:false,action:()=>showRefineModal(target)}
+  ]);
+};
+window.svcRefineOpen = function(idx){
+  let t = (window.__svcRefineTargets || [])[idx];
+  if(t) showRefineModal(t);
+};
+// said는 방금 끝난 제련의 한마디. focus가 아직 있는 장비면 그 장비 화면, 아니면 목록
+window.showRefineModal = function(focus, said){
+  let p = G.player, key = focus && (focus.source === 'equip' ? p.equip?.[focus.slot] : p.inventory[focus.key] > 0 && focus.key);
+  if(key && svcRefineMeta(key)) svcRefineDetail({source:focus.source, slot:focus.slot, key}, said);
+  else svcRefineList();
 };
 window.serviceRefineTarget = function(idx){
   let p = G.player;
