@@ -24,7 +24,7 @@ const edge = (o, k, opt, p) => { assert.ok(on(mob(o), k, Object.assign({ random:
 edge({ vit: 50, luk: 0 }, 'poison', { chance: 0.4 }, 0.2);
 edge({ lv: 40, luk: 0 }, 'poison', { chance: 0.4 }, 0.41);
 edge({ vit: 30, int: 30, luk: 0 }, 'blind', { chance: 0.5 }, 0.35);
-assert.strictEqual(on(mob({ isMvp: true }), 'poison'), 0, '보스 면역');
+assert.strictEqual(on(mob({ bossType: '보스형' }), 'poison'), 0, '보스 면역');
 assert.strictEqual(on(mob({ currentHp: 0 }), 'poison'), 0);
 { const m = mob(); on(m, 'poison'); pass(m, 5); assert.strictEqual(on(m, 'poison'), 0, '걸린 동안 갱신 안 됨'); assert.strictEqual(m.statusEffects.poison, 25); }
 console.log('OK - 저항 확률·보스 면역·중복 부여');
@@ -58,7 +58,7 @@ edge({ int: 50, luk: 0 }, 'sleep', { chance: 0.4 }, 0.2);
 edge({ mdef: 50, luk: 0 }, 'freeze', { chance: 0.4 }, 0.2);
 edge({ mdef: 50, luk: 0 }, 'stoneCurse', { chance: 0.4 }, 0.2);
 ['stun', 'sleep', 'freeze', 'stoneCurse'].forEach(k => {
-  assert.strictEqual(on(mob({ isMvp: true }), k), 0, '보스 면역 ' + k);
+  assert.strictEqual(on(mob({ bossType: '보스형' }), k), 0, '보스 면역 ' + k);
   const m = mob(); on(m, k); assert.strictEqual(F.mobHeldBy(m), k);
   assert.strictEqual(on(m, k), 0, '중복 ' + k);
   m.currentHp -= 1;
@@ -111,7 +111,7 @@ Object.values(items).forEach(v => { if (v.hitEffect && F.MOB_STATUS_DEF[v.hitEff
   const cast = (name, m, lv, r) => { rnd = r === undefined ? 0 : r; G.battles = [].concat(m); return skills[name].effect(p, s, G.battles[0], lv); };
 
   // 얼음벽: 4+4×Lv초, 거리가 있는 일반 몬스터만
-  const far = mob({ distance: 5 }), near = mob({ distance: 1 }), boss = mob({ distance: 5, isMvp: true });
+  const far = mob({ distance: 5 }), near = mob({ distance: 1 }), boss = mob({ distance: 5, bossType: '보스형' });
   assert.ok(cast('아이스 월', [far, near, boss], 10).msg.includes('1마리')); assert.strictEqual(far.statusEffects.iceWall, 44);
   assert.ok(!near.statusEffects.iceWall && !boss.statusEffects.iceWall); assert.ok(!far.inflict, '몬스터가 플레이어를 얼리지 않는다');
   assert.strictEqual(api.mobCanApproach(far), false); assert.strictEqual(api.mobCanApproach(boss), true);
@@ -132,7 +132,7 @@ Object.values(items).forEach(v => { if (v.hitEffect && F.MOB_STATUS_DEF[v.hitEff
   const gust = (o, r) => { const m = mob(Object.assign({ luk: 0 }, o)); cast('스톰 가스트', m, 10, r); return m; };
   assert.strictEqual(gust({}, 0.99).statusEffects.freeze, 12);
   assert.ok(gust({ mdef: 30 }, 0.99).statusEffects.freeze > 0, '150%라 MDEF 30까지는 확정'); assert.ok(!gust({ mdef: 50 }, 0.76).statusEffects.freeze);
-  assert.ok(!gust({ isMvp: true }, 0).statusEffects.freeze);
+  assert.ok(!gust({ bossType: '보스형' }, 0).statusEffects.freeze);
   { const m = gust({}, 0), hp = m.currentHp; cast('스톰 가스트', m, 10); cast('프로스트 노바', m, 10); assert.strictEqual(m.currentHp, hp, '언 적은 때리지 않음'); assert.ok(m.statusEffects.freeze); }
   const met = r => { const m = mob({ luk: 0 }); cast('메테오 스톰', m, 10, r); return m.statusEffects.stun || 0; };
   assert.strictEqual(met(0.29), 5); assert.strictEqual(met(0.31), 0);

@@ -207,7 +207,7 @@ function allRows(groups) {
   const groups = uiApi.getItemEffectDisplayRows(s);
   const rows = allRows(groups);
   assert.ok(!rows.some(r => /STR/.test(r.label)), '단순 STR+3은 적용 효과 목록에 나타나지 않아야 함(기본 능력치에 이미 반영)');
-  assert.ok(findRow(groups, '공격', '보스(MVP) 피해 +15%'), 'bossAtk 같은 조건부 효과는 그대로 표시');
+  assert.ok(findRow(groups, '공격', '보스형 피해 +15%'), 'bossAtk 같은 조건부 효과는 그대로 표시');
   console.log('OK - §35 단순 stat 효과 중복 표시 없음, 조건부 효과는 정상 표시');
 }
 

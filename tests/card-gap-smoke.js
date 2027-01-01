@@ -37,7 +37,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 }
 // 3. 마법 방어 무시: 시전하는 동안만, 끝나면 되돌린다
 {
-  const t = mob({ softDef: 100 }), boss = mob({ softDef: 100, isMvp: true }), sk = { effect: (p, s, x) => x.softDef };
+  const t = mob({ softDef: 100 }), boss = mob({ softDef: 100, bossType: '보스형' }), sk = { effect: (p, s, x) => x.softDef };
   const kat = wear('하이위자드 카드').s, ves = wear('베스퍼 카드').s;
   assert.strictEqual(F.castWithMdefIgnore(sk, {}, kat, t, 1), 0); assert.strictEqual(F.castWithMdefIgnore(sk, {}, kat, boss, 1), 100);
   assert.strictEqual(F.castWithMdefIgnore(sk, {}, ves, boss, 1), 70); assert.strictEqual(F.castWithMdefIgnore({ ...sk, damageType: 'physical' }, {}, kat, t, 1), 100);

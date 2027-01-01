@@ -2,7 +2,7 @@
 // 스틸·스내쳐: 원작 pc_steal_item / RG_SNATCHER (2026-12-31)
 const assert = require('assert'), vm = require('vm'), { extractFunction, html, items } = require('./_item-effect-harness');
 const rolls = []; let calls = 0;
-const c = { DB: { items }, G: {}, recordCombatEvent() {}, mobHeldBy: m => (m.statusEffects || {}).stun > 0 ? 'stun' : '', next: () => { calls++; return rolls.length ? rolls.shift() : 0.999999; } };
+const c = { DB: { items }, G: {}, isBossType: m => !!m.bossType, recordCombatEvent() {}, mobHeldBy: m => (m.statusEffects || {}).stun > 0 ? 'stun' : '', next: () => { calls++; return rolls.length ? rolls.shift() : 0.999999; } };
 vm.createContext(c); vm.runInContext('Math.random=()=>next();' + extractFunction(html, 'function stealItem(p, s, t, lv){') + ';this.steal=stealItem;', c);
 const mob = o => Object.assign({ name: '시험', dex: 20, drops: { '젤로피': 50, '나이프': 1, '포링 카드': 0.04 }, statusEffects: {} }, o), p = () => ({ inventory: {} });
 const run = (t, dex, lv, ...r) => { rolls.length = 0; rolls.push(...r); calls = 0; const q = p(), got = c.steal(q, { dex }, t, lv); return { got, inv: q.inventory, calls, t }; };
@@ -16,7 +16,7 @@ assert.strictEqual(run(mob(), 1, 1, 0).got, '젤로피', '20 낮으면 (−19/2�
 // 3. 한 번에 하나, 한 마리에 한 번. 실패한 몬스터는 다시 시도할 수 있다
 { const t = mob(), a = run(t, 60, 10, 0, 0); assert.deepStrictEqual(a.inv, { 젤로피: 1 }); assert.strictEqual(run(t, 60, 10, 0).got, ''); const f = mob(); run(f, 60, 10); assert.strictEqual(run(f, 60, 10, 0).got, '젤로피'); }
 // 4. 보스·부하·행동 불능은 못 훔친다. 부하는 소환할 때 표시한다
-for (const o of [{ isMvp: true }, { isSlave: true }, { statusEffects: { stun: 3 } }, { statusEffects: { stoneWait: 2 } }]) assert.strictEqual(run(mob(o), 99, 10, 0).got, '');
+for (const o of [{ bossType: '보스형' }, { isSlave: true }, { statusEffects: { stun: 3 } }, { statusEffects: { stoneWait: 2 } }]) assert.strictEqual(run(mob(o), 99, 10, 0).got, '');
 assert.strictEqual(html.split('isSlave:true').length - 1, 2);
 // 5. 소켓 장비는 드롭과 같은 이름으로 들어온다
 { const k = Object.keys(items).find(x => items[x].type === '무기' && items[x].slots === 3); assert.deepStrictEqual(run(mob({ drops: { [k]: 100 } }), 99, 10, 0).inv, { [`${k} [3]`]: 1 }); }

@@ -59,7 +59,7 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
   beat(m, 1); close(F.mobDelayMul(m), 1.25); beat(m, 2); close(F.mobDelayMul(m), 1.35); beat(m, 3); assert.strictEqual(F.mobSoftDef(m, 100), 50);
   beat(m, 4); assert.strictEqual(F.mobSoftDef(m, 100), 25); close(F.mobAtk(m), 150);
   assert.ok(!m.statusEffects.bleeding); m.softDef = 0; assert.strictEqual(beat(m, 5), Math.floor(base * 1.6)); assert.ok(m.statusEffects.bleeding);
-  const boss = mob({ isMvp: true, race: '인간형' }); beat(boss, 4); assert.ok(boss.statusEffects.jointBeat === 30);
+  const boss = mob({ bossType: '보스형', race: '인간형' }); beat(boss, 4); assert.ok(boss.statusEffects.jointBeat === 30);
   const strong = mob({ str: 75, race: '인간형' }); F.CARD_SPELLS['조인트 비트'](p, s, strong, 3, DB, () => 0); assert.ok(!strong.statusEffects.jointBeat, 'STR이 높으면 걸리지 않는다');
 }
 // 5. 풀 스트립: 공격 -25%, 방어 -15%, VIT 방어 -40%, 보스 면역 / 토마호크
@@ -67,7 +67,7 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
   const skill = n => new Function('itemHitMsg', 'itemWeaponHit', 'applyMobStatus', 'DB', 'log', 'return {' + html.slice(html.indexOf(`,"${n}":{`) + 1).split('\n}}\n')[0] + '\n}}}')((e, n2, l, d) => ({ sum: d }), (p, s, t, d, pct) => pct, F.applyMobStatus, DB, log)[n];
   const st = skill('풀 스트립'), cast = (m, dex) => { const r = Math.random; Math.random = () => 0.0699; try { return st.effect({ baseLv: 50 }, { dex }, m, 1); } finally { Math.random = r; } };
   const m = mob({ dex: 50 }); cast(m, 50); assert.strictEqual(m.statusEffects.fullStrip, 90); close(F.mobAtk(m), 150); assert.strictEqual(F.mobHardDef(m, 40), 34); assert.strictEqual(F.mobSoftDef(m, 100), 60);
-  const q = mob(); cast(q, 60); assert.strictEqual(q.statusEffects.fullStrip, 120, 'DEX 차이 1당 0.5초'); const boss = mob({ isMvp: true }); cast(boss, 99); assert.ok(!boss.statusEffects.fullStrip);
+  const q = mob(); cast(q, 60); assert.strictEqual(q.statusEffects.fullStrip, 120, 'DEX 차이 1당 0.5초'); const boss = mob({ bossType: '보스형' }); cast(boss, 99); assert.ok(!boss.statusEffects.fullStrip);
   assert.strictEqual(skill('토마호크 던지기').effect({}, {}, m, 1).sum, 100); assert.strictEqual(wear('토마호크').s.itemEffects.skill.grantSkill['토마호크 던지기'], 1);
 }
 // 6. 매직 미러·스톤 스킨·안티 매직·다크 스트라이크

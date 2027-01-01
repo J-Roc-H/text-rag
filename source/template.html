@@ -1776,6 +1776,7 @@ const DB_SKILLS = {
   return {msg:`🔥 <b>[매그넘 브레이크 Lv.${slv}]</b> 화염 강타! 적 전체 피해!`, type:'crit'};
 }},
 "프로보크":{ rank:1, job:"JOB_SWD", type:"액티브", maxLv:10, spCost:(l)=>3+l, cooldown:5000, emoji:"😤", desc:"적의 DEF를 낮추고 ATK를 높임.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('😤','프로보크',slv);
   t.def = Math.max(0, t.def - slv*3);
   t.softDef = Math.max(0, t.softDef - slv*5);
   return {msg:`😤 <b>[프로보크 Lv.${slv}]</b> 도발! 적 DEF -${slv*3}, SoftDEF -${slv*5}!`, type:'system'};
@@ -1929,7 +1930,7 @@ const DB_SKILLS = {
 }},
 "타로카드 운명의 수레바퀴":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:5, spCost:(l)=>40, cooldown:6000, emoji:"🃏", desc:"랜덤 타로 카드로 즉사·스턴 등 14가지 효과.", effect(p,s,t,slv){
   const effects=[
-    ()=>{ if(t.isMvp){let d=Math.floor(t.currentHp*0.5);t.currentHp-=d;return `즉사 무효 (MVP: HP 50% 감소 -${d})`;}t.currentHp=0;return "즉사!"; },
+    ()=>{ if(isBossType(t)){let d=Math.floor(t.currentHp*0.5);t.currentHp-=d;return `즉사 무효 (보스형: HP 50% 감소 -${d})`;}t.currentHp=0;return "즉사!"; },
     ()=>{ applyMobStatus(t,'stun',{srcLv:p.baseLv,log}); return "스턴!"; },
     ()=>{ applyMobStatus(t,'curse',{srcLv:p.baseLv,log}); return "저주!"; },
     ()=>{ applyMobStatus(t,'blind',{srcLv:p.baseLv,log}); return "암흑!"; },
@@ -2100,6 +2101,7 @@ const DB_SKILLS = {
 "스내쳐":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, req:{"스틸":1}, emoji:"🤏", desc:"활이 아닌 무기로 기본 공격 시 (5.5 + 레벨당 1.5 + 스틸 레벨당 1)% 확률로 스틸 자동 발동.", effect:null },
 "스틸 코인":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"스내쳐":4}, emoji:"💰", desc:"몬스터에게서 제니를 직접 훔침. (몹 1마리 1회 제한)", effect(p,s,t,slv){
   // [FIX 2-1] 수식 ×10 → ×2 조정, 1몹 1회 제한
+  if(isBossType(t)) return bossResistMsg('💰','스틸 코인',slv);
   if(t._coinStolen){ return {msg:`💰 <b>[스틸 코인]</b> 이미 훔쳤습니다.`, type:'miss'}; }
   t._coinStolen=true;
   let amount=Math.floor(t.lv*slv*2*(0.5+Math.random()));
@@ -2196,7 +2198,7 @@ const DB_SKILLS = {
 "애시드 테러":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:3000, req:{"파머시":5}, itemCost:{"염산병":1}, emoji:"💚", desc:"염산병 1개 투척. 방어 무시 피해 및 방어구 약화 확률.", effect(p,s,t,slv){
   let d=elemDmg(DB,"무속성",t,Math.max(1,Math.floor(p.int*(2+slv*0.5))));
   t.currentHp-=d;
-  if(Math.random()<0.1+slv*0.03){
+  if(!isBossType(t) && Math.random()<0.1+slv*0.03){ // 보스형은 방어구가 부서지지 않는다
     t.def=Math.max(0,t.def-Math.floor(t.def*0.3));
     return {msg:`💚 <b>[애시드 테러 Lv.${slv}]</b> 방어 무시 <span class="hl-dmg">${d}</span>! 방어구 파괴!`, type:'crit'};
   }
@@ -2368,7 +2370,7 @@ const DB_SKILLS = {
     ()=>{ G.battles.forEach(m=>{m.def=Math.max(0,m.def-20);}); return "DEF 감소!"; },
     ()=>{ let r=Math.floor(p.maxHp*0.3); p.hp=Math.min(p.maxHp,p.hp+r); return `HP +${r} 회복!`; },
     ()=>{ let r=Math.floor(p.maxSp*0.5); p.sp=Math.min(p.maxSp,p.sp+r); return `SP +${r} 회복!`; },
-    ()=>{ G.battles.forEach(m=>{if(m.isMvp){m.currentHp-=Math.floor(m.currentHp*0.5);}else{m.currentHp=0;}}); return "즉사! (MVP 면역 → HP 50%)"; },
+    ()=>{ G.battles.forEach(m=>{if(isBossType(m)){m.currentHp-=Math.floor(m.currentHp*0.5);}else{m.currentHp=0;}}); return "즉사! (보스형 면역 → HP 50%)"; },
     ()=>{ return "아무 일도 없었다..."; },
   ];
   let result=pool[Math.floor(Math.random()*pool.length)]();
@@ -2400,6 +2402,7 @@ const DB_SKILLS = {
   return {msg:`💊 <b>[큐어]</b> 침묵·암흑·혼란 해제!`, type:'heal'};
 }}
 ,"민첩성 감소":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"민첩성 증가":1}, emoji:"🐢", desc:"대상 AGI 감소 디버프.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('🐢','민첩성 감소',slv);
   t.flee=Math.max(0,(t.flee||0)-slv*5);
   if(!t.statusEffects)t.statusEffects={};
   t.statusEffects.slowAgi=3;
@@ -2475,7 +2478,7 @@ const DB_SKILLS = {
 ,"턴 언데드":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>20, cooldown:3000, req:{"리저렉션":4}, emoji:"☀️", desc:"언데드 즉사 확률 (INT·LUK·BaseLv 기반).", effect(p,s,t,slv){
   if(mobElem(t)==='불사속성'){
     let chance=(p.baseLv+s.int+p.luk)*0.001*slv;
-    if(!t.isMvp && Math.random()<chance){ t.currentHp=0; return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성스러운 빛! 언데드 즉사!`, type:'crit'}; }
+    if(!isBossType(t) && Math.random()<chance){ t.currentHp=0; return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성스러운 빛! 언데드 즉사!`, type:'crit'}; }
     let d=elemDmg(DB,"성속성",t,Math.floor(s.matk*(0.5+slv*0.1)));
     t.currentHp-=d;
     return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성광 <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
@@ -2760,6 +2763,7 @@ const DB_SKILLS = {
   return {msg:`💝 <b>[당신을 위한 서비스 Lv.${slv}]</b> MaxSP +${slv*50}, SP소모 ${slv*4}% 감소! (${20+slv*5}턴)`, type:'level-up'};
 }}
 ,"매혹의 윙크":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:1, spCost:30, cooldown:8000, emoji:"😉", desc:"대상 몬스터를 10초간 무력화. 인간형·천사형·악마형만 효과. 보스 무효.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('😉','매혹의 윙크',slv);
   if(!t.statusEffects)t.statusEffects={}; t.statusEffects.charm=5;
   return {msg:`😉 <b>[매혹의 윙크]</b> 대상 매혹! 5턴간 공격 불가!`, type:'system'};
 }}
@@ -2838,22 +2842,27 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 ,"터널 드라이브":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:5, spCost:0, req:{"하이딩":1}, emoji:"🌑", desc:"하이딩 상태에서 이동 가능.", effect:null }
 ,"스트립 헬름":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스틸 코인":3}, emoji:"👑", desc:"적 투구 강제 해제.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('👑','스트립 헬름',slv);
   return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> 적 투구를 벗겼습니다! DEF 감소!`, type:'system'};
 }}
 ,"스트립 쉴드":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 헬름":5}, emoji:"🛡️", desc:"적 방패 강제 해제.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('🛡️','스트립 쉴드',slv);
   let shieldDef=(t.def||0)*0.3; t.def=Math.max(0,(t.def||0)-Math.floor(shieldDef));
   return {msg:`🛡️ <b>[스트립 쉴드 Lv.${slv}]</b> 적 방패 해제! DEF ${Math.floor(shieldDef)} 감소!`, type:'system'};
 }}
 ,"스트립 아머":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 쉴드":5}, emoji:"🧥", desc:"적 방어구 강제 해제.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('🧥','스트립 아머',slv);
   t.def=Math.max(0,Math.floor((t.def||0)*0.5));
   t.softDef=Math.max(0,Math.floor((t.softDef||0)*0.5));
   return {msg:`🧥 <b>[스트립 아머 Lv.${slv}]</b> 적 갑옷 해제! DEF 50% 감소!`, type:'system'};
 }}
 ,"스트립 웨폰":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 아머":5}, emoji:"⚔️", desc:"적 무기 강제 해제. ATK 대폭 감소.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('⚔️','스트립 웨폰',slv);
   t.atk=Math.max(1,Math.floor((t.atk||t.hp*0.1)*0.3));
   return {msg:`⚔️ <b>[스트립 웨폰 Lv.${slv}]</b> 적 무기 해제! 공격력 70% 감소!`, type:'system'};
 }}
 ,"클로즈 컨파인":{ rank:2, job:"JOB_ROG", type:"hidden", maxLv:1, spCost:25, cooldown:8000, emoji:"⛓️", desc:"자신과 적을 10초간 이동 불가로 묶음.", effect(p,s,t,slv){
+  if(isBossType(t)) return bossResistMsg('⛓️','클로즈 컨파인',slv);
   if(!p.statusEffects)p.statusEffects={}; p.statusEffects.confined={turns:5};
   if(!t.statusEffects)t.statusEffects={}; t.statusEffects.rooted=5;
   return {msg:`⛓️ <b>[클로즈 컨파인]</b> 자신과 적을 5턴간 이동 불가로 묶음!`, type:'system'};
@@ -5032,7 +5041,7 @@ function ensureSettings(p){
 // opts.summary 있으면 획득 내역을 집계
 // 스틸·스내쳐 공통(원작 pc.cpp pc_steal_item). 드롭 목록을 앞에서부터 굴려 하나만 훔치고, 훔친 몬스터에게는 다시 통하지 않는다
 function stealItem(p, s, t, lv){
-  if(!t || !t.drops || t._stolen || t.isMvp || t.isSlave || mobHeldBy(t) || (t.statusEffects && t.statusEffects.stoneWait>0)) return '';
+  if(!t || !t.drops || t._stolen || isBossType(t) || t.isSlave || mobHeldBy(t) || (t.statusEffects && t.statusEffects.stoneWait>0)) return '';
   let rate=Math.trunc(((s.dex||0)-(t.dex||0))/2)+lv*6+4;
   if(rate<1) return '';
   for(const [k,dropRate] of Object.entries(t.drops)){
@@ -5956,10 +5965,10 @@ var EFFECT_LEDGER_FORMATTERS = {
   raceAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   elemAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   sizeAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
-  bossAtk:       { group:'공격', fmt:function(v){ return ['보스(MVP) 피해 '+_fxPct(v)]; } },
+  bossAtk:       { group:'공격', fmt:function(v){ return ['보스형 피해 '+_fxPct(v)]; } },
   matkPct:       { group:'공격', fmt:function(v){ return ['마법 공격력 '+_fxPct(v)]; } },
   aspdRatePct:   { group:'공격', fmt:function(v){ return ['공격 속도 '+_fxPct(v)]; } },
-  defIgnore:     { group:'공격', fmt:function(v){ return [v==='normal'?'일반 몬스터 DEF 무시':'DEF 무시']; } },
+  defIgnore:     { group:'공격', fmt:function(v){ return [v==='normal'?'보스형이 아닌 몬스터 DEF 무시':'DEF 무시']; } },
   defIgnoreRace: { group:'공격', fmt:function(v){ return v.map(function(k){ return k+' DEF 무시'; }); } },
   healPower:     { group:'자원', fmt:function(v){ return ['힐 회복량 '+_fxPct(v)]; } },
   spDrainSelf:   { group:'자원', fmt:function(v){ return ['10초마다 SP -'+v]; } },
@@ -5975,7 +5984,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   healRecvPct:   { group:'자원', fmt:function(v){ return ['받는 힐 회복량 '+_fxPct(v)]; } },
   expPct:        { group:'기능', fmt:function(v){ return ['처치 경험치 '+_fxPct(v)]; } },
   physDmgReduce: { group:'방어', fmt:function(v){ return ['받는 물리 피해 '+_fxLess(v)]; } },
-  coma:          { group:'발동', fmt:function(v){ return ['물리 공격 시 일반 몬스터 HP를 1로 '+_fxProb(v)]; } },
+  coma:          { group:'발동', fmt:function(v){ return ['물리 공격 시 보스형이 아닌 몬스터 HP를 1로 '+_fxProb(v)]; } },
   weaponElement: { group:'공격', fmt:function(v){ return ['무기 속성: '+v]; } },
   itemHeal:      { group:'자원', fmt:function(v){ return Object.keys(v).map(function(k){ return (k==='*'?'회복 아이템':k)+' HP 회복량 '+_fxPct(v[k]); }); } },
   skillHealRecv: { group:'자원', fmt:function(v){ return Object.keys(v).map(function(k){ return '받는 '+k+' 회복량 '+_fxPct(v[k]); }); } },
@@ -5983,7 +5992,7 @@ var EFFECT_LEDGER_FORMATTERS = {
   mobAtk:        { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   defIgnoreRacePct:{ group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' DEF '+v[k]+'% 무시'; }); } },
   skillGain:     { group:'발동', fmt:function(v){ return [v.on+' 사용 시 SP +'+v.sp+' '+_fxProb(v.rate)]; } },
-  comaRace:      { group:'발동', fmt:function(v){ return [v.race+' 물리 공격 시 HP를 1로 '+_fxProb(v.rate)+' (보스 제외)']; } },
+  comaRace:      { group:'발동', fmt:function(v){ return [v.race+' 물리 공격 시 HP를 1로 '+_fxProb(v.rate)+' (보스형 제외)']; } },
   hitSp:         { group:'발동', fmt:function(v){ return [v.race+' 물리 공격 시 SP +'+v.sp]; } },
   selfStatus:    { group:'발동', fmt:function(v){ var d=DB.statusEffects&&DB.statusEffects[v.se]; return ['공격 시 자신에게 '+(d?d.name:v.se)+' '+_fxProb(v.chance)]; } },
   autoBuff:      { group:'발동', fmt:function(v){ return [(v.on?v.on+' 사용':(v.by?'마법 ':'물리 ')+(v.hurt?'피격':'공격'))+' 시 '+_fxProb(v.rate)+' 확률로 '+v.turns+'초 강화']; } },
@@ -6559,7 +6568,7 @@ function renderMonsters(){
     let eIco=ELEM_ICO[eStr[0]]||'⚪';
     let meta=`Lv.${m.lv||'?'} · ${eIco}${eStr.replace('속성','')}${m.elementLv||''} · ${(m.size||'?')} · ${m.race||'?'}`;
     let dist=(m.distance&&m.distance>1)?`<span class="mon-dist" title="거리 ${m.distance} — 원거리/접근 중">↔${m.distance}</span>`:'';
-    h+=`<div class="mon-card${i===0?' active':''}${m.isMvp?' mvp':''}${i>=3?' mon-extra':''}"><div class="mon-emoji">${m.emoji}</div><div class="mon-info"><div class="mon-name">${m.name}${m.isMvp?' <span class="mvp-badge">👑MVP</span>':''}${dist}${mobStatusBadges(m)}</div><div class="mon-meta">${meta}</div><div class="mon-hp-track"><div class="mon-hp-fill" style="width:${pct}%"></div></div><div class="mon-hp-txt">${m.currentHp}/${m.hp}</div></div></div>`;
+    h+=`<div class="mon-card${i===0?' active':''}${m.isMvp?' mvp':''}${i>=3?' mon-extra':''}"><div class="mon-emoji">${m.emoji}</div><div class="mon-info"><div class="mon-name">${m.name}${m.isMvp||m.bossType?` <span class="mvp-badge">👑${m.isMvp?'MVP':m.bossType}</span>`:''}${dist}${mobStatusBadges(m)}</div><div class="mon-meta">${meta}</div><div class="mon-hp-track"><div class="mon-hp-fill" style="width:${pct}%"></div></div><div class="mon-hp-txt">${m.currentHp}/${m.hp}</div></div></div>`;
   });
   // [P1-13] 모바일 상황 카드는 CSS로 최대 3마리 — 나머지는 한 줄로 요약
   if(G.battles.length>3) h+=`<div class="mon-more">외 ${G.battles.length-3}마리</div>`;
@@ -7820,6 +7829,7 @@ function processTurn(){
           let slv=effSkills[sn]||0; if(!slv) continue;
           if(sn==='아이스 월'&&!G.battles.some(canIceWallBlock)) continue;
           if((sn==='큐어'||sn==='리커버리')&&!PLAYER_BAD_KEYS.some(k=>k!=='stoneWait'&&k!=='bleeding'&&(sn!=='큐어'||['silence','blind','chaos'].includes(k))&&p.statusEffects&&p.statusEffects[k])) continue; // 풀 상태이상이 없다
+          if(bossResistsSkill(sn,t)) continue;
           if(t._immuneSkills&&t._immuneSkills[sn]) continue; // 이 적에게 속성이 통하지 않는 스킬
           let sk=DB.skills[sn]; if(!sk) continue;
           let cost=getSkillSpCost(typeof sk.spCost==='function'?sk.spCost(slv):sk.spCost, s);
@@ -7871,7 +7881,7 @@ function processTurn(){
       if(!pick){
         let fallback = mySkillNames.find(sn=>{
           let sk=DB.skills[sn]; if(!sk||sk.type!=='액티브'||typeof sk.effect!=='function') return false;
-          if(sn==='죽은척하기'||_NC.has(sn)||!hotbarSkillSet.has(sn)||(sn==='아이스 월'&&!G.battles.some(canIceWallBlock))||(t._immuneSkills&&t._immuneSkills[sn])) return false;
+          if(sn==='죽은척하기'||_NC.has(sn)||!hotbarSkillSet.has(sn)||(sn==='아이스 월'&&!G.battles.some(canIceWallBlock))||bossResistsSkill(sn,t)||(t._immuneSkills&&t._immuneSkills[sn])) return false;
           let slv=effSkills[sn]||0; if(!slv) return false;
           let cost=getSkillSpCost(typeof sk.spCost==='function'?sk.spCost(slv):sk.spCost, s);
           return p.sp>=cost && canUseSkillItemCost(p,sk) && !G.cooldowns[sn] && !(p.skillToggles&&p.skillToggles[sn]===false);
@@ -8189,7 +8199,7 @@ function processTurn(){
         // 🦇 [보스 & 속성 스킬] 15% 확률로 몬스터 전용 스킬 시전!
         if(inf ? inf.kind==='magic' : (Math.random() < 0.15 && ac === 0 && mobCanCast(m))) {
             let skName = "배쉬", skDesc = "무기로 강력한 타격을 날립니다!", mul = 1.4;
-            if(m.hp >= 40000) {
+            if(isBossType(m)) {
                 let bossSkills = [ {n:"헬 저지먼트", d:"지옥의 심판이 떨어집니다! (치명적 광역)", m:2.2}, {n:"어스 퀘이크", d:"대지가 비명을 지르며 진동합니다!", m:2.0}, {n:"맥스 페인", d:"받은 고통을 배로 갚아주는 반격!", m:1.8} ];
                 let bsk = bossSkills[Math.floor(Math.random()*bossSkills.length)]; skName = bsk.n; skDesc = bsk.d; mul = bsk.m;
             }
@@ -8225,7 +8235,7 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.siegfried&&isSkillMagic)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.siegfried.eleRes||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.godsBless&&m.element==='성속성')mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.godsBless.holyRes||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
-          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:!!m.isMvp, ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s)));
+          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s)));
           if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log, null, p.statusEffects);
           mdg=armorChangeDamage(p,mdg,isSkillMagic);
           if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
@@ -8255,7 +8265,7 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.diamondBody)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.diamondBody.dmgReduce||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.defender)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소 -- 몬스터 일반 공격은 무속성(rAthena: 몬스터 rhw.ele는 기본값 ELE_NEUTRAL)
-          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:!!m.isMvp, ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical' }, s)));
+          if(mdg>0) mdg=Math.max(1,Math.floor(applyIncomingItemReduction(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical' }, s)));
           mdg=armorChangeDamage(p,mdg,false);
           if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
           p.hp-=mdg; took=mdg;
@@ -13085,8 +13095,7 @@ setInterval(() => {
   checkVending(); // 마을 대기 중에도 노점 판매 처리
 }, 1000);
 
-// 보스형 구분은 원작 표시(db-monsters의 bossType: '보스형' | 'MVP')를 따른다. HP로 짐작하지 않는다 (2027-01-01)
-function isBossType(m){ return !!(m && m.bossType); }
+// 보스형 판정은 isBossType(item-effects.js)
 function killedBossKinds(p, mvpOnly){
   let k=p.killCount||{};
   return new Set(Object.values(DB.monsters).filter(m=>isBossType(m) && (!mvpOnly || m.bossType==='MVP') && k[m.name]>0).map(m=>m.name)).size;
@@ -13949,7 +13958,7 @@ function showCombatSim() {
         const mhRate = Math.max(5, Math.min(95, 80 + ((monBase.hit||0) - sL.flee)));
         for (let ac = 0; ac < atkCount; ac++) {
           if (Math.random()*100 <= mhRate) {
-            const mul  = Math.random()<0.15 ? (monBase.hp>=40000?2.0:1.5) : 1.0;
+            const mul  = Math.random()<0.15 ? (isBossType(monBase)?2.0:1.5) : 1.0;
             const mraw = Math.floor(monBase.atk * (0.9+Math.random()*0.2) * mul);
             const mdg  = Math.max(1, Math.floor((mraw - sL.softDef) * (1 - sL.hardDef/100)));
             plHp -= mdg;

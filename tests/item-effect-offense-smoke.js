@@ -18,7 +18,7 @@ const HIT_NO_CRIT = () => {
 
 function baseTarget(overrides) {
   return Object.assign({
-    race: null, element: '무속성', size: '중형', isMvp: false,
+    race: null, element: '무속성', size: '중형', bossType: undefined,
     softDef: 0, def: 0, lv: 1, flee: 0, currentHp: 1000,
   }, overrides || {});
 }
@@ -95,11 +95,11 @@ function statsWithCard(cardFields) {
   const DB = makeDB({ '__off 카드': { type: '카드', bossAtk: 25 } });
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
-  const tBoss = baseTarget({ isMvp: true });
+  const tBoss = baseTarget({ bossType: '보스형' });
   const rBoss = runNormalAttackFormula(p, tBoss, s, {}, DB, HIT_NO_CRIT());
   // rawAtk = floor(11*0.75*1.25) = floor(10.3125) = 10
   assert.strictEqual(rBoss.dmg, 10, 'bossAtk: isMvp일 때 floor(11*0.75*1.25)=10');
-  const tNormal = baseTarget({ isMvp: false });
+  const tNormal = baseTarget({ bossType: undefined });
   const rNormal = runNormalAttackFormula(p, tNormal, s, {}, DB, HIT_NO_CRIT());
   assert.strictEqual(rNormal.dmg, 8, 'bossAtk: isMvp 아니면 베이스라인(8)과 동일');
   console.log('OK - OFF bossAtk: t.isMvp일 때만 적용');
@@ -146,7 +146,7 @@ function statsWithCard(cardFields) {
   });
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
-  const t = baseTarget({ race: '인간형', element: '화속성', size: '중형', isMvp: true, softDef: 100, def: 100 });
+  const t = baseTarget({ race: '인간형', element: '화속성', size: '중형', bossType: '보스형', softDef: 100, def: 100 });
   const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
   // raceMul = 1 + 0.1+0.1+0.1+0.1 = 1.4, cardAtkMul = 1.1
   // rawAtk = floor(11*0.75*1.4*1.1) = floor(12.705) = 12, defIgnore -> tot=12

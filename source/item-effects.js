@@ -767,7 +767,7 @@ function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
   if (stats.cardRaceAtk && target.race && stats.cardRaceAtk[target.race]) mul += stats.cardRaceAtk[target.race] / 100;
   mul += elemMapValue(stats.cardElemAtk, mobElem(target)) / 100;
   if (stats.cardSizeAtk && stats.cardSizeAtk[target.size]) mul += stats.cardSizeAtk[target.size] / 100;
-  if (stats.cardBossAtk && target.isMvp) mul += stats.cardBossAtk / 100;
+  if (stats.cardBossAtk && isBossType(target)) mul += stats.cardBossAtk / 100;
   var c = stats.itemEffects && stats.itemEffects.combat;
   if (c && c.groupAtk && target.group && c.groupAtk[target.group]) mul += c.groupAtk[target.group] / 100;
   if (c && c.mobAtk && c.mobAtk[target.name]) mul += c.mobAtk[target.name] / 100;
@@ -784,7 +784,7 @@ function getOutgoingAtkPctMul(stats) {
 // 아니면 전무(all-or-nothing) 방식이며(부분 무시 아님), 이 기존 동작을 그대로 옮긴다.
 function ignoresDef(target, stats) {
   var di = stats && stats.cardDefIgnore;
-  if (di === true || (di === 'normal' && !(target && target.isMvp))) return true;
+  if (di === true || (di === 'normal' && !isBossType(target))) return true;
   var c = stats && stats.itemEffects && stats.itemEffects.combat;
   return !!(c && c.defIgnoreRace && target && c.defIgnoreRace.indexOf(target.race) !== -1);
 }
@@ -914,6 +914,14 @@ function _triggerOnHitEvent(context, evt, log, random) {
 // rAthena pre-RE e985006: bAddClass applies to weapon damage; penetration replaces
 // ordinary DEF reduction with (hard DEF + soft DEF)/100. Critical hits do not pierce.
 // ── 몬스터에게 걸리는 상태이상 (2026-12-31, rAthena pre-re b8c1634 status.cpp) ── 값 = 남은 초.
+// 보스형 구분은 원작 표시(db-monsters의 bossType: '보스형' | 'MVP')를 따른다. HP로 짐작하지 않는다 (2027-01-01).
+// 전투 특성(상태이상·즉사·훔치기 면역, 보스 카드, 강한 기술)은 모두 이것으로 묻는다. 전투 개체의 isMvp는 「맵 보스로 나온 개체」라는
+// 뜻일 뿐이라(출현·부하·처치 기록) 전투 특성에 쓰지 않는다: 프루스는 맵 보스지만 원작에서 보통 몬스터다.
+function isBossType(m) { return !!(m && m.bossType); }
+// 보스형에게 아무 효과가 없는 스킬(원작 status.yml의 BossResist, pc_steal_item). 자동 사냥은 고르지 않는다
+var BOSS_RESIST_SKILLS = ['프로보크', '민첩성 감소', '스트립 헬름', '스트립 쉴드', '스트립 아머', '스트립 웨폰', '풀 스트립', '클로즈 컨파인', '매혹의 윙크', '스톤 커스', '렉스 디비나', '팽 보이스', '스틸', '스틸 코인'];
+function bossResistsSkill(name, m) { return isBossType(m) && BOSS_RESIST_SKILLS.indexOf(name) !== -1; }
+function bossResistMsg(emoji, name, lv) { return { msg: emoji + ' <b>[' + name + ' Lv.' + lv + ']</b> 보스형에게는 통하지 않습니다.', type: 'miss' }; }
 var MOB_STATUS_DEF = {
   poison:   { name: '독',   emoji: '☠️', secs: 60 },
   curse:    { name: '저주', emoji: '👻', secs: 30 },
@@ -934,7 +942,7 @@ var MOB_STATUS_DEF = {
 MOB_STATUS_DEF.jointBeat = { name: '관절 부상', emoji: '🦴', secs: 30, boss: true };
 MOB_STATUS_DEF.fullStrip = { name: '장비 해제', emoji: '🧤', secs: 90 };
 MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
-function canIceWallBlock(m) { return m.currentHp > 0 && !m.isMvp && (m.distance || 1) > 1 && !_mobHas(m, 'iceWall'); }
+function canIceWallBlock(m) { return m.currentHp > 0 && !isBossType(m) && (m.distance || 1) > 1 && !_mobHas(m, 'iceWall'); }
 function raiseIceWall(mobs, lv) {
   var hit = mobs.filter(canIceWallBlock);
   hit.forEach(function (m) {
@@ -989,7 +997,7 @@ function applyMobStatus(m, key, opt) {
   if (se[key] > 0 || (key === 'stoneCurse' && se.stoneWait > 0)) return 0; // 걸려 있는 동안은 다시 걸리지 않는다
   if ((key === 'freeze' || key === 'stoneCurse') && MOB_HOLD_KEYS.some(function (k) { return se[k] > 0; })) return 0; // 이미 묶인 적은 얼거나 굳지 않는다
   var full = !(opt.chance < 1);
-  if (m.isMvp && !def.boss) { if (full && !opt.quiet) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
+  if (isBossType(m) && !def.boss) { if (full && !opt.quiet) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
   var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
   if (_mobHas(m, 'fullStrip')) { vit = Math.floor(vit * 0.6); int = Math.floor(int * 0.6); }
   var srcLv = opt.srcLv || m.lv || 1, ms = (opt.secs || def.secs) * 1000;
@@ -1354,7 +1362,7 @@ function castWithMdefIgnore(sk,p,s,t,lv){
   if(!cut||sk.damageType==='physical') return sk.effect(p,s,t,lv);
   var mobs=(typeof G!=='undefined'&&G&&G.battles||[]).slice(); if(t&&mobs.indexOf(t)===-1) mobs.push(t);
   var kept=mobs.map(function(m){ return m.softDef; });
-  mobs.forEach(function(m){ var n=Math.min(100,cut[m.isMvp?'보스':'일반']||0); if(n&&m.softDef>0) m.softDef-=Math.floor(m.softDef*n/100); });
+  mobs.forEach(function(m){ var n=Math.min(100,cut[isBossType(m)?'보스':'일반']||0); if(n&&m.softDef>0) m.softDef-=Math.floor(m.softDef*n/100); });
   try { return sk.effect(p,s,t,lv); }
   finally { mobs.forEach(function(m,i){ if(kept[i]===undefined) delete m.softDef; else m.softDef=kept[i]; }); }
 }
@@ -1448,7 +1456,7 @@ function mobJoint(m){ return _mobHas(m,'jointBeat')?(m._joint||0):0; }
 // 장비가 부르는 무기 공격 스킬: 게임의 다른 물리 스킬과 같은 계산(방어 → 속성)
 // 코마: 보스가 아닌 적의 HP를 1로
 function comaMob(t,log){
-  if(t.isMvp||!(t.currentHp>1)) return;
+  if(isBossType(t)||!(t.currentHp>1)) return;
   t.currentHp=1; log('☠️ <b>[코마]</b> '+t.name+'의 HP가 1이 되었습니다!','crit');
 }
 function itemWeaponHit(p,s,m,DB,pct,elem){ // elem을 주지 않으면 무기 속성
@@ -1625,8 +1633,8 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
     }
   });
   var c=s.itemEffects&&s.itemEffects.combat||{};
-  if(c.coma&&t&&!t.isMvp&&random()<c.coma) comaMob(t,log); // bComaClass
-  if(c.classChange&&t&&!t.isMvp&&t.currentHp>0&&random()<c.classChange) transformMonster(t,DB,log,random); // bClassChange
+  if(c.coma&&t&&!isBossType(t)&&random()<c.coma) comaMob(t,log); // bComaClass
+  if(c.classChange&&t&&!isBossType(t)&&t.currentHp>0&&random()<c.classChange) transformMonster(t,DB,log,random); // bClassChange
   if(c.attackSpCost) p.sp=Math.max(0,Math.min(Math.max(p.maxSp||0,p.sp),p.sp-c.attackSpCost)); // 음수 = 공격마다 SP 회복
   if(includeAutoSpell){
     var events=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='autoSpell' && e.onPhysicalSkill);
@@ -1636,7 +1644,7 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
 // 하이로조이스트 카드: 남은 HP 비율을 지킨 채 보스가 아닌 다른 몬스터가 된다(원작 mob_class_change)
 function transformMonster(t,DB,log,random){
   var mvp=typeof allMapMvpIds==='function'?allMapMvpIds():null;
-  var ids=Object.keys(DB.monsters||{}).filter(function(id){ var m=DB.monsters[id]; return !m.isMvp&&!(m.slaves&&m.slaves.length)&&!(mvp&&mvp.has(id))&&m.name!==t.name; });
+  var ids=Object.keys(DB.monsters||{}).filter(function(id){ var m=DB.monsters[id]; return !isBossType(m)&&!(m.slaves&&m.slaves.length)&&!(mvp&&mvp.has(id))&&m.name!==t.name; });
   if(!ids.length) return false;
   var id=ids[Math.floor(random()*ids.length)], next=DB.monsters[id], left=t.currentHp/(t.maxHp||t.hp||1), old=t.name;
   Object.keys(DB.monsters).forEach(function(k){ if(DB.monsters[k].name===old) Object.keys(DB.monsters[k]).forEach(function(x){ delete t[x]; }); });

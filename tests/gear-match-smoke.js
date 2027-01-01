@@ -39,12 +39,12 @@ assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurt
   const near = mob({ distance: 2 }), far = mob({ distance: 3 }); G.battles = [near, far]; F.CARD_SPELLS['와이드 커스'](p, s, near, 1, DB, () => 0); assert.ok(near.statusEffects.curse && !far.statusEffects.curse); assert.strictEqual(F.mobAtk(near), 150);
   ['stun', 'silence', 'chaos', 'bleeding'].forEach((k, i) => { const m = mob(); G.battles = [m]; let c = 0; F.CARD_SPELLS['드래곤 피어'](p, s, m, 1, DB, () => c++ ? 0 : (i + 0.5) / 4); assert.deepStrictEqual(Object.keys(m.statusEffects).filter(x => m.statusEffects[x]), [k]); });
   const tough = mob({ vit: 100 }); G.battles = [tough]; let c = 0; F.CARD_SPELLS['드래곤 피어'](p, s, tough, 1, DB, () => c++ ? 0 : 0.9); assert.deepStrictEqual(Object.keys(tough.statusEffects), ['chaos'], '출혈·스턴·침묵이 통하지 않으면 다음 상태로');
-  const boss = mob({ isMvp: true }); G.battles = [boss]; F.CARD_SPELLS['드래곤 피어'](p, s, boss, 1, DB, () => 0); assert.deepStrictEqual(boss.statusEffects, {});
+  const boss = mob({ bossType: '보스형' }); G.battles = [boss]; F.CARD_SPELLS['드래곤 피어'](p, s, boss, 1, DB, () => 0); assert.deepStrictEqual(boss.statusEffects, {});
 }
 // 3. 종족별 코마: 그 종족만, 보스 제외
 {
   const { p, s } = wear('길로틴'), hit = (o, r) => { const m = mob(o); F.triggerWeaponCardHit(p, s, m, DB, log, false, null, () => r); return m.currentHp; };
-  assert.strictEqual(hit({}, 0.0029), 1); assert.strictEqual(hit({}, 0.0031), 1e6); assert.strictEqual(hit({ race: '동물' }, 0), 1e6); assert.strictEqual(hit({ isMvp: true }, 0), 1e6);
+  assert.strictEqual(hit({}, 0.0029), 1); assert.strictEqual(hit({}, 0.0031), 1e6); assert.strictEqual(hit({ race: '동물' }, 0), 1e6); assert.strictEqual(hit({ bossType: '보스형' }, 0), 1e6);
   const m = mob(); m.currentHp = 0; F.triggerWeaponCardHit(p, s, m, DB, log, false, null, () => 0); assert.strictEqual(m.currentHp, 0, '쓰러진 적을 살리지 않는다');
 }
 // 4. 나머지 효과

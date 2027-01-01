@@ -69,7 +69,7 @@ const full = (n) => Object.fromEntries(Object.values(KEYS).map((k) => [k, n]));
 // 3. 보스형 구분은 원작 표시와 같고, 업적은 그 표시로 센다
 const got = Object.fromEntries(Object.entries(monsters).filter(([, m]) => m.bossType).map(([id, m]) => [id, m.bossType]));
 assert.deepStrictEqual(got, cls);
-const A = new Function('DB', extractFunction(html, 'function isBossType(m){') + extractFunction(html, 'function killedBossKinds(p, mvpOnly){')
+const A = new Function('DB', extractFunction(require('fs').readFileSync(require('path').join(__dirname, '..', 'source', 'item-effects.js'), 'utf8'), 'function isBossType(m) {') + extractFunction(html, 'function killedBossKinds(p, mvpOnly){')
   + extractBetween(html, 'const ACHIEVEMENTS = [', '];') + '];return ACHIEVEMENTS;')(DB);
 const req = (id, names) => A.find((a) => a.id === id).req({ killCount: Object.fromEntries(names.map((n) => [n, 1])) });
 assert.strictEqual(req('boss1', ['피빛의 기사', '신벌의 대행자'].filter((n) => !Object.values(monsters).some((m) => m.name === n && m.bossType))), false, 'HP만 높은 몬스터는 아니다');
