@@ -77,6 +77,7 @@ BLOCKS = {
     "DB_PETS": "db-pets.json",
     "DB_PET_TALK": "db-pet-talk.json",
     "DB_GATHERING": "db-gathering.json",
+    "DB_ARROW_CRAFT": "db-arrow-craft.json",
 }
 
 NPC_SERVICES = {

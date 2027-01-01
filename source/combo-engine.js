@@ -59,10 +59,10 @@ function getActiveLoadout(p, DB, parseItem) {
     }
   });
 
-  // 사용 중인 화살: calcStats의 화살 계산과 같은 규칙(활을 들었을 때 인벤토리의 첫 화살)
+  // 사용 중인 화살: calcStats의 화살 계산과 같은 규칙(활을 들었을 때 currentArrow)
   var bow = p.equip['무기'] && parseItem(p.equip['무기']);
   if (bow && bow.base && bow.base.wType === '활') {
-    var arrow = Object.keys(p.inventory || {}).find(function (n) { return DB.items[n] && DB.items[n].ammo && p.inventory[n] > 0; });
+    var arrow = currentArrow(p, DB);
     if (arrow) loadout.push({ key: arrow, kind: 'ammo', source: arrow });
   }
 

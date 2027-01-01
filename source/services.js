@@ -775,14 +775,12 @@ function svcCraftRate(sk,lv,s){
 function svcCraftMaterials(name,lv,product){
   let sk=DB.skills[name];
   if(sk && sk.mats && sk.mats[lv]) return sk.mats[lv];
-  if(name==='화살 제조') return {'목재':5,'부드러운 털':1};
   if(name==='철 제조') return {'철광석':1+lv};
   if(name==='속성석 제조') return {'속성석 원석':2+lv};
   if(name==='강철 제조') return {'철':1+lv,'석탄':1};
   return {};
 }
 function svcCraftOutputNames(name,lv,pharmacyProduct){
-  if(name==='화살 제조') return ['화살'];
   if(name==='단검 제작') return [['나이프','카타르','쇼텔'][lv-1]||'나이프'];
   if(name==='검 제작') return [['소드','롱소드','카타나'][lv-1]||'소드'];
   if(name==='양손검 제작') return ['카타나'];
@@ -796,7 +794,6 @@ function svcCraftOutputNames(name,lv,pharmacyProduct){
   return [];
 }
 function svcCraftOutputLabel(name,lv,pharmacyProduct){
-  if(name==='화살 제조') return '화살 x100';
   if(name==='철 제조') return `철 x${lv}`;
   if(name==='강철 제조') return `강철 x${lv}`;
   if(name==='속성석 제조') return '속성석 랜덤';
@@ -941,6 +938,40 @@ window.servicePharmacyBatch = function(idx,requested){
   }
   svcShowCraftHub(name);
 };
+// ── 화살 제조 — 원작 create_arrow_db. 물건 하나 → 정해진 화살, 실패 없음 ──
+function svcArrowSources(p){ return Object.keys(DB.arrowCraft||{}).filter(k=>((p.inventory&&p.inventory[k])||0)>0); }
+function svcArrowMax(p,src){
+  return Math.max(0,Math.min(100,(p.inventory&&p.inventory[src])||0,Math.floor((p.sp||0)/DB.skills['화살 제조'].spCost)));
+}
+function svcArrowRows(){
+  let p=G.player, sp=DB.skills['화살 제조'].spCost, list=window.__svcArrowSources=svcArrowSources(p);
+  let head=`<div style="padding:8px 4px 4px;"><b style="font-size:11px;">🏹 화살 제조</b> <span style="font-size:11px;color:var(--text-dim);">물건 하나를 화살로 바꿉니다 · 실패 없음 · SP ${sp}/회</span></div>`;
+  if(!list.length) return head+'<div style="padding:4px 4px 10px;color:var(--text-dim);font-size:11px;">화살로 바꿀 수 있는 물건이 가방에 없습니다. 젤로피 · 나무 조각 · 철광석 · 속성석 등으로 만들 수 있습니다.</div>';
+  return head+list.map((src,i)=>{
+    let max=svcArrowMax(p,src), dis=max<1?'disabled':'';
+    let out=Object.entries(DB.arrowCraft[src]).map(([a,n])=>`${svcHtml(a)} ${n}`).join(' · ');
+    return `<div style="padding:6px 4px;border-bottom:1px dashed var(--border);">
+      <div style="font-size:11px;">${(DB.items[src]||{}).emoji||'📦'} <b>${svcHtml(src)}</b> <span style="color:var(--text-dim);">보유 ${p.inventory[src]}</span> → ${out}</div>
+      <div style="display:flex;gap:3px;margin-top:4px;">
+        <button class="m-btn" onclick="serviceArrowCraft(${i},1)" ${dis}>1회</button>
+        <button class="m-btn" onclick="serviceArrowCraft(${i},10)" ${dis}>10회</button>
+        <button class="m-btn ok" onclick="serviceArrowCraft(${i},'max')" ${dis}>최대 ${max}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.serviceArrowCraft = function(idx,requested){
+  let p=G.player, src=(window.__svcArrowSources||[])[idx], make=(DB.arrowCraft||{})[src];
+  if(!make || !((p.skills&&p.skills['화살 제조'])>0)) return;
+  let max=svcArrowMax(p,src), count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
+  if(count<=0){ log('⚠ <b>[화살 제조]</b> 재료 또는 SP가 부족합니다.','warning'); return; }
+  p.sp-=DB.skills['화살 제조'].spCost*count;
+  p.inventory[src]-=count; if(p.inventory[src]<=0) delete p.inventory[src];
+  let got=Object.entries(make).map(([a,n])=>{ p.inventory[a]=(p.inventory[a]||0)+n*count; return `${a} ${(n*count).toLocaleString()}개`; });
+  log(`🏹 <b>[화살 제조]</b> ${svcHtml(src)} ${count}개 → ${got.join(', ')}`,'loot');
+  if(typeof checkQuestGather==='function') checkQuestGather();
+  svcSave(); updateUI(); svcShowCraftHub('화살 제조');
+};
 function svcShowCraftHub(focusName){
   let p=G.player;
   window.__svcCraftRecipes=[];
@@ -952,7 +983,8 @@ function svcShowCraftHub(focusName){
       let manualsMissing = svcPharmacyRecipeList(p).length===0;
       svcPharmacyRecipeList(p).forEach(rid=>{ rows+=svcPharmacyCard(rid,DB.production[rid]); });
       if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:11px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
-    }else rows+=svcCraftCard(name,null);
+    }else if(name==='화살 제조') rows+=svcArrowRows();
+    else rows+=svcCraftCard(name,null);
   });
   let head = focusName ? `<div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
   openModal('🛠️ 제조',head+(rows||'<div style="padding:10px;color:var(--text-dim);">배운 제조 스킬이 없습니다.</div>'),[{label:'닫기',action:()=>{}}]);

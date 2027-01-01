@@ -183,6 +183,13 @@ function gearBuffOn(p, id) {
 }
 
 // sets: combo-engine.js만 넘긴다. {fx, list:[{id,label,fields}]} 이미 모은 fx에 세트 효과를 카드·장비와 같은 규칙으로 더한다.
+// 지금 쏘는 화살: 장전한 화살(p.arrow)이 남아 있으면 그것, 아니면 가방의 첫 화살. 없으면 null
+function currentArrow(p, DB) {
+  var inv = (p && p.inventory) || {};
+  function ok(n) { return inv[n] > 0 && DB.items[n] && DB.items[n].ammo; }
+  return ok(p && p.arrow) ? p.arrow : (Object.keys(inv).find(ok) || null);
+}
+
 function collectItemEffects(p, DB, parseItem, sets) {
   var fx = sets ? sets.fx : makeEmptyItemEffects();
   if (!p || !p.equip || typeof parseItem !== 'function' || !DB || !DB.items) return fx;

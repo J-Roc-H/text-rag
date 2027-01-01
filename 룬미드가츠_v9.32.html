@@ -40718,7 +40718,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🏹",
     "desc": "오리데오콘으로 만든 아주 강력한 화살.",
-    "atk": 75,
+    "atk": 50,
     "element": "무속성",
     "ammo": true,
     "buy": 30,
@@ -40730,9 +40730,10 @@ body.work-mode p {
   "날카로운 화살": {
     "type": "소모품",
     "emoji": "🏹",
-    "desc": "화살촉이 날카로운 톱니 모양을 하고 있는 화살. 공격 시 크리티컬 확률이 올라간다.",
-    "atk": 30,
+    "desc": "화살촉이 날카로운 톱니 모양을 하고 있는 화살. 공격 시 크리티컬 확률이 올라간다. 크리티컬 +20.",
+    "atk": 10,
     "element": "무속성",
+    "crit": 20,
     "ammo": true,
     "buy": 20,
     "sell": 10,
@@ -40744,7 +40745,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🏹",
     "desc": "오래되어 녹슬어버린 화살.",
-    "atk": 15,
+    "atk": 30,
     "element": "독속성",
     "ammo": true,
     "buy": 3,
@@ -40757,7 +40758,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🏹",
     "desc": "마(魔)를 물리치는 힘을 가지고 있다는 화살.",
-    "atk": 40,
+    "atk": 50,
     "element": "성속성",
     "ammo": true,
     "buy": 40,
@@ -40770,7 +40771,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🔥",
     "desc": "화살촉에 기름을 먹인 솜을 끼워 불을 붙여 날리게끔 만들어진 화살.",
-    "atk": 25,
+    "atk": 30,
     "element": "화속성",
     "ammo": true,
     "buy": 3,
@@ -40783,7 +40784,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "💧",
     "desc": "푸른 수정으로 만든 화살. 물의 힘을 가지고 있다.",
-    "atk": 25,
+    "atk": 30,
     "element": "수속성",
     "ammo": true,
     "buy": 3,
@@ -40796,7 +40797,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "💨",
     "desc": "바람의 힘을 가지고 있는 마법의 화살.",
-    "atk": 25,
+    "atk": 30,
     "element": "풍속성",
     "ammo": true,
     "buy": 3,
@@ -40809,7 +40810,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🪨",
     "desc": "단단한 암석을 깎아 만든 화살. 땅의 힘을 가지고 있다.",
-    "atk": 25,
+    "atk": 30,
     "element": "지속성",
     "ammo": true,
     "buy": 3,
@@ -40821,9 +40822,10 @@ body.work-mode p {
   "성스러운 화살": {
     "type": "소모품",
     "emoji": "✨",
-    "desc": "악한 것을 파하는 기운을 가진 금속에 성수로 축복을 더해 만든 화살.",
-    "atk": 25,
+    "desc": "악한 것을 파하는 기운을 가진 금속에 성수로 축복을 더해 만든 화살. 악마형 대상 피해 +5%.",
+    "atk": 50,
     "element": "성속성",
+    "raceAtk": {"악마": 5},
     "ammo": true,
     "buy": 3,
     "sell": 1,
@@ -40835,7 +40837,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🌙",
     "desc": "축복받은 은으로 살촉을 만들어 성스러운 힘을 내포하고 있는 화살.",
-    "atk": 25,
+    "atk": 30,
     "element": "성속성",
     "ammo": true,
     "buy": 3,
@@ -40848,7 +40850,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🌑",
     "desc": "그림자로 이루어진 암흑의 화살.",
-    "atk": 25,
+    "atk": 30,
     "element": "암속성",
     "ammo": true,
     "buy": 3,
@@ -40861,7 +40863,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "💠",
     "desc": "실체가 없는, 빛나는 화살.",
-    "atk": 25,
+    "atk": 30,
     "element":"염속성",
     "ammo": true,
     "buy": 3,
@@ -40874,12 +40876,12 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "☠️",
     "desc": "화살촉 끝에 독이 발라져 있는 화살. 일정 확률로 목표를 독 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element":"독속성",
     "ammo": true,
     "hitEffect": {
       "se": "poison",
-      "chance": 0.1,
+      "chance": 0.2,
       "turns": 60
     },
     "buy": 10,
@@ -40892,7 +40894,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "💫",
     "desc": "굉장히 둔탁하고 무거운 화살. 일정 확률로 목표를 스턴 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element": "무속성",
     "ammo": true,
     "hitEffect": {
@@ -40910,12 +40912,12 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "💤",
     "desc": "목표를 깊은 잠에 들게 하는 화살. 일정 확률로 목표를 수면 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element": "무속성",
     "ammo": true,
     "hitEffect": {
       "se": "sleep",
-      "chance": 0.1,
+      "chance": 0.2,
       "turns": 30
     },
     "buy": 10,
@@ -40928,7 +40930,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🧊",
     "desc": "얼음의 기운을 담고 있는 화살. 일정 확률로 목표를 동빙 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element": "수속성",
     "ammo": true,
     "hitEffect": {
@@ -40946,7 +40948,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🌟",
     "desc": "목표에게 다가가 눈부신 빛을 뿜으며 터지는 화살. 일정 확률로 목표를 암흑 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element": "무속성",
     "ammo": true,
     "hitEffect": {
@@ -40964,7 +40966,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "🤐",
     "desc": "입을 굳어버리게 하는 독이 발라진 화살. 일정 확률로 목표를 침묵 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element": "무속성",
     "ammo": true,
     "hitEffect": {
@@ -40982,7 +40984,7 @@ body.work-mode p {
     "type": "소모품",
     "emoji": "👻",
     "desc": "누군가의 저주가 담겨 있는 화살. 일정 확률로 목표를 저주 상태에 걸리게 한다.",
-    "atk": 25,
+    "atk": 1,
     "element": "무속성",
     "ammo": true,
     "hitEffect": {
@@ -69899,6 +69901,133 @@ body.work-mode p {
     "failureConsumes": "all"
   }
 }</script>
+<script id="db-arrow-craft" type="application/json">{
+  "오래된 파란 상자": {"날카로운 화살": 50, "슬립 애로우": 50},
+  "고목나무 가지": {"사일런스 애로우": 40},
+  "반혼부": {"커스 애로우": 40},
+  "빈병": {"철 화살": 2},
+  "엠펠리움": {"무형의 화살": 600, "오리데오콘 화살": 600, "사일런스 애로우": 600},
+  "옐로우 젬스톤": {"슬립 애로우": 1, "암석 화살": 30},
+  "레드 젬스톤": {"커스 애로우": 1, "독화살": 1, "녹슨 화살": 10},
+  "블루 젬스톤": {"수정 화살": 30, "프리징 애로우": 1},
+  "저주받은 루비": {"커스 애로우": 50, "슬립 애로우": 10},
+  "손상된 다이아몬드": {"날카로운 화살": 50},
+  "오리데오콘 원석": {"오리데오콘 화살": 50},
+  "에르늄 원석": {"강철의 화살": 200, "스턴 애로우": 5},
+  "늙은나무의 뿌리": {"화살": 7},
+  "전갈의 꼬리": {"녹슨 화살": 3},
+  "젤로피": {"화살": 4},
+  "가렛": {"철 화살": 12},
+  "셀": {"강철의 화살": 8},
+  "자르곤": {"은화살": 50},
+  "박쥐의 이빨": {"그림자의 화살": 1},
+  "늑대의 발톱": {"철 화살": 15},
+  "오크의 송곳니": {"철 화살": 30, "강철의 화살": 5, "암석 화살": 10},
+  "악마의 뿔": {"그림자의 화살": 20, "플래쉬 애로우": 10, "스턴 애로우": 5},
+  "독 송곳니": {"독화살": 1},
+  "벌의 뒷침": {"녹슨 화살": 1},
+  "선인장의 뾰족한 침": {"화살": 50},
+  "가시달린 아가미": {"수정 화살": 150, "철 화살": 80},
+  "죽은자의 손톱": {"그림자의 화살": 1, "녹슨 화살": 1},
+  "죽은자의 이빨": {"그림자의 화살": 5},
+  "썩어버린 비늘": {"독화살": 1},
+  "오크용자의 증표": {"오리데오콘 화살": 1, "스턴 애로우": 5},
+  "황금": {"플래쉬 애로우": 50, "오리데오콘 화살": 50},
+  "오리데오콘": {"오리데오콘 화살": 250},
+  "에르늄": {"강철의 화살": 1000, "스턴 애로우": 50},
+  "레드 블러드": {"불화살": 600},
+  "크리스탈 블루": {"수정 화살": 150},
+  "윈드 오브 버듀어": {"바람의 화살": 150},
+  "그린 라이브": {"암석 화살": 150},
+  "프레임 하트": {"불화살": 1800, "사일런스 애로우": 5},
+  "미스틱 프로즌": {"수정 화살": 450, "프리징 애로우": 5},
+  "러프 윈드": {"바람의 화살": 450, "슬립 애로우": 5},
+  "그레이트 네이쳐": {"플래쉬 애로우": 5, "암석 화살": 450},
+  "철": {"철 화살": 100},
+  "강철": {"강철의 화살": 100},
+  "별의 조각": {"플래쉬 애로우": 30},
+  "별의 가루": {"플래쉬 애로우": 10},
+  "철광석": {"철 화살": 50},
+  "석탄": {"그림자의 화살": 8},
+  "프라콘": {"철 화살": 50},
+  "엠베르타콘": {"철 화살": 200, "은화살": 40},
+  "두더지의 손톱": {"철 화살": 50, "암석 화살": 60},
+  "나무 조각": {"화살": 40},
+  "고슴도치의 가시": {"화살": 70, "암석 화살": 30},
+  "사마귀의 팔": {"날카로운 화살": 1},
+  "드래곤의 이빨": {"철 화살": 50, "오리데오콘 화살": 1},
+  "새끼악마의 뿔": {"커스 애로우": 2, "철 화살": 50},
+  "랜턴": {"철 화살": 80},
+  "제노크의 이빨": {"녹슨 화살": 5},
+  "고대어의 이빨": {"수정 화살": 300, "강철의 화살": 20},
+  "날카로운 송곳니": {"날카로운 화살": 2, "은화살": 40},
+  "말고삐": {"철 화살": 100, "강철의 화살": 50},
+  "결이 고운 나무 조각": {"화살": 20},
+  "단단한 나무 조각": {"화살": 20},
+  "메마른 나무 조각": {"화살": 20},
+  "시계바늘": {"화살": 100, "슬립 애로우": 5},
+  "수갑": {"강철의 화살": 50},
+  "새하얀 뿔": {"은화살": 1000},
+  "오페라 가면": {"사일런스 애로우": 40, "강철의 화살": 200},
+  "스크래치 마스크": {"날카로운 화살": 200, "강철의 화살": 300},
+  "용접 마스크": {"강철의 화살": 200, "스턴 애로우": 40},
+  "글리터링 클로스": {"플래쉬 애로우": 1000},
+  "우든 메일": {"화살": 1000, "철 화살": 700},
+  "실버 로브": {"무형의 화살": 10, "은화살": 1000},
+  "족쇄": {"철 화살": 700, "강철의 화살": 50},
+  "마타의 목걸이": {"바람의 화살": 150, "날카로운 화살": 10, "강철의 화살": 100},
+  "아가미의 헬름": {"수정 화살": 600, "강철의 화살": 200},
+  "오우거의 이빨": {"녹슨 화살": 5, "강철의 화살": 30},
+  "매우 딱딱한 뿔": {"스턴 애로우": 2},
+  "어린 나뭇가지": {"사일런스 애로우": 1000},
+  "로키의 속삭임": {"그림자의 화살": 1000},
+  "어머니의 악몽": {"커스 애로우": 1000},
+  "장님의 어리석음": {"플래쉬 애로우": 200},
+  "낡은 손잡이": {"오리데오콘 화살": 1000},
+  "어둠에 잠긴 칼날": {"그림자의 화살": 200, "날카로운 화살": 600},
+  "피로 물든 칼날": {"커스 애로우": 200, "날카로운 화살": 600},
+  "시계탑의 열쇠": {"오리데오콘 화살": 50},
+  "시계탑지하의 열쇠": {"그림자의 화살": 100},
+  "성냥": {"불화살": 3000},
+  "얼음조각": {"수정 화살": 100},
+  "돌조각": {"암석 화살": 50, "스턴 애로우": 30},
+  "타다만 나무": {"불화살": 250},
+  "깨진 갑옷조각": {"강철의 화살": 150},
+  "불타는 심장": {"불화살": 150},
+  "불씨": {"불화살": 100},
+  "날카로운 잎사귀": {"날카로운 화살": 30},
+  "깨진 방패 조각": {"무형의 화살": 300, "오리데오콘 화살": 100, "강철의 화살": 100},
+  "빛나는 창날": {"오리데오콘 화살": 100},
+  "불타는 말발굽": {"강철의 화살": 100},
+  "드래곤의 껍질": {"커스 애로우": 50, "사일런스 애로우": 50, "강철의 화살": 10},
+  "대나무 조각": {"화살": 100},
+  "독두꺼비의 껍질": {"독화살": 20},
+  "단단한 더듬이": {"날카로운 화살": 20},
+  "매우 단단한 복숭아": {"스턴 애로우": 30},
+  "표범의 발톱": {"날카로운 화살": 10},
+  "듀라한의 갑옷조각": {"그림자의 화살": 150},
+  "얽힌 사슬": {"그림자의 화살": 50, "강철의 화살": 50},
+  "묘안석": {"바람의 화살": 200},
+  "검은 수정의 조각": {"그림자의 화살": 50, "커스 애로우": 30},
+  "벌레의 긴 다리": {"날카로운 화살": 10, "독화살": 50},
+  "오래된 곡괭이": {"녹슨 화살": 100, "강철의 화살": 50},
+  "낡은 철판": {"녹슨 화살": 100, "강철의 화살": 100},
+  "수정의 조각": {"플래쉬 애로우": 10, "슬립 애로우": 30},
+  "찌그러진 주전자": {"강철의 화살": 50},
+  "암흑의 의지": {"그림자의 화살": 50, "커스 애로우": 30, "독화살": 30},
+  "저주받은 인": {"커스 애로우": 50, "사일런스 애로우": 50},
+  "홍색의 보주": {"불화살": 100, "플래쉬 애로우": 80},
+  "황색의 보주": {"무형의 화살": 50, "은화살": 50, "슬립 애로우": 80},
+  "해골갑옷의 조각": {"그림자의 화살": 200, "무형의 화살": 500, "오리데오콘 화살": 100},
+  "화룡의 비늘조각": {"불화살": 300, "스턴 애로우": 300},
+  "발할라의 꽃": {"성스러운 화살": 600, "무형의 화살": 600, "날카로운 화살": 600},
+  "어둠의 룬": {"그림자의 화살": 300, "플래쉬 애로우": 150},
+  "얼음 심장": {"수정 화살": 50, "프리징 애로우": 50},
+  "얼음 비늘": {"수정 화살": 150, "프리징 애로우": 400, "사일런스 애로우": 200},
+  "붉은 암흑의 의지": {"그림자의 화살": 100, "커스 애로우": 200, "독화살": 200},
+  "덜그럭거리는 해골": {"그림자의 화살": 50, "커스 애로우": 50},
+  "부러진 농기구": {"커스 애로우": 20, "철 화살": 10, "녹슨 화살": 50}
+}</script>
 <!-- [길드·상점 분리 v0.1] 상점 품목 목록 정본 (NPC의 shopId가 참조) -->
 <script id="db-shops" type="application/json">{
   "blacksmith_supply": [
@@ -70525,6 +70654,7 @@ function loadDB(){
   // 두는 관례를 맞추기 위해 여기서 combos 배열만 꺼낸다(meta는 감사 도구 전용, runtime 미사용).
   DB.combos       = (j('db-combos').combos) || [];
   DB.production   = j('db-production');
+  DB.arrowCraft   = j('db-arrow-craft');
   DB.shops        = j('db-shops');
   DB.mvpRespawn   = j('db-mvp-respawn');
   DB.airships     = j('db-airships');
@@ -71527,18 +71657,8 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 1] 궁수 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"화살 제조":{ rank:1, job:"JOB_ARC", type:"액티브", maxLv:1, spCost:0, cooldown:3000, emoji:"🏹", desc:"아이템으로 화살 제조.",
-  successRate: {base:80, perLv:0},
-  effect(p,s,t,slv){
-    let mats={"목재":5, "부드러운 털":1};
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[화살 제조]</b> 제조 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["화살"]=(p.inventory["화살"]||0)+100;
-    return{msg:`🏹 <b>[화살 제조]</b> 화살 100개 제조 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
+,"화살 제조":{ rank:1, job:"JOB_ARC", type:"액티브", maxLv:1, spCost:10, cooldown:0, emoji:"🏹", desc:"물건 하나를 화살로 바꾼다. 나오는 화살은 물건마다 정해져 있고 실패하지 않는다.",
+  effect(){ return {msg:'🏹 <b>[화살 제조]</b> 제조 화면에서 재료를 고르세요.',type:'warning'}; } // 실제 제조는 services.js serviceArrowCraft
 }
 ,"차지 애로우":{ rank:1, job:"JOB_ARC", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:4000, emoji:"🏹", desc:"단일 ATK 150% + 4셀 넉백.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage((s.baseAtk+s.weaponAtk)*1.5,t,s,t.softDef,0,true));
@@ -73405,6 +73525,7 @@ function normalizeSave(p){
   migrateItemLedger(p.sellLocked, false);
   if(p.equip) Object.keys(p.equip).forEach(slot=>{ p.equip[slot]=migrateItemKey(p.equip[slot]); });
   Object.values(p.hotbar).forEach(slot=>{ if(slot && slot.type==='item') slot.name=migrateItemKey(slot.name); });
+  if(p.arrow) p.arrow=migrateItemKey(p.arrow);
   // 착용 부위를 원작대로 고친 장비(Greaves: 갑옷→신발 등)를 옛 칸에 끼고 있으면 가방으로 돌려준다. 멱등.
   if(p.equip) Object.keys(p.equip).forEach(slot=>{
     let it=(typeof parseItem==='function' && p.equip[slot]) ? parseItem(p.equip[slot]) : null;
@@ -74532,16 +74653,15 @@ function calcStats(playerOverride){
   }
   wAtk += (bonus.atk||0); // [FIX 1-2] 탈것 ATK 보너스 반영
   let weaponAtk = wAtk + refineBonus;
-  // [화살 시스템] 활 전용: 인벤토리의 화살 ATK·속성 반영
+  // [화살 시스템] 활 전용: 지금 쏘는 화살의 ATK·속성·효과 반영
   if(usesArrow){
-    for(let _an in (p.inventory||{})){
-      let _ai=DB.items[_an];
-      if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0){
-        if(_ai.atk)     weaponAtk+=_ai.atk;
-        // 원작: 속성 부여(아스페르시오·세이지 무기 부여)가 화살 속성보다 우선한다
-        if(_ai.element && !(fx.combat.weaponElement||se.aspersio||se.flameLauncher||se.frostWeapon||se.lightningLoader||se.seismicWeapon)) p.weaponElement=_ai.element;
-        break;
-      }
+    let _ai=DB.items[currentArrow(p,DB)];
+    if(_ai){
+      if(_ai.atk)     weaponAtk+=_ai.atk;
+      if(_ai.crit)    bonus.crit+=_ai.crit;
+      if(_ai.raceAtk){ bonus.raceAtk=Object.assign({},bonus.raceAtk); for(let r in _ai.raceAtk) bonus.raceAtk[r]=(bonus.raceAtk[r]||0)+_ai.raceAtk[r]; }
+      // 원작: 속성 부여(아스페르시오·세이지 무기 부여)가 화살 속성보다 우선한다
+      if(_ai.element && !(fx.combat.weaponElement||se.aspersio||se.flameLauncher||se.frostWeapon||se.lightningLoader||se.seismicWeapon)) p.weaponElement=_ai.element;
     }
   }
   if(se.curse){ baseAtk=Math.floor(baseAtk*0.75); weaponAtk=Math.floor(weaponAtk*0.75); } // 저주: 공격력 -25%
@@ -76764,11 +76884,7 @@ function processTurn(){
 
     // [화살 시스템] 활 전용: 화살 없으면 공격 불가
     if(!skipAttack && !manualOverride && s.usesArrow){
-      let _hasArrow=false;
-      for(let _an in (p.inventory||{})){
-        let _ai=DB.items[_an]; if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0){_hasArrow=true;break;}
-      }
-      if(!_hasArrow){
+      if(!currentArrow(p,DB)){
         log('🏹 <b>[화살 없음]</b> 화살이 없어 공격할 수 없습니다! 도구점에서 화살을 구입하세요.','warning');
         skipAttack=true;
       }
@@ -76989,12 +77105,8 @@ function processTurn(){
         }
         if(manualOverride&&manualOverride.type==='skill'){sUsed=true;recordCombatEvent('skill_used',{skill:pick,target:t&&t.name||null});}
         // [화살 시스템] 활 전용: 스킬 사용 시 화살 1개 소모
-        if(sUsed && s.usesArrow){
-          for(let _an in (p.inventory||{})){
-            let _ai=DB.items[_an];
-            if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0){p.inventory[_an]--;if(p.inventory[_an]<=0)delete p.inventory[_an];break;}
-          }
-        }
+        let _shot=s.usesArrow?currentArrow(p,DB):null; // 소모로 화살이 바뀌어도 쏜 화살의 효과를 쓴다
+        if(sUsed && s.usesArrow) spendArrow(p);
         // 일회성 공격 버프 소모 (스킬 1회 시전 후 삭제)
         if(p.statusEffects&&p.statusEffects.ampMagic)  delete p.statusEffects.ampMagic;
         if(p.statusEffects&&p.statusEffects.lexAeterna) delete p.statusEffects.lexAeterna;
@@ -77004,7 +77116,7 @@ function processTurn(){
         }
         // 화살 hitEffect: 스킬 명중 시 장착 화살 상태이상 확률 발동
         if(s.usesArrow&&t&&t.currentHp>0){
-          for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.baseLv,srcLuk:s.luk,log});break;}}
+          let _he=(DB.items[_shot]||{}).hitEffect; if(_he) applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.baseLv,srcLuk:s.luk,log});
         }
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
@@ -77120,7 +77232,7 @@ function processTurn(){
           }
           // 화살 hitEffect: 평타 명중 시 장착 화살 상태이상 확률 발동
           if(s.usesArrow&&t.currentHp>0){
-            for(let _an in (p.inventory||{})){let _ai=DB.items[_an];if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0&&_ai.hitEffect){let _he=_ai.hitEffect;applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.baseLv,srcLuk:s.luk,log});break;}}
+            let _he=(DB.items[currentArrow(p,DB)]||{}).hitEffect; if(_he) applyMobStatus(t,_he.se,{chance:_he.chance||0,srcLv:p.baseLv,srcLuk:s.luk,log});
           }
           } // 속성 무효가 아닐 때만
           // 오토 스펠: 평타 명중 시 확률로 마법 자동 발동
@@ -77132,12 +77244,7 @@ function processTurn(){
           if(t.currentHp<=0) applyCardKillGain(p, t, s, log); // 카드: 근접 물리 처치 회복
         } else { log(`💨 <b>[공격 빗나감]</b> ${p.name}의 공격이 빗나갔습니다.`,'miss'); }
         // [화살 시스템] 활 전용: 평타 공격 시 화살 1개 소모 (명중/빗나감 불문)
-        if(s.usesArrow){
-          for(let _an in (p.inventory||{})){
-            let _ai=DB.items[_an];
-            if(_ai&&_ai.ammo&&(p.inventory[_an]||0)>0){p.inventory[_an]--;if(p.inventory[_an]<=0)delete p.inventory[_an];break;}
-          }
-        }
+        if(s.usesArrow) spendArrow(p);
       }
     }
   } else log('행동 불가!','warning');
@@ -77500,7 +77607,19 @@ function openTreasureBox(name) {
   log(`🎁 <b>${name}</b>에서 <b>${it.emoji||''}${picked}</b>${josa(picked,'을를')} 얻었다!`,'loot');
 }
 
+/** 지금 쏘는 화살을 1개 쓴다. 다 떨어지면 다음에 쏠 화살을 알린다 */
+function spendArrow(p){
+  let n=currentArrow(p,DB); if(!n) return;
+  if(--p.inventory[n]<=0){ delete p.inventory[n]; let nx=currentArrow(p,DB); log(`🏹 <b>${n}</b>을(를) 다 썼습니다.${nx?` 이제 <b>${nx}</b>을(를) 쏩니다.`:''}`,'warning'); }
+}
+/** 쏠 화살을 고른다. 화살은 줄지 않는다 */
+function loadArrow(n){
+  let p=G.player; if(!DB.items[n]||!DB.items[n].ammo||!(p.inventory[n]>0)) return false;
+  p.arrow=n; log(`🏹 <b>${n}</b>을(를) 장전했습니다.${p.weaponType==='활'?'':' 활을 들면 이 화살을 쏩니다.'}`,'system');
+  updateUI(); return true;
+}
 function useItem(n,auto=false){
+  if(DB.items[n]&&DB.items[n].ammo) return auto?false:loadArrow(n);
   { let _pi=DB.items[n], _pp=G.player; // [펫 2단계] 개수를 줄이기 전에 처리 — 대상이 없으면 재료가 줄지 않는다
     if(_pi&&_pp&&(_pp.inventory[n]||0)>0&&(_pi.effect==='tame'||_pi.effect==='incubator')){
       if(auto) return false;
@@ -77927,7 +78046,7 @@ function showInvModal(tab = G.invTab || 'all'){
     if(i.type === '퀘스트아이템') {
       btn = `<span style="font-size:11px; color:var(--text-dim); padding:4px 6px;">📜 퀘스트</span>`;
     } else if(i.type === '소모품') {
-      btn = `<button onclick="event.stopPropagation();useItem('${safeK}');showInvModal()" class="m-btn ok">사용</button>`;
+      btn = `<button onclick="event.stopPropagation();useItem('${safeK}');showInvModal()" class="m-btn ok">${!i.ammo?'사용':currentArrow(p,DB)===k?'✔ 장전됨':'장전'}</button>`;
     } else if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(i.type)) {
       let slotType = data.equippedSlot || (i.type === 'Accessory' ? '악세1' : i.type);
       btn = `<button onclick="event.stopPropagation();${isEq ? `unequipItem('${slotType}')` : `equipItem('${safeK}')`}" class="m-btn" style="background:${isEq?'var(--red-light)':'var(--green)'}; color:#fff; border:none; padding:4px 8px; border-radius:3px;">${isEq?'해제':'장착'}</button>`;
@@ -79506,7 +79625,7 @@ function showItemDetail(n){
 
   let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:11px;color:var(--text-dim)">보유: ${q}</div>${equipReqHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
   let a=[{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
-  if(it.type==='소모품'&&q>0)a.unshift({label:'사용',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
+  if(it.type==='소모품'&&q>0)a.unshift({label:!it.ammo?'사용':currentArrow(p,DB)===n?'✔ 장전됨':'장전',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
   if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type)){
     if(isEq){ let sl=Object.keys(p.equip).find(k=>p.equip[k]===n); a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl);}}); }
     else if(q>0) a.unshift({label:'장착',cls:'ok',action:()=>{equipItem(n);}});
@@ -88042,6 +88161,13 @@ function gearBuffOn(p, id) {
 }
 
 // sets: combo-engine.js만 넘긴다. {fx, list:[{id,label,fields}]} 이미 모은 fx에 세트 효과를 카드·장비와 같은 규칙으로 더한다.
+// 지금 쏘는 화살: 장전한 화살(p.arrow)이 남아 있으면 그것, 아니면 가방의 첫 화살. 없으면 null
+function currentArrow(p, DB) {
+  var inv = (p && p.inventory) || {};
+  function ok(n) { return inv[n] > 0 && DB.items[n] && DB.items[n].ammo; }
+  return ok(p && p.arrow) ? p.arrow : (Object.keys(inv).find(ok) || null);
+}
+
 function collectItemEffects(p, DB, parseItem, sets) {
   var fx = sets ? sets.fx : makeEmptyItemEffects();
   if (!p || !p.equip || typeof parseItem !== 'function' || !DB || !DB.items) return fx;
@@ -89644,10 +89770,10 @@ function getActiveLoadout(p, DB, parseItem) {
     }
   });
 
-  // 사용 중인 화살: calcStats의 화살 계산과 같은 규칙(활을 들었을 때 인벤토리의 첫 화살)
+  // 사용 중인 화살: calcStats의 화살 계산과 같은 규칙(활을 들었을 때 currentArrow)
   var bow = p.equip['무기'] && parseItem(p.equip['무기']);
   if (bow && bow.base && bow.base.wType === '활') {
-    var arrow = Object.keys(p.inventory || {}).find(function (n) { return DB.items[n] && DB.items[n].ammo && p.inventory[n] > 0; });
+    var arrow = currentArrow(p, DB);
     if (arrow) loadout.push({ key: arrow, kind: 'ammo', source: arrow });
   }
 
@@ -91198,14 +91324,12 @@ function svcCraftRate(sk,lv,s){
 function svcCraftMaterials(name,lv,product){
   let sk=DB.skills[name];
   if(sk && sk.mats && sk.mats[lv]) return sk.mats[lv];
-  if(name==='화살 제조') return {'목재':5,'부드러운 털':1};
   if(name==='철 제조') return {'철광석':1+lv};
   if(name==='속성석 제조') return {'속성석 원석':2+lv};
   if(name==='강철 제조') return {'철':1+lv,'석탄':1};
   return {};
 }
 function svcCraftOutputNames(name,lv,pharmacyProduct){
-  if(name==='화살 제조') return ['화살'];
   if(name==='단검 제작') return [['나이프','카타르','쇼텔'][lv-1]||'나이프'];
   if(name==='검 제작') return [['소드','롱소드','카타나'][lv-1]||'소드'];
   if(name==='양손검 제작') return ['카타나'];
@@ -91219,7 +91343,6 @@ function svcCraftOutputNames(name,lv,pharmacyProduct){
   return [];
 }
 function svcCraftOutputLabel(name,lv,pharmacyProduct){
-  if(name==='화살 제조') return '화살 x100';
   if(name==='철 제조') return `철 x${lv}`;
   if(name==='강철 제조') return `강철 x${lv}`;
   if(name==='속성석 제조') return '속성석 랜덤';
@@ -91364,6 +91487,40 @@ window.servicePharmacyBatch = function(idx,requested){
   }
   svcShowCraftHub(name);
 };
+// ── 화살 제조 — 원작 create_arrow_db. 물건 하나 → 정해진 화살, 실패 없음 ──
+function svcArrowSources(p){ return Object.keys(DB.arrowCraft||{}).filter(k=>((p.inventory&&p.inventory[k])||0)>0); }
+function svcArrowMax(p,src){
+  return Math.max(0,Math.min(100,(p.inventory&&p.inventory[src])||0,Math.floor((p.sp||0)/DB.skills['화살 제조'].spCost)));
+}
+function svcArrowRows(){
+  let p=G.player, sp=DB.skills['화살 제조'].spCost, list=window.__svcArrowSources=svcArrowSources(p);
+  let head=`<div style="padding:8px 4px 4px;"><b style="font-size:11px;">🏹 화살 제조</b> <span style="font-size:11px;color:var(--text-dim);">물건 하나를 화살로 바꿉니다 · 실패 없음 · SP ${sp}/회</span></div>`;
+  if(!list.length) return head+'<div style="padding:4px 4px 10px;color:var(--text-dim);font-size:11px;">화살로 바꿀 수 있는 물건이 가방에 없습니다. 젤로피 · 나무 조각 · 철광석 · 속성석 등으로 만들 수 있습니다.</div>';
+  return head+list.map((src,i)=>{
+    let max=svcArrowMax(p,src), dis=max<1?'disabled':'';
+    let out=Object.entries(DB.arrowCraft[src]).map(([a,n])=>`${svcHtml(a)} ${n}`).join(' · ');
+    return `<div style="padding:6px 4px;border-bottom:1px dashed var(--border);">
+      <div style="font-size:11px;">${(DB.items[src]||{}).emoji||'📦'} <b>${svcHtml(src)}</b> <span style="color:var(--text-dim);">보유 ${p.inventory[src]}</span> → ${out}</div>
+      <div style="display:flex;gap:3px;margin-top:4px;">
+        <button class="m-btn" onclick="serviceArrowCraft(${i},1)" ${dis}>1회</button>
+        <button class="m-btn" onclick="serviceArrowCraft(${i},10)" ${dis}>10회</button>
+        <button class="m-btn ok" onclick="serviceArrowCraft(${i},'max')" ${dis}>최대 ${max}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.serviceArrowCraft = function(idx,requested){
+  let p=G.player, src=(window.__svcArrowSources||[])[idx], make=(DB.arrowCraft||{})[src];
+  if(!make || !((p.skills&&p.skills['화살 제조'])>0)) return;
+  let max=svcArrowMax(p,src), count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
+  if(count<=0){ log('⚠ <b>[화살 제조]</b> 재료 또는 SP가 부족합니다.','warning'); return; }
+  p.sp-=DB.skills['화살 제조'].spCost*count;
+  p.inventory[src]-=count; if(p.inventory[src]<=0) delete p.inventory[src];
+  let got=Object.entries(make).map(([a,n])=>{ p.inventory[a]=(p.inventory[a]||0)+n*count; return `${a} ${(n*count).toLocaleString()}개`; });
+  log(`🏹 <b>[화살 제조]</b> ${svcHtml(src)} ${count}개 → ${got.join(', ')}`,'loot');
+  if(typeof checkQuestGather==='function') checkQuestGather();
+  svcSave(); updateUI(); svcShowCraftHub('화살 제조');
+};
 function svcShowCraftHub(focusName){
   let p=G.player;
   window.__svcCraftRecipes=[];
@@ -91375,7 +91532,8 @@ function svcShowCraftHub(focusName){
       let manualsMissing = svcPharmacyRecipeList(p).length===0;
       svcPharmacyRecipeList(p).forEach(rid=>{ rows+=svcPharmacyCard(rid,DB.production[rid]); });
       if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:11px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
-    }else rows+=svcCraftCard(name,null);
+    }else if(name==='화살 제조') rows+=svcArrowRows();
+    else rows+=svcCraftCard(name,null);
   });
   let head = focusName ? `<div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
   openModal('🛠️ 제조',head+(rows||'<div style="padding:10px;color:var(--text-dim);">배운 제조 스킬이 없습니다.</div>'),[{label:'닫기',action:()=>{}}]);
