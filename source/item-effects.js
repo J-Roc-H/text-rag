@@ -974,7 +974,15 @@ function turnUndeadChance(p, s, m, lv) {
   return Math.min(700, 20 * lv + luk + (s.int || 0) + p.baseLv + 200 - Math.floor(200 * m.currentHp / (m.maxHp || m.hp))) / 1000;
 }
 // 자동 사냥이 지금 써도 소용없는 약화 스킬을 고르지 않게 한다
+function stealChance(s,t,lv){
+  if(!t?.drops||t._stolen||isBossType(t)||t.isSlave||mobHeldBy(t)||t.statusEffects?.stoneWait>0) return 0;
+  if(!Object.keys(t.drops).some(k=>t.drops[k]>0&&DB.items[k]&&DB.items[k].type!=='카드')) return 0;
+  return Math.max(0,Math.trunc(((s.dex||0)-(t.dex||0))/2)+lv*6+4);
+}
 function debuffIsIdle(name, m, mobs) {
+  if (name === '렉스 디비나') return _mobHas(m,'silence');
+  if (name === '스톤 커스') return !!mobHeldBy(m)||_mobHas(m,'stoneWait')||mobElem(m)==='불사속성';
+  if (name === '프로보크') return !(m.def>0||m.softDef>0);
   if (name === '앵클 스네어') return !ankleTarget(mobs);
   if (name === '클로즈 컨파인') return (m.distance || 1) > 1 || _mobHas(m, 'confine');
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
@@ -1360,6 +1368,28 @@ function monsterSwings(m,clock,elapsed){
   return Math.min(5,Math.floor(total/delay));
 }
 const BOLT_ELEMENTS={'화이어 볼트':'화속성','콜드 볼트':'수속성','라이트닝 볼트':'풍속성'};
+// 스킬은 재사용 가능 시각(ms), 도망(__flee)은 남은 행동 횟수로 관리한다.
+function skillWait(name,now=Date.now()){
+  const until=G.cooldowns[name];
+  if(!until) return 0;
+  if(until>now) return until-now;
+  delete G.cooldowns[name];
+  return 0;
+}
+function waitLabel(ms){
+  return (ms>=1000?Math.ceil(ms/1000):Math.ceil(ms/100)/10)+'초';
+}
+function startSkillWait(name,skill,s){
+  if(skill.cooldown==='ASPD'){
+    G.cooldowns[name]=Date.now()+s.aspdDelay;
+    return;
+  }
+  if(!(skill.cooldown>0)) return;
+  let delay=skill.cooldown;
+  if(isMagicJobCode(skill.job)) delay=Math.floor(delay*(1-skillCastReduction(s,name)*0.5));
+  if(s.bragiDelayReduce) delay=Math.floor(delay*(1-s.bragiDelayReduce));
+  if(delay>0) G.cooldowns[name]=Date.now()+delay;
+}
 function boltTiming(name,lv,s){
   if(!BOLT_ELEMENTS[name]) return null;
   return {

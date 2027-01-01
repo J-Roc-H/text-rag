@@ -507,9 +507,9 @@ html[data-theme="dark"] .stat-tooltip {
 .hb-name{font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:96%;text-align:center;}
 .hb-cd{position:absolute;bottom:1px;right:3px;font-size:11px;color:#e74c3c;font-weight:bold;}
 /* ── [UI-③] 핫바 슬롯 상태 ── */
-.hotbar-slot.nosp{opacity:.45;filter:grayscale(.6);}
-.hotbar-slot.cd .hb-icon,.hotbar-slot.cd .hb-name{opacity:.35;}
-.hb-cd-ov{position:absolute;inset:0;background:rgba(20,30,40,0.35);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;}
+.hotbar-slot.nosp:not(.cd){opacity:.45;filter:grayscale(.6);}
+.hotbar-slot.cd .hb-icon{visibility:hidden;}
+.hb-cd-ov{position:absolute;inset:0 0 18px;background:#344f68;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;pointer-events:none;}
 .hotbar-slot.used{animation:hbFlash .3s ease;}
 @keyframes hbFlash{0%{background:#fff3c4;border-color:var(--gold);box-shadow:0 0 8px rgba(241,196,15,.7);}100%{box-shadow:none;}}
 .hb-list-row{display:flex;align-items:center;gap:8px;padding:5px 6px;cursor:pointer;border-radius:3px;font-size:11px;}
@@ -71618,7 +71618,7 @@ const DB_SKILLS = {
   // ── [Rank 1] 소드맨 기본 스킬 ──
   "한손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 ATK +4×Lv.", effect:null },
   "양손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, req:{"한손검 수련":1}, emoji:"⚔️", desc:"양손검 ATK +4×Lv.", effect:null },
-  "배쉬":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>l<=5?8:15, cooldown:2000, emoji:"⚔️", desc:"강력한 물리 타격. Lv6 이상+급소치기: 스턴 확률.", effect(p,s,t,slv){ let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.0+slv*0.3),t,s,t.softDef,t.def,true)); t.currentHp-=d; if(slv>=6&&p.skills["급소치기"]&&d>0&&applyMobStatus(t,'stun',{chance:0.05*(slv-5),srcLv:p.baseLv,log})){ return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해! 스턴!`, type:'crit'}; } return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }}
+  "배쉬":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>l<=5?8:15, cooldown:'ASPD', emoji:"⚔️", desc:"공격 간격마다 사용 가능. 강력한 물리 타격. Lv6 이상+급소치기: 스턴 확률.", effect(p,s,t,slv){ let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.0+slv*0.3),t,s,t.softDef,t.def,true)); t.currentHp-=d; if(slv>=6&&p.skills["급소치기"]&&d>0&&applyMobStatus(t,'stun',{chance:0.05*(slv-5),srcLv:p.baseLv,log})){ return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해! 스턴!`, type:'crit'}; } return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }}
 
 // ══════════════════════════════════════════════
 // ── [Rank 1] 소드맨 스킬 ──
@@ -71732,7 +71732,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 "올빼미의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, emoji:"🦉", desc:"레벨마다 DEX +1. 활 공격력과 명중이 함께 오릅니다.", effect:null },
 "독수리의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, req:{"올빼미의 눈":3}, emoji:"🦅", desc:"활 공격 사거리·데미지 증가.", effect:null },
-"더블 스트레이핑":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:1200, emoji:"🏹", desc:"활과 화살 1개로 두 번 타격합니다. 한 타당 ATK 100~190%.", effect(p,s,t,slv){
+"더블 스트레이핑":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:'ASPD', emoji:"🏹", desc:"공격 간격마다 사용 가능. 활과 화살 1개로 두 번 타격합니다. 한 타당 ATK 100~190%.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(90+slv*10)/100,t,s,t.softDef,t.def,true))*2;
   t.currentHp-=d;
   return {msg:`🏹 <b>[더블 스트레이핑 Lv.${slv}]</b> 2연사! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
@@ -71926,7 +71926,7 @@ const DB_SKILLS = {
   if(typeof renderMonsters==='function') renderMonsters();
   return {msg:`🌑 <b>[하이딩 Lv.${slv}]</b> 은신! 전투 이탈.`, type:'system'};
 }},
-"인베넘":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:2000, emoji:"☠️", desc:"독속성 물리 피해 및 독 부여.", effect(p,s,t,slv){
+"인베넘":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:'ASPD', emoji:"☠️", desc:"공격 간격마다 사용 가능. 독속성 물리 피해 및 독 부여.", effect(p,s,t,slv){
   let d=elemDmg(DB,"독속성",t,elemDmg(DB,"독속성",t,physicalCardDamage(skillAttack(p,s,t,DB),t,s,t.softDef,t.def,true)+15*slv));
   t.currentHp-=d;
   d>0&&applyMobStatus(t,'poison',{chance:0.1+slv*0.04,srcLv:p.baseLv,log});
@@ -71999,7 +71999,7 @@ const DB_SKILLS = {
   showVendingModal(slv);
   return {msg:`🏪 <b>[노점 개설 Lv.${slv}]</b> 노점 설정 창을 열었습니다.`, type:'system'};
 }},
-"매머나이트":{ rank:1, job:"JOB_MER", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>5, cooldown:1500, emoji:"💰", zenyCost:l=>100*l, desc:"레벨당 100제니를 써서 ATK 150~600% 피해. 제니가 부족하면 자동사냥에서 건너뜁니다.", effect(p,s,t,slv){
+"매머나이트":{ rank:1, job:"JOB_MER", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>5, cooldown:'ASPD', emoji:"💰", zenyCost:l=>100*l, desc:"공격 간격마다 사용 가능. 레벨당 100제니를 써서 ATK 150~600% 피해. 제니가 부족하면 자동사냥에서 건너뜁니다.", effect(p,s,t,slv){
   // [P1-06] 원작(RO_스킬_레벨별_수치_테이블 「매머나이트」): 제니 100z×Lv 고정, ATK 100%+50%×Lv(Lv1 150%~Lv10 600%)
   let cost=this.zenyCost(slv);
   if((p.zeny||0)<cost) return {msg:`💰 <b>[매머나이트]</b> 제니 부족! (필요: ${cost}z)`, type:'miss'};
@@ -73143,12 +73143,12 @@ function castPotionPitcher(level){
   if(!tier) return;
   let item = tier.item;
   if((p.inventory && p.inventory[item] || 0) <= 0){ log(`❌ <b>[포션 피쳐]</b> ${item}이(가) 부족합니다.`, 'error'); return; }
-  let cost = typeof sk.spCost === 'function' ? sk.spCost(level) : sk.spCost;
-  if(p.sp < cost){ log(`⚠ SP 부족! 필요: ${cost} / 현재: ${p.sp}`, 'error'); return; }
-  if(G.cooldowns["포션 피쳐"] > 0){ log(`⏳ <b>[포션 피쳐]</b> 쿨타임 중`, 'warning'); return; }
-  p.sp -= cost;
-  let s = calcStats();
-  if(sk.cooldown > 0) G.cooldowns["포션 피쳐"] = Math.max(1, Math.round(sk.cooldown / (s.aspdDelay||300)));
+  const s=calcStats(), cost=skillSpCost(sk,level,s);
+  if(p.sp<cost){ log('포션 피쳐에 SP가 '+(cost-p.sp)+' 부족합니다.', 'error'); return; }
+  const wait=skillWait('포션 피쳐');
+  if(wait){ log('포션 피쳐 재사용까지 '+waitLabel(wait)+' 남았습니다.', 'warning'); return; }
+  p.sp-=cost;
+  startSkillWait('포션 피쳐',sk,s);
   p.inventory[item]--; if(p.inventory[item] <= 0) delete p.inventory[item];
   let result = sk.effect(p, s, null, level);
   if(result) log(result.msg, result.type || 'heal');
@@ -74617,6 +74617,7 @@ function loadCharacter(i){
     activeSlot = -1;
     return;
   }
+  G.cooldowns={}; G.buffTick=0; G.skillTiers=null;
   G.player = p; G.bossRoomIn = null; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
   const airshipRestored=typeof airshipRestore==='function' && airshipRestore();
   G.vendingSlots = []; G.lastVendingCheck = 0; // [P1-16] 이전 캐릭터의 노점이 새 캐릭터로 새지 않게(재고는 위 로드에서 환급됨)
@@ -75139,9 +75140,8 @@ function ensureSettings(p){
 // opts.summary 있으면 획득 내역을 집계
 // 스틸·스내쳐 공통(원작 pc.cpp pc_steal_item). 드롭 목록을 앞에서부터 굴려 하나만 훔치고, 훔친 몬스터에게는 다시 통하지 않는다
 function stealItem(p, s, t, lv){
-  if(!t || !t.drops || t._stolen || isBossType(t) || t.isSlave || mobHeldBy(t) || (t.statusEffects && t.statusEffects.stoneWait>0)) return '';
-  let rate=Math.trunc(((s.dex||0)-(t.dex||0))/2)+lv*6+4;
-  if(rate<1) return '';
+  const rate=stealChance(s,t,lv);
+  if(!rate) return '';
   for(const [k,dropRate] of Object.entries(t.drops)){
     let it=DB.items[k];
     if(!it || it.type==='카드' || Math.random()*100>=dropRate*rate/100) continue;
@@ -76418,7 +76418,7 @@ function updateUI(){
 	el.className='eq-slot-item has';}
     else {el.textContent='—'; el.className='eq-slot-item';}
   });
-  renderInvPanel(); renderMonsters(); renderChar(); renderStatusHUD(); renderHotbar(); updateUnlocks(); updateActionStatus(); updateContextActions(); renderSituation();
+  renderInvPanel(); renderMonsters(); renderChar(); renderStatusHUD(); renderHotbar(s); updateUnlocks(); updateActionStatus(); updateContextActions(); renderSituation();
 }
 // [P1-13] 소지 무게 요약 — 색 구간은 실제 패널티 구간([P2-02]: 50 자연회복정지 / 70 자동스킬금지 / 90 ASPD)
 function weightInfo(s){
@@ -77981,22 +77981,18 @@ function processTurn(){
       if(manualOverride?.type==='skill'&&!pick) sUsed=true;
       function pickPlayerSkill(p, s){
       const mySkillNames = Object.keys(effSkills);
-      // ── 쿨다운 틱 차감 (매 턴마다) ──
-      Object.keys(G.cooldowns).forEach(sn=>{
-        if(G.cooldowns[sn] > 0) G.cooldowns[sn]--;
-        if(G.cooldowns[sn] <= 0) delete G.cooldowns[sn];
-      });
+      if(G.cooldowns.__flee>0&&--G.cooldowns.__flee===0) delete G.cooldowns.__flee;
       if(combatWorld.cast) return null;
       if(combatWorld.delayMs>0){
         if(manualOverride) log('스킬 대기 중입니다.','warning');
         return null;
       }
       if(manualOverride&&manualOverride.type==='skill'){
-        const name=manualOverride.name, skill=DB.skills[name], lv=effSkills[name]||0;
+        const name=manualOverride.name, skill=DB.skills[name], lv=effSkills[name]||0, wait=skillWait(name);
         let reason='';
         if(!lv||!skill||!['액티브','버프'].includes(skill.type)||typeof skill.effect!=='function') reason='지금 사용할 수 없는 스킬입니다.';
         else if(se.silence||se.berserk) reason='침묵 또는 버서크 상태입니다.';
-        else if(G.cooldowns[name]) reason='재사용까지 '+G.cooldowns[name]+'턴 남았습니다.';
+        else if(wait) reason='재사용까지 '+waitLabel(wait)+' 남았습니다.';
         else if(bowSkillBlock(skill,s)) reason=bowSkillBlock(skill,s);
         else if(skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) reason=skill.zenyCost(lv)+'제니가 필요합니다.';
         else if(!canUseSkillItemCost(p,skill)) reason='재료가 부족합니다.';
@@ -78010,7 +78006,7 @@ function processTurn(){
       }
 
       if(p.statusEffects&&(p.statusEffects.silence||p.statusEffects.berserk)) return null; // 침묵·버서크: 평타만
-      // [P2-02] 무게 70% 초과 — 자동 스킬 사용 불가 (평타만). 쿨다운 차감은 위에서 이미 끝났음
+      // [P2-02] 무게 70% 초과 — 자동 스킬 사용 불가 (평타만).
       if(s.weightNoAutoSkill){
         let _wNow = Date.now();
         if(!G._wSkillWarnAt || _wNow - G._wSkillWarnAt >= 30000){
@@ -78020,15 +78016,8 @@ function processTurn(){
         return null;
       }
 
-      // ── 스킬 선택: 티어별 고정 순서 큐 포인터 방식 ──
-      // G.skillTiers = { high:[], mid:[], low:[] }  — 배운 스킬을 티어별로 고정 순서 저장
-      // G.tierIdx    = { high:0, mid:0, low:0 }     — 각 티어의 현재 포인터
-      // 매 전투 진입 시 또는 스킬 변동 시 재빌드
-      // 사용 순서: high[ptr]이 쿨다운 풀림 → 사용 → ptr++ → 다음 턴
-      //            high[ptr]이 쿨다운 중   → mid[ptr] 시도 → low[ptr] 시도
-      //            고티어 쿨이 다 찼으면 다시 고티어부터
-
-      // 티어 큐 빌드 (스킬 목록이 바뀌었을 때만)
+      // 등록한 공격 스킬만 등급별로 순환한다. 치료는 현재 증상이 있을 때만 따로 선택한다.
+      const cures={해독:['poison'],큐어:['blind','chaos','silence'],리커버리:['poison','stone','sleep','silence','blind','chaos','curse']};
       // 전투 자동 로테이션에서 제외할 no-op·제조·유틸 스킬
       const _NC=new Set(['몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
         '파머시','화살 제조','단검 제작','검 제작','양손검 제작','도끼 제작','너클 제작','메이스 제작','창 제작',
@@ -78045,8 +78034,7 @@ function processTurn(){
         let h=[],m=[],l=[];
         allActSkills.forEach(sn=>{
           let rank=(DB.skills[sn]&&DB.skills[sn].rank)||0;
-          let isHeal=(sn==='응급치료'||sn==='힐'||sn==='리저렉션');
-          if(isHeal) return;
+          if(sn==='응급치료'||sn==='힐'||cures[sn]) return;
           if(rank>=3)      h.push(sn);  // high: 최상위 광역 (메테오/스톰가스트/로버/그라비)
           else if(rank===2) m.push(sn);  // mid:  중위 공격 (유피텔/사이트래셔/프로스트노바 등)
           else if(rank===1) l.push(sn);  // low:  하위 보조/단일 (볼트류/어스스파이크/콰그마이어)
@@ -78062,7 +78050,7 @@ function processTurn(){
 
       function affordable(name,lv=effSkills[name]){
         const skill=DB.skills[name];
-        return !G.cooldowns[name] && !bowSkillBlock(skill,s) && (!skill.zenyCost||(p.zeny||0)>=skill.zenyCost(lv))
+        return !skillWait(name) && !bowSkillBlock(skill,s) && (!skill.zenyCost||(p.zeny||0)>=skill.zenyCost(lv))
           && canUseSkillItemCost(p,skill) && p.sp>=skillSpCost(skill,lv,s);
       }
       const threshold=p.options.healHpPct??60;
@@ -78080,6 +78068,9 @@ function processTurn(){
         }
       }
 
+      for(const [name,keys] of Object.entries(cures)){
+        if(allActSkills.includes(name)&&keys.some(k=>se[k])&&affordable(name)) return name;
+      }
       // 불사속성 공격에는 한 번 더 자가 회복할 SP를 남긴다.
       if(threshold>0 && p.hp>=p.maxHp*threshold/100 && allActSkills.includes('힐')
           && mobElem(t)==='불사속성' && affordable('힐')
@@ -78095,9 +78086,9 @@ function processTurn(){
           let sn=arr[idx];
           let slv=effSkills[sn]||0; if(!slv) continue;
           if(sn==='아이스 월'&&!G.battles.some(canIceWallBlock)) continue;
-          if(sn==='큐어'&&!['silence','blind','chaos'].some(k=>se[k])) continue;
-          if(sn==='리커버리'&&!['poison','stone','sleep','silence','blind','chaos','curse'].some(k=>se[k])) continue;
-          if(sn==='해독'&&!se.poison) continue;
+          if((sn==='세이프티 월'||sn==='세이프티 월 (프리스트)')&&se.safetyWall) continue;
+          if(sn==='화이어 월'&&se.fireWall) continue;
+          if(sn==='스틸'&&!stealChance(s,t,slv)) continue;
           if(sn==='인베넘'&&!elemRate(DB.elementMatrix,'독속성',mobElem(t),mobElemLv(t))) continue;
           if(bossResistsSkill(sn,t)||debuffIsIdle(sn,t,G.battles)) continue;
           const element=BOLT_ELEMENTS[sn];
@@ -78134,6 +78125,7 @@ function processTurn(){
           for(let sn of buffCandidates){
             const key=DB.skills[sn].buffKey;
             if(key&&se[key]&&!(sn==='블레싱'&&(se.curse||se.stone))) continue;
+            if(sn==='슬로우 포이즌'&&!se.poison) continue;
             if(sn==='시그넘 크루시스'&&!G.battles.some(m=>['암속성','불사속성'].includes(m.element))) continue;
             if(!affordable(sn)) continue;
             buffPick=sn; break;
@@ -78150,11 +78142,7 @@ function processTurn(){
         const timing=boltTiming(pick,slv,s);
         if(timing){
           combatWorld.delayMs=timing.delay;
-        }else if(skObj.cooldown>0){
-          let effCd=isMagicJobCode(skObj.job)?Math.floor(skObj.cooldown*(1-skillCastReduction(s,pick)*0.5)):skObj.cooldown;
-          if(s.bragiDelayReduce) effCd=Math.floor(effCd*(1-s.bragiDelayReduce));
-          G.cooldowns[pick]=Math.max(1,Math.round(effCd/s.aspdDelay));
-        }
+        }else startSkillWait(pick,skObj,s);
 
         commitSkillItemCost(p, skObj); // [제조·파머시 통합 v0.2]
         let _battleHpBefore=G.battles.map(_m=>[_m,_m.currentHp]);
@@ -80904,9 +80892,9 @@ function useSkill(name){
   let cost = getSkillSpCost(typeof sk.spCost === 'function' ? sk.spCost(slv) : sk.spCost, s);
   if(p.sp < cost){ log(`⚠ SP 부족! 필요: ${cost} / 현재: ${p.sp}`, 'error'); closeModal(); return; }
 
-  // 쿨타임 체크 (틱 방식)
-  if(G.cooldowns[name] > 0){
-    log(`⏳ <b>[${name}]</b> 쿨타임 중`, 'warning');
+  const wait=skillWait(name);
+  if(wait){
+    log('['+name+'] 재사용까지 '+waitLabel(wait)+' 남았습니다.', 'warning');
     closeModal(); return;
   }
 
@@ -80921,9 +80909,9 @@ function useSkill(name){
     closeModal(); return;
   }
 
-  // SP 소모 및 쿨타임 등록 (틱 방식 — 자동 로테이션과 동일)
+  // SP와 재사용 시간은 자동 사용과 같은 기준을 쓴다.
   p.sp -= cost;
-  if(sk.cooldown > 0) G.cooldowns[name] = Math.max(1, Math.round(sk.cooldown / (s.aspdDelay||300)));
+  startSkillWait(name,sk,s);
   let t = G.battles.length > 0 ? G.battles[0] : null;
   // 공격 대상이 필요한 스킬인데 전투 중이 아니면 취소 후 SP/쿨 복구
   if(!t && sk.type === '액티브'){
@@ -88397,18 +88385,45 @@ function getHotbarEmoji(slot){
   return '?';
 }
 
-function renderHotbar(){
+let hotbarClock;
+function refreshHotbarWaits(){
+  clearTimeout(hotbarClock);
+  if(!G.player||G.silentMode) return;
+  let next=Infinity;
+  for(const key of HOTBAR_KEYS){
+    const slot=G.player.hotbar?.[key];
+    if(slot?.type!=='skill') continue;
+    const btn=$('hb-slot-'+key), label=btn?.querySelector?.('.hb-cd-ov');
+    if(!label) continue;
+    const left=skillWait(slot.name);
+    if(!left){
+      label.remove();
+      btn.classList.remove('cd');
+      continue;
+    }
+    label.textContent=waitLabel(left);
+    const step=left>1000?1000:100;
+    next=Math.min(next,left%step||step);
+  }
+  if(Number.isFinite(next)) hotbarClock=setTimeout(refreshHotbarWaits,next);
+}
+function renderHotbar(stats){
   let hg=$('hotbar-grid'); if(!hg) return;
   let p=G.player; if(!p){ hg.innerHTML=''; return; }
-  let hb=p.hotbar||{};
+  stats=stats||calcStats();
+  const levels=getEffectiveSkills(p,stats);
+  const now=Date.now(), hb=p.hotbar||{};
   let h='', firstEmpty=HOTBAR_KEYS.find(k=>!hb[k]);
   hg.classList.toggle('no-slots',HOTBAR_KEYS.every(k=>!hb[k])); // 휴대폰: 등록한 칸과 추가 칸 하나만 보인다
   HOTBAR_KEYS.forEach(k=>{
     let slot=hb[k];
     let cdTxt='';
     if(slot){
-      if(slot.type==='skill'&&(G.cooldowns[slot.name]||0)>0) cdTxt=G.cooldowns[slot.name];
-      if(slot.type==='action'&&slot.name==='도망'&&(G.cooldowns['__flee']||0)>0) cdTxt=G.cooldowns['__flee'];
+      if(slot.type==='skill'){
+        const left=skillWait(slot.name,now);
+        if(left) cdTxt=waitLabel(left);
+      }
+      if(slot.type==='action'&&slot.name==='도망'&&(G.cooldowns['__flee']||0)>0) cdTxt=G.cooldowns['__flee']+'턴';
     }
     if(slot){
       let em=getHotbarEmoji(slot);
@@ -88416,9 +88431,9 @@ function renderHotbar(){
       // [UI-③] 상태 클래스: cd=쿨다운 오버레이, nosp=SP 부족 흐림
       let stCls='';
       if(cdTxt) stCls+=' cd';
-      else if(slot.type==='skill'){
-        let _sk=DB.skills[slot.name];
-        if(_sk){ let _slv=p.skills[slot.name]||1; let _cost=typeof _sk.spCost==='function'?_sk.spCost(_slv):_sk.spCost; if(_cost&&p.sp<_cost) stCls+=' nosp'; }
+      if(slot.type==='skill'){
+        const skill=DB.skills[slot.name];
+        if(skill&&p.sp<skillSpCost(skill,levels[slot.name]||1,stats)) stCls+=' nosp';
       }
       h+=`<button class="hotbar-slot${stCls}" id="hb-slot-${k}" onclick="hotbarTap('${k}')" onpointerdown="hotbarPointerDown(event,'${k}')" onpointerup="hotbarPointerEnd()" onpointerleave="hotbarPointerEnd()" onpointercancel="hotbarPointerCancel('${k}')" title="${slot.name} (${k.toUpperCase()})"><span class="hb-key">${k.toUpperCase()}</span><span class="hb-icon">${em}</span><span class="hb-name">${nm}</span>${cdTxt?`<span class="hb-cd-ov">${cdTxt}</span>`:''}</button>`;
     } else {
@@ -88426,6 +88441,7 @@ function renderHotbar(){
     }
   });
   hg.innerHTML=h;
+  refreshHotbarWaits();
 }
 
 function openHotbarModal(key){
@@ -89984,7 +90000,15 @@ function turnUndeadChance(p, s, m, lv) {
   return Math.min(700, 20 * lv + luk + (s.int || 0) + p.baseLv + 200 - Math.floor(200 * m.currentHp / (m.maxHp || m.hp))) / 1000;
 }
 // 자동 사냥이 지금 써도 소용없는 약화 스킬을 고르지 않게 한다
+function stealChance(s,t,lv){
+  if(!t?.drops||t._stolen||isBossType(t)||t.isSlave||mobHeldBy(t)||t.statusEffects?.stoneWait>0) return 0;
+  if(!Object.keys(t.drops).some(k=>t.drops[k]>0&&DB.items[k]&&DB.items[k].type!=='카드')) return 0;
+  return Math.max(0,Math.trunc(((s.dex||0)-(t.dex||0))/2)+lv*6+4);
+}
 function debuffIsIdle(name, m, mobs) {
+  if (name === '렉스 디비나') return _mobHas(m,'silence');
+  if (name === '스톤 커스') return !!mobHeldBy(m)||_mobHas(m,'stoneWait')||mobElem(m)==='불사속성';
+  if (name === '프로보크') return !(m.def>0||m.softDef>0);
   if (name === '앵클 스네어') return !ankleTarget(mobs);
   if (name === '클로즈 컨파인') return (m.distance || 1) > 1 || _mobHas(m, 'confine');
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
@@ -90370,6 +90394,28 @@ function monsterSwings(m,clock,elapsed){
   return Math.min(5,Math.floor(total/delay));
 }
 const BOLT_ELEMENTS={'화이어 볼트':'화속성','콜드 볼트':'수속성','라이트닝 볼트':'풍속성'};
+// 스킬은 재사용 가능 시각(ms), 도망(__flee)은 남은 행동 횟수로 관리한다.
+function skillWait(name,now=Date.now()){
+  const until=G.cooldowns[name];
+  if(!until) return 0;
+  if(until>now) return until-now;
+  delete G.cooldowns[name];
+  return 0;
+}
+function waitLabel(ms){
+  return (ms>=1000?Math.ceil(ms/1000):Math.ceil(ms/100)/10)+'초';
+}
+function startSkillWait(name,skill,s){
+  if(skill.cooldown==='ASPD'){
+    G.cooldowns[name]=Date.now()+s.aspdDelay;
+    return;
+  }
+  if(!(skill.cooldown>0)) return;
+  let delay=skill.cooldown;
+  if(isMagicJobCode(skill.job)) delay=Math.floor(delay*(1-skillCastReduction(s,name)*0.5));
+  if(s.bragiDelayReduce) delay=Math.floor(delay*(1-s.bragiDelayReduce));
+  if(delay>0) G.cooldowns[name]=Date.now()+delay;
+}
 function boltTiming(name,lv,s){
   if(!BOLT_ELEMENTS[name]) return null;
   return {
@@ -92609,7 +92655,7 @@ window.servicePharmacyBatch = function(idx,requested){
   if(!recipe) return;
   let p=G.player, name='파머시', sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0;
   if(!sk||lv<=0) return;
-  if(G.cooldowns[name]>0){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
+  if(skillWait(name)){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
 
   let manual=recipe.requirements&&recipe.requirements.manual;
   if(manual && ((p.inventory&&p.inventory[manual])||0)<=0){
@@ -92643,7 +92689,7 @@ window.servicePharmacyBatch = function(idx,requested){
     }else fail++;
   }
   if(attempted>0){
-    if(sk.cooldown>0) G.cooldowns[name]=Math.max(1,Math.round(sk.cooldown/(s.aspdDelay||300)));
+    startSkillWait(name,sk,s);
     log(`⚗️ <b>[파머시]</b> ${svcHtml(recipe.result.item)} ${attempted}회 제조 · 성공 ${success} / 실패 ${fail}`,(success?'loot':'warning'));
     if(typeof checkQuestGather==='function') checkQuestGather();
     svcSave(); updateUI();
@@ -92706,7 +92752,7 @@ window.serviceCraftBatch = function(idx,requested){
   if(!recipe) return;
   let p=G.player, name=recipe.name, sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0;
   if(!sk||lv<=0) return;
-  if(G.cooldowns[name]>0){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
+  if(skillWait(name)){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
 
   let mats=svcCraftMaterials(name,lv,recipe.product);
   let missingMats=Object.keys(mats).filter(k=>!DB.items[k]);
@@ -92750,7 +92796,7 @@ window.serviceCraftBatch = function(idx,requested){
     }else fail++;
   }
   if(attempted>0){
-    if(sk.cooldown>0) G.cooldowns[name]=Math.max(1,Math.round(sk.cooldown/(s.aspdDelay||300)));
+    startSkillWait(name,sk,s);
     log(`🛠️ <b>[${name}]</b> ${attempted}회 제작 · 성공 ${success} / 실패 ${fail}`,(success?'loot':'warning'));
     if(typeof checkQuestGather==='function') checkQuestGather();
     svcSave(); updateUI();

@@ -211,6 +211,7 @@ function runUseSkill(DB, G, name) {
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
     'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk',
     'const noteBossRoomKill = () => {}, gainJobExp = () => {}, logKillSummary = () => {};\n' + consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
+      html.slice(html.indexOf('const MAGIC_JOB_CODES ='),html.indexOf('function isMagicJobCode')) + extractFunction(html,'function isMagicJobCode(') + '\n' +
       extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('function bowSkillBlock('),itemEffectsSrc.indexOf('function weaponSize(')) + '\n' +

@@ -1,9 +1,10 @@
 'use strict';
 // 스틸·스내쳐: 원작 pc_steal_item / RG_SNATCHER (2026-12-31)
 const assert = require('assert'), vm = require('vm'), { extractFunction, html, items } = require('./_item-effect-harness');
+const effects = require('fs').readFileSync(require.resolve('../source/item-effects.js'), 'utf8');
 const rolls = []; let calls = 0;
 const c = { DB: { items }, G: {}, isBossType: m => !!m.bossType, recordCombatEvent() {}, mobHeldBy: m => (m.statusEffects || {}).stun > 0 ? 'stun' : '', next: () => { calls++; return rolls.length ? rolls.shift() : 0.999999; } };
-vm.createContext(c); vm.runInContext('Math.random=()=>next();' + extractFunction(html, 'function stealItem(p, s, t, lv){') + ';this.steal=stealItem;', c);
+vm.createContext(c); vm.runInContext('Math.random=()=>next();' + extractFunction(effects,'function stealChance(') + extractFunction(html, 'function stealItem(p, s, t, lv){') + ';this.steal=stealItem;', c);
 const mob = o => Object.assign({ name: '시험', dex: 20, drops: { '젤로피': 50, '나이프': 1, '포링 카드': 0.04 }, statusEffects: {} }, o), p = () => ({ inventory: {} });
 const run = (t, dex, lv, ...r) => { rolls.length = 0; rolls.push(...r); calls = 0; const q = p(), got = c.steal(q, { dex }, t, lv); return { got, inv: q.inventory, calls, t }; };
 

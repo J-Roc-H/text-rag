@@ -897,7 +897,7 @@ window.servicePharmacyBatch = function(idx,requested){
   if(!recipe) return;
   let p=G.player, name='파머시', sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0;
   if(!sk||lv<=0) return;
-  if(G.cooldowns[name]>0){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
+  if(skillWait(name)){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
 
   let manual=recipe.requirements&&recipe.requirements.manual;
   if(manual && ((p.inventory&&p.inventory[manual])||0)<=0){
@@ -931,7 +931,7 @@ window.servicePharmacyBatch = function(idx,requested){
     }else fail++;
   }
   if(attempted>0){
-    if(sk.cooldown>0) G.cooldowns[name]=Math.max(1,Math.round(sk.cooldown/(s.aspdDelay||300)));
+    startSkillWait(name,sk,s);
     log(`⚗️ <b>[파머시]</b> ${svcHtml(recipe.result.item)} ${attempted}회 제조 · 성공 ${success} / 실패 ${fail}`,(success?'loot':'warning'));
     if(typeof checkQuestGather==='function') checkQuestGather();
     svcSave(); updateUI();
@@ -994,7 +994,7 @@ window.serviceCraftBatch = function(idx,requested){
   if(!recipe) return;
   let p=G.player, name=recipe.name, sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0;
   if(!sk||lv<=0) return;
-  if(G.cooldowns[name]>0){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
+  if(skillWait(name)){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
 
   let mats=svcCraftMaterials(name,lv,recipe.product);
   let missingMats=Object.keys(mats).filter(k=>!DB.items[k]);
@@ -1038,7 +1038,7 @@ window.serviceCraftBatch = function(idx,requested){
     }else fail++;
   }
   if(attempted>0){
-    if(sk.cooldown>0) G.cooldowns[name]=Math.max(1,Math.round(sk.cooldown/(s.aspdDelay||300)));
+    startSkillWait(name,sk,s);
     log(`🛠️ <b>[${name}]</b> ${attempted}회 제작 · 성공 ${success} / 실패 ${fail}`,(success?'loot':'warning'));
     if(typeof checkQuestGather==='function') checkQuestGather();
     svcSave(); updateUI();
