@@ -1368,7 +1368,7 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   if(stats&&stats.longRange===undefined) stats=farShot(stats,false);
   return plainPhysicalDamage(raw*applyOutgoingRaceElemSizeBossAtk(1,target,stats),target,stats,softDef,hardDef,allowRatio);
 }
-// 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경)
+// 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경·소울 브레이커)
 function plainPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio){
   softDef=mobSoftDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};

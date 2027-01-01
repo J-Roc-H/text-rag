@@ -2183,7 +2183,7 @@ const DB_SKILLS = {
   p.hp=Math.max(1,p.hp-selfDmg);
   G.battles.forEach(m=>{
     let el=skillElem(DB,"성속성",m);
-    let d=Math.max(el>0?1:0,Math.floor((s.baseAtk*applyOutgoingRaceElemSizeBossAtk(getOutgoingAtkPctMul(s),m,s)+s.matk*magicCardMul(m,s))*(1.5+slv*0.3)*el));
+    let d=Math.max(el>0?1:0,Math.floor((s.baseAtk*getOutgoingAtkPctMul(s)+s.matk*magicCardMul(m,s))*(1.5+slv*0.3)*el));
     m.currentHp-=d;
     if(d>0&&(mobElem(m)==='불사속성'||m.race==='악마')) applyMobStatus(m,'blind',{srcLv:p.baseLv,log});
   });
@@ -2629,7 +2629,7 @@ const DB_SKILLS = {
   return {...CARD_SPELLS['정신구 한꺼번에 모으기'](p),type:'system'};
 }}
 ,"소울 브레이커":{ rank:3, job:"JOB_SIN", type:"액티브", needsTarget:true, maxLv:10, spCost:l=>l<=5?20:30, req:{"더블 어택":5,"인베넘":5,"클로킹":3,"인챈트 포이즌":6}, emoji:"🌘", desc:"무기 공격과 INT 피해를 합칩니다. 물리 공격이 빗나가도 INT 피해는 적용됩니다.", effect(p,s,t,lv){
-  const physical=meleeSkillHits(s,t)?elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*lv,t,s,t.softDef,t.def,true)):0;
+  const physical=meleeSkillHits(s,t)?elemDmg(DB,p.weaponElement,t,plainPhysicalDamage(skillAttack(p,s,t,DB)*lv,t,s,t.softDef,t.def,true)):0;
   const mind=5*s.int*lv+500+Math.floor(Math.random()*501);
   t.currentHp-=physical+mind;
   return {msg:'🌘 소울 브레이커 · 물리 '+physical+' + INT '+mind+' 피해',type:'combat'};

@@ -55,5 +55,5 @@ for (const n of ['화이어 볼트', '네이팜 비트', '스톰 가스트', '�
 }
 for (const n of ['블리츠 비트', '랜드 마인', '애시드 테러', '데몬스트레이션', '돌 던지기']) { const o = { pl: { int: 50, dex: 50, skills: {} }, st: { int: 50 } }, base = hit(n, 1, o); assert(base > 0, n); assert.strictEqual(hit(n, 1, { ...o, st: { int: 50, ...cards.종족, ...magic } }), base, n); }
 assert(hit('배쉬', 1, { st: magic }) === hit('배쉬', 1));
-{ const o = { pl: { maxHp: 100, hp: 100 } }, base = hit('그랜드 크로스', 1, o); near(hit('그랜드 크로스', 1, { ...o, st: cards.종족 }), base * 1.1, '물리 절반'); near(hit('그랜드 크로스', 1, { ...o, st: magic }), base * 1.25, '마법 절반'); }
+{ const o = { pl: { maxHp: 100, hp: 100 } }, base = hit('그랜드 크로스', 1, o); near(hit('그랜드 크로스', 1, { ...o, st: cards.종족 }), base, '공격력 몫은 물리 카드를 받지 않는다'); near(hit('그랜드 크로스', 1, { ...o, st: magic }), base * 1.25, '마법 절반'); }
 console.log('OK - 물리 스킬 배율', Object.keys(ref).length, '종 원작과 일치');

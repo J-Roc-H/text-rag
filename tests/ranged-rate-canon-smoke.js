@@ -10,7 +10,8 @@ const RANGE = { '더블 스트레이핑': 9, '애로우 샤워': 9, '차지 애�
   배쉬: 1, '매그넘 브레이크': 0, 매머나이트: 1, 인베넘: 2, 피어스: 2, '브랜디쉬 스피어': 2, '볼링 배쉬': 2, '소닉 블로우': 1, '카트 레볼루션': 1, '백 스탭': 1, 기습: 0,
   인티미데이트: 1, '쉴드 차지': 3, '홀리 크로스': 2, 침투경: 2, '아수라 패황권': 2, 연환전신장: 2, 맹룡과강: 2, 진검백파도: 0 };
 const OWN = ['애로우 리펠', '육합권']; // 원작에 없는 스킬
-const IGNORES_CARDS = ['소울 브레이커']; // 원작은 추가 피해 카드를 아예 받지 않는다
+// 원작이 물리 추가 피해 카드를 받지 않는 스킬: IgnoreAtkCard, 그리고 공격력 몫이 카드 계산을 거치지 않는 그랜드 크로스
+const IGNORES_CARDS = ['소울 브레이커', '베넘 나이프', '모래 뿌리기', '베넘 스플래셔', '발경', '애시드 테러', '그랜드 크로스'];
 const body = name => { const i = html.indexOf(`"${name}":{ rank`); assert(i > 0, name); return html.slice(i, html.indexOf('{ rank:', i + name.length + 12)); };
 const inst = src.slice(src.indexOf('function instrumentAttack('), src.indexOf('function brandishRatio('));
 assert(/physicalCardDamage\([^\n]*farShot\(s\)/.test(inst));
@@ -21,7 +22,9 @@ for (const [name, r] of Object.entries(RANGE)) {
 }
 // 물리 카드 계산을 쓰는 스킬은 모두 위 표에 있어야 한다
 for (const [, name] of html.matchAll(/"([^"\n]+)":\{ rank/g))
-  if (/physicalCardDamage\(|itemWeaponHit\(|instrumentAttack\(/.test(body(name))) assert(name in RANGE || OWN.includes(name) || IGNORES_CARDS.includes(name), `${name}: 사거리 미확인`);
+  if (/physicalCardDamage\(|itemWeaponHit\(|instrumentAttack\(/.test(body(name))) assert(name in RANGE || OWN.includes(name), `${name}: 사거리 미확인`);
+for (const name of IGNORES_CARDS) assert(!/physicalCardDamage\(|applyOutgoingRaceElemSizeBossAtk|itemWeaponHit\(/.test(body(name)), `${name}: 카드를 받으면 안 된다`);
+assert(body('그랜드 크로스').includes('s.matk*magicCardMul(m,s)'), '그랜드 크로스의 마법력 몫은 마법 카드를 받는다');
 
 const F = new Function(src + '\nreturn { physicalCardDamage, farShot, applyOutgoingRaceElemSizeBossAtk, getCardCritBonus };')();
 const m = { race: '무형', size: '중형', element: '무속성', def: 0, softDef: 0 };
