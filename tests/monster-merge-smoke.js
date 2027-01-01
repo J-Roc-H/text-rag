@@ -22,9 +22,13 @@ for (const [o, to] of Object.entries(ctx.N)) assert(!names.includes(o) && names.
 for (const [k, m] of [...Object.entries(maps), ...Object.entries(pilot)]) for (const id of [...(m.monsters || []), ...(m.spawns || []).map(s => s[0]), ...(m.hasMvp ? [m.hasMvp] : [])]) assert(monsters[id], `${k}: ${id}`);
 
 // 3. 처치 기록은 더해지고 두 번 불러도 같다
-const k = { '잎사귀 캣': 3, '리프캣': 4, '세비지': 2, '새비지': 5, '페러스': 1, '포링': 9 };
+const k = { '잎사귀 캣': 3, '리프캣': 4, '새비지': 2, '세비지': 5, '페러스': 1, '포링': 9 };
 ctx.migrateMonsterLedger(k); ctx.migrateMonsterLedger(k);
-assert.deepStrictEqual(k, { '리프캣': 7, '새비지': 7, '레드 페러스': 1, '포링': 9 });
+assert.deepStrictEqual(k, { '리프캣': 7, '세비지': 7, '레드 페러스': 1, '포링': 9 });
+
+// 카드와 함께 한국 서버 이름으로 바꾼 몬스터 (2027-01-01)
+{ const g = { '파밀리어': 2, '미라': 1, '카하오': 4, '카호': 1, '스노우어': 2, '설인': 3, '어쌔신크로스 에레메스(일반)': 1, '어쌔신크로스 에레메스': 6 }; ctx.migrateMonsterLedger(g); ctx.migrateMonsterLedger(g);
+  assert.deepStrictEqual(g, { '퍼밀리어': 2, '미이라': 1, '카호': 5, '스노이어': 5, '에레메스 가일': 1, '어쌔신크로스 에레메스': 6 }); }
 
 // 4. 보스 기록: 횟수 합산, 처음은 이른 쪽, 마지막·재출현은 늦은 쪽
 const d = { 'boss:158': { type: 'boss', id: '158', maps: ['가'], sightings: 2, charges: 1, defeats: 1, firstSeenAt: 10, lastSeenAt: 90, lastDefeatAt: null, respawnAt: 50, priorityPending: false },

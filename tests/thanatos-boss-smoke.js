@@ -72,7 +72,7 @@ assert.deepStrictEqual(got, cls);
 const A = new Function('DB', extractFunction(html, 'function isBossType(m){') + extractFunction(html, 'function killedBossKinds(p, mvpOnly){')
   + extractBetween(html, 'const ACHIEVEMENTS = [', '];') + '];return ACHIEVEMENTS;')(DB);
 const req = (id, names) => A.find((a) => a.id === id).req({ killCount: Object.fromEntries(names.map((n) => [n, 1])) });
-assert.strictEqual(req('boss1', ['블러디 나이트', '신벌의 대행자'].filter((n) => !Object.values(monsters).some((m) => m.name === n && m.bossType))), false, 'HP만 높은 몬스터는 아니다');
+assert.strictEqual(req('boss1', ['피빛의 기사', '신벌의 대행자'].filter((n) => !Object.values(monsters).some((m) => m.name === n && m.bossType))), false, 'HP만 높은 몬스터는 아니다');
 assert.strictEqual(req('boss1', ['이클립스']), true);
 const mvps = Object.values(monsters).filter((m) => m.bossType === 'MVP').map((m) => m.name);
 assert.strictEqual(req('mvp5', mvps.slice(0, 5)), true);

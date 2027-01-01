@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
         const k='검증 장비 '+String(i).padStart(2,'0');
         DB.items[k]={type:'갑옷',def:1,emoji:'🛡️',weight:1};p.inventory[k]=1;
       }
-      p.equip['무기']='+10 나이프 [4] <바포메트, 터틀 제너럴, 타나토스의 기억>';
+      p.equip['무기']='+10 나이프 [4] <바포메트, 터틀 제네럴, 타나토스의 기억>';
       updateUI();openCharDetail('equip');
     });
     for(const width of [320,390,1280]){
@@ -57,7 +57,7 @@ const {chromium}=require('playwright');
       const target={name:'검증 적',element:'무속성',size:'중형',race:'동물형',def:40,softDef:60,lv:1,flee:0,currentHp:100000,distance:1};
       DB.items['검증검']={type:'무기',wType:'한손검',atk:100,weaponLv:1,slots:4,weight:1};
       function stats(cards){p.equip={'무기':`검증검 [4]${cards?' <'+cards+'>':''}`};return calcStats();}
-      let base=stats('');let turtle=stats('터틀 제너럴');
+      let base=stats('');let turtle=stats('터틀 제네럴');
       const ordinary=physicalCardDamage(1000,target,base,60,40,true);
       const amplified=physicalCardDamage(1000,target,turtle,60,40,true);
       const thana=stats('타나토스의 기억');
@@ -66,7 +66,7 @@ const {chromium}=require('playwright');
       const critical=physicalCardDamage(1000,target,thana,60,40,false);
       p.sp=10;triggerWeaponCardHit(p,thana,target,DB,()=>{},false);const sp=p.sp;
       p.sp=0;triggerWeaponCardHit(p,thana,target,DB,()=>{},false);const floor=p.sp;
-      const both=stats('타나토스의 기억, 터틀 제너럴');
+      const both=stats('타나토스의 기억, 터틀 제네럴');
       const combined=physicalCardDamage(1000,target,both,60,40,true);
       let magicTarget={...target};DB.skills['화이어 볼트'].effect(p,base,magicTarget,1);const magicBase=target.currentHp-magicTarget.currentHp;
       magicTarget={...target};DB.skills['화이어 볼트'].effect(p,turtle,magicTarget,1);const magicTurtle=target.currentHp-magicTarget.currentHp;

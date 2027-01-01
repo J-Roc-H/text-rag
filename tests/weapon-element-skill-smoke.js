@@ -52,5 +52,5 @@ html.split('\n').filter(l => l.includes('physicalCardDamage((') || l.includes('p
 const items = JSON.parse(fs.readFileSync('source/data/db-items.json', 'utf8')), M = Object.values(JSON.parse(fs.readFileSync('source/data/db-monsters.json', 'utf8')));
 assert.deepStrictEqual(['무형의 화살', '녹슨 화살', '독화살', '은화살'].map(n => items[n].element), ['염속성', '독속성', '독속성', '성속성']);
 const el = n => { const m = M.find(x => x.name === n); return m.element + m.elementLv; };
-assert.deepStrictEqual(['드레이크', '도깨비', '스톰나이트', '카하오', '타나토스의 절망', '백소진'].map(el), ['불사속성1', '암속성1', '풍속성4', '화속성4', '유령속성4', '풍속성3']);
+assert.deepStrictEqual(['드레이크', '도깨비', '폭풍의 기사', '카호', '타나토스의 절망', '백소진'].map(el), ['불사속성1', '암속성1', '풍속성4', '화속성4', '유령속성4', '풍속성3']);
 console.log('ALL TESTS PASS - weapon-element-skill-smoke');

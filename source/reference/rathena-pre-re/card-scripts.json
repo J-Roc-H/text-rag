@@ -9,7 +9,7 @@
    "aegis": "Golem_Card",
    "script": "bonus bUnbreakableWeapon; bonus bBaseAtk,5;"
   },
-  "고블린 아처 카드": {
+  "고블린 아쳐 카드": {
    "aegis": "Goblin_Archer_Card",
    "script": "bonus bCritAtkRate,10; bonus2 bCriticalAddRace,RC_Undead,7;"
   },
@@ -21,7 +21,7 @@
    "aegis": "Gryphon_Card",
    "script": "bonus bFlee,2; bonus bCritical,7; if (BaseClass == Job_Swordman) bonus3 bAutoSpell,\"KN_BOWLINGBASH\",5,10;"
   },
-  "글룸 언더 나이트 카드": {
+  "그룸 언더 나이트 카드": {
    "aegis": "Gloom_Under_Night_Card",
    "script": "bonus2 bAddEle,Ele_Holy,40; bonus2 bAddEle,Ele_Dark,40; bonus2 bAddRace,RC_Angel,40; bonus2 bAddRace,RC_Demon,40;"
   },
@@ -37,7 +37,7 @@
    "aegis": "Dark_Priest_Card",
    "script": "bonus2 bSPVanishRate,50,10; if (BaseJob == Job_Sage) bonus bSPDrainValue,1;"
   },
-  "데비아스 카드": {
+  "데비어스 카드": {
    "aegis": "Deviace_Card",
    "script": "bonus2 bAddRace,RC_DemiHuman,7; bonus2 bAddRace,RC_Player_Human,7; bonus2 bAddRace,RC_Brute,7; bonus2 bAddRace,RC_Player_Doram,7; bonus2 bAddRace,RC_Plant,7; bonus2 bAddRace,RC_Insect,7;"
   },
@@ -57,7 +57,7 @@
    "aegis": "Dullahan_Card",
    "script": "bonus bCritAtkRate,10; bonus2 bCriticalAddRace,RC_Dragon,7;"
   },
-  "드라큘라 카드": {
+  "드라큐라 카드": {
    "aegis": "Dracula_Card",
    "script": "bonus2 bSPDrainRate,100,5;"
   },
@@ -69,7 +69,7 @@
    "aegis": "Drosera_Card",
    "script": "bonus bCriticalLong,15;"
   },
-  "드롭스 카드": {
+  "드롭프스 카드": {
    "aegis": "Drops_Card",
    "script": "bonus bDex,1; bonus bHit,3;"
   },
@@ -101,7 +101,7 @@
    "aegis": "Marina_Card",
    "script": "bonus2 bAddEff,Eff_Freeze,500; bonus bBaseAtk,5;"
   },
-  "마이너타우로스 카드": {
+  "마이너 우로스 카드": {
    "aegis": "Minorous_Card",
    "script": "bonus2 bAddSize,Size_Large,15; bonus bBaseAtk,5;"
   },
@@ -109,11 +109,11 @@
    "aegis": "Mandragora_Card",
    "script": "bonus2 bAddEle,Ele_Wind,20;"
   },
-  "매그놀리아 카드": {
+  "백련옥 카드": {
    "aegis": "Magnolia_Card",
    "script": "bonus2 bAddEff,Eff_Curse,500; bonus bBaseAtk,5;"
   },
-  "메탈러 카드": {
+  "메틀러 카드": {
    "aegis": "Metaller_Card",
    "script": "bonus2 bAddEff,Eff_Silence,500; bonus bBaseAtk,5;"
   },
@@ -121,11 +121,11 @@
    "aegis": "Civil_Servant_Card",
    "script": "bonus2 bAddEle,Ele_Ghost,20;"
   },
-  "뮤턴트 드래곤 카드": {
+  "뮤턴트 드래고노이드 카드": {
    "aegis": "Mutant_Dragon_Card",
    "script": "bonus bBaseAtk,15; bonus3 bAutoSpell,\"MG_FIREBALL\",3+2*(getskilllv(\"MG_FIREBALL\") == 10),50;"
   },
-  "미라 카드": {
+  "미이라 카드": {
    "aegis": "Mummy_Card",
    "script": "bonus bHit,20;"
   },
@@ -137,7 +137,7 @@
    "aegis": "Baphomet_Card",
    "script": "bonus bHit,-10; bonus bSplashRange,1;"
   },
-  "발키리 란드그리스 카드": {
+  "란드그리스 카드": {
    "aegis": "Randgris_Card",
    "script": "bonus bUnbreakableWeapon; bonus2 bAddClass,Class_All,10; bonus3 bAutoSpell,\"SA_DISPELL\",1,50;"
   },
@@ -145,7 +145,7 @@
    "aegis": "Bow_Guardian_Card",
    "script": "if (getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_VIEW) == W_BOW) { bonus bHit,5; bonus bCritical,5; bonus2 bSkillAtk,47,50; }"
   },
-  "블러디 나이트 카드": {
+  "피빛의 기사 카드": {
    "aegis": "Bloody_Knight_Card",
    "script": "bonus3 bAutoSpell,\"WZ_METEOR\",1,20;"
   },
@@ -161,7 +161,7 @@
    "aegis": "Poring__Card",
    "script": "bonus2 bAddEle,Ele_Dark,20;"
   },
-  "새비지 베베 카드": {
+  "세비지 베베 카드": {
    "aegis": "Savage_Babe_Card",
    "script": "bonus2 bAddEff,Eff_Stun,500;"
   },
@@ -169,7 +169,7 @@
    "aegis": "Sword_Guardian_Card",
    "script": "if (getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_VIEW) == W_1HSWORD || getiteminfo(getequipid(EQI_HAND_R), ITEMINFO_VIEW) == W_2HSWORD) { bonus bHit,5; bonus bCritical,5; bonus2 bSkillAtk,62,25; }"
   },
-  "스나이퍼 세실 카드": {
+  "스나이퍼 카드": {
    "aegis": "B_Shecil_Card",
    "script": "bonus2 bHPDrainRate,50,20; bonus bHPrecovRate,-10;"
   },
@@ -193,15 +193,15 @@
    "aegis": "Scorpion_Card",
    "script": "bonus2 bAddRace,RC_Plant,20;"
   },
-  "스콜피온 킹 카드": {
+  "스콜피언 킹 카드": {
    "aegis": "Scorpion_King_Card",
    "script": "bonus2 bAddEle,Ele_Undead,20;"
   },
-  "스톰나이트 카드": {
+  "폭풍의 기사 카드": {
    "aegis": "Knight_Windstorm_Card",
    "script": "bonus3 bAutoSpell,\"WZ_STORMGUST\",2,20; bonus2 bAddEff,Eff_Freeze,2000;"
   },
-  "스트로우프 카드": {
+  "스트라우프 카드": {
    "aegis": "Strouf_Card",
    "script": "bonus2 bAddRace,RC_Demon,20;"
   },
@@ -225,7 +225,7 @@
    "aegis": "Andre_Card",
    "script": "bonus bBaseAtk,20;"
   },
-  "어쌔신크로스 에레메스 카드": {
+  "에레메스 가일 카드": {
    "aegis": "Eremes_Card",
    "script": "bonus2 bCriticalAddRace,RC_DemiHuman,10; bonus2 bCriticalAddRace,RC_Player_Human,10;"
   },
@@ -269,7 +269,7 @@
    "aegis": "Caramel_Card",
    "script": "bonus2 bAddRace,RC_Insect,20;"
   },
-  "카하오 카드": {
+  "카호 카드": {
    "aegis": "Kaho_Card",
    "script": "bonus2 bAddEle,Ele_Earth,20;"
   },
@@ -277,7 +277,7 @@
    "aegis": "Kobold_Leader_Card",
    "script": "bonus2 bAddRace2,RC2_Kobold,30;"
   },
-  "코볼트 아처 카드": {
+  "코볼트 아쳐 카드": {
    "aegis": "Kobold_Archer_Card",
    "script": "bonus bCritAtkRate,10; bonus2 bCriticalAddRace,RC_Plant,7;"
   },
@@ -289,7 +289,7 @@
    "aegis": "Tha_Maero_Card",
    "script": "bonus bBaseAtk,5; bonus3 bAutoSpell,\"AL_DECAGI\",3,50;"
   },
-  "터틀 제너럴 카드": {
+  "터틀 제네럴 카드": {
    "aegis": "Turtle_General_Card",
    "script": "bonus2 bAddClass,Class_All,20; bonus3 bAutoSpell,\"SM_MAGNUM\",10,30;"
   },
@@ -297,7 +297,7 @@
    "aegis": "Tri_Joint_Card",
    "script": "bonus2 bSPGainRace,RC_Formless,5;"
   },
-  "파밀리어 카드": {
+  "퍼밀리어 카드": {
    "aegis": "Farmiliar_Card",
    "script": "bonus2 bAddEff,Eff_Blind,500; bonus bBaseAtk,5;"
   },
@@ -321,7 +321,7 @@
    "aegis": "Flora_Card",
    "script": "bonus2 bAddRace,RC_Fish,20;"
   },
-  "피트맨 카드": {
+  "핏맨 카드": {
    "aegis": "Pitman_Card",
    "script": "bonus2 bSkillAtk,\"WZ_EARTHSPIKE\",5; bonus2 bSkillAtk,\"WZ_HEAVENDRIVE\",5;"
   },
@@ -337,7 +337,7 @@
    "aegis": "Hornet_Card",
    "script": "bonus bStr,1; bonus bBaseAtk,3;"
   },
-  "화이트스미스 하워드 카드": {
+  "화이트스미스 카드": {
    "aegis": "B_Harword_Card",
    "script": "bonus bBreakWeaponRate,1000; bonus bBreakArmorRate,700;"
   },
@@ -485,7 +485,7 @@
    "aegis": "Steel_Chonchon_Card",
    "script": "bonus2 bSubEle,Ele_Wind,10; bonus bDef,2;"
   },
-  "이블 드루이드 카드": {
+  "드루이드 카드": {
    "aegis": "Evil_Druid_Card",
    "script": "bonus bDefEle,Ele_Undead; bonus bInt,1; bonus bDef,1;"
   },
@@ -685,7 +685,7 @@
    "aegis": "Andre_Egg_Card",
    "script": "bonus bMaxHPrate,5;"
   },
-  "앨리스 카드": {
+  "엘리스 카드": {
    "aegis": "Alice_Card",
    "script": "bonus2 bSubClass,Class_Boss,40; bonus2 bSubClass,Class_Normal,-40;"
   },
@@ -777,7 +777,7 @@
    "aegis": "Sohee_Card",
    "script": "bonus bMaxSPrate,15; bonus bSPrecovRate,3;"
   },
-  "아노리안 카드": {
+  "아놀리안 카드": {
    "aegis": "Anolian_Card",
    "script": "bonus3 bAutoSpellWhenHit,\"AC_CONCENTRATION\",1+9*(getskilllv(\"AC_CONCENTRATION\") == 10),30;"
   },
@@ -801,7 +801,7 @@
    "aegis": "Chonchon_Card",
    "script": "bonus bAgi,1; bonus bFlee,2;"
   },
-  "레이스 카드": {
+  "레이쓰 카드": {
    "aegis": "Wraith_Card",
    "script": "bonus3 bAddMonsterDropItem,12027,RC_Undead,100;"
   },
@@ -865,7 +865,7 @@
    "aegis": "Orc_Baby_Card",
    "script": "if (getrefine()>=9) { bonus2 bSubEle,Ele_Neutral,15; bonus bFlee,15; } else { bonus2 bSubEle,Ele_Neutral,10; bonus bFlee,10; }"
   },
-  "새비지 카드": {
+  "세비지 카드": {
    "aegis": "Savage_Card",
    "script": "bonus bVit,3;"
   },
@@ -881,7 +881,7 @@
    "aegis": "Argos_Card",
    "script": "bonus2 bResEff,Eff_Stone,2000; bonus bDef,1;"
   },
-  "아르기오페 카드": {
+  "아르지오프 카드": {
    "aegis": "Argiope_Card",
    "script": "bonus bDefEle,Ele_Poison; bonus bDef,1;"
   },
@@ -909,7 +909,7 @@
    "aegis": "Zerom_Card",
    "script": "bonus bDex,3;"
   },
-  "스터락타이트 고렘 카드": {
+  "스터랙틱 고렘 카드": {
    "aegis": "Stalactic_Golem_Card",
    "script": "bonus bDef,1; bonus2 bResEff,Eff_Stun,2000;"
   },
@@ -929,7 +929,7 @@
    "aegis": "Gargoyle_Card",
    "script": "bonus3 bAddMonsterDropItem,12028,RC_Insect,100;"
   },
-  "레이드릭 아처 카드": {
+  "레이드릭 아쳐 카드": {
    "aegis": "Raydric_Archer_Card",
    "script": "bonus3 bAddMonsterDropItem,12030,RC_Demon,100;"
   },
@@ -941,7 +941,7 @@
    "aegis": "Ghostring_Card",
    "script": "bonus bDefEle,Ele_Ghost; bonus bHPrecovRate,-25;"
   },
-  "아크앙겔링 카드": {
+  "아크엔젤링 카드": {
    "aegis": "Archangeling_Card",
    "script": "bonus bMaxHP,300; if (readparam(bLuk)>=77) { bonus bHPrecovRate,100; bonus bSPrecovRate,100; }"
   },
@@ -969,11 +969,11 @@
    "aegis": "Toad_Card",
    "script": "bonus bFlee2,1;"
   },
-  "초코 카드": {
+  "쵸코 카드": {
    "aegis": "Choco_Card",
    "script": "bonus bFlee2,5; bonus bFlee,10;"
   },
-  "방랑하는 늑대 카드": {
+  "떠돌이 늑대 카드": {
    "aegis": "Vagabond_Wolf_Card",
    "script": "bonus bStr,1;"
   },
@@ -985,11 +985,11 @@
    "aegis": "Dustiness_Card",
    "script": "bonus2 bSubEle,Ele_Wind,30; bonus bFlee,5;"
   },
-  "스테이너 카드": {
+  "스타이너 카드": {
    "aegis": "Stainer_Card",
    "script": "bonus2 bResEff,Eff_Silence,2000; bonus bDef,1;"
   },
-  "코르누투스 카드": {
+  "커너투스 카드": {
    "aegis": "Cornutus_Card",
    "script": "bonus bUnbreakableArmor; bonus bDef,1;"
   },
@@ -1005,7 +1005,7 @@
    "aegis": "High_Orc_Card",
    "script": "bonus bDef,1; bonus bShortWeaponDamageReturn,5;"
   },
-  "오크 아처 카드": {
+  "오크 아쳐 카드": {
    "aegis": "Orc_Archer_Card",
    "script": "bonus3 bAddMonsterDropItem,12034,RC_DemiHuman,100;"
   },
@@ -1017,7 +1017,7 @@
    "aegis": "Pharaoh_Card",
    "script": "bonus bUseSPrate,-30;"
   },
-  "다크 일루전 카드": {
+  "다크일루젼 카드": {
    "aegis": "Dark_Illusion_Card",
    "script": "bonus bMaxHPrate,-10; bonus bMaxSPrate,-10; bonus bCastrate,-10;"
   },
@@ -1077,7 +1077,7 @@
    "aegis": "Freezer_Card",
    "script": "bonus bMaxHP,300; if (getrefine()>=9) bonus2 bSkillAtk,\"SM_BASH\",10;"
   },
-  "어썰터 카드": {
+  "어절터 카드": {
    "aegis": "Assulter_Card",
    "script": "bonus bCritAtkRate,10; bonus2 bCriticalAddRace,RC_DemiHuman,7; bonus2 bCriticalAddRace,RC_Player_Human,7;"
   },
@@ -1113,11 +1113,11 @@
    "aegis": "Cat_O_Nine_Tail_Card",
    "script": "bonus bMdef,3; bonus bMagicDamageReturn,5;"
   },
-  "미아비 카드": {
+  "미야비 인형 카드": {
    "aegis": "Miyabi_Ningyo_Card",
    "script": "bonus bMaxSPrate,10; bonus2 bSkillAtk,\"MG_FROSTDIVER\",5;"
   },
-  "텐구 카드": {
+  "천구 카드": {
    "aegis": "Tengu_Card",
    "script": "bonus2 bAddMonsterDropItemGroup,IG_Recovery,10000;"
   },
@@ -1133,7 +1133,7 @@
    "aegis": "Harpy_Card",
    "script": "bonus2 bSubEle,Ele_Neutral,15; bonus2 bSkillAtk,\"MG_NAPALMBEAT\",5;"
   },
-  "고트 카드": {
+  "고우트 카드": {
    "aegis": "Goat_Card",
    "script": "if (getrefine()<6) { bonus bDef,2; bonus bMdef,5; }"
   },
@@ -1145,7 +1145,7 @@
    "aegis": "Wootan_Shooter_Card",
    "script": "bonus bDef,1; bonus2 bResEff,Eff_Confusion,2000;"
   },
-  "드리어드 카드": {
+  "드라이어드 카드": {
    "aegis": "Dryad_Card",
    "script": "bonus3 bAddMonsterDropItem,993,RC_Plant,100; bonus2 bSubEle,Ele_Earth,10;"
   },
@@ -1157,7 +1157,7 @@
    "aegis": "Moonlight_Flower_Card",
    "script": "bonus bSpeedRate,25;"
   },
-  "크리스마스 쿠키 카드": {
+  "XMAS쿠키 카드": {
    "aegis": "Cookie_XMAS_Card",
    "script": "bonus2 bSubRace,RC_Angel,-20; bonus2 bExpAddRace,RC_Angel,10;"
   },
@@ -1165,7 +1165,7 @@
    "aegis": "Marionette_Card",
    "script": "bonus2 bSubEle,Ele_Ghost,30; bonus bFlee,5;"
   },
-  "체카 카드": {
+  "체펫트 카드": {
    "aegis": "Chepet_Card",
    "script": "bonus4 bAutoSpell,\"AL_HEAL\",5,50,1;"
   },
@@ -1209,7 +1209,7 @@
    "aegis": "Alicel_Card",
    "script": "bonus bFlee,10; bonus bDef,-5;"
   },
-  "엘리옷 카드": {
+  "엘리엇 카드": {
    "aegis": "Aliot_Card",
    "script": "if (BaseClass == Job_Swordman || BaseClass == Job_Merchant || BaseClass == Job_Thief) { bonus bStr,2; bonus bMaxHPrate,5; } if (BaseClass == Job_Mage || BaseClass == Job_Archer || BaseClass == Job_Acolyte) { bonus bInt,2; bonus bMaxSPrate,5; }"
   },
@@ -1237,7 +1237,7 @@
    "aegis": "Kasa_Card",
    "script": "bonus3 bAutoSpell,\"MG_FIREBALL\",5,20; bonus3 bAutoSpell,\"MG_FIREBOLT\",5,20;"
   },
-  "샐러맨더 카드": {
+  "살라만다 카드": {
    "aegis": "Salamander_Card",
    "script": "bonus2 bSkillAtk,\"WZ_FIREPILLAR\",40; bonus2 bSkillAtk,\"WZ_METEOR\",40;"
   },
@@ -1257,15 +1257,15 @@
    "aegis": "Seeker_Card",
    "script": "skill \"MG_STONECURSE\",1; bonus2 bResEff,Eff_Stone,3000; bonus bMdef,10;"
   },
-  "로드나이트 세이렌 카드": {
+  "로드나이트 카드": {
    "aegis": "B_Seyren_Card",
    "script": "skill \"LK_BERSERK\",1; bonus bMaxHPrate,-50;"
   },
-  "하이프리스트 마가레타 카드": {
+  "마가레타 소린 카드": {
    "aegis": "Magaleta_Card",
    "script": "bonus bInt,1; bonus5 bAutoSpellWhenHit,\"PR_LEXDIVINA\",5,150,BF_MAGIC,1;"
   },
-  "하이위자드 카트린느 카드": {
+  "하이위자드 카드": {
    "aegis": "B_Katrinn_Card",
    "script": "bonus2 bIgnoreMdefClassRate,Class_Normal,100; bonus bCastrate,100; bonus bSPrecovRate,-100;"
   },
@@ -1273,19 +1273,19 @@
    "aegis": "Ygnizem_Card",
    "script": "bonus bStr,readparam(bInt)/18;"
   },
-  "아이스 타이탄 카드": {
+  "아이스 티탄 카드": {
    "aegis": "Ice_Titan_Card",
    "script": "bonus bVit,2; autobonus2 \"{ bonus bDef,10; }\",3,10000,BF_WEAPON|BF_MAGIC,\"{ specialeffect2 EF_FREEZED; }\";"
   },
-  "설인 카드": {
+  "스노이어 카드": {
    "aegis": "Snowier_Card",
    "script": "bonus2 bAddMonsterDropItem,536,2000; bonus2 bAddItemHealRate,536,100;"
   },
-  "게이즈티 카드": {
+  "게에즈티 카드": {
    "aegis": "Gazeti_Card",
    "script": "bonus3 bAutoSpell,\"MG_COLDBOLT\",2,100;"
   },
-  "디타르테우르스 카드": {
+  "디타르데우르스 카드": {
    "aegis": "Detale_Card",
    "script": "bonus bMdef,-20; bonus2 bResEff,Eff_Freeze,10000; bonus5 bAutoSpellWhenHit,\"SA_LANDPROTECTOR\",1,70,BF_MAGIC,0;"
   },
@@ -1353,7 +1353,7 @@
    "aegis": "Beholder_Card",
    "script": "skill \"SA_CASTCANCEL\",1;"
   },
-  "크툴라눅스 카드": {
+  "크툴라낙스 카드": {
    "aegis": "Ktullanux_Card",
    "script": "bonus2 bAddEle,Ele_Fire,50; bonus5 bAutoSpellWhenHit,\"WZ_FROSTNOVA\",10,20,BF_WEAPON|BF_MAGIC,0;"
   },
@@ -1361,7 +1361,7 @@
    "aegis": "Ifrit_Card",
    "script": "bonus bBaseAtk,(JobLevel/10); bonus bCritical,(JobLevel/10); bonus bHit,(JobLevel/10); bonus3 bAutoSpellWhenHit,\"NPC_EARTHQUAKE\",2,10;"
   },
-  "비요르그 카드": {
+  "뵤르그 카드": {
    "aegis": "Byorgue_Card",
    "script": "if (BaseJob == Job_Rogue) { bonus bMatkRate,10; bonus2 bAddClass,Class_All,10; }"
   },
@@ -1385,7 +1385,7 @@
    "aegis": "Banshee_Card",
    "script": "if (BaseClass == Job_Mage) { bonus bMaxSP,100; bonus bMaxHP,-100; bonus2 bSkillAtk,\"MG_NAPALMBEAT\",20; bonus2 bSkillAtk,\"MG_SOULSTRIKE\",20; bonus2 bSkillAtk,\"HW_NAPALMVULCAN\",20; }"
   },
-  "히밤 카드": {
+  "타락한 대신관 카드": {
    "aegis": "Fallen_Bishop_Card",
    "script": "bonus bMatkRate,10; bonus bMaxSPrate,-50; bonus2 bMagicAddRace,RC_Angel,50; bonus2 bMagicAddRace,RC_DemiHuman,50; bonus2 bMagicAddRace,RC_Player_Human,50;"
   },
@@ -1409,7 +1409,7 @@
    "aegis": "Acidus_Card",
    "script": "if (getrefine()<=4) { bonus bMaxHPrate,8; bonus bMaxSPrate,8; bonus bHPrecovRate,5; bonus bSPrecovRate,5; } else { bonus bMaxHPrate,4; bonus bMaxSPrate,4; }"
   },
-  "포르셀리오 카드": {
+  "폴셀리오 카드": {
    "aegis": "Porcellio_Card",
    "script": "bonus bBaseAtk,25; bonus bDef,-5;"
   },
@@ -1429,15 +1429,15 @@
    "aegis": "Rsx_0806_Card",
    "script": "bonus bVit,3; bonus bUnbreakableArmor; bonus bNoKnockback;"
   },
-  "적색 노버스 카드": {
+  "레드 노버스 카드": {
    "aegis": "Novus_Card",
    "script": "bonus3 bAddEffWhenHit,Eff_Confusion,3000,ATF_TARGET|ATF_SELF;"
   },
-  "황색 노버스 카드": {
+  "옐로우 노버스 카드": {
    "aegis": "Novus__Card",
    "script": "bonus bMaxHP,500; bonus bHPrecovRate,10;"
   },
-  "하이드롤랜서 카드": {
+  "하이드로랜서 카드": {
    "aegis": "Hydro_Card",
    "script": "bonus3 bAutoSpell,\"SA_SPELLBREAKER\",1,100;"
   },
@@ -1465,15 +1465,15 @@
    "aegis": "Apocalips_Card",
    "script": "bonus bVit,2; if (getrefine()>8) bonus bMaxHP,800;"
   },
-  "아르마이아 딘제(일반) 카드": {
+  "아르마이어 딘제 카드": {
    "aegis": "Armaia_Card",
    "script": "bonus3 bAddMonsterDropItem,12053,RC_Fish,50;"
   },
-  "위케바인 트레스(일반) 카드": {
+  "휘케바인 트리스 카드": {
    "aegis": "Whikebain_Card",
    "script": "bonus3 bAutoSpell,\"RG_STRIPARMOR\",1,50;"
   },
-  "하이위자드 카트린느(일반) 카드": {
+  "카트린느 케이론 카드": {
    "aegis": "Katrinn_Card",
    "script": "bonus bCastrate,getrefine()*-1; if (getrefine()>=9) { bonus bMatkRate,2; }"
   },
@@ -1509,15 +1509,15 @@
    "aegis": "Kraben_Card",
    "script": "bonus2 bAddEffWhenHit,Eff_Blind,600;"
   },
-  "알리게이터 카드": {
+  "엘리게이터 카드": {
    "aegis": "Alligator_Card",
    "script": "bonus bLongAtkDef,5;"
   },
-  "지벳 카드": {
+  "지벳트 카드": {
    "aegis": "Gibbet_Card",
    "script": "if (getrefine()<6) bonus bMdef,5;"
   },
-  "파이어락 솔져 카드": {
+  "구식 조총병 카드": {
    "aegis": "Antique_Firelock_Card",
    "script": "bonus bStr,2; if (getrefine()>8) { bonus bMaxHPrate,10; bonus bMaxSPrate,10; }"
   },
@@ -1525,7 +1525,7 @@
    "aegis": "Shinobi_Card",
    "script": "bonus bAgi,1; bonus3 bAutoSpellWhenHit,\"AS_CLOAKING\",5,100;"
   },
-  "주포룡 카드": {
+  "저파룡 카드": {
    "aegis": "Dancing_Dragon_Card",
    "script": "bonus bAgi,1; bonus bCritical,3;"
   },
@@ -1541,7 +1541,7 @@
    "aegis": "Venomous_Card",
    "script": "bonus3 bAddEffWhenHit,Eff_Poison,3000,ATF_TARGET|ATF_SELF;"
   },
-  "몹스터 카드": {
+  "폭력배 카드": {
    "aegis": "Mobster_Card",
    "script": "bonus bCritAtkRate,15; if (BaseClass == Job_Thief) bonus bCritical,4;"
   },
@@ -1793,7 +1793,7 @@
    "aegis": "Fur_Seal_Card",
    "script": "bonus bFlee,3; bonus bHit,10; if (BaseClass == Job_Acolyte) { bonus2 bCriticalAddRace,RC_Undead,9; bonus2 bCriticalAddRace,RC_Demon,9; }"
   },
-  "휀다르크 카드": {
+  "펜다르크 카드": {
    "aegis": "Phendark_Card",
    "script": "bonus2 bSPGainRace,RC_DemiHuman,5; bonus2 bSPGainRace,RC_Player_Human,5;"
   },

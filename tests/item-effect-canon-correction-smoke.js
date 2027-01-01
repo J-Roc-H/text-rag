@@ -11,9 +11,9 @@ const {
   items, runCalcStats, makeTriggerItemEffects, makePlayer, makeDB, pickRealItems,
 } = require('./_item-effect-harness');
 
-const fixtures = pickRealItems(['드롭스 카드', '파브르 카드', '고렘 카드', '프리오니 카드', '아르기오페 카드', '머맨 카드']);
+const fixtures = pickRealItems(['드롭프스 카드', '파브르 카드', '고렘 카드', '프리오니 카드', '아르지오프 카드', '머맨 카드']);
 
-// ── 1. 중복 제거된 stat 카드(드롭스 카드: DEX+1/HIT+3)가 정확히 1회만 적용되는지 ──
+// ── 1. 중복 제거된 stat 카드(드롭프스 카드: DEX+1/HIT+3)가 정확히 1회만 적용되는지 ──
 // 주의: calcStats()의 HIT 공식은 totalHit = lv + totDex + bonus.hit 이므로, DEX+1은
 // HIT에도 +1을 간접 기여한다. 그래서 HIT 델타의 정답은 "직접 +3"이 아니라
 // "DEX 경유 +1 + 직접 +3 = +4"다 -- 중복이 아니라 실제 공식의 정상 상호작용이다.
@@ -22,17 +22,17 @@ const fixtures = pickRealItems(['드롭스 카드', '파브르 카드', '고렘 
 {
   const DB = makeDB(fixtures);
   const before = runCalcStats(DB, { player: makePlayer(null) });
-  const G = { player: makePlayer('테스트무기 [1] <드롭스>') };
+  const G = { player: makePlayer('테스트무기 [1] <드롭프스>') };
   const after = runCalcStats(DB, G);
-  assert.strictEqual(after.dex - before.dex, 1, '드롭스 카드 DEX는 정확히 +1 (중복 아님)');
-  assert.strictEqual(after.hit - before.hit, 4, '드롭스 카드 HIT은 DEX경유 +1 + 직접 +3 = +4 (중복이면 +7)');
-  console.log('OK - 드롭스 카드: DEX+1(→HIT+1 간접)/HIT+3(직접) 정확히 1회 적용, 중복 없음');
+  assert.strictEqual(after.dex - before.dex, 1, '드롭프스 카드 DEX는 정확히 +1 (중복 아님)');
+  assert.strictEqual(after.hit - before.hit, 4, '드롭프스 카드 HIT은 DEX경유 +1 + 직접 +3 = +4 (중복이면 +7)');
+  console.log('OK - 드롭프스 카드: DEX+1(→HIT+1 간접)/HIT+3(직접) 정확히 1회 적용, 중복 없음');
 
   // 해제 → 원복
   const reverted = runCalcStats(DB, { player: makePlayer(null) });
   assert.strictEqual(reverted.dex, before.dex, '해제 후 DEX 원복');
   assert.strictEqual(reverted.hit, before.hit, '해제 후 HIT 원복');
-  console.log('OK - 드롭스 카드 해제 → 원복');
+  console.log('OK - 드롭프스 카드 해제 → 원복');
 }
 
 // ── 1b. 프리오니 카드(HIT+100 단독, DEX 등 교차항 없음)로 순수 중복 여부를 격리 검증 ──

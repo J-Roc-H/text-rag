@@ -1490,7 +1490,7 @@ function rollBoxPool(pool,n,random){
 }
 // 뉴마: 원거리 물리 공격만 막는다
 function pneumaBlocks(p,m){ return !!(p.statusEffects&&p.statusEffects.pneuma)&&(m.range||1)>3; }
-// 버서크(로드나이트 세이렌 카드, pre-re): 최대 HP 3배·완전 회복, SP 0, 공격 2배, 공격속도 +30%, 회피 절반, 방어 0,
+// 버서크(로드나이트 카드, pre-re): 최대 HP 3배·완전 회복, SP 0, 공격 2배, 공격속도 +30%, 회피 절반, 방어 0,
 // 스킬·아이템·장비 교체·회복 불가, 10초마다 최대 HP의 5% 감소. HP가 100 이하가 되거나 5분이 지나면 끝나고, 그 뒤 5분은 자연 회복이 없다.
 function endBerserk(p,log){
   delete p.statusEffects.berserk;

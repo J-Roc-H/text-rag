@@ -8,7 +8,7 @@ const wear = (card, over) => { const p = Object.assign(makePlayer(null), over); 
 
 // 1. 원작 몬스터가 0.04%로 떨어뜨리고 실제 사냥터에 나온다
 const pilot = JSON.stringify(data('data/db-prt-pilot.json').maps);
-for (const [id, name, card] of [['505', '팬저 고블린', '팬저 고블린 카드'], ['510', '로터자이로', '로터자이로 카드'], ['519', '퍼씰', '퍼씰 카드'], ['513', '휀다르크', '휀다르크 카드']]) {
+for (const [id, name, card] of [['505', '팬저 고블린', '팬저 고블린 카드'], ['510', '로터자이로', '로터자이로 카드'], ['519', '퍼씰', '퍼씰 카드'], ['513', '펜다르크', '펜다르크 카드']]) {
   const m = monsters[id]; assert.strictEqual(m.name, name); assert.strictEqual(m.drops[card], 0.04); assert(!m._krPending); assert.strictEqual(items[card].type, '카드'); assert.strictEqual(items[card].target, '무기');
   assert.deepStrictEqual(Object.values(monsters).filter(x => card in x.drops).length, 1); assert(new RegExp(`\\[${id},\\d+\\]`).test(pilot), name + ' 출현');
 }
@@ -20,12 +20,12 @@ for (const [n, r] of [['팬저 고블린', '악마'], ['로터자이로', '어�
   for (const job of ['복사', '프리스트', '몽크', '하이프리스트']) assert.deepStrictEqual(wear('퍼씰', { job }).itemEffects.combat.critRace, { 언데드: 9, 악마: 9 }, job);
   assert(!wear('퍼씰', { job: '마법사' }).itemEffects.combat.critRace);
 }
-assert(JSON.stringify(wear('휀다르크').itemEffects).includes('"인간형"')); assert(src.includes('killGain'));
+assert(JSON.stringify(wear('펜다르크').itemEffects).includes('"인간형"')); assert(src.includes('killGain'));
 // 3. 옛 이름으로 쌓인 처치·조우 기록을 합쳐 옮긴다. 두 번 불러도 같다
 {
   const ctx = {}; vm.createContext(ctx);
   vm.runInContext(html.slice(html.indexOf('const MONSTER_NAME_ALIASES'), html.indexOf('function migrateMonsterLedger')) + extractFunction(html, 'function migrateMonsterLedger(ledger){') + '\nthis.f=migrateMonsterLedger;this.A=MONSTER_NAME_ALIASES;', ctx);
-  const k = { '씰': 3, '퍼씰': 2, '펜다크': 1, '포링': 7 }; ctx.f(k); ctx.f(k); assert.deepStrictEqual(k, { '퍼씰': 5, '포링': 7, '휀다르크': 1 }); ctx.f(undefined);
+  const k = { '씰': 3, '퍼씰': 2, '펜다크': 1, '포링': 7 }; ctx.f(k); ctx.f(k); assert.deepStrictEqual(k, { '퍼씰': 5, '포링': 7, '펜다르크': 1 }); ctx.f(undefined);
   const names = new Set(Object.values(monsters).map(m => m.name)); for (const [o, n] of Object.entries(ctx.A)) assert(!names.has(o) && names.has(n), o);
   assert(/migrateMonsterLedger\(p\.killCount\); migrateMonsterLedger\(p\.seenCount\);/.test(extractFunction(html, 'function normalizeSave(p){')));
 }

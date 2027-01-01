@@ -15,8 +15,8 @@ const {
 } = require('./_item-effect-harness');
 
 const fixtures = pickRealItems([
-  '드롭스 카드', '파브르 카드', '고렘 카드', '프리오니 카드', '루나틱 카드',
-  '아르기오페 카드', '머맨 카드', '스켈레톤 카드', '드라큘라 카드',
+  '드롭프스 카드', '파브르 카드', '고렘 카드', '프리오니 카드', '루나틱 카드',
+  '아르지오프 카드', '머맨 카드', '스켈레톤 카드', '드라큐라 카드',
 ]);
 
 function getFx(DB, G) {
@@ -28,11 +28,11 @@ function getFx(DB, G) {
 {
   const DB = makeDB(fixtures);
   const unequipped = runCalcStats(DB, { player: makePlayer(null) });
-  const equipped1 = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <드롭스>') });
+  const equipped1 = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <드롭프스>') });
   assert.strictEqual(equipped1.dex - unequipped.dex, 1, 'A: 장착 시 DEX +1 (정확히 1회)');
   const unequipped2 = runCalcStats(DB, { player: makePlayer(null) });
   assert.strictEqual(unequipped2.dex, unequipped.dex, 'A: 해제 후 DEX 원복');
-  const equipped2 = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <드롭스>') });
+  const equipped2 = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <드롭프스>') });
   assert.strictEqual(equipped2.dex - unequipped2.dex, 1, 'A: 재장착 시 다시 정확히 DEX +1');
   console.log('OK - A: 단순 카드 스탯 장착/해제/재장착 정확히 1회');
 }
@@ -49,7 +49,7 @@ function getFx(DB, G) {
   console.log('OK - B: perfectFlee(pd) 기존 동작과 동일한 값');
 }
 
-// ── C. 중복 제거 카드(드롭스/루나틱/고렘) — collector 경유 후에도 한 번만 적용 ──
+// ── C. 중복 제거 카드(드롭프스/루나틱/고렘) — collector 경유 후에도 한 번만 적용 ──
 {
   const DB = makeDB(fixtures);
   const before = runCalcStats(DB, { player: makePlayer('테스트무기') });
@@ -110,16 +110,16 @@ function getFx(DB, G) {
   const DB = makeDB(fixtures);
   const G = {
     player: makePlayer({
-      무기: '테스트무기 [2] <드롭스, 프리오니>',
+      무기: '테스트무기 [2] <드롭프스, 프리오니>',
       방패: '테스트방패',
     }),
   };
   DB.items['테스트방패'] = { type: '방패', def: 3, slots: 0 };
   const before = runCalcStats(DB, { player: makePlayer(null) });
   const after = runCalcStats(DB, G);
-  assert.strictEqual(after.dex - before.dex, 1, 'F: 무기 슬롯 드롭스 카드 DEX +1');
-  // HIT: 드롭스(+3 직접, dex+1 간접 +1) + 프리오니(+100) = +104
-  assert.strictEqual(after.hit - before.hit, 104, 'F: 드롭스+프리오니 HIT 합산 정확 (+3+1간접+100)');
+  assert.strictEqual(after.dex - before.dex, 1, 'F: 무기 슬롯 드롭프스 카드 DEX +1');
+  // HIT: 드롭프스(+3 직접, dex+1 간접 +1) + 프리오니(+100) = +104
+  assert.strictEqual(after.hit - before.hit, 104, 'F: 드롭프스+프리오니 HIT 합산 정확 (+3+1간접+100)');
   console.log('OK - F: 장비/카드 여러 개 출처별 합산 정확');
 }
 
@@ -201,9 +201,9 @@ function expectedCrossFormulaMaxStat(DB, baseS, statKey, maxKey, statDelta, maxD
   DB.items['__probe aspd 카드'] = { type: '카드', aspd: 3 };
   const loadouts = [
     {}, // 맨몸
-    { 무기: '테스트무기 [1] <드롭스>' },
+    { 무기: '테스트무기 [1] <드롭프스>' },
     { 무기: '테스트무기 [1] <파브르>' },
-    { 무기: '테스트무기 [2] <드롭스, 루나틱>' },
+    { 무기: '테스트무기 [2] <드롭프스, 루나틱>' },
     { 무기: '테스트무기 [1] <고렘>' },
     { 무기: '테스트무기 [1] <__probe aspd>' },
   ];
@@ -298,13 +298,13 @@ function makeCountingRandom(fn) {
   console.log('OK - P0-C1 B: seProc 고정 random 발동/미발동이 실제 실행기와 정확히 일치');
 }
 
-// ── P0-C1 C. lifesteal(드라큘라 카드, 실제 DB 값) — 고정 damage에서 SP 변화/상한/로그 ──
+// ── P0-C1 C. lifesteal(드라큐라 카드, 실제 DB 값) — 고정 damage에서 SP 변화/상한/로그 ──
 {
   const DB = makeDB(fixtures);
   const triggerItemEffects = makeTriggerItemEffects();
-  const s = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <드라큘라>') });
-  const events = s.itemEffects.events.onHit.filter(e => e.source === '드라큘라 카드');
-  assert.strictEqual(events.length, 1, 'P0-C1 C: 드라큘라 카드 lifesteal 이벤트 1건');
+  const s = runCalcStats(DB, { player: makePlayer('테스트무기 [1] <드라큐라>') });
+  const events = s.itemEffects.events.onHit.filter(e => e.source === '드라큐라 카드');
+  assert.strictEqual(events.length, 1, 'P0-C1 C: 드라큐라 카드 lifesteal 이벤트 1건');
 
   const logs = [];
   const p = makePlayer(null);
@@ -352,11 +352,11 @@ function makeCountingRandom(fn) {
 {
   const DB = makeDB(fixtures);
   const triggerItemEffects = makeTriggerItemEffects();
-  const s = runCalcStats(DB, { player: makePlayer('테스트무기 [2] <스켈레톤, 드라큘라>') });
-  const events = s.itemEffects.events.onHit.filter(e => e.source === '스켈레톤 카드' || e.source === '드라큘라 카드');
+  const s = runCalcStats(DB, { player: makePlayer('테스트무기 [2] <스켈레톤, 드라큐라>') });
+  const events = s.itemEffects.events.onHit.filter(e => e.source === '스켈레톤 카드' || e.source === '드라큐라 카드');
   assert.strictEqual(events.length, 2, 'P0-C1 D: 두 사건 카드 모두 이벤트 생성');
   assert.strictEqual(events[0].kind, 'seProc', 'P0-C1 D: 스켈레톤(먼저 소켓)이 먼저');
-  assert.strictEqual(events[1].kind, 'lifesteal', 'P0-C1 D: 드라큘라(나중 소켓)가 나중 -- 카드 순서 보존');
+  assert.strictEqual(events[1].kind, 'lifesteal', 'P0-C1 D: 드라큐라(나중 소켓)가 나중 -- 카드 순서 보존');
 
   const random = makeCountingRandom(() => 0.5); // 둘 다 미발동(0.5 >= 0.02, 0.5 >= 0.1)
   const ctx = { player: makePlayer(null), target: { currentHp: 1000 }, damage: 100, log: () => {}, random };

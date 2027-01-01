@@ -131,7 +131,7 @@ def main():
     # ══════════════════════════════════════════════
     bh = by_aegis['B_Harword_Card']
     check('I: B_Harword_Card verified(Case D)', bh['status'] == 'verified')
-    check('I: textragKey == 화이트스미스 하워드 카드', bh['textragKey'] == '화이트스미스 하워드 카드')
+    check('I: textragKey == 화이트스미스 하워드 카드', bh['textragKey'] == '화이트스미스 카드')
 
     # ══════════════════════════════════════════════
     # J -- identity 개선 후 db-combos.json의 source-needed가 실제로 줄었다

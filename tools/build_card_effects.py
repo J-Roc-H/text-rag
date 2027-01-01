@@ -17,7 +17,7 @@ REF_PATH = os.path.join(ROOT, 'reference', 'rathena-pre-re', 'card-scripts.json'
 # 효과가 아닌 필드(보존 대상)
 META = {'type', 'emoji', 'target', 'prefix', 'suffix', 'desc', 'buy', 'sell', 'weight', 'weightSrc', 'slots', 'price', '_aegis', 'stack', 'reqLv', 'slot', 'icon'}
 # 이미 원작과 같은 효과이거나 사용자가 지정한 카드(v9.24·v9.31, 별도 시험 있음)
-KEEP = {'드라큘라 카드', '터틀 제너럴 카드', '바포메트 카드', '타나토스의기억 카드', '드레이크 카드', '세이렌 윈저 카드'}
+KEEP = {'드라큐라 카드', '터틀 제네럴 카드', '바포메트 카드', '타나토스의기억 카드', '드레이크 카드', '세이렌 윈저 카드'}
 
 
 def plan():

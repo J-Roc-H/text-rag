@@ -91,9 +91,9 @@ def main():
     # Novus__Card는 원문을 잘못 옮겨 적어 기각됐던 것을 고정 판본 원문으로 바로잡았다(2026-12-31).
     # ══════════════════════════════════════════════
     check('E: Live_Peach_Tree_Card는 원작 Script가 같은 생도목 카드로 확정(피치 트리 카드는 통합됨)', by_aegis['Live_Peach_Tree_Card']['textragKey'] == '생도목 카드')
-    yellow = json.load(open(os.path.join(ROOT, 'source/reference/rathena-pre-re/card-scripts.json'), encoding='utf-8'))['cards']['황색 노버스 카드']
+    yellow = json.load(open(os.path.join(ROOT, 'source/reference/rathena-pre-re/card-scripts.json'), encoding='utf-8'))['cards']['옐로우 노버스 카드']
     check('E: Novus__Card는 원문(MaxHP +500 / HP 회복력 +10%)이 같은 황색 노버스 카드로 확정',
-          by_aegis['Novus__Card']['textragKey'] == '황색 노버스 카드' and yellow['aegis'] == 'Novus__Card'
+          by_aegis['Novus__Card']['textragKey'] == '옐로우 노버스 카드' and yellow['aegis'] == 'Novus__Card'
           and 'bMaxHP,500' in yellow['script'] and 'bHPrecovRate,10' in yellow['script'])
 
     # ══════════════════════════════════════════════

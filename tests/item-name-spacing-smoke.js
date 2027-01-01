@@ -40,7 +40,16 @@ for (const [o, n] of Object.entries({ 불의갑옷: '루시우스의 화산의 �
 for (const [o, n, w] of [['도끼', '액스', '도끼'], ['책', '북', '책'], ['채찍', '라인', '채찍']]) { assert.strictEqual(mig(`+4 ${o} [3]`), `+4 ${n} [3]`); assert.strictEqual(items[n].wType, w); }
 // 8. 「투핸드소드」「투핸드액스」는 옛 세이브에서 다른 무기의 이름이라 새 이름으로 쓰지 않는다
 assert(items['투 핸드 소드'] && items['투 핸드 액스'] && mig('투핸드소드') === '카타나' && mig('투핸드액스') === '투핸드액스_C');
-// 9. 소모품·잡템도 한국 서버 이름(2027-01-01). 가진 개수는 합쳐지고, 「루비」는 원작의 다른 보석과 얽혀 있어 바꾸지 않았다
+// 9. 소모품·잡템도 한국 서버 이름(2027-01-01). 가진 개수는 합쳐지고, 가진 「루비」는 그대로 루비다
 { const b = { '사과 주스': 3, '사과 쥬스': 2, Pellet: 4, '펫 인큐베이터': 1, '화염 스크롤 LV5(2)': 1, 루비: 2 }; ctx.migrateItemLedger(b); ctx.migrateItemLedger(b);
   assert.deepStrictEqual(b, { '사과 쥬스': 5, 환약: 4, '휴대용 알 부화기': 1, '파이어 볼 5레벨': 1, 루비: 2 }); assert(items['루비'] && !ctx.A['루비']); }
+// 10. 루비(723) · 저주받은 루비(724) · 사드오닉스(725)는 서로 다른 보석이고, 드롭도 원작 번호대로 나뉜다
+{ const ref = data('../reference/rathena-pre-re/monster-drops.json').drops, mons = data('db-monsters.json'), want = { 루비: 'Cardinal_Jewel', '저주받은 루비': 'Cardinal_Jewel_', 사드오닉스: 'Red_Jewel' };
+  for (const [k, aegis] of Object.entries(want)) { assert(items[k] && !ctx.A[k], k); const own = Object.keys(mons).filter(i => k in mons[i].drops);
+    assert(own.length, k); for (const i of own) assert.strictEqual(ref[i][k][0], aegis, mons[i].name + ' ' + k); }
+  assert.deepStrictEqual([items['루비'].sell, items['사드오닉스'].sell, items['저주받은 루비'].sell], [3000, 3000, 300]); }
+// 11. 카드도 한국 서버 이름(2027-01-01). 가진 카드와 장비에 박힌 카드가 함께 바뀐다
+for (const [o, c] of Object.entries({ 드롭스: '드롭프스', 파밀리어: '퍼밀리어', 미라: '미이라', 매그놀리아: '백련옥', 카하오: '카호', 히밤: '타락한 대신관', '스나이퍼 세실': '스나이퍼', '어쌔신크로스 에레메스': '에레메스 가일', '하이위자드 카트린느': '하이위자드', '하이위자드 카트린느(일반)': '카트린느 케이론', '적색 노버스': '레드 노버스' })) {
+  assert(!items[o + ' 카드'] && items[c + ' 카드'].type === '카드', c); assert.strictEqual(ctx.migrateItemKey(o + ' 카드'), c + ' 카드');
+  const k = `+7 나이프 [3] <${c}, 드레이크>`; assert.strictEqual(ctx.migrateItemKey(`+7 나이프 [3] <${o}, 드레이크>`), k); assert.strictEqual(ctx.migrateItemKey(k), k); }
 console.log('item-name-spacing-smoke OK');

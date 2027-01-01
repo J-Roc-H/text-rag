@@ -223,7 +223,7 @@ for aegis, (key, note) in {**WEAPON_VERIFIED, **ARMOR_VERIFIED, **P2A3_VERIFIED}
 
 # ambiguous restore -- B_Harword_Card: 두 후보(MVP/일반) 모두 존재, 원작 몬스터 ID(1648)의
 # TextRAG 대응이 어느 쪽인지 확정 불가. 오히려 실제 rAthena Script(bBreakWeaponRate,1000
-# -- 무기파괴 10%만) 대비 "화이트스미스 하워드 카드"의 desc(무기파괴10%+방어구파괴7%)가
+# -- 무기파괴 10%만) 대비 "화이트스미스 카드"의 desc(무기파괴10%+방어구파괴7%)가
 # 불일치해 이 후보를 verified로 밀 근거가 오히려 약해졌다는 점까지 기록.
 manifest.append({
     "aegisName": "B_Harword_Card",
@@ -233,15 +233,15 @@ manifest.append({
     "reviewed": True,
     "evidence": [
         "rAthena mob_db.yml Id 1648 AegisName=B_HARWORD Name='Whitesmith Howard' -- 이 이름 자체는 "
-        "TextRAG 몬스터 '화이트스미스 하워드'(id 241)/'화이트스미스 하워드(일반)'(id 333) 둘 다와 "
+        "TextRAG 몬스터 '화이트스미스 하워드'(id 241)/'하워드 알트아이젠'(id 333) 둘 다와 "
         "부합해 어느 쪽 TextRAG 몬스터가 rAthena Id 1648인지 확정할 근거가 없음(MONSTER_AI_AUDIT.md "
         "감사표에 1648 원작 ID 행 자체가 없음).",
         "추가로 실제 rAthena Script(`bonus bBreakWeaponRate,1000;` -- 무기파괴 10%만)를 "
-        "'화이트스미스 하워드 카드'의 TextRAG desc('무기파괴10%+방어구파괴7%')와 대조하면 효과 "
+        "'화이트스미스 카드'의 TextRAG desc('무기파괴10%+방어구파괴7%')와 대조하면 효과 "
         "내용이 정확히 일치하지 않음 -- 이 카드가 진짜 대응인지도 불확실해져 verified 승격 근거가 "
         "약하다고 판단, ambiguous로 유지.",
     ],
-    "candidates": ["화이트스미스 하워드 카드", "화이트스미스 하워드(일반) 카드"],
+    "candidates": ["화이트스미스 카드", "화이트스미스 하워드(일반) 카드"],
 })
 
 # Live_Peach_Tree_Card / Novus__Card: P2-A.1이 candidate로만 남겼던 수작업 후보를 이번에
@@ -268,9 +268,9 @@ manifest.append({
     "evidenceCase": None,
     "reviewed": True,
     "evidence": [
-        "P2-A.1이 이름 의역 후보로 남긴 '황색 노버스 카드'를 실제 rAthena Script와 대조: "
+        "P2-A.1이 이름 의역 후보로 남긴 '옐로우 노버스 카드'를 실제 rAthena Script와 대조: "
         "rAthena Novus__Card(Id 4382)의 실제 효과는 `bonus bMaxHPrate,10;`(MaxHP % 증가)인데, "
-        "'황색 노버스 카드'의 TextRAG desc는 'HP+500(고정치)/HP회복력+10%'로 단위·성격이 전혀 "
+        "'옐로우 노버스 카드'의 TextRAG desc는 'HP+500(고정치)/HP회복력+10%'로 단위·성격이 전혀 "
         "다름 -- candidate 기각.",
     ],
 })

@@ -33,11 +33,11 @@ console.log('OK - 조건부 효과(제련·직업·능력치)');
 
 // 3. 공격 쪽
 const mulOf = (c, m) => api.applyOutgoingRaceElemSizeBossAtk(1, mob(m), stats(c).s);
-assert.ok(Math.abs(mulOf('카하오 카드', { element: '지속성' }) - 1.2) < 1e-9);
+assert.ok(Math.abs(mulOf('카호 카드', { element: '지속성' }) - 1.2) < 1e-9);
 assert.ok(Math.abs(mulOf('묘괴 카드', { element: '유령속성' }) - 1.2) < 1e-9, '유령속성 표기 몬스터에게도 적용');
 assert.strictEqual(mulOf('묘괴 카드', { element: '화속성' }), 1);
-assert.ok(Math.abs(mulOf('마이너타우로스 카드', { size: '대형' }) - 1.15) < 1e-9);
-const jack = stats('어쌔신크로스 에레메스 카드').s;
+assert.ok(Math.abs(mulOf('마이너 우로스 카드', { size: '대형' }) - 1.15) < 1e-9);
+const jack = stats('에레메스 가일 카드').s;
 assert.strictEqual(api.getCardCritBonus(mob({ race: '인간형' }), jack), 10);
 assert.strictEqual(api.getCardCritBonus(mob(), jack), 0);
 {
@@ -50,9 +50,9 @@ assert.strictEqual(api.getCardCritBonus(mob(), jack), 0);
 }
 console.log('OK - 속성·크기·종족 크리·스킬 피해');
 
-// 4. 공격 시 발동: 새비지 베베(예전에는 자료 모양 때문에 작동하지 않던 카드)
+// 4. 공격 시 발동: 세비지 베베(예전에는 자료 모양 때문에 작동하지 않던 카드)
 {
-  const { p, s } = stats('새비지 베베 카드'); const t = mob();
+  const { p, s } = stats('세비지 베베 카드'); const t = mob();
   assert.strictEqual(s.itemEffects.events.onHit.length, 1);
   assert.strictEqual(s.itemEffects.events.onHit[0].se, 'stun');
   makeTriggerItemEffects()('onHit', { player: p, target: t, stats: s, DB, damage: 10, log, random: () => 0 }, s.itemEffects.events.onHit);

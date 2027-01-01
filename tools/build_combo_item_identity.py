@@ -144,7 +144,7 @@ MANUAL_CARD_CANDIDATES = {
         "'인챈트 피치 트리 카드' 문자열이 아니므로 candidate로만 기록.",
     },
     "Novus__Card": {
-        "textragKey": "황색 노버스 카드",
+        "textragKey": "옐로우 노버스 카드",
         "note": "원작 몬스터 이름 'Yellow Novus'(감사 검증 원작 ID 1718, 한글명 "
         "'노버스(황)')의 '황' -> '황색' 표기 차이로 정확 문자열 매치에는 "
         "실패했지만 동일 카드로 보이는 레코드가 존재. candidate로만 기록.",

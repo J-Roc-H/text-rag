@@ -38,7 +38,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 // 3. 마법 방어 무시: 시전하는 동안만, 끝나면 되돌린다
 {
   const t = mob({ softDef: 100 }), boss = mob({ softDef: 100, isMvp: true }), sk = { effect: (p, s, x) => x.softDef };
-  const kat = wear('하이위자드 카트린느 카드').s, ves = wear('베스퍼 카드').s;
+  const kat = wear('하이위자드 카드').s, ves = wear('베스퍼 카드').s;
   assert.strictEqual(F.castWithMdefIgnore(sk, {}, kat, t, 1), 0); assert.strictEqual(F.castWithMdefIgnore(sk, {}, kat, boss, 1), 100);
   assert.strictEqual(F.castWithMdefIgnore(sk, {}, ves, boss, 1), 70); assert.strictEqual(F.castWithMdefIgnore({ ...sk, damageType: 'physical' }, {}, kat, t, 1), 100);
   assert.throws(() => F.castWithMdefIgnore({ effect() { throw new Error('x'); } }, {}, kat, t, 1)); assert.ok(t.softDef === 100 && boss.softDef === 100);
@@ -48,7 +48,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 // 5. 처치: 제니·묶음 드롭·상자
 {
   const z = wear('크램프 카드').s; assert.strictEqual(F.rollCardKillZeny(z, seq([0.0099, 0.999])), 500); assert.strictEqual(F.rollCardKillZeny(z, seq([0.0101, 0.5])), 0); assert.strictEqual(F.rollCardKillZeny(wear('포링 카드').s, () => 0), 0);
-  const t = wear('텐구 카드').s; assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0), [['마스테라의 열매', 0.05]]); assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0.999), [['뻥튀기', 6]]);
+  const t = wear('천구 카드').s; assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0), [['마스테라의 열매', 0.05]]); assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0.999), [['뻥튀기', 6]]);
   const w = wear('스템웜 카드').s; assert.deepStrictEqual(F.getCardKillDrops(mob(), w), [['폭우의 상자', 1]]); assert.deepStrictEqual(F.getCardKillDrops(mob({ race: '식물' }), w), []);
 }
 // 6. 맞았을 때: 자신에게도 상태이상, 텔레포트·아숨프티오·뉴마·어스퀘이크
@@ -72,7 +72,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 }
 // 8. 버서크: 능력치와 끝나는 조건
 {
-  const over = { baseLv: 90, weaponType: '한손검' }, n = wear('로드나이트 세이렌 카드', over).s, z = wear('로드나이트 세이렌 카드', { ...over, statusEffects: { berserk: { turns: 300 } } }).s;
+  const over = { baseLv: 90, weaponType: '한손검' }, n = wear('로드나이트 카드', over).s, z = wear('로드나이트 카드', { ...over, statusEffects: { berserk: { turns: 300 } } }).s;
   assert.strictEqual(n.itemEffects.skill.grantSkill['버서크'], 1);
   assert.ok(z.maxHp > n.maxHp * 2 && z.softDef + z.hardDef + z.softMDef + z.hardMDef === 0 && z.flee === n.flee - Math.floor(n.flee / 2) && z.hpRegen + z.spRegen === 0);
   assert.ok(z.aspdDelay < n.aspdDelay || n.aspdDelay === 200);
