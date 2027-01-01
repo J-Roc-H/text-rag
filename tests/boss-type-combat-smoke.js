@@ -43,7 +43,7 @@ for (let i = 0; i < 1; i += 0.01) { const t = of('포링'); F.transformMonster(t
 for (const n of NAMES.concat('스틸')) { assert(F.bossResistsSkill(n, of('이클립스')), n); assert(!F.bossResistsSkill(n, of('포링')), n); }
 assert.strictEqual(F.BOSS_RESIST_SKILLS.length, NAMES.length + 1); assert.strictEqual(html.split('bossResistsSkill(sn,t)').length - 1, 1);
 // 6. 강한 기술과 받는 피해 감소도 같은 구분을 쓰고, 전투 계산에 HP 기준이나 isMvp가 남아 있지 않다
-assert(html.includes('if(isBossType(m)) {\n                let bossSkills'.replace(/\n/g, html.includes('\r\n') ? '\r\n' : '\n')) && html.includes('isBossType(monBase)?2.0:1.5'));
+assert(fs.readFileSync(path.join(__dirname, '../source/item-effects.js'), 'utf8').includes("isBossType(m) ? [['헬 저지먼트', 2.2]"), '원작에 짝이 없는 보스만 게임 자체 기술을 쓴다');
 assert(!/hp ?>= ?40000/.test(html + src)); assert.strictEqual((html + src).split('boss:isBossType(m)').length - 1, 2);
 assert.deepStrictEqual(src.split('\n').filter((l) => /\.isMvp/.test(l.replace(/\/\/.*/, ''))), []);
 console.log('OK - 보스형 전투 특성');

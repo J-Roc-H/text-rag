@@ -2182,7 +2182,7 @@ const DB_SKILLS = {
   }},
 "아수라 패황권":{ rank:3, job:"JOB_MNK", type:"액티브", needsTarget:true, needBuff:{key:"explosion",name:"폭기"}, sphereCost:5, damageType:"physical", maxLv:5, spCost:(l)=>1, cooldown:8000, req:{"탄지신통":5,"폭기":5}, emoji:"☄️", desc:"맹룡과강 직후에는 기 구체 4개. 폭기 상태에서만 쓰는 절명기. SP를 모두 써서 SP 1마다 배율 10%p 증가. 쓰고 나면 폭기가 풀리고 5분 동안 SP가 저절로 회복되지 않는다.", effect(p,s,t,slv){
     let spBonus=p.sp; p.sp=0;
-    let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(8+spBonus*0.1)+250+slv*150,t,noMastery(s),0,0,false));
+    let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(8+spBonus*0.1)+250+slv*150,t,pierced(noMastery(s)),0,0,false));
     t.currentHp-=d; delete p.statusEffects.explosion; p.statusEffects.asuraAfter={turns:300}; return {msg:`☄️ <b>[아수라 패황권 Lv.${slv}]</b> SP 전부 소모! <span class="hl-dmg">${d}</span>!!! (절명기)`, type:'crit'};
   }},
 
@@ -2680,7 +2680,7 @@ const DB_SKILLS = {
     const crit=Math.random()*100<s.crit+20-Math.floor((m.luk||0)/5);
     if(!crit&&!meleeSkillHits(s,m)) continue;
     const raw=skillAttack(p,s,m,DB)*(200+50*lv)/100;
-    const damage=elemDmg(DB,p.weaponElement,m,crit?(raw+masteryDamage(m,s))*applyOutgoingRaceElemSizeBossAtk(1,m,farShot(s)):physicalCardDamage(raw,m,farShot(s),m.softDef,m.def,true));
+    const damage=elemDmg(DB,p.weaponElement,m,physicalCardDamage(raw,m,crit?pierced(farShot(s)):farShot(s),m.softDef,m.def,!crit));
     m.currentHp-=damage;
     total+=damage;
     if(damage) count++;
@@ -2825,7 +2825,7 @@ const DB_SKILLS = {
   const keys=removableBuffs(t);
   if(!keys.length) return {msg:'디스펠로 해제할 강화 효과가 없습니다.',type:'miss'};
   if(Math.random()>=(50+slv*10)/100) return {msg:'디스펠 실패 · 젬스톤을 소모하지 않았습니다.',type:'miss'};
-  for(const key of keys) delete t.statusEffects[key];
+  for(const key of keys){ delete t.statusEffects?.[key]; delete t._buffs?.[key]; }
   return {msg:'디스펠 · 강화 효과 '+keys.length+'개 해제',type:'combat'};
 }}
 ,"프레임 런쳐":{ rank:2, job:"JOB_SGE", type:"버프", itemCost:{"레드 블러드":1}, buffKey:"flameLauncher", maxLv:5, spCost:40, cooldown:6000, req:{"화이어 볼트":1,"어드밴스드 북":5}, emoji:"🔥", desc:"무기에 화속성 부여.", effect(p,s,t,slv){
@@ -3679,7 +3679,7 @@ function materialSkillIdle(name, p, m, mobs){
   if(name==='스톤 커스') return _mobHas(m,'stoneCurse')||_mobHas(m,'stoneWait');
   if(name==='베넘 더스트') return mobs.every(x=>_mobHas(x,'poison'));
   if(name==='마그누스 엑소르시스무스') return !mobs.some(x=>x.element==='불사속성'||x.element==='암속성');
-  if(name==='디스펠') return !Object.keys(m.statusEffects||{}).some(k=>k!=='quagmire'&&!MOB_STATUS_DEF[k]);
+  if(name==='디스펠') return !removableBuffs(m).length;
   return false;
 }
 function noteSkillMaterial(name, sk, p, s){
@@ -5993,7 +5993,7 @@ function monsterDropRate(p,stats,item,base){
 }
 function monsterExp(p,mon,set,stats){
   const song=isBossType(mon)?0:p.statusEffects?.richManKim?.expPct||0; // 김서방 돈벌었네
-  const mul=returnerMult(p)*getCardExpMul(mon,stats)*(1+song/100);
+  const mul=returnerMult(p)*getCardExpMul(mon,stats)*(1+song/100)*(mon.expShare??1); // expShare: 자폭한 몬스터에서 내 몫
   const rate=set?.expRate||1;
   return {exp:Math.floor((mon.exp||0)*rate*mul),jexp:Math.floor((mon.jexp||0)*rate*mul)};
 }
@@ -6142,8 +6142,10 @@ function buildAtkBreakdown(s) {
     'STR + ⌊STR/10⌋² + ⌊DEX/5⌋ + ⌊LUK/5⌋';
   const parts=[{type:'능력치', value:s.baseAtk, formula}];
   if(s.weaponPower) parts.push({type:'무기 최대 ATK',value:s.weaponPower,formula:weaponRollText(s)});
-  const extra=s.weaponAtk-s.weaponPower;
-  if(extra) parts.push({type:'제련·기타 보너스',value:extra});
+  if(s.refineBonus) parts.push({type:'제련',value:s.refineBonus,formula:'적의 방어를 뺀 뒤에 더함'+(s.overRefine?' · 공격마다 1~'+s.overRefine+' 추가':'')});
+  if(s.starAtk) parts.push({type:'별의 조각',value:s.starAtk,formula:'적의 방어를 뺀 뒤에 더함'});
+  const extra=s.weaponAtk-s.weaponPower-afterDefAtk(s);
+  if(extra) parts.push({type:'기타 보너스',value:extra});
   return {name:'ATK',value:s.totalAtk,breakdown:parts};
 }
 
@@ -6300,7 +6302,7 @@ function calcStats(playerOverride){
     skillDmg:null, grantSkill:null, dropBonus:null,
     matkPct:0, spCostRatePct:0 };
 
-  let wAtk=0, weaponPower=0, weaponLevel=1; p.weaponType="맨손"; p.weaponElement="무속성";
+  let wAtk=0, starAtk=0, weaponPower=0, weaponLevel=1; p.weaponType="맨손"; p.weaponElement="무속성";
 
   if(p.equip){
     Object.keys(p.equip).forEach(eqKey=>{
@@ -6313,7 +6315,7 @@ function calcStats(playerOverride){
         // 카드 effect)는 collectItemEffects()(source/item-effects.js, P0-B)가 전담한다 —
         // calcStats는 그 결과를 합산만 한다.
         if(i.atk) wAtk+=i.atk;
-        if(i.starAtk) wAtk+=i.starAtk; // 별의 조각: 무기 연구처럼 크기 보정을 받지 않는 추가 공격력
+        if(i.starAtk) starAtk+=i.starAtk; // 별의 조각: 제련처럼 방어를 뺀 뒤에 더한다(afterDefAtk)
         if(eqKey==='무기'){
           weaponPower=i.atk||0;
           weaponLevel=i.weaponLv||1;
@@ -6349,6 +6351,7 @@ function calcStats(playerOverride){
   // ── [ 2-b. 상태이상/버프 효과를 bonus에 반영 ] ──
   let se = p.statusEffects||{};
   if(se.blessing)      { bonus.str+=(se.blessing.str||0); bonus.int+=(se.blessing.int||0); bonus.dex+=(se.blessing.dex||0); }
+  const agiCut=(se.decAgi?.v||0)+(se.quagmire?.v||0), dexCut=se.quagmire?.v||0; // 몬스터가 건 민첩성 감소·콰그마이어
   if(se.agility)       { bonus.agi+=(se.agility.agi||0); bonus.aspd+=(se.agility.aspd||0); }
   if(se.angelus)       { bonus.def+=(se.angelus.def||0); }
   if(se.endure)        { bonus.mdef+=(se.endure.mdef||0); }
@@ -6459,6 +6462,7 @@ function calcStats(playerOverride){
   // ── [ 4. 합산 스탯 (앞스탯 + 잡보너스 + 장비보너스) ] ──
   let lv = p.baseLv||1;
   let totStr = base.str + jobBonusStr + bonus.str;
+  bonus.agi=Math.max(-base.agi-jobBonusAgi,bonus.agi-agiCut); bonus.dex=Math.max(-base.dex-jobBonusDex,bonus.dex-dexCut);
   let totAgi = base.agi + jobBonusAgi + bonus.agi;
   let totVit = base.vit + jobBonusVit + bonus.vit;
   let totInt = base.int + jobBonusInt + bonus.int;
@@ -6472,8 +6476,8 @@ function calcStats(playerOverride){
   const mainStat=isRangedWeapon?totDex:totStr;
   const subStat=isRangedWeapon?totStr:totDex;
   let baseAtk=mainStat+Math.floor(mainStat/10)**2+Math.floor(subStat/5)+Math.floor(totLuk/5);
-  // ATK 뒷뎀: 무기ATK (제련 보너스 포함)
-  let refineBonus = 0;
+  // ATK 뒷뎀: 무기ATK. 제련과 별의 조각은 표시에만 합치고 실제 피해에는 방어를 뺀 뒤에 더한다(afterDefAtk)
+  let refineBonus = 0, overRefine = 0;
   let equipWeapon = p.equip && p.equip['무기'];
   if(equipWeapon){
     // 강화치는 장착된 그 무기 개체(equipWeapon)에 귀속 — parseItem으로 함께 읽는다
@@ -6484,10 +6488,13 @@ function calcStats(playerOverride){
       let wlv = parsed2&&parsed2.base&&parsed2.base.weaponLv ? parsed2.base.weaponLv : 1;
       const refineBonusTable = {1:2,2:3,3:5,4:7};
       refineBonus = rl * (refineBonusTable[wlv]||2);
+      // 안전 제련(무기 레벨 1~4: 7·6·5·4)을 넘긴 단계마다 커지는 무작위 추가 공격력의 최댓값
+      const [safe, step] = {1:[7,3],2:[6,5],3:[5,8],4:[4,13]}[wlv]||[7,3];
+      overRefine = Math.max(0, rl - safe) * step;
     }
   }
   wAtk += (bonus.atk||0); // [FIX 1-2] 탈것 ATK 보너스 반영
-  let weaponAtk = wAtk + refineBonus;
+  let weaponAtk = wAtk;
   let arrowName=null, arrowAtk=0;
   const weaponElementOnly=p.weaponElement;
   // [화살 시스템] 활 전용: 지금 쏘는 화살의 ATK·속성·효과 반영
@@ -6518,6 +6525,7 @@ function calcStats(playerOverride){
     }
   }else if(isRangedWeapon) weaponMin=weaponPower;
   if(se.maximizePower) weaponMin=weaponPower;
+  weaponAtk += refineBonus + starAtk;
   let totalAtk = baseAtk + weaponAtk;
 
   // MATK: INT + floor(INT/5)^2  (± 랜덤 범위는 텍스트게임상 고정값으로 처리)
@@ -6542,6 +6550,7 @@ function calcStats(playerOverride){
   }
 
   if(se.poison) softDef=Math.floor(softDef*0.75); // 독: VIT 방어 -25%
+  if(se.provoked) softDef-=Math.floor(softDef*se.provoked.v/100); // 프로보크: 플레이어는 VIT 방어만 준다
 
   // MDEF: softMDEF = INT + VIT/2 (마법 감소), hardMDEF = 장비 MDEF
   let softMDef = totInt + Math.floor(totVit/2);
@@ -6722,12 +6731,13 @@ function calcStats(playerOverride){
     // 합산 스탯
     str:totStr, agi:totAgi, vit:totVit, int:totInt, dex:totDex, luk:totLuk,
     // ATK (앞뎀+뒷뎀)
-    baseAtk, weaponAtk, weaponPower, weaponMin, refineBonus, totalAtk,
+    baseAtk, weaponAtk, weaponPower, weaponMin, refineBonus, overRefine, starAtk, totalAtk,
     // MATK
     baseMAtk, bonusMAtk, totalMAtk,
     // DEF
     softDef, hardDef, def:hardDef,
     // MDEF
+    slowCast:se.slowCast?.v||0, healCut:se.critWound?.v||0, // 슬로우 캐스트·크리티컬 운즈
     softMDef, hardMDef, statusElement, buffElement:se.holyArmor?se.holyArmor.v:null, // 성속성 스크롤
     // 기타 파생
     hit:totalHit, flee:totalFlee, skillFlee, crit:totalCrit, pd,
@@ -6857,6 +6867,8 @@ function getSeStatBonus(p){
   let str=0,agi=0,vit=0,int=0,dex=0,luk=0,def=0,mdef=0,hit=0,flee=0,crit=0,atk=0,matk=0,maxHp=0,maxSp=0;
   if(se.blessing)      { str+=se.blessing.str||0; int+=se.blessing.int||0; dex+=se.blessing.dex||0; }
   if(se.agility)       { agi+=se.agility.agi||0; }
+  if(se.decAgi)        { agi-=se.decAgi.v||0; }
+  if(se.quagmire)      { agi-=se.quagmire.v||0; dex-=se.quagmire.v||0; }
   if(se.concentration) { agi+=se.concentration.agi||0; dex+=se.concentration.dex||0; }
   if(se.gloria)        { luk+=se.gloria.luk||0; }
   if(se.angelus)       { def+=se.angelus.def||0; }
@@ -7624,7 +7636,8 @@ function renderInvPanel(){
 const ELEM_ICO={'무':'⚪','화':'🔥','수':'💧','풍':'💨','지':'⛰️','독':'☠️','성':'✨','암':'🌑','염':'👻','불':'💀'};
 function mobStatusBadges(m){
   let se=m.statusEffects||{};
-  return Object.keys(se).filter(k=>se[k]>0).map(k=>{
+  const buffs=mobBuffKeys(m).map(k=>` <span class="s-badge ${DB.statusEffects.bleeding.cssClass}" title="${MOB_BUFF_DEF[k][0]}">${MOB_BUFF_DEF[k][1]}${k==='mobElement'?mobBuff(m,k).v:MOB_BUFF_DEF[k][0]} ${Math.ceil((mobBuff(m,k).until-(m._clock||0))/1000)}초</span>`).join('');
+  return (m._cast?` <span class="s-badge ${DB.statusEffects.bleeding.cssClass}">🌀${m._cast.e.skill} 시전</span>`:'')+buffs+Object.keys(se).filter(k=>se[k]>0).map(k=>{
     let own=MOB_STATUS_DEF[k]&&!DB.statusEffects[k]&&k!=='stoneCurse'; // 몬스터에게만 있는 상태
     let d=DB.statusEffects[k==='stoneCurse'||k==='stoneWait'?'stone':k==='iceWall'?'freeze':own?'bleeding':k]; if(!d) return '';
     if(MOB_STATUS_DEF[k]&&MOB_STATUS_DEF[k].wake&&!_mobHas(m,k)) return ''; // 방금 맞아서 풀림
@@ -7690,7 +7703,8 @@ function damageDetails(monster){
     if(h.raceMul!==1||h.cardAtkMul!==1||se.berserk)
       html+=row([se.berserk?'버서크 ×2':'',h.raceMul!==1?'대상 보너스 포함 '+pct(h.raceMul):'',h.cardAtkMul!==1?'ATK '+pct(h.cardAtkMul):''].filter(Boolean).join(' · '),previewChange(h.attack,h.rawAtk));
     html+=row('물리 피해 보정 및 방어 적용',previewChange(h.rawAtk,h.beforeElement));
-    if(h.mastery) html+='<small>방어를 뺀 뒤 더한 수련 피해 +'+h.mastery+' 포함</small>';
+    const after=[h.refine&&'제련 +'+h.refine,h.mastery&&'수련 +'+h.mastery].filter(Boolean);
+    if(after.length) html+='<small>방어를 뺀 뒤 더한 '+after.join(' · ')+' 포함</small>';
     html+=row(p.weaponElement+' → '+mobElem(m)+' · '+pct(h.elM),previewChange(h.beforeElement,h.tot));
     if(s.arrowName) html+=row('사용 화살',s.arrowName);
   }else html+='<div>화살이 없어 활 평타를 쓸 수 없습니다.</div>';
@@ -7784,7 +7798,7 @@ function runSkillEffect(skill,p,s,target,lv,trace){
   if(song) p.lastSong={name:song,lv};
   try{
     const res=skill.effect(p,s,target,lv), sung=song&&p.statusEffects?.[skill.buffKey];
-    if(sung) sung.own=true; // 내가 부른 노래: 악기를 놓으면 끊긴다
+    if(sung){ sung.own=true; stopSongs(p,DB,song); } // 내가 부른 노래는 한 번에 하나다. 악기를 놓아도 그친다
     return res;
   }
   finally{activeSkillMatchup=prior;}
@@ -9138,6 +9152,12 @@ const BUFF_DEFS = {
   sleep:         { emoji:'💤', name:'수면',             cat:'negative', desc:'행동 불능 (피격 시 해제)' },
   bleeding:      { emoji:'🩸', name:'출혈',             cat:'negative', desc:'자연회복 정지 · 10초마다 HP 200~799 감소' },
   chaos:         { emoji:'🌀', name:'혼란',             cat:'negative', desc:'방향 감각 상실' },
+  decAgi:        { emoji:'🐢', name:'민첩성 감소',      cat:'negative', desc:'AGI 감소' },
+  quagmire:      { emoji:'🟫', name:'콰그마이어',       cat:'negative', desc:'AGI·DEX 감소' },
+  provoked:      { emoji:'💢', name:'프로보크',         cat:'negative', desc:'VIT 방어 감소' },
+  lexDoom:       { emoji:'📕', name:'렉스 에테르나',    cat:'negative', desc:'다음에 받는 피해 2배' },
+  slowCast:      { emoji:'🐌', name:'슬로우 캐스트',    cat:'negative', desc:'시전 시간 증가' },
+  critWound:     { emoji:'🩹', name:'크리티컬 운즈',    cat:'negative', desc:'HP 회복량 감소' },
   confined:      { emoji:'⛓️', name:'구속',             cat:'negative', desc:'적과 서로 묶임 · 회피 +10' },
 };
 
@@ -9508,7 +9528,7 @@ function processTurn(){
   if(!G.battles.length)return;
   ensureCombatRecord(); G.combatTick=(G.combatTick||0)+1;
   let combatWorld=ensureCombatWorld(); combatWorld.tick=G.combatTick;
-  combatWorld.skillHint=null;
+  combatWorld.skillHint=null; combatWorld.act=null;
   let manualOverride=G.pendingManualOverride||null; G.pendingManualOverride=null;
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
   const p=G.player;
@@ -9791,6 +9811,7 @@ function processTurn(){
             if(better&&buffCandidates.includes(better)&&affordable(better)) continue;
             const key=DB.skills[sn].buffKey;
             if(key&&se[key]&&!(sn==='블레싱'&&(se.curse||se.stone))) continue;
+            if((sn==='앵콜'||SONGS.includes(sn))&&playingSong(p,DB)) continue; // 부르던 노래가 끝나기 전에 바꿔 부르지 않는다
             if(sn==='앵콜'){
               const last=p.lastSong&&DB.skills[p.lastSong.name];
               if(!last||se[last.buffKey]||debuffIsIdle(p.lastSong.name,t,G.battles)) continue;
@@ -9836,6 +9857,7 @@ function processTurn(){
         const fell=p.hp<=0; // 처치 회복·레벨업으로 HP가 차도 이미 쓰러진 것이다
         refundSkillItemCost(p, skObj, slv, res, usedMats);
         paySkillBody(p, bodyCost);
+        combatWorld.act={name:pick,physical:skObj.damageType==='physical',far:skObj.damageType==='physical'&&(s.usesArrow||!!skObj.instrumentShot||(t.distance||1)>3),hit:new Map(_battleHpBefore.map(([m,hp])=>[m,hp-m.currentHp]))};
         advanceMonkChain(combatWorld,t,pick,_battleHpBefore.some(([mob,hp])=>mob===t&&hp>mob.currentHp));
         if(skObj.instrumentShot) spendArrow(p);
         if(t._elemZero&&_battleHpBefore.every(_e=>_e[0].currentHp>=_e[1])) noteImmune(t,pick);
@@ -9958,6 +9980,7 @@ function processTurn(){
             dmg = _ctx.damage;
           }
 
+          combatWorld.act={name:'',physical:true,far:!!s.usesArrow,hit:new Map([[t,_targetHpBefore-t.currentHp]])};
           if(t.currentHp<_targetHpBefore) recordCombatEvent('damage_dealt',{target:t.name,amount:_targetHpBefore-t.currentHp,action:'attack'});
           const actor=p.name+josa(p.name,'이가'), enemy=t.emoji+t.name;
           if(isC) log(`💥 ${actor} ${enemy}에게 치명타! 방어를 무시해 <span class="hl-dmg">${dmg}</span> 피해.`,'crit');
@@ -10028,6 +10051,9 @@ function processTurn(){
   for(let i=0;i<G.battles.length;i++){
     let m=G.battles[i];
     if(m.currentHp<=0) continue; // 사망 몬스터 공격 차단
+    m._clock=(m._clock||0)+s.aspdDelay; // 기술 대기와 강화 시간을 재는 이 몬스터의 시계. 방치 정산에서도 전투가 흐른 만큼 간다
+    const events=mobEvents(m,combatWorld);
+    if(mobReflectBack(p,m,combatWorld.act,log)>0&&p.hp<=0){ dd=true; break; }
     if(tickMobStatus(m, log)) explodeVenom(p,s,m); // 독·출혈 피해와 상태이상 남은 시간
     if(m.currentHp<=0) continue;
     if(p.statusEffects?.hiding?.raidTick!=null&&p.statusEffects.hiding.raidTick===G.combatTick&&
@@ -10046,6 +10072,7 @@ function processTurn(){
     }
     // [몬스터 SE] 스턴·수면·동빙·석화 → 행동 불가 (남은 시간은 tickMobStatus가 센다)
     let heldBy=mobHeldBy(m);
+    const castDone=advanceMobCast(m,s.aspdDelay,log);
     if(heldBy){
       log(`${MOB_STATUS_DEF[heldBy].emoji} <b>[${m.emoji||''}${m.name}]</b> ${MOB_STATUS_DEF[heldBy].name} 상태! (${m.statusEffects[heldBy]}초 남음)`,'system combat lg-detail');
       continue;
@@ -10060,10 +10087,16 @@ function processTurn(){
       }
     }
     // ── [ 원거리 시스템: 거리 좁히기 ] ──
-    let mobSk=null, attackTime=s.aspdDelay;
+    if(castDone==='busy') continue; // 시전하는 동안에는 때리지도 걷지도 않는다
+    let mobSk=castDone, attackTime=s.aspdDelay;
     const onHomun=typeof homunFaces==='function'&&homunFaces(p,m);
-    if(!monsterInRange(m)&&!(onHomun&&homunNear(m))){
-      mobSk=rollMobInflict(m,true);
+    const near=monsterInRange(m)||(onHomun&&homunNear(m));
+    const foes={mobs:G.battles,foes:typeof homunActive==='function'&&homunActive(p)?2:1};
+    if(!mobSk&&events.length) mobSk=rollMobInflict(m,!near,null,{...foes,events});
+    if(m._cast){ mobCastNotice(m,log); continue; }
+    if(!near){
+      if(!mobSk) mobSk=rollMobInflict(m,true,null,foes);
+      if(m._cast){ mobCastNotice(m,log); continue; }
       if(!mobSk){
         attackTime=monsterAttackTime(m,aiDecision,s.aspdDelay);
         if(!monsterInRange(m)){
@@ -10093,11 +10126,13 @@ function processTurn(){
     
     for(let ac=0; ac<attackCount; ac++){
       if(m.currentHp<=0) break; // 반사·피격 발동으로 쓰러진 몬스터는 이어 때리지 않는다
-      let inf=mobSk||rollMobInflict(m,false), took=0, byMagic=false;
-      if(inf) log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,'warning');
-      if(inf?.fail&&Math.random()*100<inf.fail) continue; // 다크 브레스는 절반이 헛나간다
+      let inf=mobSk||rollMobInflict(m,false,null,foes)||(m._cast||ac?null:rollOwnSkill(m)), took=0, byMagic=false;
+      if(m._cast){ mobCastNotice(m,log); break; } // 시전을 시작하면 남은 타격을 멈춘다
+      if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); continue; }
+      if(inf?.kind==='only') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
+      if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
-      const canDodge=inf?.kind!=='magic'&&!playerHeldBy(p);
+      const canDodge=(!inf||inf.kind==='hit'&&!inf.sure)&&!playerHeldBy(p);
       const dodged=canDodge&&Math.random()*100>=(inf?.hitPct?physicalHitRate(mobHit(m),fl,inf.hitPct):mh);
       if(efficiency&&canDodge){
         efficiency.dodgeSum+=100-mh;
@@ -10107,31 +10142,17 @@ function processTurn(){
           if(dodged) sample.dodges++;
         }
       }
-      if(dodged){ log(`🌀 <b>[회피]</b> ${p.name}${josa(p.name,'이가')} ${m.name}의 공격을 피했습니다.`,'miss'); }
+      if(dodged){ log(`🌀 <b>[회피]</b> ${p.name}${josa(p.name,'이가')} ${m.name}의 ${inf?inf.skill+josa(inf.skill,'을를'):'공격을'} 피했습니다.`,'miss'); }
       else { 
         let skillUsed = false;
-        // 🦇 [보스 & 속성 스킬] 15% 확률로 몬스터 전용 스킬 시전!
-        if(inf ? inf.kind==='magic'||inf.mul : (Math.random() < 0.15 && ac === 0 && mobCanCast(m))) {
-            let skName = "배쉬", skDesc = "무기로 강력한 타격을 날립니다!", mul = 1.4;
-            if(isBossType(m)) {
-                let bossSkills = [ {n:"헬 저지먼트", d:"지옥의 심판이 떨어집니다! (치명적 광역)", m:2.2}, {n:"어스 퀘이크", d:"대지가 비명을 지르며 진동합니다!", m:2.0}, {n:"맥스 페인", d:"받은 고통을 배로 갚아주는 반격!", m:1.8} ];
-                let bsk = bossSkills[Math.floor(Math.random()*bossSkills.length)]; skName = bsk.n; skDesc = bsk.d; mul = bsk.m;
-            }
-            else if(m.element === "화속성") { skName = "파이어 어택"; skDesc = "뜨거운 화염이 덮칩니다!"; mul = 1.5; }
-            else if(m.element === "수속성") { skName = "워터 커터"; skDesc = "날카로운 수압으로 베고 지나갑니다!"; mul = 1.5; }
-            else if(m.element === "풍속성") { skName = "유피텔 썬더"; skDesc = "강력한 구전 현상이 발생합니다!"; mul = 1.6; }
-            else if(m.element === "지속성") { skName = "어스 스트라이크"; skDesc = "단단한 바위로 짓누릅니다!"; mul = 1.5; }
-            else if(m.element === "암속성" || m.element === "불사속성") { skName = "다크 크로스"; skDesc = "음산한 어둠의 십자가가 베고 지나갑니다!"; mul = 1.6; }
-            else if(m.element === "독속성") { skName = "베놈 더스트"; skDesc = "치명적인 독가스를 살포합니다!"; mul = 1.4; }
-            if(m.mSkills) { let msk = m.mSkills[Math.floor(Math.random()*m.mSkills.length)]; skName = msk.name; skDesc = msk.desc; mul = msk.mul; }
-            if(inf){ skName=inf.skill; skDesc=inf.mul||inf.hpPct?'숨결이 덮칩니다!':'마법이 덮칩니다!'; mul=inf.mul||1.5; }
-            // 보스 스킬: 마법 계열이면 MDEF 적용, 물리면 DEF 적용
-          let isSkillMagic = inf ? inf.kind==='magic' : ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
-          if(!isSkillMagic&&autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
+        if(inf){
+          const skName=inf.skill, isSkillMagic=inf.kind==='magic', isHit=inf.kind==='hit'; // misc(자폭·돌 던지기·이블 랜드)는 방어와 회피를 보지 않는다
+          const far=(m.distance||1)>3; // 몬스터 기술은 거리로 원거리를 가른다(원작 skillrange_by_distance)
+          if(isHit&&autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
           byMagic=isSkillMagic;
-          const raw=inf?.hpPct?Math.floor(p.hp*inf.hpPct/100):(isSkillMagic?m.atk*mobMagicMul(m):mobAtk(m))*mul;
-          const defense=incomingTrace(p,s,raw);
-          let mdg=isSkillMagic?defendedDamage(raw,s.hardMDef,s.softMDef):defendedDamage(raw,s.hardDef,s.softDef);
+          const strike=mobSkillHit(m,inf,{hard:s.hardDef,soft:s.softDef,mhard:s.hardMDef,msoft:s.softMDef},p.hp);
+          const defense=incomingTrace(p,s,strike.raw);
+          let mdg=strike.dealt;
           defense?.step(isSkillMagic?'마법 방어력':'물리 방어력',mdg);
           if(p.statusEffects&&p.statusEffects.devotion) mdg=Math.max(1,Math.floor(mdg*(1-p.statusEffects.devotion.dmgReduce)));
           // C. 디바인 프로텍션: 암/불사 속성 몬스터 피해 감소
@@ -10141,34 +10162,39 @@ function processTurn(){
           }
           defense?.step('방어 스킬',mdg);
           // 방어 SE 적용
-          if(!isSkillMagic&&pneumaBlocks(p,inf?.ranged?{range:9}:m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
-          else if(p.statusEffects&&p.statusEffects.safetyWall&&!isSkillMagic){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
+          if(!isSkillMagic&&pneumaBlocks(p,{range:far?9:1})){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
+          else if(p.statusEffects&&p.statusEffects.safetyWall&&isHit&&!far){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
           defense?.step('뉴마·세이프티 월',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
           defense?.step('기리에',mdg);
-          if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&!isSkillMagic&&(inf?.ranged||(m.range||1)>3))mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
+          if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&!isSkillMagic&&far)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
           defense?.step('방어 스킬',mdg);
-          if(mdg>0) mdg=incomingDamage(mdg, { trace:defense, attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:!!inf?.ranged||(m.range||1)>3, element:inf?.elem||(isSkillMagic?m.element:'무속성'), elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s);
+          if(mdg>0) mdg=incomingDamage(mdg, { trace:defense, attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:far, element:mobSkillElem(inf), elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':isHit?'physical':'misc' }, s);
           if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log, null, p.statusEffects);
           defense?.step('마법 면역·반사',mdg);
-          mdg=armorChangeDamage(p,mdg,isSkillMagic);
+          if(isSkillMagic||isHit) mdg=armorChangeDamage(p,mdg,isSkillMagic);
           defense?.step('스톤 스킨·안티 매직',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
+          if(mdg>0&&p.statusEffects?.lexDoom){ mdg*=2; delete p.statusEffects.lexDoom; }
           recordDefense(p,m,skName,defense,mdg);
           p.hp -= mdg; took=mdg;
-            if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill',skill:skName,magic:isSkillMagic});
-            log(`💥 <b>[${m.name}의 ${skName}]</b> ${skDesc} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
-            if(!isSkillMagic) reflectShieldBack(p,m,mdg,log,inf?.ranged);
-            if(!isSkillMagic) poisonReactCounter(p,s,m,DB,log,mdg);
-            triggerCardHurt(p, s, m, DB, log, mdg, isSkillMagic?'magic':'physical');
+          if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill',skill:skName,magic:isSkillMagic});
+          log(`💥 <b>[${m.name}의 ${skName}]</b>${inf.hits>1?' '+inf.hits+'연타!':''} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
+          if(inf.boom){ mobBoom(m); log(`💣 ${m.name}${josa(m.name,'이가')} 터져 사라졌습니다.`,'system'); }
+          else if(inf.drain&&mdg>0) m.currentHp=Math.min(m.maxHp||m.hp,m.currentHp+mdg);
+          if(isHit&&!inf.boom){
+            reflectShieldBack(p,m,mdg,log,far);
+            poisonReactCounter(p,s,m,DB,log,mdg);
+          }
+          if(isSkillMagic||isHit) triggerCardHurt(p, s, m, DB, log, mdg, isSkillMagic?'magic':'physical');
         }
         // 일반 공격 처리 (몬스터 공격: softDef로 감소)
         if(!skillUsed){
-          if(!inf&&poisonReactBlocks(p,m,log)) continue;
+          if(poisonReactBlocks(p,m,log)) continue;
           // 오토 가드: 방패 장착 시 확률로 공격 차단. 슈링크로 사거리 밖까지 밀리면 남은 타격도 끊긴다
           if(autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
-          const mraw=Math.floor(mobAtk(m)*(0.9+Math.random()*0.2));
+          const mraw=Math.floor(mobAtk(m)*mobRoll(m));
           const defense=incomingTrace(p,s,mraw);
           let mdg=monsterBasicDamage(p,s,m,mraw,defense);
           defense?.step('방어 스킬',mdg);
@@ -10181,16 +10207,17 @@ function processTurn(){
           if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&(m.range||1)>3)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소 -- 몬스터 일반 공격은 무속성(rAthena: 몬스터 rhw.ele는 기본값 ELE_NEUTRAL)
           mdg=finishMonsterBasicDamage(p,s,m,mdg,defense);
+          if(mdg>0&&p.statusEffects?.lexDoom){ mdg*=2; delete p.statusEffects.lexDoom; }
           recordDefense(p,m,'일반 공격',defense,mdg);
           p.hp-=mdg; took=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'attack'});
-          reflectShieldBack(p,m,mdg,log,inf?.ranged);
+          reflectShieldBack(p,m,mdg,log);
           let atkTag = attackCount>1?` <span style="font-size:11px;color:var(--gold)">[${ac+1}/${attackCount}타]</span>`:'';
           log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv',false,{target:m,amount:mdg,incoming:true});
           poisonReactCounter(p,s,m,DB,log,mdg);
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
         if(took>0){ wakePlayer(p,DB,log);
-          if(!byMagic&&m._weaponBreaker?.until>Date.now()) breakGear(p,s,'무기',m._weaponBreaker.chance,log);
+          if(!byMagic&&m._weaponBreaker?.until>(m._clock||0)) breakGear(p,s,'무기',m._weaponBreaker.chance,log);
           if(inf&&p.hp>0) castMobInflict(p,s,m,inf,DB,log); }
         if(p.hp<=0){dd=true;break;} 
       }
@@ -12777,6 +12804,7 @@ function tickFireWall(){
     let elMod = skillElem(DB,"화속성",t);
     let dmg = Math.floor(magicDamage(fw.matk,t,stats,elMod)*up);
     t.currentHp -= dmg;
+    if(dmg>0&&G.combatWorld) (G.combatWorld.wallHit=G.combatWorld.wallHit||new Set()).add(t);
     log(`🌋 <b>[화이어 월]</b> ${t.name}${josa(t.name,'이가')} 화염 장벽에 <span class="hl-dmg">${dmg}</span>의 피해를 입었습니다!`, 'crit');
   });
 
@@ -15983,6 +16011,7 @@ function showCombatSim() {
 
     for (let sim = 0; sim < simN; sim++) {
       const attackClock={range:monBase.range,distance:getInitialDistance(p)};
+      const foe={...monBase,currentHp:monBase.hp,maxHp:monBase.hp,provoked:true}; // 기술 대기·시전·강화를 지닌 상대
       let mHp = monBase.hp;
       let plHp = sL.maxHp;
       let turns = 0;
@@ -16005,16 +16034,20 @@ function showCombatSim() {
         if (mHp <= 0) break;
 
         // 몬스터 공격
-        const atkCount=simAi.canCounterattack?monsterSwings(monBase,attackClock,monsterAttackTime(attackClock,simAi,sL.aspdDelay)):0;
-        const mhRate = physicalHitRate(monBase.hit,sL.flee);
-        for (let ac = 0; ac < atkCount; ac++) {
-          if (Math.random()*100 < mhRate) {
-            const mul  = Math.random()<0.15 ? (isBossType(monBase)?2.0:1.5) : 1.0;
-            const mraw = Math.floor(monBase.atk * (0.9+Math.random()*0.2) * mul);
-            const mdg  = defendedDamage(mraw,sL.hardDef,sL.softDef);
-            plHp -= mdg;
-            if (plHp <= 0) { dead = true; break; }
-          }
+        foe.currentHp=mHp; foe.distance=attackClock.distance; foe._clock=(foe._clock||0)+sL.aspdDelay;
+        const cast=advanceMobCast(foe,sL.aspdDelay,()=>{});
+        const atkCount=simAi.canCounterattack&&cast!=='busy'?monsterSwings(foe,attackClock,monsterAttackTime(attackClock,simAi,sL.aspdDelay)):0;
+        const mhRate = physicalHitRate(mobHit(foe),sL.flee);
+        for (let ac = 0; ac < (cast&&cast!=='busy'?1:atkCount); ac++) {
+          const e=cast&&cast!=='busy'?cast:rollMobInflict(foe,false)||(foe._cast||ac?null:rollOwnSkill(foe));
+          if(foe._cast) break;
+          if(e&&e.kind==='self'){ castMobSelf(foe,e,()=>{}); mHp=foe.currentHp; continue; }
+          if(e&&(e.kind==='only'||e.fail&&Math.random()*100<e.fail)) continue;
+          if((!e||e.kind==='hit'&&!e.sure)&&Math.random()*100>=(e?.hitPct?physicalHitRate(mobHit(foe),sL.flee,e.hitPct):mhRate)) continue;
+          const raw=e?mobSkillHit(foe,e,{hard:sL.hardDef,soft:sL.softDef,mhard:sL.hardMDef,msoft:sL.softMDef},plHp).dealt:defendedDamage(Math.floor(mobAtk(foe)*mobRoll(foe)),sL.hardDef,sL.softDef);
+          plHp -= e?incomingDamage(raw,{attackerRace:foe.race,attackerName:foe.name,attackerSize:foe.size,boss:isBossType(foe),element:mobSkillElem(e),elementMatrix:DB.elementMatrix,kind:e.kind==='magic'?'magic':e.kind==='hit'?'physical':'misc'},sL):raw;
+          if(e&&e.boom) mHp=0;
+          if (plHp <= 0) { dead = true; break; }
         }
       }
 

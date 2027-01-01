@@ -60,7 +60,7 @@ assert.ok(/if\(tickMobStatus\(m, log\)\) explodeVenom\(p,s,m\);[^\n]*\n\s*if\(m\
     assert.strictEqual(rolls([v / 100 - 0.001], () => F.autoGuardBlocks(p, mob(), () => {})), true); assert.strictEqual(rolls([v / 100 + 0.001], () => F.autoGuardBlocks(p, mob(), () => {})), false);
   });
   assert.strictEqual(html.split('autoGuardBlocks(p,m,log)').length - 1, 2, '평타와 물리 스킬 두 곳');
-  assert.match(html, /let isSkillMagic = [^\n]*\n\s*if\(!isSkillMagic&&autoGuardBlocks\(p,m,log\)\)/);
+  assert.match(html, /if\(isHit&&autoGuardBlocks\(p,m,log\)\)/);
 }
 // 4. 영원의 혼돈: VIT 방어만 0, 혼란은 없다. 보스형에게도 걸리고 자동 사냥은 되풀이하지 않는다
 {

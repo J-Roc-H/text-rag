@@ -2,7 +2,7 @@
 // 합주 버프 네 개(pre-re): 전장의 북소리 · 니벨룽겐의 반지 · 불사신 지그프리드 · 김서방 돈벌었네 (2027-01-01)
 const assert = require('assert'), fs = require('fs'), { html, extractFunction } = require('./_item-effect-harness');
 const DB = { skills: {} }, G = { player: null, battles: [] };
-const F = new Function('DB', 'G', 'log', 'josa', fs.readFileSync('source/item-effects.js', 'utf8') + '\nreturn { SONGS, tickSongs, songBuff, combatSkillBlock, incomingDamage, isBossType, getCardExpMul };')(DB, G, () => {}, () => '가');
+const F = new Function('DB', 'G', 'log', 'josa', fs.readFileSync('source/item-effects.js', 'utf8') + '\nreturn { SONGS, playingSong, stopSongs, tickSongs, songBuff, combatSkillBlock, incomingDamage, isBossType, getCardExpMul };')(DB, G, () => {}, () => '가');
 for (const [n, key, one, five] of [
   ['전장의 북소리', 'warDrum', { turns: 60, atk: 50, def: 4 }, { turns: 60, atk: 150, def: 12 }],
   ['니벨룽겐의 반지', 'nibelung', { turns: 60, atk: 75 }, { turns: 60, atk: 175 }],
@@ -39,5 +39,10 @@ for (const n of F.SONGS) { const k = DB.skills[n] || (DB.skills[n] = { buffKey: 
   assert.strictEqual(F.combatSkillBlock(n, k, p, { weaponLevel: 4 }, null), '악기나 채찍을 장착하세요.', n); for (const w of ['악기', '채찍']) { p.weaponType = w; assert(!F.combatSkillBlock(n, k, p, { weaponLevel: 4 }, null), n); } }
 { const p = { weaponType: '채찍', baseLv: 50, statusEffects: { warDrum: { turns: 9, own: true }, whistle: { turns: 9 }, blessing: { turns: 9, own: true } } }; F.tickSongs(p, [], DB, () => {}); assert(p.statusEffects.warDrum);
   p.weaponType = '단검'; F.tickSongs(p, [], DB, () => {}); assert.deepStrictEqual(Object.keys(p.statusEffects), ['whistle', 'blessing']); }
-assert(html.includes('if(sung) sung.own=true;'));
+assert(html.includes('sung.own=true; stopSongs(p,DB,song);'));
+// 한 번에 한 곡: 바꿔 부르면 독창은 20초 남고 합주는 바로 끝난다. 자동 사냥은 부르던 노래가 끝날 때까지 기다린다
+{ const p = { weaponType: '악기', statusEffects: { bragi: { turns: 150, own: true }, whistle: { turns: 9 }, warDrum: { turns: 50, own: true }, humming: { turns: 60, own: true } } };
+  assert.strictEqual(F.playingSong(p, DB), '브라기의 시'); assert.deepStrictEqual(F.stopSongs(p, DB, '흥얼거림').sort(), ['브라기의 시', '전장의 북소리']);
+  assert.deepStrictEqual(p.statusEffects, { bragi: { turns: 20 }, whistle: { turns: 9 }, humming: { turns: 60, own: true } }); assert.strictEqual(F.playingSong(p, DB), '흥얼거림');
+  assert(html.includes("SONGS.includes(sn))&&playingSong(p,DB)) continue;")); }
 console.log('OK - 합주 버프와 바드·댄서 습득');

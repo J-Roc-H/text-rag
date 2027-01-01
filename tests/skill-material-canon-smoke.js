@@ -19,8 +19,8 @@ const i = html.indexOf("const SKILL_GEMS="), j = html.indexOf('// [제조·파�
 const c0 = html.indexOf('function consumeMats(p, mats) {'), logs = [], G = {};
 const consume = html.slice(c0, html.indexOf('\n}', c0) + 2);
 let now = 1e6;
-const F = new Function('DB', 'G', 'log', 'Date', '_mobHas', 'MOB_STATUS_DEF', consume + '\n' + html.slice(i, j) + '\nreturn { skillItemCost, canUseSkillItemCost, commitSkillItemCost, refundSkillItemCost, isSkillMaterial, materialSkillIdle, noteSkillMaterial };')(
-  { skills }, G, m => logs.push(m), { now: () => now }, (m, k) => (m.statusEffects || {})[k] > 0, { poison: 1, stoneCurse: 1, stoneWait: 1 });
+const F = new Function('DB', 'G', 'log', 'Date', '_mobHas', 'removableBuffs', consume + '\n' + html.slice(i, j) + '\nreturn { skillItemCost, canUseSkillItemCost, commitSkillItemCost, refundSkillItemCost, isSkillMaterial, materialSkillIdle, noteSkillMaterial };')(
+  { skills }, G, m => logs.push(m), { now: () => now }, (m, k) => (m.statusEffects || {})[k] > 0, m => Object.keys(m.statusEffects || {}).filter(k => k === 'rage'));
 const no = { itemEffects: { combat: {} } }, gem = { itemEffects: { combat: { noGemstone: true } } };
 const P = inv => ({ inventory: inv, skills: {}, statusEffects: {} });
 { const p = P({ '블루 젬스톤': 2 }), sk = skills['마그누스 엑소르시스무스'];

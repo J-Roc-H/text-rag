@@ -7,9 +7,9 @@ const real = new Function(src + '\nreturn { physicalCardDamage };')();
 let damage = raw => raw;
 const pick = n => { const i = html.indexOf(`"${n}":{ rank:`), j = html.indexOf('}}', i); assert(i > 0 && j > i, n); return html.slice(i, j + 2); };
 const names = [...Object.keys(ref.ratio), '아수라 패황권', '축기', '폭기', '금강불괴'];
-const i = html.indexOf('function skillBodyCost('), F = new Function('G', 'elemDmg', 'skillAttack', 'physicalCardDamage', 'plainPhysicalDamage', 'DB', 'meleeSkillHits', 'skillHits', 'landed', 'missTail', 'missed', 'farShot', 'noMastery',
+const i = html.indexOf('function skillBodyCost('), F = new Function('G', 'elemDmg', 'skillAttack', 'physicalCardDamage', 'plainPhysicalDamage', 'DB', 'meleeSkillHits', 'skillHits', 'landed', 'missTail', 'missed', 'farShot', 'noMastery', 'pierced',
   html.slice(i, html.indexOf('// 배운 스킬이 쓰는 재료는', i)) + `\nreturn { S:{${names.map(pick).join(',\n')}}, skillBodyBlock, sphereReserved };`)(
-  G, (DB, el, t, d) => { calls.push(el); return d; }, () => 1000, (...a) => damage(...a), (...a) => damage(...a), {}, () => true, () => true, (n, s, mobs) => mobs, () => '', () => ({}), s => s, s => s);
+  G, (DB, el, t, d) => { calls.push(el); return d; }, () => 1000, (...a) => damage(...a), (...a) => damage(...a), {}, () => true, () => true, (n, s, mobs) => mobs, () => '', () => ({}), s => s, s => s, s => s);
 const mob = (o = {}) => ({ currentHp: 1e9, def: 0, softDef: 0, statusEffects: {}, ...o });
 const hit = (n, lv, p = {}, m = mob()) => { G.battles = [m]; const was = m.currentHp; F.S[n].effect({ sp: 0, statusEffects: { spiritSphere: 5 }, weaponElement: '화속성', ...p }, {}, m, lv); return Math.round(was - m.currentHp); };
 for (const [n, [, r]] of Object.entries(ref.ratio)) r.forEach((v, k) => assert.strictEqual(hit(n, k + 1), v * 10 * (n === '탄지신통' ? k + 1 : 1), `${n} ${k + 1}`));

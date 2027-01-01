@@ -25,5 +25,5 @@ for (const [lv, turns, count] of [[1, 20, 1], [3, 30, 1], [5, 40, 2], [9, 60, 4]
   hurt(p, m); assert.strictEqual(se.poisonReact.count, 4); F.poisonReactSpend(p, { luk: 1 }, mob(), no); assert(!se.poisonReact); assert.strictEqual(F.poisonReactBonus(p, se), 0); }
 // 강해지기 전 평타는 포이즌 리액트를 끝내지 않는다
 { const p = cast(10); F.poisonReactSpend(p, {}, mob(), no); assert(p.statusEffects.poisonReact); }
-assert.strictEqual(html.split('poisonReactCounter(p,s,m,DB,log,mdg)').length, 3); assert(html.includes('if(!inf&&poisonReactBlocks(p,m,log)) continue;'));
+assert.strictEqual(html.split('poisonReactCounter(p,s,m,DB,log,mdg)').length, 3); assert(html.includes('if(poisonReactBlocks(p,m,log)) continue;'));
 console.log('OK - 포이즌 리액트: 반격 50%, 독 평타 막기, 다음 평타 강화');

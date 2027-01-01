@@ -376,17 +376,20 @@ function homunTake(p, m, count, mobSkill, random) {
   if (!h || !(count > 0)) return;
   random = random || Math.random;
   const st = homunStats(h), flee = combatFlee(st, counterattackCount(G.battles.filter((x) => homunFaces(p, x))));
-  const rate = physicalHitRate(mobHit(m), flee), magicElems = ['화속성', '수속성', '풍속성', '지속성', '성속성', '암속성'];
-  let sum = 0, hit = 0;
-  for (let i = 0; i < count && h.hp > 0; i++) {
-    const inf = mobSkill || rollMobInflict(m, false);
+  const rate = physicalHitRate(mobHit(m), flee), def = { hard: st.def, soft: st.softDef, mhard: st.mdef, msoft: st.softMdef };
+  let sum = 0, hit = 0, helped = false;
+  for (let i = 0; i < count && h.hp > 0 && m.currentHp > 0; i++) {
+    const inf = mobSkill || rollMobInflict(m, false, random, { mobs: G.battles, foes: 2 }) || (m._cast || i ? null : rollOwnSkill(m, random));
+    if (m._cast) break;
+    if (inf && inf.kind === 'self') { castMobSelf(m, inf, homunLog, random); helped = true; continue; }
     if (inf && (inf.kind === 'only' || inf.fail && random() * 100 < inf.fail)) continue;
-    const cast = !inf && i === 0 && mobCanCast(m) && random() < 0.15, magic = inf ? inf.kind === 'magic' : cast && magicElems.includes(m.element);
-    if (!magic && random() * 100 >= (inf && inf.hitPct ? physicalHitRate(mobHit(m), flee, inf.hitPct) : rate)) continue;
-    const mul = cast ? (isBossType(m) ? 2 : 1.5) : inf && inf.mul || (magic ? 1.5 : 1);
-    const damage = magic ? defendedDamage(inf && inf.hpPct ? Math.floor(h.hp * inf.hpPct / 100) : m.atk * mobMagicMul(m) * mul, st.mdef, st.softMdef) : defendedDamage(mobAtk(m) * (0.9 + random() * 0.2) * mul, st.def, st.softDef);
+    if ((!inf || inf.kind === 'hit' && !inf.sure) && random() * 100 >= (inf && inf.hitPct ? physicalHitRate(mobHit(m), flee, inf.hitPct) : rate)) continue;
+    const damage = inf ? mobSkillHit(m, inf, def, h.hp, random).dealt : defendedDamage(mobAtk(m) * mobRoll(m, random), def.hard, def.soft);
+    if (inf && inf.boom) mobBoom(m);
+    else if (inf && inf.drain) m.currentHp = Math.min(m.maxHp || m.hp, m.currentHp + damage);
     h.hp -= damage; sum += damage; hit++;
   }
+  if (!hit && (m._cast || helped)) return;
   if (!hit) { homunLog(`🌀 ${homunName(h)}${companionJosa(homunName(h), '이', '가')} ${m.name}의 공격을 피했습니다.`, 'miss'); return; }
   recordCombatEvent('homun_hurt', { monster: m.name, amount: sum });
   homunLog(`🩸 ${m.name}${companionJosa(m.name, '이', '가')} ${homunName(h)}${companionJosa(homunName(h), '을', '를')} 공격! <span class="hl-dmg">${sum}</span> 피해. (HP ${Math.max(0, h.hp)}/${st.maxHp})`, 'dmg-recv');

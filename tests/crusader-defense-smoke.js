@@ -18,7 +18,7 @@ const P = o => ({ hp: 50, maxHp: 1000, equip: { 방패: '버클러' }, ...o }), 
   const { p } = use('리플렉트 쉴드', 10), hit = (o, pl, d = 1000, ranged) => F.reflectShieldBack(pl || p, { name: '적', range: 1, currentHp: 1e6, ...o }, d, () => {}, ranged);
   assert.deepStrictEqual([hit({}), hit({ range: 3 }), hit({ range: 4 }), hit({}, null, 1000, true), hit({}, null, 0), hit({}, null, 1)], [400, 400, 0, 0, 0, 1]);
   assert.strictEqual(hit({}, { ...p, equip: {} }), 0, '방패를 벗으면 반사하지 않는다'); assert.strictEqual(hit({}, P({ skills: { '리플렉트 쉴드': 10 }, statusEffects: {} })), 0, '배우기만 해서는 반사하지 않는다');
-  assert.ok(html.includes("if(!isSkillMagic) reflectShieldBack(p,m,mdg,log,inf?.ranged);") && html.includes('          reflectShieldBack(p,m,mdg,log,inf?.ranged);'), '물리 스킬과 평타 두 곳');
+  assert.ok(html.includes("reflectShieldBack(p,m,mdg,log,far);") && html.includes('          reflectShieldBack(p,m,mdg,log);'), '물리 스킬과 평타 두 곳');
 }
 // 2. 디펜더: 180초, 20~80%, 공격은 20~0% 느려진다. 방어력은 그대로
 for (let lv = 1; lv <= 5; lv++) assert.deepStrictEqual(use('디펜더', lv).se.defender, { turns: 180, reduce: (5 + 15 * lv) / 100, slow: (25 - 5 * lv) / 100 });

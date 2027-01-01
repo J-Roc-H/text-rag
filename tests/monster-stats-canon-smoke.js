@@ -5,7 +5,7 @@ const read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8').replace
 const mons = read('source/data/db-monsters.json');
 const ref = read('source/reference/rathena-pre-re/monster-stats.json');
 const pairs = read('source/reference/rathena-pre-re/monster-drops.json').pairs;
-const inflict = read('source/reference/rathena-pre-re/mob-status-skills.json').pairs;
+const inflict = read('source/reference/rathena-pre-re/mob-skills.json').pairs;
 const pilot = read('source/data/db-prt-pilot.json').maps;
 const respawn = read('source/data/db-mvp-respawn.json');
 
