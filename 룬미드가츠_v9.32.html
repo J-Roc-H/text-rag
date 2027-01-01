@@ -73368,10 +73368,10 @@ const DB_SKILLS = {
     let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1+slv*0.2),t,s,t.softDef,t.def,true));
     t.currentHp-=d; return {msg:`👊 <b>[육합권 Lv.${slv}]</b> 3연타! <span class="hl-dmg">${d}</span>!`, type:'crit'};
   }},
-"아수라 패황권":{ rank:3, job:"JOB_MNK", type:"액티브", needBuff:{key:"explosion",name:"폭기"}, sphereCost:5, damageType:"physical", maxLv:5, spCost:(l)=>1, cooldown:8000, req:{"탄지신통":5,"폭기":5}, emoji:"☄️", desc:"폭기 상태에서만 쓰는 절명기. SP를 모두 써서 SP 1마다 배율 10%p 증가. 쓰고 나면 폭기가 풀린다.", effect(p,s,t,slv){
+"아수라 패황권":{ rank:3, job:"JOB_MNK", type:"액티브", needBuff:{key:"explosion",name:"폭기"}, sphereCost:5, damageType:"physical", maxLv:5, spCost:(l)=>1, cooldown:8000, req:{"탄지신통":5,"폭기":5}, emoji:"☄️", desc:"폭기 상태에서만 쓰는 절명기. SP를 모두 써서 SP 1마다 배율 10%p 증가. 쓰고 나면 폭기가 풀리고 5분 동안 SP가 저절로 회복되지 않는다.", effect(p,s,t,slv){
     let spBonus=p.sp; p.sp=0;
     let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(8+spBonus*0.1)+250+slv*150,t,s,0,0,false));
-    t.currentHp-=d; delete p.statusEffects.explosion; return {msg:`☄️ <b>[아수라 패황권 Lv.${slv}]</b> SP 전부 소모! <span class="hl-dmg">${d}</span>!!! (절명기)`, type:'crit'};
+    t.currentHp-=d; delete p.statusEffects.explosion; p.statusEffects.asuraAfter={turns:300}; return {msg:`☄️ <b>[아수라 패황권 Lv.${slv}]</b> SP 전부 소모! <span class="hl-dmg">${d}</span>!!! (절명기)`, type:'crit'};
   }},
 
   // ── [Rank 1] 소드맨 기본 스킬 ──
@@ -74110,10 +74110,10 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 몽크 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"폭기":{ rank:2, job:"JOB_MNK", type:"버프", sphereCost:5, buffKey:"explosion", maxLv:5, spCost:15, cooldown:3000, req:{"흡기":1}, emoji:"🔥", desc:"기 구체 5개를 터뜨려 ATK 증가.", effect(p,s,t,slv){
+,"폭기":{ rank:2, job:"JOB_MNK", type:"버프", sphereCost:5, buffKey:"explosion", maxLv:5, spCost:15, cooldown:3000, req:{"흡기":1}, emoji:"🔥", desc:"기 구체 5개를 터뜨려 3분 동안 크리티컬 증가. 그동안 SP가 저절로 회복되지 않는다.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.explosion={turns:5+slv*3, atkRate:0.1+slv*0.05};
-  return {msg:`🔥 <b>[폭기 Lv.${slv}]</b> 기 폭발! ATK ${Math.floor((0.1+slv*0.05)*100)}% 상승! (${5+slv*3}턴)`, type:'level-up'};
+  p.statusEffects.explosion={turns:180, crit:7.5+slv*2.5};
+  return {msg:`🔥 <b>[폭기 Lv.${slv}]</b> 기 폭발! 크리티컬 +${7.5+slv*2.5}! (3분)`, type:'level-up'};
 }}
 ,"이화접목":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:10, spCost:0, req:{"철사장":5,"축기":5}, emoji:"🌿", desc:"정신구가 있을 때 HP 자연회복 및 SP 소모 감소.", effect:null }
 ,"침투경":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, damageType:"physical", maxLv:5, spCost:(l)=>[10,14,17,19,20][Math.min(l,5)-1], cooldown:1500, req:{"축기":5}, emoji:"💠", desc:"적의 방어력이 높을수록 세지는 단타. 기 구체 1개 소모.", effect(p,s,t,slv){
@@ -74137,10 +74137,10 @@ const DB_SKILLS = {
   return {msg:`🌊 <b>[진검백파도 Lv.${slv}]</b> ${hits}파 광역 공격! 적 전체 피해!`, type:'crit'};
 }}
 ,"운기조식":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:5, spCost:0, req:{"진검백파도":2}, emoji:"🧘", desc:"HP·SP 자연 회복 속도 증가. MDEF 상승.", effect:null }
-,"금강불괴":{ rank:2, job:"JOB_MNK", type:"버프", sphereCost:5, buffKey:"diamondBody", maxLv:5, spCost:200, cooldown:8000, req:{"맹룡과강":3}, emoji:"💎", desc:"물리 피해 감소 방어 버프.", effect(p,s,t,slv){
+,"금강불괴":{ rank:2, job:"JOB_MNK", type:"버프", sphereCost:5, buffKey:"diamondBody", maxLv:5, spCost:200, cooldown:8000, req:{"맹룡과강":3}, emoji:"💎", desc:"레벨당 30초 동안 DEF·MDEF가 90으로 고정된다. 그동안 공격 속도가 25% 느려지고 스킬을 쓸 수 없다.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.diamondBody={turns:10+slv*5, dmgReduce:slv*0.05};
-  return {msg:`💎 <b>[금강불괴 Lv.${slv}]</b> 피해 ${slv*5}% 감소! (${10+slv*5}턴)`, type:'level-up'};
+  p.statusEffects.diamondBody={turns:slv*30};
+  return {msg:`💎 <b>[금강불괴 Lv.${slv}]</b> DEF·MDEF 90 고정! (${slv*30}초)`, type:'level-up'};
 }}
 ,"궁신탄영":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, sphereFreeBuff:"explosion", maxLv:1, spCost:14, cooldown:10000, req:{"아수라 패황권":3,"운기조식":2,"금강불괴":3}, emoji:"💨", desc:"순간 이동식 도주기. 전투 이탈.", effect(p,s,t,slv){
   G.battles=[];
@@ -77337,6 +77337,7 @@ function calcStats(playerOverride){
   if(se.confined) skillFlee+=10; // 클로즈 컨파인
   if(se.humming)       { bonus.hit+=(se.humming.hit||0); }
   if(se.luckyKiss)     { bonus.crit+=(se.luckyKiss.crit||0); }
+  if(se.explosion)     { bonus.crit+=(se.explosion.crit||0); } // 폭기
   if(se.idunApple)     { bonus.maxHp+=(se.idunApple.hpBonus||0); }
   if(se.serviceForYou) { bonus.maxSp+=(se.serviceForYou.spBonus||0); }
   if(se.defender)      { bonus.def+=Math.floor((bonus.def||0)*0.3+10); } // 방어력 보조 (ASPD 패널티는 ASPD 블록에서 처리)
@@ -77387,7 +77388,6 @@ function calcStats(playerOverride){
     if(se.autoBerserk) wAtk+=Math.floor(wAtk*(se.autoBerserk.atkBoost||0.3));
     // E. ATK 비율 버프 SE (스킬로 부여된 ATK% 버프)
     let atkRateMul=1.0;
-    if(se.explosion)   atkRateMul+=(se.explosion.atkRate||0);
     if(se.overThrust)  atkRateMul+=(se.overThrust.rate||0);
     if(se.nibelung)    atkRateMul+=(se.nibelung.weaponBonus||0);
     if(se.loudBang)    atkRateMul+=(se.loudBang.atkRate||0);
@@ -77510,6 +77510,7 @@ function calcStats(playerOverride){
   let hardMDef = bonus.mdef || 0;
   let statusElement = se.freeze ? '수속성' : se.stone ? '지속성' : null; // 빙결·석화: 방어 절반, MDEF +25%, 몸 속성 변경
   if(statusElement){ hardDef=Math.floor(hardDef/2); hardMDef=Math.floor(hardMDef*1.25); }
+  if(se.diamondBody) hardDef=hardMDef=90; // 금강불괴: 장비와 상관없이 고정
 
   // HIT = BaseLv + DEX  / FLEE = BaseLv + AGI
   let totalHit  = Math.floor((lv + totDex + bonus.hit) * (1 + (bonus.hitPct||0)/100));
@@ -77624,6 +77625,7 @@ function calcStats(playerOverride){
   if(se.sunsetCross) aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.sunsetCross.rate||0))));
   // 디펜더: ASPD 50% 감소 (버프의 대가)
   if(se.defender)    aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.5));
+  if(se.diamondBody) aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.25));
 
   // ── [ 6. 캐스팅 시간 (DEX 기반) ] ──
   // DEX 1당 0.67% 캐스팅 단축, 150에서 100% (무캐스팅)
@@ -77700,7 +77702,7 @@ function calcStats(playerOverride){
     bonusMaxHp:bonus.maxHp, bonusMaxSp:bonus.maxSp,
     maxHp:totalMaxHp, maxSp:totalMaxSp,
     // 자연회복
-    hpRegen:(noRegenSe||(fx.combat.noRegen||[]).includes('hp'))?0:hpRegen, spRegen:(noRegenSe||(fx.combat.noRegen||[]).includes('sp'))?0:spRegen,
+    hpRegen:(noRegenSe||(fx.combat.noRegen||[]).includes('hp'))?0:hpRegen, spRegen:(noRegenSe||se.explosion||se.asuraAfter||(fx.combat.noRegen||[]).includes('sp'))?0:spRegen,
     // 속도
     aspdDelay, aspdDisplay, castReduction, instantCast, bragiDelayReduce,
     // 소지/무게
@@ -77826,6 +77828,7 @@ function getSeStatBonus(p){
   if(se.confined)      { flee+=10; }
   if(se.humming)       { hit+=se.humming.hit||0; }
   if(se.luckyKiss)     { crit+=se.luckyKiss.crit||0; }
+  if(se.explosion)     { crit+=se.explosion.crit||0; }
   if(se.idunApple)     { maxHp+=se.idunApple.hpBonus||0; }
   if(se.serviceForYou) { maxSp+=se.serviceForYou.spBonus||0; }
   if(se.imposMannus)   { atk+=se.imposMannus.atkBonus||0; matk+=se.imposMannus.matkBonus||0; }
@@ -79331,7 +79334,7 @@ const BUFF_DEFS = {
   sunsetCross:   { emoji:'⚡', name:'석양의 어쌔신',    cat:'positive', desc:'공격속도 상승' },
   // ─── 공격력 버프 ───
   autoBerserk:   { emoji:'💢', name:'오토 버서크',      cat:'positive', desc:'HP 위기 시 ATK+30%' },
-  explosion:     { emoji:'💥', name:'폭기',             cat:'positive', desc:'ATK 증폭' },
+  explosion:     { emoji:'💥', name:'폭기',             cat:'positive', desc:'크리티컬 증가 · SP 자연 회복 없음' },
   overThrust:    { emoji:'⚔️', name:'오버 트러스트',    cat:'positive', desc:'무기 ATK% 증가' },
   nibelung:      { emoji:'💍', name:'니벨룽겐의 반지',  cat:'positive', desc:'무기 ATK 증폭' },
   loudBang:      { emoji:'📢', name:'고성방가',         cat:'positive', desc:'ATK 증폭' },
@@ -79358,7 +79361,7 @@ const BUFF_DEFS = {
   safetyWall:    { emoji:'🛡️', name:'세이프티 월',     cat:'positive', desc:'물리 공격 방어막' },
   devotion:      { emoji:'🫂', name:'헌신',             cat:'positive', desc:'피해 감소 중' },
   defender:      { emoji:'🛡', name:'디펜더',           cat:'positive', desc:'원거리 피해 80% 감소' },
-  diamondBody:   { emoji:'💎', name:'다이아몬드 바디',  cat:'positive', desc:'받는 피해 감소' },
+  diamondBody:   { emoji:'💎', name:'금강불괴',         cat:'positive', desc:'DEF·MDEF 90 · 공격 속도 감소 · 스킬 사용 불가' },
   siegfried:     { emoji:'🗡️', name:'지크프리트',      cat:'positive', desc:'속성 마법 피해 감소' },
   godsBless:     { emoji:'☀️', name:'신의 은총',        cat:'positive', desc:'성속성 피해 감소' },
   energyCoat:    { emoji:'💠', name:'에너지 코트',      cat:'positive', desc:'마법 피해 감소' },
@@ -79386,6 +79389,7 @@ const BUFF_DEFS = {
   pneuma:        { emoji:'💨', name:'뉴마',             cat:'positive', desc:'원거리 물리 공격 차단' },
   assumptio:     { emoji:'🕊️', name:'아숨프티오',      cat:'positive', desc:'받는 피해 절반' },
   berserk:       { emoji:'💢', name:'버서크',           cat:'positive', desc:'최대 HP 3배·공격 2배 · 방어 0 · 스킬·아이템·회복 불가' },
+  asuraAfter:    { emoji:'😮‍💨', name:'아수라 후유증',  cat:'negative', desc:'SP 자연 회복 없음' },
   berserkAfter:  { emoji:'😮‍💨', name:'버서크 후유증',  cat:'negative', desc:'자연 회복 없음' },
   // ─── 회복/특수 버프 ───
   sanctuary:     { emoji:'💚', name:'생츄어리',         cat:'positive', desc:'매 턴 HP 회복' },
@@ -79786,6 +79790,7 @@ function processTurn(){
         let reason='';
         if(!lv||!skill||!['액티브','버프'].includes(skill.type)||typeof skill.effect!=='function') reason='지금 사용할 수 없는 스킬입니다.';
         else if(se.silence||se.berserk) reason='침묵 또는 버서크 상태입니다.';
+        else if(se.diamondBody) reason='금강불괴 중에는 스킬을 쓸 수 없습니다.';
         else if(G.cooldowns[name]) reason='재사용까지 '+G.cooldowns[name]+'턴 남았습니다.';
         else if(bowSkillBlock(skill,s)) reason=bowSkillBlock(skill,s);
         else if(skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) reason=skill.zenyCost(lv)+'제니가 필요합니다.';
@@ -79800,7 +79805,7 @@ function processTurn(){
         return null;
       }
 
-      if(p.statusEffects&&(p.statusEffects.silence||p.statusEffects.berserk)) return null; // 침묵·버서크: 평타만
+      if(p.statusEffects&&(p.statusEffects.silence||p.statusEffects.berserk||p.statusEffects.diamondBody)) return null; // 침묵·버서크·금강불괴: 평타만
       // [P2-02] 무게 70% 초과 — 자동 스킬 사용 불가 (평타만). 쿨다운 차감은 위에서 이미 끝났음
       if(s.weightNoAutoSkill){
         let _wNow = Date.now();
@@ -80238,7 +80243,6 @@ function processTurn(){
           if(!isSkillMagic&&pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
           else if(p.statusEffects&&p.statusEffects.safetyWall&&!isSkillMagic){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
-          if(mdg>0&&p.statusEffects&&p.statusEffects.diamondBody)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.diamondBody.dmgReduce||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.defender&&!isSkillMagic)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.siegfried&&isSkillMagic)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.siegfried.eleRes||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.godsBless&&m.element==='성속성')mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.godsBless.holyRes||0))));
@@ -80260,11 +80264,10 @@ function processTurn(){
           }
           const mraw=Math.floor(mobAtk(m)*(0.9+Math.random()*0.2));
           let mdg=monsterBasicDamage(p,s,m,mraw);
-          // 방어 SE: safetyWall / kyrie / diamondBody / defender
+          // 방어 SE: safetyWall / kyrie / defender
           if(pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
           else if(p.statusEffects&&p.statusEffects.safetyWall){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
-          if(mdg>0&&p.statusEffects&&p.statusEffects.diamondBody)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.diamondBody.dmgReduce||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.defender)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소 -- 몬스터 일반 공격은 무속성(rAthena: 몬스터 rhw.ele는 기본값 ELE_NEUTRAL)
           mdg=finishMonsterBasicDamage(p,s,m,mdg);
@@ -80313,7 +80316,7 @@ function processTurn(){
 
   // ── [ 플레이어 사망 처리 ] ──
   if(dd){
-    clearPlayerBad(p); // 쓰러지면 상태이상이 모두 풀린다
+    clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 쓰러지면 상태이상이 모두 풀린다
     if(p.statusEffects) delete p.statusEffects.berserk;
     let fullRevive=!!(s.itemEffects&&s.itemEffects.combat.fullRevive); // 오시리스 카드
     // 희생: 사망 직전 HP 1 생존
@@ -82731,6 +82734,7 @@ function useSkill(name){
     closeModal(); return;
   }
   // 침묵 상태이상 체크
+  if(p.statusEffects && p.statusEffects.diamondBody){ log(`❌ <b>[${name}]</b> 금강불괴 중에는 스킬을 쓸 수 없습니다.`,'error'); closeModal(); return; }
   if(p.statusEffects && p.statusEffects.silence){
     log(`🔇 <b>[침묵]</b> 상태이상으로 스킬을 사용할 수 없습니다!`, 'warning');
     closeModal(); return;
@@ -84434,7 +84438,7 @@ const _BUFF_VAL_HINTS = {
   sanctuary:'턴당 HP 회복량', richManKim:'드롭률 보너스(%)',
   thQuicken:'ASPD 감소율 (0~1)', spearQuicken:'ASPD 감소율 (0~1)', sunsetCross:'ASPD 감소율 (0~1)',
   bragi:'시전·딜레이 감소율 (0~1)', suffragium:'시전 감소율 (0~1)',
-  explosion:'ATK 배율 추가 (0~1)', overThrust:'ATK 배율 추가 (0~1)',
+  explosion:'크리티컬 +수치', overThrust:'ATK 배율 추가 (0~1)',
   nibelung:'무기ATK 배율 (0~1)', loudBang:'ATK 배율 추가 (0~1)',
   ampMagic:'MATK 배율 추가 (0~2)', kyrie:'흡수 횟수',
   safetyWall:'방어 횟수', devotion:'피해 감소율 (0~1)',
@@ -84478,7 +84482,7 @@ function buildEditorSE(key, turns, val, p){
     case 'autoSpell':       return {turns:t, rate:v};
     case 'enchantPoison':   return {turns:t, poisonChance:v};
     case 'maximizePower':   return {turns:t, spDrainPerTurn:2};
-    case 'explosion':       return {turns:t, atkRate:v};
+    case 'explosion':       return {turns:t, crit:v};
     case 'overThrust':      return {turns:t, rate:v};
     case 'nibelung':        return {turns:t, weaponBonus:v};
     case 'loudBang':        return {turns:t, atkRate:v};
@@ -84488,7 +84492,7 @@ function buildEditorSE(key, turns, val, p){
     case 'safetyWall':      return {count:Math.floor(v)||10, turns:t};
     case 'devotion':        return {turns:t, dmgReduce:v};
     case 'defender':        return {turns:t};
-    case 'diamondBody':     return {turns:t, dmgReduce:v};
+    case 'diamondBody':     return {turns:t};
     case 'siegfried':       return {turns:t, eleRes:v};
     case 'godsBless':       return {turns:t, holyRes:v};
     case 'endure':          return {turns:t, mdef:v};

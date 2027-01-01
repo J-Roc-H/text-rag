@@ -8,7 +8,9 @@
   "탄지신통": ["MO_FINGEROFFENSIVE", [150, 200, 250, 300, 350]],
   "발경": ["MO_BALKYOUNG", [300]]
  },
- "asura": {"base": 800, "perSp": 10, "flat": [400, 550, 700, 850, 1000], "needs": "explosion"},
+ "asura": {"base": 800, "perSp": 10, "flat": [400, 550, 700, 850, 1000], "needs": "explosion", "spRegenStopSec": 300},
+ "fury": {"crit": [10, 12.5, 15, 17.5, 20], "sec": 180, "spRegen": false},
+ "steelbody": {"def": 90, "mdef": 90, "sec": [30, 60, 90, 120, 150], "aspdDelayPct": 25, "noCast": true},
  "investigate": "방어력 비례 2배: 2 * (DEF + VIT 방어) %, 방어 감산 없음",
  "callspirits": "한 번에 1개, 상한은 스킬 레벨"
 }

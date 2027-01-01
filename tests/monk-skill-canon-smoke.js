@@ -16,7 +16,12 @@ for (const [n, [, r]] of Object.entries(ref.ratio)) r.forEach((v, k) => assert.s
 assert.strictEqual(hit('탄지신통', 5, { statusEffects: { spiritSphere: 2 } }), 7000, '가진 기만큼만 맞는다');
 // 아수라: 남은 SP 1마다 10%p, 고정 피해, 방어 무시, 쓰고 나면 SP 0에 폭기 해제
 ref.asura.flat.forEach((f, k) => { const p = { sp: 600, statusEffects: { explosion: { turns: 9 }, spiritSphere: 5 } }, m = mob(); damage = (raw, t, s, soft, hard) => { assert.deepStrictEqual([soft, hard], [0, 0]); return raw; };
-  F.S['아수라 패황권'].effect(p, {}, m, k + 1); assert.strictEqual(Math.round(1e9 - m.currentHp), 68000 + f); assert.deepStrictEqual([p.sp, p.statusEffects.explosion, calls.at(-1)], [0, undefined, '무속성']); });
+  F.S['아수라 패황권'].effect(p, {}, m, k + 1); assert.strictEqual(Math.round(1e9 - m.currentHp), 68000 + f); assert.deepStrictEqual([p.sp, p.statusEffects.explosion, p.statusEffects.asuraAfter, calls.at(-1)], [0, undefined, { turns: ref.asura.spRegenStopSec }, '무속성']); });
+// 폭기·금강불괴의 지속 시간과 수치, 계산 자리
+for (let lv = 1; lv <= 5; lv++) { const p = {}; F.S['폭기'].effect(p, {}, null, lv); F.S['금강불괴'].effect(p, {}, null, lv);
+  assert.deepStrictEqual(p.statusEffects, { explosion: { turns: ref.fury.sec, crit: ref.fury.crit[lv - 1] }, diamondBody: { turns: ref.steelbody.sec[lv - 1] } }); }
+for (const x of ['if(se.diamondBody) hardDef=hardMDef=90;', 'if(se.diamondBody) aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.25));', 'bonus.crit+=(se.explosion.crit||0)', 'spRegen:(noRegenSe||se.explosion||se.asuraAfter||(', '||p.statusEffects.diamondBody)) return null;', 'clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter;']) assert(html.includes(x), x);
+assert(!/explosion\.atkRate|diamondBody\.dmgReduce/.test(html));
 // 침투경: 방어력이 높을수록 세다
 damage = real.physicalCardDamage;
 assert.deepStrictEqual([hit('침투경', 5, {}, mob({ def: 50, softDef: 50 })), hit('침투경', 5, {}, mob({ def: 10, softDef: 5 })), hit('침투경', 5)], [9500, 1425, 1]);
