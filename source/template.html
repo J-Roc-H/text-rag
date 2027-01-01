@@ -2182,13 +2182,13 @@ const DB_SKILLS = {
   }},
 "아수라 패황권":{ rank:3, job:"JOB_MNK", type:"액티브", needsTarget:true, needBuff:{key:"explosion",name:"폭기"}, sphereCost:5, damageType:"physical", maxLv:5, spCost:(l)=>1, cooldown:8000, req:{"탄지신통":5,"폭기":5}, emoji:"☄️", desc:"맹룡과강 직후에는 기 구체 4개. 폭기 상태에서만 쓰는 절명기. SP를 모두 써서 SP 1마다 배율 10%p 증가. 쓰고 나면 폭기가 풀리고 5분 동안 SP가 저절로 회복되지 않는다.", effect(p,s,t,slv){
     let spBonus=p.sp; p.sp=0;
-    let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(8+spBonus*0.1)+250+slv*150,t,s,0,0,false));
+    let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(8+spBonus*0.1)+250+slv*150,t,noMastery(s),0,0,false));
     t.currentHp-=d; delete p.statusEffects.explosion; p.statusEffects.asuraAfter={turns:300}; return {msg:`☄️ <b>[아수라 패황권 Lv.${slv}]</b> SP 전부 소모! <span class="hl-dmg">${d}</span>!!! (절명기)`, type:'crit'};
   }},
 
   // ── [Rank 1] 소드맨 기본 스킬 ──
-  "한손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 ATK +4×Lv.", effect:null },
-  "양손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, req:{"한손검 수련":1}, emoji:"⚔️", desc:"양손검 ATK +4×Lv.", effect:null },
+  "한손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 피해 +4×Lv. 방어를 뺀 뒤 더함.", effect:null },
+  "양손검 수련":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, req:{"한손검 수련":1}, emoji:"⚔️", desc:"양손검 피해 +4×Lv. 방어를 뺀 뒤 더함.", effect:null },
   "배쉬":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>l<=5?8:15, cooldown:'ASPD', emoji:"⚔️", desc:"공격 간격마다 사용 가능. 강력한 물리 타격. 명중률이 레벨당 5% 늘어난다. Lv6 이상+급소치기: 스턴 확률.", effect(p,s,t,slv){ if(!skillHits('배쉬',s,t,slv)) return missed('배쉬'); let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.0+slv*0.3),t,s,t.softDef,t.def,true)); t.currentHp-=d; if(slv>=6&&p.skills["급소치기"]&&d>0&&applyMobStatus(t,'stun',{chance:(slv-5)*p.baseLv/1000,srcLv:p.baseLv,log})){ return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해! 스턴!`, type:'crit'}; } return {msg:`⚔️ <b>[배쉬 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }}
 
 // ══════════════════════════════════════════════
@@ -2230,7 +2230,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 크루세이더 스킬 ──
 // ══════════════════════════════════════════════
-"믿음":{ rank:2, job:"JOB_CRU", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"Max HP +200×Lv 증가. 성속성 피해 저항 +2%×Lv.", effect:null },
+"믿음":{ rank:2, job:"JOB_CRU", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"Max HP +200×Lv. 성속성 피해 저항 +5×Lv%.", effect:null },
 "오토 가드":{ rank:2, job:"JOB_CRU", type:"버프", shieldOnly:true, buffKey:"autoGuard", maxLv:10, spCost:(l)=>10+2*l, cooldown:6000, emoji:"🛡️", desc:"방패 전용. 5분 동안 평타와 물리 스킬을 5~30% 확률로 완전히 막음. 마법은 막지 못함.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const pct=AUTO_GUARD_PCT[Math.min(10,slv)-1];
@@ -2240,7 +2240,7 @@ const DB_SKILLS = {
 "쉴드 부메랑":{ rank:2, job:"JOB_CRU", type:"액티브", shieldOnly:true, needsTarget:true, damageType:"physical", maxLv:5, spCost:(l)=>12, cooldown:700, req:{"쉴드 차지":3}, emoji:"🛡️", desc:"방패 전용. 무게와 제련치에 따라 무속성 원거리 피해 130~250%.", effect(p,s,t,slv){
   if(!skillHits('쉴드 부메랑',s,t,slv)) return missed('쉴드 부메랑');
   let shield=0; if(p.equip&&p.equip["방패"]){ let __pr=parseItem(p.equip["방패"]); let __it=__pr?__pr.base:DB.items[p.equip["방패"]]; shield=Math.floor((__it&&__it.weight)||0)+4*((__pr&&__pr.refine)||0); }
-  let d=elemDmg(DB,"무속성",t,physicalCardDamage(s.baseAtk*getOutgoingAtkPctMul(s)+shield,t,farShot(s,slv>1),t.softDef,t.def,false)*(100+slv*30)/100);
+  let d=elemDmg(DB,"무속성",t,physicalCardDamage(s.baseAtk*getOutgoingAtkPctMul(s)+shield,t,noMastery(farShot(s,slv>1)),t.softDef,t.def,false)*(100+slv*30)/100);
   t.currentHp-=d;
   return {msg:'🛡️ <b>[쉴드 부메랑]</b> '+d+' 피해',type:'crit'};
 }},
@@ -2272,7 +2272,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 세이지 스킬 ──
 // ══════════════════════════════════════════════
-"어드밴스드 북":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, emoji:"📗", desc:"책 장착 시 공격속도·물리 ATK 증가.", effect:null },
+"어드밴스드 북":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, emoji:"📗", desc:"책 피해 +3×Lv, 책 공격속도 +0.5×Lv%.", effect:null },
 "캐스트 캔슬":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:2, cooldown:500, req:{"어드밴스드 북":2}, emoji:"❌", desc:"자신의 캐스팅을 즉시 취소. SP 페널티 없음.", effect(p,s,t,slv){
   return {msg:`❌ <b>[캐스트 캔슬]</b> 캐스팅 취소.`, type:'system'};
 }},
@@ -2303,7 +2303,7 @@ const DB_SKILLS = {
 // ── [Rank 1] 궁수 스킬 ──
 // ══════════════════════════════════════════════
 "올빼미의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, emoji:"🦉", desc:"레벨마다 DEX +1. 활 공격력과 명중이 함께 오릅니다.", effect:null },
-"독수리의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, req:{"올빼미의 눈":3}, emoji:"🦅", desc:"활 공격 사거리·데미지 증가.", effect:null },
+"독수리의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, req:{"올빼미의 눈":3}, emoji:"🦅", desc:"명중 +Lv.", effect:null },
 "더블 스트레이핑":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:'ASPD', emoji:"🏹", desc:"공격 간격마다 사용 가능. 활과 화살 1개로 두 번 타격합니다. 한 타당 ATK 100~190%.", effect(p,s,t,slv){
   if(!skillHits('더블 스트레이핑',s,t,slv)) return missed('더블 스트레이핑');
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(90+slv*10)/100,t,farShot(s),t.softDef,t.def,true))*2;
@@ -2328,7 +2328,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 헌터 스킬 ──
 // ══════════════════════════════════════════════
-"비스트 베인":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:10, spCost:0, emoji:"🐾", desc:"동물·곤충형 몬스터에게 데미지 영구 증가.", effect:null },
+"비스트 베인":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:10, spCost:0, emoji:"🐾", desc:"동물·곤충형에게 주는 물리 피해 +4×Lv. 방어를 뺀 뒤 더함.", effect:null },
 "클레이모어 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", itemCost:{"설치용 트랩":2}, maxLv:5, spCost:(l)=>15, cooldown:5000, req:{"블래스트 마인":1,"쇼크웨이브 트랩":1}, emoji:"💣", desc:"지면에 화속성 폭발 덫 설치.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let el=skillElem(DB,"화속성",m);
@@ -2347,7 +2347,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 바드 스킬 ──
 // ══════════════════════════════════════════════
-"악기 수련":{ rank:2, job:"JOB_BRD", type:"패시브", maxLv:10, spCost:0, emoji:"🎸", desc:"악기 장착 시 공격력 증가.", effect:null },
+"악기 수련":{ rank:2, job:"JOB_BRD", type:"패시브", maxLv:10, spCost:0, emoji:"🎸", desc:"악기 피해 +3×Lv. 방어를 뺀 뒤 더함. 노래 효과도 커짐.", effect:null },
 "앵콜":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", maxLv:1, spCost:()=>encoreCost(G.player), req:{"임기응변":1}, emoji:"🎵", desc:"마지막으로 부른 노래나 춘 춤을 SP 절반으로 다시 함.", effect(p,s,t,slv){
   const last=p.lastSong, res=DB.skills[last.name].effect(p,s,t,last.lv);
   return {...res, msg:'🎵 <b>[앵콜]</b> '+res.msg};
@@ -2389,14 +2389,14 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 댄서 스킬 ──
 // ══════════════════════════════════════════════
-"채찍 수련":{ rank:2, job:"JOB_DNC", type:"패시브", maxLv:10, spCost:0, emoji:"💃", desc:"채찍 장착 시 공격력 증가.", effect:null },
+"채찍 수련":{ rank:2, job:"JOB_DNC", type:"패시브", maxLv:10, spCost:0, emoji:"💃", desc:"채찍 피해 +3×Lv. 방어를 뺀 뒤 더함. 춤 효과도 커짐.", effect:null },
 "나를 잊지 말아요":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"dontForget", maxLv:10, spCost:(l)=>25+3*l, req:{"막춤":3}, emoji:"💃", desc:"180초 동안 적의 걸음이 느려짐. 감소율 5+3×Lv%에 AGI 10마다 1%, 채찍 수련 1레벨마다 1% 추가. 공격 속도는 그대로.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const slow=5+3*slv+Math.floor((s.agi||0)/10)+(p.skills?.['채찍 수련']||0);
   p.statusEffects.dontForget={turns:180, slow:slow/100};
   return {msg:`💃 <b>[나를 잊지 말아요 Lv.${slv}]</b> 적의 걸음이 ${slow}% 느려집니다. (180초)`, type:'system'};
 }},
-"자장가":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"lullaby", maxLv:1, spCost:20, req:{"흥얼거림":10}, emoji:"💤", desc:"60초 동안 6초마다 적을 재움. 성공률은 10~30%에 INT 10마다 1% 추가. 보스형에게는 통하지 않음.", effect(p,s,t,slv){
+"자장가":{ rank:2, job:"JOB_DNC", type:"버프", alsoJob:"JOB_BRD", alternateReq:{"휘파람":10}, buffKey:"lullaby", maxLv:1, spCost:20, req:{"흥얼거림":10}, emoji:"💤", desc:"60초 동안 6초마다 적을 재움. 성공률은 10~30%에 INT 10마다 1% 추가. 보스형에게는 통하지 않음.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const song=p.statusEffects.lullaby={turns:60, sec:0, int:s.int||0};
   singLullaby(p,song,G.battles,log);
@@ -2407,7 +2407,7 @@ const DB_SKILLS = {
 // ── [Rank 1] 복사 스킬 ──
 // ══════════════════════════════════════════════
 "디바인 프로텍션":{ rank:1, job:"JOB_ACO", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"악마·불사형 몬스터로부터 받는 피해 감소.", effect:null },
-"데몬 베인":{ rank:1, job:"JOB_ACO", type:"패시브", maxLv:10, spCost:0, req:{"디바인 프로텍션":3}, emoji:"⚡", desc:"악마·불사형 몬스터에게 물리 데미지 증가.", effect:null },
+"데몬 베인":{ rank:1, job:"JOB_ACO", type:"패시브", maxLv:10, spCost:0, req:{"디바인 프로텍션":3}, emoji:"⚡", desc:"악마형·불사속성에게 주는 물리 피해 +Lv×(3+캐릭터 레벨÷20). 방어를 뺀 뒤 더함.", effect:null },
 "힐":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>10+3*l, cooldown:1500, emoji:"💚", desc:"기본 레벨과 INT에 따라 HP 회복. 불사속성 적에게는 회복량 절반의 성속성 피해. 자동 사용 시 자기 회복이 우선입니다.", effect(p,s,t,slv){
   if(t&&mobElem(t)==='불사속성'){
     let d=elemDmg(DB,"성속성",t,Math.floor(healAmount(p,s,slv,false)/2*magicCardMul(t,s)));
@@ -2466,7 +2466,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 몽크 스킬 ──
 // ══════════════════════════════════════════════
-"철사장":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:10, spCost:0, req:{"디바인 프로텍션":10,"데몬 베인":10}, emoji:"✊", desc:"너클·맨손 장착 시 물리 공격력 증가.", effect:null },
+"철사장":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:10, spCost:0, req:{"디바인 프로텍션":10,"데몬 베인":10}, emoji:"✊", desc:"너클·맨손 피해 +3×Lv. 방어를 뺀 뒤 더함.", effect:null },
 "축기":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCap:(l)=>l, maxLv:5, spCost:(l)=>8, cooldown:"ASPD", req:{"철사장":2}, emoji:"🔵", desc:"한 번에 기 구체 1개를 모읍니다. 보유 한도는 축기 레벨과 같습니다.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.spiritSphere=Math.min(5,slv,(p.statusEffects.spiritSphere||0)+1);
@@ -2529,7 +2529,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 어쌔신 스킬 ──
 // ══════════════════════════════════════════════
-"카타르 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"카타르 장착 시 데미지 증가.", effect:null },
+"카타르 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"카타르 피해 +3×Lv. 방어를 뺀 뒤 더함.", effect:null },
 "양손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, emoji:"🗡️", desc:"쌍수 장착 시 양손 데미지 페널티 복구.", effect:null },
 "그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, cooldown:"ASPD", req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적과 그 주변 1칸을 공격하고 1초 동안 이동 속도를 늦춤(보스형 제외). ATK 120~200%.", effect(p,s,t,slv){
   if(p.statusEffects?.hiding) p.statusEffects.hiding.raidTick=G.combatTick; // 숨은 채로 공격한다
@@ -2548,7 +2548,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 로그 스킬 ──
 // ══════════════════════════════════════════════
-"도검 수련":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 장착 시 물리 공격력 증가.", effect:null },
+"도검 수련":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"단검·한손검 피해 +4×Lv. 방어를 뺀 뒤 더함.", effect:null },
 "스내쳐":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:10, spCost:0, req:{"스틸":1}, emoji:"🤏", desc:"활이 아닌 무기로 기본 공격 시 (5.5 + 레벨당 1.5 + 스틸 레벨당 1)% 확률로 스틸 자동 발동.", effect:null },
 "스틸 코인":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"스내쳐":4}, emoji:"💰", desc:"몬스터에게서 제니를 직접 훔침. (몹 1마리 1회 제한)", effect(p,s,t,slv){
   // [FIX 2-1] 수식 ×10 → ×2 조정, 1몹 1회 제한
@@ -2613,7 +2613,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 블랙스미스 스킬 ──
 // ══════════════════════════════════════════════
-"무기 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:10, spCost:0, req:{"힐트 바인딩":1}, emoji:"🔧", desc:"모든 무기 명중·데미지 상승. 무기 제작 성공률 +1%p×Lv.", effect:null },
+"무기 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:10, spCost:0, req:{"힐트 바인딩":1}, emoji:"🔧", desc:"모든 무기 피해 +2×Lv, 명중 +2×Lv와 최종 명중률 +2×Lv%. 무기 제작 성공률 +1%p×Lv.", effect:null },
 "웨폰 퍼펙션":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"weaponPerfect", maxLv:5, spCost:(l)=>20-2*l, cooldown:8000, req:{"아드레날린 러쉬":2,"무기 연구":2}, emoji:"⚔️", desc:"일정 시간 무기 크기 패널티 무시.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.weaponPerfect={turns:20+slv*10};
@@ -2623,7 +2623,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 알케미스트 스킬 ──
 // ══════════════════════════════════════════════
-"도끼 수련":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🪓", desc:"도끼 계열 무기 장착 시 물리 공격력 증가.", effect:null },
+"도끼 수련":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🪓", desc:"도끼 피해 +3×Lv. 방어를 뺀 뒤 더함.", effect:null },
 "러닝 포션":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🧪", desc:"제조 성공률 +0.5%p×Lv. 자신의 포션 회복 효율 증가.", effect:null },
 "파머시":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:10, spCost:(l)=>5, cooldown:3000, req:{"러닝 포션":5}, emoji:"⚗️", desc:"제조 메뉴얼과 재료, 약사발로 물약과 병을 제조. 레벨마다 성공률 +3%p.", effect:null },
 "데몬스트레이션":{ rank:2, job:"JOB_ALC", type:"액티브", castElement:"화속성", maxLv:5, spCost:(l)=>10, req:{"파머시":4}, itemCost:{"화염병":1}, emoji:"🔥", desc:"화염병 1개로 대상 주위 1칸에 불길을 40~60초 피웁니다. 불길 안의 적은 1초마다 ATK 120~200%의 화속성 피해를 받습니다. 전투가 끝나면 꺼집니다.", effect(p,s,t,slv){
@@ -2666,7 +2666,7 @@ const DB_SKILLS = {
   const refine=shield?.refine||0;
   const atk=s.baseAtk+(shield?.base?.weight||0)+4*refine;
   const hit=meleeSkillHits({...s,hit:s.hit+20},t);
-  const damage=elemDmg(DB,'무속성',t,hit?physicalCardDamage(atk*(100+30*lv)/100,t,farShot(s),t.softDef,t.def,false):refine)*5;
+  const damage=elemDmg(DB,'무속성',t,hit?physicalCardDamage(atk*(100+30*lv)/100,t,noMastery(farShot(s)),t.softDef,t.def,false):refine)*5;
   t.currentHp-=damage;
   return {msg:'🛡️ 쉴드 체인 · '+(hit?'5연타':'빗나감')+' · '+damage+' 피해',type:hit?'combat':'miss'};
 }}
@@ -2680,7 +2680,7 @@ const DB_SKILLS = {
     const crit=Math.random()*100<s.crit+20-Math.floor((m.luk||0)/5);
     if(!crit&&!meleeSkillHits(s,m)) continue;
     const raw=skillAttack(p,s,m,DB)*(200+50*lv)/100;
-    const damage=elemDmg(DB,p.weaponElement,m,crit?raw*applyOutgoingRaceElemSizeBossAtk(1,m,farShot(s)):physicalCardDamage(raw,m,farShot(s),m.softDef,m.def,true));
+    const damage=elemDmg(DB,p.weaponElement,m,crit?(raw+masteryDamage(m,s))*applyOutgoingRaceElemSizeBossAtk(1,m,farShot(s)):physicalCardDamage(raw,m,farShot(s),m.softDef,m.def,true));
     m.currentHp-=damage;
     total+=damage;
     if(damage) count++;
@@ -2739,7 +2739,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 기사 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"창 수련":{ rank:2, job:"JOB_KNT", type:"패시브", maxLv:10, spCost:0, emoji:"🔱", desc:"창 ATK +4×Lv. 페코 탑승 시 +1×Lv 추가.", effect:null }
+,"창 수련":{ rank:2, job:"JOB_KNT", type:"패시브", maxLv:10, spCost:0, emoji:"🔱", desc:"창 피해 +4×Lv, 페코페코에 타면 +5×Lv. 방어를 뺀 뒤 더함.", effect:null }
 ,"피어스":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, weaponOnly:"창", spCost:7, cooldown:"ASPD", req:{"창 수련":1}, emoji:"🔱", desc:"창 전용. 1타당 ATK 110~200%. 소형 1타, 중형 2타, 대형 3타. 명중률 보정 +5~50%.", effect(p,s,t,slv){
   if(!skillHits('피어스',s,t,slv)) return missed('피어스');
   let sizeHits={"소형":1,"중형":2,"대형":3}[t.size||"중형"]||1;
@@ -2820,7 +2820,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 세이지 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"드래고놀로지":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:5, spCost:0, req:{"어드밴스드 북":9}, emoji:"🐉", desc:"용형 몬스터에 ATK·MATK 증가. INT +1×Lv.", effect:null }
+,"드래고놀로지":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:5, spCost:0, req:{"어드밴스드 북":9}, emoji:"🐉", desc:"드래곤에게 물리 +4×Lv%, 마법 +2×Lv%, 드래곤에게 받는 피해 -4×Lv%. INT +1~3.", effect:null }
 ,"디스펠":{ rank:2, job:"JOB_SGE", type:"액티브", needsTarget:true, keepCostOnMiss:1, itemCost:{"옐로우 젬스톤":1}, maxLv:5, spCost:1, req:{"스펠 브레이커":3}, emoji:"❌", desc:"적의 강화 효과를 60~100% 확률로 해제합니다. 성공 시 옐로우 젬스톤 1개 소모.", effect(p,s,t,slv){
   const keys=removableBuffs(t);
   if(!keys.length) return {msg:'디스펠로 해제할 강화 효과가 없습니다.',type:'miss'};
@@ -2932,7 +2932,7 @@ const DB_SKILLS = {
   }
   return {msg:`🩺 <b>[슬로우 포이즌 Lv.${slv}]</b> 독 상태가 없습니다.`, type:'miss'};
 }}
-,"메이스 수련":{ rank:2, job:"JOB_PRI", type:"패시브", maxLv:10, spCost:0, emoji:"🔨", desc:"둔기 ATK +3×Lv, CRIT +1×Lv.", effect:null }
+,"메이스 수련":{ rank:2, job:"JOB_PRI", type:"패시브", maxLv:10, spCost:0, emoji:"🔨", desc:"둔기 피해 +3×Lv. 방어를 뺀 뒤 더함.", effect:null }
 ,"임포시티오 마누스":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"imposMannus", maxLv:5, spCost:(l)=>10+3*l, cooldown:8000, emoji:"🙌", desc:"ATK·MATK +5~25. 120초 지속.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.imposMannus={turns:40, atkBonus:slv*5, matkBonus:slv*5};
@@ -3004,7 +3004,7 @@ const DB_SKILLS = {
 }}
 ,"이화접목":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:10, spCost:0, req:{"철사장":5,"축기":5}, emoji:"🌿", desc:"정신구가 있을 때 HP 자연회복 및 SP 소모 감소.", effect:null }
 ,"침투경":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, damageType:"physical", maxLv:5, spCost:(l)=>[10,14,17,19,20][Math.min(l,5)-1], cooldown:1500, req:{"축기":5}, emoji:"💠", desc:"적의 방어력이 높을수록 세지는 단타. 기 구체 1개 소모.", effect(p,s,t,slv){
-  let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(1+slv*0.75),t,s,t.softDef,t.def,2));
+  let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(1+slv*0.75),t,noMastery(s),t.softDef,t.def,2));
   t.currentHp-=d;
   return {msg:`💠 <b>[침투경 Lv.${slv}]</b> 방어를 뚫는 타격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
@@ -3182,41 +3182,36 @@ const DB_SKILLS = {
   applyMobStatus(t,'chaos',{srcLv:p.baseLv,log}); applyMobStatus(t,'bleeding',{srcLv:p.baseLv,log});
   return {msg:`📢 <b>[팽 보이스]</b> 괴성을 지릅니다!`, type:'system'};
 }}
-,"심연속으로":{ rank:2, job:"JOB_BRD", type:"액티브", usesMatk:true, maxLv:1, spCost:10, cooldown:20000, req:{"자장가":1}, emoji:"🌌", desc:"심연의 기운으로 적 전체를 공격. 피해량의 50%를 HP로 흡수. Lv당 위력 증가.", effect(p,s,t,slv){
-  let totalDmg=0;
-  G.battles.forEach(m=>{
-    let d=magicDamage(s.matk*(0.8+slv*0.2),m,s,skillElem(DB,"무속성",m));
-    m.currentHp-=d; totalDmg+=d;
-  });
-  let heal=Math.floor(totalDmg*0.5);
-  p.hp=Math.min(p.maxHp,p.hp+heal);
-  return {msg:`🌌 <b>[심연속으로 Lv.${slv}]</b> 심연의 물결! 적 전체 <span class="hl-dmg">${totalDmg}</span> 피해, HP +${heal} 흡수!`, type:'crit'};
+,"심연속으로":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", buffKey:"intoAbyss", maxLv:1, spCost:10, req:{"자장가":1}, emoji:"🌌", desc:"(앙상블)60초 동안 스킬에 젬스톤을 쓰지 않음.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  p.statusEffects.intoAbyss=songBuff('intoAbyss',slv);
+  return {msg:`🌌 <b>[심연속으로]</b> (앙상블) 스킬에 젬스톤을 쓰지 않습니다! (60초)`, type:'level-up'};
 }}
-,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"lokiWail", maxLv:1, spCost:15, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)60초 동안 적이 스킬을 쓰지 못함. 보스형에게는 통하지 않음.", effect(p,s,t,slv){
+,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", alternateReq:{"나를 잊지 말아요":10}, buffKey:"lokiWail", maxLv:1, spCost:15, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)60초 동안 적이 스킬을 쓰지 못함. 보스형에게는 통하지 않음.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.lokiWail={turns:60};
   return {msg:`🐺 <b>[울부짖는 로키]</b> (앙상블) 적이 스킬을 쓰지 못합니다! (60초)`, type:'system'};
 }}
-,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:30, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)60초 동안 적 전체의 VIT 방어를 0으로 만듦. 장비 방어(DEF)는 그대로. 보스형에게도 통함.", effect(p,s,t,slv){
+,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", maxLv:1, spCost:30, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)60초 동안 적 전체의 VIT 방어를 0으로 만듦. 장비 방어(DEF)는 그대로. 보스형에게도 통함.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'eternalChaos',{srcLv:p.baseLv,log}));
   return {msg:`🎶 <b>[영원의 혼돈]</b> (앙상블) 적 전체의 VIT 방어가 사라집니다!`, type:'system'};
 }}
-,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"siegfried", maxLv:5, spCost:20, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)60초 동안 무속성을 뺀 모든 속성 피해 -(55+5×Lv)%, 상태이상 저항 +10×Lv%.", effect(p,s,t,slv){
+,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", alternateReq:{"행운의 키스":10}, buffKey:"siegfried", maxLv:5, spCost:20, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)60초 동안 무속성을 뺀 모든 속성 피해 -(55+5×Lv)%, 상태이상 저항 +10×Lv%.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const b=p.statusEffects.siegfried=songBuff('siegfried',slv);
   return {msg:`🛡️ <b>[불사신 지그프리드 Lv.${slv}]</b> (앙상블) 속성 피해 ${Math.round(b.eleRes*100)}% 감소 · 상태이상 저항 +${Math.round(b.statusRes*100)}%! (${b.turns}초)`, type:'level-up'};
 }}
-,"김서방 돈벌었네":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"richManKim", maxLv:5, spCost:20, req:{"불사신 지그프리드":3}, emoji:"💰", desc:"(앙상블)60초 동안 처치 경험치 +(25+11×Lv)%. 보스형 몬스터 제외.", effect(p,s,t,slv){
+,"김서방 돈벌었네":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", buffKey:"richManKim", maxLv:5, spCost:20, req:{"불사신 지그프리드":3}, emoji:"💰", desc:"(앙상블)60초 동안 처치 경험치 +(25+11×Lv)%. 보스형 몬스터 제외.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const b=p.statusEffects.richManKim=songBuff('richManKim',slv);
   return {msg:`💰 <b>[김서방 돈벌었네 Lv.${slv}]</b> (앙상블) 처치 경험치 +${b.expPct}%! (${b.turns}초)`, type:'level-up'};
 }}
-,"전장의 북소리":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"warDrum", maxLv:5, spCost:(l)=>35+5*l, req:{"이둔의 사과":10}, emoji:"🥁", desc:"(앙상블)60초 동안 무기 공격력 +25×(Lv+1), DEF +2×(Lv+1).", effect(p,s,t,slv){
+,"전장의 북소리":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", alternateReq:{"당신을 위한 서비스":10}, buffKey:"warDrum", maxLv:5, spCost:(l)=>35+5*l, req:{"이둔의 사과":10}, emoji:"🥁", desc:"(앙상블)60초 동안 무기 공격력 +25×(Lv+1), DEF +2×(Lv+1).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const b=p.statusEffects.warDrum=songBuff('warDrum',slv);
   return {msg:`🥁 <b>[전장의 북소리 Lv.${slv}]</b> (앙상블) 무기 공격력 +${b.atk} · DEF +${b.def}! (${b.turns}초)`, type:'level-up'};
 }}
-,"니벨룽겐의 반지":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"nibelung", maxLv:5, spCost:(l)=>35+3*l, req:{"전장의 북소리":3}, emoji:"💍", desc:"(앙상블)60초 동안 4레벨 무기의 공격력 +25×(Lv+2).", effect(p,s,t,slv){
+,"니벨룽겐의 반지":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", buffKey:"nibelung", maxLv:5, spCost:(l)=>35+3*l, req:{"전장의 북소리":3}, emoji:"💍", desc:"(앙상블)60초 동안 4레벨 무기의 공격력 +25×(Lv+2).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const b=p.statusEffects.nibelung=songBuff('nibelung',slv);
   return {msg:`💍 <b>[니벨룽겐의 반지 Lv.${slv}]</b> (앙상블) 무기 공격력 +${b.atk}! (${b.turns}초)`, type:'level-up'};
@@ -3228,9 +3223,10 @@ const DB_SKILLS = {
 ,"막춤":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>20+3*l, req:{"임기응변":1,"채찍 수련":1}, emoji:"💃", desc:"적의 SP를 깎는 춤. 몬스터에게는 효과가 없음.", effect(p,s,t,slv){
   return {msg:`💃 <b>[막춤 Lv.${slv}]</b> 적의 SP를 깎는 춤이라 몬스터에게는 효과가 없습니다.`, type:'system'};
 }}
-,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", needsTarget:true, maxLv:5, spCost:(l)=>10+2*l, cooldown:3000, req:{"앵콜":1}, emoji:"😱", desc:"적 전체를 30~50% 확률로 스턴.", effect(p,s,t,slv){
-  G.battles.forEach(m=>applyMobStatus(m,'stun',{chance:0.25+slv*0.05,srcLv:p.baseLv,log}));
-  return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 날카로운 비명!`, type:'system'};
+,"비명지르기":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"scream", maxLv:5, spCost:(l)=>10+2*l, req:{"앵콜":1}, emoji:"😱", desc:"3초 뒤 적 전체를 30~50% 확률로 스턴. 사용 뒤 4초 대기.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  p.statusEffects.scream={turns:4, sec:0, lv:slv, luk:s.luk||0};
+  return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 숨을 크게 들이쉽니다!`, type:'system'};
 }}
 ,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"humming", maxLv:10, spCost:(l)=>20+2*l, req:{"막춤":3}, emoji:"🎶", desc:"60초 동안 명중 +(1+2×Lv). DEX · 채찍 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -3608,10 +3604,10 @@ function consumeMats(p, mats) {
 // 재료가 없으면 SP·재사용 대기시간·효과를 전부 적용하지 않는다 — 호출부가 반드시
 // canUseSkillItemCost()를 SP 차감 이전에, commitSkillItemCost()를 effect() 직전에 불러야 한다.
 const SKILL_GEMS=['블루 젬스톤','레드 젬스톤','옐로우 젬스톤'];
-// 실제로 쓸 재료. 젬스톤 소모 없음(미스트레스 카드)은 원작처럼 간반테인과 아브라카다브라만 1개를 남긴다.
+// 실제로 쓸 재료. 젬스톤 소모 없음(미스트레스 카드·심연속으로)은 원작처럼 간반테인과 아브라카다브라만 1개를 남긴다.
 function skillItemCost(p, sk, s){
   const cost=sk&&sk.itemCost;
-  if(!cost||!(s&&s.itemEffects&&s.itemEffects.combat&&s.itemEffects.combat.noGemstone)) return cost||null;
+  if(!cost||!(s?.itemEffects?.combat?.noGemstone||p?.statusEffects?.intoAbyss)) return cost||null;
   const out={};
   for(const [k,n] of Object.entries(cost)){
     const need=!SKILL_GEMS.includes(k)?n:sk.gemAlways?Math.max(1,n-1):0;
@@ -6147,7 +6143,7 @@ function buildAtkBreakdown(s) {
   const parts=[{type:'능력치', value:s.baseAtk, formula}];
   if(s.weaponPower) parts.push({type:'무기 최대 ATK',value:s.weaponPower,formula:weaponRollText(s)});
   const extra=s.weaponAtk-s.weaponPower;
-  if(extra) parts.push({type:'제련·수련·기타 보너스',value:extra});
+  if(extra) parts.push({type:'제련·기타 보너스',value:extra});
   return {name:'ATK',value:s.totalAtk,breakdown:parts};
 }
 
@@ -6402,28 +6398,31 @@ function calcStats(playerOverride){
     bonus.maxSp += noviceSkillLv * 10;
   }
 
+  const mastery={atk:0,demon:0,beast:0}; let bookAspd=0;
   // ── [ 패시브 스킬: A. 무기 수련 ATK 보너스 / B. 스탯 보너스 ] ──
   { let sk=getEffectiveSkills(p,{cardGrantSkill:bonus.grantSkill}), wt=p.weaponType||'맨손'; // 장비가 준 패시브도 작동(궁수 입문서 등)
     // A. 무기 수련 ATK
-    if(sk["한손검 수련"]&&(wt==='단검'||wt==='한손검'))  wAtk+=sk["한손검 수련"]*4;
-    if(sk["양손검 수련"]&&wt==='양손검')                  wAtk+=sk["양손검 수련"]*4;
-    if(sk["창 수련"]    &&wt==='창')                       wAtk+=sk["창 수련"]*4;
-    if(sk["철사장"]     &&(wt==='너클'||wt==='맨손'))      wAtk+=sk["철사장"]*4;
-    if(sk["악기 수련"]  &&wt==='악기')                     wAtk+=sk["악기 수련"]*3;
-    if(sk["채찍 수련"]  &&wt==='채찍')                     wAtk+=sk["채찍 수련"]*3;
-    if(sk["카타르 수련"]&&wt==='카타르')                   wAtk+=sk["카타르 수련"]*4;
-    if(sk["도검 수련"]  &&(wt==='단검'||wt==='한손검'))    wAtk+=sk["도검 수련"]*4;
-    if(sk["메이스 수련"]&&wt==='둔기'){wAtk+=sk["메이스 수련"]*3; bonus.crit+=sk["메이스 수련"];}
-    if(sk["어드밴스드 북"]&&wt==='책'){wAtk+=sk["어드밴스드 북"]*2; bonus.aspd+=sk["어드밴스드 북"];}
-    if(sk["도끼 수련"]  &&wt==='도끼')                     wAtk+=sk["도끼 수련"]*4;
-    if(sk["독수리의 눈"]&&wt==='활')                       wAtk+=sk["독수리의 눈"]*3;
+    // 원작처럼 방어 계산이 끝난 피해에 더한다(masteryDamage). 무기 공격력에는 넣지 않는다.
+    const MASTERY={'단검':[['한손검 수련',4],['도검 수련',4]],'한손검':[['한손검 수련',4],['도검 수련',4]],'양손검':[['양손검 수련',4]],'창':[['창 수련',ridesPeco(p)?5:4]],
+      '너클':[['철사장',3]],'맨손':[['철사장',3]],'악기':[['악기 수련',3]],'채찍':[['채찍 수련',3]],'카타르':[['카타르 수련',3]],'둔기':[['메이스 수련',3]],'책':[['어드밴스드 북',3]],'도끼':[['도끼 수련',3]]};
+    for(const [n,per] of MASTERY[wt]||[]) mastery.atk+=(sk[n]||0)*per;
+    mastery.atk+=(sk["무기 연구"]||0)*2+(sk["힐트 바인딩"]?4:0);
+    mastery.demon=Math.floor((sk["데몬 베인"]||0)*((p.baseLv||1)/20+3));
+    mastery.beast=(sk["비스트 베인"]||0)*4;
+    bonus.hit+=sk["독수리의 눈"]||0;
+    if(wt==='책') bookAspd=(sk["어드밴스드 북"]||0)*0.5;
     // B. 스탯 보너스
-    if(sk["믿음"])         bonus.maxHp+=sk["믿음"]*200;
+    const plus=(map,key,v)=>({...map,[key]:(map?.[key]||0)+v});
+    if(sk["믿음"]){ bonus.maxHp+=sk["믿음"]*200; bonus.elemReduce=plus(bonus.elemReduce,'성속성',sk["믿음"]*5); }
     if(sk["올빼미의 눈"])  bonus.dex  +=sk["올빼미의 눈"];
     if(sk["회피율 증가"])  skillFlee+=sk["회피율 증가"]*4;
-    if(sk["드래고놀로지"]) bonus.int  +=sk["드래고놀로지"];
-    if(sk["힐트 바인딩"])  {bonus.str+=1; wAtk+=4;}
-    if(sk["무기 연구"])    {bonus.hit+=sk["무기 연구"]*2; bonus.researchHitPct=sk["무기 연구"]*2; wAtk+=sk["무기 연구"]*2;}
+    if(sk["드래고놀로지"]){
+      const dg=sk["드래고놀로지"]; bonus.int+=Math.floor((dg+1)/2);
+      bonus.raceAtk=plus(bonus.raceAtk,'드래곤',dg*4); bonus.raceDmgReduce=plus(bonus.raceDmgReduce,'드래곤',dg*4);
+      fx.combat.magicRaceAtk=plus(fx.combat.magicRaceAtk,'드래곤',dg*2);
+    }
+    if(sk["힐트 바인딩"])  bonus.str+=1;
+    if(sk["무기 연구"])    {bonus.hit+=sk["무기 연구"]*2; bonus.researchHitPct=sk["무기 연구"]*2;}
     if(sk["운기조식"])     bonus.mdef +=sk["운기조식"]*5;
     // D. 오토 버서크 ATK 보너스 (processTurn에서 statusEffect 부여)
     if(se.autoBerserk) wAtk+=Math.floor(wAtk*(se.autoBerserk.atkBoost||0.3));
@@ -6645,8 +6644,8 @@ function calcStats(playerOverride){
     aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - p.mount.effect.aspdBonus)));
   }
   // [펫 2단계] 비율식 공격 속도(원작 bAspdRate) — 탈것·버프와 같은 자리에서 곱한다
-  if(fx.combat.aspdRatePct){
-    aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - fx.combat.aspdRatePct/100)));
+  if(fx.combat.aspdRatePct||bookAspd){
+    aspdDelay = Math.max(200, Math.floor(aspdDelay * (1 - ((fx.combat.aspdRatePct||0)+bookAspd)/100)));
   }
   // 각성포션 등 버프 처리
   if(p.statusEffects && p.statusEffects.aspdBuff){
@@ -6654,9 +6653,9 @@ function calcStats(playerOverride){
   }
   // ASPD 스킬 버프 처리
   if(se.berserk)     aspdDelay = Math.max(200, Math.floor(aspdDelay * 0.7));
-  if(se.thQuicken)   aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.thQuicken.rate||0))));
-  if(se.spearQuicken)aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.spearQuicken.rate||0))));
-  if(se.sunsetCross&&p.weaponType!=='활') aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.sunsetCross.rate||0))));
+  // 퀵큰류와 석양의 어쌔신 크로스는 겹치지 않고 가장 큰 것만 듣는다
+  const quicken=Math.max(se.thQuicken?.rate||0,se.spearQuicken?.rate||0,p.weaponType!=='활'&&se.sunsetCross?.rate||0);
+  if(quicken) aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-quicken)));
   // 디펜더: 공격이 25-5×레벨 % 느려진다
   if(se.defender&&p.equip?.['방패']) aspdDelay = Math.min(2000, Math.floor(aspdDelay * (1+(se.defender.slow||0))));
   if(se.diamondBody) aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.25));
@@ -6706,7 +6705,7 @@ function calcStats(playerOverride){
 
   // 페코페코 기수 스킬: 창 크기패널티 무시 플래그
   // 페코페코/그란드페코 탑승 시 창 크기페널티 무시
-  let pecoRider = (p.mount&&(p.mount.type==="페코페코"||p.mount.type==="그란드 페코")) || (p.skills&&p.skills["페코페코 기수"]||0)>0;
+  let pecoRider = ridesPeco(p);
 
   // ── [ 결과 객체 ] ──
   let s = {
@@ -6746,7 +6745,7 @@ function calcStats(playerOverride){
     // 소지/무게
     maxWeight, carriedWeight, weightRatio, weightNoRegen, weightNoAutoSkill,
     // 무기 특성
-    isRangedWeapon, usesArrow, arrowName, arrowAtk, weaponElementOnly, doubleAtkRate, daggerDoubleLv:p.weaponType==='단검'?daLv:0, pecoRider,
+    mastery, isRangedWeapon, usesArrow, arrowName, arrowAtk, weaponElementOnly, doubleAtkRate, daggerDoubleLv:p.weaponType==='단검'?daLv:0, pecoRider,
     // 호환성
     matk:totalMAtk, atk:baseAtk, softDef, mdef:hardMDef,
     // 카드 확장 필드
@@ -7691,6 +7690,7 @@ function damageDetails(monster){
     if(h.raceMul!==1||h.cardAtkMul!==1||se.berserk)
       html+=row([se.berserk?'버서크 ×2':'',h.raceMul!==1?'대상 보너스 포함 '+pct(h.raceMul):'',h.cardAtkMul!==1?'ATK '+pct(h.cardAtkMul):''].filter(Boolean).join(' · '),previewChange(h.attack,h.rawAtk));
     html+=row('물리 피해 보정 및 방어 적용',previewChange(h.rawAtk,h.beforeElement));
+    if(h.mastery) html+='<small>방어를 뺀 뒤 더한 수련 피해 +'+h.mastery+' 포함</small>';
     html+=row(p.weaponElement+' → '+mobElem(m)+' · '+pct(h.elM),previewChange(h.beforeElement,h.tot));
     if(s.arrowName) html+=row('사용 화살',s.arrowName);
   }else html+='<div>화살이 없어 활 평타를 쓸 수 없습니다.</div>';
@@ -7782,7 +7782,11 @@ function runSkillEffect(skill,p,s,target,lv,trace){
   activeSkillMatchup=trace;
   const song=SONGS.find(name=>DB.skills[name]===skill);
   if(song) p.lastSong={name:song,lv};
-  try{return skill.effect(p,s,target,lv);}
+  try{
+    const res=skill.effect(p,s,target,lv), sung=song&&p.statusEffects?.[skill.buffKey];
+    if(sung) sung.own=true; // 내가 부른 노래: 악기를 놓으면 끊긴다
+    return res;
+  }
   finally{activeSkillMatchup=prior;}
 }
 // 달아 둔 독 폭탄이 터진다. 피해는 터지는 순간의 내 능력치로 계산한다
@@ -9022,6 +9026,8 @@ const BUFF_DEFS = {
   dontForget:    { emoji:'💃', name:'나를 잊지 말아요', cat:'positive', desc:'적의 걸음이 느려짐' },
   lullaby:       { emoji:'💤', name:'자장가',           cat:'positive', desc:'6초마다 적을 재움' },
   joke:          { emoji:'🥶', name:'썰렁한 농담',      cat:'positive', desc:'잠시 뒤 적을 얼림' },
+  scream:        { emoji:'😱', name:'비명지르기',       cat:'positive', desc:'잠시 뒤 적을 기절시킴' },
+  intoAbyss:     { emoji:'🌌', name:'심연속으로',       cat:'positive', desc:'스킬에 젬스톤을 쓰지 않음' },
   lokiWail:      { emoji:'🐺', name:'울부짖는 로키',    cat:'positive', desc:'적의 스킬 사용 불가(보스형 제외)' },
   humming:       { emoji:'🎵', name:'흥얼거림',         cat:'positive', desc:'HIT 증가' },
   luckyKiss:     { emoji:'💋', name:'행운의 키스',      cat:'positive', desc:'CRIT 증가' },
@@ -9797,6 +9803,7 @@ function processTurn(){
             if(sn==='슬로우 포이즌'&&!se.poison) continue;
             if(sn==='슈링크'&&!se.autoGuard) continue; // 오토 가드로 막을 때만 뜻이 있다
             if(debuffIsIdle(sn,t,G.battles)) continue;
+            if(sn==='심연속으로'&&!mySkillNames.some(n=>Object.keys(skillItemCost(p,DB.skills[n],s)||{}).some(k=>SKILL_GEMS.includes(k)))) continue; // 아낄 젬스톤이 없다
             if(sn==='시그넘 크루시스'&&!G.battles.some(m=>['암속성','불사속성'].includes(m.element))) continue;
             if(!affordable(sn,effSkills[sn],true)) continue;
             buffPick=sn; break;
@@ -10088,9 +10095,10 @@ function processTurn(){
       if(m.currentHp<=0) break; // 반사·피격 발동으로 쓰러진 몬스터는 이어 때리지 않는다
       let inf=mobSk||rollMobInflict(m,false), took=0, byMagic=false;
       if(inf) log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,'warning');
+      if(inf?.fail&&Math.random()*100<inf.fail) continue; // 다크 브레스는 절반이 헛나간다
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
       const canDodge=inf?.kind!=='magic'&&!playerHeldBy(p);
-      const dodged=canDodge&&Math.random()*100>=mh;
+      const dodged=canDodge&&Math.random()*100>=(inf?.hitPct?physicalHitRate(mobHit(m),fl,inf.hitPct):mh);
       if(efficiency&&canDodge){
         efficiency.dodgeSum+=100-mh;
         for(const sample of [efficiency,build]){
@@ -10103,7 +10111,7 @@ function processTurn(){
       else { 
         let skillUsed = false;
         // 🦇 [보스 & 속성 스킬] 15% 확률로 몬스터 전용 스킬 시전!
-        if(inf ? inf.kind==='magic' : (Math.random() < 0.15 && ac === 0 && mobCanCast(m))) {
+        if(inf ? inf.kind==='magic'||inf.mul : (Math.random() < 0.15 && ac === 0 && mobCanCast(m))) {
             let skName = "배쉬", skDesc = "무기로 강력한 타격을 날립니다!", mul = 1.4;
             if(isBossType(m)) {
                 let bossSkills = [ {n:"헬 저지먼트", d:"지옥의 심판이 떨어집니다! (치명적 광역)", m:2.2}, {n:"어스 퀘이크", d:"대지가 비명을 지르며 진동합니다!", m:2.0}, {n:"맥스 페인", d:"받은 고통을 배로 갚아주는 반격!", m:1.8} ];
@@ -10115,14 +10123,13 @@ function processTurn(){
             else if(m.element === "지속성") { skName = "어스 스트라이크"; skDesc = "단단한 바위로 짓누릅니다!"; mul = 1.5; }
             else if(m.element === "암속성" || m.element === "불사속성") { skName = "다크 크로스"; skDesc = "음산한 어둠의 십자가가 베고 지나갑니다!"; mul = 1.6; }
             else if(m.element === "독속성") { skName = "베놈 더스트"; skDesc = "치명적인 독가스를 살포합니다!"; mul = 1.4; }
-            else if(m.race === "용족") { skName = "드래곤 브레스"; skDesc = "모든 것을 태우는 용의 숨결!"; mul = 1.8; }
             if(m.mSkills) { let msk = m.mSkills[Math.floor(Math.random()*m.mSkills.length)]; skName = msk.name; skDesc = msk.desc; mul = msk.mul; }
-            if(inf){ skName=inf.skill; skDesc='마법이 덮칩니다!'; mul=1.5; }
+            if(inf){ skName=inf.skill; skDesc=inf.mul||inf.hpPct?'숨결이 덮칩니다!':'마법이 덮칩니다!'; mul=inf.mul||1.5; }
             // 보스 스킬: 마법 계열이면 MDEF 적용, 물리면 DEF 적용
-          let isSkillMagic = !!inf || ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
+          let isSkillMagic = inf ? inf.kind==='magic' : ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
           if(!isSkillMagic&&autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
           byMagic=isSkillMagic;
-          const raw=(isSkillMagic?m.atk*mobMagicMul(m):mobAtk(m))*mul;
+          const raw=inf?.hpPct?Math.floor(p.hp*inf.hpPct/100):(isSkillMagic?m.atk*mobMagicMul(m):mobAtk(m))*mul;
           const defense=incomingTrace(p,s,raw);
           let mdg=isSkillMagic?defendedDamage(raw,s.hardMDef,s.softMDef):defendedDamage(raw,s.hardDef,s.softDef);
           defense?.step(isSkillMagic?'마법 방어력':'물리 방어력',mdg);
@@ -10134,7 +10141,7 @@ function processTurn(){
           }
           defense?.step('방어 스킬',mdg);
           // 방어 SE 적용
-          if(!isSkillMagic&&pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
+          if(!isSkillMagic&&pneumaBlocks(p,inf?.ranged?{range:9}:m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
           else if(p.statusEffects&&p.statusEffects.safetyWall&&!isSkillMagic){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
           defense?.step('뉴마·세이프티 월',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
@@ -10142,7 +10149,7 @@ function processTurn(){
           if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&!isSkillMagic&&(inf?.ranged||(m.range||1)>3))mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
           defense?.step('방어 스킬',mdg);
-          if(mdg>0) mdg=incomingDamage(mdg, { trace:defense, attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s);
+          if(mdg>0) mdg=incomingDamage(mdg, { trace:defense, attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:!!inf?.ranged||(m.range||1)>3, element:inf?.elem||(isSkillMagic?m.element:'무속성'), elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s);
           if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log, null, p.statusEffects);
           defense?.step('마법 면역·반사',mdg);
           mdg=armorChangeDamage(p,mdg,isSkillMagic);

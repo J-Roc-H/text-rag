@@ -26,13 +26,14 @@ for (const [n, key, lesson] of [['휘파람', 'whistle', '악기 수련'], ['석
 { const p = { hp: 0, maxHp: 1e6, skills: {}, statusEffects: {} }; DB.skills['이둔의 사과'].effect(p, {}, null, 1); for (let i = 0; i < 180; i++) F.tickSongs(p, [], DB, () => {}); assert.strictEqual(p.hp, 35 * 30);
   const q = { hp: 990, maxHp: 1000, statusEffects: {} }; assert.strictEqual(F.healIdun(q, { heal: 35 }), 10); assert.strictEqual(q.hp, 1000); q.hp = 1; q.statusEffects.berserk = {}; assert.strictEqual(F.healIdun(q, { heal: 35 }), 0); }
 // 앵콜
-{ const e = make('앵콜'), p = G.player = { hp: 1, maxHp: 1, skills: {}, statusEffects: {} }; DB.skills['앵콜'] = e;
+{ const e = make('앵콜'), p = G.player = { hp: 1, maxHp: 1, skills: {}, statusEffects: {}, weaponType: '단검' }; DB.skills['앵콜'] = e;
+  assert.strictEqual(F.combatSkillBlock('앵콜', e, p, {}, null), '악기나 채찍을 장착하세요.'); p.weaponType = '채찍';
   assert.strictEqual(F.combatSkillBlock('앵콜', e, p, {}, null), '다시 부를 노래가 없습니다.'); assert.strictEqual(e.spCost(1), 1);
   p.lastSong = { name: '휘파람', lv: 7 }; assert.strictEqual(e.spCost(1), 24); p.skills['휘파람'] = 6; assert(F.encoreBlock(p)); p.skills['휘파람'] = 7; assert.strictEqual(F.encoreBlock(p), '');
   const r = e.effect(p, {}, null, 1); assert(r.msg.includes('앵콜') && r.msg.includes('휘파람 Lv.7')); assert.strictEqual(p.statusEffects.whistle.flee, 7);
   for (const n of ['앵콜', '임기응변']) assert(new RegExp('"' + n + '":\\{ rank:2, job:"JOB_BRD"[^\\n]*alsoJob:"JOB_DNC"').test(html), n + ': 댄서도 배운다');
   for (const n of F.SONGS) assert(html.includes('"' + n + '":{ rank'), n); }
 // 계산에 연결
-for (const x of ["bonus.pd=(bonus.pd||0)+se.whistle.pd", "(se.idunApple.hpPct||0)", "(se.serviceForYou.spPct||0)", "-(se.serviceForYou?.spReduce||0)", "se.sunsetCross&&p.weaponType!=='활'"]) assert(html.includes(x), x);
+for (const x of ["bonus.pd=(bonus.pd||0)+se.whistle.pd", "(se.idunApple.hpPct||0)", "(se.serviceForYou.spPct||0)", "-(se.serviceForYou?.spReduce||0)", "p.weaponType!=='활'&&se.sunsetCross?.rate"]) assert(html.includes(x), x);
 assert(!/hpBonus|spBonus:/.test(html));
 console.log('OK - 나에게 거는 노래와 춤, 앵콜');

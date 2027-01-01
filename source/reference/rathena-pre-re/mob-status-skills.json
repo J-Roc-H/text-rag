@@ -1,5 +1,5 @@
 {
- "_source": "rathena-pre-re mob_skill_db.txt, skill_db.yml @ b8c1634",
+ "_source": "rathena-pre-re mob_skill_db.txt, skill_db.yml @ b8c1634; 드래곤 브레스는 e985006",
  "_row": "스킬, 레벨, 상태, 확률(10000=100%), 재사용 대기(ms), 대상, 조건, 조건값, 값1",
  "pairs": {
   "545": [1679, "VENATU_4", "드롭 짝"],
@@ -305,7 +305,10 @@
   "MG_STONECURSE": {"type": "Magic", "status": "StoneWait", "element": "Earth", "range": 2, "splash": null, "duration1": 5000, "duration2": 20000, "target": "Attack"},
   "AS_VENOMDUST": {"type": "Weapon", "status": "Poison", "element": "Poison", "range": 2, "splash": null, "duration1": [5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000], "duration2": 60000, "target": "Ground"},
   "HW_NAPALMVULCAN": {"type": "Magic", "status": "Curse", "element": "Ghost", "range": 9, "splash": 1, "duration1": null, "duration2": 30000, "target": "Attack"},
-  "AM_ACIDTERROR": {"type": "Weapon", "status": "Bleeding", "element": null, "range": 9, "splash": null, "duration1": [3, 7, 10, 12, 13], "duration2": 120000, "target": "Attack"}
+  "AM_ACIDTERROR": {"type": "Weapon", "status": "Bleeding", "element": null, "range": 9, "splash": null, "duration1": [3, 7, 10, 12, 13], "duration2": 120000, "target": "Attack"},
+  "NPC_FIREBREATH": {"type": "Weapon", "status": null, "element": "Fire", "range": 6, "splash": null, "duration1": null, "duration2": null, "target": "Attack"},
+  "NPC_DARKNESSBREATH": {"type": "Weapon", "status": null, "element": "Dark", "range": 6, "splash": null, "duration1": null, "duration2": null, "target": "Attack"},
+  "NPC_DARKBREATH": {"type": "Magic", "status": null, "element": "Dark", "range": 9, "splash": null, "duration1": null, "duration2": null, "target": "Attack"}
  },
  "mobs": {
   "1679": [["NPC_STUNATTACK", 2, "attack", 500, 5000, "target", "always", "0", ""]],
@@ -434,7 +437,7 @@
   "1634": [["NPC_STUNATTACK", 5, "attack", 2000, 5000, "target", "always", "0", ""]],
   "1777": [["MG_FROSTDIVER", 7, "chase", 10000, 5000, "target", "always", "0", ""], ["MG_FROSTDIVER", 5, "attack", 2000, 5000, "target", "always", "0", ""]],
   "1775": [["BS_HAMMERFALL", 3, "attack", 500, 5000, "target", "always", "0", ""]],
-  "1719": [["NPC_DRAGONFEAR", 5, "chase", 10000, 30000, "self", "always", "0", ""], ["NPC_DRAGONFEAR", 5, "attack", 2000, 20000, "self", "myhpltmaxrate", "80", ""], ["NPC_ARMORBRAKE", 10, "attack", 2000, 5000, "target", "always", "0", ""], ["NPC_WEAPONBRAKER", 10, "attack", 500, 30000, "target", "always", "0", ""], ["WZ_METEOR", 11, "attack", 2000, 2000, "target", "always", "0", ""], ["WZ_METEOR", 11, "chase", 2000, 2000, "target", "always", "0", ""], ["WZ_VERMILION", 21, "attack", 2000, 2000, "target", "always", "0", ""], ["WZ_VERMILION", 21, "chase", 2000, 2000, "target", "always", "0", ""]],
+  "1719": [["NPC_DRAGONFEAR", 5, "chase", 10000, 30000, "self", "always", "0", ""], ["NPC_DRAGONFEAR", 5, "attack", 2000, 20000, "self", "myhpltmaxrate", "80", ""], ["NPC_ARMORBRAKE", 10, "attack", 2000, 5000, "target", "always", "0", ""], ["NPC_WEAPONBRAKER", 10, "attack", 500, 30000, "target", "always", "0", ""], ["WZ_METEOR", 11, "attack", 2000, 2000, "target", "always", "0", ""], ["WZ_METEOR", 11, "chase", 2000, 2000, "target", "always", "0", ""], ["WZ_VERMILION", 21, "attack", 2000, 2000, "target", "always", "0", ""], ["WZ_VERMILION", 21, "chase", 2000, 2000, "target", "always", "0", ""], ["NPC_FIREBREATH", 5, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_DARKBREATH", 5, "attack", 500, 5000, "target", "always", "0", ""]],
   "1685": [["WZ_METEOR", 11, "attack", 500, 20000, "target", "always", "0", ""]],
   "1512": [["AS_SONICBLOW", 5, "attack", 500, 30000, "target", "always", "0", ""]],
   "1631": [["CR_SHIELDCHARGE", 5, "attack", 5000, 5000, "target", "always", "0", ""], ["PR_LEXDIVINA", 1, "chase", 2000, 5000, "target", "always", "0", ""], ["TF_POISON", 10, "attack", 1000, 5000, "target", "always", "0", ""]],
@@ -474,7 +477,7 @@
   "1618": [["NPC_PETRIFYATTACK", 2, "attack", 1000, 5000, "target", "always", "0", ""]],
   "1623": [["NPC_WEAPONBRAKER", 10, "attack", 1000, 60000, "target", "always", "0", ""], ["BS_HAMMERFALL", 10, "chase", 2000, 5000, "target", "always", "0", ""], ["AS_SONICBLOW", 10, "attack", 1000, 10000, "target", "always", "0", ""]],
   "1718": [["NPC_SILENCEATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""]],
-  "1720": [["AS_SONICBLOW", 10, "attack", 2000, 5000, "target", "always", "0", ""], ["WZ_METEOR", 11, "attack", 2000, 30000, "target", "always", "0", ""]],
+  "1720": [["AS_SONICBLOW", 10, "attack", 2000, 5000, "target", "always", "0", ""], ["WZ_METEOR", 11, "attack", 2000, 30000, "target", "always", "0", ""], ["NPC_DARKBREATH", 4, "attack", 500, 5000, "target", "always", "0", ""]],
   "1698": [["NPC_CURSEATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1703": [["PR_LEXDIVINA", 10, "chase", 500, 5000, "target", "always", "0", ""], ["PR_LEXDIVINA", 10, "attack", 500, 5000, "target", "always", "0", ""]],
   "1702": [["NPC_GRANDDARKNESS", 1, "attack", 500, 5000, "self", "myhpltmaxrate", "50", ""], ["NPC_DARKCROSS", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_CURSEATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""]],
@@ -495,7 +498,7 @@
   "1987": [["AS_VENOMDUST", 1, "attack", 500, 5000, "around1", "always", "0", ""], ["NPC_POISON", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1986": [["BS_HAMMERFALL", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_STUNATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1991": [["NPC_WIDESLEEP", 1, "chase", 500, 30000, "self", "always", "0", ""], ["NPC_WIDESLEEP", 1, "attack", 500, 30000, "self", "always", "0", ""], ["NPC_WIDEBLEEDING", 1, "attack", 10000, 60000, "self", "always", "0", ""], ["NPC_WIDEBLEEDING", 1, "chase", 10000, 60000, "self", "always", "0", ""], ["AS_SONICBLOW", 10, "attack", 2000, 5000, "target", "always", "0", ""], ["NPC_DRAGONFEAR", 2, "attack", 500, 10000, "self", "always", "0", ""]],
-  "2022": [["NPC_EVILLAND", 4, "attack", 500, 25000, "target", "myhpltmaxrate", "15", ""], ["NPC_WIDESTONE", 5, "chase", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["NPC_WIDESTONE", 5, "attack", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["NPC_EVILLAND", 10, "idle", 500, 120000, "target", "myhpltmaxrate", "50", ""], ["NPC_EVILLAND", 10, "chase", 500, 120000, "target", "myhpltmaxrate", "50", ""], ["NPC_HELLJUDGEMENT", 2, "chase", 10000, 25000, "self", "myhpltmaxrate", "50", ""], ["NPC_HELLJUDGEMENT", 2, "attack", 10000, 25000, "self", "myhpltmaxrate", "50", ""], ["NPC_WIDECURSE", 5, "chase", 10000, 25000, "self", "myhpltmaxrate", "75", ""], ["NPC_WIDECURSE", 5, "attack", 10000, 25000, "self", "myhpltmaxrate", "75", ""], ["NPC_WIDESLEEP", 5, "chase", 10000, 20000, "self", "myhpltmaxrate", "95", ""], ["NPC_WIDESLEEP", 5, "attack", 30000, 20000, "self", "myhpltmaxrate", "95", ""], ["NPC_DRAGONFEAR", 5, "chase", 10000, 30000, "self", "always", "0", ""], ["NPC_DRAGONFEAR", 5, "attack", 2000, 20000, "self", "always", "0", ""], ["WZ_METEOR", 11, "attack", 2000, 10000, "target", "always", "0", ""]],
+  "2022": [["NPC_EVILLAND", 4, "attack", 500, 25000, "target", "myhpltmaxrate", "15", ""], ["NPC_WIDESTONE", 5, "chase", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["NPC_WIDESTONE", 5, "attack", 10000, 60000, "self", "myhpltmaxrate", "40", ""], ["NPC_EVILLAND", 10, "idle", 500, 120000, "target", "myhpltmaxrate", "50", ""], ["NPC_EVILLAND", 10, "chase", 500, 120000, "target", "myhpltmaxrate", "50", ""], ["NPC_HELLJUDGEMENT", 2, "chase", 10000, 25000, "self", "myhpltmaxrate", "50", ""], ["NPC_HELLJUDGEMENT", 2, "attack", 10000, 25000, "self", "myhpltmaxrate", "50", ""], ["NPC_WIDECURSE", 5, "chase", 10000, 25000, "self", "myhpltmaxrate", "75", ""], ["NPC_WIDECURSE", 5, "attack", 10000, 25000, "self", "myhpltmaxrate", "75", ""], ["NPC_WIDESLEEP", 5, "chase", 10000, 20000, "self", "myhpltmaxrate", "95", ""], ["NPC_WIDESLEEP", 5, "attack", 30000, 20000, "self", "myhpltmaxrate", "95", ""], ["NPC_DRAGONFEAR", 5, "chase", 10000, 30000, "self", "always", "0", ""], ["NPC_DRAGONFEAR", 5, "attack", 2000, 20000, "self", "always", "0", ""], ["WZ_METEOR", 11, "attack", 2000, 10000, "target", "always", "0", ""], ["NPC_DARKNESSBREATH", 10, "attack", 10000, 35000, "target", "myhpltmaxrate", "50", ""], ["NPC_FIREBREATH", 5, "attack", 10000, 15000, "target", "myhpltmaxrate", "75", ""]],
   "1258": [["NPC_POISON", 1, "attack", 500, 5000, "target", "always", "0", ""]],
   "1197": [["NPC_POISON", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1257": [["AS_SONICBLOW", 10, "attack", 500, 5000, "target", "always", "0", ""]],
@@ -526,7 +529,7 @@
   "1200": [["AS_SONICBLOW", 10, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_LICK", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1500": [["NPC_CURSEATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_PETRIFYATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_POISON", 3, "attack", 500, 5000, "target", "always", "0", ""], ["NPC_CURSEATTACK", 3, "chase", 500, 5000, "target", "always", "0", ""], ["NPC_PETRIFYATTACK", 3, "chase", 500, 5000, "target", "always", "0", ""], ["NPC_POISON", 3, "chase", 500, 5000, "target", "always", "0", ""]],
   "2016": [["MG_FROSTDIVER", 9, "chase", 10000, 5000, "target", "always", "0", ""], ["NPC_SLEEPATTACK", 3, "attack", 1000, 5000, "target", "always", "0", ""], ["WZ_FROSTNOVA", 10, "attack", 10000, 20000, "self", "myhpltmaxrate", "40", ""]],
-  "2013": [["TF_THROWSTONE", 1, "chase", 2000, 5000, "target", "always", "0", ""]],
+  "2013": [["TF_THROWSTONE", 1, "chase", 2000, 5000, "target", "always", "0", ""], ["NPC_FIREBREATH", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1303": [["NPC_SILENCEATTACK", 3, "chase", 500, 5000, "target", "always", "0", ""], ["NPC_STUNATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""]],
   "1628": [["TF_SPRINKLESAND", 1, "attack", 500, 5000, "target", "always", "0", ""]],
   "1306": [["NPC_STUNATTACK", 3, "attack", 500, 5000, "target", "always", "0", ""]],

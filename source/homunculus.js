@@ -380,11 +380,11 @@ function homunTake(p, m, count, mobSkill, random) {
   let sum = 0, hit = 0;
   for (let i = 0; i < count && h.hp > 0; i++) {
     const inf = mobSkill || rollMobInflict(m, false);
-    if (inf && inf.kind === 'only') continue;
+    if (inf && (inf.kind === 'only' || inf.fail && random() * 100 < inf.fail)) continue;
     const cast = !inf && i === 0 && mobCanCast(m) && random() < 0.15, magic = inf ? inf.kind === 'magic' : cast && magicElems.includes(m.element);
-    if (!magic && random() * 100 >= rate) continue;
-    const mul = cast ? (isBossType(m) ? 2 : 1.5) : magic ? 1.5 : 1;
-    const damage = magic ? defendedDamage(m.atk * mobMagicMul(m) * mul, st.mdef, st.softMdef) : defendedDamage(mobAtk(m) * (0.9 + random() * 0.2) * mul, st.def, st.softDef);
+    if (!magic && random() * 100 >= (inf && inf.hitPct ? physicalHitRate(mobHit(m), flee, inf.hitPct) : rate)) continue;
+    const mul = cast ? (isBossType(m) ? 2 : 1.5) : inf && inf.mul || (magic ? 1.5 : 1);
+    const damage = magic ? defendedDamage(inf && inf.hpPct ? Math.floor(h.hp * inf.hpPct / 100) : m.atk * mobMagicMul(m) * mul, st.mdef, st.softMdef) : defendedDamage(mobAtk(m) * (0.9 + random() * 0.2) * mul, st.def, st.softDef);
     h.hp -= damage; sum += damage; hit++;
   }
   if (!hit) { homunLog(`🌀 ${homunName(h)}${companionJosa(homunName(h), '이', '가')} ${m.name}의 공격을 피했습니다.`, 'miss'); return; }

@@ -28,13 +28,16 @@ const walk = se => { const m = mob({ distance: 101, statusEffects: se || {} }); 
 // 썰렁한 농담: 3초 뒤 한 번, 20~40%
 for (let lv = 1; lv <= 5; lv++) for (const hit of [true, false]) { const m = mob(); M.random = () => (15 + 5 * lv) / 100 + (hit ? -0.001 : 0.001); try { const p = sing('썰렁한 농담', lv, [m]); pass(p, 2); assert(!m.statusEffects.freeze); pass(p, 1); assert.strictEqual(!!m.statusEffects.freeze, hit); assert(!p.statusEffects.joke); } finally { delete M.random; } }
 assert.deepStrictEqual(F.skillTiming('썰렁한 농담', 5, {}), { cast: 0, delay: 4000 });
+// 비명지르기: 3초 뒤 한 번, 30~50% 스턴, 4초 대기
+for (let lv = 1; lv <= 5; lv++) for (const hit of [true, false]) { const m = mob(); M.random = () => (25 + 5 * lv) / 100 + (hit ? -0.001 : 0.001); try { const p = sing('비명지르기', lv, [m]); pass(p, 2); assert(!m.statusEffects.stun); pass(p, 1); assert.strictEqual(!!m.statusEffects.stun, hit); assert(!p.statusEffects.scream); } finally { delete M.random; } }
+assert.deepStrictEqual(F.skillTiming('비명지르기', 5, {}), { cast: 0, delay: 4000 });
 // 울부짖는 로키: 60초, 뒤에 나온 적도 막고 보스형은 막지 못한다
 { const p = sing('울부짖는 로키', 1, [mob()]); assert(!F.mobCanCast(mob({ vit: 99 }))); assert(F.mobCanCast(mob({ bossType: '보스형' }))); pass(p, 60); assert(F.mobCanCast(mob())); }
 // 막춤: 몬스터에게 효과 없음
 { const m = mob(); sing('막춤', 5, [m], { sp: 999 }); assert.strictEqual(m.currentHp, 1e5); }
 // 자동 사냥은 소용없을 때 고르지 않는다
 const boss = mob({ bossType: 'MVP' }), idle = (n, ...ms) => F.debuffIsIdle(n, ms[0], ms);
-assert(idle('막춤', mob())); for (const n of ['자장가', '울부짖는 로키', '썰렁한 농담']) { assert(idle(n, boss)); assert(!idle(n, boss, mob())); }
+assert(idle('막춤', mob())); for (const n of ['자장가', '울부짖는 로키', '썰렁한 농담', '비명지르기']) { assert(idle(n, boss)); assert(!idle(n, boss, mob())); }
 assert(idle('나를 잊지 말아요', mob({ distance: 1 }))); assert(!idle('나를 잊지 말아요', mob({ distance: 1 }), mob())); assert(!idle('불협화음', boss));
-for (const [n, k] of [['불협화음', 'dissonance'], ['나를 잊지 말아요', 'dontForget'], ['자장가', 'lullaby'], ['썰렁한 농담', 'joke'], ['울부짖는 로키', 'lokiWail']]) { assert.strictEqual(make(n).buffKey, k); assert(new RegExp('\\n  ' + k + ': +\\{ emoji').test(html)); }
+for (const [n, k] of [['불협화음', 'dissonance'], ['나를 잊지 말아요', 'dontForget'], ['자장가', 'lullaby'], ['썰렁한 농담', 'joke'], ['비명지르기', 'scream'], ['울부짖는 로키', 'lokiWail']]) { assert.strictEqual(make(n).buffKey, k); assert(new RegExp('\\n  ' + k + ': +\\{ emoji').test(html)); }
 console.log('OK - 적에게 거는 노래와 춤 여섯 개');

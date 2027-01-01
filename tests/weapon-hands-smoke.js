@@ -32,7 +32,7 @@ for (const [k, t] of rows) {
 assert.strictEqual(hands, Object.values(items).filter(v => v.hands).length);
 
 // 2. 창 수련이 롱기누스의 창에도 적용되고, 찰 직업이 없는 것은 총·풍마수리검·닌자 단검뿐
-const atk = lv => { const { p, api } = setup('로드나이트'); p.equip['무기'] = '롱기누스의 창'; p.skills = { '창 수련': lv }; return api.calcStats(p).weaponAtk; };
+const atk = lv => { const { p, api } = setup('로드나이트'); p.equip['무기'] = '롱기누스의 창'; p.skills = { '창 수련': lv }; return api.calcStats(p).mastery.atk; };
 assert.strictEqual(atk(10) - atk(0), 40);
 const jobs = Object.keys(DB.jobName2Code); assert(jobs.length > 30);
 const who = jobs.map(j => setup(j)), none = new Set(Object.values(items).filter(v => v.type === '무기' && who.every(({ p, api }) => api.resolveEquipSlot(p, v).blocked)).map(v => v.wType));

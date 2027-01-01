@@ -9,6 +9,7 @@ inflict 한 줄: {skill, kind, se, chance(%), secs, rate(%), delay(초)} + 있�
   kind: hit=무기 공격(맞아야 걸림) / magic=마법 피해를 주며 걸림 / only=피해 없이 상태만
   elem 마법 속성, wait 석화가 굳기까지 초, sp 함께 깎는 SP, oneOf 여럿 중 하나, toggle 이미 걸렸으면 풀림,
   break 맞으면 부서지는 장비 부위, breakChance 그 확률(%), breaker 걸면 secs초 동안 chance%로 무기를 부수는 강화,
+  mul 공격력 배율, hitPct 명중률 추가 %, ranged 원거리 판정, hpPct 대상의 지금 HP 비율 피해, fail 헛나갈 확률(%),
   hp [하한,상한]% 몬스터 HP 조건, chase 거리가 있을 때 쓰는 스킬
 """
 import json, os, re, sys
@@ -44,6 +45,9 @@ SKILL = {
 # 장비 파괴(skill_break_equip 호출부): 스킬 -> (부위, 확률 %)
 BREAK = {'NPC_ARMORBRAKE': ('갑옷', lambda lv: 1.5 * lv), 'NPC_HELMBRAKE': ('투구', lambda lv: 1.5 * lv), 'NPC_SHIELDBRAKE': ('방패', lambda lv: 1.5 * lv),
          'AM_DEMONSTRATION': ('무기', lambda lv: lv), 'AM_ACIDTERROR': ('갑옷', lambda lv: (3, 7, 10, 12, 13)[lv - 1])}
+# 브레스(드래곤만): 화속성·암속성 브레스는 공격력의 100×레벨 %와 명중 2배, 다크 브레스는 절반이 헛나가고 지금 HP의 일부를 깎는다
+BREATH = {'NPC_FIREBREATH': ('파이어 브레스', 'hit'), 'NPC_DARKNESSBREATH': ('다크니스 브레스', 'hit'), 'NPC_DARKBREATH': ('다크 브레스', 'magic')}
+SKILL.update({k: (*v, None) for k, v in BREATH.items()})
 COND = {'always', 'myhpltmaxrate', 'myhpinrate'}
 
 
@@ -76,6 +80,8 @@ def entry(row, defs):
     if 'se' in e or 'breaker' in e: e['secs'] = num(secs)
     e['rate'] = num(rate / 100); e['delay'] = num(delay / 1000)
     if kind == 'magic': e['elem'] = ELEM[d['element']]
+    if name in BREATH and kind == 'hit': e['elem'] = ELEM[d['element']]; e['mul'] = lv; e['hitPct'] = 100; e['ranged'] = True
+    if name == 'NPC_DARKBREATH': e['hpPct'] = 100 // (2 * (6 - lv)); e['fail'] = 50
     if name == 'MG_STONECURSE': e['wait'] = num(d['duration1'] / 1000)
     if name == 'NPC_LICK': e['sp'] = 100
     if name == 'PR_LEXDIVINA': e['toggle'] = True

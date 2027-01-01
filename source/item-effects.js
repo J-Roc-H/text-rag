@@ -779,6 +779,14 @@ function elemMapValue(map, element) {
   return (map && map[element === '유령속성' ? '염속성' : element]) || 0;
 }
 // 원작 battle_calc_cardfix: 같은 종류끼리는 더하고, 종류가 다르면 곱한다.
+// 수련 피해(pre-re battle_addmastery): 방어를 뺀 뒤에 더해 방어와 스킬 배율을 받지 않는다
+function ridesPeco(p) { return !!p.mount && (p.mount.type === '페코페코' || p.mount.type === '그란드 페코') || ((p.skills && p.skills['페코페코 기수']) || 0) > 0; }
+function masteryDamage(target, stats) {
+  var m = stats && stats.mastery; if (!m) return 0;
+  return m.atk + (target.race === '악마' || mobElem(target) === '불사속성' ? m.demon : 0) + (target.race === '동물' || target.race === '곤충' ? m.beast : 0);
+}
+// 쉴드 부메랑·쉴드 체인·침투경·아수라 패황권은 수련 피해를 받지 않는다
+function noMastery(stats) { return Object.assign({}, stats, { mastery: null }); }
 function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
   if (!stats || !target) return mul;
   var c = stats.itemEffects && stats.itemEffects.combat || {}, of = function (map, key) { return (map && map[key]) || 0; };
@@ -1008,6 +1016,7 @@ function songBuff(key, lv, s, lesson) {
     case 'warDrum': return { turns: 60, atk: 25 * (lv + 1), def: 2 * (lv + 1) };
     case 'nibelung': return { turns: 60, atk: 25 * (lv + 2) };                                   // 4레벨 무기에만
     case 'siegfried': return { turns: 60, eleRes: (55 + 5 * lv) / 100, statusRes: lv / 10 };      // 무속성을 뺀 모든 속성
+    case 'intoAbyss': return { turns: 60 };                                                       // 젬스톤을 쓰지 않는다
     case 'richManKim': return { turns: 60, expPct: 25 + 11 * lv };                               // 보스형 제외
     case 'serviceForYou': return { turns: 180, spPct: 15 + lv + by('int', 10) + half, spReduce: 20 + 3 * lv + by('int', 10) + half };
   }
@@ -1018,7 +1027,14 @@ function healIdun(p, song) {
   return Math.max(0, heal);
 }
 function tickSongs(p, mobs, DB, log, record) {
-  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke, d = se.idunApple;
+  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke, d = se.idunApple, x = se.scream;
+  // 부르는 중에 악기나 채찍을 놓으면 내가 부른 노래는 끊긴다(남이 걸어 준 노래는 그대로)
+  if (p.weaponType && !holdsInstrument(p)) SONGS.forEach(function (n) {
+    var key = DB.skills[n] && DB.skills[n].buffKey;
+    if (!key || !se[key] || !se[key].own) return;
+    delete se[key]; log('🎵 악기나 채찍을 놓아 ' + n + josa(n, '이가') + ' 끊겼습니다.', 'system');
+  });
+  a = se.dissonance; b = se.lullaby; d = se.idunApple;
   if (d && d.heal && (d.sec = (d.sec || 0) + 1) % 6 === 0 && d.sec < 180) {
     var heal = healIdun(p, d);
     if (heal) log('🍎 이둔의 사과로 HP ' + heal + ' 회복.', 'heal');
@@ -1031,6 +1047,10 @@ function tickSongs(p, mobs, DB, log, record) {
   if (c && ++c.sec >= 3) {
     delete se.joke;
     mobs.forEach(function (m) { applyMobStatus(m, 'freeze', { chance: (15 + 5 * c.lv) / 100, srcLv: p.baseLv, srcLuk: c.luk, log: log }); });
+  }
+  if (x && ++x.sec >= 3) {
+    delete se.scream;
+    mobs.forEach(function (m) { applyMobStatus(m, 'stun', { chance: (25 + 5 * x.lv) / 100, srcLv: p.baseLv, srcLuk: x.luk, log: log }); });
   }
 }
 function splashVenom(p, s, t, lv, DB, log) {
@@ -1071,6 +1091,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '막춤') return true;   // 몬스터에게는 효과가 없다
   if (name === '자장가' || name === '울부짖는 로키') return mobs.every(isBossType);
   if (name === '썰렁한 농담') return mobs.every(function (x) { return isBossType(x) || x.element === '불사속성' || mobHeldBy(x); });
+  if (name === '비명지르기') return mobs.every(function (x) { return isBossType(x) || _mobHas(x, 'stun'); });
   if (name === '나를 잊지 말아요') return mobs.every(monsterInRange);
   if (name === '렉스 디비나') return _mobHas(m,'silence');
   if (name === '스톤 커스') return !!mobHeldBy(m)||_mobHas(m,'stoneWait')||mobElem(m)==='불사속성';
@@ -1436,7 +1457,7 @@ function magicDamage(raw,m,s,elementRate){
 function grandCrossPower(p,s,m,lv,def,mdef,DB){
   const refine=s.refineBonus||0;
   const cut=(raw,d)=>Math.floor(raw*(100-Math.min(100,d.hard||0))/100)-(d.soft||0);
-  const attack=cut(skillAttack(p,s,m,DB)-refine*getOutgoingAtkPctMul(s),def)+refine;
+  const attack=cut(skillAttack(p,s,m,DB)-refine*getOutgoingAtkPctMul(s),def)+refine+masteryDamage(m,s);
   return Math.floor(Math.max(1,attack+cut(s.matk,mdef))*(100+40*lv)/100);
 }
 function grandCrossDamage(p,s,m,lv,elementRate,DB){
@@ -1513,20 +1534,22 @@ function incomingDamage(raw,context,s){
 function farShot(stats,far=true){ return {...stats,longRange:far}; }
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   if(stats&&stats.longRange===undefined) stats=farShot(stats,false);
-  return plainPhysicalDamage(raw*applyOutgoingRaceElemSizeBossAtk(1,target,stats),target,stats,softDef,hardDef,allowRatio);
+  const mul=applyOutgoingRaceElemSizeBossAtk(1,target,stats);
+  return plainPhysicalDamage(raw*mul,target,stats,softDef,hardDef,allowRatio,mul);
 }
 // 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경·소울 브레이커)
-function plainPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio){
+function plainPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio,cardMul=1){
+  const extra=Math.floor(masteryDamage(target,stats)*cardMul);
   softDef=mobSoftDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
   else if(allowRatio===2 || c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){ // 2: 침투경은 방어 비례 피해가 두 배
     // 침투(방어 비례 피해)는 종족별 부분 방어 무시와 겹치지 않는다
-    return Math.max(1,Math.floor(raw*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))*(allowRatio===2?2:1)/100));
+    return Math.max(1,Math.floor(raw*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))*(allowRatio===2?2:1)/100))+extra;
   }
   var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
   if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
-  return defendedDamage(raw,hardDef,softDef);
+  return defendedDamage(raw,hardDef,softDef)+extra;
 }
 // DB에 공격 간격이 없는 몬스터만 기존 레벨 근사식을 쓴다.
 function monsterSwings(m,clock,elapsed){
@@ -1586,6 +1609,7 @@ const SECOND_CASTS={
   '블리츠 비트':{cast:()=>1500,delay:1000},
   // self: 자신에게 쓰는 스킬이라 노리던 적이 쓰러져도 이어진다. defCut: 시전하는 동안 장비 방어력 감소율
   '썰렁한 농담':{cast:()=>0,delay:4000},
+  '비명지르기':{cast:()=>0,delay:4000},
   '그랜드 크로스':{cast:()=>3000,delay:1500,self:true,defCut:33},
   '베넘 스플래셔':{cast:()=>1000,delay:0,wait:lv=>7000+500*lv}
 };
@@ -1727,6 +1751,7 @@ function hiddenStrike(p,s,t,reserve){
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
+  if((name==='앵콜'||SONGS.includes(name))&&!holdsInstrument(p)) return '악기나 채찍을 장착하세요.';
   if(name==='앵콜'){ const reason=encoreBlock(p)||combatSkillBlock(p.lastSong.name,DB.skills[p.lastSong.name],p,s,t); if(reason) return reason; }
   if(name==='니벨룽겐의 반지'&&s.weaponLevel!==4) return '4레벨 무기를 들어야 효과가 있습니다.';
   if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
@@ -1734,7 +1759,7 @@ function combatSkillBlock(name,skill,p,s,t){
   if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';
   if(name==='풀 스트립'&&t&&(isBossType(t)||_mobHas(t,'fullStrip'))) return '이미 장비가 해제됐거나 면역인 적입니다.';
   if(name==='애시드 데몬스트레이션'&&t&&(!acidTargetVit(t)||!elemRate(DB.elementMatrix,'무속성',mobElem(t),mobElemLv(t)))) return '이 적에게는 피해가 없어 병을 사용하지 않습니다.';
-  if(skill.instrumentShot&&!['악기','채찍'].includes(p.weaponType)) return '악기나 채찍을 장착하세요.';
+  if(skill.instrumentShot&&!holdsInstrument(p)) return '악기나 채찍을 장착하세요.';
   if(skill.instrumentShot&&!currentArrow(p,DB)) return '화살이 1개 필요합니다.';
   if(skill.needsTarget&&!t) return '전투 중에만 사용할 수 있습니다.';
   if(name==='디스펠'){
@@ -1762,7 +1787,6 @@ function combatSkillBlock(name,skill,p,s,t){
   if(name==='아수라 패황권'&&!se.explosion) return '폭기를 먼저 사용하세요.';
   const need=name==='아수라 패황권'&&monkFollowUp(G.combatWorld,t)===name?4:skill.spheres;
   if(need&&spheres<need) return '기 구체가 '+need+'개 필요합니다. 현재 '+spheres+'개입니다.';
-  if(name==='비명지르기'&&!G.battles.some(m=>m.currentHp>0&&!isBossType(m)&&!_mobHas(m,'stun'))) return '스턴을 걸 수 있는 적이 없습니다.';
 
   const alchemy=alchemyBlock(name,skill,p,s,t);
   if(alchemy) return alchemy;
@@ -1895,20 +1919,9 @@ function normalWeaponDamage(p,s,t,se,DB,isC,random){
   const szP=wpNegated?1:size;
   const elM=skillElem(DB,p.weaponElement||'무속성',t);
   const attack=rolledAttack(s,se,szP,isC,random);
-  // C. 종족 특화 데미지: 데몬 베인(암/불사), 비스트 베인(지속/화속)
-  let raceMul=1;
-  { let dbLv=(p.skills&&p.skills["데몬 베인"])||0;
-    let bbLv=(p.skills&&p.skills["비스트 베인"])||0;
-    if(dbLv>0&&(mobElem(t)==='암속성'||mobElem(t)==='불사속성')) raceMul+=dbLv*0.05;
-    if(bbLv>0&&(mobElem(t)==='지속성'||mobElem(t)==='화속성'||mobElem(t)==='풍속성')) raceMul+=bbLv*0.04;
-  }
-  // 드래고놀로지: 용속성 몬스터 추가 피해
-  { let dgLv=(p.skills&&p.skills["드래고놀로지"])||0;
-    if(dgLv>0&&mobElem(t)==='용속성') raceMul+=dgLv*0.1;
-  }
   // 카드 종족/속성/크기/보스 배율 (P0-C5: item-effects.js로 이동, 계산 순서/반올림
   // 위치는 그대로 -- rawAtk 계산 직전, DEF 감산 이전에서만 호출)
-  raceMul = applyOutgoingRaceElemSizeBossAtk(raceMul, t, s);
+  const raceMul = applyOutgoingRaceElemSizeBossAtk(1, t, s);
   let cardAtkMul = getOutgoingAtkPctMul(s);
   // 방어 무시 (원령무사 카드)
   let _defIgnore = getOutgoingDefIgnore(t, s);
@@ -1916,12 +1929,12 @@ function normalWeaponDamage(p,s,t,se,DB,isC,random){
   let effHardDef = _defIgnore.hardDef;
   let rawAtk = Math.floor(attack * ((se.berserk ? 2 : 1) + poisonReactBonus(p,se)) * raceMul * cardAtkMul);
   if(isC) effSoftDef=effHardDef=0;
-  let tot = plainPhysicalDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
+  let tot = plainPhysicalDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC,raceMul);
   if(isC) tot = Math.floor(tot * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
   const beforeElement=tot;
   tot = elM > 0 ? Math.max(1, Math.floor(tot * elM)) : 0;
-  return {tot,attack,raceMul,cardAtkMul,beforeElement,rawAtk,effSoftDef:mobSoftDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
+  return {tot,mastery:Math.floor(masteryDamage(t,s)*raceMul),attack,raceMul,cardAtkMul,beforeElement,rawAtk,effSoftDef:mobSoftDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
@@ -2440,7 +2453,8 @@ const CP_SLOTS={cpHelm:['투구_상단','상단 투구'],cpShield:['방패','방
 // 쓸 수 없거나 재료만 버리게 되는 때
 // 앵콜: 마지막으로 부른 노래를 SP 절반으로 다시 부른다
 var SONGS = ['휘파람', '석양의 어쌔신 크로스', '브라기의 시', '이둔의 사과', '불협화음', '흥얼거림', '행운의 키스', '당신을 위한 서비스', '나를 잊지 말아요', '막춤',
-  '자장가', '울부짖는 로키', '영원의 혼돈', '불사신 지그프리드', '김서방 돈벌었네', '전장의 북소리', '니벨룽겐의 반지'];
+  '자장가', '울부짖는 로키', '영원의 혼돈', '불사신 지그프리드', '김서방 돈벌었네', '전장의 북소리', '니벨룽겐의 반지', '심연속으로'];
+function holdsInstrument(p) { return p.weaponType === '악기' || p.weaponType === '채찍'; }
 function encoreCost(p) {
   var last = p && p.lastSong, song = last && DB.skills[last.name];
   return song ? Math.max(1, Math.floor((typeof song.spCost === 'function' ? song.spCost(last.lv) : song.spCost) / 2)) : 1;

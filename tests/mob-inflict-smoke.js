@@ -19,7 +19,8 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   assert.strictEqual(r.status, 0, 'db-monsters의 inflict가 원작 기준 자료와 다름: ' + r.stdout + r.stderr);
   const list = Object.values(monsters).filter(m => m.inflict); assert.strictEqual(list.length, 259);
   list.forEach(m => m.inflict.forEach(e => {
-    assert.ok(e.skill && ['hit', 'magic', 'only'].includes(e.kind) && e.rate > 0 && (e.chance > 0 || e.break) && e.delay >= 0, m.name);
+    assert.ok(e.skill && ['hit', 'magic', 'only'].includes(e.kind) && e.rate > 0 && (e.chance > 0 || e.break || e.mul || e.hpPct) && e.delay >= 0, m.name);
+    if (e.mul || e.hpPct) { assert.strictEqual(m.race, '드래곤', m.name); return; }
     if (e.break) { assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name); if (!e.se) return; }
     if (e.breaker) return;
     (e.oneOf || [e]).forEach(x => assert.ok(F.PLAYER_BAD_KEYS.includes(x.se) && x.secs > 0, m.name + ' ' + x.se));
@@ -123,6 +124,19 @@ assert.strictEqual(put('freeze', 100, 12, { itemEffects: { combat: { armorElemen
   p = P(); r = run(p, S({ ...s, cardMagicImmune: true }), mob({ distance: 4, inflict: [nova] }), 0.5); assert.ok(!p.statusEffects.stun && p.hp === 10000, '마법 면역은 피해와 상태를 함께 막는다');
   p = P(); const w = mob({ distance: 4, inflict: [{ skill: '와이드 커스', kind: 'only', se: 'blind', chance: 100, secs: 30, rate: 100, delay: 20, chase: true }] });
   run(p, s, w, 0.5); assert.ok(p.statusEffects.blind && p.hp === 10000 && w.distance === 4); run(p, s, w, 0.5); assert.strictEqual(w.distance, 3, '스킬을 못 쓰면 다가온다');
+// 6-1. 드래곤 브레스: 공격력의 100×레벨 %·명중 2배, 다크 브레스는 절반이 헛나가고 지금 HP의 일부
+{
+  const at = n => Object.values(monsters).find(m => m.name === n).inflict.filter(e => e.mul || e.hpPct).map(e => [e.skill, e.mul || e.hpPct, e.rate, e.delay]);
+  assert.deepStrictEqual(at('드라코'), [['파이어 브레스', 3, 5, 5]]); assert.deepStrictEqual(at('디타르데우르스'), [['파이어 브레스', 5, 5, 5], ['다크 브레스', 50, 5, 5]]);
+  assert.deepStrictEqual(at('하이드로랜서'), [['다크 브레스', 25, 5, 5]]); assert.deepStrictEqual(at('니드호그의 그림자'), [['다크니스 브레스', 10, 100, 35], ['파이어 브레스', 5, 100, 15]]);
+  assert(!html.includes('m.race === "용족"'));
+  const fire = { skill: '파이어 브레스', kind: 'hit', rate: 100, delay: 5, elem: '화속성', mul: 3, hitPct: 100, ranged: true }, dark = { skill: '다크 브레스', kind: 'magic', rate: 100, delay: 5, elem: '암속성', hpPct: 25, fail: 50 };
+  const lost = (inf, roll, st, o, pl) => { const p = P(pl); run(p, S({ ...s, ...st }), mob({ atk: 100, inflict: [inf], ...o }), roll); return 10000 - p.hp; };
+  assert.strictEqual(lost(fire, 0.5), 300); assert.strictEqual(lost(fire, 0.5, { cardElemReduce: { 화속성: 50 } }), 150); assert.strictEqual(lost(fire, 0.5, { cardRangedDmgReduce: 50 }), 150);
+  assert.strictEqual(lost(fire, 0.5, { hardDef: 50, softDef: 10 }), 140, '물리 방어를 받는다'); assert.strictEqual(lost(fire, 0.5, {}, {}, { statusEffects: { pneuma: { turns: 9 } } }), 0, '뉴마가 막는다');
+  assert.strictEqual(lost(fire, 0.5, {}, { hit: 50 }), 300, '명중률 30%가 60%로'); assert.strictEqual(lost(fire, 0.7, {}, { hit: 50 }), 0);
+  assert.strictEqual(lost(dark, 0.5), 2500); assert.strictEqual(lost(dark, 0.49), 0, '절반은 헛나간다'); assert.strictEqual(lost(dark, 0.5, { hardMDef: 20 }), 2000, '마법 방어를 받는다');
+}
 }
 
 // 7. 연결: 침묵·행동 불능·치료

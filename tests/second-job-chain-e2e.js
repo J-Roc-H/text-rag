@@ -70,7 +70,7 @@ const assert=require('node:assert/strict');
   p.inventory={};step();r.noArrow=p.sp;
   p.inventory.화살=2;cast();r.song=[p.sp,p.inventory.화살];
   const enemy=setup('댄서','슈메티','비명지르기',5);
-  step();r.dance=[p.sp,!!enemy.statusEffects.stun];
+  step();r.dance=[p.sp,!!p.statusEffects.scream&&!enemy.statusEffects.stun];
   setup('세이지','스태프','오토 스펠',4);
   step();r.noSpell=p.sp;
   p.skills['콜드 볼트']=7;step();step();
