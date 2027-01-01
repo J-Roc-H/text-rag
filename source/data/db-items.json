@@ -304,7 +304,8 @@
     "weightSrc": "official",
     "def": 0,
     "slots": 1,
-    "reqLv": 80
+    "reqLv": 80,
+    "jobs": "noNovice"
   },
   "고뇌의 파편": {
     "type": "잡템",
@@ -3487,7 +3488,8 @@
     "buy": 9000,
     "sell": 4500,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "둥근 모자": {
     "type": "투구_상단",
@@ -3498,7 +3500,8 @@
     "buy": 4500,
     "sell": 2250,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "캡": {
     "type": "투구_상단",
@@ -3509,7 +3512,8 @@
     "buy": 12000,
     "sell": 6000,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "헬름": {
     "type": "투구_상단",
@@ -3520,7 +3524,8 @@
     "buy": 44000,
     "sell": 22000,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "쥬얼 헬름": {
     "type": "투구_상단",
@@ -3532,7 +3537,8 @@
     "buy": 50000,
     "sell": 25000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "서클릿": {
     "type": "투구_상단",
@@ -3544,7 +3550,8 @@
     "buy": 7500,
     "sell": 3750,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "산타 모자": {
     "type": "투구_상단",
@@ -3569,7 +3576,8 @@
     "buy": 15000,
     "sell": 7500,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "스위트 젠틀": {
     "type": "투구_상단",
@@ -3580,7 +3588,8 @@
     "buy": 15000,
     "sell": 7500,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "올드스터 로맨스": {
     "type": "투구_상단",
@@ -3591,7 +3600,8 @@
     "buy": 15000,
     "sell": 7500,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "웨스턴 그레이스": {
     "type": "투구_상단",
@@ -3602,7 +3612,8 @@
     "buy": 15000,
     "sell": 7500,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "코로넷": {
     "type": "투구_상단",
@@ -3614,7 +3625,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "머리끈": {
     "type": "투구_상단",
@@ -3626,7 +3638,8 @@
     "buy": 500,
     "sell": 250,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "성직자의 모자": {
     "type": "투구_상단",
@@ -3638,7 +3651,8 @@
     "buy": 30000,
     "sell": 15000,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "위저드햇": {
     "type": "투구_상단",
@@ -3650,7 +3664,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "장식용 해바라기": {
     "type": "투구_상단",
@@ -3681,7 +3696,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "악마의 머리띠": {
     "type": "투구_상단",
@@ -3697,7 +3713,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "마제스틱 고우트": {
     "type": "투구_상단",
@@ -3709,7 +3726,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "새하얀 뿔": {
     "type": "투구_상단",
@@ -3742,7 +3760,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "머리 안경": {
     "type": "투구_상단",
@@ -3753,7 +3772,8 @@
     "buy": 45000,
     "sell": 22500,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "정지 표지판": {
     "type": "투구_상단",
@@ -3776,7 +3796,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "망자의 머리띠": {
     "type": "투구_상단",
@@ -3791,7 +3812,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "반다나": {
     "type": "투구_상단",
@@ -3814,7 +3836,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "심지": {
     "type": "투구_상단",
@@ -3877,7 +3900,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "해적 두건": {
     "type": "투구_상단",
@@ -3889,7 +3913,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "거시기": {
     "type": "투구_상단",
@@ -3958,7 +3983,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "광대모자": {
     "type": "투구_상단",
@@ -3971,7 +3997,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "풋사랑": {
     "type": "투구_상단",
@@ -3982,7 +4009,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "안전모": {
     "type": "투구_상단",
@@ -3997,7 +4025,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "원주민 머리띠": {
     "type": "투구_상단",
@@ -4030,7 +4059,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "로드카호의 뿔": {
     "type": "투구_상단",
@@ -4069,7 +4099,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "깃털모자": {
     "type": "투구_상단",
@@ -4081,7 +4112,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "커세어": {
     "type": "투구_상단",
@@ -4093,7 +4125,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "카프라의 머리띠": {
     "type": "투구_상단",
@@ -4116,7 +4149,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "케이크 모자": {
     "type": "투구_상단",
@@ -4140,7 +4174,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "촛불": {
     "type": "투구_상단",
@@ -4162,7 +4197,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "전구 머리띠": {
     "type": "투구_상단",
@@ -4173,7 +4209,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "하트 머리핀": {
     "type": "투구_상단",
@@ -4195,7 +4232,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "초승달 머리핀": {
     "type": "투구_상단",
@@ -4239,7 +4277,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0.1,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "사랑의 열매": {
     "type": "투구_상단",
@@ -4265,7 +4304,8 @@
     "buy": 250000,
     "sell": 125000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "꼬깔모자": {
     "type": "투구_상단",
@@ -4299,7 +4339,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "변신 나뭇잎": {
     "type": "투구_상단",
@@ -4322,7 +4363,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 35,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "여우가면": {
     "type": "투구_상단",
@@ -4335,7 +4377,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "열혈머리띠": {
     "type": "투구_상단",
@@ -4347,7 +4390,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "인디안의 머리띠": {
     "type": "투구_상단",
@@ -4359,7 +4403,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "자세교정모자": {
     "type": "투구_상단",
@@ -4371,7 +4416,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "카우보이모자": {
     "type": "투구_상단",
@@ -4441,7 +4487,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "네코미미": {
     "type": "투구_상단",
@@ -4573,7 +4620,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 15,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "호박모자": {
     "type": "투구_상단",
@@ -4690,7 +4738,8 @@
     "buy": 30000,
     "sell": 15000,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "발키리투구": {
     "type": "투구_상단",
@@ -4911,7 +4960,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "흰색 늘어진 고양이": {
     "type": "투구_상단",
@@ -4926,7 +4976,8 @@
     "buy": 250000,
     "sell": 125000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "회색 늘어진 고양이": {
     "type": "투구_상단",
@@ -4941,7 +4992,8 @@
     "buy": 250000,
     "sell": 125000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "분홍색 늘어진 고양이": {
     "type": "투구_상단",
@@ -4956,7 +5008,8 @@
     "buy": 250000,
     "sell": 125000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "파란색 늘어진 고양이": {
     "type": "투구_상단",
@@ -4971,7 +5024,8 @@
     "buy": 250000,
     "sell": 125000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "노란색 늘어진 고양이": {
     "type": "투구_상단",
@@ -4986,7 +5040,8 @@
     "buy": 250000,
     "sell": 125000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "회색 털모자": {
     "type": "투구_상단",
@@ -5035,7 +5090,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "흰색 마법사의 모자": {
     "type": "투구_상단",
@@ -5048,7 +5104,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "회색 마법사의 모자": {
     "type": "투구_상단",
@@ -5061,7 +5118,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "파란색 마법사의 모자": {
     "type": "투구_상단",
@@ -5074,7 +5132,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "노란색 마법사의 모자": {
     "type": "투구_상단",
@@ -5087,7 +5146,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "천사의 헬름": {
     "type": "투구_상단",
@@ -5179,7 +5239,8 @@
     "buy": 2,
     "sell": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "마제스틱_C": {
     "type": "투구_상단",
@@ -5204,7 +5265,8 @@
     "buy": 2,
     "sell": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "유럽야구모자": {
     "type": "투구_상단",
@@ -5272,7 +5334,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "열대과일모자": {
     "type": "투구_상단",
@@ -5349,7 +5412,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "포링 파티모자": {
     "type": "투구_상단",
@@ -5390,7 +5454,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "인도네시아 헤어밴드": {
     "type": "투구_상단",
@@ -5433,7 +5498,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "커세어_C": {
     "type": "투구_상단",
@@ -5446,7 +5512,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "폴짝이는 포링": {
     "type": "투구_상단",
@@ -6065,7 +6132,8 @@
     "buy": 500,
     "sell": 250,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "빨간 머리끈": {
     "type": "투구_상단",
@@ -6077,7 +6145,8 @@
     "buy": 500,
     "sell": 250,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "파란 머리끈": {
     "type": "투구_상단",
@@ -6089,7 +6158,8 @@
     "buy": 500,
     "sell": 250,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "하얀 머리끈": {
     "type": "투구_상단",
@@ -6101,7 +6171,8 @@
     "buy": 500,
     "sell": 250,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "머리빗": {
     "type": "투구_상단",
@@ -6264,7 +6335,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "울캡_I": {
     "type": "투구_상단",
@@ -6277,7 +6349,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "피자 모자": {
     "type": "투구_상단",
@@ -6796,7 +6869,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "물 전문가의 모자": {
     "type": "투구_상단",
@@ -7026,7 +7100,8 @@
     "sell": 10,
     "reqLv": 1,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "G10주년 꼬깔모자": {
     "type": "투구_상단",
@@ -7066,7 +7141,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "토끼 머리띠_C": {
     "type": "투구_상단",
@@ -7098,7 +7174,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "백련옥 모자": {
     "type": "투구_상단",
@@ -7866,7 +7943,8 @@
     "sell": 10,
     "reqLv": 10,
     "weight": 25,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "부용": {
     "type": "투구_상단",
@@ -8027,7 +8105,8 @@
     "sell": 10,
     "reqLv": 10,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "리틀 엔젤 돌": {
     "type": "투구_상단",
@@ -8218,7 +8297,8 @@
     "sell": 10,
     "reqLv": 14,
     "weight": 15,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "맥주 모자": {
     "type": "투구_상단",
@@ -8235,7 +8315,8 @@
     "sell": 10,
     "reqLv": 18,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "알록달록한 알껍질": {
     "type": "투구_상단",
@@ -8259,7 +8340,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 90,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "드레스 햇": {
     "type": "투구_상단",
@@ -8416,7 +8498,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "노란색 두건": {
     "type": "투구_상단",
@@ -8431,7 +8514,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "노란색 리본": {
     "type": "투구_상단",
@@ -8446,7 +8530,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "양갈래 산타모자": {
     "type": "투구_상단",
@@ -8496,7 +8581,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "프레야영혼서클릿7": {
     "type": "투구_상단",
@@ -8591,7 +8677,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "마녀의 호박모자": {
     "type": "투구_상단",
@@ -8637,7 +8724,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "신비한 열매 껍질": {
     "type": "투구_상단",
@@ -8663,7 +8751,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "엘리스인형": {
     "type": "투구_상단",
@@ -8685,7 +8774,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "매직아이즈": {
     "type": "투구_상단",
@@ -8700,7 +8790,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "마리오네트인형": {
     "type": "투구_상단",
@@ -8713,7 +8804,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "강아지모자": {
     "type": "투구_상단",
@@ -8771,7 +8863,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "장식용 지오그래퍼": {
     "type": "투구_상단",
@@ -9070,7 +9163,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "아이스크림 모자": {
     "type": "투구_상단",
@@ -9099,7 +9193,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "까마귀 모자": {
     "type": "투구_상단",
@@ -9167,7 +9262,8 @@
     "sell": 15000,
     "reqLv": 33,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "돈 잃은 자의 마음": {
     "type": "투구_상단",
@@ -9181,7 +9277,8 @@
     "sell": 10,
     "reqLv": 38,
     "weight": 120,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "포링 모자": {
     "type": "투구_상단",
@@ -9193,7 +9290,8 @@
     "sell": 10,
     "reqLv": 38,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "날고싶은 엔젤링": {
     "type": "투구_상단",
@@ -9219,7 +9317,8 @@
     "sell": 10,
     "reqLv": 38,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "골든 헤드기어": {
     "type": "투구_상단",
@@ -9234,7 +9333,8 @@
     "sell": 10,
     "reqLv": 40,
     "weight": 90,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "팬더곰 모자": {
     "type": "투구_상단",
@@ -9246,7 +9346,8 @@
     "sell": 10,
     "reqLv": 40,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "슈퍼 노비스의 모자": {
     "type": "투구_상단",
@@ -9264,7 +9365,8 @@
     "sell": 4250,
     "reqLv": 40,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "라이드워드": {
     "type": "투구_상단",
@@ -9285,7 +9387,8 @@
     "sell": 10,
     "reqLv": 40,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "포링 케이크 모자": {
     "type": "투구_상단",
@@ -9355,7 +9458,8 @@
     "sell": 10,
     "reqLv": 45,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "크라운": {
     "type": "투구_상단",
@@ -9368,7 +9472,8 @@
     "sell": 10,
     "reqLv": 45,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "악마의 날개": {
     "type": "투구_상단",
@@ -9428,7 +9533,8 @@
     "sell": 10,
     "reqLv": 45,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "휘케바인의 검은 고양이귀": {
     "type": "투구_상단",
@@ -9488,7 +9594,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_ACO", "JOB_PRI", "JOB_MNK", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "요리사의 모자": {
     "type": "투구_상단",
@@ -9501,7 +9608,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "너구리 모자": {
     "type": "투구_상단",
@@ -9513,7 +9621,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 90,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "마술사의 모자": {
     "type": "투구_상단",
@@ -9528,7 +9637,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "곰돌이 모자": {
     "type": "투구_상단",
@@ -9594,7 +9704,8 @@
     "sell": 5000,
     "reqLv": 50,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "새둥지": {
     "type": "투구_상단",
@@ -9739,7 +9850,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 25,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "티라야 보넷": {
     "type": "투구_상단",
@@ -9842,7 +9954,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "고대인의 뿔": {
     "type": "투구_상단",
@@ -9877,7 +9990,8 @@
     "sell": 15000,
     "reqLv": 54,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "로드 서클릿": {
     "type": "투구_상단",
@@ -9893,7 +10007,8 @@
     "sell": 10,
     "reqLv": 55,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "광산 헬멧": {
     "type": "투구_상단",
@@ -9906,7 +10021,8 @@
     "sell": 10,
     "reqLv": 55,
     "weight": 150,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_ACO", "JOB_PRI", "JOB_MNK", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "갈라파고의 모자": {
     "type": "투구_상단",
@@ -9939,7 +10055,8 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 60,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "사또모자": {
     "type": "투구_상단",
@@ -10193,7 +10310,8 @@
     "sell": 15000,
     "reqLv": 61,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "새끼 악마 모자": {
     "type": "투구_상단",
@@ -10207,7 +10325,8 @@
     "sell": 10,
     "reqLv": 64,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "빨간색 새끼악마의 모자": {
     "type": "투구_상단",
@@ -10221,7 +10340,8 @@
     "sell": 10,
     "reqLv": 64,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "흰색 새끼악마의 모자": {
     "type": "투구_상단",
@@ -10235,7 +10355,8 @@
     "sell": 10,
     "reqLv": 64,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "회색 새끼악마의 모자": {
     "type": "투구_상단",
@@ -10249,7 +10370,8 @@
     "sell": 10,
     "reqLv": 64,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "메긴 캡": {
     "type": "투구_상단",
@@ -10262,7 +10384,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "울 캡": {
     "type": "투구_상단",
@@ -10276,7 +10399,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "프리카의 서클릿": {
     "type": "투구_상단",
@@ -10291,7 +10415,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "본헬름": {
     "type": "투구_상단",
@@ -10306,7 +10431,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "서큐버스의 뿔": {
     "type": "투구_상단",
@@ -10320,7 +10446,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "인큐버스의 뿔": {
     "type": "투구_상단",
@@ -10334,7 +10461,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "페코페코 머리띠": {
     "type": "투구_상단",
@@ -10369,7 +10497,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "넥타이": {
     "type": "투구_상단",
@@ -10823,7 +10952,8 @@
     "sell": 10,
     "reqLv": 74,
     "weight": 160,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_KNT", "JOB_CRU", "JOB_WIZ", "JOB_SGE", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_PRI", "JOB_MNK", "JOB_ASN", "JOB_ROG", "JOB_BSM", "JOB_ALC"]
   },
   "미스트레스의 왕관": {
     "type": "투구_상단",
@@ -10840,7 +10970,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "세일 표지판": {
     "type": "투구_상단",
@@ -11065,7 +11196,8 @@
     "buy": 28000,
     "sell": 14000,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "의적 안대": {
     "type": "투구_중단",
@@ -11076,7 +11208,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "도끼눈": {
     "type": "투구_중단",
@@ -11102,7 +11235,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "눈가리개": {
     "type": "투구_중단",
@@ -11116,7 +11250,8 @@
     "buy": 1500,
     "sell": 750,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "하트파운데이션": {
     "type": "투구_중단",
@@ -11127,7 +11262,8 @@
     "buy": 36000,
     "sell": 18000,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "발그레": {
     "type": "투구_중단",
@@ -11177,7 +11313,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "아버지의 선글래스": {
     "type": "투구_중단",
@@ -11392,7 +11529,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "고대요정의 귀": {
     "type": "투구_중단",
@@ -11474,7 +11612,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "하트안대": {
     "type": "투구_중단",
@@ -11540,7 +11679,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "호크아이01": {
     "type": "투구_중단",
@@ -11567,7 +11707,8 @@
     "sell": 5,
     "reqLv": 60,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "아가미의 헬름": {
     "type": "투구_중단",
@@ -11579,7 +11720,8 @@
     "sell": 10,
     "reqLv": 65,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "요정의 귀": {
     "type": "투구_중단",
@@ -11591,7 +11733,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "악마의 날개귀": {
     "type": "투구_중단",
@@ -11695,7 +11838,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "필리르의 날개": {
     "type": "투구_중단",
@@ -11722,7 +11866,8 @@
     "sell": 0,
     "reqLv": 75,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "사이그룬의 날개": {
     "type": "투구_중단",
@@ -11859,7 +12004,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "파이프담배": {
     "type": "투구_하단",
@@ -11873,7 +12019,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "꽃잎": {
     "type": "투구_하단",
@@ -11887,7 +12034,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "풀잎": {
     "type": "투구_하단",
@@ -11901,7 +12049,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "산소마스크": {
     "type": "투구_하단",
@@ -11915,7 +12064,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "고양이 방울": {
     "type": "투구_하단",
@@ -12017,7 +12167,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "해적의 대거": {
     "type": "투구_하단",
@@ -12163,7 +12314,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "크리스마스 카드": {
     "type": "투구_하단",
@@ -12389,7 +12541,8 @@
     "reqLv": 50,
     "weight": 30,
     "weightSrc": "official",
-    "_aegis": "Iron_Cane"
+    "_aegis": "Iron_Cane",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "진홍의 장미": {
     "type": "투구_하단",
@@ -12443,7 +12596,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_PRI", "JOB_ASN"]
   },
   "대못박힌 스카프": {
     "type": "투구_하단",
@@ -12488,7 +12642,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "무낙모자": {
     "type": "투구_상단",
@@ -12524,7 +12679,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "스크래치 마스크": {
     "type": "투구_중단",
@@ -12535,7 +12691,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "고블린족 가면": {
     "type": "투구_중단",
@@ -12546,7 +12703,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "가스 마스크": {
     "type": "투구_중단",
@@ -12560,7 +12718,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "태양신의 모자": {
     "type": "투구_상단",
@@ -12573,7 +12732,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 240,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_KNT", "JOB_CRU", "JOB_WIZ", "JOB_SGE", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_PRI", "JOB_MNK", "JOB_ASN", "JOB_ROG", "JOB_BSM", "JOB_ALC"]
   },
   "본건 모자": {
     "type": "투구_상단",
@@ -12598,7 +12758,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "무표정 가면": {
     "type": "투구_중단",
@@ -12846,7 +13007,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "승리의 날개": {
     "type": "투구_상단",
@@ -12984,7 +13146,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "토끼 보닛": {
     "type": "투구_상단",
@@ -13217,7 +13380,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "로키 마스크": {
     "type": "투구_중단",
@@ -13261,7 +13425,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "하회탈": {
     "type": "투구_중단",
@@ -13330,7 +13495,8 @@
     "sell": 10,
     "reqLv": 35,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "각시탈": {
     "type": "투구_상단",
@@ -13403,7 +13569,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "타이거마스크": {
     "type": "투구_상단",
@@ -13433,7 +13600,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 300,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "암흑의 투구": {
     "type": "투구_상단",
@@ -13446,7 +13614,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 200,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "맹목의 후드": {
     "type": "투구_상단",
@@ -13525,7 +13694,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "아사라 요정 모자": {
     "type": "투구_상단",
@@ -13556,7 +13726,8 @@
     "sell": 250000,
     "reqLv": 55,
     "weight": 90,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "퍼씰 모자": {
     "type": "투구_상단",
@@ -13622,7 +13793,8 @@
     "sell": 10,
     "reqLv": 65,
     "weight": 300,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "지르타스의 가면": {
     "type": "투구_상단",
@@ -13640,7 +13812,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "이프리트 가면": {
     "type": "투구_상단",
@@ -13676,7 +13849,8 @@
     "sell": 0,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "RO 5주년 기념 면사포": {
     "type": "투구_상단",
@@ -13741,7 +13915,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_KNT", "JOB_CRU", "JOB_WIZ", "JOB_SGE", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_PRI", "JOB_MNK", "JOB_ASN", "JOB_ROG", "JOB_BSM", "JOB_ALC"]
   },
   "클로스 헬멧": {
     "type": "투구_상단",
@@ -13755,7 +13930,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 120,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "다크나이트 마스크 A": {
     "type": "투구_상단",
@@ -13862,7 +14038,8 @@
     "buy": 10000,
     "sell": 5000,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "롱 코트": {
     "type": "갑옷",
@@ -13873,7 +14050,8 @@
     "buy": 22000,
     "sell": 11000,
     "weight": 120,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "아머": {
     "type": "갑옷",
@@ -13884,7 +14062,8 @@
     "buy": 48000,
     "sell": 24000,
     "weight": 280,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "메일": {
     "type": "갑옷",
@@ -13895,7 +14074,8 @@
     "buy": 65000,
     "sell": 32500,
     "weight": 330,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "포멀 드레스": {
     "type": "갑옷",
@@ -13906,7 +14086,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "스캐퓰러": {
     "type": "갑옷",
@@ -13917,7 +14098,8 @@
     "buy": 6500,
     "sell": 3250,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "우든 메일": {
     "type": "갑옷",
@@ -13928,7 +14110,8 @@
     "buy": 5500,
     "sell": 2750,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "씨프 클로스": {
     "type": "갑옷",
@@ -13940,7 +14123,8 @@
     "buy": 74000,
     "sell": 37000,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "웨딩드레스": {
     "type": "갑옷",
@@ -13952,7 +14136,8 @@
     "buy": 43000,
     "sell": 21500,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "삼각팬티": {
     "type": "갑옷",
@@ -13975,7 +14160,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0.1,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "황금갑옷": {
     "type": "갑옷",
@@ -14004,7 +14190,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "유성 매직코트": {
     "type": "갑옷",
@@ -14120,7 +14307,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "인크레디블 이벤트사의 외투": {
     "type": "갑옷",
@@ -14131,7 +14319,8 @@
     "buy": 10,
     "sell": 5,
     "weight": 90,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "드래곤 베스트": {
     "type": "갑옷",
@@ -14155,7 +14344,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "발키리의 갑옷": {
     "type": "갑옷",
@@ -14228,7 +14418,8 @@
     "sell": 44500,
     "reqLv": 10,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "밍크 코트": {
     "type": "갑옷",
@@ -14240,7 +14431,8 @@
     "sell": 10,
     "reqLv": 30,
     "weight": 230,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "플레이트": {
     "type": "갑옷",
@@ -14252,7 +14444,8 @@
     "sell": 40000,
     "reqLv": 40,
     "weight": 450,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "천사의 가호": {
     "type": "갑옷",
@@ -14265,7 +14458,8 @@
     "sell": 5000,
     "reqLv": 40,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "타이즈": {
     "type": "갑옷",
@@ -14278,7 +14472,8 @@
     "sell": 35500,
     "reqLv": 45,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "루시우스의 화산의 격렬함": {
     "type": "갑옷",
@@ -14291,7 +14486,8 @@
     "sell": 68000,
     "reqLv": 45,
     "weight": 220,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "사피엔의 바다의 울부짖음": {
     "type": "갑옷",
@@ -14304,7 +14500,8 @@
     "sell": 68000,
     "reqLv": 45,
     "weight": 220,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "에베시의 태풍의 광폭함": {
     "type": "갑옷",
@@ -14317,7 +14514,8 @@
     "sell": 68000,
     "reqLv": 45,
     "weight": 220,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "클레이토스의 대지의 갈라짐": {
     "type": "갑옷",
@@ -14330,7 +14528,8 @@
     "sell": 68000,
     "reqLv": 45,
     "weight": 220,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "매직코트": {
     "type": "갑옷",
@@ -14344,7 +14543,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "닌자 슈츠": {
     "type": "갑옷",
@@ -14358,7 +14558,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 150,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "스나이핑 슈츠": {
     "type": "갑옷",
@@ -14424,7 +14625,8 @@
     "sell": 25000,
     "reqLv": 54,
     "weight": 350,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "메테오 플레이트": {
     "type": "갑옷",
@@ -14535,7 +14737,8 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 250,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "홀리 로브": {
     "type": "갑옷",
@@ -14554,7 +14757,8 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 170,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "글로리어스 양산형 슈트": {
     "type": "갑옷",
@@ -14568,7 +14772,8 @@
     "sell": 10,
     "reqLv": 61,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "오딘의 축복": {
     "type": "갑옷",
@@ -14580,7 +14785,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "로드 클로스": {
     "type": "갑옷",
@@ -14594,7 +14800,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "풀 플레이트 아머": {
     "type": "갑옷",
@@ -14606,7 +14813,8 @@
     "sell": 51250,
     "reqLv": 70,
     "weight": 550,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_CRU"]
   },
   "은혜의 성의": {
     "type": "갑옷",
@@ -14622,7 +14830,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_PRI", "JOB_MNK"]
   },
   "카멜레온 아머": {
     "type": "갑옷",
@@ -14754,7 +14963,8 @@
     "sell": 62400,
     "reqLv": 75,
     "weight": 110,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_WIZ", "JOB_SGE"]
   },
   "개량형 타이즈": {
     "type": "갑옷",
@@ -14786,7 +14996,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "정예공병의 갑옷": {
     "type": "갑옷",
@@ -14803,7 +15014,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "암살자의 로브": {
     "type": "갑옷",
@@ -14820,7 +15032,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "워락의 전투로브": {
     "type": "갑옷",
@@ -14837,7 +15050,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "위생병의 로브": {
     "type": "갑옷",
@@ -14854,7 +15068,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "정예궁병의 슈츠": {
     "type": "갑옷",
@@ -14871,7 +15086,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "정예사수의 슈츠": {
     "type": "갑옷",
@@ -14888,7 +15104,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": []
   },
   "글로리어스 슈트": {
     "type": "갑옷",
@@ -14904,7 +15121,8 @@
     "sell": 10,
     "reqLv": 81,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "라이프링크": {
     "type": "갑옷",
@@ -15019,7 +15237,8 @@
     "buy": 14000,
     "sell": 7000,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_BRD", "JOB_DNC", "JOB_ACO", "JOB_PRI", "JOB_MNK", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "쉴드": {
     "type": "방패",
@@ -15030,7 +15249,8 @@
     "buy": 56000,
     "sell": 28000,
     "weight": 130,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "미러 쉴드": {
     "type": "방패",
@@ -15042,7 +15262,8 @@
     "buy": 60000,
     "sell": 30000,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "메모라이즈 북": {
     "type": "방패",
@@ -15056,7 +15277,8 @@
     "sell": 10,
     "weight": 100,
     "weightSrc": "official",
-    "_aegis": "Memorize_Book"
+    "_aegis": "Memorize_Book",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "초보자용 가드": {
     "type": "방패",
@@ -15067,7 +15289,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0.1,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "슬리퍼의 사자": {
     "type": "방패",
@@ -15180,7 +15403,8 @@
     "sell": 5000,
     "reqLv": 20,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "팔목토시": {
     "type": "방패",
@@ -15192,7 +15416,8 @@
     "sell": 5000,
     "reqLv": 20,
     "weight": 15,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": []
   },
   "초보자용 쉴드": {
     "type": "방패",
@@ -15213,7 +15438,8 @@
     "sell": 2500,
     "reqLv": 40,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "개량형 팔목토시": {
     "type": "방패",
@@ -15226,7 +15452,8 @@
     "sell": 20000,
     "reqLv": 50,
     "weight": 15,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": []
   },
   "구마의 성서": {
     "type": "방패",
@@ -15241,7 +15468,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_PRI", "JOB_MNK"]
   },
   "토너먼트 쉴드": {
     "type": "방패",
@@ -15309,7 +15537,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 150,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "발키리아의 쉴드": {
     "type": "방패",
@@ -15328,7 +15557,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "브라디움 방패": {
     "type": "방패",
@@ -15360,7 +15590,8 @@
     "sell": 42500,
     "reqLv": 68,
     "weight": 140,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_CRU"]
   },
   "플래티넘 쉴드": {
     "type": "방패",
@@ -15410,7 +15641,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "나가의 비늘방패": {
     "type": "방패",
@@ -15492,7 +15724,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "크로스쉴드": {
     "type": "방패",
@@ -15512,7 +15745,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 200,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_CRU"]
   },
   "신의 사자": {
     "type": "방패",
@@ -15530,7 +15764,8 @@
     "sell": 64000,
     "reqLv": 83,
     "weight": 160,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_CRU"]
   },
   "발키리아쉴드_C": {
     "type": "방패",
@@ -15562,7 +15797,8 @@
     "sell": 10000,
     "reqLv": 99,
     "weight": 200,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "후드": {
     "type": "걸칠것",
@@ -15584,7 +15820,8 @@
     "buy": 5000,
     "sell": 2500,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "망토": {
     "type": "걸칠것",
@@ -15595,7 +15832,8 @@
     "buy": 32000,
     "sell": 16000,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "누더기 망토": {
     "type": "걸칠것",
@@ -15610,7 +15848,8 @@
     "buy": 56000,
     "sell": 28000,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "초보자용 음침한 후드": {
     "type": "걸칠것",
@@ -15624,7 +15863,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0.1,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "프레이야의 망토": {
     "type": "걸칠것",
@@ -15638,7 +15878,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "옷플러": {
     "type": "걸칠것",
@@ -15666,7 +15907,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "디아볼루스 망토": {
     "type": "걸칠것",
@@ -15863,7 +16105,8 @@
     "sell": 5000,
     "reqLv": 20,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "모르피셔스의 쇼올": {
     "type": "걸칠것",
@@ -15877,7 +16120,8 @@
     "sell": 15000,
     "reqLv": 33,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "옛영주의 망토": {
     "type": "걸칠것",
@@ -15890,7 +16134,8 @@
     "sell": 41000,
     "reqLv": 40,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "초보자용 망토": {
     "type": "걸칠것",
@@ -15905,7 +16150,8 @@
     "sell": 25000,
     "reqLv": 40,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "드래곤의 숨결": {
     "type": "걸칠것",
@@ -15948,7 +16194,8 @@
     "sell": 15000,
     "reqLv": 54,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "울 스카프": {
     "type": "걸칠것",
@@ -16006,7 +16253,8 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 25,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "모리아네의 망토": {
     "type": "걸칠것",
@@ -16020,7 +16268,8 @@
     "sell": 15000,
     "reqLv": 61,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "매의 날개옷": {
     "type": "걸칠것",
@@ -16034,7 +16283,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "발리의 망토": {
     "type": "걸칠것",
@@ -16049,7 +16299,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "울프헤딘": {
     "type": "걸칠것",
@@ -16168,7 +16419,8 @@
     "sell": 10000,
     "reqLv": 75,
     "weight": 55,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "스켈레톤의 망토": {
     "type": "걸칠것",
@@ -16186,7 +16438,8 @@
     "sell": 2500,
     "reqLv": 75,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "천상의 날개": {
     "type": "걸칠것",
@@ -16198,7 +16451,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "폴드런": {
     "type": "걸칠것",
@@ -16210,7 +16464,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 80,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "사령관의 망토": {
     "type": "걸칠것",
@@ -16227,7 +16482,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "지휘관의 망토": {
     "type": "걸칠것",
@@ -16244,7 +16500,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "보안관의 망토": {
     "type": "걸칠것",
@@ -16261,7 +16518,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": []
   },
   "글로리어스 머플러": {
     "type": "걸칠것",
@@ -16277,7 +16535,8 @@
     "sell": 10,
     "reqLv": 81,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "윙 오브 이글": {
     "type": "걸칠것",
@@ -16290,7 +16549,8 @@
     "reqLv": 85,
     "weight": 30,
     "weightSrc": "official",
-    "_aegis": "Wing_Of_Eagle"
+    "_aegis": "Wing_Of_Eagle",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "대행자의 껍질 조각": {
     "type": "걸칠것",
@@ -16412,7 +16672,8 @@
     "buy": 3500,
     "sell": 1750,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "부츠": {
     "type": "신발",
@@ -16423,7 +16684,8 @@
     "buy": 18000,
     "sell": 9000,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "유리구두": {
     "type": "신발",
@@ -16436,7 +16698,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "족쇄": {
     "type": "신발",
@@ -16459,7 +16722,8 @@
     "buy": 8500,
     "sell": 4250,
     "weight": 60,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "초보자용 해변 샌들": {
     "type": "신발",
@@ -16470,7 +16734,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0.1,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "황금신발": {
     "type": "신발",
@@ -16496,7 +16761,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "쇠로만든신발01": {
     "type": "신발",
@@ -16507,7 +16773,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 150,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "쇠로만든신발02": {
     "type": "신발",
@@ -16627,7 +16894,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "군용 부츠": {
     "type": "신발",
@@ -16638,7 +16906,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "애어 보스": {
     "type": "신발",
@@ -16713,7 +16982,8 @@
     "sell": 5000,
     "reqLv": 25,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "안전화": {
     "type": "신발",
@@ -16725,7 +16995,8 @@
     "sell": 17000,
     "reqLv": 30,
     "weight": 35,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "토끼 슬리퍼": {
     "type": "신발",
@@ -16739,7 +17010,8 @@
     "sell": 17000,
     "reqLv": 30,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "초보자용 슈즈": {
     "type": "신발",
@@ -16752,7 +17024,8 @@
     "sell": 17500,
     "reqLv": 40,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "고급샌들": {
     "type": "신발",
@@ -16765,7 +17038,8 @@
     "sell": 12000,
     "reqLv": 40,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "게브네이의 군화": {
     "type": "신발",
@@ -16780,7 +17054,8 @@
     "sell": 15000,
     "reqLv": 54,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "타이달 슈즈": {
     "type": "신발",
@@ -16853,7 +17128,8 @@
     "sell": 10,
     "reqLv": 61,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "그리브": {
     "type": "신발",
@@ -16866,7 +17142,8 @@
     "reqLv": 65,
     "weight": 75,
     "weightSrc": "official",
-    "_aegis": "Grave_"
+    "_aegis": "Grave_",
+    "jobs": ["JOB_KNT", "JOB_CRU"]
   },
   "프리코슈즈": {
     "type": "신발",
@@ -16885,7 +17162,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "비다르의 부츠": {
     "type": "신발",
@@ -16899,7 +17177,8 @@
     "sell": 15000,
     "reqLv": 65,
     "weight": 65,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "스프린트 슈즈": {
     "type": "신발",
@@ -16978,7 +17257,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "군화": {
     "type": "신발",
@@ -16995,7 +17275,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "전투 부츠": {
     "type": "신발",
@@ -17012,7 +17293,8 @@
     "sell": 5,
     "reqLv": 80,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": []
   },
   "고양이의 발": {
     "type": "신발",
@@ -17049,7 +17331,8 @@
     "sell": 10,
     "reqLv": 81,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "배리언트 슈즈": {
     "type": "신발",
@@ -17261,7 +17544,8 @@
     "buy": 40000,
     "sell": 20000,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "세린의 금반지": {
     "type": "Accessory",
@@ -17337,7 +17621,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "스피리츄얼 링": {
     "type": "Accessory",
@@ -17588,7 +17873,8 @@
     "buy": 1,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "스피리츄얼 링_C": {
     "type": "Accessory",
@@ -17652,7 +17938,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "임무명령서B": {
     "type": "Accessory",
@@ -17663,7 +17950,8 @@
     "buy": 0,
     "sell": 0,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_NOV"]
   },
   "반짝이는 기념주화": {
     "type": "Accessory",
@@ -17931,7 +18219,8 @@
     "buy": 20,
     "sell": 10,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "낚시 미끼": {
     "type": "Accessory",
@@ -18021,7 +18310,8 @@
     "sell": 200,
     "reqLv": 1,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "돌반지": {
     "type": "Accessory",
@@ -18046,7 +18336,8 @@
     "reqLv": 1,
     "weight": 400,
     "weightSrc": "official",
-    "_aegis": "Bloody_Iron_Ball"
+    "_aegis": "Bloody_Iron_Ball",
+    "jobs": "noNovice"
   },
   "하이퍼 모드 체인저": {
     "type": "Accessory",
@@ -18059,7 +18350,8 @@
     "sell": 10000,
     "reqLv": 1,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "연구소 출입카드": {
     "type": "Accessory",
@@ -18224,7 +18516,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "이어링_C": {
     "type": "Accessory",
@@ -18237,7 +18530,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "링_C": {
     "type": "Accessory",
@@ -18250,7 +18544,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "네클리스_C": {
     "type": "Accessory",
@@ -18263,7 +18558,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "글러브_C": {
     "type": "Accessory",
@@ -18276,7 +18572,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "브로치_C": {
     "type": "Accessory",
@@ -18289,7 +18586,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "로자리_C": {
     "type": "Accessory",
@@ -18303,7 +18601,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "세이프티 링_C": {
     "type": "Accessory",
@@ -18316,7 +18615,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "베스퍼코어01_C": {
     "type": "Accessory",
@@ -18331,7 +18631,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "베스퍼코어02_C": {
     "type": "Accessory",
@@ -18346,7 +18647,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "베스퍼코어03_C": {
     "type": "Accessory",
@@ -18361,7 +18663,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "베스퍼코어04_C": {
     "type": "Accessory",
@@ -18376,7 +18679,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "프락시너스_C": {
     "type": "Accessory",
@@ -18605,7 +18909,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "도둑 입문서": {
     "type": "Accessory",
@@ -18624,7 +18929,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "복사 입문서": {
     "type": "Accessory",
@@ -18642,7 +18948,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "궁수 입문서": {
     "type": "Accessory",
@@ -18659,7 +18966,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "상인 입문서": {
     "type": "Accessory",
@@ -18678,7 +18986,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "마술사 입문서": {
     "type": "Accessory",
@@ -18697,7 +19006,8 @@
     "sell": 0,
     "reqLv": 1,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_NOV"]
   },
   "명예의 금반지": {
     "type": "Accessory",
@@ -18729,7 +19039,8 @@
     "sell": 15000,
     "reqLv": 90,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "이어링": {
     "type": "Accessory",
@@ -18742,7 +19053,8 @@
     "sell": 15000,
     "reqLv": 90,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "네클리스": {
     "type": "Accessory",
@@ -18755,7 +19067,8 @@
     "sell": 15000,
     "reqLv": 90,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "글러브": {
     "type": "Accessory",
@@ -18768,7 +19081,8 @@
     "sell": 15000,
     "reqLv": 90,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "브로치": {
     "type": "Accessory",
@@ -18781,7 +19095,8 @@
     "sell": 15000,
     "reqLv": 90,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "로자리": {
     "type": "Accessory",
@@ -18795,7 +19110,8 @@
     "sell": 7500,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "물의 반지": {
     "type": "Accessory",
@@ -18810,7 +19126,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "불의 반지": {
     "type": "Accessory",
@@ -18825,7 +19142,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "바람의 반지": {
     "type": "Accessory",
@@ -18840,7 +19158,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "대지의 반지": {
     "type": "Accessory",
@@ -18855,7 +19174,8 @@
     "sell": 10,
     "reqLv": 20,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "벨트": {
     "type": "Accessory",
@@ -18882,7 +19202,8 @@
     "sell": 10000,
     "reqLv": 30,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "그리움의 반지": {
     "type": "Accessory",
@@ -18964,7 +19285,8 @@
     "sell": 15000,
     "reqLv": 33,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "모르피셔스의 팔찌": {
     "type": "Accessory",
@@ -18978,7 +19300,8 @@
     "sell": 15000,
     "reqLv": 33,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "신관의 장갑": {
     "type": "Accessory",
@@ -18991,7 +19314,8 @@
     "sell": 1,
     "reqLv": 35,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "마타의 목걸이": {
     "type": "Accessory",
@@ -19004,7 +19328,8 @@
     "sell": 1,
     "reqLv": 35,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "세이프티 링": {
     "type": "Accessory",
@@ -19017,7 +19342,8 @@
     "sell": 37500,
     "reqLv": 40,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "크리티컬 링": {
     "type": "Accessory",
@@ -19030,7 +19356,8 @@
     "sell": 37500,
     "reqLv": 40,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "저주받은 행운의 여신 브로치": {
     "type": "Accessory",
@@ -19063,7 +19390,8 @@
     "sell": 0,
     "reqLv": 48,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "듀라한 아이": {
     "type": "Accessory",
@@ -19082,7 +19410,8 @@
     "sell": 45000,
     "reqLv": 50,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "패션힙색": {
     "type": "Accessory",
@@ -19095,7 +19424,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "익스퍼트 링": {
     "type": "Accessory",
@@ -19126,7 +19456,8 @@
     "sell": 10,
     "reqLv": 50,
     "weight": 70,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "달빛의 반지": {
     "type": "Accessory",
@@ -19139,7 +19470,8 @@
     "sell": 20000,
     "reqLv": 60,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "퇴마의 반지": {
     "type": "Accessory",
@@ -19156,7 +19488,8 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "명사수의장갑": {
     "type": "Accessory",
@@ -19171,7 +19504,8 @@
     "sell": 10,
     "reqLv": 60,
     "weight": 30,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "봉인의 붉은비단": {
     "type": "Accessory",
@@ -19246,7 +19580,8 @@
     "sell": 15000,
     "reqLv": 61,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "모리아네의 팬던트": {
     "type": "Accessory",
@@ -19260,7 +19595,8 @@
     "sell": 15000,
     "reqLv": 61,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "글로리어스 양산형 링": {
     "type": "Accessory",
@@ -19278,7 +19614,8 @@
     "sell": 10,
     "reqLv": 61,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "활골무": {
     "type": "Accessory",
@@ -19291,7 +19628,8 @@
     "sell": 5000,
     "reqLv": 65,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "루나틱 브로치": {
     "type": "Accessory",
@@ -19303,7 +19641,8 @@
     "sell": 10,
     "reqLv": 65,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "도적의 반지": {
     "type": "Accessory",
@@ -19336,7 +19675,8 @@
     "reqLv": 70,
     "weight": 10,
     "weightSrc": "official",
-    "_aegis": "Ring_Of_Rogue"
+    "_aegis": "Ring_Of_Rogue",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "훈장_검사": {
     "type": "Accessory",
@@ -19360,7 +19700,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "훈장_도둑": {
     "type": "Accessory",
@@ -19384,7 +19725,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_THF", "JOB_ASN", "JOB_ROG"]
   },
   "훈장_복사": {
     "type": "Accessory",
@@ -19407,7 +19749,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
   "훈장_마법사": {
     "type": "Accessory",
@@ -19430,7 +19773,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "훈장_궁수": {
     "type": "Accessory",
@@ -19454,7 +19798,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC"]
   },
   "훈장_상인": {
     "type": "Accessory",
@@ -19478,7 +19823,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "이카루스의 날개": {
     "type": "Accessory",
@@ -19532,7 +19878,8 @@
     "sell": 10,
     "reqLv": 70,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": []
   },
   "앤젤릭 링": {
     "type": "Accessory",
@@ -19646,7 +19993,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "배꼽찌": {
     "type": "Accessory",
@@ -19661,7 +20009,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "발찌": {
     "type": "Accessory",
@@ -19675,7 +20024,8 @@
     "sell": 10,
     "reqLv": 75,
     "weight": 15,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "물방울 브로치": {
     "type": "Accessory",
@@ -19706,7 +20056,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_WIZ", "JOB_SGE"]
   },
   "회중시계": {
     "type": "Accessory",
@@ -19718,7 +20069,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 20,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "컨티넨탈 가드의 인장": {
     "type": "Accessory",
@@ -19732,7 +20084,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 5,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "룬문자 주문석": {
     "type": "Accessory",
@@ -19746,7 +20099,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 5,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "죽음의 고리": {
     "type": "Accessory",
@@ -19759,7 +20113,8 @@
     "sell": 10,
     "reqLv": 80,
     "weight": 5,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": "noNovice"
   },
   "냉정한 마음": {
     "type": "Accessory",
@@ -19830,7 +20185,8 @@
     "sell": 10,
     "reqLv": 81,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "커즈드 스타": {
     "type": "Accessory",
@@ -19993,7 +20349,8 @@
     "sell": 0,
     "reqLv": 99,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
   "풋사과 반지": {
     "type": "Accessory",
@@ -20050,7 +20407,8 @@
     "sell": 0,
     "reqLv": 99,
     "weight": 0,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": "noNovice"
   },
   "마력 깃든 돌": {
     "type": "Accessory",
@@ -20075,7 +20433,8 @@
     "sell": 0,
     "reqLv": 99,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "지친 전사의 의지": {
     "type": "Accessory",
@@ -20090,7 +20449,8 @@
     "sell": 0,
     "reqLv": 99,
     "weight": 20,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_PRI", "JOB_MNK"]
   },
   "가속장치": {
     "type": "Accessory",
@@ -20103,7 +20463,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 10,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "호버링 부스터": {
     "type": "Accessory",
@@ -20116,7 +20477,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 200,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "자폭장치": {
     "type": "Accessory",
@@ -20128,7 +20490,8 @@
     "sell": 250000,
     "reqLv": 99,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "셰이프 쉬프터": {
     "type": "Accessory",
@@ -20141,7 +20504,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 50,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "냉각장치": {
     "type": "Accessory",
@@ -20154,7 +20518,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "자기장 필드 생성기": {
     "type": "Accessory",
@@ -20167,7 +20532,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 600,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "배리어 생성기": {
     "type": "Accessory",
@@ -20180,7 +20546,8 @@
     "sell": 75000,
     "reqLv": 99,
     "weight": 800,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "리페어 키트": {
     "type": "Accessory",
@@ -20192,7 +20559,8 @@
     "sell": 100000,
     "reqLv": 99,
     "weight": 40,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "광학 미채 발생기": {
     "type": "Accessory",
@@ -20205,7 +20573,8 @@
     "sell": 125000,
     "reqLv": 99,
     "weight": 100,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "고급냉각장치": {
     "type": "Accessory",
@@ -20218,7 +20587,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "특수냉각장치": {
     "type": "Accessory",
@@ -20231,7 +20601,8 @@
     "sell": 50000,
     "reqLv": 99,
     "weight": 250,
-    "weightSrc": "csv"
+    "weightSrc": "csv",
+    "jobs": ["JOB_BSM"]
   },
   "이그드라실의 열매": {
     "type": "소모품",
@@ -38013,7 +38384,8 @@
     "buy": 8000,
     "sell": 4000,
     "weight": 40,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ACO", "JOB_PRI", "JOB_MNK", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
   "실버 로브": {
     "type": "갑옷",
@@ -38024,7 +38396,8 @@
     "buy": 7000,
     "sell": 3500,
     "weight": 70,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "로자리오": {
     "type": "Accessory",
@@ -38038,7 +38411,8 @@
     "sell": 7500,
     "weight": 20,
     "weightSrc": "official",
-    "reqLv": 90
+    "reqLv": 90,
+    "jobs": "noNovice"
   },
   "코이프": {
     "type": "투구_상단",
@@ -38051,7 +38425,8 @@
     "sell": 75000,
     "weight": 30,
     "weightSrc": "official",
-    "reqLv": 65
+    "reqLv": 65,
+    "jobs": ["JOB_PRI", "JOB_ASN"]
   },
   "세인트 로브": {
     "type": "갑옷",
@@ -38063,7 +38438,8 @@
     "buy": 54000,
     "sell": 27000,
     "weight": 60,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
 
   "아쿠아마린": {

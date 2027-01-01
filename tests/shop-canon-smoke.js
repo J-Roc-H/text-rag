@@ -54,6 +54,20 @@ assert.deepStrictEqual(['로그', '스토커', '로드나이트'].map(j => wear(
 assert.deepStrictEqual(['기사', '로드나이트', '하이위저드', '노비스 하이'].map(j => wear(j, '발키리투구')), [false, true, true, false]);
 assert(!wear('로드나이트', '디바인 클로스', 54) && wear('로드나이트', '디바인 클로스', 55));
 assert.deepStrictEqual(['바드', '클로운', '집시'].map(j => wear(j, '첼로')), [false, true, false]); assert(wear('집시', '추 채찍'));
+// 직업이 정해진 방어구·장신구: 원작 표와 같고, 전승 직업은 전승 전 직업의 조건을 따른다
+assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.jobs).map(([k, v]) => [k, v.jobs])), ref.jobs);
+assert(Object.keys(ref.jobs).length > 370 && Object.values(ref.jobs).every(l => l === 'noNovice' || l.every(c => codes[c])));
+const can = (k, ...js) => js.map(j => wear(j, k)).join();
+assert.strictEqual(can('플레이트', '마법사', '소드맨', '크루세이더', '로드나이트', '하이위저드'), 'false,true,true,true,false');
+assert.strictEqual(can('풀 플레이트 아머', '기사', '크루세이더', '팔라딘'), 'false,true,true'); assert.strictEqual(can('풀잎', '노비스', '노비스 하이', '소드맨'), 'false,false,true');
+assert.strictEqual(can('초보자용 흉갑', '노비스', '노비스 하이', '소드맨'), 'true,true,false'); assert.strictEqual(can('천사의 투구', '소드맨', '기사', '하이프리스트'), 'false,true,true');
+assert.strictEqual(can('활골무', '바드', '집시', '복사'), 'true,true,false'); assert.strictEqual(can('팔목토시', '도둑', '노비스'), 'false,false');
+const label = k => ctx.equipJobRule({ job: '노비스' }, items[k]).label;
+assert.deepStrictEqual(['플레이트', '풀 플레이트 아머', '풀잎', '천사의 투구', '팔목토시', '코이프', '우든 메일'].map(label), ['소드맨 계열 전용', '크루세이더 전용', '1차 직업 이상', '2차 직업 이상', '이 게임에 없는 직업 전용', '프리스트·어쌔신 전용', '소드맨 계열·상인 계열 전용']);
+for (const [k, l] of Object.entries(ref.jobs)) if (l.length) assert(Object.values(codes).some(j => wear(j, k)), `찰 직업이 없다 ${k}`);
+// 시작 장비는 노비스가 다시 찰 수 있는 것만. 무기는 지망별로 전직 뒤 쓰는 것이라 뺀다
+for (const m of html.matchAll(/^      equip:(\{"무기".*?\}),/gm)) for (const [s, k] of Object.entries(JSON.parse(m[1]))) if (s !== '무기') assert(wear('노비스', k), `시작 장비 ${k}`);
+
 // 전용 장비마다 실제로 찰 수 있는 직업이 하나는 있다(무기 종류 제한과 겹쳐 막히지 않는다)
 for (const [k, l] of Object.entries(ref.upper)) assert(l.some(c => wear(codes[c], k)), `찰 직업이 없다 ${k}`);
 ctx.yes = false; asked.length = 0; p = P(99, {}, { 방패: '쉐도우 가드' }); ctx.unequipItem('방패'); assert(p.equip['방패'] && /전승 직업 전용/.test(asked[0]));
