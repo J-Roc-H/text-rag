@@ -73368,7 +73368,7 @@ const DB_SKILLS = {
     let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(0.8+slv*0.1),t,s,t.softDef,t.def,true))*3;
     t.currentHp-=d; return {msg:`👊 <b>[육합권 Lv.${slv}]</b> 3연타! <span class="hl-dmg">${d}</span>!`, type:'crit'};
   }},
-"아수라 패황권":{ rank:3, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>1, cooldown:8000, req:{"탄지신통":5,"폭기":5}, emoji:"☄️", desc:"SP 전소모 절명기.", effect(p,s,t,slv){
+"아수라 패황권":{ rank:3, job:"JOB_MNK", type:"액티브", sphereCost:5, damageType:"physical", maxLv:5, spCost:(l)=>1, cooldown:8000, req:{"탄지신통":5,"폭기":5}, emoji:"☄️", desc:"SP 전소모 절명기.", effect(p,s,t,slv){
     let spBonus=p.sp; p.sp=0;
     let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*3+spBonus*2,t,s,0,0,false));
     t.currentHp-=d; return {msg:`☄️ <b>[아수라 패황권 Lv.${slv}]</b> SP 전부 소모! <span class="hl-dmg">${d}</span>!!! (절명기)`, type:'crit'};
@@ -73383,7 +73383,7 @@ const DB_SKILLS = {
 // ── [Rank 1] 소드맨 스킬 ──
 // ══════════════════════════════════════════════
 ,"HP 회복력 향상":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"❤️", desc:"비전투 시 HP 자연 회복량 증가.", effect:null },
-"매그넘 브레이크":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>30, cooldown:3000, req:{"배쉬":5}, emoji:"🔥", desc:"주변 적에게 화속성 물리 피해. 1레벨 ATK 120%, 레벨당 20%p 증가.", effect(p,s,t,slv){
+"매그넘 브레이크":{ rank:1, job:"JOB_SWD", type:"액티브", hpCost:(l)=>[20,20,19,19,18,18,17,17,16,16][Math.min(l,10)-1], damageType:"physical", maxLv:10, spCost:(l)=>30, cooldown:3000, req:{"배쉬":5}, emoji:"🔥", desc:"주변 적에게 화속성 물리 피해. 1레벨 ATK 120%, 레벨당 20%p 증가.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let el=skillElem(DB,"화속성",m);
     let d=el>0?Math.max(1,Math.floor(physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*20)/100,m,s,m.softDef,m.def,true)*el)):0;
@@ -73595,7 +73595,7 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+recover);
   return {msg:`💚 <b>[힐 Lv.${slv}]</b> HP +${recover} 회복!`, type:'heal'};
 }},
-"민첩성 증가":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"agility", maxLv:10, spCost:(l)=>15+3*l, cooldown:6000, req:{"힐":3}, emoji:"💨", desc:"이동속도 증가·AGI 상승.", effect(p,s,t,slv){
+"민첩성 증가":{ rank:1, job:"JOB_ACO", type:"버프", hpCost:15, buffKey:"agility", maxLv:10, spCost:(l)=>15+3*l, cooldown:6000, req:{"힐":3}, emoji:"💨", desc:"이동속도 증가·AGI 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   if((p.statusEffects.agility||{}).agi>slv) return {msg:`💨 <b>[민첩성 증가 Lv.${slv}]</b> 이미 더 강한 효과를 받고 있습니다.`, type:'system'};
   p.statusEffects.agility={turns:20+slv*10, agi:slv};
@@ -73660,12 +73660,10 @@ const DB_SKILLS = {
   t.currentHp-=d;
   return {msg:`👊 <b>[연환전신장 Lv.${slv}]</b> 4연타! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }},
-"맹룡과강":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>[11,12,13,14,15,15,15,15,15,15][Math.min(l,10)-1], cooldown:3000, req:{"연환전신장":5}, emoji:"🐉", desc:"연환전신장 후 사용. 기 구체 소모 강타.", effect(p,s,t,slv){
-  let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(2.0+slv*0.3+orbs*0.5),t,s,t.softDef,t.def,true));
+"맹룡과강":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, damageType:"physical", maxLv:10, spCost:(l)=>[11,12,13,14,15,15,15,15,15,15][Math.min(l,10)-1], cooldown:3000, req:{"연환전신장":5}, emoji:"🐉", desc:"연환전신장 후 사용. 기 구체 1개 소모 강타.", effect(p,s,t,slv){
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(2.5+slv*0.3),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
-  if(p.statusEffects)p.statusEffects.spiritSphere=0;
-  return {msg:`🐉 <b>[맹룡과강 Lv.${slv}]</b> 기 구체 ${orbs}개 소모! <span class="hl-dmg">${d}</span>!`, type:'crit'};
+  return {msg:`🐉 <b>[맹룡과강 Lv.${slv}]</b> 기 구체 1개 소모! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }},
 
 // ══════════════════════════════════════════════
@@ -74000,13 +73998,7 @@ const DB_SKILLS = {
 // ── [Rank 1] 복사 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"루아흐":{ rank:1, job:"JOB_ACO", type:"패시브", maxLv:1, spCost:0, emoji:"🕊️", desc:"성령의 빛. 독립 패시브.", effect:null }
-,"아쿠아 베네딕타":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:1, spCost:10, cooldown:3000, emoji:"💧", desc:"Empty Bottle을 성수로 변환.", effect(p,s,t,slv){
-  if(p.inventory&&p.inventory["Empty Bottle"]){
-    p.inventory["Empty Bottle"]-=1;
-    if(!p.inventory["성수"])p.inventory["성수"]=0;
-    p.inventory["성수"]+=1;
-    return {msg:`💧 <b>[아쿠아 베네딕타]</b> 성수 생성!`, type:'level-up'};
-  }
+,"아쿠아 베네딕타":{ rank:1, job:"JOB_ACO", type:"액티브", itemCost:{"빈병":1}, maxLv:1, spCost:10, cooldown:3000, emoji:"💧", desc:"빈병을 성수로 바꾼다.", effect(p,s,t,slv){
   if(!p.inventory)p.inventory={};
   p.inventory["성수"]=(p.inventory["성수"]||0)+1;
   return {msg:`💧 <b>[아쿠아 베네딕타]</b> 성수 생성!`, type:'level-up'};
@@ -74118,29 +74110,25 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 몽크 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"폭기":{ rank:2, job:"JOB_MNK", type:"버프", buffKey:"explosion", maxLv:5, spCost:15, cooldown:3000, req:{"흡기":1}, emoji:"🔥", desc:"정신구 소비하여 ATK·FLEE 대폭 증가.", effect(p,s,t,slv){
+,"폭기":{ rank:2, job:"JOB_MNK", type:"버프", sphereCost:5, buffKey:"explosion", maxLv:5, spCost:15, cooldown:3000, req:{"흡기":1}, emoji:"🔥", desc:"기 구체 5개를 터뜨려 ATK 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
   p.statusEffects.explosion={turns:5+slv*3, atkRate:0.1+slv*0.05};
-  if(p.statusEffects.spiritSphere)p.statusEffects.spiritSphere=0;
   return {msg:`🔥 <b>[폭기 Lv.${slv}]</b> 기 폭발! ATK ${Math.floor((0.1+slv*0.05)*100)}% 상승! (${5+slv*3}턴)`, type:'level-up'};
 }}
 ,"이화접목":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:10, spCost:0, req:{"철사장":5,"축기":5}, emoji:"🌿", desc:"정신구가 있을 때 HP 자연회복 및 SP 소모 감소.", effect:null }
-,"침투경":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>[10,14,17,19,20][Math.min(l,5)-1], cooldown:1500, req:{"축기":5}, emoji:"💠", desc:"방어 무시 단타. 정신구 소모.", effect(p,s,t,slv){
-  let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
-  let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.5+slv*0.2+orbs*0.1),t,s,0,0,false));
+,"침투경":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, damageType:"physical", maxLv:5, spCost:(l)=>[10,14,17,19,20][Math.min(l,5)-1], cooldown:1500, req:{"축기":5}, emoji:"💠", desc:"방어 무시 단타. 기 구체 1개 소모.", effect(p,s,t,slv){
+  let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.6+slv*0.2),t,s,0,0,false));
   t.currentHp-=d;
   return {msg:`💠 <b>[침투경 Lv.${slv}]</b> 방어 무시 타격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
-,"탄지신통":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:10, cooldown:2000, req:{"침투경":3}, emoji:"⚡", desc:"정신구를 탄환처럼 발사. 원거리 피해.", effect(p,s,t,slv){
-  let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
+,"탄지신통":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:(l)=>l, spherePartial:true, damageType:"physical", maxLv:5, spCost:10, cooldown:2000, req:{"침투경":3}, emoji:"⚡", desc:"기 구체를 레벨 수만큼 발사. 모자라면 가진 만큼만 쏜다.", effect(p,s,t,slv){
+  let orbs=Math.min(slv,p.statusEffects&&p.statusEffects.spiritSphere||0);
   if(orbs<=0)return {msg:`⚡ <b>[탄지신통]</b> 정신구가 없습니다!`, type:'miss'};
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(2.0+slv*0.3)*orbs,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
-  p.statusEffects.spiritSphere=0;
   return {msg:`⚡ <b>[탄지신통 Lv.${slv}]</b> 정신구 ${orbs}개 발사! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
-,"진검백파도":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>10, cooldown:2500, req:{"이화접목":5}, emoji:"🌊", desc:"연속 파장 공격. 광역 물리 피해.", effect(p,s,t,slv){
+,"진검백파도":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, damageType:"physical", maxLv:5, spCost:(l)=>10, cooldown:2500, req:{"이화접목":5}, emoji:"🌊", desc:"연속 파장 공격. 광역 물리 피해.", effect(p,s,t,slv){
   let hits=2+slv;
   G.battles.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(0.8+slv*0.1),m,s,m.softDef,m.def,true))*hits;
@@ -74149,12 +74137,12 @@ const DB_SKILLS = {
   return {msg:`🌊 <b>[진검백파도 Lv.${slv}]</b> ${hits}파 광역 공격! 적 전체 피해!`, type:'crit'};
 }}
 ,"운기조식":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:5, spCost:0, req:{"진검백파도":2}, emoji:"🧘", desc:"HP·SP 자연 회복 속도 증가. MDEF 상승.", effect:null }
-,"금강불괴":{ rank:2, job:"JOB_MNK", type:"버프", buffKey:"diamondBody", maxLv:5, spCost:200, cooldown:8000, req:{"맹룡과강":3}, emoji:"💎", desc:"물리 피해 감소 방어 버프.", effect(p,s,t,slv){
+,"금강불괴":{ rank:2, job:"JOB_MNK", type:"버프", sphereCost:5, buffKey:"diamondBody", maxLv:5, spCost:200, cooldown:8000, req:{"맹룡과강":3}, emoji:"💎", desc:"물리 피해 감소 방어 버프.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.diamondBody={turns:10+slv*5, dmgReduce:slv*0.05};
   return {msg:`💎 <b>[금강불괴 Lv.${slv}]</b> 피해 ${slv*5}% 감소! (${10+slv*5}턴)`, type:'level-up'};
 }}
-,"궁신탄영":{ rank:2, job:"JOB_MNK", type:"액티브", maxLv:1, spCost:14, cooldown:10000, req:{"아수라 패황권":3,"운기조식":2,"금강불괴":3}, emoji:"💨", desc:"순간 이동식 도주기. 전투 이탈.", effect(p,s,t,slv){
+,"궁신탄영":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, sphereFreeBuff:"explosion", maxLv:1, spCost:14, cooldown:10000, req:{"아수라 패황권":3,"운기조식":2,"금강불괴":3}, emoji:"💨", desc:"순간 이동식 도주기. 전투 이탈.", effect(p,s,t,slv){
   G.battles=[];
   if(typeof renderMonsters==='function')renderMonsters();
   return {msg:`💨 <b>[궁신탄영]</b> 순간 이탈!`, type:'system'};
@@ -74167,7 +74155,7 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+hpHeal); p.sp=Math.min(p.maxSp,p.sp+spHeal);
   return {msg:`🔵 <b>[진기주입 Lv.${slv}]</b> 정신구 ${orbs}개 소모! HP +${hpHeal}, SP +${spHeal}!`, type:'heal'};
 }}
-,"발경":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:1, spCost:20, cooldown:3000, emoji:"👊", desc:"기를 모아 적을 가격. 주변 적 넉백.", effect(p,s,t,slv){
+,"발경":{ rank:2, job:"JOB_MNK", type:"액티브", hpCost:10, damageType:"physical", maxLv:1, spCost:20, cooldown:3000, emoji:"👊", desc:"기를 모아 적을 가격. 주변 적 넉백.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*2,m,s,m.softDef,m.def,true));
     m.currentHp-=d;
@@ -74888,6 +74876,25 @@ function refundSkillItemCost(p, sk, slv, result, cost){
   if(!cost||!sk.keepCostOnMiss||slv<sk.keepCostOnMiss||!result||result.type!=='miss') return;
   for(const [k,n] of Object.entries(cost)) p.inventory[k]=(p.inventory[k]||0)+n;
 }
+// HP와 기 구체 소모 (원작 HpCost · SpiritSphereCost). 기는 effect가 끝난 뒤에 뺀다.
+function skillBodyCost(p, sk, lv){
+  const val=v=>typeof v==='function'?v(lv):(v||0), se=p.statusEffects||{}, have=se.spiritSphere||0;
+  let sphere=sk.sphereFreeBuff&&se[sk.sphereFreeBuff]?0:val(sk.sphereCost);
+  if(sk.spherePartial&&p.statusEffects) sphere=Math.min(sphere,Math.max(1,have));
+  return {hp:val(sk.hpCost), sphere};
+}
+function skillBodyBlock(p, sk, lv){
+  const c=skillBodyCost(p,sk,lv), have=(p.statusEffects||{}).spiritSphere||0;
+  if(c.hp&&p.hp<=c.hp) return `HP가 부족합니다. (필요: ${c.hp} 초과)`;
+  if(have<c.sphere) return `기 구체가 부족합니다. (필요: ${c.sphere}개 / 현재: ${have}개)`;
+  return '';
+}
+function paySkillBody(p, c){
+  if(c.hp) p.hp=Math.max(1,p.hp-c.hp);
+  if(!c.sphere) return;
+  const left=((p.statusEffects||{}).spiritSphere||0)-c.sphere;
+  if(left>0) p.statusEffects.spiritSphere=left; else delete p.statusEffects.spiritSphere;
+}
 // 배운 스킬이 쓰는 재료는 잡동사니로 팔거나 창고로 치우지 않는다.
 function isSkillMaterial(p, item){
   return Object.keys((p&&p.skills)||{}).some(n=>p.skills[n]>0&&DB.skills[n]&&DB.skills[n].itemCost&&DB.skills[n].itemCost[item]>0);
@@ -74895,6 +74902,7 @@ function isSkillMaterial(p, item){
 // 자동 사냥: 효과가 남아 있거나 들을 적이 없으면 재료를 쓰지 않는다.
 function materialSkillIdle(name, p, m, mobs){
   const se=p.statusEffects||{};
+  if(name==='축기') return (se.spiritSphere||0)>=5;
   const own={'세이프티 월':'safetyWall','세이프티 월 (프리스트)':'safetyWall','볼케이노':'volcano','델쥬르':'deluge','바이어런스 게일':'violentGale'}[name];
   if(own) return !!se[own];
   if(name==='스톤 커스') return _mobHas(m,'stoneCurse')||_mobHas(m,'stoneWait');
@@ -79770,6 +79778,7 @@ function processTurn(){
         else if(G.cooldowns[name]) reason='재사용까지 '+G.cooldowns[name]+'턴 남았습니다.';
         else if(bowSkillBlock(skill,s)) reason=bowSkillBlock(skill,s);
         else if(skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) reason=skill.zenyCost(lv)+'제니가 필요합니다.';
+        else if(skillBodyBlock(p,skill,lv)) reason=skillBodyBlock(p,skill,lv);
         else if(!canUseSkillItemCost(p,skill,s)) reason='재료가 부족합니다. (필요: '+skillItemText(skillItemCost(p,skill,s))+')';
         else {
           const cost=skillSpCost(skill,lv,s);
@@ -79833,7 +79842,7 @@ function processTurn(){
 
       function affordable(name,lv=effSkills[name]){
         const skill=DB.skills[name];
-        if(G.cooldowns[name] || bowSkillBlock(skill,s) || (skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) || p.sp<skillSpCost(skill,lv,s)) return false;
+        if(G.cooldowns[name] || bowSkillBlock(skill,s) || (skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) || p.sp<skillSpCost(skill,lv,s) || skillBodyBlock(p,skill,lv)) return false;
         if(canUseSkillItemCost(p,skill,s)) return true;
         noteSkillMaterial(name,skill,p,s);
         return false;
@@ -79929,11 +79938,12 @@ function processTurn(){
           G.cooldowns[pick]=Math.max(1,Math.round(effCd/s.aspdDelay));
         }
 
-        const usedMats=commitSkillItemCost(p, skObj, s); // [제조·파머시 통합 v0.2]
+        const bodyCost=skillBodyCost(p, skObj, slv), usedMats=commitSkillItemCost(p, skObj, s); // [제조·파머시 통합 v0.2]
         let _battleHpBefore=G.battles.map(_m=>[_m,_m.currentHp]);
         t._elemZero=false;
         let res = skObj.effect(p, s, selfHeal?null:t, slv);
         refundSkillItemCost(p, skObj, slv, res, usedMats);
+        paySkillBody(p, bodyCost);
         if(t._elemZero&&_battleHpBefore.every(_e=>_e[0].currentHp>=_e[1])) noteImmune(t,pick);
         applyCardSkillBonus(pick, skObj, _battleHpBefore, s, log);
         triggerSkillCardUse(p,s,t,DB,log,pick,skObj,_battleHpBefore.some(e=>e[0].currentHp<e[1]));
@@ -82686,6 +82696,8 @@ function useSkill(name){
   if(sk.zenyCost&&(p.zeny||0)<sk.zenyCost(slv)){
     log('['+name+'] '+sk.zenyCost(slv)+'제니가 필요합니다.','warning'); closeModal(); return;
   }
+  const bodyError=skillBodyBlock(p,sk,slv);
+  if(bodyError){ log(`❌ <b>[${name}]</b> ${bodyError}`,'error'); closeModal(); return; }
   if(!canUseSkillItemCost(p, sk, s)){
     let need = skillItemText(skillItemCost(p, sk, s));
     log(`❌ <b>[${name}]</b> 재료가 부족합니다. (필요: ${need})`, 'error'); closeModal(); return;
@@ -82726,10 +82738,11 @@ function useSkill(name){
       closeModal(); return;
     }
   }
-  const usedMats=commitSkillItemCost(p, sk, s);
+  const bodyCost=skillBodyCost(p, sk, slv), usedMats=commitSkillItemCost(p, sk, s);
   let cardHpBefore=G.battles.map(m=>[m,m.currentHp]);
   let result = sk.effect(p, s, t, slv);
   refundSkillItemCost(p, sk, slv, result, usedMats);
+  paySkillBody(p, bodyCost);
   applyCardSkillBonus(name, sk, cardHpBefore, s, log);
   if(sk.bowShot&&!sk.freeShot){
     spendArrow(p);
@@ -83111,6 +83124,8 @@ function selectSkill(name){
 
   // 선행 조건 표시 텍스트 생성
   let matTxt = sk.itemCost ? `<div style="font-size:11px; margin-top:4px;"><b>[소모 재료]</b> ${Object.entries(sk.itemCost).map(([k,n])=>`${k} ${n}개 (보유 ${(p.inventory&&p.inventory[k])||0})`).join(' · ')}</div>` : '';
+  const bodyCost = skillBodyCost({}, sk, myLv||1);
+  if(bodyCost.hp||bodyCost.sphere) matTxt += `<div style="font-size:11px; margin-top:4px;"><b>[추가 소모]</b> ${[bodyCost.hp&&`HP ${bodyCost.hp}`, bodyCost.sphere&&`기 구체 ${bodyCost.sphere}개`].filter(Boolean).join(' · ')}</div>`;
   let reqTxt = ""; let reqMet = true;
   if (sk.req) {
     reqTxt += `<div style="font-size:11px; margin-top:6px; padding:5px; background:#f8fbfd; border-radius:3px; border:1px dashed var(--border);"><b>[선행 조건]</b> `;

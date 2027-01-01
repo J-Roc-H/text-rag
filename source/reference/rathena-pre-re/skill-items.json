@@ -1,5 +1,5 @@
 {
- "_source": "rAthena pre-re db/pre-re/skill_db.yml @ e985006171d2eb320ee512a653f4c83aea3d81b6 Requires.ItemCost",
+ "_source": "rAthena pre-re db/pre-re/skill_db.yml @ e985006171d2eb320ee512a653f4c83aea3d81b6 Requires.ItemCost. 아쿠아 베네딕타는 produce_db.txt 523(빈병 1개)",
  "skills": {
   "세이프티 월": ["MG_SAFETYWALL", {"블루 젬스톤": 1}],
   "스톤 커스": ["MG_STONECURSE", {"레드 젬스톤": 1}],
@@ -41,7 +41,8 @@
   "케미컬 프로텍션 헬름": ["AM_CP_HELM", {"코팅약": 1}],
   "케미컬 프로텍션 쉴드": ["AM_CP_SHIELD", {"코팅약": 1}],
   "케미컬 프로텍션 아머": ["AM_CP_ARMOR", {"코팅약": 1}],
-  "케미컬 프로텍션 웨폰": ["AM_CP_WEAPON", {"코팅약": 1}]
+  "케미컬 프로텍션 웨폰": ["AM_CP_WEAPON", {"코팅약": 1}],
+  "아쿠아 베네딕타": ["AL_HOLYWATER", {"빈병": 1}]
  },
  "own": {"파머시": "약사발은 제조 재료 목록에서 쓴다", "포션 피쳐": "레벨마다 포션이 달라 castPotionPitcher가 쓴다", "콜 호문클루스": "호문쿨루스는 아직 열지 않은 기능이다"}
 }

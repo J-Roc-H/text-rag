@@ -1,0 +1,22 @@
+{
+ "_source": "rAthena pre-re db/pre-re/skill_db.yml @ e985006171d2eb320ee512a653f4c83aea3d81b6 Requires.HpCost · SpiritSphereCost",
+ "hp": {
+  "매그넘 브레이크": ["SM_MAGNUM", [20, 20, 19, 19, 18, 18, 17, 17, 16, 16]],
+  "민첩성 증가": ["AL_INCAGI", [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]],
+  "발경": ["MO_BALKYOUNG", [10]]
+ },
+ "sphere": {
+  "아수라 패황권": ["MO_EXTREMITYFIST", [5, 5, 5, 5, 5]],
+  "폭기": ["MO_EXPLOSIONSPIRITS", [5, 5, 5, 5, 5]],
+  "금강불괴": ["MO_STEELBODY", [5, 5, 5, 5, 5]],
+  "탄지신통": ["MO_FINGEROFFENSIVE", [1, 2, 3, 4, 5]],
+  "맹룡과강": ["MO_COMBOFINISH", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  "침투경": ["MO_INVESTIGATE", [1, 1, 1, 1, 1]],
+  "진검백파도": ["MO_BLADESTOP", [1, 1, 1, 1, 1]],
+  "궁신탄영": ["MO_BODYRELOCATION", [1]]
+ },
+ "own": {
+  "진기주입": "원작은 남에게 기를 주고, 게임은 가진 기를 모두 회복으로 바꾼다",
+  "그랜드 크로스": "원작은 현재 HP의 20%, 게임은 최대 HP의 20%를 effect에서 뺀다"
+ }
+}
