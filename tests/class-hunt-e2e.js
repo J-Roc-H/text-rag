@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
  const weapons=process.argv.includes('--weapons');
  const rows=await page.evaluate(({growth,weapons})=>{
   closeModal();
-  const seedPlayer=structuredClone(G.player);
+  const seedPlayer=JSON.parse(JSON.stringify(G.player));
   // 동일 능력치 배열을 주 능력에 맞게 재배치. 전투 중 레벨·전리품 차이는 배제한다.
   const jobs=[
    ['소드맨','블레이드',[30,6,20,6,12,6],{'한손검 수련':10,'배쉬':10},'배쉬'],
@@ -52,7 +52,7 @@ const assert=require('node:assert/strict');
      return result;
     };
     for(let trial=0;trial<5;trial++){
-     const p=G.player=structuredClone(seedPlayer);
+     const p=G.player=JSON.parse(JSON.stringify(seedPlayer));
      const [str,agi,vit,int,dex,luk]=stats;
      Object.assign(p,{job,baseLv,jobLv:21,str,agi,vit,int,dex,luk,skills:{...skills},equip:{무기:weapon,...gear},
        options:{huntStyle:'immediate',hpPotPct:0,spPotPct:0,healHpPct:60},inventory:job==='궁수'?{화살:200}:{},zeny:2000,
