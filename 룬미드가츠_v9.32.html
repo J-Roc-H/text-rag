@@ -73288,25 +73288,25 @@ const DB_SKILLS = {
   "죽은척하기":{ rank:0, job:"JOB_NOV", type:"액티브", maxLv:1, spCost:5, cooldown:8000, emoji:"💨", desc:"전투에서 강제 이탈한다.", effect(p,s,t,slv){ G.battles=[]; renderMonsters(); return {msg:`💨 <b>[죽은척하기]</b> 전투 이탈.`, type:'system'}; }},
 // ── [Rank 1] 마법사 스킬 ──
  "SP 회복력 향상":{ rank:1, job:"JOB_MG", type:"패시브", maxLv:10, spCost:0, emoji:"💙", desc:"전투 중 SP 자연 회복량이 상승한다.", effect:null },
-  "네이팜 비트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+l, cooldown:1000, emoji:"💥", desc:"염속성 마법 데미지.", effect(p,s,t,slv){ let el=skillElem(DB,"염속성",t); let d=magicDamage(s.matk*(0.8+slv*0.1),t,s,el); t.currentHp-=d; return {msg:`💥 <b>[네이팜 비트 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "소울 스트라이크":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>15+(l*2), cooldown:1500, req:{"네이팜 비트":4}, emoji:"💀", desc:"염속성 연타. 불사형에게 추가 피해.", effect(p,s,t,slv){ let hits=Math.floor(1+slv/2); let el=skillElem(DB,"염속성",t)*(mobElem(t)==='불사속성'?1.5:1.0); let d=magicDamage(s.matk*(0.5+slv*0.1),t,s,el)*hits; t.currentHp-=d; return {msg:`💀 <b>[소울 스트라이크 Lv.${slv}]</b> 영혼 충격 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "세이프티 월":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>30+l*5, cooldown:5000, req:{"소울 스트라이크":5, "네이팜 비트":7}, emoji:"🛡️", desc:"물리 공격을 방어하는 빛의 장벽.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.safetyWall={count:2+slv, turns:5+slv*5}; return {msg:`🛡️ <b>[세이프티 월 Lv.${slv}]</b> 방어막 생성! ${2+slv}회 물리 공격 차단.`, type:'level-up'}; }},
+  "네이팜 비트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>[9,9,9,12,12,12,15,15,15,18][Math.min(l,10)-1], cooldown:1000, emoji:"💥", desc:"염속성 마법 데미지.", effect(p,s,t,slv){ let el=skillElem(DB,"염속성",t); let d=magicDamage(s.matk*(0.8+slv*0.1),t,s,el); t.currentHp-=d; return {msg:`💥 <b>[네이팜 비트 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "소울 스트라이크":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>[18,14,24,20,30,26,36,32,42,38][Math.min(l,10)-1], cooldown:1500, req:{"네이팜 비트":4}, emoji:"💀", desc:"염속성 연타. 불사형에게 추가 피해.", effect(p,s,t,slv){ let hits=Math.floor(1+slv/2); let el=skillElem(DB,"염속성",t)*(mobElem(t)==='불사속성'?1.5:1.0); let d=magicDamage(s.matk*(0.5+slv*0.1),t,s,el)*hits; t.currentHp-=d; return {msg:`💀 <b>[소울 스트라이크 Lv.${slv}]</b> 영혼 충격 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "세이프티 월":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>[30,30,30,35,35,35,40,40,40,40][Math.min(l,10)-1], cooldown:5000, req:{"소울 스트라이크":5, "네이팜 비트":7}, emoji:"🛡️", desc:"물리 공격을 방어하는 빛의 장벽.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.safetyWall={count:2+slv, turns:5+slv*5}; return {msg:`🛡️ <b>[세이프티 월 Lv.${slv}]</b> 방어막 생성! ${2+slv}회 물리 공격 차단.`, type:'level-up'}; }},
   "사이트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:1, spCost:10, cooldown:5000, emoji:"👁️", desc:"주변을 밝힌다.", effect(p,s,t,slv){ return {msg:`👁️ <b>[사이트]</b> 빛의 구체 생성.`, type:'system'}; }},
   "화이어 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"🔥", desc:"화속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"화속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`🔥 <b>[화이어 볼트 Lv.${slv}]</b> 불꽃 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "화이어 볼":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>20+l*2, cooldown:2000, req:{"화이어 볼트":4}, emoji:"☄️", desc:"화속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(70+slv*10)/100,m,s,el); m.currentHp-=d; }); return {msg:`☄️ <b>[화이어 볼 Lv.${slv}]</b> 화염 폭발! 적 전체 피해!`, type:'crit'}; }},
-  "화이어 월":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>30+(l*3), cooldown:15000, req:{"화이어 볼":5}, emoji:"🌋", desc:"불의 장벽을 세운다.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects['fireWall']={turns:2+Math.floor(slv/3), matk:s.matk*(0.5+slv*0.1)}; return {msg:`🌋 <b>[화이어 월 Lv.${slv}]</b> 불의 장벽이 솟구쳤습니다!`, type:'system'}; }},
+  "화이어 볼":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:25, cooldown:2000, req:{"화이어 볼트":4}, emoji:"☄️", desc:"화속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(70+slv*10)/100,m,s,el); m.currentHp-=d; }); return {msg:`☄️ <b>[화이어 볼 Lv.${slv}]</b> 화염 폭발! 적 전체 피해!`, type:'crit'}; }},
+  "화이어 월":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:40, cooldown:15000, req:{"화이어 볼":5}, emoji:"🌋", desc:"불의 장벽을 세운다.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects['fireWall']={turns:2+Math.floor(slv/3), matk:s.matk*(0.5+slv*0.1)}; return {msg:`🌋 <b>[화이어 월 Lv.${slv}]</b> 불의 장벽이 솟구쳤습니다!`, type:'system'}; }},
   "콜드 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"❄️", desc:"수속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`❄️ <b>[콜드 볼트 Lv.${slv}]</b> 냉기 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "프로스트 다이버":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>15+l*2, cooldown:2000, req:{"콜드 볼트":5}, emoji:"🧊", desc:"수속성 데미지 및 동빙 효과.", effect(p,s,t,slv){ let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk*(100+slv*10)/100,t,s,el); t.currentHp-=d; if(applyMobStatus(t,'freeze',{chance:0.3+slv*0.03,secs:slv*3,srcLv:p.baseLv,srcLuk:s.luk,log})){ return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해 및 동빙!`, type:'crit'}; } return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "프로스트 다이버":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>26-l, cooldown:2000, req:{"콜드 볼트":5}, emoji:"🧊", desc:"수속성 데미지 및 동빙 효과.", effect(p,s,t,slv){ let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk*(100+slv*10)/100,t,s,el); t.currentHp-=d; if(applyMobStatus(t,'freeze',{chance:0.3+slv*0.03,secs:slv*3,srcLv:p.baseLv,srcLuk:s.luk,log})){ return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해 및 동빙!`, type:'crit'}; } return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "라이트닝 볼트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"⚡", desc:"풍속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"풍속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`⚡ <b>[라이트닝 볼트 Lv.${slv}]</b> 번개 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "썬더 스톰":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>25+l*3, cooldown:3000, req:{"라이트닝 볼트":4}, emoji:"🌩️", desc:"풍속성 광역 마법. 레벨당 1타, 타격마다 MATK 80%.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"풍속성",m); let d=magicDamage(s.matk*0.8,m,s,el)*slv; m.currentHp-=d; }); return {msg:`🌩️ <b>[썬더 스톰 Lv.${slv}]</b> 벼락이 내리칩니다! 적 전체 피해!`, type:'crit'}; }},
-  "스톤 커스":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>20-l, cooldown:2000, emoji:"🗿", desc:"적 1체를 돌로 만든다.", effect(p,s,t,slv){
+  "썬더 스톰":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>24+5*l, cooldown:3000, req:{"라이트닝 볼트":4}, emoji:"🌩️", desc:"풍속성 광역 마법. 레벨당 1타, 타격마다 MATK 80%.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"풍속성",m); let d=magicDamage(s.matk*0.8,m,s,el)*slv; m.currentHp-=d; }); return {msg:`🌩️ <b>[썬더 스톰 Lv.${slv}]</b> 벼락이 내리칩니다! 적 전체 피해!`, type:'crit'}; }},
+  "스톤 커스":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:10, spCost:(l)=>26-l, cooldown:2000, emoji:"🗿", desc:"적 1체를 돌로 만든다.", effect(p,s,t,slv){
   if(applyMobStatus(t,'stoneCurse',{chance:0.2+slv*0.05,srcLv:p.baseLv,wait:5,log})) return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화 저주!`, type:'system'};
   return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화 실패.`, type:'miss'};
 }},
   // ── [Rank 2] 위저드 스킬 ──
- "어스 스파이크":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>10+l*3, cooldown:2000, req:{"스톤 커스":1}, emoji:"⛰️", desc:"지속성 피해 연타.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"지속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`⛰️ <b>[어스 스파이크 Lv.${slv}]</b> 땅의 가시 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "헤븐즈 드라이브":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>25+l*5, cooldown:3000, req:{"어스 스파이크":1}, emoji:"🌍", desc:"지속성 광역 연타.", effect(p,s,t,slv){ let hits=slv; G.battles.forEach(m=>{ let el=skillElem(DB,"지속성",m); let d=magicDamage(s.matk,m,s,el)*hits; m.currentHp-=d; }); return {msg:`🌍 <b>[헤븐즈 드라이브 Lv.${slv}]</b> 대지가 갈라집니다!`, type:'crit'}; }},
-  "콰그마이어":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>15+l*5, cooldown:5000, req:{"헤븐즈 드라이브":3}, emoji:"늪", desc:"늪을 생성하여 적 레벨 하락 (${8+slv*2}턴).", effect(p,s,t,slv){
+ "어스 스파이크":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>10+2*l, cooldown:2000, req:{"스톤 커스":1}, emoji:"⛰️", desc:"지속성 피해 연타.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"지속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`⛰️ <b>[어스 스파이크 Lv.${slv}]</b> 땅의 가시 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "헤븐즈 드라이브":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>24+4*l, cooldown:3000, req:{"어스 스파이크":1}, emoji:"🌍", desc:"지속성 광역 연타.", effect(p,s,t,slv){ let hits=slv; G.battles.forEach(m=>{ let el=skillElem(DB,"지속성",m); let d=magicDamage(s.matk,m,s,el)*hits; m.currentHp-=d; }); return {msg:`🌍 <b>[헤븐즈 드라이브 Lv.${slv}]</b> 대지가 갈라집니다!`, type:'crit'}; }},
+  "콰그마이어":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>5*l, cooldown:5000, req:{"헤븐즈 드라이브":3}, emoji:"늪", desc:"늪을 생성하여 적 레벨 하락 (${8+slv*2}턴).", effect(p,s,t,slv){
   // [FIX 2-4] 원본 lv 저장 후 SE 타이머로 관리
   G.battles.forEach(m=>{
     if(!m.statusEffects)m.statusEffects={};
@@ -73316,33 +73316,33 @@ const DB_SKILLS = {
   });
   return {msg:`늪 <b>[콰그마이어 Lv.${slv}]</b> 늪 생성! 적들의 레벨 하락! (${8+slv*2}턴)`, type:'system'};
 }},
-  "아이스 월":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>20+l*2, cooldown:10000, req:{"프로스트 다이버":1, "스톤 커스":1}, emoji:"🧊", desc:"거리가 있는 적 앞에 얼음벽을 세워 4+4×Lv초 동안 다가오지 못하게 함. 보스는 돌아서 온다.", effect(p,s,t,slv){ let n=raiseIceWall(G.battles,slv); return n?{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 얼음벽이 적 ${n}마리를 가로막습니다! (${4+4*slv}초)`, type:'system'}:{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 가로막을 적이 없습니다.`, type:'miss'}; }},
-  "프로스트 노바":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>30+l*2, cooldown:3000, req:{"아이스 월":1}, emoji:"❄️", desc:"강력한 수속성 폭발. 38~83% 확률로 동빙.", effect(p,s,t,slv){ G.battles.forEach(m=>{ if(mobHeldBy(m)==='freeze') return; /* 이미 언 적은 때리지 않는다 */ let el=skillElem(DB,"수속성",m); let d=magicDamage(s.matk*1.5,m,s,el); m.currentHp-=d; applyMobStatus(m,'freeze',{chance:0.33+slv*0.05,secs:slv*1.5,srcLv:p.baseLv,srcLuk:s.luk,log}); }); return {msg:`❄️ <b>[프로스트 노바 Lv.${slv}]</b> 냉기 폭발! 적 전체 피해!`, type:'crit'}; }},
-  "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>15+l*5, cooldown:2000, req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ let hits=slv*2; let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "사이트래셔":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>35+l*2, cooldown:3000, req:{"사이트":1, "라이트닝 볼트":1}, emoji:"💥", desc:"화염구를 사방으로 날린다.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*1.5,m,s,el); m.currentHp-=d; }); return {msg:`💥 <b>[사이트래셔 Lv.${slv}]</b> 화염구 방출! 적 전체 피해!`, type:'crit'}; }},
-  "유피텔 썬더":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>20+(l*3), cooldown:2500, req:{"라이트닝 볼트":1, "네이팜 비트":1}, emoji:"🌩️", desc:"강력한 풍속성 연타 마법.", effect(p,s,t,slv){ let hits=2+slv; let el=skillElem(DB,"풍속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`🌩️ <b>[유피텔 썬더 Lv.${slv}]</b> ${hits}연타! <span class="hl-dmg">${d}</span>의 피해!`, type:'crit'}; }},
-  "메테오 스톰":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:12000, req:{"사이트래셔":2, "썬더 스톰":1}, emoji:"☄️", desc:"운석 투하. 3~30% 확률로 스턴.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; applyMobStatus(m,'stun',{chance:slv*0.03,srcLv:p.baseLv,log}); }); return {msg:`☄️ <b>[메테오 스톰 Lv.${slv}]</b> 하늘에서 운석이 쏟아집니다!`, type:'crit'}; }},
-  "스톰 가스트":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:12000, req:{"프로스트 다이버":3, "유피텔 썬더":3}, emoji:"🌪️", desc:"눈보라 폭풍. 광역 수속성 피해와 동빙.", effect(p,s,t,slv){ G.battles.forEach(m=>{ if(mobHeldBy(m)==='freeze') return; /* 이미 언 적은 때리지 않는다 */ let el=skillElem(DB,"수속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; applyMobStatus(m,'freeze',{chance:1.5,quiet:true,srcLv:p.baseLv,srcLuk:s.luk,log}); }); return {msg:`🌪️ <b>[스톰 가스트 Lv.${slv}]</b> 차가운 눈보라가 몰아칩니다!`, type:'crit'}; }},
-  "로드 오브 버밀리온":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>50+l*5, cooldown:12000, req:{"유피텔 썬더":5, "썬더 스톰":1}, emoji:"🌩️", desc:"천둥의 심판.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"풍속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; }); return {msg:`🌩️ <b>[로드 오브 버밀리온 Lv.${slv}]</b> 천둥의 심판이 내려집니다!`, type:'crit'}; }},
+  "아이스 월":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:20, cooldown:10000, req:{"프로스트 다이버":1, "스톤 커스":1}, emoji:"🧊", desc:"거리가 있는 적 앞에 얼음벽을 세워 4+4×Lv초 동안 다가오지 못하게 함. 보스는 돌아서 온다.", effect(p,s,t,slv){ let n=raiseIceWall(G.battles,slv); return n?{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 얼음벽이 적 ${n}마리를 가로막습니다! (${4+4*slv}초)`, type:'system'}:{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 가로막을 적이 없습니다.`, type:'miss'}; }},
+  "프로스트 노바":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>47-2*l, cooldown:3000, req:{"아이스 월":1}, emoji:"❄️", desc:"강력한 수속성 폭발. 38~83% 확률로 동빙.", effect(p,s,t,slv){ G.battles.forEach(m=>{ if(mobHeldBy(m)==='freeze') return; /* 이미 언 적은 때리지 않는다 */ let el=skillElem(DB,"수속성",m); let d=magicDamage(s.matk*1.5,m,s,el); m.currentHp-=d; applyMobStatus(m,'freeze',{chance:0.33+slv*0.05,secs:slv*1.5,srcLv:p.baseLv,srcLuk:s.luk,log}); }); return {msg:`❄️ <b>[프로스트 노바 Lv.${slv}]</b> 냉기 폭발! 적 전체 피해!`, type:'crit'}; }},
+  "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>[15,20,20,25,25][Math.min(l,5)-1], cooldown:2000, req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ let hits=slv*2; let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "사이트래셔":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>33+2*l, cooldown:3000, req:{"사이트":1, "라이트닝 볼트":1}, emoji:"💥", desc:"화염구를 사방으로 날린다.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*1.5,m,s,el); m.currentHp-=d; }); return {msg:`💥 <b>[사이트래셔 Lv.${slv}]</b> 화염구 방출! 적 전체 피해!`, type:'crit'}; }},
+  "유피텔 썬더":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>17+3*l, cooldown:2500, req:{"라이트닝 볼트":1, "네이팜 비트":1}, emoji:"🌩️", desc:"강력한 풍속성 연타 마법.", effect(p,s,t,slv){ let hits=2+slv; let el=skillElem(DB,"풍속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`🌩️ <b>[유피텔 썬더 Lv.${slv}]</b> ${hits}연타! <span class="hl-dmg">${d}</span>의 피해!`, type:'crit'}; }},
+  "메테오 스톰":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>[20,24,30,34,40,44,50,54,60,64][Math.min(l,10)-1], cooldown:12000, req:{"사이트래셔":2, "썬더 스톰":1}, emoji:"☄️", desc:"운석 투하. 3~30% 확률로 스턴.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; applyMobStatus(m,'stun',{chance:slv*0.03,srcLv:p.baseLv,log}); }); return {msg:`☄️ <b>[메테오 스톰 Lv.${slv}]</b> 하늘에서 운석이 쏟아집니다!`, type:'crit'}; }},
+  "스톰 가스트":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:78, cooldown:12000, req:{"프로스트 다이버":3, "유피텔 썬더":3}, emoji:"🌪️", desc:"눈보라 폭풍. 광역 수속성 피해와 동빙.", effect(p,s,t,slv){ G.battles.forEach(m=>{ if(mobHeldBy(m)==='freeze') return; /* 이미 언 적은 때리지 않는다 */ let el=skillElem(DB,"수속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; applyMobStatus(m,'freeze',{chance:1.5,quiet:true,srcLv:p.baseLv,srcLuk:s.luk,log}); }); return {msg:`🌪️ <b>[스톰 가스트 Lv.${slv}]</b> 차가운 눈보라가 몰아칩니다!`, type:'crit'}; }},
+  "로드 오브 버밀리온":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:(l)=>56+4*l, cooldown:12000, req:{"유피텔 썬더":5, "썬더 스톰":1}, emoji:"🌩️", desc:"천둥의 심판.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"풍속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; }); return {msg:`🌩️ <b>[로드 오브 버밀리온 Lv.${slv}]</b> 천둥의 심판이 내려집니다!`, type:'crit'}; }},
   "몬스터 정보":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:1, spCost:10, cooldown:2000, emoji:"🔍", desc:"적의 약점 파악.", effect(p,s,t,slv){ return {msg:`🔍 <b>[몬스터 정보]</b> ${t.name} (HP:${t.hp} / 속성:${t.element} / 방어력:${t.def})`, type:'system'}; }},
   // ── [Rank 2] 하이위저드 전용 (Trans) ──
-  "네이팜 발칸":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>20+(l*5), cooldown:1000, req:{"네이팜 비트":9}, emoji:"💥", desc:"강력한 염속성 연타.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"염속성",t); let d=magicDamage(s.matk*1.8,t,s,el)*hits; t.currentHp-=d; return {msg:`💥 <b>[네이팜 발칸 Lv.${slv}]</b> 염동 폭발 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "네이팜 발칸":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>-5+15*l, cooldown:1000, req:{"네이팜 비트":9}, emoji:"💥", desc:"강력한 염속성 연타.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"염속성",t); let d=magicDamage(s.matk*1.8,t,s,el)*hits; t.currentHp-=d; return {msg:`💥 <b>[네이팜 발칸 Lv.${slv}]</b> 염동 폭발 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "소울 드레인":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, req:{"소울 스트라이크":5}, emoji:"💎", desc:"소울 스트라이크·네이팜 발칸으로 적 처치 시 SP 회복, Max SP 증가.", effect:null },
-  "매직 크래셔":{ rank:2, job:"JOB_SGE", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:800, req:{"소울 드레인":1,"어드밴스드 북":1}, emoji:"🎇", desc:"마법력을 물리 타격으로 바꾼다.", effect(p,s,t,slv){ let d=elemDmg(DB,"무속성",t,elemDmg(DB,p.weaponElement,t,physicalCardDamage(s.matk*1.5,t,s,t.softDef,t.def,true))); t.currentHp-=d; return {msg:`🎇 <b>[매직 크래셔]</b> 마법 구체가 물리적 타격을 입힙니다! <span class="hl-dmg">${d}</span> 피해!`, type:'combat'}; }},
-  "마법력 증폭":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"ampMagic", maxLv:10, spCost:(l)=>15+l*2, cooldown:3000, req:{"오토 스펠":5}, emoji:"✨", desc:"다음 마법 1회 MATK 최대 50% 증폭.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.ampMagic={count:1, matkBonus:slv*0.05}; return {msg:`✨ <b>[마법력 증폭 Lv.${slv}]</b> 다음 마법 MATK +${slv*5}% 증폭!`, type:'level-up'}; }},
-  "간반테인":{ rank:3, job:"JOB_PRF", type:"액티브", maxLv:1, spCost:60, cooldown:5000, emoji:"🪄", desc:"장판 마법 무효화.", effect(p,s,t,slv){ if(p.statusEffects&&p.statusEffects.fireWall) delete p.statusEffects.fireWall; return {msg:`🪄 <b>[간반테인]</b> 지면 마법 소멸!`, type:'system'}; }},
-  "그라비테이션 필드":{ rank:3, job:"JOB_PRF", type:"액티브", maxLv:5, spCost:(l)=>60+l*10, cooldown:15000, req:{"간반테인":1}, emoji:"🌌", desc:"방어력을 무시하는 중력 피해.", effect(p,s,t,slv){ let d=slv*400; G.battles.forEach(m=>{ m.currentHp-=d; }); return {msg:`🌌 <b>[그라비테이션 필드 Lv.${slv}]</b> 방어 무시 <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-"안젤루스":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"angelus", maxLv:10, spCost:(l)=>23+(l*3), cooldown:6000, req:{"디바인 프로텍션":3}, emoji:"👼", desc:"자신의 DEF 증가.", effect(p,s,t,slv){
+  "매직 크래셔":{ rank:2, job:"JOB_SGE", type:"액티브", damageType:"physical", maxLv:1, spCost:8, cooldown:800, req:{"소울 드레인":1,"어드밴스드 북":1}, emoji:"🎇", desc:"마법력을 물리 타격으로 바꾼다.", effect(p,s,t,slv){ let d=elemDmg(DB,"무속성",t,elemDmg(DB,p.weaponElement,t,physicalCardDamage(s.matk*1.5,t,s,t.softDef,t.def,true))); t.currentHp-=d; return {msg:`🎇 <b>[매직 크래셔]</b> 마법 구체가 물리적 타격을 입힙니다! <span class="hl-dmg">${d}</span> 피해!`, type:'combat'}; }},
+  "마법력 증폭":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"ampMagic", maxLv:10, spCost:(l)=>10+4*l, cooldown:3000, req:{"오토 스펠":5}, emoji:"✨", desc:"다음 마법 1회 MATK 최대 50% 증폭.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.ampMagic={count:1, matkBonus:slv*0.05}; return {msg:`✨ <b>[마법력 증폭 Lv.${slv}]</b> 다음 마법 MATK +${slv*5}% 증폭!`, type:'level-up'}; }},
+  "간반테인":{ rank:3, job:"JOB_PRF", type:"액티브", maxLv:1, spCost:40, cooldown:5000, emoji:"🪄", desc:"장판 마법 무효화.", effect(p,s,t,slv){ if(p.statusEffects&&p.statusEffects.fireWall) delete p.statusEffects.fireWall; return {msg:`🪄 <b>[간반테인]</b> 지면 마법 소멸!`, type:'system'}; }},
+  "그라비테이션 필드":{ rank:3, job:"JOB_PRF", type:"액티브", maxLv:5, spCost:(l)=>20*l, cooldown:15000, req:{"간반테인":1}, emoji:"🌌", desc:"방어력을 무시하는 중력 피해.", effect(p,s,t,slv){ let d=slv*400; G.battles.forEach(m=>{ m.currentHp-=d; }); return {msg:`🌌 <b>[그라비테이션 필드 Lv.${slv}]</b> 방어 무시 <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+"안젤루스":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"angelus", maxLv:10, spCost:(l)=>20+3*l, cooldown:6000, req:{"디바인 프로텍션":3}, emoji:"👼", desc:"자신의 DEF 증가.", effect(p,s,t,slv){
     if(!p.statusEffects)p.statusEffects={};
     p.statusEffects.angelus={turns:30+slv*10, def:slv*5};
     return {msg:`👼 <b>[안젤루스 Lv.${slv}]</b> DEF +${slv*5} (${30+slv*10}턴)`, type:'level-up'};
   }},
-"마니피캇":{ rank:1, job:"JOB_PRI", type:"버프", buffKey:"magnificat", maxLv:5, spCost:(l)=>40+(l*5), cooldown:8000, emoji:"🌟", desc:"HP/SP 자연회복 2배.", effect(p,s,t,slv){
+"마니피캇":{ rank:1, job:"JOB_PRI", type:"버프", buffKey:"magnificat", maxLv:5, spCost:40, cooldown:8000, emoji:"🌟", desc:"HP/SP 자연회복 2배.", effect(p,s,t,slv){
     if(!p.statusEffects)p.statusEffects={};
     p.statusEffects.magnificat={turns:20+slv*5, regenMul:2};
     return {msg:`🌟 <b>[마니피캇 Lv.${slv}]</b> HP/SP 자연회복 2배 (${20+slv*5}턴)`, type:'level-up'};
   }},
-"볼링 배쉬":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>22+(l*2), cooldown:3500, req:{"양손검 수련":5,"배쉬":10,"투핸드 퀵큰":10,"오토 카운터":5,"매그넘 브레이크":3}, emoji:"🎳", desc:"연쇄 충돌 광역.", effect(p,s,t,slv){
+"볼링 배쉬":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12+l, cooldown:3500, req:{"양손검 수련":5,"배쉬":10,"투핸드 퀵큰":10,"오토 카운터":5,"매그넘 브레이크":3}, emoji:"🎳", desc:"연쇄 충돌 광역.", effect(p,s,t,slv){
     G.battles.forEach(m=>{ let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(1.5+slv*0.15),m,s,m.softDef,m.def,true)); m.currentHp-=d; });
     return {msg:`🎳 <b>[볼링 배쉬 Lv.${slv}]</b> 연쇄 충돌! 적 전체 피해!`, type:'crit'};
   }},
@@ -73350,18 +73350,18 @@ const DB_SKILLS = {
     let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*1.4,t,s,t.softDef,t.def,false));
     t.currentHp-=d; return {msg:`⚔️ <b>[오토 카운터 Lv.${slv}]</b> 크리티컬 반격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
   }},
-"소닉 블로우":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>34+(l*2), cooldown:3500, req:{"카타르 수련":4}, emoji:"🌀", desc:"8연타 베기.", effect(p,s,t,slv){
+"소닉 블로우":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>14+2*l, cooldown:3500, req:{"카타르 수련":4}, emoji:"🌀", desc:"8연타 베기.", effect(p,s,t,slv){
     let hits=8; let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(0.8+slv*0.1),t,s,t.softDef,t.def,true))*hits;
     t.currentHp-=d;
     return {msg:`🌀 <b>[소닉 블로우 Lv.${slv}]</b> ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
   }},
-"블리츠 비트":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:0, cooldown:3000, req:{"팔콘 수련":1}, emoji:"🦅", desc:"팔콘 방어무시 연타.", effect(p,s,t,slv){
+"블리츠 비트":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>7+3*l, cooldown:3000, req:{"팔콘 수련":1}, emoji:"🦅", desc:"팔콘 방어무시 연타.", effect(p,s,t,slv){
     let hits=2+slv;
     let scLv=(p.skills&&p.skills["스틸 크로우"])||0;
     let d=elemDmg(DB,"무속성",t,Math.max(1,Math.floor(s.dex*2.5*(1+scLv*0.06))))*hits;
     t.currentHp-=d; return {msg:`🦅 <b>[블리츠 비트 Lv.${slv}]</b> 팔콘 ${hits}연타! <span class="hl-dmg">${d}</span> (방어무시)!`, type:'crit'};
   }},
-"아드레날린 러쉬":{ rank:1, job:"JOB_BSM", type:"버프", buffKey:"aspdBuff", maxLv:5, spCost:(l)=>32+(l*3), cooldown:6000, req:{"해머폴":2}, emoji:"⚡", desc:"공격속도 대폭 상승.", effect(p,s,t,slv){
+"아드레날린 러쉬":{ rank:1, job:"JOB_BSM", type:"버프", buffKey:"aspdBuff", maxLv:5, spCost:(l)=>17+3*l, cooldown:6000, req:{"해머폴":2}, emoji:"⚡", desc:"공격속도 대폭 상승.", effect(p,s,t,slv){
     if(!p.statusEffects)p.statusEffects={};
     p.statusEffects.aspdBuff={turns:30+slv*10, rate:0.1+slv*0.05};
     return {msg:`⚡ <b>[아드레날린 러쉬 Lv.${slv}]</b> 공격속도 ${Math.floor((0.1+slv*0.05)*100)}% 상승!`, type:'level-up'};
@@ -73408,7 +73408,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 기사 스킬 ──
 // ══════════════════════════════════════════════
-"투핸드 퀵큰":{ rank:2, job:"JOB_KNT", type:"버프", buffKey:"thQuicken", maxLv:10, spCost:(l)=>30, cooldown:8000, req:{"양손검 수련":1}, emoji:"⚡", desc:"양손검 장착 시 공격 속도 대폭 상승.", effect(p,s,t,slv){
+"투핸드 퀵큰":{ rank:2, job:"JOB_KNT", type:"버프", buffKey:"thQuicken", maxLv:10, spCost:(l)=>10+4*l, cooldown:8000, req:{"양손검 수련":1}, emoji:"⚡", desc:"양손검 장착 시 공격 속도 대폭 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.thQuicken={turns:20+slv*10, rate:0.15+slv*0.03};
   return {msg:`⚡ <b>[투핸드 퀵큰 Lv.${slv}]</b> 공격속도 ${Math.floor((0.15+slv*0.03)*100)}% 상승!`, type:'level-up'};
@@ -73419,7 +73419,7 @@ const DB_SKILLS = {
 // ── [Rank 2] 크루세이더 스킬 ──
 // ══════════════════════════════════════════════
 "믿음":{ rank:2, job:"JOB_CRU", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"Max HP +200×Lv 증가. 성속성 피해 저항 +2%×Lv.", effect:null },
-"오토 가드":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"autoGuard", maxLv:10, spCost:(l)=>22, cooldown:6000, emoji:"🛡️", desc:"물리 공격을 확률적으로 완전 방어.", effect(p,s,t,slv){
+"오토 가드":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"autoGuard", maxLv:10, spCost:(l)=>10+2*l, cooldown:6000, emoji:"🛡️", desc:"물리 공격을 확률적으로 완전 방어.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.autoGuard={turns:20+slv*5, rate:slv*0.06};
   return {msg:`🛡️ <b>[오토 가드 Lv.${slv}]</b> 방어 확률 ${Math.floor(slv*6)}%! (${20+slv*5}턴)`, type:'level-up'};
@@ -73430,14 +73430,14 @@ const DB_SKILLS = {
   t.currentHp-=d;
   return {msg:`🛡️ <b>[쉴드 부메랑 Lv.${slv}]</b> 방패 투척! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
-"홀리 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>20, cooldown:2500, req:{"믿음":7}, emoji:"✝️", desc:"성속성 2연타. 암흑 부여 확률.", effect(p,s,t,slv){
+"홀리 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>10+l, cooldown:2500, req:{"믿음":7}, emoji:"✝️", desc:"성속성 2연타. 암흑 부여 확률.", effect(p,s,t,slv){
   let el=skillElem(DB,"성속성",t);
   let d=el>0?Math.max(1,Math.floor(physicalCardDamage(skillAttack(p,s,t,DB)*(0.9+slv*0.1),t,s,t.softDef,t.def,true)*el))*2:0;
   t.currentHp-=d;
   applyMobStatus(t,'blind',{chance:0.15+slv*0.02,srcLv:p.baseLv,log});
   return {msg:`✝️ <b>[홀리 크로스 Lv.${slv}]</b> 성십자 2연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
-"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", maxLv:10, spCost:(l)=>60+l*5, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"HP를 깎아 주변 십자 범위에 성속성 대피해.", effect(p,s,t,slv){
+"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", maxLv:10, spCost:(l)=>30+7*l, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"HP를 깎아 주변 십자 범위에 성속성 대피해.", effect(p,s,t,slv){
   let selfDmg=Math.floor(p.maxHp*0.2);
   p.hp=Math.max(1,p.hp-selfDmg);
   G.battles.forEach(m=>{
@@ -73481,7 +73481,7 @@ const DB_SKILLS = {
   p.statusEffects.autoSpell={turns:30+slv*10, rate:slv*0.06};
   return {msg:`✨ <b>[오토 스펠 Lv.${slv}]</b> 자동 마법 발동 확률 ${Math.floor(slv*6)}%! (${30+slv*10}턴)`, type:'level-up'};
 }},
-"랜드 프로텍터":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:10, spCost:(l)=>66+l*5, cooldown:15000, req:{"볼케이노":3,"델쥬르":3,"바이어런스 게일":3}, emoji:"🌐", desc:"지정 범위의 장판 마법 전부 무효화.", effect(p,s,t,slv){
+"랜드 프로텍터":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:10, spCost:(l)=>[66,62,58,54,50,50,50,50,50,50][Math.min(l,10)-1], cooldown:15000, req:{"볼케이노":3,"델쥬르":3,"바이어런스 게일":3}, emoji:"🌐", desc:"지정 범위의 장판 마법 전부 무효화.", effect(p,s,t,slv){
   if(p.statusEffects){
     ["fireWall","autoSpell"].forEach(k=>{ if(p.statusEffects[k]) delete p.statusEffects[k]; });
   }
@@ -73505,7 +73505,7 @@ const DB_SKILLS = {
   });
   return {msg:`🌧️ <b>[애로우 샤워 Lv.${slv}]</b> 화살 비! 적 전체 피해!`, type:'crit'};
 }},
-"집중력 향상":{ rank:1, job:"JOB_ARC", type:"버프", buffKey:"concentration", maxLv:10, spCost:(l)=>25, cooldown:8000, req:{"독수리의 눈":1}, emoji:"🎯", desc:"일정 시간 동안 AGI·DEX % 증가.", effect(p,s,t,slv){
+"집중력 향상":{ rank:1, job:"JOB_ARC", type:"버프", buffKey:"concentration", maxLv:10, spCost:(l)=>20+5*l, cooldown:8000, req:{"독수리의 눈":1}, emoji:"🎯", desc:"일정 시간 동안 AGI·DEX % 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.concentration={turns:20+slv*5, agi:slv, dex:slv};
   return {msg:`🎯 <b>[집중력 향상 Lv.${slv}]</b> AGI·DEX +${slv}! (${20+slv*5}턴)`, type:'level-up'};
@@ -73536,12 +73536,12 @@ const DB_SKILLS = {
 "앵콜":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:1, spCost:1, cooldown:1000, req:{"임기응변":1}, emoji:"🎵", desc:"직전 연주 스킬을 SP 절반으로 재시전.", effect(p,s,t,slv){
   return {msg:`🎵 <b>[앵콜]</b> 이전 연주를 다시 시작합니다!`, type:'system'};
 }},
-"화살 감아 던지기":{ rank:2, job:"JOB_BRD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:2000, req:{"악기 수련":3}, emoji:"🎯", desc:"악기로 화살을 강하게 튕겨 단일 극딜.", effect(p,s,t,slv){
+"화살 감아 던지기":{ rank:2, job:"JOB_BRD", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>[1,3,5,7,9,9,9,9,9,9][Math.min(l,10)-1], cooldown:2000, req:{"악기 수련":3}, emoji:"🎯", desc:"악기로 화살을 강하게 튕겨 단일 극딜.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.5+slv*0.2),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🎯 <b>[화살 감아 던지기 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
-"브라기의 시":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"bragi", maxLv:10, spCost:(l)=>40+l*3, cooldown:10000, req:{"불협화음":3}, emoji:"🎼", desc:"캐스팅 시간·스킬 딜레이 감소.", effect(p,s,t,slv){
+"브라기의 시":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"bragi", maxLv:10, spCost:(l)=>35+5*l, cooldown:10000, req:{"불협화음":3}, emoji:"🎼", desc:"캐스팅 시간·스킬 딜레이 감소.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.bragi={turns:20+slv*5, castReduce:slv*0.05, delayReduce:slv*0.05};
   return {msg:`🎼 <b>[브라기의 시 Lv.${slv}]</b> 캐스팅 ${slv*5}%·딜레이 ${slv*5}% 감소! (${20+slv*5}턴)`, type:'level-up'};
@@ -73573,11 +73573,11 @@ const DB_SKILLS = {
 // ── [Rank 2] 댄서 스킬 ──
 // ══════════════════════════════════════════════
 "채찍 수련":{ rank:2, job:"JOB_DNC", type:"패시브", maxLv:10, spCost:0, emoji:"💃", desc:"채찍 장착 시 공격력 증가.", effect:null },
-"나를 잊지 말아요":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:10, spCost:(l)=>43+l*2, cooldown:10000, req:{"막춤":3}, emoji:"💃", desc:"춤 범위 적의 이동·공격 속도 감소.", effect(p,s,t,slv){
+"나를 잊지 말아요":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:10, spCost:(l)=>25+3*l, cooldown:10000, req:{"막춤":3}, emoji:"💃", desc:"춤 범위 적의 이동·공격 속도 감소.", effect(p,s,t,slv){
   G.battles.forEach(m=>{ m.flee=Math.max(0,(m.flee||0)-slv*5); });
   return {msg:`💃 <b>[나를 잊지 말아요 Lv.${slv}]</b> 적 전체 이동·공격속도 대폭 하락!`, type:'system'};
 }},
-"자장가":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>40, cooldown:15000, req:{"흥얼거림":10}, emoji:"💤", desc:"화면 내 모든 몬스터를 수면 상태로.", effect(p,s,t,slv){
+"자장가":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:20, cooldown:15000, req:{"흥얼거림":10}, emoji:"💤", desc:"화면 내 모든 몬스터를 수면 상태로.", effect(p,s,t,slv){
   G.battles.forEach(m=>{ applyMobStatus(m,'sleep',{srcLv:p.baseLv,log}); });
   return {msg:`💤 <b>[자장가 Lv.${slv}]</b> 잔잔한 자장가가 울려 퍼집니다!`, type:'system'};
 }},
@@ -73597,20 +73597,20 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+recover);
   return {msg:`💚 <b>[힐 Lv.${slv}]</b> HP +${recover} 회복!`, type:'heal'};
 }},
-"민첩성 증가":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"agility", maxLv:10, spCost:(l)=>18+l, cooldown:6000, req:{"힐":3}, emoji:"💨", desc:"이동속도 증가·AGI 상승.", effect(p,s,t,slv){
+"민첩성 증가":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"agility", maxLv:10, spCost:(l)=>15+3*l, cooldown:6000, req:{"힐":3}, emoji:"💨", desc:"이동속도 증가·AGI 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   if((p.statusEffects.agility||{}).agi>slv) return {msg:`💨 <b>[민첩성 증가 Lv.${slv}]</b> 이미 더 강한 효과를 받고 있습니다.`, type:'system'};
   p.statusEffects.agility={turns:20+slv*10, agi:slv};
   return {msg:`💨 <b>[민첩성 증가 Lv.${slv}]</b> AGI +${slv}! (${20+slv*10}턴)`, type:'level-up'};
 }},
-"블레싱":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"blessing", maxLv:10, spCost:(l)=>64, cooldown:8000, req:{"디바인 프로텍션":3}, emoji:"🌟", desc:"STR·INT·DEX 대폭 상승. 최고의 스탯 버프.", effect(p,s,t,slv){
+"블레싱":{ rank:1, job:"JOB_ACO", type:"버프", buffKey:"blessing", maxLv:10, spCost:(l)=>24+4*l, cooldown:8000, req:{"디바인 프로텍션":3}, emoji:"🌟", desc:"STR·INT·DEX 대폭 상승. 최고의 스탯 버프.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   { let _bad=p.statusEffects.curse?'curse':p.statusEffects.stone?'stone':null;
     if(_bad){ delete p.statusEffects[_bad]; return {msg:`🌟 <b>[블레싱]</b> ${DB.statusEffects[_bad].name} 상태가 풀렸습니다!`, type:'heal'}; } } // 원작: 풀기만 하고 능력치는 오르지 않는다
   p.statusEffects.blessing={turns:30+slv*10, str:slv, int:slv, dex:slv};
   return {msg:`🌟 <b>[블레싱 Lv.${slv}]</b> STR·INT·DEX +${slv}! (${30+slv*10}턴)`, type:'level-up'};
 }},
-"텔레포트":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:2, spCost:(l)=>9, cooldown:3000, emoji:"✨", desc:"맵 내 무작위 위치로 순간이동.", effect(p,s,t,slv){
+"텔레포트":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:2, spCost:(l)=>11-l, cooldown:3000, emoji:"✨", desc:"맵 내 무작위 위치로 순간이동.", effect(p,s,t,slv){
   G.battles=[];
   if(typeof renderMonsters==='function') renderMonsters();
   return {msg:`✨ <b>[텔레포트 Lv.${slv}]</b> 순간이동! 전투 이탈.`, type:'system'};
@@ -73619,12 +73619,12 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 프리스트 스킬 ──
 // ══════════════════════════════════════════════
-"기리에 엘레이손":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"kyrie", maxLv:10, spCost:(l)=>35, cooldown:10000, req:{"안젤루스":2}, emoji:"🫧", desc:"물리 공격을 무효화하는 보호막 생성.", effect(p,s,t,slv){
+"기리에 엘레이손":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"kyrie", maxLv:10, spCost:(l)=>[20,20,20,25,25,25,30,30,30,35][Math.min(l,10)-1], cooldown:10000, req:{"안젤루스":2}, emoji:"🫧", desc:"물리 공격을 무효화하는 보호막 생성.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.kyrie={count:2+slv, absorbPerHit:Math.floor(p.maxHp*(0.05+slv*0.01))};
   return {msg:`🫧 <b>[기리에 엘레이손 Lv.${slv}]</b> 보호막 생성! ${2+slv}회 물리 공격 흡수!`, type:'level-up'};
 }},
-"마그누스 엑소르시스무스":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>50+l*5, cooldown:10000, req:{"턴 언데드":3,"렉스 에테르나":1,"세이프티 월 (프리스트)":10}, emoji:"☩", desc:"범위 내 악마·불사형에게 성속성 치명 피해.", effect(p,s,t,slv){
+"마그누스 엑소르시스무스":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>38+2*l, cooldown:10000, req:{"턴 언데드":3,"렉스 에테르나":1,"세이프티 월 (프리스트)":10}, emoji:"☩", desc:"범위 내 악마·불사형에게 성속성 치명 피해.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     if(m.element==='불사속성'||m.element==='암속성'){
       let el=skillElem(DB,"성속성",m);
@@ -73634,7 +73634,7 @@ const DB_SKILLS = {
   });
   return {msg:`☩ <b>[마그누스 엑소르시스무스 Lv.${slv}]</b> 악마·언데드 심판!`, type:'crit'};
 }},
-"리저렉션":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"resurrectBuff", maxLv:4, spCost:(l)=>60+l*10, cooldown:60000, req:{"리커버리":1,"SP 회복력 향상":4}, emoji:"💫", desc:"다음 사망 시 현재 위치에서 자동 부활. HP 회복 Lv1:10% / Lv2:30% / Lv3:50% / Lv4:80%.", effect(p,s,t,slv){
+"리저렉션":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"resurrectBuff", maxLv:4, spCost:60, cooldown:60000, req:{"리커버리":1,"SP 회복력 향상":4}, emoji:"💫", desc:"다음 사망 시 현재 위치에서 자동 부활. HP 회복 Lv1:10% / Lv2:30% / Lv3:50% / Lv4:80%.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.resurrectBuff={turns:9999, hp:[0.1,0.3,0.5,0.8][slv-1]}; // 원작 ALL_RESURRECTION
   return {msg:`💫 <b>[리저렉션 Lv.${slv}]</b> 부활 준비! 다음 사망 시 HP ${Math.round(p.statusEffects.resurrectBuff.hp*100)}%로 현재 위치 부활.`, type:'level-up'};
@@ -73657,12 +73657,12 @@ const DB_SKILLS = {
   if(p.statusEffects)p.statusEffects.spiritSphere=0;
   return {msg:`💙 <b>[흡기 Lv.${slv}]</b> 기 구체 ${orbs}개 흡수! SP +${recover}!`, type:'heal'};
 }},
-"연환전신장":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>15, cooldown:2000, req:{"육합권":5}, emoji:"👊", desc:"육합권 발동 후 사용. 4연타 추가 피해.", effect(p,s,t,slv){
+"연환전신장":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>[11,12,13,14,15,15,15,15,15,15][Math.min(l,10)-1], cooldown:2000, req:{"육합권":5}, emoji:"👊", desc:"육합권 발동 후 사용. 4연타 추가 피해.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.0+slv*0.15),t,s,t.softDef,t.def,true))*4;
   t.currentHp-=d;
   return {msg:`👊 <b>[연환전신장 Lv.${slv}]</b> 4연타! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }},
-"맹룡과강":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>15, cooldown:3000, req:{"연환전신장":5}, emoji:"🐉", desc:"연환전신장 후 사용. 기 구체 소모 강타.", effect(p,s,t,slv){
+"맹룡과강":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>[11,12,13,14,15,15,15,15,15,15][Math.min(l,10)-1], cooldown:3000, req:{"연환전신장":5}, emoji:"🐉", desc:"연환전신장 후 사용. 기 구체 소모 강타.", effect(p,s,t,slv){
   let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(2.0+slv*0.3+orbs*0.5),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
@@ -73740,7 +73740,7 @@ const DB_SKILLS = {
   if(p.statusEffects&&p.statusEffects.hiding) delete p.statusEffects.hiding;
   return {msg:`💥 <b>[기습 Lv.${slv}]</b> 은신 기습! 스턴·암흑!`, type:'crit'};
 }},
-"인티미데이트":{ rank:2, job:"JOB_ROG", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>15, cooldown:5000, req:{"백 스탭":4}, emoji:"🌀", desc:"자신과 타격 대상을 맵 무작위 위치로 강제 텔레포트.", effect(p,s,t,slv){
+"인티미데이트":{ rank:2, job:"JOB_ROG", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>10+3*l, cooldown:5000, req:{"백 스탭":4}, emoji:"🌀", desc:"자신과 타격 대상을 맵 무작위 위치로 강제 텔레포트.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.0+slv*0.1),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   G.battles=G.battles.filter(m=>m!==t);
@@ -73755,7 +73755,7 @@ const DB_SKILLS = {
 "소지량 증가":{ rank:1, job:"JOB_MER", type:"패시브", maxLv:10, spCost:0, emoji:"🎒", desc:"인벤토리 최대 무게 한도 증가.", effect:null },
 "디스카운트":{ rank:1, job:"JOB_MER", type:"패시브", maxLv:10, spCost:0, req:{"소지량 증가":3}, emoji:"🏷️", desc:"NPC 상점 구매 가격 할인.", effect:null },
 "오버챠지":{ rank:1, job:"JOB_MER", type:"패시브", maxLv:10, spCost:0, req:{"디스카운트":3}, emoji:"💸", desc:"NPC 상점에 아이템 판매 시 가격 할증.", effect:null },
-"노점 개설":{ rank:1, job:"JOB_MER", type:"액티브", maxLv:3, spCost:0, cooldown:1000, opensModal:true, req:{"푸쉬카트":3}, emoji:"🏪", desc:"마을에서 노점을 개설한다. Lv1:슬롯3 / Lv2:슬롯5 / Lv3:슬롯8", effect(p,s,t,slv){
+"노점 개설":{ rank:1, job:"JOB_MER", type:"액티브", maxLv:3, spCost:30, cooldown:1000, opensModal:true, req:{"푸쉬카트":3}, emoji:"🏪", desc:"마을에서 노점을 개설한다. Lv1:슬롯3 / Lv2:슬롯5 / Lv3:슬롯8", effect(p,s,t,slv){
   let md=getMap(G.currentMap); if(!md||md.type!=='마을') return {msg:`🏪 <b>[노점 개설]</b> 마을에서만 노점을 열 수 있습니다.`, type:'error'};
   showVendingModal(slv);
   return {msg:`🏪 <b>[노점 개설 Lv.${slv}]</b> 노점 설정 창을 열었습니다.`, type:'system'};
@@ -73774,7 +73774,7 @@ const DB_SKILLS = {
 // ── [Rank 2] 블랙스미스 스킬 ──
 // ══════════════════════════════════════════════
 "무기 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:10, spCost:0, req:{"힐트 바인딩":1}, emoji:"🔧", desc:"모든 무기 명중·데미지 상승. 무기 제작 성공률 증가.", effect:null },
-"웨폰 퍼펙션":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"weaponPerfect", maxLv:5, spCost:(l)=>32, cooldown:8000, req:{"아드레날린 러쉬":2,"무기 연구":2}, emoji:"⚔️", desc:"일정 시간 무기 크기 패널티 무시.", effect(p,s,t,slv){
+"웨폰 퍼펙션":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"weaponPerfect", maxLv:5, spCost:(l)=>20-2*l, cooldown:8000, req:{"아드레날린 러쉬":2,"무기 연구":2}, emoji:"⚔️", desc:"일정 시간 무기 크기 패널티 무시.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.weaponPerfect={turns:20+slv*10};
   return {msg:`⚔️ <b>[웨폰 퍼펙션 Lv.${slv}]</b> 크기 패널티 무시! (${20+slv*10}턴)`, type:'level-up'};
@@ -73864,23 +73864,23 @@ const DB_SKILLS = {
 // ── [Rank 2] 기사 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"창 수련":{ rank:2, job:"JOB_KNT", type:"패시브", maxLv:10, spCost:0, emoji:"🔱", desc:"창 ATK +4×Lv. 페코 탑승 시 +1×Lv 추가.", effect:null }
-,"피어스":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>9+(l), cooldown:1500, req:{"창 수련":1}, emoji:"🔱", desc:"창 전용. 크기에 따라 히트수 변동(소형1·중형2·대형3).", effect(p,s,t,slv){
+,"피어스":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:7, cooldown:1500, req:{"창 수련":1}, emoji:"🔱", desc:"창 전용. 크기에 따라 히트수 변동(소형1·중형2·대형3).", effect(p,s,t,slv){
   let sizeHits={"소형":1,"중형":2,"대형":3}[t.size||"중형"]||1;
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(0.9+slv*0.1),t,s,t.softDef,t.def,true))*sizeHits;
   t.currentHp-=d;
   return {msg:`🔱 <b>[피어스 Lv.${slv}]</b> ${sizeHits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }}
-,"스피어 스텝":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>10+(l), cooldown:2000, req:{"피어스":5}, emoji:"🔱", desc:"일직선 관통 공격, 적 6셀 넉백.", effect(p,s,t,slv){
+,"스피어 스텝":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:9, cooldown:2000, req:{"피어스":5}, emoji:"🔱", desc:"일직선 관통 공격, 적 6셀 넉백.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.0+slv*0.15),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🔱 <b>[스피어 스텝 Lv.${slv}]</b> 창 일직선 관통! <span class="hl-dmg">${d}</span> 피해! 넉백!`, type:'crit'};
 }}
-,"창 부메랑":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>9, cooldown:2500, req:{"피어스":3}, emoji:"🔱", desc:"원거리 단일 창 투척.", effect(p,s,t,slv){
+,"창 부메랑":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:5, spCost:10, cooldown:2500, req:{"피어스":3}, emoji:"🔱", desc:"원거리 단일 창 투척.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.2+slv*0.2),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🔱 <b>[창 부메랑 Lv.${slv}]</b> 창 투척! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }}
-,"브랜디쉬 스피어":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12+(l*2), cooldown:3000, req:{"스피어 스텝":3,"페코페코 기수":1}, emoji:"🔱", desc:"탑승 상태에서 창 휘두르기. 범위 공격.", effect(p,s,t,slv){
+,"브랜디쉬 스피어":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:12, cooldown:3000, req:{"스피어 스텝":3,"페코페코 기수":1}, emoji:"🔱", desc:"탑승 상태에서 창 휘두르기. 범위 공격.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(1.3+slv*0.15),m,s,m.softDef,m.def,true));
     m.currentHp-=d;
@@ -73888,7 +73888,7 @@ const DB_SKILLS = {
   return {msg:`🔱 <b>[브랜디쉬 스피어 Lv.${slv}]</b> 탑승 범위 공격! 적 전체 피해!`, type:'crit'};
 }}
 ,"기병 수련":{ rank:2, job:"JOB_KNT", type:"패시브", maxLv:5, spCost:0, req:{"페코페코 기수":1}, emoji:"🦤", desc:"탑승 ASPD 패널티 감소 (Lv5: 패널티 없음).", effect:null }
-,"차지 어택":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:1, spCost:9, cooldown:5000, emoji:"⚡", desc:"원거리 돌진. 거리에 따라 피해 변동. ATK 700%.", effect(p,s,t,slv){
+,"차지 어택":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:1, spCost:40, cooldown:5000, emoji:"⚡", desc:"원거리 돌진. 거리에 따라 피해 변동. ATK 700%.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*7,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`⚡ <b>[차지 어택]</b> 돌진 강타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
@@ -73897,24 +73897,24 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 크루세이더 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"스피어 퀴큰":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"spearQuicken", maxLv:10, spCost:(l)=>40, cooldown:8000, req:{"창 수련":3}, emoji:"🔱", desc:"창 사용 시 ASPD·CRIT·FLEE 임시 증가.", effect(p,s,t,slv){
+,"스피어 퀴큰":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"spearQuicken", maxLv:10, spCost:(l)=>20+4*l, cooldown:8000, req:{"창 수련":3}, emoji:"🔱", desc:"창 사용 시 ASPD·CRIT·FLEE 임시 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.spearQuicken={turns:20+slv*10, rate:0.1+slv*0.03};
   return {msg:`🔱 <b>[스피어 퀴큰 Lv.${slv}]</b> 창 공속 ${Math.floor((0.1+slv*0.03)*100)}% 상승! (${20+slv*10}턴)`, type:'level-up'};
 }}
 ,"리플렉트 쉴드":{ rank:2, job:"JOB_CRU", type:"패시브", maxLv:10, spCost:0, req:{"쉴드 부메랑":3}, emoji:"🔄", desc:"피격 피해 일부 반사. Lv1: 5% ~ Lv10: 30%.", effect:null }
-,"쉴드 차지":{ rank:2, job:"JOB_CRU", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>12, cooldown:2000, req:{"오토 가드":5}, emoji:"🛡️", desc:"방패로 타격, 넉백.", effect(p,s,t,slv){
+,"쉴드 차지":{ rank:2, job:"JOB_CRU", type:"액티브", damageType:"physical", maxLv:5, spCost:10, cooldown:2000, req:{"오토 가드":5}, emoji:"🛡️", desc:"방패로 타격, 넉백.", effect(p,s,t,slv){
   let shieldDef=0; if(p.equip&&p.equip["방패"]){ let __pr=parseItem(p.equip["방패"]); let __it=__pr?__pr.base:DB.items[p.equip["방패"]]; shieldDef=(__it&&__it.def)||0; }
   let d=elemDmg(DB,"무속성",t,physicalCardDamage((shieldDef*3+s.baseAtk*0.5)*slv,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🛡️ <b>[쉴드 차지 Lv.${slv}]</b> 방패 강타! <span class="hl-dmg">${d}</span> 피해! 넉백!`, type:'crit'};
 }}
-,"슈링크":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"shrink", maxLv:1, spCost:100, cooldown:10000, emoji:"💥", desc:"오토가드로 방어 시 높은 확률로 스턴. 15분 지속. SP 100 소모.", effect(p,s,t,slv){
+,"슈링크":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"shrink", maxLv:1, spCost:15, cooldown:10000, emoji:"💥", desc:"오토가드로 방어 시 높은 확률로 스턴. 15분 지속. SP 15 소모.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.shrink={turns:900};
   return {msg:`💥 <b>[슈링크]</b> 오토가드 스턴 효과 발동! (900턴)`, type:'level-up'};
 }}
-,"신의 뜻":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"godsBless", maxLv:5, spCost:(l)=>80, cooldown:12000, req:{"믿음":5,"힐":5}, emoji:"✨", desc:"자신에게 성속성 방어 강화 및 HP 회복 강화.", effect(p,s,t,slv){
+,"신의 뜻":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"godsBless", maxLv:5, spCost:30, cooldown:12000, req:{"믿음":5,"힐":5}, emoji:"✨", desc:"자신에게 성속성 방어 강화 및 HP 회복 강화.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.godsBless={turns:20+slv*10, holyRes:slv*0.05};
   let heal=Math.floor(p.maxHp*(0.05+slv*0.02));
@@ -73935,7 +73935,7 @@ const DB_SKILLS = {
 // ── [Rank 2] 세이지 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"드래고놀로지":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:5, spCost:0, req:{"어드밴스드 북":9}, emoji:"🐉", desc:"용형 몬스터에 ATK·MATK 증가. INT +1×Lv.", effect:null }
-,"디스펠":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>60+l*10, cooldown:5000, req:{"스펠 브레이커":3}, emoji:"❌", desc:"대상의 버프를 해제 (플레이어가 건 디버프는 유지).", effect(p,s,t,slv){
+,"디스펠":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:1, cooldown:5000, req:{"스펠 브레이커":3}, emoji:"❌", desc:"대상의 버프를 해제 (플레이어가 건 디버프는 유지).", effect(p,s,t,slv){
   // [FIX 2-4] 플레이어가 건 디버프(stun/sleep 등)는 보존
   if(t.statusEffects){
     const _keep=['quagmire',...Object.keys(MOB_STATUS_DEF)];
@@ -73945,42 +73945,42 @@ const DB_SKILLS = {
   }
   return {msg:`❌ <b>[디스펠 Lv.${slv}]</b> 적의 버프 해제!`, type:'system'};
 }}
-,"프레임 런쳐":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"flameLauncher", maxLv:5, spCost:(l)=>20, cooldown:6000, req:{"화이어 볼트":1,"어드밴스드 북":5}, emoji:"🔥", desc:"무기에 화속성 부여.", effect(p,s,t,slv){
+,"프레임 런쳐":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"flameLauncher", maxLv:5, spCost:40, cooldown:6000, req:{"화이어 볼트":1,"어드밴스드 북":5}, emoji:"🔥", desc:"무기에 화속성 부여.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.flameLauncher={turns:15+slv*5};
   return {msg:`🔥 <b>[프레임 런쳐 Lv.${slv}]</b> 무기에 화속성 부여! (${15+slv*5}턴)`, type:'level-up'};
 }}
-,"프로스트 웨폰":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"frostWeapon", maxLv:5, spCost:(l)=>20, cooldown:6000, req:{"콜드 볼트":1,"어드밴스드 북":5}, emoji:"❄️", desc:"무기에 수속성 부여.", effect(p,s,t,slv){
+,"프로스트 웨폰":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"frostWeapon", maxLv:5, spCost:40, cooldown:6000, req:{"콜드 볼트":1,"어드밴스드 북":5}, emoji:"❄️", desc:"무기에 수속성 부여.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.frostWeapon={turns:15+slv*5};
   return {msg:`❄️ <b>[프로스트 웨폰 Lv.${slv}]</b> 무기에 수속성 부여! (${15+slv*5}턴)`, type:'level-up'};
 }}
-,"라이트닝 로더":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"lightningLoader", maxLv:5, spCost:(l)=>20, cooldown:6000, req:{"라이트닝 볼트":1,"어드밴스드 북":5}, emoji:"⚡", desc:"무기에 풍속성 부여.", effect(p,s,t,slv){
+,"라이트닝 로더":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"lightningLoader", maxLv:5, spCost:40, cooldown:6000, req:{"라이트닝 볼트":1,"어드밴스드 북":5}, emoji:"⚡", desc:"무기에 풍속성 부여.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.lightningLoader={turns:15+slv*5};
   return {msg:`⚡ <b>[라이트닝 로더 Lv.${slv}]</b> 무기에 풍속성 부여! (${15+slv*5}턴)`, type:'level-up'};
 }}
-,"사이즈믹 웨폰":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"seismicWeapon", maxLv:5, spCost:(l)=>20, cooldown:6000, req:{"스톤 커스":1,"어드밴스드 북":5}, emoji:"🗿", desc:"무기에 지속성 부여.", effect(p,s,t,slv){
+,"사이즈믹 웨폰":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"seismicWeapon", maxLv:5, spCost:40, cooldown:6000, req:{"스톤 커스":1,"어드밴스드 북":5}, emoji:"🗿", desc:"무기에 지속성 부여.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.seismicWeapon={turns:15+slv*5};
   return {msg:`🗿 <b>[사이즈믹 웨폰 Lv.${slv}]</b> 무기에 지속성 부여! (${15+slv*5}턴)`, type:'level-up'};
 }}
-,"볼케이노":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>30+l*5, cooldown:8000, req:{"프레임 런쳐":2}, emoji:"🌋", desc:"화속성 강화 장판 생성.", effect(p,s,t,slv){
+,"볼케이노":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>50-2*l, cooldown:8000, req:{"프레임 런쳐":2}, emoji:"🌋", desc:"화속성 강화 장판 생성.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.volcano={turns:30+slv*10, bonus:slv*0.1};
   return {msg:`🌋 <b>[볼케이노 Lv.${slv}]</b> 화속성 강화 장판 생성! (${30+slv*10}턴)`, type:'system'};
 }}
-,"델쥬르":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>30+l*5, cooldown:8000, req:{"프로스트 웨폰":2}, emoji:"🌊", desc:"수속성 강화 장판 생성.", effect(p,s,t,slv){
+,"델쥬르":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>50-2*l, cooldown:8000, req:{"프로스트 웨폰":2}, emoji:"🌊", desc:"수속성 강화 장판 생성.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.deluge={turns:30+slv*10, bonus:slv*0.1};
   return {msg:`🌊 <b>[델쥬르 Lv.${slv}]</b> 수속성 강화 장판 생성! (${30+slv*10}턴)`, type:'system'};
 }}
-,"바이어런스 게일":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>30+l*5, cooldown:8000, req:{"라이트닝 로더":2}, emoji:"🌪️", desc:"풍속성 강화 장판 생성.", effect(p,s,t,slv){
+,"바이어런스 게일":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>50-2*l, cooldown:8000, req:{"라이트닝 로더":2}, emoji:"🌪️", desc:"풍속성 강화 장판 생성.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.violentGale={turns:30+slv*10, bonus:slv*0.1};
   return {msg:`🌪️ <b>[바이어런스 게일 Lv.${slv}]</b> 풍속성 강화 장판 생성! (${30+slv*10}턴)`, type:'system'};
 }}
-,"아브라카다브라":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:10, spCost:(l)=>50+(l*5), cooldown:8000, req:{"오토 스펠":5,"디스펠":1,"랜드 프로텍터":1}, emoji:"🎩", desc:"랜덤 스킬 발동. Yellow Gem 소모.", effect(p,s,t,slv){
+,"아브라카다브라":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:10, spCost:50, cooldown:8000, req:{"오토 스펠":5,"디스펠":1,"랜드 프로텍터":1}, emoji:"🎩", desc:"랜덤 스킬 발동. Yellow Gem 소모.", effect(p,s,t,slv){
   const pool=[
     ()=>{ G.battles.forEach(m=>{m.currentHp-=Math.floor(m.hp*0.5);}); return "HP 50% 감소!"; },
     ()=>{ G.battles.forEach(m=>{applyMobStatus(m,'stun',{srcLv:p.baseLv,log});}); return "스턴!"; },
@@ -74034,7 +74034,7 @@ const DB_SKILLS = {
   });
   return {msg:`✝️ <b>[시그넘 크루시스 Lv.${slv}]</b> 언데드·암속성 DEF ${slv*3} 감소!`, type:'system'};
 }}
-,"워프 포탈":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:4, spCost:(l)=>35, cooldown:10000, req:{"텔레포트":2}, emoji:"🌀", desc:"저장 지점 또는 메모 지점 포탈 개설.", effect(p,s,t,slv){
+,"워프 포탈":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:4, spCost:(l)=>38-3*l, cooldown:10000, req:{"텔레포트":2}, emoji:"🌀", desc:"저장 지점 또는 메모 지점 포탈 개설.", effect(p,s,t,slv){
   G.battles=[];
   if(typeof renderMonsters==='function')renderMonsters();
   return {msg:`🌀 <b>[워프 포탈 Lv.${slv}]</b> 포탈 개설! 귀환 포인트로 이동.`, type:'system'};
@@ -74043,12 +74043,12 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 프리스트 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"리커버리":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:1, spCost:15, cooldown:2000, emoji:"💊", desc:"독·석화·수면·침묵 등 상태이상 치료.", effect(p,s,t,slv){
+,"리커버리":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:1, spCost:5, cooldown:2000, emoji:"💊", desc:"독·석화·수면·침묵 등 상태이상 치료.", effect(p,s,t,slv){
   const curable=["poison","stone","sleep","silence","blind","chaos","curse"];
   if(p.statusEffects){curable.forEach(k=>{if(p.statusEffects[k])delete p.statusEffects[k];});}
   return {msg:`💊 <b>[리커버리]</b> 상태이상 전부 해제!`, type:'heal'};
 }}
-,"슬로우 포이즌":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"slowPoison", maxLv:4, spCost:(l)=>15, cooldown:3000, req:{"리커버리":1}, emoji:"🩺", desc:"독 상태의 HP 감소 억제.", effect(p,s,t,slv){
+,"슬로우 포이즌":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"slowPoison", maxLv:4, spCost:(l)=>4+2*l, cooldown:3000, req:{"리커버리":1}, emoji:"🩺", desc:"독 상태의 HP 감소 억제.", effect(p,s,t,slv){
   if(p.statusEffects&&p.statusEffects.poison){
     p.statusEffects.slowPoison={turns:slv*10};
     return {msg:`🩺 <b>[슬로우 포이즌 Lv.${slv}]</b> 독 진행 억제!`, type:'heal'};
@@ -74056,34 +74056,34 @@ const DB_SKILLS = {
   return {msg:`🩺 <b>[슬로우 포이즌 Lv.${slv}]</b> 독 상태가 없습니다.`, type:'miss'};
 }}
 ,"메이스 수련":{ rank:2, job:"JOB_PRI", type:"패시브", maxLv:10, spCost:0, emoji:"🔨", desc:"둔기 ATK +3×Lv, CRIT +1×Lv.", effect:null }
-,"임포시티오 마누스":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"imposMannus", maxLv:5, spCost:(l)=>25, cooldown:8000, emoji:"🙌", desc:"ATK·MATK +5~25. 120초 지속.", effect(p,s,t,slv){
+,"임포시티오 마누스":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"imposMannus", maxLv:5, spCost:(l)=>10+3*l, cooldown:8000, emoji:"🙌", desc:"ATK·MATK +5~25. 120초 지속.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.imposMannus={turns:40, atkBonus:slv*5, matkBonus:slv*5};
   return {msg:`🙌 <b>[임포시티오 마누스 Lv.${slv}]</b> ATK·MATK +${slv*5}! (40턴)`, type:'level-up'};
 }}
-,"수프라기움":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"suffragium", maxLv:3, spCost:(l)=>30, cooldown:5000, emoji:"⏩", desc:"캐스트 타임 15~45% 감소.", effect(p,s,t,slv){
+,"수프라기움":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"suffragium", maxLv:3, spCost:8, cooldown:5000, emoji:"⏩", desc:"캐스트 타임 15~45% 감소.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.suffragium={turns:15, castReduce:slv*0.15};
   return {msg:`⏩ <b>[수프라기움 Lv.${slv}]</b> 캐스트 타임 ${slv*15}% 감소! (15턴)`, type:'level-up'};
 }}
-,"아스페르시오":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"aspersio", maxLv:5, spCost:30, cooldown:8000, req:{"임포시티오 마누스":1,"아쿠아 베네딕타":1}, emoji:"💫", desc:"무기에 성속성 부여 60~180초.", effect(p,s,t,slv){
+,"아스페르시오":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"aspersio", maxLv:5, spCost:(l)=>10+4*l, cooldown:8000, req:{"임포시티오 마누스":1,"아쿠아 베네딕타":1}, emoji:"💫", desc:"무기에 성속성 부여 60~180초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.aspersio={turns:20+slv*10};
   return {msg:`💫 <b>[아스페르시오 Lv.${slv}]</b> 무기에 성속성 부여! (${20+slv*10}턴)`, type:'level-up'};
 }}
-,"생츄어리":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"sanctuary", maxLv:10, spCost:(l)=>15+l*3, cooldown:8000, req:{"힐":1}, emoji:"🏛️", desc:"5×5 치유 장판 생성. Blue Gem 소모.", effect(p,s,t,slv){
+,"생츄어리":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"sanctuary", maxLv:10, spCost:(l)=>12+3*l, cooldown:8000, req:{"힐":1}, emoji:"🏛️", desc:"5×5 치유 장판 생성. Blue Gem 소모.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.sanctuary={turns:5+slv*2, healPerTurn:Math.floor(s.matk*(0.3+slv*0.1)*healPowerMul(s,'생츄어리',true))};
   let init=Math.floor(s.matk*(0.3+slv*0.1)*healPowerMul(s,'생츄어리',true));
   p.hp=Math.min(p.maxHp,p.hp+init);
   return {msg:`🏛️ <b>[생츄어리 Lv.${slv}]</b> 치유 장판 생성! HP +${init} 즉시 회복.`, type:'heal'};
 }}
-,"글로리아":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"gloria", maxLv:5, spCost:(l)=>30, cooldown:6000, req:{"마니피캇":3}, emoji:"🌠", desc:"LUK +30. 10~30초 지속.", effect(p,s,t,slv){
+,"글로리아":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"gloria", maxLv:5, spCost:20, cooldown:6000, req:{"마니피캇":3}, emoji:"🌠", desc:"LUK +30. 10~30초 지속.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.gloria={turns:5+slv*3, luk:30};
   return {msg:`🌠 <b>[글로리아 Lv.${slv}]</b> 파티 LUK +30! (${5+slv*3}턴)`, type:'level-up'};
 }}
-,"렉스 디비나":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>20, cooldown:5000, req:{"루아흐":1}, emoji:"🤐", desc:"침묵 상태 부여 30~60초.", effect(p,s,t,slv){
+,"렉스 디비나":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>[20,20,20,20,20,18,16,14,12,10][Math.min(l,10)-1], cooldown:5000, req:{"루아흐":1}, emoji:"🤐", desc:"침묵 상태 부여 30~60초.", effect(p,s,t,slv){
   applyMobStatus(t,'silence',{secs:Math.min(60,slv<=5?25+slv*5:60),srcLv:p.baseLv,log});
   return {msg:`🤐 <b>[렉스 디비나 Lv.${slv}]</b> 적의 스킬을 봉인합니다!`, type:'system'};
 }}
@@ -74106,7 +74106,7 @@ const DB_SKILLS = {
   p.statusEffects.massGrace={turns:slv*13};
   return {msg:`🕊️ <b>[성체강복 Lv.${slv}]</b> 방어구에 성속성 부여! (${slv*13}턴)`, type:'level-up'};
 }}
-,"세이프티 월 (프리스트)":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>30+(l*2), cooldown:5000, req:{"아스페르시오":4,"생츄어리":3}, emoji:"🛡️", desc:"근접 공격 차단 마법 방어벽. Blue Gem 소모.", effect(p,s,t,slv){
+,"세이프티 월 (프리스트)":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>[30,30,30,35,35,35,40,40,40,40][Math.min(l,10)-1], cooldown:5000, req:{"아스페르시오":4,"생츄어리":3}, emoji:"🛡️", desc:"근접 공격 차단 마법 방어벽. Blue Gem 소모.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.safetyWall={count:2+slv, turns:5+slv*5};
   return {msg:`🛡️ <b>[세이프티 월 Lv.${slv}]</b> 방어벽 생성! ${2+slv}회 물리 공격 차단.`, type:'level-up'};
@@ -74120,7 +74120,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 몽크 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"폭기":{ rank:2, job:"JOB_MNK", type:"버프", buffKey:"explosion", maxLv:5, spCost:(l)=>8, cooldown:3000, req:{"흡기":1}, emoji:"🔥", desc:"정신구 소비하여 ATK·FLEE 대폭 증가.", effect(p,s,t,slv){
+,"폭기":{ rank:2, job:"JOB_MNK", type:"버프", buffKey:"explosion", maxLv:5, spCost:15, cooldown:3000, req:{"흡기":1}, emoji:"🔥", desc:"정신구 소비하여 ATK·FLEE 대폭 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
   p.statusEffects.explosion={turns:5+slv*3, atkRate:0.1+slv*0.05};
@@ -74128,13 +74128,13 @@ const DB_SKILLS = {
   return {msg:`🔥 <b>[폭기 Lv.${slv}]</b> 기 폭발! ATK ${Math.floor((0.1+slv*0.05)*100)}% 상승! (${5+slv*3}턴)`, type:'level-up'};
 }}
 ,"이화접목":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:10, spCost:0, req:{"철사장":5,"축기":5}, emoji:"🌿", desc:"정신구가 있을 때 HP 자연회복 및 SP 소모 감소.", effect:null }
-,"침투경":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>8, cooldown:1500, req:{"축기":5}, emoji:"💠", desc:"방어 무시 단타. 정신구 소모.", effect(p,s,t,slv){
+,"침투경":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>[10,14,17,19,20][Math.min(l,5)-1], cooldown:1500, req:{"축기":5}, emoji:"💠", desc:"방어 무시 단타. 정신구 소모.", effect(p,s,t,slv){
   let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
   let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.5+slv*0.2+orbs*0.1),t,s,0,0,false));
   t.currentHp-=d;
   return {msg:`💠 <b>[침투경 Lv.${slv}]</b> 방어 무시 타격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
-,"탄지신통":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>8, cooldown:2000, req:{"침투경":3}, emoji:"⚡", desc:"정신구를 탄환처럼 발사. 원거리 피해.", effect(p,s,t,slv){
+,"탄지신통":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:5, spCost:10, cooldown:2000, req:{"침투경":3}, emoji:"⚡", desc:"정신구를 탄환처럼 발사. 원거리 피해.", effect(p,s,t,slv){
   let orbs=p.statusEffects&&p.statusEffects.spiritSphere||0;
   if(orbs<=0)return {msg:`⚡ <b>[탄지신통]</b> 정신구가 없습니다!`, type:'miss'};
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(2.0+slv*0.3)*orbs,t,s,t.softDef,t.def,true));
@@ -74151,12 +74151,12 @@ const DB_SKILLS = {
   return {msg:`🌊 <b>[진검백파도 Lv.${slv}]</b> ${hits}파 광역 공격! 적 전체 피해!`, type:'crit'};
 }}
 ,"운기조식":{ rank:2, job:"JOB_MNK", type:"패시브", maxLv:5, spCost:0, req:{"진검백파도":2}, emoji:"🧘", desc:"HP·SP 자연 회복 속도 증가. MDEF 상승.", effect:null }
-,"금강불괴":{ rank:2, job:"JOB_MNK", type:"버프", buffKey:"diamondBody", maxLv:5, spCost:(l)=>30, cooldown:8000, req:{"맹룡과강":3}, emoji:"💎", desc:"물리 피해 감소 방어 버프.", effect(p,s,t,slv){
+,"금강불괴":{ rank:2, job:"JOB_MNK", type:"버프", buffKey:"diamondBody", maxLv:5, spCost:200, cooldown:8000, req:{"맹룡과강":3}, emoji:"💎", desc:"물리 피해 감소 방어 버프.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.diamondBody={turns:10+slv*5, dmgReduce:slv*0.05};
   return {msg:`💎 <b>[금강불괴 Lv.${slv}]</b> 피해 ${slv*5}% 감소! (${10+slv*5}턴)`, type:'level-up'};
 }}
-,"궁신탄영":{ rank:2, job:"JOB_MNK", type:"액티브", maxLv:1, spCost:15, cooldown:10000, req:{"아수라 패황권":3,"운기조식":2,"금강불괴":3}, emoji:"💨", desc:"순간 이동식 도주기. 전투 이탈.", effect(p,s,t,slv){
+,"궁신탄영":{ rank:2, job:"JOB_MNK", type:"액티브", maxLv:1, spCost:14, cooldown:10000, req:{"아수라 패황권":3,"운기조식":2,"금강불괴":3}, emoji:"💨", desc:"순간 이동식 도주기. 전투 이탈.", effect(p,s,t,slv){
   G.battles=[];
   if(typeof renderMonsters==='function')renderMonsters();
   return {msg:`💨 <b>[궁신탄영]</b> 순간 이탈!`, type:'system'};
@@ -74169,7 +74169,7 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+hpHeal); p.sp=Math.min(p.maxSp,p.sp+spHeal);
   return {msg:`🔵 <b>[진기주입 Lv.${slv}]</b> 정신구 ${orbs}개 소모! HP +${hpHeal}, SP +${spHeal}!`, type:'heal'};
 }}
-,"발경":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:1, spCost:10, cooldown:3000, emoji:"👊", desc:"기를 모아 적을 가격. 주변 적 넉백.", effect(p,s,t,slv){
+,"발경":{ rank:2, job:"JOB_MNK", type:"액티브", damageType:"physical", maxLv:1, spCost:20, cooldown:3000, emoji:"👊", desc:"기를 모아 적을 가격. 주변 적 넉백.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*2,m,s,m.softDef,m.def,true));
     m.currentHp-=d;
@@ -74200,24 +74200,24 @@ const DB_SKILLS = {
   let m=ankleTarget(G.battles), secs=m?applyMobStatus(m,'ankle',{secs:slv*4,srcLv:p.baseLv,quiet:true}):0;
   return {msg:`🪤 <b>[앵클 스네어 Lv.${slv}]</b> ${secs?`${m.name}의 발을 묶었습니다! (${secs}초)`:'다가오는 적이 없어 걸리지 않았습니다.'}`, type:secs?'system':'miss'};
 }}
-,"플래셔":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"실명 함정 설치.", effect(p,s,t,slv){
+,"플래셔":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:12, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"실명 함정 설치.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'blind',{srcLv:p.baseLv,log}));
   return {msg:`🪤 <b>[플래셔 Lv.${slv}]</b> 실명 함정! 섬광이 터집니다!`, type:'system'};
 }}
-,"쇼크웨이브 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:4000, req:{"앵클 스네어":1}, emoji:"🪤", desc:"SP 흡수 함정 설치.", effect(p,s,t,slv){
+,"쇼크웨이브 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:45, cooldown:4000, req:{"앵클 스네어":1}, emoji:"🪤", desc:"SP 흡수 함정 설치.", effect(p,s,t,slv){
   let steal=slv*30;
   G.battles.forEach(m=>{ m.sp=Math.max(0,(m.sp||0)-steal); });
   p.sp=Math.min(p.maxSp,p.sp+steal);
   return {msg:`🪤 <b>[쇼크웨이브 트랩 Lv.${slv}]</b> SP ${steal} 흡수!`, type:'system'};
 }}
-,"토키 박스":{ rank:2, job:"JOB_HNT", type:"hidden", maxLv:1, spCost:10, cooldown:5000, req:{"쇼크웨이브 트랩":1}, emoji:"📦", desc:"텍스트 출력 함정.", effect(p,s,t,slv){
+,"토키 박스":{ rank:2, job:"JOB_HNT", type:"hidden", maxLv:1, spCost:1, cooldown:5000, req:{"쇼크웨이브 트랩":1}, emoji:"📦", desc:"텍스트 출력 함정.", effect(p,s,t,slv){
   return {msg:`📦 <b>[토키 박스]</b> 함정 설치 완료!`, type:'system'};
 }}
 ,"팔콘 수련":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:1, spCost:0, req:{"비스트 베인":1}, emoji:"🦅", desc:"팔콘 소지 가능. 팔콘 스킬 사용 해금.", effect:null }
 ,"디텍팅":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:4, spCost:(l)=>8, cooldown:3000, req:{"팔콘 수련":1}, emoji:"🦅", desc:"팔콘으로 은신 탐지.", effect(p,s,t,slv){
   return {msg:`🦅 <b>[디텍팅 Lv.${slv}]</b> 팔콘 은신 탐지!`, type:'system'};
 }}
-,"프리징 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:4000, req:{"플래셔":1}, emoji:"🧊", desc:"수속성 + 빙결 확률 함정.", effect(p,s,t,slv){
+,"프리징 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:10, cooldown:4000, req:{"플래셔":1}, emoji:"🧊", desc:"수속성 + 빙결 확률 함정.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let el=skillElem(DB,"수속성",m);
     let d=Math.max(el>0?1:0,Math.floor(s.dex*(1.5+slv*0.3)*el));
@@ -74230,7 +74230,7 @@ const DB_SKILLS = {
   G.battles.forEach(m=>{ applyMobStatus(m,'sleep',{srcLv:p.baseLv,log}); });
   return {msg:`💤 <b>[샌드맨 Lv.${slv}]</b> 수면 함정!`, type:'system'};
 }}
-,"블래스트 마인":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:4000, req:{"프리징 트랩":1,"샌드맨":1}, emoji:"💥", desc:"3×3 풍속성 폭발 함정.", effect(p,s,t,slv){
+,"블래스트 마인":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:10, cooldown:4000, req:{"프리징 트랩":1,"샌드맨":1}, emoji:"💥", desc:"3×3 풍속성 폭발 함정.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let el=skillElem(DB,"풍속성",m);
     let d=Math.max(el>0?1:0,Math.floor(s.dex*(2+slv*0.5)*el));
@@ -74238,7 +74238,7 @@ const DB_SKILLS = {
   });
   return {msg:`💥 <b>[블래스트 마인 Lv.${slv}]</b> 풍속성 폭발! 적 전체 피해!`, type:'crit'};
 }}
-,"랜드 마인":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:4000, emoji:"💣", desc:"지속성 폭발 함정, 스턴 확률.", effect(p,s,t,slv){
+,"랜드 마인":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:10, cooldown:4000, emoji:"💣", desc:"지속성 폭발 함정, 스턴 확률.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let el=skillElem(DB,"지속성",m);
     let d=Math.max(el>0?1:0,Math.floor(s.dex*(2+slv*0.5)*el));
@@ -74254,7 +74254,7 @@ const DB_SKILLS = {
   return {msg:`🦅 <b>[스프링 트랩 Lv.${slv}]</b> 팔콘이 함정을 제거했습니다!`, type:'system'};
 }}
 ,"스틸 크로우":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:10, spCost:0, req:{"블리츠 비트":5}, emoji:"🦅", desc:"팔콘 피해 증가 (+6%×Lv).", effect:null }
-,"팬타즈믹 애로우":{ rank:2, job:"JOB_HNT", type:"액티브", bowShot:true, freeShot:true, damageType:"physical", maxLv:1, spCost:25, cooldown:4000, emoji:"✨", desc:"화살 소모 없는 마법 화살. 3셀 넉백.", effect(p,s,t,slv){
+,"팬타즈믹 애로우":{ rank:2, job:"JOB_HNT", type:"액티브", bowShot:true, freeShot:true, damageType:"physical", maxLv:1, spCost:10, cooldown:4000, emoji:"✨", desc:"화살 소모 없는 마법 화살. 3셀 넉백.", effect(p,s,t,slv){
   let d=elemDmg(DB,s.weaponElementOnly||p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB,true)*1.5,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`✨ <b>[팬타즈믹 애로우]</b> 마법 화살! <span class="hl-dmg">${d}</span> 피해! 넉백!`, type:'crit'};
@@ -74264,43 +74264,43 @@ const DB_SKILLS = {
 // ── [Rank 2] 바드 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"임기응변":{ rank:2, job:"JOB_BRD", type:"패시브", maxLv:1, spCost:0, emoji:"⏹️", desc:"연주 즉시 종료.", effect:null }
-,"불협화음":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>30, cooldown:5000, req:{"임기응변":1}, emoji:"🎵", desc:"주변 적 DEF·MDEF 감소.", effect(p,s,t,slv){
+,"불협화음":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>15+3*l, cooldown:5000, req:{"임기응변":1}, emoji:"🎵", desc:"주변 적 DEF·MDEF 감소.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     m.def=Math.max(0,m.def-slv*3);
     m.softDef=Math.max(0,m.softDef-slv*5);
   });
   return {msg:`🎵 <b>[불협화음 Lv.${slv}]</b> 불협음으로 적 DEF ${slv*3} 감소!`, type:'system'};
 }}
-,"뮤지컬 스트라이크":{ rank:2, job:"JOB_BRD", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>10, cooldown:2000, req:{"악기 수련":3}, emoji:"🎸", desc:"악기 장착 상태에서 물리 공격.", effect(p,s,t,slv){
+,"뮤지컬 스트라이크":{ rank:2, job:"JOB_BRD", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>-1+2*l, cooldown:2000, req:{"악기 수련":3}, emoji:"🎸", desc:"악기 장착 상태에서 물리 공격.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.2+slv*0.2),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🎸 <b>[뮤지컬 스트라이크 Lv.${slv}]</b> 악기 타격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
-,"썰렁한 농담":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>40, cooldown:8000, emoji:"🥶", desc:"광역 결빙 저주 효과.", effect(p,s,t,slv){
+,"썰렁한 농담":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>10+2*l, cooldown:8000, emoji:"🥶", desc:"광역 결빙 저주 효과.", effect(p,s,t,slv){
   G.battles.forEach(m=>{ applyMobStatus(m,'freeze',{srcLv:p.baseLv,srcLuk:s.luk,log}); });
   return {msg:`🥶 <b>[썰렁한 농담 Lv.${slv}]</b> 너무 썰렁하다!`, type:'system'};
 }}
-,"휘파람":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"whistle", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"불협화음":3}, emoji:"🎵", desc:"자신의 회피율·완전회피 상승.", effect(p,s,t,slv){
+,"휘파람":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"whistle", maxLv:10, spCost:(l)=>20+4*l, cooldown:10000, req:{"불협화음":3}, emoji:"🎵", desc:"자신의 회피율·완전회피 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.whistle={turns:20+slv*5, flee:slv*5};
   return {msg:`🎵 <b>[휘파람 Lv.${slv}]</b> FLEE +${slv*5}! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"석양의 어쌔신 크로스":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"sunsetCross", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"불협화음":3}, emoji:"🌅", desc:"자신의 ASPD 증가.", effect(p,s,t,slv){
+,"석양의 어쌔신 크로스":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"sunsetCross", maxLv:10, spCost:(l)=>35+3*l, cooldown:10000, req:{"불협화음":3}, emoji:"🌅", desc:"자신의 ASPD 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.sunsetCross={turns:20+slv*5, rate:slv*0.04};
   return {msg:`🌅 <b>[석양의 어쌔신 크로스 Lv.${slv}]</b> ASPD ${slv*4}% 상승! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"이둔의 사과":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"idunApple", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"불협화음":3}, emoji:"🍎", desc:"자신의 MaxHP 증가.", effect(p,s,t,slv){
+,"이둔의 사과":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"idunApple", maxLv:10, spCost:(l)=>35+5*l, cooldown:10000, req:{"불협화음":3}, emoji:"🍎", desc:"자신의 MaxHP 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.idunApple={turns:20+slv*5, hpBonus:slv*100};
   return {msg:`🍎 <b>[이둔의 사과 Lv.${slv}]</b> Max HP +${slv*100}! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"팽 보이스":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:1, spCost:25, cooldown:5000, emoji:"📢", desc:"괴성으로 혼란 및 출혈. 보스 무효.", effect(p,s,t,slv){
+,"팽 보이스":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:1, spCost:20, cooldown:5000, emoji:"📢", desc:"괴성으로 혼란 및 출혈. 보스 무효.", effect(p,s,t,slv){
   
   applyMobStatus(t,'chaos',{srcLv:p.baseLv,log}); applyMobStatus(t,'bleeding',{srcLv:p.baseLv,log});
   return {msg:`📢 <b>[팽 보이스]</b> 괴성을 지릅니다!`, type:'system'};
 }}
-,"심연속으로":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:5, spCost:(l)=>40+l*5, cooldown:20000, req:{"자장가":1}, emoji:"🌌", desc:"심연의 기운으로 적 전체를 공격. 피해량의 50%를 HP로 흡수. Lv당 위력 증가.", effect(p,s,t,slv){
+,"심연속으로":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:5, spCost:10, cooldown:20000, req:{"자장가":1}, emoji:"🌌", desc:"심연의 기운으로 적 전체를 공격. 피해량의 50%를 HP로 흡수. Lv당 위력 증가.", effect(p,s,t,slv){
   let totalDmg=0;
   G.battles.forEach(m=>{
     let d=magicDamage(s.matk*(0.8+slv*0.2),m,s,skillElem(DB,"무속성",m));
@@ -74310,30 +74310,30 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+heal);
   return {msg:`🌌 <b>[심연속으로 Lv.${slv}]</b> 심연의 물결! 적 전체 <span class="hl-dmg">${totalDmg}</span> 피해, HP +${heal} 흡수!`, type:'crit'};
 }}
-,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:50, cooldown:15000, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)범위 내 스킬 사용 불가.", effect(p,s,t,slv){
+,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:15, cooldown:15000, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)범위 내 스킬 사용 불가.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'silence',{secs:60,srcLv:p.baseLv,log}));
   return {msg:`🐺 <b>[울부짖는 로키]</b> (앙상블) 범위 내 스킬 사용 불가!`, type:'system'};
 }}
-,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:50, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)범위 내 SP 자연회복 불가, 이동속도 감소.", effect(p,s,t,slv){
+,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:30, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)범위 내 SP 자연회복 불가, 이동속도 감소.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'chaos',{secs:60,srcLv:p.baseLv,log}));
   return {msg:`🌀 <b>[영원의 혼돈]</b> (앙상블) 범위 내 혼돈!`, type:'system'};
 }}
-,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"siegfried", maxLv:5, spCost:(l)=>50, cooldown:15000, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)속성 저항 증가.", effect(p,s,t,slv){
+,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"siegfried", maxLv:5, spCost:20, cooldown:15000, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)속성 저항 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.siegfried={turns:20+slv*5, eleRes:slv*0.05};
   return {msg:`🛡️ <b>[불사신 지그프리드 Lv.${slv}]</b> (앙상블) 속성 저항 ${slv*5}% 상승!`, type:'level-up'};
 }}
-,"김서방 돈벌었네":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"richManKim", maxLv:5, spCost:(l)=>50, cooldown:15000, req:{"불사신 지그프리드":3}, emoji:"💰", desc:"드랍률 +5~25% 상승 버프. Lv당 5% 증가.", effect(p,s,t,slv){
+,"김서방 돈벌었네":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"richManKim", maxLv:5, spCost:20, cooldown:15000, req:{"불사신 지그프리드":3}, emoji:"💰", desc:"드랍률 +5~25% 상승 버프. Lv당 5% 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.richManKim={turns:20+slv*5, dropBonus:slv*0.05};
   return {msg:`💰 <b>[김서방 돈벌었네 Lv.${slv}]</b> 드랍률 +${slv*5}%! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"전장의 북소리":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"warDrum", maxLv:5, spCost:(l)=>50, cooldown:15000, req:{"이둔의 사과":10}, emoji:"🥁", desc:"(앙상블)파티 DEF·MDEF 증가.", effect(p,s,t,slv){
+,"전장의 북소리":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"warDrum", maxLv:5, spCost:(l)=>35+5*l, cooldown:15000, req:{"이둔의 사과":10}, emoji:"🥁", desc:"(앙상블)파티 DEF·MDEF 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.warDrum={turns:20+slv*5, def:slv*5};
   return {msg:`🥁 <b>[전장의 북소리 Lv.${slv}]</b> (앙상블) DEF·MDEF +${slv*5}!`, type:'level-up'};
 }}
-,"니벨룽겐의 반지":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"nibelung", maxLv:5, spCost:(l)=>50, cooldown:15000, req:{"전장의 북소리":3}, emoji:"💍", desc:"(앙상블)무기 공격 추가 피해.", effect(p,s,t,slv){
+,"니벨룽겐의 반지":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"nibelung", maxLv:5, spCost:(l)=>35+3*l, cooldown:15000, req:{"전장의 북소리":3}, emoji:"💍", desc:"(앙상블)무기 공격 추가 피해.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.nibelung={turns:20+slv*5, weaponBonus:slv*0.1};
   return {msg:`💍 <b>[니벨룽겐의 반지 Lv.${slv}]</b> (앙상블) 무기 공격 +${slv*10}%!`, type:'level-up'};
@@ -74342,28 +74342,28 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 댄서 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"막춤":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>30+l*3, cooldown:6000, req:{"임기응변":1,"춤연습":1}, emoji:"💃", desc:"범위 내 적에게 일정 시간마다 SP 기반 피해.", effect(p,s,t,slv){
+,"막춤":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>20+3*l, cooldown:6000, req:{"임기응변":1,"춤연습":1}, emoji:"💃", desc:"범위 내 적에게 일정 시간마다 SP 기반 피해.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let d=Math.max(1,Math.floor(p.sp*0.05*slv));
     m.currentHp-=d;
   });
   return {msg:`💃 <b>[막춤 Lv.${slv}]</b> SP 기반 범위 피해! <span class="hl-dmg">${Math.floor(p.sp*0.05*slv)}</span>!`, type:'crit'};
 }}
-,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:5, spCost:(l)=>25, cooldown:5000, req:{"앵콜":1}, emoji:"😱", desc:"적 전체를 30~50% 확률로 스턴.", effect(p,s,t,slv){
+,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:5, spCost:(l)=>10+2*l, cooldown:5000, req:{"앵콜":1}, emoji:"😱", desc:"적 전체를 30~50% 확률로 스턴.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'stun',{chance:0.25+slv*0.05,srcLv:p.baseLv,log}));
   return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 날카로운 비명!`, type:'system'};
 }}
-,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"humming", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"막춤":3}, emoji:"🎶", desc:"범위 내 플레이어 명중률 상승.", effect(p,s,t,slv){
+,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"humming", maxLv:10, spCost:(l)=>20+2*l, cooldown:10000, req:{"막춤":3}, emoji:"🎶", desc:"범위 내 플레이어 명중률 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.humming={turns:20+slv*5, hit:slv*5};
   return {msg:`🎶 <b>[흥얼거림 Lv.${slv}]</b> HIT +${slv*5}! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"행운의 키스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"luckyKiss", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"막춤":3}, emoji:"💋", desc:"범위 내 플레이어 크리티컬 확률 상승.", effect(p,s,t,slv){
+,"행운의 키스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"luckyKiss", maxLv:10, spCost:(l)=>40+3*l, cooldown:10000, req:{"막춤":3}, emoji:"💋", desc:"범위 내 플레이어 크리티컬 확률 상승.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.luckyKiss={turns:20+slv*5, crit:slv*3};
   return {msg:`💋 <b>[행운의 키스 Lv.${slv}]</b> CRIT +${slv*3}! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"당신을 위한 서비스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"serviceForYou", maxLv:10, spCost:(l)=>40, cooldown:10000, req:{"막춤":3}, emoji:"💝", desc:"범위 내 MaxSP 증가·스킬 SP 소모 감소.", effect(p,s,t,slv){
+,"당신을 위한 서비스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"serviceForYou", maxLv:10, spCost:(l)=>35+5*l, cooldown:10000, req:{"막춤":3}, emoji:"💝", desc:"범위 내 MaxSP 증가·스킬 SP 소모 감소.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.serviceForYou={turns:20+slv*5, spBonus:slv*50, spReduce:slv*0.04};
   return {msg:`💝 <b>[당신을 위한 서비스 Lv.${slv}]</b> MaxSP +${slv*50}, SP소모 ${slv*4}% 감소! (${20+slv*5}턴)`, type:'level-up'};
@@ -74377,24 +74377,24 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 1] 도둑 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"백 슬라이딩":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:3, cooldown:3000, emoji:"💨", desc:"5셀 뒤로 순간이동.", effect(p,s,t,slv){
+,"백 슬라이딩":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:7, cooldown:3000, emoji:"💨", desc:"5셀 뒤로 순간이동.", effect(p,s,t,slv){
   G.battles=[];
   if(typeof renderMonsters==='function')renderMonsters();
   return {msg:`💨 <b>[백 슬라이딩]</b> 뒤로 순간이동! 전투 이탈.`, type:'system'};
 }}
-,"모래 뿌리기":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:3000, emoji:"🏜️", desc:"지속성 125% 피해 + 실명 15%.", effect(p,s,t,slv){
+,"모래 뿌리기":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:1, spCost:9, cooldown:3000, emoji:"🏜️", desc:"지속성 125% 피해 + 실명 15%.", effect(p,s,t,slv){
   let el=skillElem(DB,"지속성",t);
   let d=el>0?Math.max(1,Math.floor(physicalCardDamage(skillAttack(p,s,t,DB)*1.25,t,s,t.softDef,t.def,true)*el)):0;
   t.currentHp-=d;
   applyMobStatus(t,'blind',{chance:0.15,srcLv:p.baseLv,log});
   return {msg:`🏜️ <b>[모래 뿌리기]</b> <span class="hl-dmg">${d}</span> 피해! 실명 확률!`, type:'crit'};
 }}
-,"돌 줍기":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:0, cooldown:2000, emoji:"🪨", desc:"돌 1개 획득.", effect(p,s,t,slv){
+,"돌 줍기":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:3, cooldown:2000, emoji:"🪨", desc:"돌 1개 획득.", effect(p,s,t,slv){
   if(!p.inventory)p.inventory={};
   p.inventory["돌"]=(p.inventory["돌"]||0)+1;
   return {msg:`🪨 <b>[돌 줍기]</b> 돌 1개 획득!`, type:'level-up'};
 }}
-,"돌 던지기":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:5, cooldown:2000, emoji:"🪨", desc:"50 중립 피해 (방어 무시) + 5% 스턴·실명.", effect(p,s,t,slv){
+,"돌 던지기":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:1, spCost:2, cooldown:2000, emoji:"🪨", desc:"50 중립 피해 (방어 무시) + 5% 스턴·실명.", effect(p,s,t,slv){
   if(!(p.inventory&&p.inventory["돌"]&&p.inventory["돌"]>0))return {msg:`🪨 <b>[돌 던지기]</b> 돌이 없습니다!`, type:'miss'};
   p.inventory["돌"]-=1;
   t.currentHp-=elemDmg(DB,"무속성",t,50);
@@ -74407,7 +74407,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 ,"오른손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, emoji:"🗡️", desc:"쌍검 시 오른손 피해 패널티 회복 (+90%까지).", effect:null }
 ,"왼손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, req:{"오른손 수련":2}, emoji:"🗡️", desc:"쌍검 시 왼손 피해 패널티 회복 (+80%까지).", effect:null }
-,"클로킹":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>25, cooldown:5000, req:{"하이딩":2}, emoji:"👥", desc:"이동 가능한 은신 (Lv3 이상 벽 불필요).", effect(p,s,t,slv){
+,"클로킹":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:15, cooldown:5000, req:{"하이딩":2}, emoji:"👥", desc:"이동 가능한 은신 (Lv3 이상 벽 불필요).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cloaking={turns:10+slv*5};
   p.statusEffects.hiding={turns:10+slv*5};
@@ -74415,28 +74415,28 @@ const DB_SKILLS = {
   if(typeof renderMonsters==='function')renderMonsters();
   return {msg:`👥 <b>[클로킹 Lv.${slv}]</b> 이동 은신! 전투 이탈.`, type:'system'};
 }}
-,"인챈트 포이즌":{ rank:2, job:"JOB_ASN", type:"버프", buffKey:"enchantPoison", maxLv:10, spCost:(l)=>30, cooldown:6000, req:{"인베넘":1}, emoji:"☠️", desc:"무기에 독속성 부여. 독 상태이상 확률.", effect(p,s,t,slv){
+,"인챈트 포이즌":{ rank:2, job:"JOB_ASN", type:"버프", buffKey:"enchantPoison", maxLv:10, spCost:20, cooldown:6000, req:{"인베넘":1}, emoji:"☠️", desc:"무기에 독속성 부여. 독 상태이상 확률.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.enchantPoison={turns:20+slv*10, poisonChance:0.05+slv*0.03, poisonSecs:slv*10};
   return {msg:`☠️ <b>[인챈트 포이즌 Lv.${slv}]</b> 무기에 독속성 부여! 독 확률 ${Math.floor((0.05+slv*0.03)*100)}%!`, type:'level-up'};
 }}
-,"포이즌 리액트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>40, cooldown:6000, req:{"인챈트 포이즌":3}, emoji:"☠️", desc:"독속성 공격 반격 또는 비독속성 최대 5회 반격.", effect(p,s,t,slv){
+,"포이즌 리액트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>[25,30,35,40,45,50,55,60,45,45][Math.min(l,10)-1], cooldown:6000, req:{"인챈트 포이즌":3}, emoji:"☠️", desc:"독속성 공격 반격 또는 비독속성 최대 5회 반격.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.poisonReact={count:slv, dmg:Math.floor((s.baseAtk+s.weaponAtk)*0.5)};
   return {msg:`☠️ <b>[포이즌 리액트 Lv.${slv}]</b> 독 반격 준비! ${slv}회`, type:'level-up'};
 }}
-,"베넘 더스트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>30, cooldown:5000, req:{"인챈트 포이즌":5}, emoji:"☠️", desc:"2×2 독 장판 설치. Red Gem 소모.", effect(p,s,t,slv){
+,"베넘 더스트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:20, cooldown:5000, req:{"인챈트 포이즌":5}, emoji:"☠️", desc:"2×2 독 장판 설치. Red Gem 소모.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
   return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성!`, type:'system'};
 }}
-,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>40+(l*3), cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"독 폭탄 설치 후 지연 폭발 ATK 최대 1400%.", effect(p,s,t,slv){
+,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"독 폭탄 설치 후 지연 폭발 ATK 최대 1400%.", effect(p,s,t,slv){
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(8.0+slv*0.6),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   d>0&&applyMobStatus(t,'poison',{srcLv:p.baseLv,log});
   return {msg:`💀 <b>[베넘 스플래셔 Lv.${slv}]</b> 독 폭발! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
 ,"소닉 가속":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:1, spCost:0, emoji:"⚡", desc:"소닉 블로우 명중 +90%, 피해 +90%.", effect:null }
-,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:35, cooldown:4000, emoji:"🗡️", desc:"장착한 베넘 나이프 투척. ATK 500%+ 독 부여.", effect(p,s,t,slv){
+,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:4000, emoji:"🗡️", desc:"장착한 베넘 나이프 투척. ATK 500%+ 독 부여.", effect(p,s,t,slv){
   let d=elemDmg(DB,"무속성",t,physicalCardDamage(skillAttack(p,s,t,DB)*5,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   d>0&&applyMobStatus(t,'poison',{srcLv:p.baseLv,log});
@@ -74482,7 +74482,7 @@ const DB_SKILLS = {
 // ── [Rank 1] 상인 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"푸쉬카트":{ rank:1, job:"JOB_MER", type:"패시브", maxLv:10, spCost:0, req:{"소지량 증가":5}, emoji:"🛒", desc:"수레 소지. 추가 인벤 최대 8000 중량.", effect:null }
-,"아이템 감정":{ rank:1, job:"JOB_MER", type:"액티브", maxLv:1, spCost:5, cooldown:1000, emoji:"🔍", desc:"미확인 아이템 감정.", effect(p,s,t,slv){
+,"아이템 감정":{ rank:1, job:"JOB_MER", type:"액티브", maxLv:1, spCost:10, cooldown:1000, emoji:"🔍", desc:"미확인 아이템 감정.", effect(p,s,t,slv){
   return {msg:`🔍 <b>[아이템 감정]</b> 아이템 감정 완료!`, type:'system'};
 }}
 ,"카트 레볼루션":{ rank:1, job:"JOB_MER", type:"액티브", damageType:"physical", maxLv:1, spCost:12, cooldown:3000, emoji:"💥", desc:"카트로 적을 타격. ATK 150% + 카트 중량 보정.", effect(p,s,t,slv){
@@ -74493,7 +74493,7 @@ const DB_SKILLS = {
 ,"체인지 카트":{ rank:1, job:"JOB_MER", type:"액티브", maxLv:1, spCost:40, cooldown:5000, emoji:"🔄", desc:"카트 외형 변경.", effect(p,s,t,slv){
   return {msg:`🔄 <b>[체인지 카트]</b> 카트 외형 변경!`, type:'system'};
 }}
-,"고성방가":{ rank:1, job:"JOB_MER", type:"버프", buffKey:"loudBang", maxLv:1, spCost:10, cooldown:5000, emoji:"📣", desc:"주변 플레이어 ATK 버프.", effect(p,s,t,slv){
+,"고성방가":{ rank:1, job:"JOB_MER", type:"버프", buffKey:"loudBang", maxLv:1, spCost:8, cooldown:5000, emoji:"📣", desc:"주변 플레이어 ATK 버프.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.loudBang={turns:10, atkRate:0.05};
   return {msg:`📣 <b>[고성방가]</b> ATK 5% 상승! (10턴)`, type:'level-up'};
@@ -74502,7 +74502,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 블랙스미스 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"단검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>20, cooldown:5000, emoji:"🗡️", desc:"재료로 단검 계열 무기 제작.",
+,"단검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, emoji:"🗡️", desc:"재료로 단검 계열 무기 제작.",
   mats: {1: {"철":2, "석탄":1}, 2: {"철":3, "석탄":1, "에르늄":1}, 3: {"철":4, "석탄":2, "에르늄":2}},
   successRate: {base:70, perLv:2},
   effect(p,s,t,slv){
@@ -74517,7 +74517,7 @@ const DB_SKILLS = {
     return{msg:`🗡️ <b>[단검 제작 Lv.${slv}]</b> [${items}] 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>20, cooldown:5000, req:{"단검 제작":1}, emoji:"⚔️", desc:"재료로 검 계열 무기 제작.",
+,"검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":1}, emoji:"⚔️", desc:"재료로 검 계열 무기 제작.",
   mats: {1: {"철":5, "에르늄":2}, 2: {"철":6, "에르늄":3, "오리데오콘":1}, 3: {"철":7, "에르늄":4, "오리데오콘":2}},
   successRate: {base:65, perLv:2},
   effect(p,s,t,slv){
@@ -74532,7 +74532,7 @@ const DB_SKILLS = {
     return{msg:`⚔️ <b>[검 제작 Lv.${slv}]</b> [${items}] 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"양손검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>25, cooldown:5000, req:{"검 제작":1}, emoji:"⚔️", desc:"재료로 양손검 제작.",
+,"양손검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"검 제작":1}, emoji:"⚔️", desc:"재료로 양손검 제작.",
   mats: {1: {"철":8, "에르늄":3}, 2: {"철":10, "에르늄":5, "오리데오콘":1}, 3: {"철":12, "에르늄":7, "오리데오콘":3}},
   successRate: {base:60, perLv:2},
   effect(p,s,t,slv){
@@ -74546,7 +74546,7 @@ const DB_SKILLS = {
     return{msg:`⚔️ <b>[양손검 제작 Lv.${slv}]</b> 양손검 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"도끼 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>20, cooldown:5000, req:{"검 제작":2}, emoji:"🪓", desc:"재료로 도끼 계열 무기 제작.",
+,"도끼 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"검 제작":2}, emoji:"🪓", desc:"재료로 도끼 계열 무기 제작.",
   mats: {1: {"철":4, "석탄":2}, 2: {"철":5, "석탄":3, "에르늄":1}, 3: {"철":6, "석탄":4, "에르늄":2}},
   successRate: {base:70, perLv:2},
   effect(p,s,t,slv){
@@ -74560,7 +74560,7 @@ const DB_SKILLS = {
     return{msg:`🪓 <b>[도끼 제작 Lv.${slv}]</b> 도끼 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"너클 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>20, cooldown:5000, req:{"단검 제작":1}, emoji:"👊", desc:"재료로 너클 계열 무기 제작.",
+,"너클 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":1}, emoji:"👊", desc:"재료로 너클 계열 무기 제작.",
   mats: {1: {"철":2, "에르늄":1}, 2: {"철":3, "에르늄":2, "오리데오콘":1}, 3: {"철":4, "에르늄":3, "오리데오콘":2}},
   successRate: {base:75, perLv:2},
   effect(p,s,t,slv){
@@ -74574,7 +74574,7 @@ const DB_SKILLS = {
     return{msg:`👊 <b>[너클 제작 Lv.${slv}]</b> 너클 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"메이스 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>20, cooldown:5000, req:{"너클 제작":1}, emoji:"🔨", desc:"재료로 메이스 계열 무기 제작.",
+,"메이스 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"너클 제작":1}, emoji:"🔨", desc:"재료로 메이스 계열 무기 제작.",
   mats: {1: {"철":3, "석탄":2}, 2: {"철":4, "석탄":3, "에르늄":1}, 3: {"철":5, "석탄":4, "에르늄":2}},
   successRate: {base:70, perLv:2},
   effect(p,s,t,slv){
@@ -74588,7 +74588,7 @@ const DB_SKILLS = {
     return{msg:`🔨 <b>[메이스 제작 Lv.${slv}]</b> 메이스 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"창 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:(l)=>20, cooldown:5000, req:{"단검 제작":2}, emoji:"🔱", desc:"재료로 창 계열 무기 제작.",
+,"창 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":2}, emoji:"🔱", desc:"재료로 창 계열 무기 제작.",
   mats: {1: {"철":6, "에르늄":2}, 2: {"철":8, "에르늄":3, "오리데오콘":1}, 3: {"철":10, "에르늄":4, "오리데오콘":2}},
   successRate: {base:65, perLv:2},
   effect(p,s,t,slv){
@@ -74602,7 +74602,7 @@ const DB_SKILLS = {
     return{msg:`🔱 <b>[창 제작 Lv.${slv}]</b> 창 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:3000, emoji:"⛏️", desc:"철광석→철 제련.",
+,"철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, emoji:"⛏️", desc:"철광석→철 제련.",
   successRate: {base:85, perLv:3},
   effect(p,s,t,slv){
     let needed=(1+slv);
@@ -74616,7 +74616,7 @@ const DB_SKILLS = {
     return{msg:`⛏️ <b>[철 제조 Lv.${slv}]</b> 철 ${slv}개 제련 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
   }
 }
-,"속성석 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:(l)=>15, cooldown:3000, req:{"철 제조":1}, emoji:"💎", desc:"속성석 제조.",
+,"속성석 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, req:{"철 제조":1}, emoji:"💎", desc:"속성석 제조.",
   successRate: {base:80, perLv:3},
   effect(p,s,t,slv){
     let needed=(2+slv);
@@ -74632,7 +74632,7 @@ const DB_SKILLS = {
   }
 }
 ,"오리데오콘 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:5, spCost:0, req:{"속성석 제조":1}, emoji:"🔬", desc:"오리데오콘 기반 제련 성공률 +4%×Lv.", effect:null }
-,"강철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:(l)=>20, cooldown:4000, req:{"철 제조":1}, emoji:"⚙️", desc:"철+석탄→강철 제련.",
+,"강철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:4000, req:{"철 제조":1}, emoji:"⚙️", desc:"철+석탄→강철 제련.",
   successRate: {base:75, perLv:3},
   effect(p,s,t,slv){
     let mats={"철":(1+slv), "석탄":1};
@@ -74658,12 +74658,12 @@ const DB_SKILLS = {
   });
   return {msg:`🔨 <b>[해머폴 Lv.${slv}]</b> 범위 스턴! 적 전체 피해!`, type:'crit'};
 }}
-,"오버 트러스트":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"overThrust", maxLv:5, spCost:(l)=>25, cooldown:6000, req:{"아드레날린 러쉬":3}, emoji:"💪", desc:"ATK +5~25% 증가.", effect(p,s,t,slv){
+,"오버 트러스트":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"overThrust", maxLv:5, spCost:(l)=>20-2*l, cooldown:6000, req:{"아드레날린 러쉬":3}, emoji:"💪", desc:"ATK +5~25% 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.overThrust={turns:20+slv*10, rate:slv*0.05};
   return {msg:`💪 <b>[오버 트러스트 Lv.${slv}]</b> ATK +${slv*5}%! (${20+slv*10}턴)`, type:'level-up'};
 }}
-,"맥시마이즈 파워":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"maximizePower", maxLv:5, spCost:(l)=>8, cooldown:3000, req:{"웨폰 퍼펙션":3}, emoji:"⚡", desc:"최대 ATK 고정 (SP 지속 소모).", effect(p,s,t,slv){
+,"맥시마이즈 파워":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"maximizePower", maxLv:5, spCost:10, cooldown:3000, req:{"웨폰 퍼펙션":3}, emoji:"⚡", desc:"최대 ATK 고정 (SP 지속 소모).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.maximizePower={turns:20+slv*5, spDrainPerTurn:2};
   return {msg:`⚡ <b>[맥시마이즈 파워 Lv.${slv}]</b> 최대 ATK 고정! (매 턴 SP -2)`, type:'level-up'};
@@ -74684,28 +74684,28 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+heal);
   return {msg:`🧪 <b>[포션 피쳐 Lv.${slv}]</b> ${tier.item} 투척! HP +${heal}!`, type:'heal'};
 }}
-,"케미컬 프로텍션 헬름":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpHelm", maxLv:5, spCost:(l)=>20, cooldown:5000, req:{"파머시":2}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 투구 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 헬름":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpHelm", maxLv:5, spCost:25, cooldown:5000, req:{"파머시":2}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 투구 파괴 방지.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpHelm={turns:slv*50};
   return {msg:`🛡️ <b>[케미컬 프로텍션 헬름 Lv.${slv}]</b> 투구 파괴 방지! (${slv*50}턴)`, type:'level-up'};
 }}
-,"케미컬 프로텍션 쉴드":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpShield", maxLv:5, spCost:(l)=>20, cooldown:5000, req:{"케미컬 프로텍션 헬름":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 방패 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 쉴드":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpShield", maxLv:5, spCost:25, cooldown:5000, req:{"케미컬 프로텍션 헬름":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 방패 파괴 방지.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpShield={turns:slv*50};
   return {msg:`🛡️ <b>[케미컬 프로텍션 쉴드 Lv.${slv}]</b> 방패 파괴 방지!`, type:'level-up'};
 }}
-,"케미컬 프로텍션 아머":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpArmor", maxLv:5, spCost:(l)=>20, cooldown:5000, req:{"케미컬 프로텍션 쉴드":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 갑옷 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 아머":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpArmor", maxLv:5, spCost:25, cooldown:5000, req:{"케미컬 프로텍션 쉴드":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 갑옷 파괴 방지.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpArmor={turns:slv*50};
   return {msg:`🛡️ <b>[케미컬 프로텍션 아머 Lv.${slv}]</b> 갑옷 파괴 방지!`, type:'level-up'};
 }}
-,"케미컬 프로텍션 웨폰":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpWeapon", maxLv:5, spCost:(l)=>20, cooldown:5000, req:{"케미컬 프로텍션 아머":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 무기 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 웨폰":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpWeapon", maxLv:5, spCost:30, cooldown:5000, req:{"케미컬 프로텍션 아머":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 무기 파괴 방지.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpWeapon={turns:slv*50};
   return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴 방지!`, type:'level-up'};
 }}
 ,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", deferred:"homunculus", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스 시스템 해금.", effect:null }
-,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:10, cooldown:3000, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 잠재운다. HP 80% 이상일 때 사용 가능.", effect(p,s,t,slv){
+,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:50, cooldown:3000, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 잠재운다. HP 80% 이상일 때 사용 가능.", effect(p,s,t,slv){
   return {msg:`😴 <b>[안식]</b> 호문쿨루스를 잠재웠습니다.`, type:'system'};
 }}
 ,"콜 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:10, cooldown:5000, req:{"안식":1}, emoji:"🤖", desc:"호문쿨루스를 소환 또는 창조 (Embryo 필요).", effect(p,s,t,slv){
@@ -74713,7 +74713,7 @@ const DB_SKILLS = {
   p.statusEffects.homunculus={turns:999, atk:Math.floor(s.int*0.5)};
   return {msg:`🤖 <b>[콜 호문클루스]</b> 호문쿨루스 소환!`, type:'level-up'};
 }}
-,"리저렉션 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:5, spCost:(l)=>20, cooldown:10000, req:{"콜 호문클루스":1}, emoji:"💫", desc:"전투불능 호문쿨루스 부활. HP 20~100% 회복.", effect(p,s,t,slv){
+,"리저렉션 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:5, spCost:(l)=>80-6*l, cooldown:10000, req:{"콜 호문클루스":1}, emoji:"💫", desc:"전투불능 호문쿨루스 부활. HP 20~100% 회복.", effect(p,s,t,slv){
   if(p.statusEffects&&p.statusEffects.homunculus){
     return {msg:`💫 <b>[리저렉션 호문클루스 Lv.${slv}]</b> 호문쿨루스 부활! HP ${slv*20}%!`, type:'heal'};
   }
