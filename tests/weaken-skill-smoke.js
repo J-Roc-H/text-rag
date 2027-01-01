@@ -46,5 +46,5 @@ for (const n of ['클로즈 컨파인', '민첩성 감소', '스트립 헬름'])
 { const t = mob({ element: '불사속성' }); cast('턴 언데드', t, 10, 0.36); assert.strictEqual(t.currentHp, 0); const q = mob({ element: '불사속성' }); cast('턴 언데드', q, 10, 0.38); assert(q.currentHp > 0 && q.currentHp < 1000); }
 // 7. 자동 사냥은 소용없는 약화 스킬을 고르지 않는다. 전투가 읽지 않는 옛 표시는 남지 않는다
 { const t = mob({ race: '동물', distance: 1 }); for (const n of ['앵클 스네어', '매혹의 윙크', '턴 언데드']) assert(F.debuffIsIdle(n, t, [t]), n); for (const n of ['민첩성 감소', '스트립 헬름', '클로즈 컨파인', '배쉬']) assert(!F.debuffIsIdle(n, t, [t]), n); }
-assert.strictEqual(html.split('debuffIsIdle(sn,t,G.battles)').length - 1, 1); assert(!/rooted|slowAgi/.test(html + src));
+assert.strictEqual(html.split('debuffIsIdle(sn,t,G.battles)').length - 1, 2, '공격과 강화 스킬을 고르는 두 곳'); assert(!/rooted|slowAgi/.test(html + src));
 console.log('OK - 약화 스킬 5종과 턴 언데드 확률');

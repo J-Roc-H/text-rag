@@ -961,6 +961,8 @@ MOB_STATUS_DEF.confine = { name: '구속', emoji: '⛓️', secs: 10 };
 MOB_STATUS_DEF.charm = { name: '매혹', emoji: '😉', secs: 10, boss: true, wake: true };
 MOB_STATUS_DEF.decAgi = { name: '민첩성 감소', emoji: '🐢', secs: 40 };
 MOB_STATUS_DEF.stripHelm = { name: '투구 해제', emoji: '👑', secs: 90 };
+// 영원의 혼돈(pre-re): VIT 방어만 0이 되고 장비 방어(DEF)는 그대로다. 보스형에게도 걸린다
+MOB_STATUS_DEF.eternalChaos = { name: '영원의 혼돈', emoji: '🎶', secs: 60, boss: true };
 var CHARM_RACES = ['악마', '인간형', '천사'];
 function mobAgi(m) { return Math.max(0, (m.agi || 0) - (_mobHas(m, 'decAgi') ? m._decAgi || 0 : 0)); }
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
@@ -996,6 +998,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
   if (name === '해머폴') return _mobHas(m, 'stun') || isBossType(m);
   if (name === '턴 언데드') return mobElem(m) !== '불사속성';
+  if (name === '영원의 혼돈') return mobs.every(function (x) { return !(x.softDef > 0) || _mobHas(x, 'eternalChaos'); });
   return false;
 }
 MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
@@ -1068,7 +1071,7 @@ function applyMobStatus(m, key, opt) {
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
   else if (key === 'sleep') scDef = int * 100;
   else if (key === 'jointBeat') { scDef = scDef2 = tickDef = 0; tickDef2 = 1000 * Math.floor((Math.floor(luk / 2) + Math.floor(mobAgi(m) / 5)) / 2); }
-  else if (key === 'fullStrip' || key === 'stripHelm' || key === 'confine' || key === 'charm') scDef = scDef2 = tickDef = tickDef2 = 0;
+  else if (key === 'fullStrip' || key === 'stripHelm' || key === 'confine' || key === 'charm' || key === 'eternalChaos') scDef = scDef2 = tickDef = tickDef2 = 0;
   else if (key === 'decAgi') { scDef = (m.mdef || 0) * 100; scDef2 = tickDef = tickDef2 = 0; }
   else if (key === 'ankle') {                                 // 보스형은 1/5, AGI 1당 0.5% 짧다. 아무리 짧아도 30ms×(시전자 레벨+100)
     scDef = scDef2 = tickDef = tickDef2 = 0;
@@ -1304,6 +1307,7 @@ function mobCanApproach(m) {
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
 // VIT 방어: 관절 부상 어깨 -50%·허리 -25%, 풀 스트립 -40%
 function mobSoftDef(m, v) {
+  if (_mobHas(m, 'eternalChaos')) return 0;
   var j = mobJoint(m), n = v > 0 ? v : 0;
   if (_mobHas(m, 'fullStrip')) v -= Math.ceil(n * 0.4);
   if (n && j & (JOINT.shoulder | JOINT.waist)) v -= Math.floor(v * ((j & JOINT.shoulder ? 50 : 0) + (j & JOINT.waist ? 25 : 0)) / 100);
@@ -1443,6 +1447,22 @@ function physicalHitRate(hit,flee,...pct) {
 // 세 번째 적부터 기본·장비 회피만 10%씩 감소. 직접 더하는 스킬은 보호한다.
 function monsterInRange(m){
   return (m.distance||1)<=Math.max(1,m.range||1);
+}
+// 밀쳐낸 칸 수(0 = 밀리지 않음). 보스형과 움직이지 못하는 적은 밀리지 않는다
+function knockBack(m,cells){
+  if(!(m.currentHp>0)||isBossType(m)||!mobCanApproach(m)||!evaluateMonsterAi(m).canMove) return 0;
+  m.distance=(m.distance||1)+cells;
+  m.walkElapsed=0;
+  return cells;
+}
+// 오토 가드로 막았는가. 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다
+function autoGuardBlocks(p,m,log){
+  const guard=p.statusEffects?.autoGuard;
+  if(!guard||!p.equip?.['방패']||Math.random()>=(guard.rate||0)) return false;
+  const lv=guard.lv||Math.round((guard.rate||0)/0.06); // 예전 저장과 에디터 값에는 레벨이 없다
+  const push=p.statusEffects.shrink&&Math.random()*100<5*lv?knockBack(m,2):0;
+  log('🛡️ <b>[오토 가드]</b> 공격 차단!'+(push?' <b>[슈링크]</b> '+m.name+' '+push+'칸 밀어냄':''),'system');
+  return true;
 }
 function monsterAlert(m,ai){
   return !ai.passive || m.provoked || m.isSlave || isBossType(m) || m.currentHp<(m.maxHp||m.hp||0);

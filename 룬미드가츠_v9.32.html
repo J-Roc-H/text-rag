@@ -73481,12 +73481,7 @@ const DB_SKILLS = {
     const hits=2+slv;
     const damage=magicDamage(s.matk,t,s,skillElem(DB,"풍속성",t))*hits;
     t.currentHp-=damage;
-    let push=0;
-    if(damage>0&&t.currentHp>0&&!isBossType(t)&&mobCanApproach(t)&&evaluateMonsterAi(t).canMove){
-      push=2+Math.floor(slv/2);
-      t.distance=(t.distance||1)+push;
-      t.walkElapsed=0;
-    }
+    const push=damage>0?knockBack(t,2+Math.floor(slv/2)):0;
     return {msg:'🌩️ <b>[유피텔 썬더 Lv.'+slv+']</b> '+hits+'연타 · '+damage+' 피해'+(push?' · '+push+'칸 밀어냄':''),type:'crit'};
   }},
   "메테오 스톰":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>[20,24,30,34,40,44,50,54,60,64][Math.min(l,10)-1], cooldown:12000, req:{"사이트래셔":2, "썬더 스톰":1}, emoji:"☄️", desc:"운석 투하. 3~30% 확률로 스턴.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(2.0+slv*0.5),m,s,el); m.currentHp-=d; applyMobStatus(m,'stun',{chance:slv*0.03,srcLv:p.baseLv,log}); }); return {msg:`☄️ <b>[메테오 스톰 Lv.${slv}]</b> 하늘에서 운석이 쏟아집니다!`, type:'crit'}; }},
@@ -73612,7 +73607,7 @@ const DB_SKILLS = {
 "믿음":{ rank:2, job:"JOB_CRU", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"Max HP +200×Lv 증가. 성속성 피해 저항 +2%×Lv.", effect:null },
 "오토 가드":{ rank:2, job:"JOB_CRU", type:"버프", shieldOnly:true, buffKey:"autoGuard", maxLv:10, spCost:(l)=>10+2*l, cooldown:6000, emoji:"🛡️", desc:"물리 공격을 확률적으로 완전 방어.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.autoGuard={turns:20+slv*5, rate:slv*0.06};
+  p.statusEffects.autoGuard={turns:20+slv*5, rate:slv*0.06, lv:slv};
   return {msg:`🛡️ <b>[오토 가드 Lv.${slv}]</b> 방어 확률 ${Math.floor(slv*6)}%! (${20+slv*5}턴)`, type:'level-up'};
 }},
 "쉴드 부메랑":{ rank:2, job:"JOB_CRU", type:"액티브", shieldOnly:true, needsTarget:true, damageType:"physical", maxLv:5, spCost:(l)=>12, cooldown:700, req:{"쉴드 차지":3}, emoji:"🛡️", desc:"방패 전용. 무게와 제련치에 따라 무속성 원거리 피해 130~250%.", effect(p,s,t,slv){
@@ -73908,12 +73903,17 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 "카타르 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"카타르 장착 시 데미지 증가.", effect:null },
 "양손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, emoji:"🗡️", desc:"쌍수 장착 시 양손 데미지 페널티 복구.", effect:null },
-"그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, cooldown:"ASPD", req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적을 공격. ATK 120~200%.", effect(p,s,t,slv){
+"그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, cooldown:"ASPD", req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적과 그 주변 1칸을 공격. ATK 120~200%.", effect(p,s,t,slv){
   if(p.statusEffects?.hiding) p.statusEffects.hiding.raidTick=G.combatTick; // 숨은 채로 공격한다
-  if(!skillHits('그림투스',s,t,slv)) return missed('그림투스');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+slv*20)/100,t,s,t.softDef,t.def,true));
-  t.currentHp-=d;
-  return {msg:`🌑 <b>[그림투스 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
+  const hit=landed('그림투스',s,itemTargets(t,1,t),slv);
+  if(!hit.length) return missed('그림투스');
+  let sum=0;
+  for(const m of hit){
+    const d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*20)/100,m,s,m.softDef,m.def,true));
+    m.currentHp-=d;
+    sum+=d;
+  }
+  return {msg:`🌑 <b>[그림투스 Lv.${slv}]</b> ${hit.length>1?`적 ${hit.length}마리에게 총 `:''}<span class="hl-dmg">${sum}</span> 피해!${missTail(hit)}`, type:'crit'};
 }},
 
 // ══════════════════════════════════════════════
@@ -74184,21 +74184,14 @@ const DB_SKILLS = {
   if(!skillHits('쉴드 차지',s,t,slv)) return missed('쉴드 차지');
   const d=elemDmg(DB,'무속성',t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+20*slv)/100,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
-  let push=0;
-  if(d>0&&t.currentHp>0&&!isBossType(t)){
-    if(mobCanApproach(t)&&evaluateMonsterAi(t).canMove){
-      push=4+slv;
-      t.distance=(t.distance||1)+push;
-      t.walkElapsed=0;
-    }
-    applyMobStatus(t,'stun',{chance:(15+5*slv)/100,srcLv:p.baseLv,log});
-  }
+  const push=d>0?knockBack(t,4+slv):0;
+  if(d>0&&t.currentHp>0&&!isBossType(t)) applyMobStatus(t,'stun',{chance:(15+5*slv)/100,srcLv:p.baseLv,log});
   return {msg:'🛡️ <b>[쉴드 차지]</b> '+d+' 피해'+(push?' · '+push+'칸 밀어냄':''),type:'crit'};
 }}
-,"슈링크":{ rank:2, job:"JOB_CRU", type:"버프", shieldOnly:true, buffKey:"shrink", maxLv:1, spCost:15, cooldown:10000, emoji:"💥", desc:"오토가드로 방어 시 높은 확률로 스턴. 15분 지속. SP 100 소모.", effect(p,s,t,slv){
+,"슈링크":{ rank:2, job:"JOB_CRU", type:"버프", shieldOnly:true, buffKey:"shrink", maxLv:1, spCost:15, cooldown:10000, emoji:"💥", desc:"방패 전용. 5분 동안 오토 가드로 막을 때마다 오토 가드 레벨당 5% 확률로 적을 2칸 밀어냄. 보스형 제외.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.shrink={turns:900};
-  return {msg:`💥 <b>[슈링크]</b> 오토가드 스턴 효과 발동! (900턴)`, type:'level-up'};
+  p.statusEffects.shrink={turns:300};
+  return {msg:`💥 <b>[슈링크]</b> 오토 가드로 막을 때 적을 밀어냅니다! (300초)`, type:'level-up'};
 }}
 ,"신의 뜻":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"godsBless", maxLv:5, spCost:30, cooldown:12000, req:{"믿음":5,"힐":5}, emoji:"✨", desc:"자신에게 성속성 방어 강화 및 HP 회복 강화.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -74595,9 +74588,9 @@ const DB_SKILLS = {
   G.battles.forEach(m=>applyMobStatus(m,'silence',{secs:60,srcLv:p.baseLv,log}));
   return {msg:`🐺 <b>[울부짖는 로키]</b> (앙상블) 범위 내 스킬 사용 불가!`, type:'system'};
 }}
-,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:30, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)범위 내 SP 자연회복 불가, 이동속도 감소.", effect(p,s,t,slv){
-  G.battles.forEach(m=>applyMobStatus(m,'chaos',{secs:60,srcLv:p.baseLv,log}));
-  return {msg:`🌀 <b>[영원의 혼돈]</b> (앙상블) 범위 내 혼돈!`, type:'system'};
+,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:30, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)60초 동안 적 전체의 VIT 방어를 0으로 만듦. 장비 방어(DEF)는 그대로. 보스형에게도 통함.", effect(p,s,t,slv){
+  G.battles.forEach(m=>applyMobStatus(m,'eternalChaos',{srcLv:p.baseLv,log}));
+  return {msg:`🎶 <b>[영원의 혼돈]</b> (앙상블) 적 전체의 VIT 방어가 사라집니다!`, type:'system'};
 }}
 ,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"siegfried", maxLv:5, spCost:20, cooldown:15000, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)속성 저항 증가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -74710,11 +74703,16 @@ const DB_SKILLS = {
   G.battles.forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
   return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성!`, type:'system'};
 }}
-,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄 설치 후 폭발. 보스형 제외. ATK 550~1000% + 포이즌 리액트 레벨당 20%p.", effect(p,s,t,slv){
-  let d=elemDmg(DB,p.weaponElement,t,plainPhysicalDamage(skillAttack(p,s,t,DB)*(500+slv*50+20*((p.skills&&p.skills["포이즌 리액트"])||0))/100,t,s,t.softDef,t.def,true));
-  t.currentHp-=d;
-  d>0&&applyMobStatus(t,'poison',{srcLv:p.baseLv,log});
-  return {msg:`💀 <b>[베넘 스플래셔 Lv.${slv}]</b> 독 폭발! <span class="hl-dmg">${d}</span>!`, type:'crit'};
+,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄 설치 후 폭발. 주변 2칸의 적도 같은 피해와 독을 받음. 보스형에게는 설치 불가. ATK 550~1000% + 포이즌 리액트 레벨당 20%p.", effect(p,s,t,slv){
+  const hit=itemTargets(t,2,t), ratio=(500+slv*50+20*((p.skills&&p.skills["포이즌 리액트"])||0))/100;
+  let sum=0;
+  for(const m of hit){
+    const d=elemDmg(DB,p.weaponElement,m,plainPhysicalDamage(skillAttack(p,s,m,DB)*ratio,m,s,m.softDef,m.def,true));
+    m.currentHp-=d;
+    sum+=d;
+    if(d>0) applyMobStatus(m,'poison',{srcLv:p.baseLv,log,quiet:m!==t});
+  }
+  return {msg:`💀 <b>[베넘 스플래셔 Lv.${slv}]</b> 독 폭발! ${hit.length>1?`적 ${hit.length}마리에게 총 `:''}<span class="hl-dmg">${sum}</span>!`, type:'crit'};
 }}
 ,"소닉 가속":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:1, spCost:0, emoji:"⚡", desc:"소닉 블로우의 명중률을 1.5배, 피해를 1.1배로 높입니다.", effect:null }
 ,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:4000, emoji:"🗡️", desc:"장착한 베넘 나이프 투척. ATK 100% + 독 부여.", effect(p,s,t,slv){
@@ -79775,7 +79773,7 @@ const BUFF_DEFS = {
   siegfried:     { emoji:'🗡️', name:'지크프리트',      cat:'positive', desc:'속성 마법 피해 감소' },
   godsBless:     { emoji:'☀️', name:'신의 은총',        cat:'positive', desc:'성속성 피해 감소' },
   energyCoat:    { emoji:'💠', name:'에너지 코트',      cat:'positive', desc:'마법 피해 감소' },
-  shrink:        { emoji:'🔰', name:'슈링크',           cat:'positive', desc:'피격 시 적 스턴 확률' },
+  shrink:        { emoji:'🔰', name:'슈링크',           cat:'positive', desc:'오토 가드로 막을 때 적을 2칸 밀어냄' },
   poisonReact:   { emoji:'💚', name:'포이즌 리액트',    cat:'positive', desc:'피격 시 독 역공격' },
   slowPoison:    { emoji:'🟢', name:'슬로우 포이즌',    cat:'positive', desc:'독 피해 억제' },
   food_str:      { emoji:'🍖', name:'STR 요리',         cat:'positive', desc:'STR 증가' },
@@ -80417,6 +80415,8 @@ function processTurn(){
             if(sn==='더블 캐스팅'&&!canFollow(after(sn),true)&&
                !(se.autoSpell&&canTrigger(se.autoSpell.lv||effSkills['오토 스펠'],after(sn),true))) continue;
             if(sn==='슬로우 포이즌'&&!se.poison) continue;
+            if(sn==='슈링크'&&!se.autoGuard) continue; // 오토 가드로 막을 때만 뜻이 있다
+            if(debuffIsIdle(sn,t,G.battles)) continue;
             if(sn==='시그넘 크루시스'&&!G.battles.some(m=>['암속성','불사속성'].includes(m.element))) continue;
             if(!affordable(sn)) continue;
             buffPick=sn; break;
@@ -80765,10 +80765,8 @@ function processTurn(){
         }
         // 일반 공격 처리 (몬스터 공격: softDef로 감소)
         if(!skillUsed){
-          // 오토 가드: 방패 장착 시 확률로 공격 차단
-          if(p.statusEffects&&p.statusEffects.autoGuard&&p.equip&&p.equip["방패"]){
-            if(Math.random()<(p.statusEffects.autoGuard.rate||0)){log(`🛡️ <b>[오토 가드]</b> 공격 차단!`,'system');continue;}
-          }
+          // 오토 가드: 방패 장착 시 확률로 공격 차단. 슈링크로 사거리 밖까지 밀리면 남은 타격도 끊긴다
+          if(autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
           const mraw=Math.floor(mobAtk(m)*(0.9+Math.random()*0.2));
           let mdg=monsterBasicDamage(p,s,m,mraw);
           // 방어 SE: safetyWall / kyrie / defender
@@ -80787,10 +80785,6 @@ function processTurn(){
               m.currentHp-=rfl;
               log(`🔄 <b>[리플렉트 쉴드]</b> ${rfl} 반사!`,'dmg-dealt');
             }
-          }
-          // 슈링크: 피격 시 공격자에게 스턴 확률 (방패 장착 필요)
-          if(p.statusEffects&&p.statusEffects.shrink&&p.equip&&p.equip["방패"]){
-            applyMobStatus(m,'stun',{chance:0.15,srcLv:p.baseLv,log});
           }
           // 포이즌 리액트: 독 상태에서 피격 시 반격
           if(p.statusEffects&&p.statusEffects.poisonReact&&p.statusEffects.poison){
@@ -92361,6 +92355,8 @@ MOB_STATUS_DEF.confine = { name: '구속', emoji: '⛓️', secs: 10 };
 MOB_STATUS_DEF.charm = { name: '매혹', emoji: '😉', secs: 10, boss: true, wake: true };
 MOB_STATUS_DEF.decAgi = { name: '민첩성 감소', emoji: '🐢', secs: 40 };
 MOB_STATUS_DEF.stripHelm = { name: '투구 해제', emoji: '👑', secs: 90 };
+// 영원의 혼돈(pre-re): VIT 방어만 0이 되고 장비 방어(DEF)는 그대로다. 보스형에게도 걸린다
+MOB_STATUS_DEF.eternalChaos = { name: '영원의 혼돈', emoji: '🎶', secs: 60, boss: true };
 var CHARM_RACES = ['악마', '인간형', '천사'];
 function mobAgi(m) { return Math.max(0, (m.agi || 0) - (_mobHas(m, 'decAgi') ? m._decAgi || 0 : 0)); }
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
@@ -92396,6 +92392,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
   if (name === '해머폴') return _mobHas(m, 'stun') || isBossType(m);
   if (name === '턴 언데드') return mobElem(m) !== '불사속성';
+  if (name === '영원의 혼돈') return mobs.every(function (x) { return !(x.softDef > 0) || _mobHas(x, 'eternalChaos'); });
   return false;
 }
 MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
@@ -92468,7 +92465,7 @@ function applyMobStatus(m, key, opt) {
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
   else if (key === 'sleep') scDef = int * 100;
   else if (key === 'jointBeat') { scDef = scDef2 = tickDef = 0; tickDef2 = 1000 * Math.floor((Math.floor(luk / 2) + Math.floor(mobAgi(m) / 5)) / 2); }
-  else if (key === 'fullStrip' || key === 'stripHelm' || key === 'confine' || key === 'charm') scDef = scDef2 = tickDef = tickDef2 = 0;
+  else if (key === 'fullStrip' || key === 'stripHelm' || key === 'confine' || key === 'charm' || key === 'eternalChaos') scDef = scDef2 = tickDef = tickDef2 = 0;
   else if (key === 'decAgi') { scDef = (m.mdef || 0) * 100; scDef2 = tickDef = tickDef2 = 0; }
   else if (key === 'ankle') {                                 // 보스형은 1/5, AGI 1당 0.5% 짧다. 아무리 짧아도 30ms×(시전자 레벨+100)
     scDef = scDef2 = tickDef = tickDef2 = 0;
@@ -92704,6 +92701,7 @@ function mobCanApproach(m) {
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
 // VIT 방어: 관절 부상 어깨 -50%·허리 -25%, 풀 스트립 -40%
 function mobSoftDef(m, v) {
+  if (_mobHas(m, 'eternalChaos')) return 0;
   var j = mobJoint(m), n = v > 0 ? v : 0;
   if (_mobHas(m, 'fullStrip')) v -= Math.ceil(n * 0.4);
   if (n && j & (JOINT.shoulder | JOINT.waist)) v -= Math.floor(v * ((j & JOINT.shoulder ? 50 : 0) + (j & JOINT.waist ? 25 : 0)) / 100);
@@ -92843,6 +92841,22 @@ function physicalHitRate(hit,flee,...pct) {
 // 세 번째 적부터 기본·장비 회피만 10%씩 감소. 직접 더하는 스킬은 보호한다.
 function monsterInRange(m){
   return (m.distance||1)<=Math.max(1,m.range||1);
+}
+// 밀쳐낸 칸 수(0 = 밀리지 않음). 보스형과 움직이지 못하는 적은 밀리지 않는다
+function knockBack(m,cells){
+  if(!(m.currentHp>0)||isBossType(m)||!mobCanApproach(m)||!evaluateMonsterAi(m).canMove) return 0;
+  m.distance=(m.distance||1)+cells;
+  m.walkElapsed=0;
+  return cells;
+}
+// 오토 가드로 막았는가. 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다
+function autoGuardBlocks(p,m,log){
+  const guard=p.statusEffects?.autoGuard;
+  if(!guard||!p.equip?.['방패']||Math.random()>=(guard.rate||0)) return false;
+  const lv=guard.lv||Math.round((guard.rate||0)/0.06); // 예전 저장과 에디터 값에는 레벨이 없다
+  const push=p.statusEffects.shrink&&Math.random()*100<5*lv?knockBack(m,2):0;
+  log('🛡️ <b>[오토 가드]</b> 공격 차단!'+(push?' <b>[슈링크]</b> '+m.name+' '+push+'칸 밀어냄':''),'system');
+  return true;
 }
 function monsterAlert(m,ai){
   return !ai.passive || m.provoked || m.isSlave || isBossType(m) || m.currentHp<(m.maxHp||m.hp||0);
