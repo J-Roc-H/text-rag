@@ -15,16 +15,18 @@ for (const [k, v] of Object.entries(craft)) assert(items[k] && Object.keys(v).ev
 assert.deepStrictEqual([craft['젤로피'], craft['프레임 하트'], craft['오크의 송곳니']], [{ 화살: 4 }, { 불화살: 1800, '사일런스 애로우': 5 }, { '철 화살': 30, '강철의 화살': 5, '암석 화살': 10 }]);
 
 // 2. 만들기: 재료 1개와 SP 10, 실패 없음, SP가 모자라면 그만큼만
-const svc = fs.readFileSync('source/services.js', 'utf8'), a = svc.indexOf('// ── 화살 제조 — 원작'), b = svc.indexOf('function svcShowCraftHub(', a);
-const ctx = { window: {}, DB: { items, arrowCraft: craft, skills: { '화살 제조': { spCost: 10 } } }, G: {}, log() {}, svcSave() {}, updateUI() {}, svcShowCraftHub() {}, svcHtml: String, Object, Math, Number };
+const svc = fs.readFileSync('source/services.js', 'utf8'), a = svc.indexOf('const SVC_HAMMERS='), b = svc.indexOf('// 기존 useSkill은', a); assert(a > 0 && b > a);
+const ctx = { window: {}, DB: { items, arrowCraft: craft, skills: { '화살 제조': { spCost: 10 } } }, G: {}, TUTORIAL_QUESTS: {}, FORGE_ELEMENTS: {}, SVC_CRAFT_SKILLS: new Set(['화살 제조']), calcStats: () => ({ dex: 1, luk: 1, int: 1 }), skillWait: () => 0, startSkillWait() {}, log() {}, svcSave() {}, updateUI() {}, openModal: (t, h) => { ctx.body = h; }, josa: () => '을', document: { getElementById: () => null }, svcHtml: String };
 vm.createContext(ctx); vm.runInContext(svc.slice(a, b), ctx);
 const P = ctx.G.player = { sp: 35, skills: { '화살 제조': 1 }, inventory: { 젤로피: 9, 포도: 1, '오크의 송곳니': 1 } };
-const rows = ctx.svcArrowRows(); assert(rows.includes('젤로피') && rows.includes('최대 3') && !rows.includes('포도'));
-ctx.window.serviceArrowCraft(ctx.window.__svcArrowSources.indexOf('젤로피'), 'max'); assert.deepStrictEqual([P.sp, P.inventory['젤로피'], P.inventory['화살']], [5, 6, 12]);
-ctx.window.serviceArrowCraft(0, 1); assert.deepStrictEqual([P.sp, P.inventory['젤로피']], [5, 6]);
-P.sp = 10; ctx.svcArrowRows(); ctx.window.serviceArrowCraft(ctx.window.__svcArrowSources.indexOf('오크의 송곳니'), 1);
+const make = (id, n) => { ctx.window.svcCraftOpen(id, '화살 제조'); ctx.window.serviceCraft(n); };
+ctx.svcShowCraftHub('화살 제조'); assert(ctx.body.includes('젤로피') && ctx.body.includes('화살 4개') && !ctx.body.includes('포도'));
+ctx.window.svcCraftOpen('젤로피', '화살 제조'); assert(ctx.body.includes('최대 3회'));
+make('젤로피', 'max'); assert.deepStrictEqual([P.sp, P.inventory['젤로피'], P.inventory['화살']], [5, 6, 12]);
+make('젤로피', '1'); assert.deepStrictEqual([P.sp, P.inventory['젤로피']], [5, 6]);
+P.sp = 10; make('오크의 송곳니', '1');
 assert.deepStrictEqual([P.inventory['오크의 송곳니'], P.inventory['철 화살'], P.inventory['강철의 화살'], P.inventory['암석 화살']], [undefined, 30, 5, 10]);
-P.skills = {}; P.sp = 99; ctx.window.serviceArrowCraft(0, 1); assert.strictEqual(P.inventory['젤로피'], 6, '배우지 않으면 못 만든다');
+P.skills = {}; P.sp = 99; make('젤로피', '1'); assert.strictEqual(P.inventory['젤로피'], 6, '배우지 않으면 못 만든다');
 
 // 3. 장전한 화살을 쏜다. 고르지 않으면 예전처럼 첫 화살, 떨어지면 다음 화살
 const DB = H.makeDB(items), st = (arrow, inv) => { const p = H.makePlayer('보우'); p.inventory = inv; p.arrow = arrow; const s = H.runCalcStats(DB, { player: p }); return { p, s }; };

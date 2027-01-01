@@ -70,7 +70,7 @@ async function main() {
     await page.getByRole('button', { name: /⚗️ 알케미스트/ }).click();
     await page.getByRole('button', { name: '⭐ 현재 직업 스킬 전부 MAX 레벨', exact: true }).click();
     await page.locator('#e-dex').fill('99');
-    await page.locator('#e-luk').fill('99'); // 성공률 100%로 고정
+    await page.locator('#e-luk').fill('99');
     await giveItem(page, '일반 포션 제조 메뉴얼', 1);
     await giveItem(page, '빨간허브', 5);
     await giveItem(page, '빈포션병', 5);
@@ -81,13 +81,15 @@ async function main() {
     await page.locator('#ctx-skill').click();
     await page.locator('#sknode-파머시').click();
     await page.getByRole('button', { name: '사용하기', exact: true }).click();
-    await page.getByRole('button', { name: '1회', exact: true }).first().click();
+    await page.locator('#modal-overlay').getByRole('button', { name: /빨간포션/ }).click();
+    await page.evaluate(() => { Math.random = () => 0; }); // 성공으로 고정
+    await page.getByRole('button', { name: '1회', exact: true }).click();
 
     const craft = page.locator('#modal-overlay');
-    await assert.doesNotReject(() => craft.getByText('빨간포션 x1', { exact: false }).waitFor());
-    await assert.doesNotReject(() => page.locator('#game-log').getByText(/빨간포션 1회 제조 · 성공 1 \/ 실패 0/).waitFor());
-    await assert.doesNotReject(() => craft.getByText(/빨간허브 1 \(보유 4\).*빈포션병 1 \(보유 4\)/).waitFor());
-    await assert.doesNotReject(() => craft.getByText(/공용 소모: 약사발 1 \(보유 4\)/).first().waitFor());
+    await assert.doesNotReject(() => craft.getByText('빨간포션 1개 완성', { exact: true }).waitFor());
+    await assert.doesNotReject(() => page.locator('#game-log').getByText(/빨간포션 1개 완성 \(1회 시도 · 성공 1 · 실패 0\)/).waitFor());
+    await assert.doesNotReject(() => craft.getByText(/빨간허브 1개 보유 4/).waitFor());
+    await assert.doesNotReject(() => craft.getByText(/약사발 1개 보유 4/).waitFor());
 
     console.log('OK: pharmacy UI click path consumed all materials and made a red potion');
   } finally {

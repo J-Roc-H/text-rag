@@ -414,6 +414,9 @@ button{touch-action:manipulation;}
 .rf-auto select{min-height:40px;padding:0 6px;font:inherit}
 .rf-auto .m-btn{flex:1}
 .rf-guide table{width:100%;text-align:left}
+.cf-mat{display:block;line-height:1.9}
+.cf-pick{display:flex;align-items:center;gap:8px}
+.cf-pick select,.rf-facts select{min-height:40px;max-width:100%;padding:0 6px;font:inherit}
 .bag-row,.bag-info,.gear-choices{display:flex;align-items:center;gap:8px}
 .bag-row{padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-panel)}
 .bag-row.worn{border-color:var(--border-gold)}
@@ -20415,6 +20418,7 @@ body.work-mode p {
   "젊은이": {"map": "리히타르젠", "emoji": "🧑", "dialog": "리히타르젠의 슬럼가에서 일어난 사건을 조사하고 있습니다. 제 얘기를 들어주시겠어요?", "service": ""},
   "피쉬본": {"map": "리히타르젠", "emoji": "🐟", "dialog": "생체연구소에 들어가고 싶으세요? 젤로피 20개를 가져오시면 비밀 통로를 알려드리겠습니다.", "service": ""},
   "바이오랩 트리거": {"map": "생체연구소 1층", "emoji": "⚗️", "actorType": "object", "dialog": "...어두운 공간에서 이상한 기계음이 들린다. 수갑을 소지하고 있다면 무언가를 할 수 있을 것 같다.", "service": ""},
+  "피스루익": {"map": "유노", "emoji": "⚗️", "dialog": "콜록… 물약 연구라는 게 끝이 없어. 파머시를 익힌 연금술사라면 부탁할 일이 있는데.", "service": ""},
   "루트 제이": {"map": "유노", "emoji": "🤖", "dialog": "유페로스 3층은 특별 허가가 필요합니다. 베스퍼의 기억 결정체를 가져오시면 입장권을 드리겠습니다.", "service": ""},
   "앨런 슈웰": {"map": "휘겔", "emoji": "🏠", "dialog": "아버지가 많이 아프셔서... 화이트 포션이 필요한데 구하기가 어렵습니다. 혹시 도와주실 수 있나요?", "service": ""},
   "마나인": {"map": "휘겔", "emoji": "🌳", "dialog": "오래된 기억의 나무 앞에 서 있습니다. 무언가 알 수 없는 기운이 느껴집니다...", "service": ""},
@@ -72374,6 +72378,8 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "일반포션",
     "result": { "item": "빨간포션", "amount": 1 },
+    "rate": 2000,
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
     "materials": [ { "item": "빨간허브", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72383,6 +72389,8 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "일반포션",
     "result": { "item": "노란포션", "amount": 1 },
+    "rate": 2000,
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
     "materials": [ { "item": "노란허브", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72392,6 +72400,8 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "일반포션",
     "result": { "item": "하얀포션", "amount": 1 },
+    "rate": 2000,
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "일반 포션 제조 메뉴얼" },
     "materials": [ { "item": "하얀허브", "amount": 1 }, { "item": "빈포션병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72447,6 +72457,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "슬림포션",
     "result": { "item": "옐로우 슬림 포션", "amount": 1 },
+    "rnd": -50,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림포션 제조 메뉴얼" },
     "materials": [ { "item": "노란포션", "amount": 1 }, { "item": "빈시험관", "amount": 1 }, { "item": "두더지의 수염", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72456,6 +72467,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "슬림포션",
     "result": { "item": "화이트 슬림 포션", "amount": 1 },
+    "rnd": -100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "슬림포션 제조 메뉴얼" },
     "materials": [ { "item": "하얀포션", "amount": 1 }, { "item": "빈시험관", "amount": 1 }, { "item": "마녀의 별모래", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72465,6 +72477,8 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "제조재료",
     "result": { "item": "알코올", "amount": 1 },
+    "rate": 1000,
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "알콜 제조 메뉴얼" },
     "materials": [ { "item": "식물의 줄기", "amount": 5 }, { "item": "독버섯 포자", "amount": 5 }, { "item": "빈시험관", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72474,6 +72488,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "전투약품",
     "result": { "item": "화염병", "amount": 1 },
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "화염병 제조 메뉴얼" },
     "materials": [ { "item": "알코올", "amount": 1 }, { "item": "투명한 천조각", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72483,6 +72498,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "전투약품",
     "result": { "item": "염산병", "amount": 1 },
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "염산병 제조 메뉴얼" },
     "materials": [ { "item": "멈추지 않는 심장", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72492,6 +72508,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "전투약품",
     "result": { "item": "식인식물병", "amount": 1 },
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "식물병 제조 메뉴얼" },
     "materials": [ { "item": "식인수의 꽃", "amount": 2 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72501,6 +72518,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "전투약품",
     "result": { "item": "기뢰병", "amount": 1 },
+    "rnd": 100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "기뢰병 제조 메뉴얼" },
     "materials": [ { "item": "힘줄", "amount": 1 }, { "item": "뇌관", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72510,6 +72528,7 @@ body.work-mode p {
     "profession": "alchemist",
     "category": "전투약품",
     "result": { "item": "코팅약", "amount": 1 },
+    "rnd": -100,
     "requirements": { "skill": "파머시", "skillLevel": 1, "manual": "코팅약 제조 메뉴얼" },
     "materials": [ { "item": "알코올", "amount": 1 }, { "item": "인어의 심장", "amount": 1 }, { "item": "제노크의 이빨", "amount": 1 }, { "item": "빈병", "amount": 1 } ],
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
@@ -72551,6 +72570,67 @@ body.work-mode p {
     "sharedConsumption": [ { "item": "약사발", "amount": 1 } ],
     "failureConsumes": "all"
   }
+}</script>
+<script id="db-forge" type="application/json">{
+  "소드": {"id": 1101, "skill": "검 제작", "skillLv": 1, "materials": {"철": 2}, "weaponLv": 1},
+  "폴쳔": {"id": 1104, "skill": "검 제작", "skillLv": 1, "materials": {"철": 30}, "weaponLv": 1},
+  "블레이드": {"id": 1107, "skill": "검 제작", "skillLv": 1, "materials": {"철": 45, "박쥐의 이빨": 25}, "weaponLv": 1},
+  "레이피어": {"id": 1110, "skill": "검 제작", "skillLv": 2, "materials": {"강철": 20}, "weaponLv": 2},
+  "시미터": {"id": 1113, "skill": "검 제작", "skillLv": 2, "materials": {"강철": 35}, "weaponLv": 2},
+  "환두태도": {"id": 1122, "skill": "검 제작", "skillLv": 2, "materials": {"강철": 40, "늑대의 발톱": 50}, "weaponLv": 2},
+  "세이버": {"id": 1126, "skill": "검 제작", "skillLv": 3, "materials": {"강철": 5, "오리데오콘": 8, "오팔": 1}, "weaponLv": 3},
+  "해동검": {"id": 1123, "skill": "검 제작", "skillLv": 3, "materials": {"오리데오콘": 8, "강철": 10, "토파즈": 1}, "weaponLv": 3},
+  "츠루기": {"id": 1119, "skill": "검 제작", "skillLv": 3, "materials": {"오리데오콘": 8, "강철": 15, "가넷": 1}, "weaponLv": 3},
+  "프람베르그": {"id": 1129, "skill": "검 제작", "skillLv": 3, "materials": {"오리데오콘": 16, "저주받은 루비": 1}, "weaponLv": 3},
+  "나이프": {"id": 1201, "skill": "단검 제작", "skillLv": 1, "materials": {"철": 1, "젤로피": 10}, "weaponLv": 1},
+  "커터": {"id": 1204, "skill": "단검 제작", "skillLv": 1, "materials": {"철": 25}, "weaponLv": 1},
+  "망고슈": {"id": 1207, "skill": "단검 제작", "skillLv": 1, "materials": {"철": 50}, "weaponLv": 1},
+  "더크": {"id": 1210, "skill": "단검 제작", "skillLv": 2, "materials": {"강철": 17}, "weaponLv": 2},
+  "대거": {"id": 1213, "skill": "단검 제작", "skillLv": 2, "materials": {"강철": 30}, "weaponLv": 2},
+  "스틸레토": {"id": 1216, "skill": "단검 제작", "skillLv": 2, "materials": {"강철": 40}, "weaponLv": 2},
+  "그라디우스": {"id": 1219, "skill": "단검 제작", "skillLv": 3, "materials": {"오리데오콘": 4, "강철": 40, "사파이어": 1}, "weaponLv": 3},
+  "다마스커스": {"id": 1222, "skill": "단검 제작", "skillLv": 3, "materials": {"오리데오콘": 4, "강철": 60, "질콘": 1}, "weaponLv": 3},
+  "카타나": {"id": 1116, "skill": "양손검 제작", "skillLv": 1, "materials": {"철": 35, "죽은자의 이빨": 15}, "weaponLv": 1},
+  "슬레이어": {"id": 1151, "skill": "양손검 제작", "skillLv": 2, "materials": {"강철": 25, "죽은자의 손톱": 20}, "weaponLv": 2},
+  "바스타드소드": {"id": 1154, "skill": "양손검 제작", "skillLv": 2, "materials": {"강철": 45}, "weaponLv": 2},
+  "투 핸드 소드": {"id": 1157, "skill": "양손검 제작", "skillLv": 3, "materials": {"오리데오콘": 12, "강철": 10}, "weaponLv": 3},
+  "브로드소드": {"id": 1160, "skill": "양손검 제작", "skillLv": 3, "materials": {"오리데오콘": 12, "강철": 20}, "weaponLv": 3},
+  "크레이모어": {"id": 1163, "skill": "양손검 제작", "skillLv": 3, "materials": {"오리데오콘": 16, "강철": 20, "손상된 다이아몬드": 1}, "weaponLv": 3},
+  "액스": {"id": 1301, "skill": "도끼 제작", "skillLv": 1, "materials": {"철": 10}, "weaponLv": 1},
+  "배틀액스": {"id": 1351, "skill": "도끼 제작", "skillLv": 1, "materials": {"철": 110}, "weaponLv": 1},
+  "해머": {"id": 1354, "skill": "도끼 제작", "skillLv": 2, "materials": {"강철": 30}, "weaponLv": 2},
+  "버스터": {"id": 1357, "skill": "도끼 제작", "skillLv": 3, "materials": {"오리데오콘": 4, "강철": 20, "오크의 송곳니": 30}, "weaponLv": 3},
+  "투 핸드 액스": {"id": 1360, "skill": "도끼 제작", "skillLv": 3, "materials": {"오리데오콘": 8, "강철": 10, "아메디스트": 1}, "weaponLv": 3},
+  "클럽": {"id": 1501, "skill": "메이스 제작", "skillLv": 1, "materials": {"철": 3}, "weaponLv": 1},
+  "메이스": {"id": 1504, "skill": "메이스 제작", "skillLv": 1, "materials": {"철": 30}, "weaponLv": 1},
+  "스매셔": {"id": 1507, "skill": "메이스 제작", "skillLv": 2, "materials": {"강철": 20}, "weaponLv": 2},
+  "플레일": {"id": 1510, "skill": "메이스 제작", "skillLv": 2, "materials": {"강철": 33}, "weaponLv": 2},
+  "체인": {"id": 1519, "skill": "메이스 제작", "skillLv": 2, "materials": {"강철": 45}, "weaponLv": 2},
+  "모닝스타": {"id": 1513, "skill": "메이스 제작", "skillLv": 3, "materials": {"강철": 85, "다이아몬드 1캐럿": 1}, "weaponLv": 3},
+  "소드 메이스": {"id": 1516, "skill": "메이스 제작", "skillLv": 3, "materials": {"강철": 100, "날카로운 비늘": 20}, "weaponLv": 3},
+  "스터너": {"id": 1522, "skill": "메이스 제작", "skillLv": 3, "materials": {"강철": 120, "오크용자의 증표": 1}, "weaponLv": 3},
+  "바그낙": {"id": 1801, "skill": "너클 제작", "skillLv": 1, "materials": {"철": 160, "진주": 1}, "weaponLv": 1},
+  "너클더스터": {"id": 1803, "skill": "너클 제작", "skillLv": 2, "materials": {"강철": 50}, "weaponLv": 2},
+  "호라": {"id": 1805, "skill": "너클 제작", "skillLv": 2, "materials": {"강철": 65}, "weaponLv": 2},
+  "피스트": {"id": 1807, "skill": "너클 제작", "skillLv": 3, "materials": {"오리데오콘": 4, "루비": 10}, "weaponLv": 3},
+  "크로": {"id": 1809, "skill": "너클 제작", "skillLv": 3, "materials": {"오리데오콘": 8, "토파즈": 10}, "weaponLv": 3},
+  "핑거": {"id": 1811, "skill": "너클 제작", "skillLv": 3, "materials": {"오리데오콘": 4, "오팔": 10}, "weaponLv": 3},
+  "쟈벨린": {"id": 1401, "skill": "창 제작", "skillLv": 1, "materials": {"철": 3}, "weaponLv": 1},
+  "스피어": {"id": 1404, "skill": "창 제작", "skillLv": 1, "materials": {"철": 35}, "weaponLv": 1},
+  "파이크": {"id": 1407, "skill": "창 제작", "skillLv": 1, "materials": {"철": 70}, "weaponLv": 1},
+  "귀삼": {"id": 1451, "skill": "창 제작", "skillLv": 2, "materials": {"강철": 25}, "weaponLv": 2},
+  "글레이브": {"id": 1454, "skill": "창 제작", "skillLv": 2, "materials": {"강철": 40}, "weaponLv": 2},
+  "파티잔": {"id": 1457, "skill": "창 제작", "skillLv": 2, "materials": {"강철": 55}, "weaponLv": 2},
+  "트라이던트": {"id": 1460, "skill": "창 제작", "skillLv": 3, "materials": {"오리데오콘": 8, "강철": 10, "아쿠아마린": 5}, "weaponLv": 3},
+  "핼버드": {"id": 1463, "skill": "창 제작", "skillLv": 3, "materials": {"오리데오콘": 12, "강철": 10}, "weaponLv": 3},
+  "랜스": {"id": 1410, "skill": "창 제작", "skillLv": 3, "materials": {"오리데오콘": 12, "루비": 3, "악마의 뿔": 2}, "weaponLv": 3},
+  "철": {"id": 998, "skill": "철 제조", "skillLv": 1, "materials": {"철광석": 1}, "rate": 4000},
+  "강철": {"id": 999, "skill": "강철 제조", "skillLv": 1, "materials": {"철": 5, "석탄": 1}, "rate": 3000},
+  "별의 조각": {"id": 1000, "skill": "속성석 제조", "skillLv": 1, "materials": {"별의 가루": 10}},
+  "프레임 하트": {"id": 994, "skill": "속성석 제조", "skillLv": 1, "materials": {"레드 블러드": 10}, "rate": 1000},
+  "미스틱 프로즌": {"id": 995, "skill": "속성석 제조", "skillLv": 1, "materials": {"크리스탈 블루": 10}, "rate": 1000},
+  "러프 윈드": {"id": 996, "skill": "속성석 제조", "skillLv": 1, "materials": {"윈드 오브 버듀어": 10}, "rate": 1000},
+  "그레이트 네이쳐": {"id": 997, "skill": "속성석 제조", "skillLv": 1, "materials": {"그린 라이브": 10}, "rate": 1000}
 }</script>
 <script id="db-arrow-craft" type="application/json">{
   "오래된 파란 상자": {"날카로운 화살": 50, "슬립 애로우": 50},
@@ -73321,6 +73401,28 @@ function validateMapRestorationLedger(){
   return errors;
 }
 
+// ── 직접 만든 무기 — 원작처럼 카드 소켓이 없고, 속성석 하나와 별의 조각(합쳐 셋까지)이 들어간다.
+// 장비 이름만으로 성능이 정해지도록 조합마다 아이템을 미리 등록한다. 도감·개발자 목록이 길어지지 않게 열거에서는 뺀다.
+const FORGE_ELEMENTS={'프레임 하트':['파이어','화속성'],'미스틱 프로즌':['아이스','수속성'],'러프 윈드':['윈드','풍속성'],'그레이트 네이쳐':['어스','지속성']};
+const FORGE_STAR_ATK=[0,5,10,40];
+function forgedName(base,stone,star){
+  return ([star?'매우'.repeat(star)+' 강한':'',stone?FORGE_ELEMENTS[stone][0]:''].filter(Boolean).join(' ')||'제조')+' '+base;
+}
+function installForgedWeapons(DB){
+  Object.keys(DB.forge||{}).filter(k=>DB.forge[k].weaponLv&&DB.items[k]).forEach(base=>{
+    ['',...Object.keys(FORGE_ELEMENTS)].forEach(stone=>{
+      for(let star=0;star<=(stone?2:3);star++){
+        const name=forgedName(base,stone,star), item={...DB.items[base],slots:0};
+        if(DB.items[name]) continue;
+        if(stone) item.element=FORGE_ELEMENTS[stone][1];
+        if(star) item.starAtk=FORGE_STAR_ATK[star];
+        item.desc+=' 직접 만든 무기라 카드를 꽂을 수 없다.'+(star?' 별의 조각 공격력 +'+item.starAtk+'.':'')+(stone?' '+item.element+'.':'');
+        Object.defineProperty(DB.items,name,{value:item,enumerable:false,configurable:true});
+      }
+    });
+  });
+}
+
 function loadDB(){
   function j(id){
   const el = document.getElementById(id);
@@ -73335,6 +73437,8 @@ function loadDB(){
   DB.combos       = (j('db-combos').combos) || [];
   DB.production   = j('db-production');
   DB.arrowCraft   = j('db-arrow-craft');
+  DB.forge        = j('db-forge');
+  installForgedWeapons(DB);
   DB.shops        = j('db-shops');
   DB.mvpRespawn   = j('db-mvp-respawn');
   DB.airships     = j('db-airships');
@@ -73985,7 +74089,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 블랙스미스 스킬 ──
 // ══════════════════════════════════════════════
-"무기 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:10, spCost:0, req:{"힐트 바인딩":1}, emoji:"🔧", desc:"모든 무기 명중·데미지 상승. 무기 제작 성공률 증가.", effect:null },
+"무기 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:10, spCost:0, req:{"힐트 바인딩":1}, emoji:"🔧", desc:"모든 무기 명중·데미지 상승. 무기 제작 성공률 +1%p×Lv.", effect:null },
 "웨폰 퍼펙션":{ rank:2, job:"JOB_BSM", type:"버프", buffKey:"weaponPerfect", maxLv:5, spCost:(l)=>20-2*l, cooldown:8000, req:{"아드레날린 러쉬":2,"무기 연구":2}, emoji:"⚔️", desc:"일정 시간 무기 크기 패널티 무시.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.weaponPerfect={turns:20+slv*10};
@@ -73996,27 +74100,8 @@ const DB_SKILLS = {
 // ── [Rank 2] 알케미스트 스킬 ──
 // ══════════════════════════════════════════════
 "도끼 수련":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🪓", desc:"도끼 계열 무기 장착 시 물리 공격력 증가.", effect:null },
-"러닝 포션":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🧪", desc:"포션 제작 성공률 상승. 자신의 포션 회복 효율 증가.", effect:null },
-"파머시":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:10, spCost:(l)=>5, cooldown:3000, req:{"러닝 포션":5}, emoji:"⚗️", desc:"보유한 제조 메뉴얼과 재료로 제조 메뉴를 연다.",
-  // [제조·파머시 통합 v0.2] 실제 제조 경로는 services.js의 svcShowCraftHub → servicePharmacyBatch
-  // (db-production.json 레시피 기반)이다. useSkill()이 이 스킬을 크래프팅 허브로 라우팅하므로
-  // 아래 effect()는 도달하지 않지만, req/maxLv/spCost/cooldown 메타데이터는 그대로 참조된다.
-  successRate: {base:60, perLv:3},
-  effect(p,s,t,slv){
-    let mats={"빈 병":3, "약초":1};
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[파머시 Lv.${slv}]</b> 제조 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    let made="빨간포션";
-    if(slv>=5)made="하얀포션";
-    else if(slv>=3)made="노란포션";
-    let count=1+Math.floor(slv/3);
-    p.inventory[made]=(p.inventory[made]||0)+count;
-    return{msg:`⚗️ <b>[파머시 Lv.${slv}]</b> [${made}] x${count} 제조 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-},
+"러닝 포션":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🧪", desc:"제조 성공률 +0.5%p×Lv. 자신의 포션 회복 효율 증가.", effect:null },
+"파머시":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:10, spCost:(l)=>5, cooldown:3000, req:{"러닝 포션":5}, emoji:"⚗️", desc:"제조 메뉴얼과 재료, 약사발로 물약과 병을 제조. 레벨마다 성공률 +3%p.", effect:null },
 "데몬스트레이션":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:5000, req:{"파머시":4}, itemCost:{"화염병":1}, emoji:"🔥", desc:"화염병 1개 투척. 화속성 피해.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
     let el=skillElem(DB,"화속성",m);
@@ -74787,149 +74872,17 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 블랙스미스 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"단검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, emoji:"🗡️", desc:"재료로 단검 계열 무기 제작.",
-  mats: {1: {"철":2, "석탄":1}, 2: {"철":3, "석탄":1, "에르늄":1}, 3: {"철":4, "석탄":2, "에르늄":2}},
-  successRate: {base:70, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[단검 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    let items=["나이프","카타르","쇼텔"][slv-1]||"나이프";
-    p.inventory[items]=(p.inventory[items]||0)+1;
-    return{msg:`🗡️ <b>[단검 제작 Lv.${slv}]</b> [${items}] 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":1}, emoji:"⚔️", desc:"재료로 검 계열 무기 제작.",
-  mats: {1: {"철":5, "에르늄":2}, 2: {"철":6, "에르늄":3, "오리데오콘":1}, 3: {"철":7, "에르늄":4, "오리데오콘":2}},
-  successRate: {base:65, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[검 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    let items=["소드","롱소드","카타나"][slv-1]||"소드";
-    p.inventory[items]=(p.inventory[items]||0)+1;
-    return{msg:`⚔️ <b>[검 제작 Lv.${slv}]</b> [${items}] 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"양손검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"검 제작":1}, emoji:"⚔️", desc:"재료로 양손검 제작.",
-  mats: {1: {"철":8, "에르늄":3}, 2: {"철":10, "에르늄":5, "오리데오콘":1}, 3: {"철":12, "에르늄":7, "오리데오콘":3}},
-  successRate: {base:60, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[양손검 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["카타나"]=(p.inventory["카타나"]||0)+1;
-    return{msg:`⚔️ <b>[양손검 제작 Lv.${slv}]</b> 양손검 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"도끼 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"검 제작":2}, emoji:"🪓", desc:"재료로 도끼 계열 무기 제작.",
-  mats: {1: {"철":4, "석탄":2}, 2: {"철":5, "석탄":3, "에르늄":1}, 3: {"철":6, "석탄":4, "에르늄":2}},
-  successRate: {base:70, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[도끼 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["액스"]=(p.inventory["액스"]||0)+1;
-    return{msg:`🪓 <b>[도끼 제작 Lv.${slv}]</b> 도끼 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"너클 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":1}, emoji:"👊", desc:"재료로 너클 계열 무기 제작.",
-  mats: {1: {"철":2, "에르늄":1}, 2: {"철":3, "에르늄":2, "오리데오콘":1}, 3: {"철":4, "에르늄":3, "오리데오콘":2}},
-  successRate: {base:75, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[너클 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["브라스 너클"]=(p.inventory["브라스 너클"]||0)+1;
-    return{msg:`👊 <b>[너클 제작 Lv.${slv}]</b> 너클 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"메이스 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"너클 제작":1}, emoji:"🔨", desc:"재료로 메이스 계열 무기 제작.",
-  mats: {1: {"철":3, "석탄":2}, 2: {"철":4, "석탄":3, "에르늄":1}, 3: {"철":5, "석탄":4, "에르늄":2}},
-  successRate: {base:70, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[메이스 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["클럽"]=(p.inventory["클럽"]||0)+1;
-    return{msg:`🔨 <b>[메이스 제작 Lv.${slv}]</b> 메이스 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"창 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":2}, emoji:"🔱", desc:"재료로 창 계열 무기 제작.",
-  mats: {1: {"철":6, "에르늄":2}, 2: {"철":8, "에르늄":3, "오리데오콘":1}, 3: {"철":10, "에르늄":4, "오리데오콘":2}},
-  successRate: {base:65, perLv:2},
-  effect(p,s,t,slv){
-    let mats=this.mats[slv];
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[창 제작 Lv.${slv}]</b> 제작 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["스피어"]=(p.inventory["스피어"]||0)+1;
-    return{msg:`🔱 <b>[창 제작 Lv.${slv}]</b> 창 제작 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, emoji:"⛏️", desc:"철광석→철 제련.",
-  successRate: {base:85, perLv:3},
-  effect(p,s,t,slv){
-    let needed=(1+slv);
-    let mats={"철광석":needed};
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[철 제조 Lv.${slv}]</b> 제련 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["철"]=(p.inventory["철"]||0)+slv;
-    return{msg:`⛏️ <b>[철 제조 Lv.${slv}]</b> 철 ${slv}개 제련 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"속성석 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, req:{"철 제조":1}, emoji:"💎", desc:"속성석 제조.",
-  successRate: {base:80, perLv:3},
-  effect(p,s,t,slv){
-    let needed=(2+slv);
-    let mats={"속성석 원석":needed};
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[속성석 제조 Lv.${slv}]</b> 제조 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    let gems=["Red Gem","Blue Gem","Yellow Gem","Green Gem"][Math.floor(Math.random()*4)];
-    p.inventory[gems]=(p.inventory[gems]||0)+slv;
-    return{msg:`💎 <b>[속성석 제조 Lv.${slv}]</b> [${gems}] ${slv}개 제조 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
-,"오리데오콘 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:5, spCost:0, req:{"속성석 제조":1}, emoji:"🔬", desc:"오리데오콘 기반 제련 성공률 +4%×Lv.", effect:null }
-,"강철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:4000, req:{"철 제조":1}, emoji:"⚙️", desc:"철+석탄→강철 제련.",
-  successRate: {base:75, perLv:3},
-  effect(p,s,t,slv){
-    let mats={"철":(1+slv), "석탄":1};
-    if(!consumeMats(p,mats))return{msg:`❌ 재료 부족`,type:'error'};
-    let sr=this.successRate.base+(slv-1)*this.successRate.perLv+(s.dex/50)*5+(s.luk/50)*3;
-    sr=Math.max(10,Math.min(100,sr));
-    if(Math.random()*100>sr)return{msg:`❌ <b>[강철 제조 Lv.${slv}]</b> 제련 실패! (성공률 ${Math.round(sr)}%)`,type:'warning'};
-    if(!p.inventory)p.inventory={};
-    p.inventory["강철"]=(p.inventory["강철"]||0)+slv;
-    return{msg:`⚙️ <b>[강철 제조 Lv.${slv}]</b> 강철 ${slv}개 제련 성공! (성공률 ${Math.round(sr)}%)`,type:'level-up'};
-  }
-}
+,"단검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, emoji:"🗡️", desc:"재료와 망치로 단검 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":1}, emoji:"⚔️", desc:"재료와 망치로 한손검 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"양손검 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"검 제작":1}, emoji:"⚔️", desc:"재료와 망치로 양손검 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"도끼 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"검 제작":2}, emoji:"🪓", desc:"재료와 망치로 도끼 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"너클 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":1}, emoji:"👊", desc:"재료와 망치로 너클 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"메이스 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"너클 제작":1}, emoji:"🔨", desc:"재료와 망치로 둔기 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"창 제작":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:3, spCost:0, cooldown:5000, req:{"단검 제작":2}, emoji:"🔱", desc:"재료와 망치로 창 제작. 스킬 레벨만큼의 무기 레벨까지 만들 수 있고, 레벨마다 성공률 +5%p.", effect:null }
+,"철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, emoji:"⛏️", desc:"철광석 1개와 휴대용 용광로로 철 제조. 레벨마다 성공률 +5%p.", effect:null }
+,"속성석 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, req:{"철 제조":1}, emoji:"💎", desc:"속성 원석 10개와 휴대용 용광로로 속성석 제조, 별의 가루 10개로 별의 조각 제조. 레벨마다 속성석 성공률 +5%p.", effect:null }
+,"오리데오콘 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:5, spCost:0, req:{"속성석 제조":1}, emoji:"🔬", desc:"무기 레벨 3 무기의 제작 성공률 +1%p×Lv.", effect:null }
+,"강철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:4000, req:{"철 제조":1}, emoji:"⚙️", desc:"철 5개, 석탄 1개와 휴대용 용광로로 강철 제조. 레벨마다 성공률 +5%p.", effect:null }
 ,"힐트 바인딩":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:1, spCost:0, emoji:"🔗", desc:"무기 파괴 방지. STR +1, ATK +4. 버프 지속 +10%.", effect:null }
 ,"광석 발견":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:1, spCost:0, req:{"힐트 바인딩":1,"강철 제조":1}, emoji:"⛏️", desc:"몬스터에서 광석 드랍 확률 증가.", effect:null }
 ,"무기 수리":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:1, spCost:30, cooldown:5000, req:{"무기 연구":1}, emoji:"🔧", desc:"파손 무기 수리.", effect(p,s,t,slv){
@@ -77644,6 +77597,7 @@ function calcStats(playerOverride){
         // 카드 effect)는 collectItemEffects()(source/item-effects.js, P0-B)가 전담한다 —
         // calcStats는 그 결과를 합산만 한다.
         if(i.atk) wAtk+=i.atk;
+        if(i.starAtk) wAtk+=i.starAtk; // 별의 조각: 무기 연구처럼 크기 보정을 받지 않는 추가 공격력
         if(eqKey==='무기'){
           weaponPower=i.atk||0;
           weaponLevel=i.weaponLv||1;
@@ -79243,7 +79197,7 @@ function logMvpDefeat(mon){
  *  (메시지 전수 작성)에서 점차 대체해 나간다. 이동 가능 여부·비용·던전 해금
  *  판정은 호출부(tryMove 등)가 그대로 담당하고, 여기서는 "도착했다" 이후만 다룬다.
  *  [3단계] 지역 방문으로 열리는 퀘스트 발견 훅도 여기서 함께 처리한다. */
-const MAP_QUEST_DISCOVERY = { '프론테라': ['Q_CULVERTS'] }; // 프론테라 파일럿 범위 — 나머지 지역은 §30 6단계에서 확대
+const MAP_QUEST_DISCOVERY = { '프론테라': ['Q_CULVERTS'], '유노': ['Q_YUN_ELEMENT_BOOK'] }; // 프론테라 파일럿 범위 — 나머지 지역은 §30 6단계에서 확대
 function enterMap(nm){
   let p=G.player; if(!p) return;
   let md=getMap(nm)||{};
@@ -79262,7 +79216,8 @@ function enterMap(nm){
 
   if(MAP_QUEST_DISCOVERY[nm] && p.quests){
     MAP_QUEST_DISCOVERY[nm].forEach(qid=>{
-      if(!p.quests[qid]) p.quests[qid]={state:'available',count:0};
+      const need=TUTORIAL_QUESTS[qid].reqSkill;
+      if(!p.quests[qid]&&(!need||(p.skills&&p.skills[need]>0))) p.quests[qid]={state:'available',count:0};
     });
   }
 }
@@ -87282,6 +87237,34 @@ const TUTORIAL_QUESTS = {
     dialog_complete: [{ speaker:"반", text:"잘 해냈습니다! 경험치와 보상을 드리겠습니다. 인카네이션은 계속 나타납니다. 언제든 다시 의뢰를 받을 수 있습니다." }]
   },
 
+  // 원작 연금술사 연구자의 의뢰. 속성 포션 메뉴얼은 팔지 않고 이 보상으로만 얻는다
+  Q_YUN_ELEMENT_BOOK: {
+    title: "속성 포션 연구",
+    npc: "피스루익",
+    type: "gather_multi",
+    takeItems: true,
+    reqSkill: "파머시",
+    reqJobLv: 40,
+    targets: [
+      { item: "옐로우 젬스톤", count: 5 },
+      { item: "빈포션병", count: 4 },
+      { item: "인어의 심장", count: 10 },
+      { item: "나방의 날개가루", count: 10 },
+      { item: "식인수의 꽃", count: 20 }
+    ],
+    reward: { zeny: 0, items: { "속성 포션 제조 메뉴얼": 1 } },
+    dialog: [
+      { speaker:"피스루익", text:"콜록… 오늘은 쉬었어야 했는데. 아, 연금술사인가? 불과 물, 바람과 땅을 견디는 물약을 연구하는 중일세. 재료만 갖춰지면 끝인데 몸이 이 모양이라." },
+      { speaker:"피스루익", text:"옐로우 젬스톤 5개, 빈포션병 4개, 인어의 심장 10개, 나방의 날개가루 10개. 그리고 식인수의 꽃 20송이. 구해다 주면 완성한 제조법을 자네에게도 나눠 주지." },
+      { speaker:"player", choices:[
+        { label:"재료를 구해 오겠습니다.", next:"accept" },
+        { label:"나중에 다시 오겠습니다.", next:"later" }
+      ]}
+    ],
+    dialog_later: [{ speaker:"피스루익", text:"급할 것 없네. 콜록… 나는 어차피 여기 있을 테니." }],
+    dialog_complete: [{ speaker:"피스루익", text:"다 모였군! 이걸로 네 가지가 모두 안정됐어. 약속한 제조법일세. 한 권이면 평생 쓸 수 있으니 잘 간수하게." }]
+  },
+
   // ── B등급 퀘스트 ──────────────────────────────────────────────────
   Q_PAY_JUICE: {
     title: "과일 주스",
@@ -87955,6 +87938,16 @@ function handleDialogEnd(questId, branch) {
   }
 
   if (branch === 'complete') {
+    // 재료를 거두는 의뢰: 보고하기 전에 써 버렸으면 다시 모아야 한다
+    if (q.takeItems) {
+      if (q.targets.some(t => (p.inventory[t.item] || 0) < t.count)) {
+        p.quests[questId] = { state: 'active', count: 0 };
+        log(`📋 [퀘스트] ${q.title}: 재료가 부족합니다.`, 'warning');
+        updateUI();
+        return;
+      }
+      q.targets.forEach(t => { p.inventory[t.item] -= t.count; if (p.inventory[t.item] <= 0) delete p.inventory[t.item]; });
+    }
     // 반복 수집 퀘스트는 물건을 맞바꾼다 — 거두지 않으면 하나로 끝없이 교환된다
     if (q.repeatable && q.type === 'gather') {
       const have = p.inventory[q.target] || 0;
@@ -87987,6 +87980,10 @@ function acceptQuest(questId) {
   // 레벨 미달 시 수락 불가
   if (q.reqLv && p.baseLv < q.reqLv) {
     log(`📋 [퀘스트] ${q.title}: Lv.${q.reqLv} 이상만 수락 가능합니다. (현재 Lv.${p.baseLv})`, 'warning');
+    return;
+  }
+  if (q.reqJobLv && p.jobLv < q.reqJobLv) {
+    log(`📋 [퀘스트] ${q.title}: 직업 레벨 ${q.reqJobLv} 이상만 수락 가능합니다. (현재 ${p.jobLv})`, 'warning');
     return;
   }
   p.quests[questId].state = 'active';
@@ -94353,7 +94350,6 @@ function svcHtml(v){
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-function svcCloneInventory(inv){ return Object.assign({}, inv || {}); }
 function svcSave(){
   if(typeof saveLocal === 'function'){
     try{ saveLocal(); }catch(e){}
@@ -95293,286 +95289,199 @@ window.exchangeGem = function(give,receive){
 };
 
 // ══════════════════════════════════════════════
-// 2차-2. 제조/파머시 — 공용 메뉴·수량 제작·유령 산출물 차단
+// 2차-2. 제조 — 무기·금속(db-forge.json) · 파머시(db-production.json) · 화살(db-arrow-craft.json)
+// 재료와 성공률은 원작(produce_db · skill_produce_mix)을 따른다. 실패해도 재료와 도구는 사라진다.
 // ══════════════════════════════════════════════
-
-function svcCraftRate(sk,lv,s){
-  if(!sk.successRate) return 100;
-  let sr=(Number(sk.successRate.base)||0)+(lv-1)*(Number(sk.successRate.perLv)||0)+(s.dex/50)*5+(s.luk/50)*3;
-  return Math.max(10,Math.min(100,sr));
+const SVC_HAMMERS=['강철의 망치','황금의 망치','오리데오콘 망치']; // 무기 레벨 1·2·3. 상급 망치는 낮은 레벨도 만든다
+const SVC_ANVILS=[['엠펠리움 모루',1000],['황금의 모루',500],['오리데오콘 모루',250],['모루',0]];
+const svcHave=(p,k)=>(p.inventory&&p.inventory[k])||0;
+const svcSkillLv=(p,k)=>(p.skills&&p.skills[k])||0;
+// 제조할 수 있는 물건 하나를 같은 모양으로 맞춘다
+function svcCraftRecipe(skill,id){
+  if(skill==='파머시'){
+    let r=(DB.production||{})[id];
+    if(!r||r.deferred||r.profession!=='alchemist') return null;
+    let mats={};
+    (r.materials||[]).concat(r.sharedConsumption||[]).forEach(m=>{ mats[m.item]=(mats[m.item]||0)+m.amount; });
+    return {id,skill,name:r.result.item,out:{[r.result.item]:r.result.amount},mats,skillLv:r.requirements.skillLevel||1,manual:r.requirements.manual,rate:r.rate||0,rnd:r.rnd||0};
+  }
+  if(skill==='화살 제조'){
+    let out=(DB.arrowCraft||{})[id];
+    return out?{id,skill,name:id,out,mats:{[id]:1},skillLv:1}:null;
+  }
+  let r=(DB.forge||{})[id];
+  if(!r||r.skill!==skill) return null;
+  return {id,skill,name:id,out:{[id]:1},mats:r.materials,skillLv:r.skillLv,weaponLv:r.weaponLv,rate:r.rate};
 }
-function svcCraftMaterials(name,lv,product){
-  let sk=DB.skills[name];
-  if(sk && sk.mats && sk.mats[lv]) return sk.mats[lv];
-  if(name==='철 제조') return {'철광석':1+lv};
-  if(name==='속성석 제조') return {'속성석 원석':2+lv};
-  if(name==='강철 제조') return {'철':1+lv,'석탄':1};
-  return {};
+function svcCraftRecipes(skill){
+  let ids=Object.keys((skill==='파머시'?DB.production:skill==='화살 제조'?DB.arrowCraft:DB.forge)||{});
+  let list=ids.map(id=>svcCraftRecipe(skill,id)).filter(Boolean);
+  if(skill==='화살 제조') return list.filter(r=>svcHave(G.player,r.id)>0);
+  return list.sort((a,b)=>(a.weaponLv||0)-(b.weaponLv||0)||((DB.items[a.name]||{}).atk||0)*(a.weaponLv?1:0)-((DB.items[b.name]||{}).atk||0)*(b.weaponLv?1:0));
 }
-function svcCraftOutputNames(name,lv,pharmacyProduct){
-  if(name==='단검 제작') return [['나이프','카타르','쇼텔'][lv-1]||'나이프'];
-  if(name==='검 제작') return [['소드','롱소드','카타나'][lv-1]||'소드'];
-  if(name==='양손검 제작') return ['카타나'];
-  if(name==='도끼 제작') return ['액스'];
-  if(name==='너클 제작') return ['브라스 너클'];
-  if(name==='메이스 제작') return ['클럽'];
-  if(name==='창 제작') return ['스피어'];
-  if(name==='철 제조') return ['철'];
-  if(name==='속성석 제조') return ['Red Gem','Blue Gem','Yellow Gem','Green Gem'];
-  if(name==='강철 제조') return ['강철'];
-  return [];
+function svcCraftTool(p,r){
+  if(r.weaponLv){ let fit=SVC_HAMMERS.slice(r.weaponLv-1); return fit.find(k=>svcHave(p,k)>0)||fit[0]; }
+  return r.skill==='파머시'||r.skill==='화살 제조'?null:'휴대용 용광로';
 }
-function svcCraftOutputLabel(name,lv,pharmacyProduct){
-  if(name==='철 제조') return `철 x${lv}`;
-  if(name==='강철 제조') return `강철 x${lv}`;
-  if(name==='속성석 제조') return '속성석 랜덤';
-  return svcCraftOutputNames(name,lv,pharmacyProduct).join('/');
+// 속성석과 별의 조각은 합쳐서 세 개까지 넣는다
+function svcCraftOption(r,o){
+  if(!r.weaponLv) return {stone:'',star:0};
+  let stone=FORGE_ELEMENTS[o&&o.stone]?o.stone:'';
+  return {stone,star:Math.max(0,Math.min(stone?2:3,Number(o&&o.star)||0))};
 }
-function svcHasMats(p,mats,count){
-  return Object.keys(mats).every(k=>((p.inventory&&p.inventory[k])||0) >= mats[k]*count);
+function svcCraftCost(p,r,o){
+  let cost={...r.mats}, tool=svcCraftTool(p,r);
+  if(tool) cost[tool]=(cost[tool]||0)+1;
+  if(o.stone) cost[o.stone]=(cost[o.stone]||0)+1;
+  if(o.star) cost['별의 조각']=(cost['별의 조각']||0)+o.star;
+  return cost;
 }
-function svcMaxCraft(p,mats,spCost){
-  let max=20;
-  Object.keys(mats).forEach(k=>{
-    let need=Math.max(1,Number(mats[k])||1);
-    max=Math.min(max,Math.floor(((p.inventory&&p.inventory[k])||0)/need));
-  });
-  if(spCost>0) max=Math.min(max,Math.floor((p.sp||0)/spCost));
+function svcCraftSp(p,r){ let sk=DB.skills[r.skill]; return (typeof sk.spCost==='function'?sk.spCost(svcSkillLv(p,r.skill)):sk.spCost)||0; }
+// 만분율. rnd: 시도마다 1~|rnd| 중 하나 ×10을 더하거나(양수) 뺀다(음수)
+function svcCraftOdds(p,s,r,o){
+  let lv=svcSkillLv(p,r.skill), make=(p.jobLv||1)*20+s.dex*10+s.luk*10;
+  if(r.skill==='화살 제조'||r.id==='별의 조각') return {make:10000,rnd:0};
+  if(r.skill==='파머시') return {make:make+svcSkillLv(p,'러닝 포션')*50+lv*300+Math.floor(s.int/2)*10+r.rate,rnd:r.rnd};
+  if(!r.weaponLv) return {make:make+r.rate+lv*500,rnd:100};
+  make+=Math.floor(4/r.weaponLv)*1000+lv*500+svcSkillLv(p,'무기 연구')*100;
+  if(r.weaponLv>=3) make+=svcSkillLv(p,'오리데오콘 연구')*100;
+  if(o.stone) make-=2500;
+  make-=o.star*1500;
+  let anvil=SVC_ANVILS.find(a=>svcHave(p,a[0])>0);
+  return {make:make+(anvil?anvil[1]:0),rnd:100};
+}
+const svcCraftClamp=v=>Math.max(1,Math.min(10000,v));
+function svcCraftRate(odds){
+  let n=Math.abs(odds.rnd), sum=0;
+  if(!n) return svcCraftClamp(odds.make)/100;
+  for(let i=1;i<=n;i++) sum+=svcCraftClamp(odds.make+Math.sign(odds.rnd)*i*10);
+  return sum/n/100;
+}
+function svcCraftRoll(odds){
+  let n=Math.abs(odds.rnd), make=odds.make+(n?Math.sign(odds.rnd)*(1+Math.floor(Math.random()*n))*10:0);
+  return Math.random()*10000<svcCraftClamp(make);
+}
+function svcCraftMax(p,r,o){
+  let cost=svcCraftCost(p,r,o), sp=svcCraftSp(p,r), max=100;
+  Object.keys(cost).forEach(k=>{ max=Math.min(max,Math.floor(svcHave(p,k)/cost[k])); });
+  if(sp>0) max=Math.min(max,Math.floor((p.sp||0)/sp));
   return Math.max(0,max);
 }
-function svcCraftOutputValid(names){ return names.length>0 && names.every(k=>!!DB.items[k]); }
+function svcCraftBlock(p,r,o){
+  if(svcSkillLv(p,r.skill)<r.skillLv) return `스킬 Lv.${r.skillLv} 필요`;
+  if(r.manual&&!svcHave(p,r.manual)) return '메뉴얼 없음';
+  let cost=svcCraftCost(p,r,o), lack=Object.keys(cost).filter(k=>svcHave(p,k)<cost[k]);
+  if(lack.length) return `${lack[0]}${lack.length>1?` 외 ${lack.length-1}종`:''} 부족`;
+  return (p.sp||0)<svcCraftSp(p,r)?'SP 부족':'';
+}
+function svcCraftOutText(r,n){ return Object.entries(r.out).map(([k,v])=>`${k} ${(v*n).toLocaleString()}개`).join(', '); }
+// 파는 사람이나 주는 퀘스트를 데이터에서 찾는다
+function svcCraftSource(item){
+  let sold=Object.keys(DB.npcs||{}).filter(k=>{
+    let n=DB.npcs[k], list=(DB.shops||{})[n.shopId]||n.sells||[];
+    return list.some(x=>(x&&x.item||x)===item);
+  }).slice(0,2).map(k=>`${DB.npcs[k].map} ${k}`);
+  if(sold.length) return `파는 곳 · ${sold.join(', ')}`;
+  let q=Object.values(TUTORIAL_QUESTS).find(x=>x.reward&&x.reward.items&&x.reward.items[item]);
+  return q?`얻는 곳 · ${(DB.npcs[q.npc]||{}).map||''} ${q.npc}의 의뢰 「${q.title}」`:'';
+}
 
-function svcCraftCard(name,product){
-  let p=G.player, sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0, s=calcStats();
-  if(!sk||lv<=0) return '';
-  let mats=svcCraftMaterials(name,lv,product);
-  let sp=typeof sk.spCost==='function'?sk.spCost(lv):(sk.spCost||0);
-  let outputs=svcCraftOutputNames(name,lv,product);
-  let outputValid=svcCraftOutputValid(outputs);
-  let missingMats=Object.keys(mats).filter(k=>!DB.items[k]);
-  let materialValid=missingMats.length===0;
-  let valid=outputValid&&materialValid;
-  let max=valid?svcMaxCraft(p,mats,sp):0;
-  let matText=Object.keys(mats).map(k=>`${svcHtml(k)} ${mats[k]} (보유 ${(p.inventory&&p.inventory[k])||0})`).join(' · ')||'재료 없음';
-  let rate=svcCraftRate(sk,lv,s);
-  let id=window.__svcCraftRecipes.push({name,product})-1;
-  return `<div style="padding:8px 4px;border-bottom:1px dashed var(--border);">
-    <div style="display:flex;justify-content:space-between;gap:8px;">
-      <b style="font-size:11px;">${sk.emoji||'🛠️'} ${svcHtml(name)} Lv.${lv}${product?` · ${svcHtml(product)}`:''}</b>
-      <span style="font-size:11px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
-    </div>
-    <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">${matText}</div>
-    <div style="font-size:11px;margin-top:2px;">→ ${svcHtml(svcCraftOutputLabel(name,lv,product))} · SP ${sp}/회</div>
-    ${materialValid?'':`<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 재료 DB 미등록: ${missingMats.map(svcHtml).join(', ')}</div>`}
-    ${outputValid?'':`<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 산출물 DB 미등록 — 유령 아이템 생성을 차단했습니다.</div>`}
-    <div style="display:flex;gap:3px;margin-top:5px;">
-      <button class="m-btn" onclick="serviceCraftBatch(${id},1)" ${!valid||max<1?'disabled':''}>1회</button>
-      <button class="m-btn" onclick="serviceCraftBatch(${id},5)" ${!valid||max<1?'disabled':''}>5회</button>
-      <button class="m-btn ok" onclick="serviceCraftBatch(${id},'max')" ${!valid||max<1?'disabled':''}>최대 ${max}</button>
-    </div>
-  </div>`;
-}
-// ── 파머시 — db-production.json 기반 메뉴얼 게이팅 제조 ──
-// 메뉴얼은 보유 조건일 뿐 소모하지 않는다. 성공·실패 무관하게 재료 + 공용 소모(약사발)를 뗀다.
-function svcPharmacyRecipeList(p){
-  let lv=(p.skills&&p.skills['파머시'])||0;
-  return Object.keys(DB.production||{}).filter(rid=>{
-    let r=DB.production[rid];
-    if(!r || r.deferred || r.profession!=='alchemist') return false;
-    let reqLv=(r.requirements&&r.requirements.skillLevel)||1;
-    if(lv<reqLv) return false;
-    let manual=r.requirements&&r.requirements.manual;
-    if(manual && ((p.inventory&&p.inventory[manual])||0)<=0) return false;
-    return true;
-  });
-}
-function svcPharmacyMaxCraft(p,recipe,spCost){
-  let max=20;
-  (recipe.materials||[]).forEach(m=>{ max=Math.min(max, Math.floor(((p.inventory&&p.inventory[m.item])||0)/Math.max(1,m.amount))); });
-  (recipe.sharedConsumption||[]).forEach(m=>{ max=Math.min(max, Math.floor(((p.inventory&&p.inventory[m.item])||0)/Math.max(1,m.amount))); });
-  if(spCost>0) max=Math.min(max, Math.floor((p.sp||0)/spCost));
-  return Math.max(0,max);
-}
-function svcPharmacyCard(rid,recipe){
-  let p=G.player, sk=DB.skills['파머시'], lv=(p.skills&&p.skills['파머시'])||0, s=calcStats();
-  let sp=typeof sk.spCost==='function'?sk.spCost(lv):(sk.spCost||0);
-  let max=svcPharmacyMaxCraft(p,recipe,sp);
-  let matText=(recipe.materials||[]).map(m=>`${svcHtml(m.item)} ${m.amount} (보유 ${(p.inventory&&p.inventory[m.item])||0})`).join(' · ')||'재료 없음';
-  let sharedText=(recipe.sharedConsumption||[]).map(m=>`${svcHtml(m.item)} ${m.amount} (보유 ${(p.inventory&&p.inventory[m.item])||0})`).join(' · ');
-  let outputOk=!!DB.items[recipe.result.item];
-  let matsOk=(recipe.materials||[]).every(m=>!!DB.items[m.item]) && (recipe.sharedConsumption||[]).every(m=>!!DB.items[m.item]);
-  let valid=outputOk&&matsOk;
-  let rate=svcCraftRate(sk,lv,s);
-  let id=window.__svcPharmacyRecipes.push(rid)-1;
-  return `<div style="padding:8px 4px;border-bottom:1px dashed var(--border);">
-    <div style="display:flex;justify-content:space-between;gap:8px;">
-      <b style="font-size:11px;">⚗️ ${svcHtml(recipe.category||'')} · ${svcHtml(recipe.result.item)} x${recipe.result.amount}</b>
-      <span style="font-size:11px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
-    </div>
-    <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">재료: ${matText}</div>
-    ${sharedText?`<div style="font-size:11px;color:var(--text-dim);">공용 소모: ${sharedText}</div>`:''}
-    <div style="font-size:11px;margin-top:2px;">SP ${sp}/회 · 실패해도 재료·공용 소모는 차감됩니다.</div>
-    ${valid?'':'<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 재료/산출물 DB 미등록 — 제조를 차단했습니다.</div>'}
-    <div style="display:flex;gap:3px;margin-top:5px;">
-      <button class="m-btn" onclick="servicePharmacyBatch(${id},1)" ${!valid||max<1?'disabled':''}>1회</button>
-      <button class="m-btn" onclick="servicePharmacyBatch(${id},5)" ${!valid||max<1?'disabled':''}>5회</button>
-      <button class="m-btn ok" onclick="servicePharmacyBatch(${id},'max')" ${!valid||max<1?'disabled':''}>최대 ${max}</button>
-    </div>
-  </div>`;
-}
-window.servicePharmacyBatch = function(idx,requested){
-  let rid=(window.__svcPharmacyRecipes||[])[idx];
-  let recipe=rid && DB.production && DB.production[rid];
-  if(!recipe) return;
-  let p=G.player, name='파머시', sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0;
-  if(!sk||lv<=0) return;
-  if(skillWait(name)){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
-
-  let manual=recipe.requirements&&recipe.requirements.manual;
-  if(manual && ((p.inventory&&p.inventory[manual])||0)<=0){
-    log(`⚠ <b>[${svcHtml(recipe.result.item)}]</b> 제조 메뉴얼이 없습니다: ${svcHtml(manual)}`,'error');
-    return;
-  }
-  if(!DB.items[recipe.result.item] || (recipe.materials||[]).some(m=>!DB.items[m.item]) || (recipe.sharedConsumption||[]).some(m=>!DB.items[m.item])){
-    log(`⚠ <b>[파머시]</b> 재료/산출물이 아이템 DB에 없어 제조를 차단했습니다.`,'error');
-    return;
-  }
-
-  let spCost=typeof sk.spCost==='function'?sk.spCost(lv):(sk.spCost||0);
-  let max=svcPharmacyMaxCraft(p,recipe,spCost);
-  let count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
-  if(count<=0){ log(`⚠ <b>[파머시]</b> 재료·약사발 또는 SP가 부족합니다.`,'warning'); return; }
-
-  let s=calcStats(), success=0, fail=0, attempted=0;
-  for(let i=0;i<count;i++){
-    let matsOk=(recipe.materials||[]).every(m=>((p.inventory&&p.inventory[m.item])||0)>=m.amount)
-      && (recipe.sharedConsumption||[]).every(m=>((p.inventory&&p.inventory[m.item])||0)>=m.amount);
-    if((p.sp||0)<spCost || !matsOk) break;
-    p.sp-=spCost;
-    // 성공/실패 무관 — 재료 + 공용 소모(약사발) 차감. 메뉴얼은 소모하지 않는다.
-    (recipe.materials||[]).forEach(m=>{ p.inventory[m.item]-=m.amount; if(p.inventory[m.item]<=0) delete p.inventory[m.item]; });
-    (recipe.sharedConsumption||[]).forEach(m=>{ p.inventory[m.item]-=m.amount; if(p.inventory[m.item]<=0) delete p.inventory[m.item]; });
-    attempted++;
-    let rate=svcCraftRate(sk,lv,s);
-    if(Math.random()*100<rate){
-      p.inventory[recipe.result.item]=(p.inventory[recipe.result.item]||0)+recipe.result.amount;
-      success++;
-    }else fail++;
-  }
-  if(attempted>0){
-    startSkillWait(name,sk,s);
-    log(`⚗️ <b>[파머시]</b> ${svcHtml(recipe.result.item)} ${attempted}회 제조 · 성공 ${success} / 실패 ${fail}`,(success?'loot':'warning'));
-    if(typeof checkQuestGather==='function') checkQuestGather();
-    svcSave(); updateUI();
-  }
-  svcShowCraftHub(name);
-};
-// ── 화살 제조 — 원작 create_arrow_db. 물건 하나 → 정해진 화살, 실패 없음 ──
-function svcArrowSources(p){ return Object.keys(DB.arrowCraft||{}).filter(k=>((p.inventory&&p.inventory[k])||0)>0); }
-function svcArrowMax(p,src){
-  return Math.max(0,Math.min(100,(p.inventory&&p.inventory[src])||0,Math.floor((p.sp||0)/DB.skills['화살 제조'].spCost)));
-}
-function svcArrowRows(){
-  let p=G.player, sp=DB.skills['화살 제조'].spCost, list=window.__svcArrowSources=svcArrowSources(p);
-  let head=`<div style="padding:8px 4px 4px;"><b style="font-size:11px;">🏹 화살 제조</b> <span style="font-size:11px;color:var(--text-dim);">물건 하나를 화살로 바꿉니다 · 실패 없음 · SP ${sp}/회</span></div>`;
-  if(!list.length) return head+'<div style="padding:4px 4px 10px;color:var(--text-dim);font-size:11px;">화살로 바꿀 수 있는 물건이 가방에 없습니다. 젤로피 · 나무 조각 · 철광석 · 속성석 등으로 만들 수 있습니다.</div>';
-  return head+list.map((src,i)=>{
-    let max=svcArrowMax(p,src), dis=max<1?'disabled':'';
-    let out=Object.entries(DB.arrowCraft[src]).map(([a,n])=>`${svcHtml(a)} ${n}`).join(' · ');
-    return `<div style="padding:6px 4px;border-bottom:1px dashed var(--border);">
-      <div style="font-size:11px;">${(DB.items[src]||{}).emoji||'📦'} <b>${svcHtml(src)}</b> <span style="color:var(--text-dim);">보유 ${p.inventory[src]}</span> → ${out}</div>
-      <div style="display:flex;gap:3px;margin-top:4px;">
-        <button class="m-btn" onclick="serviceArrowCraft(${i},1)" ${dis}>1회</button>
-        <button class="m-btn" onclick="serviceArrowCraft(${i},10)" ${dis}>10회</button>
-        <button class="m-btn ok" onclick="serviceArrowCraft(${i},'max')" ${dis}>최대 ${max}</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-window.serviceArrowCraft = function(idx,requested){
-  let p=G.player, src=(window.__svcArrowSources||[])[idx], make=(DB.arrowCraft||{})[src];
-  if(!make || !((p.skills&&p.skills['화살 제조'])>0)) return;
-  let max=svcArrowMax(p,src), count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
-  if(count<=0){ log('⚠ <b>[화살 제조]</b> 재료 또는 SP가 부족합니다.','warning'); return; }
-  p.sp-=DB.skills['화살 제조'].spCost*count;
-  p.inventory[src]-=count; if(p.inventory[src]<=0) delete p.inventory[src];
-  let got=Object.entries(make).map(([a,n])=>{ p.inventory[a]=(p.inventory[a]||0)+n*count; return `${a} ${(n*count).toLocaleString()}개`; });
-  log(`🏹 <b>[화살 제조]</b> ${svcHtml(src)} ${count}개 → ${got.join(', ')}`,'loot');
-  if(typeof checkQuestGather==='function') checkQuestGather();
-  svcSave(); updateUI(); svcShowCraftHub('화살 제조');
-};
+let svcCraft={skill:'',id:'',stone:'',star:0,last:null};
+function svcCraftPct(v){ return Math.max(1,Math.round(v))+'%'; }
 function svcShowCraftHub(focusName){
-  let p=G.player;
-  window.__svcCraftRecipes=[];
-  window.__svcPharmacyRecipes=[];
-  let learned=Array.from(SVC_CRAFT_SKILLS).filter(n=>((p.skills&&p.skills[n])||0)>0);
-  let rows='';
-  learned.forEach(name=>{
-    if(name==='파머시'){
-      let manualsMissing = svcPharmacyRecipeList(p).length===0;
-      svcPharmacyRecipeList(p).forEach(rid=>{ rows+=svcPharmacyCard(rid,DB.production[rid]); });
-      if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:11px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
-    }else if(name==='화살 제조') rows+=svcArrowRows();
-    else rows+=svcCraftCard(name,null);
+  let p=G.player, learned=Array.from(SVC_CRAFT_SKILLS).filter(n=>svcSkillLv(p,n)>0);
+  if(!learned.length){ openModal('🛠️ 제조','<div class="rf-empty">배운 제조 스킬이 없습니다.</div>',[{label:'닫기',action:()=>{}}]); return; }
+  let skill=learned.includes(focusName)?focusName:learned.includes(svcCraft.skill)?svcCraft.skill:learned[0];
+  svcCraft={...svcCraft,skill,id:'',last:null};
+  let s=calcStats(), ready='', blocked='', count=0, none={stone:'',star:0};
+  svcCraftRecipes(skill).forEach(r=>{
+    let it=DB.items[r.name]||{}, block=svcCraftBlock(p,r,none);
+    let note=r.weaponLv?`무기 레벨 ${r.weaponLv} · ATK ${it.atk}`:skill==='화살 제조'?`${svcHave(p,r.id)}개`:'';
+    let state=skill==='화살 제조'?svcCraftOutText(r,1):`성공 ${svcCraftPct(svcCraftRate(svcCraftOdds(p,s,r,none)))}`;
+    let row=`<button type="button" class="rf-row${block?' off':''}" data-id="${svcHtml(r.id)}" onclick="svcCraftOpen(this.dataset.id)">
+      <span class="rf-name">${it.emoji||'📦'} ${svcHtml(r.name)}${note?` <small>${note}</small>`:''}</span>
+      <span class="rf-state">${svcHtml(state)}${block?` · ${svcHtml(block)}`:''}</span></button>`;
+    if(block){ blocked+=row; count++; } else ready+=row;
   });
-  let head = focusName ? `<div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
-  openModal('🛠️ 제조',head+(rows||'<div style="padding:10px;color:var(--text-dim);">배운 제조 스킬이 없습니다.</div>'),[{label:'닫기',action:()=>{}}]);
+  let pick=learned.length>1?`<label class="cf-pick">만들 종류 <select id="craft-skill" onchange="svcShowCraftHub(this.value)">${learned.map(n=>`<option${n===skill?' selected':''}>${n}</option>`).join('')}</select></label>`:'';
+  let empty=skill==='화살 제조'?'화살로 바꿀 수 있는 물건이 가방에 없습니다. 젤로피, 나무 조각, 철광석, 속성석 등으로 만들 수 있습니다.':'지금 만들 수 있는 것이 없습니다. 아래에서 필요한 재료를 확인하세요.';
+  openModal('🛠️ 제조',`${pick}<div class="eq-section">${svcHtml(skill)} Lv.${svcSkillLv(p,skill)} · 지금 만들 수 있는 것</div>${ready||`<div class="rf-empty">${empty}</div>`}
+    ${blocked?`<details class="rf-blocked"${ready?'':' open'}><summary>아직 만들 수 없는 것 ${count}종</summary>${blocked}</details>`:''}`,[{label:'닫기',action:()=>{}}]);
 }
-window.serviceCraftBatch = function(idx,requested){
-  let recipe=(window.__svcCraftRecipes||[])[idx];
-  if(!recipe) return;
-  let p=G.player, name=recipe.name, sk=DB.skills[name], lv=(p.skills&&p.skills[name])||0;
-  if(!sk||lv<=0) return;
-  if(skillWait(name)){ log(`⏳ <b>[${name}]</b> 쿨타임 중`,'warning'); return; }
-
-  let mats=svcCraftMaterials(name,lv,recipe.product);
-  let missingMats=Object.keys(mats).filter(k=>!DB.items[k]);
-  if(missingMats.length){
-    log(`⚠ <b>[${name}]</b> 재료 DB 미등록: ${missingMats.join(', ')}` ,'error');
-    return;
-  }
-  let spCost=typeof sk.spCost==='function'?sk.spCost(lv):(sk.spCost||0);
-  let outputNames=svcCraftOutputNames(name,lv,recipe.product);
-  if(!svcCraftOutputValid(outputNames)){
-    log(`⚠ <b>[${name}]</b> 산출물이 아이템 DB에 없어 제조를 차단했습니다: ${outputNames.join(', ')}`,'error');
-    return;
-  }
-  let max=svcMaxCraft(p,mats,spCost);
-  let count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
-  if(count<=0){ log(`⚠ <b>[${name}]</b> 재료 또는 SP가 부족합니다.`,'warning'); return; }
-
-  let s=calcStats(), success=0, fail=0, attempted=0, ghostBlocked=false;
-  for(let i=0;i<count;i++){
-    if((p.sp||0)<spCost || !svcHasMats(p,mats,1)) break;
-    let before=svcCloneInventory(p.inventory);
-    p.sp-=spCost;
-    let result=sk.effect(p,s,null,lv);
-    attempted++;
-
-    // 어떤 제조 스킬도 DB 미등록 키를 새로 만들 수 없다.
-    let ghost=Object.keys(p.inventory||{}).find(k=>(p.inventory[k]||0)>(before[k]||0) && !DB.items[k]);
-    if(ghost){
-      p.inventory=before;
-      p.sp+=spCost;
-      attempted--;
-      ghostBlocked=true;
-      log(`⚠ <b>[${name}]</b> 미등록 산출물 "${ghost}" 생성을 감지해 해당 시도를 되돌렸습니다.`,'error');
-      break;
-    }
-    if(result && result.type==='level-up') success++;
-    else if(result && result.type==='error'){
-      p.sp+=spCost;
-      attempted--;
-      break;
-    }else fail++;
-  }
-  if(attempted>0){
-    startSkillWait(name,sk,s);
-    log(`🛠️ <b>[${name}]</b> ${attempted}회 제작 · 성공 ${success} / 실패 ${fail}`,(success?'loot':'warning'));
-    if(typeof checkQuestGather==='function') checkQuestGather();
-    svcSave(); updateUI();
-  }
-  if(!ghostBlocked) svcShowCraftHub(name);
+window.svcShowCraftHub=svcShowCraftHub;
+window.svcCraftOpen=function(id,skill){ svcCraft={...svcCraft,skill:skill||svcCraft.skill,id,last:null}; svcCraftDetail(); };
+window.svcCraftSet=function(key,value){ svcCraft={...svcCraft,[key]:value}; svcCraftDetail(); };
+function svcCraftChoices(p,r,o){
+  let stones=Object.keys(FORGE_ELEMENTS).map(k=>`<option value="${k}"${k===o.stone?' selected':''}>${FORGE_ELEMENTS[k][1]} · ${k} (${svcHave(p,k)}개)</option>`).join('');
+  let stars=[0,1,2,3].filter(n=>n<=(o.stone?2:3)).map(n=>`<option value="${n}"${n===o.star?' selected':''}>${n?`${n}개 · 공격력 +${FORGE_STAR_ATK[n]}`:'넣지 않음'}</option>`).join('');
+  return `<div><dt>속성</dt><dd><select id="craft-stone" aria-label="속성" onchange="svcCraftSet('stone',this.value)"><option value="">넣지 않음</option>${stones}</select></dd></div>
+    <div><dt>별의 조각</dt><dd><select id="craft-star" aria-label="별의 조각" onchange="svcCraftSet('star',this.value)">${stars}</select> 보유 ${svcHave(p,'별의 조각')}개</dd></div>`;
+}
+function svcCraftDetail(){
+  let p=G.player, r=svcCraftRecipe(svcCraft.skill,svcCraft.id);
+  if(!r){ svcShowCraftHub(svcCraft.skill); return; }
+  let s=calcStats(), o=svcCraftOption(r,svcCraft), cost=svcCraftCost(p,r,o), sp=svcCraftSp(p,r);
+  let max=svcCraftMax(p,r,o), block=svcCraftBlock(p,r,o), rate=svcCraftRate(svcCraftOdds(p,s,r,o)), arrow=r.skill==='화살 제조';
+  let out=r.weaponLv?forgedName(r.name,o.stone,o.star):r.name, it=DB.items[out]||{};
+  let mats=Object.keys(cost).map(k=>{
+    let short=svcHave(p,k)<cost[k], f=(DB.forge||{})[k];
+    let make=short&&f&&svcSkillLv(p,f.skill)>0?` <button type="button" class="m-btn" data-id="${k}" data-skill="${f.skill}" onclick="svcCraftOpen(this.dataset.id,this.dataset.skill)">만들기</button>`:'';
+    let src=short&&!make?svcCraftSource(k):'';
+    return `<span class="cf-mat${short?' rf-risk':''}">${svcHtml(k)} ${cost[k]}개 <small>보유 ${svcHave(p,k)}</small>${make}${src?`<small> · ${svcHtml(src)}</small>`:''}</span>`;
+  }).join('');
+  let anvil=r.weaponLv&&SVC_ANVILS.find(a=>svcHave(p,a[0])>0), l=svcCraft.last;
+  let counts=r.weaponLv?[1,5]:[1,10,'max'];
+  openModal('🛠️ 제조',`<div id="craft-result" aria-live="polite">${l?`<div class="rf-said rf-result"><b>${svcHtml(l.title)}</b><small>${svcHtml(l.note)}</small></div>`:''}</div>
+    <div class="rf-head"><b>${it.emoji||'📦'} ${svcHtml(out)}</b><small>${r.weaponLv?`${it.wType} · 무기 레벨 ${r.weaponLv} · ATK ${it.atk}${it.starAtk?` +${it.starAtk}`:''}${it.element?` · ${it.element}`:''} · 카드 소켓 없음`:arrow?`1개 → ${svcHtml(svcCraftOutText(r,1))}`:svcHtml(it.desc||'')}</small></div>
+    <dl class="rf-facts"><div><dt>성공률</dt><dd><b>${svcCraftPct(rate)}</b></dd></div>
+    ${r.weaponLv?svcCraftChoices(p,r,o):''}
+    <div><dt>1회 재료</dt><dd>${mats}</dd></div>
+    ${r.manual?`<div><dt>메뉴얼</dt><dd${svcHave(p,r.manual)?'':' class="rf-risk"'}>${svcHtml(r.manual)} <small>${svcHave(p,r.manual)?'보유 · 줄지 않음':svcHtml('없음 · '+svcCraftSource(r.manual))}</small></dd></div>`:''}
+    ${r.weaponLv?`<div><dt>모루</dt><dd>${anvil?`${anvil[0]} <small>${anvil[1]?`성공률 +${anvil[1]/100}%p · 줄지 않음`:'성공률은 그대로입니다'}</small>`:'없음 <small>없어도 만들 수 있습니다</small>'}</dd></div>`:''}
+    ${sp?`<div><dt>SP</dt><dd>${sp} <small>현재 ${Math.floor(p.sp||0)}</small></dd></div>`:''}</dl>
+    ${rate<100?'<div class="rf-warn">실패해도 재료'+(svcCraftTool(p,r)?'와 도구':'')+'는 사라집니다.</div>':''}
+    <div class="rf-auto">${counts.map(n=>{
+      let real=n==='max'?max:n, off=block||real>max||real<1;
+      return `<button type="button" class="m-btn${n===1?' ok':''}" data-craft="${n}"${off?' disabled':''} onclick="serviceCraft('${n}')">${n==='max'?`최대 ${max}회`:`${n}회`}</button>`;
+    }).join('')}</div>
+    <div class="rf-have" id="craft-wait">${svcHtml(block)}</div>`,
+    [{label:'목록으로',close:false,action:()=>svcShowCraftHub(r.skill)},{label:'닫기',action:()=>{}}]);
+  svcCraftWait(r.skill);
+}
+// 대기 시간이 끝나면 단추를 되살린다
+function svcCraftWait(skill){
+  let box=document.getElementById('craft-wait'), left=skillWait(skill);
+  if(!box||!left) return;
+  let buttons=Array.from(document.querySelectorAll('[data-craft]')).filter(b=>!b.disabled);
+  buttons.forEach(b=>{ b.disabled=true; });
+  (function tick(){
+    if(!box.isConnected) return;
+    let ms=skillWait(skill);
+    box.textContent=ms?`다시 만들기까지 ${waitLabel(ms)}`:'';
+    if(ms) setTimeout(tick,Math.min(ms,250)); else buttons.forEach(b=>{ b.disabled=false; });
+  })();
+}
+window.serviceCraft=function(requested){
+  let p=G.player, r=svcCraftRecipe(svcCraft.skill,svcCraft.id);
+  if(!r||skillWait(r.skill)) return;
+  let o=svcCraftOption(r,svcCraft), block=svcCraftBlock(p,r,o);
+  if(block){ log(`⚠ <b>[${r.skill}]</b> ${svcHtml(block)}`,'warning'); svcCraftDetail(); return; }
+  let max=svcCraftMax(p,r,o), count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
+  let s=calcStats(), odds=svcCraftOdds(p,s,r,o), sp=svcCraftSp(p,r), out=r.weaponLv?{[forgedName(r.name,o.stone,o.star)]:1}:r.out;
+  if(Object.keys(out).some(k=>!DB.items[k])) return;
+  let success=0, used=svcCraftCost(p,r,o);
+  p.sp-=sp*count;
+  Object.keys(used).forEach(k=>{ used[k]*=count; p.inventory[k]-=used[k]; if(p.inventory[k]<=0) delete p.inventory[k]; });
+  for(let i=0;i<count;i++) if(svcCraftRoll(odds)) success++;
+  if(success) Object.keys(out).forEach(k=>{ p.inventory[k]=(p.inventory[k]||0)+out[k]*success; });
+  startSkillWait(r.skill,DB.skills[r.skill],s);
+  let got=svcCraftOutText({out},success), name=Object.keys(out)[0];
+  let tally=`${count}회 시도 · 성공 ${success} · 실패 ${count-success}`;
+  svcCraft.last={title:success?`${got} 완성`:`${name}${josa(name,'을를')} 만들지 못했습니다`,
+    note:`${tally} · 사용 ${Object.entries(used).map(([k,n])=>`${k} ${n}`).join(', ')}`};
+  log(`🛠️ <b>[${r.skill}]</b> ${svcHtml(success?got+' 완성':name+' 실패')} (${tally})`,success?'loot':'warning');
+  if(typeof checkQuestGather==='function') checkQuestGather();
+  svcSave(); updateUI(); svcCraftDetail();
 };
 
 // 기존 useSkill은 전투/일반 스킬의 정본으로 그대로 두고 제조 계열만 메뉴로 라우팅.
