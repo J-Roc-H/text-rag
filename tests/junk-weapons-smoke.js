@@ -21,14 +21,13 @@ const W = {
   '풍마수리검 열화': [13303, '풍마수리검', 185, 4, 0, 150, 39000, '후우마 블레이즈', ''] };
 const ctx = { DB: { items } }; vm.createContext(ctx);
 vm.runInContext([html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')), extractFunction(html, 'function canonicalItemName(baseName){'),
-  extractFunction(html, 'function buildEquipKey(baseName, slots, cards, refine){'), extractFunction(html, 'function migrateItemKey(key){'),
-  'this.allow=(function(){' + html.slice(html.indexOf('const JOB_WEAPON_ALLOW'), html.indexOf('// 직업 티어')) + 'return JOB_WEAPON_ALLOW;})();'].join('\n'), ctx);
+  extractFunction(html, 'function buildEquipKey(baseName, slots, cards, refine){'), extractFunction(html, 'function migrateItemKey(key){')].join('\n'), ctx);
 for (const [k, [id, wt, atk, lv, slots, weight, sell, old, job]] of Object.entries(W)) {
   const v = items[k]; assert(v && ref[k].id === id && !v._stub, k);
   assert.deepStrictEqual([v.type, v.wType, v.atk, v.weaponLv, v.slots, v.weight, v.sell], ['무기', wt, atk, lv, slots, weight, sell], k);
   if (old) { assert(!items[old], old); assert.strictEqual(ctx.migrateItemKey(old), k); }
   assert.strictEqual(ctx.migrateItemKey(k), k); assert(mons.some(m => k in m.drops) && !mons.some(m => old && old in m.drops), `드롭 ${k}`);
-  if (job) assert(ctx.allow[job].includes(wt), `${job} ${k}`); else assert(!Object.values(ctx.allow).some(a => a.includes(wt)), k);
+  const who = v.upperJobs || v.jobs; if (job) assert(who.includes(job) || who.includes({ JOB_SNP: 'JOB_HNT', JOB_MIN: 'JOB_BRD', JOB_GYP: 'JOB_DNC', JOB_STK: 'JOB_ROG' }[job]), `${job} ${k}`); else assert.deepStrictEqual(who, [], k);
 }
 assert.strictEqual(Object.keys(W).length, 23);
 

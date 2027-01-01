@@ -174,7 +174,8 @@ function setup(extraItems) {
 {
   // JOB_NAME2CODE는 api 생성 시점에 DB.jobName2Code를 한 번 읽어 고정하므로(실제
   // 부트스트랩의 window.JOB_NAME2CODE=DB.jobName2Code 재현), api를 만들기 전에 세팅한다.
-  const DB = makeDB({ '대검': { type:'무기', atk: 50, wType: '양손검', weaponLv: 1 } });
+  const DB = makeDB({ '대검': { type:'무기', atk: 50, wType: '양손검', weaponLv: 1, jobs: ['JOB_SWD'] } });
+  DB.jobCode = { JOB_SWD: '소드맨', JOB_MG: '마법사' };
   DB.jobName2Code = { '마법사': 'JOB_MG' }; // 실제 부트스트랩의 DB.jobCode 역인덱스를 축약 재현
   const p = makePlayer();
   p.job = '마법사';

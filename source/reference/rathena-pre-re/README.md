@@ -112,3 +112,4 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | commit | `e985006171d2eb320ee512a653f4c83aea3d81b6` |
 | 내용 | 장비·소모품의 원작 번호·구매가·판매가·요구 레벨(`base`), 도시별 원작 판매품(`shops`), 원작에 없지만 남긴 판매품(`keep`) |
 | 쓰는 곳 | `tests/shop-canon-smoke.js`가 `db-items.json`·`db-npcs.json`과 대조한다 |
+| 무기 직업 제한 | `weaponJobs` 224종(원작 `Jobs`·`Gender`), `ownWeaponJobs` 9종(원작에 없는 게임 고유 무기라 예전 조건 그대로) |

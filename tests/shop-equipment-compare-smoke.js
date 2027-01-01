@@ -99,7 +99,8 @@ function setup(extraItems) {
 // E — 직업 제한: 상점 후보가 장착 불가면 blocked=true(수치 비교 없음)
 // ══════════════════════════════════════════════
 {
-  const DB = makeDB({ '대검': { type:'무기', atk: 50, wType: '양손검', weaponLv: 1 } });
+  const DB = makeDB({ '대검': { type:'무기', atk: 50, wType: '양손검', weaponLv: 1, jobs: ['JOB_SWD'] } });
+  DB.jobCode = { JOB_SWD: '소드맨', JOB_MG: '마법사' };
   DB.jobName2Code = { '마법사': 'JOB_MG' };
   const p = makePlayer();
   p.job = '마법사';

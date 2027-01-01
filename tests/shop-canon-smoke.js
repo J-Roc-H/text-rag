@@ -33,7 +33,7 @@ const codes = JSON.parse(html.match(/id="db-job-code"[^>]*>([\s\S]*?)<\/script>/
 const asked = [], logs = [];
 const ctx = { DB: { items, jobCode: codes }, G: {}, josa: () => '이', log: m => logs.push(m), updateUI() {}, showInvModal() {}, isBerserk: () => false, normalizeJob: x => x, JOB_NAME2CODE: Object.fromEntries(Object.entries(codes).map(([c, n]) => [n, c])), confirm: m => { asked.push(m); return ctx.yes; }, yes: false };
 vm.createContext(ctx);
-vm.runInContext(cut('function parseItem(name)', '/** 장비 인스턴스 키') + cut('const JOB_WEAPON_ALLOW', 'const EQUIP_COMPARE_STAT_FIELDS').replace(/\/\/ \[P1-C\] 정본 비교[\s\S]*$/, '').split('// ── 퀘스트 kill/gather')[0], ctx);
+vm.runInContext(cut('function parseItem(name)', '/** 장비 인스턴스 키') + cut('const EQUIP_SLOT_TYPES', 'const EQUIP_COMPARE_STAT_FIELDS').replace(/\/\/ \[P1-C\] 정본 비교[\s\S]*$/, '').split('// ── 퀘스트 kill/gather')[0], ctx);
 const P = (lv, inv, equip) => (ctx.G.player = { job: '기사', baseLv: lv, inventory: inv, equip: equip || {} });
 let p = P(32, { 크레이모어: 1 }); ctx.equipItem('크레이모어'); assert(!p.equip['무기'] && p.inventory['크레이모어'] === 1 && /요구 레벨 <b>33/.test(logs.pop()));
 p = P(33, { 크레이모어: 1 }); ctx.equipItem('크레이모어'); assert.strictEqual(p.equip['무기'], '크레이모어');
@@ -55,7 +55,7 @@ assert.deepStrictEqual(['기사', '로드나이트', '하이위저드', '노비�
 assert(!wear('로드나이트', '디바인 클로스', 54) && wear('로드나이트', '디바인 클로스', 55));
 assert.deepStrictEqual(['바드', '클로운', '집시'].map(j => wear(j, '첼로')), [false, true, false]); assert(wear('집시', '추 채찍'));
 // 직업이 정해진 방어구·장신구: 원작 표와 같고, 전승 직업은 전승 전 직업의 조건을 따른다
-assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.jobs).map(([k, v]) => [k, v.jobs])), ref.jobs);
+assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.jobs && v.type !== '무기').map(([k, v]) => [k, v.jobs])), ref.jobs);
 assert(Object.keys(ref.jobs).length > 370 && Object.values(ref.jobs).every(l => l === 'noNovice' || l.every(c => codes[c])));
 const can = (k, ...js) => js.map(j => wear(j, k)).join();
 assert.strictEqual(can('플레이트', '마법사', '소드맨', '크루세이더', '로드나이트', '하이위저드'), 'false,true,true,true,false');
@@ -65,6 +65,21 @@ assert.strictEqual(can('활골무', '바드', '집시', '복사'), 'true,true,fa
 const label = k => ctx.equipJobRule({ job: '노비스' }, items[k]).label;
 assert.deepStrictEqual(['플레이트', '풀 플레이트 아머', '풀잎', '천사의 투구', '팔목토시', '코이프', '우든 메일'].map(label), ['소드맨 계열 전용', '크루세이더 전용', '1차 직업 이상', '2차 직업 이상', '이 게임에 없는 직업 전용', '프리스트·어쌔신 전용', '소드맨 계열·상인 계열 전용']);
 for (const [k, l] of Object.entries(ref.jobs)) if (l.length) assert(Object.values(codes).some(j => wear(j, k)), `찰 직업이 없다 ${k}`);
+// 무기도 종류가 아니라 물건마다: 원작 표와 같고, 조건이 빠진 무기가 없다. 원작에 없는 고유 무기 9종만 예전 그대로
+const WJ = { ...ref.weaponJobs, ...ref.ownWeaponJobs }, arms = Object.entries(items).filter(([, v]) => v.type === '무기');
+assert.deepStrictEqual(Object.fromEntries(arms.filter(([, v]) => !v.upperJobs).map(([k, v]) => [k, v.jobs])), WJ);
+assert(arms.length === 280 && Object.keys(ref.ownWeaponJobs).length === 9 && Object.keys(ref.ownWeaponJobs).every(k => !ref.base[k]) && Object.keys(ref.weaponJobs).every(k => ref.base[k]));
+const before = vm.runInContext('JOB_BEFORE_REBIRTH', ctx);
+for (const [k, l] of Object.entries(WJ)) for (const [c, j] of Object.entries(codes)) assert.strictEqual(wear(j, k), l === 'all' || (l === 'noNovice' ? (before[c] || c) !== 'JOB_NOV' : l.includes(before[c] || c)), `${j} ${k}`);
+for (const [k, l] of Object.entries(ref.upper)) for (const [c, j] of Object.entries(codes)) assert.strictEqual(wear(j, k), l.includes(c), `${j} ${k}`);
+assert.strictEqual(can('나이프', '노비스', '마법사', '궁수', '기사', '복사', '몽크'), 'true,true,true,true,false,false');
+assert.strictEqual(can('크레이모어', '소드맨', '기사', '크루세이더'), 'false,true,true'); assert.strictEqual(can('골든 메이스', '기사', '프리스트'), 'false,true');
+assert.strictEqual(can('헌터보우', '헌터', '스나이퍼', '바드', '댄서'), 'true,true,false,false'); assert.strictEqual(can('바이올린', '바드', '댄서'), 'true,false'); assert.strictEqual(can('메스', '하이위저드', '위저드'), 'true,false');
+assert.deepStrictEqual(['나이프', '다마스커스', '무라사메', '소드', '알바레스트', '스타더스트 블레이드'].map(label), ['복사 계열 제외', '1차 직업 이상, 복사 계열 제외', '이 게임에 없는 직업 전용', '소드맨 계열·도둑 계열·상인 계열·노비스 전용', '궁수 계열·도둑·로그 전용', '노비스 전용']);
+assert.strictEqual(ctx.equipJobRule({ job: '노비스' }, items['발뭉']), null);
+asked.length = 0; ctx.yes = false; p = P(99, {}, { 무기: '골든 메이스' }); ctx.unequipItem('무기'); assert(p.equip['무기'] === '골든 메이스' && asked.length === 1, '이미 찬 무기는 그대로');
+ctx.yes = true;
+
 // 시작 장비는 노비스가 다시 찰 수 있는 것만. 무기는 지망별로 전직 뒤 쓰는 것이라 뺀다
 for (const m of html.matchAll(/^      equip:(\{"무기".*?\}),/gm)) for (const [s, k] of Object.entries(JSON.parse(m[1]))) if (s !== '무기') assert(wear('노비스', k), `시작 장비 ${k}`);
 

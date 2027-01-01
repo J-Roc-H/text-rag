@@ -21,7 +21,7 @@ function setup(job) { const p = makePlayer(); Object.assign(p, { job, baseLv: 99
 let hands = 0;
 for (const [k, t] of rows) {
   const wt = t.replace(/\d/, ''), two = t.endsWith('2') || wt === '활', v = items[k], can = j => !setup(j).api.resolveEquipSlot(setup(j).p, v).blocked;
-  const { p, api } = setup([JOB[wt], ...(v.upperJobs || []).map(c => codes[c])].find(can)); // 전승 직업 전용이면 찰 수 있는 직업으로
+  const { p, api } = setup([JOB[wt], ...Object.values(codes)].find(can)); // 그 직업이 못 차는 물건이면 찰 수 있는 직업으로
   assert(v && v.wType === wt, k); if (v.hands) { hands++; assert.strictEqual(v.hands, two ? 2 : 1, k); }
   p.equip['방패'] = '가드'; p.inventory[k] = 1;
   assert.strictEqual(api.getEquipmentComparison(k, v).shieldRemoved || null, two ? '가드' : null, '비교 ' + k);
@@ -31,12 +31,12 @@ for (const [k, t] of rows) {
 }
 assert.strictEqual(hands, Object.values(items).filter(v => v.hands).length);
 
-// 2. 창 수련이 롱기누스의 창에도 적용되고, 찰 직업이 없는 종류는 총과 풍마수리검뿐
+// 2. 창 수련이 롱기누스의 창에도 적용되고, 찰 직업이 없는 것은 총·풍마수리검·닌자 단검뿐
 const atk = lv => { const { p, api } = setup('로드나이트'); p.equip['무기'] = '롱기누스의 창'; p.skills = { '창 수련': lv }; return api.calcStats(p).weaponAtk; };
 assert.strictEqual(atk(10) - atk(0), 40);
 const jobs = Object.keys(DB.jobName2Code); assert(jobs.length > 30);
 const who = jobs.map(j => setup(j)), none = new Set(Object.values(items).filter(v => v.type === '무기' && who.every(({ p, api }) => api.resolveEquipSlot(p, v).blocked)).map(v => v.wType));
-assert.deepStrictEqual([...none].sort(), ['라이플', '리볼버', '유탄발사기', '풍마수리검']);
+assert.deepStrictEqual([...none].sort(), ['단검', '라이플', '리볼버', '유탄발사기', '풍마수리검']); // 단검은 닌자 전용 4종
 // 3. 양손 무기를 든 채 방패를 차면 무기가 가방으로. 한손이면 둘 다. 카타르는 양손
 for (const [job, k, two] of [['로드나이트', '+7 롱기누스의 창', 1], ['로드나이트', '궁그닐', 0], ['어쌔신', '쥬르', 1], ['어쌔신', '어새신대거', 0], ['로드나이트', '크레이모어', 1], ['헌터', '보우', 1]]) {
   const { p, api } = setup(job); p.equip['무기'] = k; p.inventory['가드'] = 1;
