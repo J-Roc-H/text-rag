@@ -84,10 +84,10 @@ function env(inventory, battles, roll) {
   assert.strictEqual(ctx.useItem(APPLE, true), false); assert.strictEqual(p.inventory[APPLE], 1);
   assert.strictEqual(ctx.useItem('휴대용 알 부화기'), false); assert.strictEqual(p.inventory['휴대용 알 부화기'], 1);
 }
-{ // 자료: 테이밍 26종 모두 재료 → 펫 → 게임 몬스터가 하나로 이어진다
+{ // 자료: 테이밍 27종 모두 재료 → 펫 → 게임 몬스터가 하나로 이어진다
   const { ctx } = env({}, [], 0), names = new Set(Object.values(monsters).map((m) => m.name));
   const tame = Object.keys(DB.items).filter((k) => DB.items[k].effect === 'tame');
-  assert.strictEqual(tame.length, 26);
+  assert.strictEqual(tame.length, 27);
   for (const item of tame) {
     const d = DB.pets.pets[ctx.companionPetByTameItem(item)];
     assert(d && names.has(d.name), item); assert(d.captureRate > 0, item); assert(DB.items[d.food], item);

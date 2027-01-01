@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import build_equip_effects as b
 
 items, ref, plan = b.plan()
-assert len(ref) == 1030, len(ref)
+assert len(ref) == 1070, len(ref)
 diff = [k for k, (f, left) in plan.items() if b.current(items[k]) != f or items[k].get('notWorking', []) != left]
 assert not diff, ('원작과 다름', diff[:10])
 for k, r in ref.items():   # 예전에 효과 몫까지 합쳐 적혀 있던 기본 성능
@@ -14,7 +14,7 @@ print('OK - 장비', len(plan), '종의 효과가 원작 Script 변환 결과와
 
 for k, (f, left) in plan.items():
     d = items[k]['desc']
-    assert f or left, ('조용히 아무 효과도 없음', k)
+    assert f or left or not ref[k]['script'], ('조용히 아무 효과도 없음', k)
     assert not re.search(r'\bbonus\d?\b|autobonus|getrefine|Eff_|Ele_|RC_', d), ('설명에 원작 코드가 남음', k)
     assert bool(left) == ('아직 작동 안 함' in d), k
 raw = [k for k, v in items.items() if v['type'] != '카드' and re.search(r'\bbonus\d? b|autobonus', v.get('desc', ''))]

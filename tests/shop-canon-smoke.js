@@ -47,8 +47,8 @@ ctx.yes = true; ctx.equipItem('소드'); assert(p.equip['무기'] === '소드' &
 asked.length = 0; ctx.unequipItem('무기'); assert(!asked.length && p.inventory['소드'] === 1);
 
 // 전승 직업 전용: 원작 표와 같고, 전승하지 않았거나 직업이 다르면 못 찬다. 이미 찬 것은 그대로
-assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.upperJobs).map(([k, v]) => [k, v.upperJobs])), ref.upper);
-assert(Object.keys(ref.upper).length === 127 && Object.values(ref.upper).flat().every(c => codes[c] && /하이|로드나이트|팔라딘|프로페서|스나이퍼|클로운|집시|챔피언|어쌔신크로스|스토커|화이트스미스|크리에이터/.test(codes[c])));
+assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.upperJobs && v.type !== '소모품').map(([k, v]) => [k, v.upperJobs])), ref.upper);
+assert(Object.keys(ref.upper).length === 140 && Object.values(ref.upper).flat().every(c => codes[c] && /하이|로드나이트|팔라딘|프로페서|스나이퍼|클로운|집시|챔피언|어쌔신크로스|스토커|화이트스미스|크리에이터/.test(codes[c])));
 const wear = (job, k, lv) => { const q = P(lv || 99, { [k]: 1 }); q.job = job; ctx.equipItem(k); return Object.values(q.equip).includes(k); };
 assert.deepStrictEqual(['로그', '스토커', '로드나이트'].map(j => wear(j, '쉐도우 가드')), [false, true, false]); assert(/전승 직업 전용\(스토커\)/.test(logs.join()));
 assert.deepStrictEqual(['기사', '로드나이트', '하이위저드', '노비스 하이'].map(j => wear(j, '발키리투구')), [false, true, true, false]);
@@ -68,7 +68,7 @@ for (const [k, l] of Object.entries(ref.jobs)) if (l.length) assert(Object.value
 // 무기도 종류가 아니라 물건마다: 원작 표와 같고, 조건이 빠진 무기가 없다. 원작에 없는 고유 무기 9종만 예전 그대로
 const WJ = { ...ref.weaponJobs, ...ref.ownWeaponJobs }, arms = Object.entries(items).filter(([, v]) => v.type === '무기');
 assert.deepStrictEqual(Object.fromEntries(arms.filter(([, v]) => !v.upperJobs).map(([k, v]) => [k, v.jobs])), WJ);
-assert(arms.length === 280 && Object.keys(ref.ownWeaponJobs).length === 9 && Object.keys(ref.ownWeaponJobs).every(k => !ref.base[k]) && Object.keys(ref.weaponJobs).every(k => ref.base[k]));
+assert(arms.length === 320 && Object.keys(ref.ownWeaponJobs).length === 9 && Object.keys(ref.ownWeaponJobs).every(k => !ref.base[k]) && Object.keys(ref.weaponJobs).every(k => ref.base[k]));
 const before = vm.runInContext('JOB_BEFORE_REBIRTH', ctx);
 for (const [k, l] of Object.entries(WJ)) for (const [c, j] of Object.entries(codes)) assert.strictEqual(wear(j, k), l === 'all' || (l === 'noNovice' ? (before[c] || c) !== 'JOB_NOV' : l.includes(before[c] || c)), `${j} ${k}`);
 for (const [k, l] of Object.entries(ref.upper)) for (const [c, j] of Object.entries(codes)) assert.strictEqual(wear(j, k), l.includes(c), `${j} ${k}`);

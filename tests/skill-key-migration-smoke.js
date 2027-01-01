@@ -58,5 +58,5 @@ console.log('skill-key-migration-smoke: PASS');
   assert.deepEqual(p.skills,{연환전신장:5,맹룡과강:5,기습:4,'화살 감아 던지기':5,육합권:7});
   assert.equal(api.migrateSkillKeys(p),false);
   assert.equal(p.skillPoints,10);
-  assert.equal(p._skillRefund,8);
+  assert.equal(p._skillRefund.reduce((sum,r)=>sum+r.over,0),8);
 }

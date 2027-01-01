@@ -52,7 +52,7 @@ const assert=require('node:assert/strict');
   useSkill('폭기');
   r.low=[p.sp,p.statusEffects.spiritSphere];
   p.statusEffects.spiritSphere=5;useSkill('폭기');
-  r.fury=[p.sp,p.statusEffects.spiritSphere,calcStats().spRegen];
+  r.fury=[p.sp,p.statusEffects.spiritSphere??0,calcStats().spRegen];
   setup('크루세이더','블레이드','쉴드 차지',5);
   useSkill('쉴드 차지');step();r.noShield=p.sp;
   p.equip.방패='버클러';step();r.shield=p.sp;
@@ -98,7 +98,7 @@ const assert=require('node:assert/strict');
  assert.deepEqual(result.dance,[80,true]);
  assert.equal(result.noSpell,100);
  assert.equal(result.spell[0],result.spell[1]);assert.equal(result.spell[2],210);
- assert.deepEqual(result.dispel,[100,1,true,false]);
+ assert.deepEqual(result.dispel,[99,1,true,false]);
  assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -15489,7 +15489,7 @@
   "아후라 마즈다": {
     "type": "방패",
     "emoji": "☀️",
-    "desc": "신화 속 최강의 방패. 모든 능력치 +50 / MDEF +99 / Max HP +200% / 인간형에게 받는 피해 -95% / 근접 물리 피해의 100% 반사 / 몬스터 정보 Lv.1 사용 가능 / 풀 스트립 Lv.5 사용 가능 / 마법력 증폭 Lv.10 사용 가능 ※ 아직 작동 안 함: 방패 파괴 방지, 풀 케미컬 프로텍션 스킬 사용, 젬스톤 소모 없음, 이동 속도 증가, 피격 경직 없음",
+    "desc": "신화 속 최강의 방패. 모든 능력치 +50 / MDEF +99 / Max HP +200% / 인간형에게 받는 피해 -95% / 근접 물리 피해의 100% 반사 / 몬스터 정보 Lv.1 사용 가능 / 풀 스트립 Lv.5 사용 가능 / 마법력 증폭 Lv.10 사용 가능 / 스킬에 젬스톤을 쓰지 않음 ※ 아직 작동 안 함: 방패 파괴 방지, 풀 케미컬 프로텍션 스킬 사용, 이동 속도 증가, 피격 경직 없음",
     "str": 50,
     "agi": 50,
     "vit": 50,
@@ -15507,10 +15507,10 @@
       "마법력 증폭": 10
     },
     "maxHpPct": 200,
+    "noGemstone": true,
     "notWorking": [
       "방패 파괴 방지",
       "풀 케미컬 프로텍션 스킬 사용",
-      "젬스톤 소모 없음",
       "이동 속도 증가",
       "피격 경직 없음"
     ],
@@ -22810,13 +22810,28 @@
     "weightSrc": "official"
   },
   "독약병": {
-    "type": "잡템",
+    "type": "소모품",
     "emoji": "☠️",
-    "desc": "치명적인 독이 든 병.",
+    "desc": "어쌔신크로스만 마실 수 있는 독. 60초 동안 공격속도 20% 증가, 대신 독에 걸린다. 다른 직업은 마시면 목숨을 잃으므로 쓸 수 없다.",
+    "effect": "aspd",
+    "aspdRate": 0.2,
+    "aspdTurns": 60,
+    "selfStatus": [
+      [
+        "poison",
+        1,
+        60
+      ]
+    ],
+    "upperJobs": [
+      "JOB_SIN"
+    ],
     "buy": 0,
     "sell": 2500,
     "weight": 10,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "noBox": true,
+    "_aegis": "Poison_Bottle"
   },
   "카카오": {
     "type": "잡템",
@@ -23050,13 +23065,17 @@
     "weightSrc": "official"
   },
   "이그드라실의 나뭇잎": {
-    "type": "잡템",
+    "type": "소모품",
     "emoji": "🍃",
-    "desc": "세계수 이그드라실의 잎사귀.",
-    "buy": 0,
+    "desc": "쓰러지면 그 자리에서 최대 HP의 10%로 한 번 되살아난다. 미리 써 둔다.",
+    "effect": "revive",
+    "reviveHp": 0.1,
+    "buy": 4000,
     "sell": 2000,
     "weight": 10,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "noBox": true,
+    "_aegis": "Leaf_Of_Yggdrasil"
   },
   "러프 윈드": {
     "type": "잡템",
@@ -25944,11 +25963,9 @@
     "emoji": "🃏",
     "target": "투구_상단",
     "suffix": "오브 젬스톤",
-    "desc": "스킬 SP 소모 +25% ※ 아직 작동 안 함: 젬스톤 소모 없음",
+    "desc": "스킬 SP 소모 +25% / 스킬에 젬스톤을 쓰지 않음",
     "spCostRatePct": 25,
-    "notWorking": [
-      "젬스톤 소모 없음"
-    ],
+    "noGemstone": true,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -33958,14 +33975,19 @@
     "weightSrc": "official"
   },
   "가시열매": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🌵",
+    "desc": "HP를 150~300, SP를 20~30 회복한다.",
+    "healMin": 150,
+    "healMax": 300,
+    "spMin": 20,
+    "spMax": 30,
     "buy": 0,
     "sell": 270,
     "weight": 6,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Prickly_Fruit"
   },
   "가렛": {
     "type": "잡템",
@@ -34566,24 +34588,36 @@
     "weightSrc": "official"
   },
   "프로스트 다이버 1레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🧊",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 프로스트 다이버 Lv.1을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "프로스트 다이버",
+      1
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Cold_Scroll_2_1"
   },
   "콜드 볼트 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "❄️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 콜드 볼트 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "콜드 볼트",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Cold_Scroll_1_5"
   },
   "너구리인형": {
     "type": "잡템",
@@ -34694,14 +34728,17 @@
     "weightSrc": "official"
   },
   "알": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🥚",
+    "desc": "HP를 33~42 회복한다.",
+    "healMin": 33,
+    "healMax": 42,
     "buy": 0,
     "sell": 10,
     "weight": 3,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Egg"
   },
   "달걀껍질 조각": {
     "type": "잡템",
@@ -34775,14 +34812,20 @@
     "_stub": true
   },
   "어스 스파이크 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "⛰️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 어스 스파이크 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "어스 스파이크",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Earth_Scroll_1_5"
   },
   "대지의 채찍": {
     "type": "무기",
@@ -35072,14 +35115,17 @@
     "weightSrc": "official"
   },
   "레몬": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🍋",
+    "desc": "SP를 10~20 회복한다.",
+    "spMin": 10,
+    "spMax": 20,
     "buy": 0,
     "sell": 30,
     "weight": 4,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Lemon"
   },
   "로제타스톤 조각": {
     "type": "잡템",
@@ -35409,24 +35455,36 @@
     "upperJobs": ["JOB_GYP"]
   },
   "라이트닝 볼트 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "⚡",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 라이트닝 볼트 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "라이트닝 볼트",
+      3
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Wind_Scroll_1_3"
   },
   "라이트닝 볼트 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "⚡",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 라이트닝 볼트 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "라이트닝 볼트",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Wind_Scroll_1_5"
   },
   "톱니바퀴": {
     "type": "잡템",
@@ -35695,23 +35753,21 @@
   },
   "반혼부": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "📜",
+    "desc": "혼을 불러들이는 부적. 원작에서도 쓰는 효과가 없다. 화살 재료로 쓸 수 있다.",
     "buy": 0,
     "sell": 50,
     "weight": 10,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "조직의단결력": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "🤝",
+    "desc": "길드 경험치를 올리는 물건. 이 게임에는 길드가 없어 파는 용도다.",
     "buy": 0,
     "sell": 1,
     "weight": 50,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "멈추지 않는 심장": {
     "type": "잡템",
@@ -35990,24 +36046,34 @@
     "weightSrc": "official"
   },
   "힐 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💚",
+    "desc": "마법이 담긴 스크롤. SP 없이 자신에게 힐 Lv.3을 시전한다.",
+    "useSkill": [
+      "힐",
+      3
+    ],
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Holy_Scroll_1_3"
   },
   "힐 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💚",
+    "desc": "마법이 담긴 스크롤. SP 없이 자신에게 힐 Lv.5을 시전한다.",
+    "useSkill": [
+      "힐",
+      5
+    ],
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Holy_Scroll_1_5"
   },
   "신관의 가면": {
     "type": "잡템",
@@ -36175,14 +36241,22 @@
     "weightSrc": "official"
   },
   "악어구이 야채찜": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🐊",
+    "desc": "20분 동안 AGI +7. 최대 HP의 8% 회복. 최대 SP의 2% 회복.",
+    "buff": {
+      "key": "food_agi",
+      "secs": 1200,
+      "v": 7
+    },
+    "hpPct": 8,
+    "spPct": 2,
     "buy": 0,
     "sell": 20000,
     "weight": 80,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Agi_Dish07"
   },
   "시계탑의 열쇠": {
     "type": "잡템",
@@ -36447,14 +36521,20 @@
     "weightSrc": "official"
   },
   "암수": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🌑",
+    "desc": "180초 동안 무기에 암속성을 부여한다.",
+    "buff": {
+      "key": "enchantArms",
+      "secs": 180,
+      "v": "암속성"
+    },
     "buy": 0,
     "sell": 1,
     "weight": 3,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Water_Of_Darkness"
   },
   "암흑의 의지": {
     "type": "잡템",
@@ -36751,14 +36831,17 @@
     "weightSrc": "official"
   },
   "새우": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🦐",
+    "desc": "HP를 117~192 회복한다.",
+    "healMin": 117,
+    "healMax": 192,
     "buy": 0,
     "sell": 250,
     "weight": 4,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Prawn"
   },
   "6레벨 요리책": {
     "type": "잡템",
@@ -36877,24 +36960,36 @@
     "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "소울 스트라이크 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💀",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 소울 스트라이크 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "소울 스트라이크",
+      3
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Ghost_Scroll_1_3"
   },
   "소울 스트라이크 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💀",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 소울 스트라이크 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "소울 스트라이크",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Ghost_Scroll_1_5"
   },
   "유리구슬": {
     "type": "잡템",
@@ -36993,13 +37088,12 @@
   },
   "궁중의 조리기구": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "🍳",
+    "desc": "요리를 만드는 도구. 이 게임에는 요리 제작이 없어 파는 용도다.",
     "buy": 0,
     "sell": 2500,
     "weight": 7,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "자르곤": {
     "type": "잡템",
@@ -37011,14 +37105,20 @@
     "weightSrc": "official"
   },
   "작은 물병": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💧",
+    "desc": "90초 동안 무기에 수속성을 부여한다.",
+    "buff": {
+      "key": "frostWeapon",
+      "secs": 90,
+      "v": "수속성"
+    },
     "buy": 0,
     "sell": 400,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Tiny_Waterbottle"
   },
   "잘 구운 쿠키": {
     "type": "소모품",
@@ -37106,13 +37206,12 @@
   },
   "마패": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "🐎",
+    "desc": "이동 속도를 올리는 증표. 이 게임에는 캐릭터의 이동 속도가 없어 파는 용도다.",
     "buy": 0,
     "sell": 725,
     "weight": 3,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "쥬빌레": {
     "type": "잡템",
@@ -37738,14 +37837,17 @@
     "_aegis": "Pet_Incubator"
   },
   "포도": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🍇",
+    "desc": "SP를 10~15 회복한다.",
+    "spMin": 10,
+    "spMax": 15,
     "buy": 0,
     "sell": 100,
     "weight": 2,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Grape"
   },
   "포도 쥬스": {
     "type": "소모품",
@@ -37956,44 +38058,68 @@
     "weightSrc": "official"
   },
   "파이어 볼트 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🔥",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 볼트 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 볼트",
+      3
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_1_3"
   },
   "파이어 볼트 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🔥",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 볼트 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 볼트",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_1_5"
   },
   "파이어 볼 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "☄️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 볼 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 볼",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_2_5"
   },
   "파이어 월 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🌋",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 월 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 월",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_3_5"
   },
   "환상의 꽃": {
     "type": "잡템",
@@ -39717,5 +39843,1615 @@
     "weight": 20,
     "weightSrc": "official",
     "_aegis": "Berserk_Potion"
+  },
+  "달팽이의 껍질": {
+    "type": "잡템",
+    "emoji": "🐚",
+    "desc": "앰버나이트가 지고 다니던 단단한 껍질.",
+    "buy": 0,
+    "sell": 32,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Snail's_Shell"
+  },
+  "딱딱한 뿔": {
+    "type": "잡템",
+    "emoji": "🪲",
+    "desc": "호른의 머리에 난 단단한 뿔.",
+    "buy": 0,
+    "sell": 58,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Horn"
+  },
+  "도깨비의 뿔": {
+    "type": "잡템",
+    "emoji": "👹",
+    "desc": "도깨비의 이마에 돋은 뿔.",
+    "buy": 0,
+    "sell": 146,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dokkaebi_Horn"
+  },
+  "오크의 손톱": {
+    "type": "잡템",
+    "emoji": "💅",
+    "desc": "썩은 오크의 손에서 떨어진 두꺼운 손톱.",
+    "buy": 0,
+    "sell": 84,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Nail_Of_Orc"
+  },
+  "호박 머리": {
+    "type": "잡템",
+    "emoji": "🎃",
+    "desc": "속을 파내 얼굴을 새긴 호박.",
+    "buy": 0,
+    "sell": 187,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Pumpkin_Head"
+  },
+  "딱딱한 피부": {
+    "type": "잡템",
+    "emoji": "🦣",
+    "desc": "얼음 벌판의 맘모스를 감싸던 딱딱한 가죽.",
+    "buy": 0,
+    "sell": 442,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Hard_Skin"
+  },
+  "검붉은 비늘조각": {
+    "type": "잡템",
+    "emoji": "🐉",
+    "desc": "니드호그의 그림자에서 떨어진 검붉은 비늘. 아주 비싸게 팔린다.",
+    "buy": 0,
+    "sell": 100000,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dark_Red_Scale"
+  },
+  "하티의 이빨": {
+    "type": "잡템",
+    "emoji": "🦷",
+    "desc": "냉기가 서린 하티의 이빨.",
+    "buy": 0,
+    "sell": 50,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Fang_Of_Garm"
+  },
+  "털실": {
+    "type": "잡템",
+    "emoji": "🧶",
+    "desc": "폭신하게 감아 둔 실뭉치.",
+    "buy": 0,
+    "sell": 50,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Yarn"
+  },
+  "해달의 가죽": {
+    "type": "잡템",
+    "emoji": "🦦",
+    "desc": "물에 젖지 않는 부드러운 가죽.",
+    "buy": 0,
+    "sell": 410,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Sea_Otter_Leather"
+  },
+  "낡은 수리검": {
+    "type": "잡템",
+    "emoji": "✴️",
+    "desc": "녹이 슬어 던지기 어려운 수리검.",
+    "buy": 0,
+    "sell": 890,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Rust_Suriken"
+  },
+  "섬뜩한 종이 칼날": {
+    "type": "잡템",
+    "emoji": "📄",
+    "desc": "살을 벨 만큼 날카로운 종이.",
+    "buy": 0,
+    "sell": 453,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Fright_Paper_Blade"
+  },
+  "노란 접시": {
+    "type": "잡템",
+    "emoji": "🍽️",
+    "desc": "캇파가 머리에 이고 다니던 접시.",
+    "buy": 0,
+    "sell": 110,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Yellow_Plate"
+  },
+  "구름 조각": {
+    "type": "잡템",
+    "emoji": "☁️",
+    "desc": "운악선이 타던 구름의 한 조각.",
+    "buy": 0,
+    "sell": 195,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Cloud_Piece"
+  },
+  "투명한 날개옷": {
+    "type": "잡템",
+    "emoji": "🥻",
+    "desc": "속이 비칠 만큼 얇은 선녀의 옷.",
+    "buy": 0,
+    "sell": 325,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Limpid_Celestial_Robe"
+  },
+  "부드러운 비단천": {
+    "type": "잡템",
+    "emoji": "🧣",
+    "desc": "손끝에서 미끄러지는 고운 비단.",
+    "buy": 0,
+    "sell": 600,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Soft_Silk_Cloth"
+  },
+  "태극패": {
+    "type": "잡템",
+    "emoji": "☯️",
+    "desc": "태극 무늬를 새긴 패.",
+    "buy": 0,
+    "sell": 1400,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Taegeuk_Plate"
+  },
+  "축제 가면": {
+    "type": "잡템",
+    "emoji": "👺",
+    "desc": "축제 날에 쓰는 가면.",
+    "buy": 0,
+    "sell": 50,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Festival_Mask"
+  },
+  "단단한 등껍질": {
+    "type": "잡템",
+    "emoji": "🪲",
+    "desc": "투구벌레의 단단한 등껍질.",
+    "buy": 0,
+    "sell": 70,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Solid_Peeling"
+  },
+  "바람개비의 칼날": {
+    "type": "잡템",
+    "emoji": "🎐",
+    "desc": "바람개비에 달린 얇은 날.",
+    "buy": 0,
+    "sell": 80,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Blade_Of_Pinwheel"
+  },
+  "새총": {
+    "type": "잡템",
+    "emoji": "🪃",
+    "desc": "우탄 슈터가 쏘던 새총.",
+    "buy": 0,
+    "sell": 105,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Air_Rifle"
+  },
+  "어깨보호대": {
+    "type": "잡템",
+    "emoji": "🛡️",
+    "desc": "우탄 파이터가 차던 어깨 보호대. 몸에 맞지 않아 입을 수는 없다.",
+    "buy": 0,
+    "sell": 115,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Shoulder_Protection"
+  },
+  "탄력있는 줄": {
+    "type": "잡템",
+    "emoji": "➰",
+    "desc": "잘 늘어나는 질긴 줄.",
+    "buy": 0,
+    "sell": 190,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Flexible_String"
+  },
+  "투구벌레의 집게": {
+    "type": "잡템",
+    "emoji": "🦞",
+    "desc": "무엇이든 꽉 무는 집게.",
+    "buy": 0,
+    "sell": 145,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Beetle_Nipper"
+  },
+  "호박 초롱": {
+    "type": "잡템",
+    "emoji": "🏮",
+    "desc": "루드가 들고 다니던 호박 모양 초롱.",
+    "buy": 0,
+    "sell": 243,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Pumpkin_Bucket"
+  },
+  "말라버린 모래": {
+    "type": "잡템",
+    "emoji": "🏜️",
+    "desc": "물기 하나 없이 마른 모래.",
+    "buy": 0,
+    "sell": 161,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dried_Sand"
+  },
+  "용의 뿔": {
+    "type": "잡템",
+    "emoji": "🐲",
+    "desc": "춤추는 용탈에 달린 뿔.",
+    "buy": 0,
+    "sell": 272,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dragon_Horn"
+  },
+  "용의 틀니": {
+    "type": "잡템",
+    "emoji": "🦷",
+    "desc": "춤추는 용탈의 입에 끼우던 이빨.",
+    "buy": 0,
+    "sell": 218,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dragon_Fang"
+  },
+  "호랑이 팬티": {
+    "type": "잡템",
+    "emoji": "🐯",
+    "desc": "호랑이 가죽으로 만든 속옷.",
+    "buy": 0,
+    "sell": 149,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Tiger_Skin_Panties"
+  },
+  "소귀령": {
+    "type": "잡템",
+    "emoji": "👻",
+    "desc": "작고 검은 귀신의 혼.",
+    "buy": 0,
+    "sell": 605,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Little_Blacky_Ghost"
+  },
+  "백운모": {
+    "type": "잡템",
+    "emoji": "🪨",
+    "desc": "얇게 벗겨지는 희고 반짝이는 광물.",
+    "buy": 0,
+    "sell": 1500,
+    "weight": 10,
+    "weightSrc": "official",
+    "_aegis": "Muscovite"
+  },
+  "장미석영": {
+    "type": "잡템",
+    "emoji": "🌸",
+    "desc": "장밋빛이 도는 석영.",
+    "buy": 0,
+    "sell": 1500,
+    "weight": 10,
+    "weightSrc": "official",
+    "_aegis": "Rose_Quartz"
+  },
+  "투명판(바람)": {
+    "type": "잡템",
+    "emoji": "🔲",
+    "desc": "디미크(바람)에게서 나온 속이 비치는 판.",
+    "buy": 0,
+    "sell": 10,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Transparent_Plate01"
+  },
+  "투명판(물)": {
+    "type": "잡템",
+    "emoji": "🔲",
+    "desc": "디미크(물)에게서 나온 속이 비치는 판.",
+    "buy": 0,
+    "sell": 10,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Transparent_Plate02"
+  },
+  "투명판(땅)": {
+    "type": "잡템",
+    "emoji": "🔲",
+    "desc": "디미크(땅)에게서 나온 속이 비치는 판.",
+    "buy": 0,
+    "sell": 10,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Transparent_Plate03"
+  },
+  "투명판(불)": {
+    "type": "잡템",
+    "emoji": "🔲",
+    "desc": "디미크(불)에게서 나온 속이 비치는 판.",
+    "buy": 0,
+    "sell": 10,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Transparent_Plate04"
+  },
+  "문장의 조각(무)": {
+    "type": "잡템",
+    "emoji": "🔰",
+    "desc": "베나투(무)에게서 나온 깨진 문장의 한 조각.",
+    "buy": 0,
+    "sell": 2500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Piece_Of_Crest1"
+  },
+  "문장의 조각(바람)": {
+    "type": "잡템",
+    "emoji": "🔰",
+    "desc": "베나투(바람)에게서 나온 깨진 문장의 한 조각.",
+    "buy": 0,
+    "sell": 2500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Piece_Of_Crest2"
+  },
+  "문장의 조각(땅)": {
+    "type": "잡템",
+    "emoji": "🔰",
+    "desc": "베나투(땅)에게서 나온 깨진 문장의 한 조각.",
+    "buy": 0,
+    "sell": 2500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Piece_Of_Crest3"
+  },
+  "문장의 조각(물)": {
+    "type": "잡템",
+    "emoji": "🔰",
+    "desc": "베나투(물)에게서 나온 깨진 문장의 한 조각.",
+    "buy": 0,
+    "sell": 2500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Piece_Of_Crest4"
+  },
+  "금색 장신구": {
+    "type": "잡템",
+    "emoji": "📿",
+    "desc": "감시하는 자가 지니던 금빛 장신구.",
+    "buy": 0,
+    "sell": 953,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Golden_Bracelet"
+  },
+  "녹색의 보주": {
+    "type": "잡템",
+    "emoji": "🟢",
+    "desc": "그린 페러스가 품고 있던 보주.",
+    "buy": 0,
+    "sell": 443,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dragonball_Green"
+  },
+  "청색의 보주": {
+    "type": "잡템",
+    "emoji": "🔵",
+    "desc": "블루 어시더스가 품고 있던 보주.",
+    "buy": 0,
+    "sell": 443,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Dragonball_Blue"
+  },
+  "10레벨 요리책": {
+    "type": "잡템",
+    "emoji": "📕",
+    "desc": "최고급 요리의 조리법을 적은 책. 이 게임에는 요리 제작이 없어 파는 용도다.",
+    "buy": 0,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Cookbook10"
+  },
+  "환상의 조리기구": {
+    "type": "잡템",
+    "emoji": "🍳",
+    "desc": "최고급 요리를 만드는 도구. 이 게임에는 요리 제작이 없어 파는 용도다.",
+    "buy": 0,
+    "sell": 5000,
+    "weight": 7,
+    "weightSrc": "official",
+    "_aegis": "Fantastic_Cooking_Kits"
+  },
+  "어스 스파이크 3레벨": {
+    "type": "소모품",
+    "emoji": "⛰️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 어스 스파이크 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "어스 스파이크",
+      3
+    ],
+    "useOnEnemy": true,
+    "noBox": true,
+    "buy": 0,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Earth_Scroll_1_3"
+  },
+  "사막전갈 모래찜": {
+    "type": "소모품",
+    "emoji": "🦂",
+    "desc": "20분 동안 AGI +10. 최대 HP의 15% 회복. 최대 SP의 5% 회복.",
+    "buff": {
+      "key": "food_agi",
+      "secs": 1200,
+      "v": 10
+    },
+    "hpPct": 15,
+    "spPct": 5,
+    "noBox": true,
+    "buy": 0,
+    "sell": 50000,
+    "weight": 100,
+    "weightSrc": "official",
+    "_aegis": "Agi_Dish10"
+  },
+  "흐베르겔미르의 술": {
+    "type": "소모품",
+    "emoji": "🍶",
+    "desc": "20분 동안 DEX +10. 최대 HP의 10% 회복. 최대 SP의 10% 회복.",
+    "buff": {
+      "key": "food_dex",
+      "secs": 1200,
+      "v": 10
+    },
+    "hpPct": 10,
+    "spPct": 10,
+    "noBox": true,
+    "buy": 0,
+    "sell": 50000,
+    "weight": 100,
+    "weightSrc": "official",
+    "_aegis": "Dex_Dish10"
+  },
+  "하늘하늘한 앞치마": {
+    "type": "소모품",
+    "emoji": "🩱",
+    "desc": "바람에 하늘거리는 얇은 앞치마. 엘리스에게 쓰면 길들일 수 있다.",
+    "effect": "tame",
+    "buy": 20000,
+    "sell": 10000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Sway_Apron"
+  },
+  "패션 가발": {
+    "type": "펫장신구",
+    "emoji": "💇",
+    "desc": "도깨비 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
+    "sell": 10,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Wig"
+  },
+  "금방울": {
+    "type": "펫장신구",
+    "emoji": "🔔",
+    "desc": "소희 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
+    "sell": 10,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Golden_Bell"
+  },
+  "영환도사의 검": {
+    "type": "펫장신구",
+    "emoji": "🗡️",
+    "desc": "본건 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
+    "buy": 20,
+    "sell": 10,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Sword_Of_Grave_Keeper"
+  },
+  "에르데": {
+    "type": "무기",
+    "emoji": "🔨",
+    "desc": "대지의 이름을 딴 묵직한 둔기. Max SP +50 / 힐 회복량 +10% / 애시드 테러·데몬스트레이션 피해 +20%",
+    "skillDmg": {
+      "애시드 테러": 20,
+      "데몬스트레이션": 20
+    },
+    "maxSp": 50,
+    "healPower": 10,
+    "buy": 20,
+    "sell": 10,
+    "atk": 130,
+    "wType": "둔기",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 50,
+    "weight": 50,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HACO",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_HPR",
+      "JOB_CHP",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
+  },
+  "신사의 지팡이": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "점잖은 신사가 짚고 다니던 지팡이. DEX +1 / MATK +15%",
+    "matkPct": 15,
+    "dex": 1,
+    "buy": 20,
+    "sell": 10,
+    "atk": 40,
+    "wType": "지팡이",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 50,
+    "weight": 50,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_MG",
+      "JOB_WIZ",
+      "JOB_SGE",
+      "JOB_ACO",
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "브랜치": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "가지처럼 가벼운 입문용 라이플.",
+    "buy": 3000,
+    "sell": 1500,
+    "atk": 50,
+    "wType": "라이플",
+    "weaponLv": 1,
+    "slots": 3,
+    "reqLv": 1,
+    "weight": 50,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "제퓨로스": {
+    "type": "무기",
+    "emoji": "🔱",
+    "desc": "서풍의 힘이 깃든 창. 무기 속성: 풍속성 / 물리 공격 시 2% 확률로 적에게 침묵 / 일반 공격 시 10% 확률로 썬더 스톰 Lv.3 자동 시전",
+    "element": "풍속성",
+    "hitStatus": [
+      {
+        "se": "silence",
+        "chance": 0.02,
+        "turns": 30
+      }
+    ],
+    "hitSpell": [
+      {
+        "skill": "썬더 스톰",
+        "lv": 3,
+        "rate": 0.1
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 170,
+    "wType": "창",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 48,
+    "weight": 200,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU"
+    ]
+  },
+  "아조스": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "연금술사가 만물을 바꾸는 데 쓰던 단검. 물리 공격 시 3% 확률로 보스가 아닌 몬스터를 다른 몬스터로 바꿈",
+    "classChange": 0.03,
+    "buy": 20,
+    "sell": 10,
+    "atk": 110,
+    "wType": "단검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 36,
+    "weight": 70,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_ALC"
+    ]
+  },
+  "요괴의 창": {
+    "type": "무기",
+    "emoji": "🔱",
+    "desc": "요괴의 기운이 서린 창. 악마형·언데드형 몬스터에게 주는 물리 피해 +20% / 암속성 몬스터에게 주는 물리 피해 +20% / 악마형·언데드형에게 받는 피해 -10% / 암속성 공격에 받는 피해 -10% / 근접 물리로 처치 시 HP +50 ※ 아직 작동 안 함: 공격 시 자신에게 혼란",
+    "elemAtk": {
+      "암속성": 20
+    },
+    "raceAtk": {
+      "악마": 20,
+      "언데드": 20
+    },
+    "elemReduce": {
+      "암속성": 10
+    },
+    "raceDmgReduce": {
+      "악마": 10,
+      "언데드": 10
+    },
+    "killGain": [
+      {
+        "hp": 50
+      }
+    ],
+    "notWorking": [
+      "공격 시 자신에게 혼란"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 170,
+    "wType": "창",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 75,
+    "weight": 200,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU"
+    ]
+  },
+  "롱 메이스": {
+    "type": "무기",
+    "emoji": "🔨",
+    "desc": "자루가 길어 멀리서 오는 공격을 걷어 내는 철퇴. 원거리 물리 공격에 받는 피해 -10%",
+    "rangedDmgReduce": 10,
+    "buy": 20,
+    "sell": 10,
+    "atk": 135,
+    "wType": "둔기",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 40,
+    "weight": 80,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_ACO",
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "스태프 오브 오르도": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "용의 지식을 익힌 마법사를 위한 지팡이. INT +2 / DEX +1 / MATK +15% / 드래고놀로지 Lv.5 이상 습득: INT +3, 스킬 SP 소모 -15%",
+    "matkPct": 15,
+    "int": 2,
+    "dex": 1,
+    "cond": [
+      {
+        "if": {
+          "skillMin": {
+            "드래고놀로지": 5
+          }
+        },
+        "spCostRatePct": -15,
+        "int": 3
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 30,
+    "wType": "지팡이",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 50,
+    "weight": 50,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HMG",
+      "JOB_HWZ",
+      "JOB_PRF"
+    ]
+  },
+  "연검": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "낭창낭창 휘어지는 검. 공격속도 +10% / 물리 공격 시 3% 확률로 적에게 저주",
+    "aspdRatePct": 10,
+    "hitStatus": [
+      {
+        "se": "curse",
+        "chance": 0.03,
+        "turns": 30
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 125,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 2,
+    "reqLv": 55,
+    "weight": 80,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
+  },
+  "액서사이즈": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "악마를 물리치는 의식에 쓰는 단검. 악마형 몬스터의 방어력 무시 / 악마형에게 받는 피해 -5% / 인간형에게 받는 피해 +10%",
+    "defIgnoreRace": [
+      "악마"
+    ],
+    "raceDmgReduce": {
+      "악마": 5,
+      "인간형": -10
+    },
+    "buy": 20,
+    "sell": 10,
+    "atk": 90,
+    "wType": "단검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 36,
+    "weight": 70,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_MG",
+      "JOB_WIZ",
+      "JOB_SGE",
+      "JOB_ARC",
+      "JOB_HNT",
+      "JOB_BRD",
+      "JOB_DNC",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
+  },
+  "별운검": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "왕의 곁을 지키던 무사가 차던 검. 모든 능력치 +2 / 보스형 몬스터에게 주는 피해 +50% / 일반 몬스터에게 받는 피해 +10%",
+    "classDmgReduce": {
+      "일반": -10
+    },
+    "bossAtk": 50,
+    "str": 2,
+    "agi": 2,
+    "vit": 2,
+    "int": 2,
+    "dex": 2,
+    "luk": 2,
+    "buy": 20,
+    "sell": 10,
+    "atk": 150,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 40,
+    "weight": 90,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
+  },
+  "새버스": {
+    "type": "무기",
+    "emoji": "🪓",
+    "desc": "어둠의 제전에서 휘두르던 도끼. 무기 속성: 암속성 / 악마형 몬스터를 물리 공격할 때 0.5% 확률로 HP를 1로 만듦(보스 제외) / 언데드형 몬스터에게 크리티컬 +50",
+    "element": "암속성",
+    "comaRace": [
+      {
+        "race": "악마",
+        "rate": 0.005
+      }
+    ],
+    "critRace": {
+      "언데드": 50
+    },
+    "buy": 20,
+    "sell": 10,
+    "atk": 120,
+    "wType": "도끼",
+    "hands": 2,
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 44,
+    "weight": 230,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
+  },
+  "크리슈나": {
+    "type": "무기",
+    "emoji": "🦂",
+    "desc": "소닉 블로우를 익힌 암살자에게 어울리는 카타르. 그림투스 피해 +10% / 일반 공격 시 0.5% 확률로 소닉 블로우 자동 시전(익힌 레벨, 없으면 Lv.1)",
+    "skillDmg": {
+      "그림투스": 10
+    },
+    "hitSpell": [
+      {
+        "skill": "소닉 블로우",
+        "lv": 1,
+        "rate": 0.005,
+        "known": true
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 120,
+    "wType": "카타르",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 50,
+    "weight": 120,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_SIN"
+    ]
+  },
+  "라크리마 스틱": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "눈물 모양 보석을 박은 지팡이. INT +4 / 스톰 가스트 피해 +(제련도)% / MATK +15% / 제련도 1당 MDEF +1 / 제련도 10이상: 스톰 가스트 캐스팅 -8%",
+    "int": 4,
+    "matkPct": 15,
+    "refineStat": {
+      "mdef": 1
+    },
+    "calc": {
+      "skillDmg.스톰 가스트": "refine"
+    },
+    "cond": [
+      {
+        "if": {
+          "refineMin": 10
+        },
+        "skillCast": {
+          "스톰 가스트": -8
+        }
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 30,
+    "wType": "지팡이",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 50,
+    "weight": 50,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HMG",
+      "JOB_HWZ",
+      "JOB_PRF"
+    ]
+  },
+  "카르도": {
+    "type": "무기",
+    "emoji": "🔱",
+    "desc": "엉겅퀴처럼 날이 선 무거운 창. DEF +(제련도÷2) / 공격속도 -10%",
+    "aspdRatePct": -10,
+    "calc": {
+      "def": [
+        "/",
+        "refine",
+        2
+      ]
+    },
+    "buy": 20,
+    "sell": 10,
+    "atk": 150,
+    "wType": "창",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 70,
+    "weight": 560,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_LKN"
+    ]
+  },
+  "풍마수리검 명정": {
+    "type": "무기",
+    "emoji": "✴️",
+    "desc": "고요한 마음으로 던지는 풍마수리검. ※ 아직 작동 안 함: 무기 파괴 방지, 풍마수리검 던지기 피해 증가, 캐스팅 중단 없음",
+    "notWorking": [
+      "무기 파괴 방지",
+      "풍마수리검 던지기 피해 증가",
+      "캐스팅 중단 없음"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 112,
+    "wType": "풍마수리검",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 70,
+    "weight": 155,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "고독한 솔로의 기타": {
+    "type": "무기",
+    "emoji": "🎸",
+    "desc": "혼자 부르는 노래에 어울리는 기타. 무기 속성: 수속성",
+    "element": "수속성",
+    "buy": 20,
+    "sell": 10,
+    "atk": 110,
+    "wType": "악기",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 27,
+    "weight": 90,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_BRD"
+    ]
+  },
+  "짓테": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "상대의 칼을 걸어 꺾는 단검. ※ 아직 작동 안 함: 무기 파괴",
+    "notWorking": [
+      "무기 파괴"
+    ],
+    "buy": 20000,
+    "sell": 10000,
+    "atk": 70,
+    "wType": "단검",
+    "weaponLv": 2,
+    "slots": 1,
+    "reqLv": 35,
+    "weight": 40,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "가에볼그": {
+    "type": "무기",
+    "emoji": "🔱",
+    "desc": "용의 비늘도 꿰뚫는 전설의 창. 보스형 몬스터에게 주는 피해 +10% / 드래곤형 몬스터의 방어력 무시",
+    "defIgnoreRace": [
+      "드래곤"
+    ],
+    "bossAtk": 10,
+    "buy": 20,
+    "sell": 10,
+    "atk": 160,
+    "wType": "창",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 60,
+    "weight": 200,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU"
+    ]
+  },
+  "더블바운드": {
+    "type": "무기",
+    "emoji": "🏹",
+    "desc": "화살이 두 번 튀어 나가는 활. 일반 공격 시 1% 확률로 더블 스트레이핑 자동 시전(익힌 레벨, 없으면 Lv.1)",
+    "hitSpell": [
+      {
+        "skill": "더블 스트레이핑",
+        "lv": 1,
+        "rate": 0.01,
+        "known": true
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 70,
+    "wType": "활",
+    "weaponLv": 3,
+    "slots": 3,
+    "reqLv": 70,
+    "weight": 90,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_SNP"
+    ]
+  },
+  "식스 슈터": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "여섯 발을 재는 권총. 명중률 -10",
+    "hit": -10,
+    "buy": 4500,
+    "sell": 2250,
+    "atk": 30,
+    "wType": "리볼버",
+    "weaponLv": 1,
+    "slots": 2,
+    "reqLv": 10,
+    "weight": 40,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "더 개리슨": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "수비대가 쓰던 권총. 명중률 -10",
+    "hit": -10,
+    "buy": 48000,
+    "sell": 24000,
+    "atk": 70,
+    "wType": "리볼버",
+    "weaponLv": 2,
+    "slots": 1,
+    "reqLv": 55,
+    "weight": 50,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "혼 오브 힐스리온": {
+    "type": "무기",
+    "emoji": "🥊",
+    "desc": "힐스리온의 뿔을 끼운 너클. 일반 공격 시 10% 확률로 치명적인 상처 Lv.1 자동 시전 / 일반 공격 시 10% 확률로 축기 Lv.5 자동 시전 ※ 아직 작동 안 함: 치명적인 상처의 회복량 감소(회복하는 몬스터가 없음), 맹호경파산 사용 시 침투경 자동 시전(맹호경파산이 게임에 없음)",
+    "hitSpell": [
+      {
+        "skill": "치명적인 상처",
+        "lv": 1,
+        "rate": 0.1
+      },
+      {
+        "skill": "축기",
+        "lv": 5,
+        "rate": 0.1
+      }
+    ],
+    "notWorking": [
+      "치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)",
+      "맹호경파산 사용 시 침투경 자동 시전(맹호경파산이 게임에 없음)"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 95,
+    "wType": "너클",
+    "weaponLv": 3,
+    "slots": 3,
+    "reqLv": 60,
+    "weight": 60,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_CHP"
+    ]
+  },
+  "가름의 발톱": {
+    "type": "무기",
+    "emoji": "🥊",
+    "desc": "저승의 문을 지키는 개의 발톱. 무기 속성: 암속성 / Max HP -2% / 물리 공격 시 2% 확률로 적에게 출혈",
+    "element": "암속성",
+    "maxHpPct": -2,
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.02,
+        "turns": 120
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 152,
+    "wType": "너클",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 70,
+    "weight": 55,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "어둠의 가시나무 지팡이": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "가시나무에서 꺾은 지팡이. INT +3 / DEX +3 / 일반 몬스터의 마법 방어 (제련도)% 무시 / 보스 몬스터의 마법 방어 (제련도)% 무시 / 스킬 후딜레이 -(제련도×3÷2)% / MATK +20%",
+    "int": 3,
+    "dex": 3,
+    "matkPct": 20,
+    "calc": {
+      "mdefIgnorePct.일반": "refine",
+      "mdefIgnorePct.보스": "refine",
+      "delayReduction": [
+        "/",
+        [
+          "*",
+          "refine",
+          3
+        ],
+        2
+      ]
+    },
+    "buy": 20,
+    "sell": 10,
+    "atk": 60,
+    "wType": "지팡이",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 75,
+    "weight": 70,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HMG",
+      "JOB_HACO",
+      "JOB_HWZ",
+      "JOB_PRF",
+      "JOB_HPR",
+      "JOB_CHP"
+    ]
+  },
+  "홀리스틱": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "축복을 받은 성직자의 지팡이. 무기 속성: 성속성 / MATK +15% / 턴 언데드·마그누스 엑소르시스무스 캐스팅 -25% ※ 아직 작동 안 함: 홀리 라이트 캐스팅 시간 감소",
+    "element": "성속성",
+    "matkPct": 15,
+    "skillCast": {
+      "턴 언데드": -25,
+      "마그누스 엑소르시스무스": -25
+    },
+    "notWorking": [
+      "홀리 라이트 캐스팅 시간 감소"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 50,
+    "wType": "지팡이",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 70,
+    "weight": 50,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "커틀러스": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "해적이 쓰던 휘어진 검. STR +2 / DEF +1 / 배쉬 Lv.5 사용 가능",
+    "grantSkill": {
+      "배쉬": 5
+    },
+    "str": 2,
+    "bonusDef": 1,
+    "buy": 20,
+    "sell": 10,
+    "atk": 150,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 40,
+    "weight": 90,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
+  },
+  "크라스나야": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "힘센 사람이 들어야 제값을 하는 양손검. 순수 STR 95이상: ATK +20",
+    "cond": [
+      {
+        "if": {
+          "baseMin": {
+            "str": 95
+          }
+        },
+        "bonusAtk": 20
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 200,
+    "wType": "양손검",
+    "weaponLv": 2,
+    "slots": 3,
+    "reqLv": 50,
+    "weight": 380,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_LKN",
+      "JOB_PAL"
+    ]
+  },
+  "모래폭풍": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "모래바람 속에서 벼린 단검.",
+    "buy": 20,
+    "sell": 10,
+    "atk": 50,
+    "wType": "단검",
+    "weaponLv": 2,
+    "slots": 4,
+    "reqLv": 70,
+    "weight": 60,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_SIN"
+    ]
+  },
+  "풍마수리검 편익": {
+    "type": "무기",
+    "emoji": "✴️",
+    "desc": "새의 날개처럼 펼쳐지는 풍마수리검. 무기 속성: 풍속성 / AGI -1 / DEX -2 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "element": "풍속성",
+    "dex": -2,
+    "agi": -1,
+    "notWorking": [
+      "무기 파괴 방지"
+    ],
+    "buy": 90000,
+    "sell": 45000,
+    "atk": 150,
+    "wType": "풍마수리검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 65,
+    "weight": 300,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "붓쳐": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "탄환을 쏟아붓는 기관총. 동물형 몬스터에게 크리티컬 +10",
+    "critRace": {
+      "동물": 10
+    },
+    "buy": 130000,
+    "sell": 65000,
+    "atk": 75,
+    "wType": "개틀링건",
+    "weaponLv": 3,
+    "slots": 1,
+    "reqLv": 68,
+    "weight": 250,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "전기줄": {
+    "type": "무기",
+    "emoji": "🪢",
+    "desc": "찌릿한 전류가 흐르는 줄. 무기 속성: 풍속성",
+    "element": "풍속성",
+    "buy": 20,
+    "sell": 10,
+    "atk": 110,
+    "wType": "채찍",
+    "weaponLv": 3,
+    "slots": 0,
+    "reqLv": 30,
+    "weight": 70,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_DNC"
+    ]
+  },
+  "네메시스": {
+    "type": "무기",
+    "emoji": "🔨",
+    "desc": "복수의 여신의 이름을 딴 성스러운 철퇴. 무기 속성: 성속성 / 언데드형·악마형 몬스터에게 주는 물리 피해 +10% / 물리 공격 시 1% 확률로 20초 동안 ATK +50 ※ 아직 작동 안 함: 공격 시 시그넘 크루시스 자동 시전",
+    "element": "성속성",
+    "raceAtk": {
+      "언데드": 10,
+      "악마": 10
+    },
+    "autoBuff": [
+      {
+        "rate": 0.01,
+        "turns": 20,
+        "give": {
+          "bonusAtk": 50
+        }
+      }
+    ],
+    "notWorking": [
+      "공격 시 시그넘 크루시스 자동 시전"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 120,
+    "wType": "둔기",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 60,
+    "weight": 90,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_ACO",
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "아이보리 랜스": {
+    "type": "무기",
+    "emoji": "🔱",
+    "desc": "맘모스의 상아를 깎은 창. AGI +2 / 공격속도 +3% / 물리 공격 시 3% 확률로 적에게 출혈 / 일반 공격 시 3% 확률로 치명적인 상처 Lv.1 자동 시전 ※ 아직 작동 안 함: 치명적인 상처의 회복량 감소(회복하는 몬스터가 없음), 스피어 스탭 스킬 사용",
+    "agi": 2,
+    "aspdRatePct": 3,
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.03,
+        "turns": 120
+      }
+    ],
+    "hitSpell": [
+      {
+        "skill": "치명적인 상처",
+        "lv": 1,
+        "rate": 0.03
+      }
+    ],
+    "notWorking": [
+      "치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)",
+      "스피어 스탭 스킬 사용"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 160,
+    "wType": "창",
+    "weaponLv": 3,
+    "slots": 1,
+    "reqLv": 50,
+    "weight": 100,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_LKN",
+      "JOB_PAL"
+    ]
+  },
+  "아이보리 나이프": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "맘모스의 상아를 깎은 단검. AGI +2 / 공격속도 +3% / 물리 공격 시 3% 확률로 적에게 출혈 / 일반 공격 시 3% 확률로 치명적인 상처 Lv.1 자동 시전 ※ 아직 작동 안 함: 치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)",
+    "agi": 2,
+    "aspdRatePct": 3,
+    "hitStatus": [
+      {
+        "se": "bleeding",
+        "chance": 0.03,
+        "turns": 120
+      }
+    ],
+    "hitSpell": [
+      {
+        "skill": "치명적인 상처",
+        "lv": 1,
+        "rate": 0.03
+      }
+    ],
+    "notWorking": [
+      "치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)"
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 130,
+    "wType": "단검",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 50,
+    "weight": 70,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HMG",
+      "JOB_HARC",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_HWZ",
+      "JOB_PRF",
+      "JOB_SNP",
+      "JOB_MIN",
+      "JOB_GYP",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
+  },
+  "카마이타치": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "바람처럼 베고 지나가는 단검. 무기 속성: 풍속성 / 크리티컬 +3 / 공격속도 +3%",
+    "element": "풍속성",
+    "crit": 3,
+    "aspdRatePct": 3,
+    "buy": 48000,
+    "sell": 24000,
+    "atk": 125,
+    "wType": "단검",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 70,
+    "weight": 90,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "드리프터": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "떠돌이가 메고 다니던 기관총.",
+    "buy": 80000,
+    "sell": 40000,
+    "atk": 50,
+    "wType": "개틀링건",
+    "weaponLv": 2,
+    "slots": 1,
+    "reqLv": 55,
+    "weight": 230,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "롱 바렐": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "총열을 길게 늘인 라이플. 명중률 +10 / 크리티컬 +20 / 공격속도 -3% ※ 아직 작동 안 함: 공격 시 트래킹 자동 시전",
+    "hit": 10,
+    "crit": 20,
+    "aspdRatePct": -3,
+    "notWorking": [
+      "공격 시 트래킹 자동 시전"
+    ],
+    "buy": 40000,
+    "sell": 20000,
+    "atk": 150,
+    "wType": "라이플",
+    "weaponLv": 3,
+    "slots": 1,
+    "reqLv": 70,
+    "weight": 100,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "더스크": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "해 질 녘에 어울리는 라이플. 명중률 +10 / 크리티컬 +10",
+    "hit": 10,
+    "crit": 10,
+    "buy": 23500,
+    "sell": 11750,
+    "atk": 150,
+    "wType": "라이플",
+    "weaponLv": 2,
+    "slots": 1,
+    "reqLv": 56,
+    "weight": 75,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "THUNDER-P": {
+    "type": "무기",
+    "emoji": "🔫",
+    "desc": "천둥 같은 소리를 내는 산탄총. 명중률 -5 / 공격속도 +20% / 일반 공격 스플래시(거리 1)",
+    "splashRange": 1,
+    "hit": -5,
+    "aspdRatePct": 20,
+    "buy": 76000,
+    "sell": 38000,
+    "atk": 80,
+    "wType": "샷건",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 70,
+    "weight": 70,
+    "weightSrc": "official",
+    "jobs": []
+  },
+  "더 페이퍼 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "desc": "크리티컬 피해 +20% / 공격 명중 시 SP -1",
+    "critDmgPct": 20,
+    "attackSpCost": 1,
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
   }
 }

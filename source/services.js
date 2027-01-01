@@ -291,7 +291,8 @@ function svcBagPolicyOf(p, k){
   let ex = p.bagPolicy && p.bagPolicy[k];
   if(p.sellLocked && p.sellLocked[k]) return ex === 'store' ? 'store' : 'keep';
   if(ex === 'sell' && !((Number(it.sell)||0) > 0)) return 'keep';
-  return ex || svcBagDefaultPolicy(k);
+  if(ex) return ex;
+  return typeof isSkillMaterial === 'function' && isSkillMaterial(p, k) ? 'keep' : svcBagDefaultPolicy(k);
 }
 window.svcBagPolicyOf = svcBagPolicyOf;
 

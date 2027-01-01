@@ -284,6 +284,10 @@ function collectItemEffects(p, DB, parseItem, sets) {
       fx.combat.noSizePenalty = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noSizePenalty', value: true, active: true });
     }
+    if (it.noGemstone) { // 미스트레스 카드 (rAthena bNoGemStone)
+      fx.combat.noGemstone = true;
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noGemstone', value: true, active: true });
+    }
     if (it.magicImmune) {
       fx.combat.magicImmune = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'magicImmune', value: true, active: true });
@@ -399,7 +403,7 @@ function collectItemEffects(p, DB, parseItem, sets) {
       _ITEM_EFF_SIMPLE_STAT_KEYS.forEach(function (k) { vars[k] = Number(p[k]) || 1; });
       Object.keys(card.calc).forEach(function (path) {
         var n = evalGearExpr(card.calc[path], vars), at = path.split('.'), one = {};
-        if (at.length === 1) { addScaled(path, path === 'castReduction' ? n / 100 : n); return; }
+        if (at.length === 1) { addScaled(path, path === 'castReduction' || path === 'delayReduction' ? n / 100 : n); return; }
         if (!n) return;
         one[at[0]] = {}; one[at[0]][at[1]] = n;
         collectSimpleFields(one, source, kind);
@@ -988,6 +992,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
   if (name === '민첩성 감소') return _mobHas(m, 'decAgi');
   if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
+  if (name === '해머폴') return _mobHas(m, 'stun') || isBossType(m);
   if (name === '턴 언데드') return mobElem(m) !== '불사속성';
   return false;
 }
@@ -1352,9 +1357,9 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
-  else if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
+  else if(allowRatio===2 || c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){ // 2: 침투경은 방어 비례 피해가 두 배
     // 침투(방어 비례 피해)는 종족별 부분 방어 무시와 겹치지 않는다
-    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))/100));
+    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))*(allowRatio===2?2:1)/100));
   }
   var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
   if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
@@ -1603,6 +1608,11 @@ function instrumentAttack(p,s,t,DB,lv,pct=60+40*Math.min(5,lv)){
   const elem=endowed?p.weaponElement:arrow?.element||p.weaponElement;
   const raw=skillAttack(p,s,t,DB)+(arrow?.atk||0);
   return elemDmg(DB,elem,t,physicalCardDamage(raw*pct/100,t,s,t.softDef,t.def,true));
+}
+// 브랜디쉬 스피어(pre-re): 앞 두 칸은 4·7·10레벨마다 1/2·1/4·1/8씩 더 얹고, 한 칸 멀어질 때마다 한 단계씩 줄어든다
+function brandishRatio(lv,distance){
+  const r=100+20*lv, steps=(lv>3)+(lv>6)+(lv>9)-Math.max(0,(distance||1)-2);
+  return r+[2,4,8].slice(0,Math.max(0,steps)).reduce((a,d)=>a+Math.floor(r/d),0);
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};

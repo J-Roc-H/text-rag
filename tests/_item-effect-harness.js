@@ -188,10 +188,9 @@ function runNormalAttackFormula(p, t, s, se, DB, randomFn) {
 
 const useSkillSrc = extractFunction(html, 'function useSkill(name){');
 // [제조·파머시 통합 v0.2] useSkill()이 SP 체크 이전에 참조하는 아이템 비용 판정/차감 --
-// 재구현 아니라 실제 소스 텍스트 그대로 가져온다(canUseSkillItemCost/commitSkillItemCost/
+// 재구현 아니라 실제 소스 텍스트 그대로 가져온다(skillItemCost 묶음/
 // consumeMats, 셋 다 self-contained: log()만 외부 의존).
-const canUseSkillItemCostSrc = extractFunction(html, 'function canUseSkillItemCost(p, sk){');
-const commitSkillItemCostSrc = extractFunction(html, 'function commitSkillItemCost(p, sk){');
+const skillItemCostSrc = extractBetween(html, 'const SKILL_GEMS=', '// 배운 스킬이 쓰는 재료는');
 const consumeMatsSrc = extractFunction(html, 'function consumeMats(p, mats) {');
 
 // 실제 useSkill()을 그대로 실행한다(재구현 아님). 전투/처치 이후 로직(퀘스트 체크·드롭·
@@ -210,7 +209,7 @@ function runUseSkill(DB, G, name) {
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
     'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk',
-    'const noteBossRoomKill = () => {}, gainJobExp = () => {}, logKillSummary = () => {};\n' + consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
+    'const noteBossRoomKill = () => {}, gainJobExp = () => {}, logKillSummary = () => {};\n' + consumeMatsSrc + '\n' + skillItemCostSrc + '\n' +
       html.slice(html.indexOf('const MAGIC_JOB_CODES ='),html.indexOf('function isMagicJobCode')) + extractFunction(html,'function isMagicJobCode(') + '\n' +
       extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +

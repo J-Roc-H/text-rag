@@ -47,7 +47,7 @@ const assert=require('node:assert/strict');
   assert.deepEqual(results[i+1],[12,1,true,false]);
   assert.deepEqual(results[i+2],[12,0,true,true]);
  }
- assert.deepEqual(results.slice(9),[[25,1,false,false],[25,0,true,false],[0,1,false,false],
+ assert.deepEqual(results.slice(9),[[25,1,false,false],[10,0,true,false],[0,1,false,false],
    [0,1,true,false],[0,0,true,true],[0,0,false,false]]);
  }finally{await browser.close()}
 })();

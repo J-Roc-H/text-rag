@@ -8,13 +8,13 @@
   "totalSourceEntries": 105,
   "totalVariants": 156,
   "statusCounts": {
-   "verified": 122,
-   "source-needed": 21,
+   "verified": 127,
    "runtime-blocked": 11,
+   "source-needed": 16,
    "unsupported": 2
   },
   "identityMapUsed": true,
-  "identityVerifiedItemCount": 257,
+  "identityVerifiedItemCount": 265,
   "identityCollisionKeys": [
    "닌자 슈츠",
    "라이더 휘장",
@@ -85,8 +85,8 @@
      "aegisName": "Gae_Bolg",
      "rathenaItemId": 1474,
      "rathenaName": "Gae Bolg",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "가에볼그",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -112,10 +112,8 @@
     }
    ],
    "unsupportedEffects": [],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
+   "status": "verified",
+   "statusReasons": [],
    "identityCollision": null
   },
   {
@@ -697,8 +695,8 @@
      "aegisName": "Spectral_Spear",
      "rathenaItemId": 1477,
      "rathenaName": "Spectral Spear",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "요괴의 창",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -706,8 +704,8 @@
      "aegisName": "Red_Silk_Seal",
      "rathenaItemId": 2700,
      "rathenaName": "Red Silk Seal",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "봉인의 붉은비단",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -722,11 +720,14 @@
      "reason": "\"bonus2 bResEff,eff,n; n/100% tolerance...\" — 실코드 재확인(isStatusImmune은 이진 면역만, `cardImmune` 배열에 있으면 완전 면역/없으면 0% — 부분 저항 %를 표현할 자료구조 자체가 없음) 결과 engine-extension-required로 확정(P2-A.4 §16)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "statusResist": {
+     "chaos": 95.0
+    }
+   }
   },
   {
    "id": "rathena-pre-0006-02",
@@ -750,8 +751,8 @@
      "aegisName": "Red_Silk_Seal",
      "rathenaItemId": 2700,
      "rathenaName": "Red Silk Seal",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "봉인의 붉은비단",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }
@@ -1168,8 +1169,8 @@
      "aegisName": "Thorn_Staff",
      "rathenaItemId": 1636,
      "rathenaName": "Thorn Staff of Darkness",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "어둠의 가시나무 지팡이",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -1201,11 +1202,19 @@
      "reason": "\"bonus bMatk,n; Magical attack power + n\" — P0 matk는 파생값이라 직접 가산 지점 불명확(bonusMAtk와 동일 의미인지 미확정)."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "calc": {
+     "matk": [
+      "*",
+      10,
+      "weaponRefine"
+     ]
+    },
+    "castReduction": 0.1
+   }
   },
   {
    "id": "rathena-pre-0011-01",
@@ -1545,8 +1554,8 @@
      "aegisName": "Walking_Stick",
      "rathenaItemId": 1629,
      "rathenaName": "Gentleman's Staff",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "신사의 지팡이",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -1611,8 +1620,8 @@
      "aegisName": "Holy_Stick",
      "rathenaItemId": 1631,
      "rathenaName": "Holy Stick",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "홀리스틱",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -1641,11 +1650,21 @@
      "reason": "\"bonus3 bAutoSpellWhenHit,sk,y,n;\" — 실코드 재확인(events.onDamaged는 항상 빈 배열, 집계 코드 자체가 없음, ITEM_EFFECT_P0_CLOSEOUT.md 재확인) 결과 trigger-model-missing으로 확정(P2-A.4 §13). bAutoSpell과 별개로, 이쪽은 스킬 식별 문제 이전에 트리거 자체가 없음."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "skillDmg": {
+     "마그누스 엑소르시스무스": 20
+    },
+    "hurtSpell": [
+     {
+      "skill": "턴 언데드",
+      "lv": 1,
+      "rate": 0.02
+     }
+    ]
+   }
   },
   {
    "id": "rathena-pre-0017-01",
@@ -8389,8 +8408,8 @@
      "aegisName": "The_Paper_Card",
      "rathenaItemId": 4172,
      "rathenaName": "The Paper Card",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "더 페이퍼 카드",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     },
@@ -8468,11 +8487,19 @@
      "reason": "\"bonus bSPDrainValue,n; Heals +n SP with a normal attack\" — P0에 평타 SP회복 vocabulary 없음."
     }
    ],
-   "status": "source-needed",
-   "statusReasons": [
-    "필요 아이템 중 TextRAG 매핑이 없거나 모호함(추측 매핑 금지)"
-   ],
-   "identityCollision": null
+   "status": "verified",
+   "statusReasons": [],
+   "identityCollision": null,
+   "fields": {
+    "agi": 5,
+    "str": 5,
+    "aspdRatePct": 5,
+    "attackSpCost": -1,
+    "noGemstone": true
+   },
+   "notWorking": [
+    "이동 속도 증가"
+   ]
   },
   {
    "id": "rathena-pre-0082-01",
@@ -10342,8 +10369,8 @@
      "aegisName": "Sandstorm",
      "rathenaItemId": 13035,
      "rathenaName": "Sandstorm",
-     "textragKey": null,
-     "resolved": false,
+     "textragKey": "모래폭풍",
+     "resolved": true,
      "ambiguousTextragKeys": null,
      "isAmmo": false
     }

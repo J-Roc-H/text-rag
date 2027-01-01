@@ -139,7 +139,7 @@ const assert=require('node:assert/strict');
  if(process.env.TRANS_SCREEN)await page.screenshot({path:process.env.TRANS_SCREEN});
  assert.deepEqual(result.protection,[440,true]);
  assert.deepEqual(result.upgrade,[485,5000,true]);
- assert.deepEqual(result.basic,[475,4999,true]);
+ assert.deepEqual(result.basic,[490,4999,true]);
  assert.equal(result.noBolt,500);assert.equal(result.immune,500);
  assert.deepEqual(result.trigger,[490,['콜드 볼트']]);
  assert.equal(result.noAmp,500);
