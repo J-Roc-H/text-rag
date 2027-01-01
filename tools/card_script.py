@@ -126,9 +126,9 @@ SIMPLE = {'bStr': 'str', 'bAgi': 'agi', 'bVit': 'vit', 'bInt': 'int', 'bDex': 'd
           'bAspdRate': 'aspdRatePct', 'bAspd': 'aspd', 'bLongAtkRate': 'rangedAtkPct', 'bCritAtkRate': 'critDmgPct', 'bCriticalLong': 'rangedCrit',
           'bMatk': 'matk', 'bLongAtkDef': 'rangedDmgReduce', 'bShortWeaponDamageReturn': 'meleeReflectPct',
           'bMagicDamageReturn': 'magicReflectPct'}
-BOOL = {'bNoSizeFix': 'noSizePenalty'}
+BOOL = {'bNoSizeFix': 'noSizePenalty', 'bNoGemStone': 'noGemstone'}
 NOT_KO = {
- 'bNoGemStone': '젬스톤 소모 없음', 'bSpeedRate': '이동 속도 증가', 'bNoWalkDelay': '피격 경직 없음', 'bNoCastCancel': '캐스팅 중단 없음',
+ 'bSpeedRate': '이동 속도 증가', 'bNoWalkDelay': '피격 경직 없음', 'bNoCastCancel': '캐스팅 중단 없음',
  'bUnbreakableWeapon': '무기 파괴 방지', 'bUnbreakableArmor': '갑옷 파괴 방지', 'bIntravision': '숨은 몬스터 감지', 'bBreakWeaponRate': '무기 파괴',
  'bBreakArmorRate': '방어구 파괴', 'bSPVanishRate': '적 SP 감소', 'bClassChange': '몬스터 변환', 'bComaClass': '즉사(코마)', 'bHealPower': '힐 효율 증가',
  'bGetZenyNum': '처치 시 제니 획득', 'bIgnoreMdefClassRate': 'MDEF 무시', 'bAddItemGroupHealRate': '음식 회복량 증가', 'bAddItemHealRate': '음식 회복량 증가',
@@ -767,6 +767,7 @@ def describe(f):
     if 'castReduction' in f: o.append(f"변동 캐스팅 {_sg(-f['castReduction'] * 100)}%")
     if 'delayReduction' in f: o.append(f"스킬 후딜레이 {_sg(round(-f['delayReduction'] * 100, 2))}%")
     if f.get('noSizePenalty'): o.append('몬스터 크기에 상관없이 무기 피해 100%')
+    if f.get('noGemstone'): o.append('스킬에 젬스톤을 쓰지 않음')
     if f.get('defIgnore'): o.append('모든 몬스터의 방어력 무시' if f['defIgnore'] is True else '일반 몬스터의 방어력 무시')
     if f.get('defIgnoreRace'): o.append(f"{_rn('·'.join(f['defIgnoreRace']))} 몬스터의 방어력 무시")
     if 'healPower' in f: o.append(f"힐 회복량 {_sg(f['healPower'])}%")

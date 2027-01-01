@@ -284,6 +284,10 @@ function collectItemEffects(p, DB, parseItem, sets) {
       fx.combat.noSizePenalty = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noSizePenalty', value: true, active: true });
     }
+    if (it.noGemstone) { // 미스트레스 카드 (rAthena bNoGemStone)
+      fx.combat.noGemstone = true;
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noGemstone', value: true, active: true });
+    }
     if (it.magicImmune) {
       fx.combat.magicImmune = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'magicImmune', value: true, active: true });
