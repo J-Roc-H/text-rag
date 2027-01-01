@@ -62,7 +62,6 @@
       .hotbar-slot.item-empty .hb-icon,.hotbar-slot.item-empty .hb-name{opacity:.38;}
       .hotbar-slot.item-empty .hb-item-count{color:var(--red-light);border-color:var(--red-light);}
       .inv-weight-meta{font-size:11px;color:var(--text-dim);white-space:nowrap;}
-      .item-weight-detail{margin:0 0 8px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:rgba(0,0,0,.025);font-size:11px;color:var(--text-dim);}
     `;
     document.head.appendChild(style);
   }
@@ -166,10 +165,10 @@
       const count = itemCountFor(name);
       const each = Number(found.item.weight) || 0;
       const total = each * count;
-      const line = document.createElement('div');
+      const line = document.createElement('span');
       line.className = 'item-weight-detail';
-      line.textContent = `⚖ 무게 ${each}${count>1?` · 보유 ${count}개 총 ${total}`:''}`;
-      body.insertBefore(line, body.firstChild);
+      line.textContent = ` · ⚖ 무게 ${each}${count>1?` (합계 ${total})`:''}`;
+      (body.querySelector('.item-meta') || body).appendChild(line);
       return result;
     };
   }

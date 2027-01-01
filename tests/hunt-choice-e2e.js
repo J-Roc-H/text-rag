@@ -76,13 +76,22 @@ const assert=require('node:assert/strict');
   assert.equal(results[5][0],50);
   assert.equal(results[6][2],'콜드 볼트');
   assert.equal(results[7][0],40);
-  await page.evaluate(()=>{
+  await page.evaluate(()=>{window.__field=G.currentMap;window.__mob=G.battles[0];});
+  const die=()=>page.evaluate(()=>{
     const p=G.player;p.skills={};p.hotbar={};p.hp=1;p.savedMap='프론테라';G.autoHunt=true;
     G.combatWorld=null;G.combatRecord=null;
     Object.assign(G.battles[0],{atkDelay:500,atk:9999,hit:999,element:'무속성'});
     const old=Math.random;Math.random=()=>0.5;
     try{processTurn();}finally{Math.random=old}
+    const si=window.setInterval;let rest;window.setInterval=f=>{rest=f;return 0;};
+    try{startRegenTimer();}finally{window.setInterval=si}
+    rest(); // 복귀를 기다리는 사이에 자연 회복이 돌아도
+    return p.hp;
   });
+  assert.equal(await die(),0,'쓰러진 동안에는 회복하지 않는다');
+  await page.waitForFunction(()=>G.player.hp===G.player.maxHp&&G.currentMap===window.__field&&G.autoHunt); // 저절로 사냥터로 돌아간다
+  await page.evaluate(()=>{clearTimeout(G.huntTimer);G.battles=[window.__mob];});
+  assert.equal(await die(),0);
   await page.getByRole('button',{name:/복귀 취소/}).click();
   await page.waitForFunction(()=>G.player.hp===G.player.maxHp&&mapKey(G.currentMap)===mapKey('프론테라'));
   assert(await page.evaluate(()=>!G.autoHunt&&mapKey(G.currentMap)===mapKey('프론테라')&&G.player.hp===G.player.maxHp));

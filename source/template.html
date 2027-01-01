@@ -403,6 +403,30 @@ button{touch-action:manipulation;}
 .menu-list-btn{min-height:44px;text-align:left;padding:0 14px;background:#fff;border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:14px;cursor:pointer;font-family:inherit;}
 .menu-list-btn:hover{border-color:var(--blue-light);background:#f2f7fa;}
 /* 가방 헤더 */
+/* 창 공통: 장비 고르기 · 아이템 정보 · 빈 안내 */
+.win-empty{padding:20px 8px;text-align:center;font-size:13px;color:var(--text-dim);}
+.m-btn:disabled{opacity:.5;cursor:default;}
+.eqpick-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.eqpick-row .m-btn{flex:none;padding:5px 10px;}
+.eqpick-row.locked .eqpick-info>span:first-child{opacity:.65;}
+.eqpick-info{flex:1;min-width:0;min-height:48px;padding:7px 4px;background:none;border:0;color:var(--text);font:inherit;font-size:13px;line-height:1.5;text-align:left;cursor:pointer;}
+.eqpick-info b{color:var(--gold-light);}
+.eqpick-info>span{display:block;overflow-wrap:anywhere;}
+.eqpick-sub{font-size:12px;color:var(--text-dim);}
+.eqpick-hdr{margin-top:14px;font-size:12px;font-weight:700;color:var(--text-dim);}
+.item-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.item-emoji{font-size:30px;line-height:1.2;}
+.item-name{font-size:16px;color:var(--gold-light);overflow-wrap:anywhere;}
+.item-stat{font-size:13px;}
+.item-meta{font-size:12px;color:var(--text-dim);}
+.opt-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;}
+.opt-row b{white-space:nowrap;}
+.opt-row select{flex:0 1 auto;min-width:0;max-width:100%;min-height:40px;padding:4px;font-family:inherit;}
+.stat-help{font-size:12px;line-height:1.7;color:var(--text-dim);}
+.stat-help summary{min-height:36px;display:flex;align-items:center;cursor:pointer;color:var(--gold);}
+.stat-help summary::before{content:'▸ ';white-space:pre;} .stat-help[open] summary::before{content:'▾ ';}
+.stat-lbl small{font-size:11px;font-weight:400;}
+@media(max-width:700px){.sk-tog button{min-height:36px;}}
 .bag-weight{font-size:13px;padding:4px 6px 8px;color:var(--text);}
 .bag-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:10px;background:#f2f7fa;}
 .bag-tab{flex:1;min-height:40px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;}
@@ -554,7 +578,7 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
 .modal-body{padding:12px;overflow-y:auto;flex:1;line-height:1.8;background:#f8fbfd;}
 .modal-actions{border-top:1px solid var(--border);padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;background:#edf4f8;border-radius:0 0 3px 3px;}
 
-.m-btn{min-height:36px;font-family:inherit;padding:5px 16px;background:#ffffff;border:1px solid var(--border-gold);color:var(--gold-light);font-size:13px;cursor:pointer;border-radius:2px;font-weight:500;}
+.m-btn{min-height:36px;white-space:nowrap;font-family:inherit;padding:5px 16px;background:#ffffff;border:1px solid var(--border-gold);color:var(--gold-light);font-size:13px;cursor:pointer;border-radius:2px;font-weight:500;}
 .m-btn:hover{background:#f2f7fa;}
 .m-btn.danger{border-color:var(--red);color:var(--red-light);} .m-btn.ok{border-color:var(--blue-light);color:var(--gold-light);background:#eaf4fb;}
 
@@ -774,6 +798,9 @@ html[data-theme="dark"] .modal-body [style*="background:#f0f5fb"]{
   background:#12202e !important;
 }
 /* 컬러 틴트 정보 박스들 */
+html[data-theme="dark"] .modal-body [style*="background:#f9f9f9"],
+html[data-theme="dark"] .modal-body [style*="background:#f5f7f8"]{ background:#162030 !important; } /* 빈 소켓 · 못 만난 몬스터 */
+html[data-theme="dark"] .modal-body [style*="background:#e0e8ed"]{ background:#26384a !important; }
 html[data-theme="dark"] .modal-body [style*="background:#f8f0fb"]{ background:#1a0d22 !important; } /* 보라 */
 html[data-theme="dark"] .modal-body [style*="background:#f0faf5"]{ background:#0a1f16 !important; } /* 초록 */
 html[data-theme="dark"] .modal-body [style*="background:#fef9f0"]{ background:#1f1a0a !important; } /* 노랑 */
@@ -1206,24 +1233,28 @@ body.work-mode p {
 <div class="stats-sec">
   <div class="pts-row" id="pts-row"></div>
   <div class="combat-sec-hdr">기본 능력치</div>
-  <div class="stat-r"><span class="stat-lbl">STR</span><span class="stat-v" id="stat-str">1</span><span class="stat-bonus-detail" id="bonus-str"></span><span class="stat-cost" id="cost-str"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-str" onclick="addStat('str',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-str" onclick="addStatMax('str')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">AGI</span><span class="stat-v" id="stat-agi">1</span><span class="stat-bonus-detail" id="bonus-agi"></span><span class="stat-cost" id="cost-agi"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-agi" onclick="addStat('agi',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-agi" onclick="addStatMax('agi')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">VIT</span><span class="stat-v" id="stat-vit">1</span><span class="stat-bonus-detail" id="bonus-vit"></span><span class="stat-cost" id="cost-vit"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-vit" onclick="addStat('vit',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-vit" onclick="addStatMax('vit')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">INT</span><span class="stat-v" id="stat-int">1</span><span class="stat-bonus-detail" id="bonus-int"></span><span class="stat-cost" id="cost-int"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-int" onclick="addStat('int',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-int" onclick="addStatMax('int')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">DEX</span><span class="stat-v" id="stat-dex">1</span><span class="stat-bonus-detail" id="bonus-dex"></span><span class="stat-cost" id="cost-dex"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-dex" onclick="addStat('dex',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-dex" onclick="addStatMax('dex')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">LUK</span><span class="stat-v" id="stat-luk">1</span><span class="stat-bonus-detail" id="bonus-luk"></span><span class="stat-cost" id="cost-luk"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-luk" onclick="addStat('luk',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-luk" onclick="addStatMax('luk')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">STR</span><span class="stat-v" id="stat-str">1</span><span class="stat-bonus-detail" id="bonus-str"></span><span class="stat-cost" id="cost-str"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-str" onclick="addStat('str',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-str" onclick="askStatMax('str')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">AGI</span><span class="stat-v" id="stat-agi">1</span><span class="stat-bonus-detail" id="bonus-agi"></span><span class="stat-cost" id="cost-agi"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-agi" onclick="addStat('agi',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-agi" onclick="askStatMax('agi')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">VIT</span><span class="stat-v" id="stat-vit">1</span><span class="stat-bonus-detail" id="bonus-vit"></span><span class="stat-cost" id="cost-vit"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-vit" onclick="addStat('vit',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-vit" onclick="askStatMax('vit')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">INT</span><span class="stat-v" id="stat-int">1</span><span class="stat-bonus-detail" id="bonus-int"></span><span class="stat-cost" id="cost-int"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-int" onclick="addStat('int',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-int" onclick="askStatMax('int')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">DEX</span><span class="stat-v" id="stat-dex">1</span><span class="stat-bonus-detail" id="bonus-dex"></span><span class="stat-cost" id="cost-dex"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-dex" onclick="addStat('dex',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-dex" onclick="askStatMax('dex')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">LUK</span><span class="stat-v" id="stat-luk">1</span><span class="stat-bonus-detail" id="bonus-luk"></span><span class="stat-cost" id="cost-luk"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-luk" onclick="addStat('luk',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-luk" onclick="askStatMax('luk')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <details class="stat-help"><summary>능력치 설명</summary>
+    <div><b>STR</b> 힘 · 근접 공격력, 들 수 있는 무게</div><div><b>AGI</b> 민첩 · 공격 속도, 회피</div><div><b>VIT</b> 체력 · 최대 HP, 방어력, HP 회복</div>
+    <div><b>INT</b> 지능 · 마법 공격력, 최대 SP, SP 회복</div><div><b>DEX</b> 손재주 · 명중, 활 공격력, 시전 시간</div><div><b>LUK</b> 행운 · 크리티컬, 완전 회피</div>
+  </details>
   <div class="combat-sec-hdr">전투 능력치</div>
-  <div class="stat-r"><span class="stat-lbl">⚔ ATK</span><span class="stat-v" id="stat-atk">3</span></div>
+  <div class="stat-r"><span class="stat-lbl">⚔ ATK <small>공격력</small></span><span class="stat-v" id="stat-atk">3</span></div>
   <div id="stat-weapon-range" style="font-size:12px;line-height:1.5;color:var(--text-dim)"></div>
-  <div class="stat-r"><span class="stat-lbl">🛡 DEF</span><span class="stat-v" id="stat-def">0</span></div>
-  <div class="stat-r"><span class="stat-lbl">🔮 MATK</span><span class="stat-v" id="stat-matk">0+0</span></div>
-  <div class="stat-r"><span class="stat-lbl">🛡 MDEF</span><span class="stat-v" id="stat-mdef">0+0</span></div>
-  <div class="stat-r"><span class="stat-lbl">🎯 HIT</span><span class="stat-v" id="stat-hit">2</span></div>
-  <div class="stat-r"><span class="stat-lbl">🌀 FLEE</span><span class="stat-v" id="stat-flee">2</span></div>
-  <div class="stat-r"><span class="stat-lbl">✨ CRIT</span><span class="stat-v" id="stat-crit">1</span></div>
+  <div class="stat-r"><span class="stat-lbl">🛡 DEF <small>방어력</small></span><span class="stat-v" id="stat-def">0</span></div>
+  <div class="stat-r"><span class="stat-lbl">🔮 MATK <small>마법 공격력</small></span><span class="stat-v" id="stat-matk">0+0</span></div>
+  <div class="stat-r"><span class="stat-lbl">🛡 MDEF <small>마법 방어력</small></span><span class="stat-v" id="stat-mdef">0+0</span></div>
+  <div class="stat-r"><span class="stat-lbl">🎯 HIT <small>명중</small></span><span class="stat-v" id="stat-hit">2</span></div>
+  <div class="stat-r"><span class="stat-lbl">🌀 FLEE <small>회피</small></span><span class="stat-v" id="stat-flee">2</span></div>
+  <div class="stat-r"><span class="stat-lbl">✨ CRIT <small>크리티컬</small></span><span class="stat-v" id="stat-crit">1</span></div>
   <div class="stat-r" title="일반 FLEE와 별도로 공격을 완전히 회피할 확률 판정에 사용"><span class="stat-lbl">💯 완전회피(PD)</span><span class="stat-v" id="stat-pd">0</span></div>
-  <div class="stat-r"><span class="stat-lbl">⚡ ASPD</span><span class="stat-v" id="stat-aspd">100</span></div>
-  <div class="stat-r"><span class="stat-lbl">🔵 CAST</span><span class="stat-v" id="stat-cast">100%</span></div>
+  <div class="stat-r"><span class="stat-lbl">⚡ ASPD <small>공격 속도</small></span><span class="stat-v" id="stat-aspd">100</span></div>
+  <div class="stat-r"><span class="stat-lbl">🔵 CAST <small>시전 시간</small></span><span class="stat-v" id="stat-cast">100%</span></div>
   <div class="stat-r"><span class="stat-lbl">❤ MaxHP</span><span class="stat-v" id="stat-maxhp">100</span></div>
   <div class="stat-r"><span class="stat-lbl">💧 MaxSP</span><span class="stat-v" id="stat-maxsp">50</span></div>
   <div class="stat-r"><span class="stat-lbl">❤ HP 자연회복</span><span class="stat-v" id="stat-hpregen">1</span></div>
@@ -1244,7 +1275,7 @@ body.work-mode p {
   </div>
 </div>
 <div class="equip-sec">
-<div class="panel-hdr" style="margin:0 -8px 4px;padding:3px 8px;">EQUIPMENT</div>
+<div class="panel-hdr" style="margin:0 -8px 4px;padding:3px 8px;">장비</div>
 <div class="equip-grid" id="equip-grid">
   <!-- [P1-13 v1.2] 사람 모양 배치 — 가운데 캐릭터, 양옆 슬롯 (원작 RO 장비창 구도) -->
   <div class="eq-doll" aria-hidden="true"><div class="eq-doll-fig" id="eq-doll-fig">🧒</div><div class="eq-doll-job" id="eq-doll-job"></div></div>
@@ -7167,6 +7198,16 @@ function addStatMax(st){
   addStat(st, n);
 }
 
+/** 「최대」는 포인트를 몰아 쓰고 되돌릴 수 없어 먼저 보여 주고 묻는다 */
+function askStatMax(st){
+  const p=G.player; if(!p) return;
+  const cur=p[st]||1, n=getMaxAffordableStatUps(cur,p.statPoints||0);
+  if(n<=1){ addStatMax(st); return; }
+  let cost=0; for(let i=0;i<n;i++) cost+=statCost(cur+i);
+  openModal('능력치 올리기',`<b>${st.toUpperCase()} ${cur} → ${cur+n}</b><div style="margin-top:6px">포인트 ${cost}점을 씁니다. 남는 포인트는 ${p.statPoints-cost}점입니다.</div><div style="margin-top:6px;color:var(--text-dim)">올린 능력치는 되돌릴 수 없습니다.</div>`,
+    [{label:'올리기',cls:'ok',action:()=>addStatMax(st)},{label:'취소',action:()=>{}}]);
+}
+
 // [P2-10] 받침 유무로 조사 선택 (이/가, 을/를, 은/는, 와/과 등). word 끝이 한글 음절이 아니면 뒤쪽(받침 없음 취급) 반환
 function josa(word, pair){
   let w = String(word==null?'':word).trim();
@@ -7447,7 +7488,7 @@ function spawnDmg(txt,typ){ if(G.silentMode) return; /* [P0-02③] 무음 모드
 function startRegenTimer(){ 
   clearInterval(regenTimer); 
   regenTimer=setInterval(()=>{
-    if(!G.player||G.battles.length>0)return;
+    if(!G.player||G.battles.length>0||G.reviving===G.player)return; // 쓰러져 복귀를 기다리는 동안 회복하면 복귀가 취소된다
     let p=G.player; tickPlayerBad(p,DB,log,false); let s=calcStats(); let h=false;
     if(p.statusEffects&&(p.statusEffects.bleeding||(p.statusEffects.poison&&!p.statusEffects.slowPoison))){ updateUI(); return; } // 독·출혈 중에는 쉬어도 회복되지 않는다
     ensureSettings(p);
@@ -8866,7 +8907,9 @@ function processTurn(){
       if (G.silentMode) { G.silentDead = true; }
       else if(G.autoHunt){
         log('🏥 2초 후 사냥터에 복귀합니다. 마을에 남으려면 아래 복귀 취소를 누르세요.','system');
+        G.reviving=p;
         setTimeout(()=>{
+          if(G.reviving===p) G.reviving=null;
           if(G.player!==p||p.hp>0) return;
           p.hp=p.maxHp; p.sp=p.maxSp;
           if(G.autoHunt){
@@ -9150,7 +9193,8 @@ function equipJobRule(p, i){
   }
   return { ok: set.includes(mine), label };
 }
-function resolveEquipSlot(p, i){
+/** accSlot: 악세 1·2 창에서 고르면 그 칸. 없으면 빈 악세 1, 아니면 악세 2 */
+function resolveEquipSlot(p, i, accSlot){
   if(!i) return { slot: null, blocked: false, reason: null };
   const jobRule = equipJobRule(p, i);
   if(jobRule && !jobRule.ok)
@@ -9160,10 +9204,10 @@ function resolveEquipSlot(p, i){
 
   let targetSlot = i.type;
   // 장신구 자동 슬롯 배정 로직 (DB type은 'Accessory' 대문자) — 악세1이 비어 있으면
-  // 악세1, 아니면(이미 채워져 있으면) 악세2. 사용자가 고르는 구조가 아니므로 비교 UI도
-  // 이 결정과 다른 슬롯을 임의로 제시하지 않는다.
+  // 악세1, 아니면(이미 채워져 있으면) 악세2. 장비 창의 칸에서 골랐으면 그 칸(accSlot)이
+  // 우선이고, 비교 UI도 같은 값을 넘겨 실제 장착과 어긋나지 않게 한다.
   if(i.type === 'Accessory' || i.type === 'accessory') {
-    targetSlot = p.equip && p.equip['악세1'] ? '악세2' : '악세1';
+    targetSlot = accSlot==='악세1'||accSlot==='악세2' ? accSlot : p.equip && p.equip['악세1'] ? '악세2' : '악세1';
   }
 
   if(!EQUIP_SLOT_TYPES.includes(targetSlot)) return { slot: null, blocked: false, reason: null };
@@ -9200,14 +9244,27 @@ function confirmBlockedOff(keys){
   return confirm(`${over.map(x=>`${x.k}: ${x.r.reason.replace(/<[^>]+>/g,'')}`).join('\n')}\n\n지금 벗으면 조건이 맞을 때까지 다시 장착할 수 없습니다. 벗을까요?`);
 }
 /** 장비 장착 조건(요구 레벨·직업) 표시. 안 맞으면 빨갛게 */
-function equipReqHtml(it){
+function equipReqHtml(it, onlyUnmet){
   let p=G.player, a=[]; if(!it) return '';
   if(it.reqLv>1) a.push([`요구 레벨 ${it.reqLv}`,(p.baseLv||1)>=it.reqLv,'부족']);
   let jr=equipJobRule(p,it); if(jr) a.push([jr.label,jr.ok,'장착 불가']);
+  if(onlyUnmet) a=a.filter(x=>!x[1]);
   return a.map(([s,ok,no])=>`<span style="font-size:11px;color:${ok?'var(--text-dim)':'var(--red)'};">${s}${ok?'':` (${no})`}</span>`).join(' · ');
 }
 
-function equipItem(k){
+/** 지금 이 장비로 바꿀 수 없으면 true. 단추를 미리 막아 눌러도 반응 없는 일을 없앤다 */
+function equipLocked(it){ return isBerserk(G.player) || resolveEquipSlot(G.player,it).blocked; }
+/** 장비 자체 수치(제련 포함). 카드와 부가 효과는 비교표가 맡는다 */
+function equipStatText(parsed){
+  const it=parsed.base, r=parsed.refine||0, a=[];
+  if(it.type==='무기') a.push(`ATK ${(it.atk||0)+r*({1:2,2:3,3:5,4:7}[it.weaponLv||1]||2)}`);
+  else if((it.def||0)+r>0) a.push(`DEF ${(it.def||0)+r}`);
+  if(it.mdef) a.push(`MDEF ${it.mdef}`);
+  if(it.matkPct) a.push(`MATK +${it.matkPct}%`);
+  return a.join(' · ');
+}
+/** slot: 장비 창의 칸에서 불렀으면 그 칸. 그때는 가방 대신 장비 창으로 돌아간다 */
+function equipItem(k, slot){
   let p=G.player;
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
   let parsed = parseItem(k);
@@ -9215,7 +9272,7 @@ function equipItem(k){
   if(!i) return;
   if(!p.equip) p.equip={};
 
-  let resolved = resolveEquipSlot(p, i);
+  let resolved = resolveEquipSlot(p, i, slot);
   if(resolved.blocked){ log(`⛔ ${resolved.reason}`, 'error'); return; }
   let targetSlot = resolved.slot;
   if(!targetSlot) return;
@@ -9238,10 +9295,10 @@ function equipItem(k){
     p.inventory[weaponRemoved] = (p.inventory[weaponRemoved]||0)+1;
     log(`⚔️ 방패 장착으로 양손 무기가 해제되었습니다.`, 'system');
   }
-  updateUI(); showInvModal();
+  updateUI(); if(slot) closeModal(); else showInvModal();
 }
 
-function unequipItem(type){
+function unequipItem(type, fromSlot){
   let p=G.player; 
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
   if(p.equip && p.equip[type]){
@@ -9249,7 +9306,7 @@ function unequipItem(type){
     if(!confirmBlockedOff([k])) return;
     p.inventory[k]=(p.inventory[k]||0)+1;
     delete p.equip[type];
-    updateUI(); showInvModal();
+    updateUI(); if(fromSlot) closeModal(); else showInvModal();
   }
 }
 // ── 퀘스트 kill/gather 카운트 체크
@@ -9313,6 +9370,10 @@ function filterBagItems(query){
     row.hidden=!row.dataset.search.includes(query.trim().toLocaleLowerCase());
     row.style.display=row.hidden?'none':'flex';
   });
+  const none=document.getElementById('bag-none'); if(!none) return;
+  const rows=[...document.querySelectorAll('#bag-list .bag-row')];
+  none.hidden=rows.some(r=>!r.hidden);
+  none.textContent=rows.length?'찾는 이름의 물건이 없습니다.':'이 칸에 보유한 물건이 없습니다.';
 }
 function showInvModal(tab = G.invTab || 'all'){
   rememberBagView();
@@ -9327,21 +9388,19 @@ function showInvModal(tab = G.invTab || 'all'){
   </div><input id="bag-search" type="search" aria-label="소지품 검색" placeholder="이름으로 검색" oninput="filterBagItems(this.value)" style="box-sizing:border-box;width:100%;margin:6px 0;padding:8px;">
   <div id="bag-list" data-tab="${tab}" style="display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow-y:auto; overflow-x:hidden; overflow-anchor:none; padding:5px;">`;
 
-  // 2. displayItems: 인벤토리 + 장착 중인 아이템 합산
-  let displayItems = {};
-  Object.keys(p.inventory).forEach(k => {
-    if((p.inventory[k]||0) > 0) displayItems[k] = { count: p.inventory[k], equipped: false, equippedSlot: null };
-  });
+  // 2. 가방 물건 + 차고 있는 물건. 악세서리는 두 칸이라 찬 것과 남은 것을 따로 보인다
+  let rows = Object.keys(p.inventory).filter(k=>(p.inventory[k]||0)>0).map(k=>({k, count:p.inventory[k], slot:null}));
   Object.keys(p.equip||{}).forEach(sl => {
-    let eqName = p.equip[sl]; if(!eqName) return;
-    if(!displayItems[eqName]) displayItems[eqName] = { count: 0, equipped: true, equippedSlot: sl };
-    else { displayItems[eqName].equipped = true; displayItems[eqName].equippedSlot = sl; }
+    let k = p.equip[sl]; if(!k) return;
+    let spare = /^악세/.test(sl) ? null : rows.find(r=>r.k===k);
+    if(spare) spare.slot = sl; else rows.push({k, count:0, slot:sl});
   });
+  // 장비 탭은 부위끼리 모은다. 찬 것을 위로 올리면 누를 때마다 줄이 움직여 이름순을 지킨다
+  const typeRank = k => { let pr=parseItem(k); return tab==='equip' && pr && pr.base ? SHOP_EQUIP_TYPES.indexOf(pr.base.type) : 0; };
+  rows.forEach(r=>{ r.rank=typeRank(r.k); });
 
   // 3. 아이템 리스트 생성 및 필터링
-  Object.keys(displayItems).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})).forEach(k => {
-    let data = displayItems[k];
-    let count = data.count;
+  rows.sort((a,b)=>a.rank-b.rank || a.k.localeCompare(b.k,'ko',{numeric:true}) || (a.slot?0:1)-(b.slot?0:1)).forEach(({k, count, slot}) => {
     let parsed = parseItem(k); let i = parsed ? parsed.base : DB.items[k]; if(!i) return;
 
     // 탭별 필터링 로직
@@ -9353,7 +9412,7 @@ function showInvModal(tab = G.invTab || 'all'){
       if(G.invTab === 'etc' && (i.type === '소모품' || i.type === '카드' || isEquip)) return;
     }
 
-    let isEq = data.equipped;
+    let isEq = !!slot;
     let btn = '';
     let safeK = k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
@@ -9363,12 +9422,12 @@ function showInvModal(tab = G.invTab || 'all'){
     } else if(i.type === '소모품') {
       btn = `<button onclick="event.stopPropagation();useItem('${safeK}');showInvModal()" class="m-btn ok">${!i.ammo?'사용':currentArrow(p,DB)===k?'✔ 장전됨':'장전'}</button>`;
     } else if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(i.type)) {
-      let slotType = data.equippedSlot || (i.type === 'Accessory' ? '악세1' : i.type);
-      btn = `<button onclick="event.stopPropagation();${isEq ? `unequipItem('${slotType}')` : `equipItem('${safeK}')`}" class="m-btn" style="background:${isEq?'var(--red-light)':'var(--green)'}; color:#fff; border:none; padding:4px 8px; border-radius:3px;">${isEq?'해제':'장착'}</button>`;
+      btn = !isEq && equipLocked(i) ? `<button class="m-btn" disabled>장착 불가</button>` : `<button onclick="event.stopPropagation();${isEq ? `unequipItem('${slot}')` : `equipItem('${safeK}')`}" class="m-btn" style="background:${isEq?'var(--red-light)':'var(--green)'}; color:#fff; border:none; padding:4px 8px; border-radius:3px;">${isEq?'해제':'장착'}</button>`;
     }
 
     let equipLabel = isEq ? ' <span style="color:var(--blue-light);font-size:11px;font-weight:700;">(장착됨)</span>' : '';
-    let countLabel = count > 0 ? `보유: ${count}` : '장착 중';
+    let eqStat = parsed && SHOP_EQUIP_TYPES.includes(i.type) ? equipStatText(parsed) : '';
+    let countLabel = [eqStat && `<b>${eqStat}</b>`, !isEq ? `보유: ${count}` : count>0 ? `가방에 ${count}개 더` : '', !isEq && eqStat ? equipReqHtml(i,true) : ''].filter(Boolean).join(' · ');
 
     // 행 전체 클릭 시 아이템 상세(능력치·설명) 표시 — 카드 등 액션 버튼이 없는
     // 아이템도 이걸로 정보를 볼 수 있어야 한다(버튼 클릭은 stopPropagation으로 분리)
@@ -9378,7 +9437,7 @@ function showInvModal(tab = G.invTab || 'all'){
       <div>${btn}</div></div>`;
   });
 
-  openModal('🎒 가방', h + '</div>', [{label:'닫기', action:()=>{}}]);
+  openModal('🎒 가방', h + '<div id="bag-none" class="win-empty" hidden></div></div>', [{label:'닫기', action:()=>{}}]);
   document.getElementById('bag-search').value=G.bagQuery||'';
   filterBagItems(G.bagQuery||'');
   document.getElementById('bag-list').scrollTop=(G.bagScroll||{})[tab]||0;
@@ -10250,9 +10309,9 @@ const EQUIP_COMPARE_STAT_FIELDS = [
   ['HIT','hit'], ['FLEE','flee'], ['CRIT','crit'], ['PD','pd'],
   ['MaxHP','maxHp'], ['MaxSP','maxSp'], ['HP 자연회복','hpRegen'], ['SP 자연회복','spRegen'],
 ];
-function getEquipmentComparison(candidateKey, it){
+function getEquipmentComparison(candidateKey, it, accSlot){
   let p = G.player;
-  let resolved = resolveEquipSlot(p, it);
+  let resolved = resolveEquipSlot(p, it, accSlot);
   if(resolved.blocked) return { blocked: true, reason: resolved.reason, slot: resolved.slot };
   let slot = resolved.slot;
   if(!slot) return { blocked: false, slot: null };
@@ -10302,9 +10361,19 @@ function _eqCmpDiffSpan(diff, goodWhenPositive){
   let sign = diff>0?'+':'';
   return `<b style="color:${color}">${sign}${diff}</b>`;
 }
-function renderEquipmentCompareHtml(candidateKey, it){
+/** 목록용 한 줄 비교. 계산은 getEquipmentComparison 그대로 */
+const EQUIP_DIFF_FIRST=['ATK','MATK','DEF','MDEF'];
+function equipDiffLine(cmp){
+  const d=[...cmp.statDiffs].sort((a,b)=>(EQUIP_DIFF_FIRST.indexOf(a.label)+1||9)-(EQUIP_DIFF_FIRST.indexOf(b.label)+1||9)).map(x=>`${x.label} ${_eqCmpDiffSpan(x.diff,true)}`);
+  if(cmp.aspdDiff && cmp.aspdDiff.toDisplay!==cmp.aspdDiff.fromDisplay) d.push(`ASPD ${_eqCmpDiffSpan(cmp.aspdDiff.toDisplay-cmp.aspdDiff.fromDisplay,true)}`);
+  const fx=cmp.gainedEffects.length+cmp.changedEffects.length, more=d.length-4, out=d.slice(0,4);
+  if(more>0) out.push(`외 ${more}개`);
+  if(fx||cmp.lostEffects.length) out.push(`효과 +${fx}/-${cmp.lostEffects.length}`);
+  return out.join(' · ')||'능력치 변화 없음';
+}
+function renderEquipmentCompareHtml(candidateKey, it, opt={}){
   let cmp;
-  try{ cmp = getEquipmentComparison(candidateKey, it); }catch(e){ return ''; }
+  try{ cmp = getEquipmentComparison(candidateKey, it, opt.slot); }catch(e){ return ''; }
   if(!cmp) return '';
   if(cmp.blocked){
     return `<div class="eqcmp-box"><div class="eqcmp-blocked">⛔ 장착 불가 — ${cmp.reason}</div></div>`;
@@ -10370,8 +10439,8 @@ function renderEquipmentCompareHtml(candidateKey, it){
   let isEmpty = !rows && !effectHtml && !unsupportedHtml && !pendingHtml;
 
   return `<div class="eqcmp-box">
-    <div class="eqcmp-hdr" onclick="toggleEqCmpBody(this)">📊 현재 장비 대비 <span class="eqcmp-summary">${summaryText}</span><span class="eqcmp-arrow">▾</span></div>
-    <div class="eqcmp-body">${rows}${effectHtml}${unsupportedHtml}${pendingHtml}${shieldNote}${isEmpty?'<div class="eqcmp-empty">변화 없음</div>':''}</div>
+    <div class="eqcmp-hdr" onclick="toggleEqCmpBody(this)">📊 현재 장비 대비 <span class="eqcmp-summary">${summaryText}</span><span class="eqcmp-arrow">${opt.open?'▴':'▾'}</span></div>
+    <div class="eqcmp-body${opt.open?' eqcmp-open':''}">${rows}${effectHtml}${unsupportedHtml}${pendingHtml}${shieldNote}${isEmpty?'<div class="eqcmp-empty">변화 없음</div>':''}</div>
   </div>`;
 }
 function toggleEqCmpBody(hdrEl){
@@ -10861,7 +10930,7 @@ function showMapModal(){
   }
 
   let h=`<div style="text-align:center; margin-bottom:15px; background:var(--bg-deep); border-radius:8px; padding:15px 10px; box-shadow:inset 0 2px 4px rgba(0,0,0,0.05); position:relative;">
-    <button onclick="showWorldMapModal()" style="position:absolute; top:10px; right:10px; background:var(--blue-light); color:#fff; border:none; padding:5px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);">🗺️ 전체지도</button>
+    <button onclick="showWorldMapModal()" style="position:absolute; top:10px; right:10px; background:var(--blue-light); color:#fff; border:none; min-height:36px; padding:5px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);">🗺️ 전체지도</button>
     <div style="font-size:11px; color:var(--text-dim); font-weight:bold; letter-spacing:1px; margin-bottom:5px;">🧭 현재 위치</div>
     <div style="display:inline-block; padding:8px 25px; background:#fff; border:2px solid var(--gold); border-radius:20px; font-weight:bold; font-size:15px; color:var(--gold-light); box-shadow:0 4px 6px rgba(0,0,0,0.1);">
       ${c?c.emoji:'📍'} ${mapLabel(G.currentMap)}
@@ -10935,7 +11004,8 @@ function showWorldMapModal() {
 </div>`;
   openModal('🗺️ 룬 미드가츠 전체 월드맵 (네비게이션)', h, [{label:'돌아가기', action:()=>{showMapModal();}}]);
 }
-function showItemDetail(n){
+/** slot: 장비 창의 칸에서 열었으면 그 칸 */
+function showItemDetail(n, slot){
   // compound 아이템("발키리의투구 [1] <가이아스>")도 parseItem으로 처리
   let parsed = parseItem(n);
   let it = (parsed && parsed.base) || DB.items[n];
@@ -10970,15 +11040,16 @@ function showItemDetail(n){
   let isEq = Object.values(p.equip||{}).includes(n);
   let cmpHtml='';
   if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type) && !isEq && q>0){
-    cmpHtml=renderEquipmentCompareHtml(n, it);
+    cmpHtml=renderEquipmentCompareHtml(n, it, {open:true, slot});
   }
 
-  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:11px;color:var(--text-dim)">보유: ${q}</div>${equipReqHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
-  let a=[{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
+  const isGear=SHOP_EQUIP_TYPES.includes(it.type), gearLine=isGear && parsed ? [TARGET_LABEL[it.type]+(it.wType?`(${it.wType}${isTwoHandedWeapon(it)?' · 양손':''})`:''), equipStatText(parsed), it.type==='무기'?`무기 레벨 ${it.weaponLv||1}`:''].filter(Boolean).join(' · ') : '';
+  let s=`<div class="item-head"><span class="item-emoji">${it.emoji||'📦'}</span><div><b class="item-name">${displayName}</b>${gearLine?`<div class="item-stat">${gearLine}</div>`:''}<div class="item-meta">${isEq?'장착 중'+(q>0?` · 가방에 ${q}개 더`:''):`보유: ${q}`}</div></div></div>${equipReqHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
+  let a=[slot?{label:'목록으로',close:false,action:()=>openEquipModal(slot)}:{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
   if(it.type==='소모품'&&q>0)a.unshift({label:!it.ammo?'사용':currentArrow(p,DB)===n?'✔ 장전됨':'장전',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
   if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type)){
-    if(isEq){ let sl=Object.keys(p.equip).find(k=>p.equip[k]===n); a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl);}}); }
-    else if(q>0) a.unshift({label:'장착',cls:'ok',action:()=>{equipItem(n);}});
+    if(q>0 && (!isEq || it.type==='Accessory')) a.unshift(equipLocked(it)?{label:'장착 불가',disabled:true}:{label:'장착',cls:'ok',action:()=>{equipItem(n,slot);}});
+    if(isEq && !slot){ let sl=Object.keys(p.equip).find(k=>p.equip[k]===n); a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl);}}); }
   }
   if(it.type==='카드'&&q>0) a.unshift({label:'🃏 합성',cls:'ok',close:false,action:()=>{showCardCompoundModal(n);}});
   openModal('아이템 정보',s,a);
@@ -11380,9 +11451,9 @@ function showSkillModal(){
 
   // 1. 상단 탭 UI (기본 / 1차 / 2차)
   let h = `<div style="display:flex; border-bottom:1px solid var(--border); margin-bottom:10px;">
-    <div onclick="currentSkillTab=0; selectedSkillName=null; showSkillModal()" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${currentSkillTab===0?'var(--blue-light)':'transparent'}; color:${currentSkillTab===0?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold;">노비스</div>
-    <div onclick="currentSkillTab=1; selectedSkillName=null; showSkillModal()" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${currentSkillTab===1?'var(--blue-light)':'transparent'}; color:${currentSkillTab===1?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold;">1차 직업</div>
-    <div onclick="currentSkillTab=2; selectedSkillName=null; showSkillModal()" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${currentSkillTab===2?'var(--blue-light)':'transparent'}; color:${currentSkillTab===2?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold;">2차 직업</div>
+    <div onclick="currentSkillTab=0; selectedSkillName=null; showSkillModal()" style="flex:1; text-align:center; padding:10px 5px; cursor:pointer; border-bottom:2px solid ${currentSkillTab===0?'var(--blue-light)':'transparent'}; color:${currentSkillTab===0?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold;">노비스</div>
+    <div onclick="currentSkillTab=1; selectedSkillName=null; showSkillModal()" style="flex:1; text-align:center; padding:10px 5px; cursor:pointer; border-bottom:2px solid ${currentSkillTab===1?'var(--blue-light)':'transparent'}; color:${currentSkillTab===1?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold;">1차 직업</div>
+    <div onclick="currentSkillTab=2; selectedSkillName=null; showSkillModal()" style="flex:1; text-align:center; padding:10px 5px; cursor:pointer; border-bottom:2px solid ${currentSkillTab===2?'var(--blue-light)':'transparent'}; color:${currentSkillTab===2?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold;">2차 직업</div>
   </div>`;
 
   h += `<div style="text-align:right; font-size:12px; color:var(--job-color); margin-bottom:8px; font-weight:bold;">보유 포인트: ${p.skillPoints}</div>`;
@@ -11556,7 +11627,7 @@ if(isActive && p.skillToggles && p.skillToggles[sn] === false) togOn = false;
 
 let togHtml = '';
 if(isActive && myLv > 0){
-  togHtml = `<div style="display:flex;gap:0;margin-top:2px;">
+  togHtml = `<div class="sk-tog" style="display:flex;gap:0;margin-top:2px;">
     <button onclick="event.stopPropagation();setSkillToggle('${sn}',true)"
       style="flex:1;padding:2px 0;font-size:11px;
              border:1px solid ${togOn?'var(--blue-light)':'#ccc'};
@@ -11923,11 +11994,8 @@ function showCodexModal(tab = 'all'){
   if(!p.killCount) p.killCount = {};
   if(!p.cardCodex) p.cardCodex = {};
 
-  let h = `<div style="display:flex; border-bottom:1px solid var(--border); margin-bottom:10px;">
-    <div onclick="showCodexModal('all')" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${tab==='all'?'var(--blue-light)':'transparent'}; color:${tab==='all'?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold; font-size:11px;">전체 몬스터</div>
-    <div onclick="showCodexModal('normal')" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${tab==='normal'?'var(--blue-light)':'transparent'}; color:${tab==='normal'?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold; font-size:11px;">일반 몬스터</div>
-    <div onclick="showCodexModal('boss')" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${tab==='boss'?'var(--blue-light)':'transparent'}; color:${tab==='boss'?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold; font-size:11px;">보스/MVP</div>
-    <div onclick="showCodexModal('card')" style="flex:1; text-align:center; padding:5px; cursor:pointer; border-bottom:2px solid ${tab==='card'?'var(--blue-light)':'transparent'}; color:${tab==='card'?'var(--blue-light)':'var(--text-dim)'}; font-weight:bold; font-size:11px;">카드 도감</div>
+  let h = `<div class="bag-tabs" style="margin-bottom:10px;">${[['all','전체 몬스터'],['normal','일반 몬스터'],['boss','보스/MVP'],['card','카드 도감']].map(([v,n])=>
+    `<button class="bag-tab${tab===v?' active':''}" onclick="showCodexModal('${v}')">${n}</button>`).join('')}
   </div>`;
   
   h += `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; max-height:60vh; overflow-y:auto; padding-right:4px;">`;
@@ -12067,35 +12135,24 @@ function showNpcModal(){
   openModal('💬 NPC 대화', h || 'NPC 없음', [{label:'닫기',action:()=>{}}]);
 }
 function openEquipModal(sl){
-  let p=G.player; let c=p.equip&&p.equip[sl];
-  let cDisplay = c ? getItemDisplayName(parseItem(c)) : '없음';
-  let h=`<div style="margin-bottom:10px">현재: <b style="color:var(--gold-light)">${cDisplay}</b></div>`;
-
-  Object.keys(p.inventory).forEach(k=>{
-    let parsed = parseItem(k);
-    let itm = parsed ? parsed.base : DB.items[k];
-    // 슬롯이 일치하거나, 장신구 슬롯(악세1, 악세2)이면서 아이템 타입이 accessory인 경우 노출
-    if(p.inventory[k]>0 && itm && (itm.type===sl || ((sl==='악세1'||sl==='악세2') && (itm.type==='Accessory'||itm.type==='accessory')))) {
-      let safeK = k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      let dispName = parsed ? getItemDisplayName(parsed) : k;
-      // 목록에서 바로 비교할 수 있도록 핵심 스탯(무기=ATK, 방어구류=DEF)을 미리 계산해 표시.
-      // 카드·기타 부가효과까지 포함한 정확한 전후 비교는 행 클릭 시 상세 모달(showItemDetail)에서.
-      let statHint='';
-      if(itm.type==='무기'){
-        let wlv=itm.weaponLv||1; const refineBonusTable={1:2,2:3,3:5,4:7};
-        let atk=(itm.atk||0)+(parsed.refine>0?parsed.refine*(refineBonusTable[wlv]||2):0);
-        statHint=`ATK ${atk}`;
-      } else if(itm.def!=null){
-        let def=(itm.def||0)+(parsed.refine>0?parsed.refine:0);
-        statHint=`DEF ${def}`;
-      }
-      h+=`<div onclick="showItemDetail('${safeK}')" style="padding:8px;border-bottom:1px solid #3d3020;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="color:var(--gold)">${dispName}${statHint?` <span style="color:var(--text-dim);font-size:11px;">(${statHint})</span>`:''} ${equipReqHtml(itm)}</span>
-        <button onclick="event.stopPropagation();equipItem('${safeK}')" class="m-btn ok" style="padding:3px 10px;font-size:11px;flex-shrink:0;">장착</button>
-      </div>`;
-    }
-  });
-  let a=[{label:'닫기',action:()=>{}}]; if(c)a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl);}}); openModal('장비 관리',h,a);
+  const p=G.player, c=p.equip&&p.equip[sl], cp=c&&parseItem(c), type=/^악세/.test(sl)?'Accessory':sl;
+  const esc=k=>k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const list=Object.keys(p.inventory).filter(k=>p.inventory[k]>0).map(k=>({k,parsed:parseItem(k)}))
+    .filter(x=>x.parsed&&x.parsed.base&&x.parsed.base.type===type)
+    .map(x=>{
+      const it=x.parsed.base, locked=equipLocked(it), cmp=locked?null:getEquipmentComparison(x.k,it,sl);
+      return {...x,it,locked,cmp,score:cmp?cmp.statDiffs.reduce((n,d)=>n+(/^(Max|HP|SP)/.test(d.label)?0:d.diff),0):0};
+    }).sort((a,b)=>a.locked-b.locked||b.score-a.score||a.k.localeCompare(b.k,'ko',{numeric:true}));
+  const row=x=>`<div class="eqpick-row${x.locked?' locked':''}">
+    <button class="eqpick-info" onclick="showItemDetail('${esc(x.k)}','${sl}')"><span><b>${getItemDisplayName(x.parsed)}</b> ${equipStatText(x.parsed)}</span>
+      <span class="eqpick-sub">${x.locked?(equipReqHtml(x.it,true)||'버서크 중에는 바꿀 수 없습니다'):equipDiffLine(x.cmp)}</span></button>
+    <button class="m-btn ok" ${x.locked?'disabled':`onclick="equipItem('${esc(x.k)}','${sl}')"`}>${x.locked?'장착 불가':'장착'}</button></div>`;
+  const ok=list.filter(x=>!x.locked), no=list.filter(x=>x.locked);
+  const h=`<div style="margin-bottom:8px">현재: <b style="color:var(--gold-light)">${cp?getItemDisplayName(cp):'없음'}</b>${cp?' '+equipStatText(cp):''}</div>`
+    +(ok.length?`<div class="eqpick-sub">바꿨을 때 달라지는 능력치입니다. 이름을 누르면 자세히 봅니다.</div>`+ok.map(row).join(''):`<div class="win-empty">가방에 이 자리에 찰 장비가 없습니다.</div>`)
+    +(no.length?`<div class="eqpick-hdr">지금은 찰 수 없는 장비</div>`+no.map(row).join(''):'');
+  const a=[{label:'닫기',action:()=>{}}]; if(c)a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl,true);}});
+  openModal('장비 관리 · '+({투구_상단:'머리 상',투구_중단:'머리 중',투구_하단:'머리 하',악세1:'악세 1',악세2:'악세 2'}[sl]||sl),h,a);
 }
 /** 에디터용 버프 일괄 적용 */
 function editorApplyAllBuffs() {
@@ -13777,9 +13834,9 @@ function showCombatOptionModal() {
 
     <!-- ■ 사냥 방식 -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="opt-row">
         <b>⚔️ 사냥 방식</b>
-        <select id="opt-huntStyle" style="padding:4px; font-family:inherit;">
+        <select id="opt-huntStyle">
           <option value="immediate" ${o.huntStyle==='immediate'?'selected':''}>⚔️ 소극적 — 마주치면 즉시 1마리 처치</option>
           <option value="aggressive" ${o.huntStyle==='aggressive'?'selected':''}>🔥 공격적 — 행동마다 20% 확률로 추가 합류 (최대 5마리)</option>
           <option value="wait" ${o.huntStyle==='wait'?'selected':''}>👀 몰이 사냥 — 처음에 최대 3마리를 모아 공격</option>
@@ -13790,9 +13847,9 @@ function showCombatOptionModal() {
 
     <!-- ■ 보스 조우 설정 -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="opt-row">
         <b>👑 보스(MVP) 조우</b>
-        <select id="opt-bossMode" style="padding:4px; font-family:inherit;">
+        <select id="opt-bossMode">
           <option value="기척기록" ${normalizeBossMode(o.bossMode)==='기척기록'?'selected':''}>기척 기록 (자동 중 교전 안 함)</option>
           <option value="보스우선탐사" ${normalizeBossMode(o.bossMode)==='보스우선탐사'?'selected':''}>보스 우선 탐사</option>
           <option value="조우하지않음" ${normalizeBossMode(o.bossMode)==='조우하지않음'?'selected':''}>조우하지 않음</option>
@@ -13925,7 +13982,7 @@ function showEnvOptionModal() {
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <b>💼 업무 모드 (Boss Key)</b>
-        <button onclick="toggleWorkMode(); showEnvOptionModal();" style="padding:4px 10px; cursor:pointer; background:${o.workMode?'var(--blue-light)':'#eee'}; color:${o.workMode?'#fff':'#333'}; font-weight:bold; border:1px solid #ccc; border-radius:3px;">${o.workMode ? 'ON (적용중)' : 'OFF'}</button>
+        <button class="m-btn" onclick="toggleWorkMode(); showEnvOptionModal();" style="background:${o.workMode?'var(--blue-light)':'#eee'}; color:${o.workMode?'#fff':'#333'}; font-weight:bold; border:1px solid #ccc; border-radius:3px;">${o.workMode ? 'ON (적용중)' : 'OFF'}</button>
       </div>
       <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">가짜 엑셀 화면으로 위장합니다. 백틱(\`) 키 또는 엑셀 리본 클릭으로 언제든 즉시 전환/해제. 게임은 뒤에서 계속 진행되며 로그는 하단 상태표시줄에 한 줄로 표시됩니다.</div>
     </div>
@@ -13934,7 +13991,7 @@ function showEnvOptionModal() {
     <div style="padding-bottom:4px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <b>🌙 다크 모드</b>
-        <button onclick="toggleDarkMode(); showEnvOptionModal();" style="padding:4px 10px; cursor:pointer; background:${isDark?'var(--blue-light)':'#eee'}; color:${isDark?'#fff':'#333'}; font-weight:bold; border:1px solid #ccc; border-radius:3px;">${isDark ? 'ON (다크)' : 'OFF (라이트)'}</button>
+        <button class="m-btn" onclick="toggleDarkMode(); showEnvOptionModal();" style="background:${isDark?'var(--blue-light)':'#eee'}; color:${isDark?'#fff':'#333'}; font-weight:bold; border:1px solid #ccc; border-radius:3px;">${isDark ? 'ON (다크)' : 'OFF (라이트)'}</button>
       </div>
       <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">어두운 테마로 전환합니다. 타이틀바의 🌙 버튼과 동일하며 브라우저에 저장됩니다.</div>
     </div>
@@ -18996,7 +19053,7 @@ function openModal(t,b,a){
   if(a)a.forEach(bn=>{
     let btn=document.createElement('button');
     btn.className='m-btn '+(bn.cls||'');
-    btn.textContent=bn.label;
+    btn.textContent=bn.label; btn.disabled=!!bn.disabled;
     btn.onclick=()=>{ bn.action(); if(bn.close!==false && revision===modalRevision)closeModal(); };
     act.appendChild(btn);
   });
