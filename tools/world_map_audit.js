@@ -1,14 +1,12 @@
-// 세계지도 던전 입구 밀림 검사 (2026-12-12) — build.py가 부른다. 파일은 고치지 않는다.
-// world-map.js가 자동 배치한 던전 입구(WM_LAYOUT에 없는 입구)가 기준 지역(가장 가까운 배치 지역)에서
-// 격자 2칸(가로 95·세로 90)을 넘게 밀려났으면 한 줄씩 보인다 — 화면을 열어 보기 전에 잡으려는 것.
-// 고치는 법: 그 입구를 WM_LAYOUT에 기준 지역 옆 칸으로 고정하거나(토르 화산 1층 전례), 주변 칸을 비운다.
+// 세계지도 권역 검사 (2026-12-12 입구 밀림 검사 → 2027-01-01 권역 검사) — build.py가 부른다. 파일은 고치지 않는다.
+// 비공정 기내·환승구역을 뺀 모든 맵이 한 권역에 속하고 타일·던전 층 중 하나로 찾아갈 수 있는지, 같은 칸에 타일이 겹치지 않는지 본다.
+// 고치는 법: source/world-map.js의 WM_REGIONS groups에 묶음 이름을 넣고, 필드는 WM_LAYOUT(또는 WM_REGION_CELLS)에 칸을 적는다.
 // 사용: node tools/world_map_audit.js        (출력 첫 줄 OK/WARN, 종료 코드는 늘 0)
 const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const read = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8');
-const CELL_X = 95, CELL_Y = 90, LIMIT = 2;
 
 const template = read('source', 'template.html');
 const sec = (a, b) => { const s = template.indexOf(a); if (s < 0) throw new Error(`template section missing: ${a}`); return template.slice(s, template.indexOf(b, s)); };
@@ -27,14 +25,17 @@ const world = new Function('DB', 'G', 'window', 'document', 'openModal', 'closeM
   () => {}, () => {}, (cb) => cb(), live.getMap);
 
 const label = (n) => (live.getMap(n) || {}).displayName || n;
-const far = world.worldMapEntranceAudit().map((e) => {
-  const cells = Math.max(Math.abs(e.point[0] - e.base[0]) / CELL_X, Math.abs(e.point[1] - e.base[1]) / CELL_Y);
-  return { ...e, cells };
-}).filter((e) => e.cells > LIMIT).sort((a, b) => b.cells - a.cells);
+const audit = world.worldMapRegionAudit();
+const issues = [
+  ...audit.unassigned.map((n) => `${label(n)}(${n}) 권역 없음: WM_REGIONS groups에 묶음을 추가`),
+  ...audit.unplacedFields.map((n) => `${label(n)}(${n}) 지도 칸 없음: WM_LAYOUT에 칸을 추가`),
+  ...audit.misplaced.map((n) => `${label(n)}(${n}) 권역 화면에서 한 번만 나오지 않음`),
+  ...audit.duplicateGroups.map((g) => `${g} 묶음이 두 권역에 적힘`),
+  ...audit.overlaps.map(([r, a, b]) => `${r}: ${label(a)}(${a})와 ${label(b)}(${b}) 칸이 겹침`),
+];
 
-if (!far.length) console.log('OK - world map entrance audit');
+if (!issues.length) console.log(`OK - world map region audit (${audit.regions.length} regions, ${audit.regions.reduce((n, r) => n + r.total, 0)} maps)`);
 else {
-  console.log(`WARN - world map entrance audit: ${far.length} issue(s)`);
-  // build.py 콘솔(cp949)에서도 깨지지 않게 줄표·화살표는 ASCII로
-  far.forEach((e) => console.log(`  - ${label(e.name)}(${e.name}) ${e.cells.toFixed(1)}칸 밀림: 기준 ${label(e.anchor)} [${e.base}] -> [${e.point}]`));
+  console.log(`WARN - world map region audit: ${issues.length} issue(s)`);
+  issues.forEach((e) => console.log(`  - ${e}`));
 }

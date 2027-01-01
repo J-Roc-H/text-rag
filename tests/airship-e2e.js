@@ -86,8 +86,9 @@ const {chromium}=require('playwright');
     await page.evaluate(()=>{closeModal();showWorldMapModal();worldMapSelect('유노');});
     // Public helper is also used directly by the map details; no walking edge is added.
     const info=await page.evaluate(()=>({html:airshipRouteInfoHtml('유노'),cabin:getMap('비공정 국내선').connected}));
-    assert.equal(await page.locator('.wm-flight.domestic').count(),3);
-    assert.equal(await page.locator('.wm-flight.international').count(),3);
+    // 세계지도는 권역 화면이라 먼 비행 선을 긋지 않는다. 공항을 고르면 상세 글에 두 노선이 나온다(2027-01-01).
+    const detail=await page.locator('#wm-detail').innerText();
+    assert(detail.includes('국내선')&&detail.includes('국제선'));
     assert(info.html.includes('국내선')&&info.html.includes('국제선'));assert.deepEqual(info.cabin,[]);
     console.log('PASS external return cancels transit, insufficient funds, route display without free walking bypass');
     await setTime(1000);

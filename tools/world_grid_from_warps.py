@@ -10,7 +10,7 @@
 검산(2026-12-11, --ignore-layout): 게펜 필드 15/15·프론테라 필드 12/12가 손 배치와 같다. 마을이 사방으로 이어진 권역
 (페이욘·소그라트)은 필드끼리 관계는 맞지만 마을 둘레 칸이 겹쳐 「같은 칸」 경고가 남는다 — 그런 권역은 경고를 보고 손으로 반 칸씩 띄운다.
 --relocate 검산(2026-12-12): 라헬 필드 변환 전 배치(#51 이전)에서 돌리면 라헬 필드 13장 + 라헬 마을이 #51에서 손으로 옮긴 칸과 14/14 같다.
-빈 자리는 세계지도 화면(svg viewBox) 안에서만 찾는다. 가장 가까운 빈 자리가 원작 방향과 반대쪽(예: 베인스가 라헬 북쪽)이면
+빈 자리는 세계지도 칸 범위(world-map.js WM_LAYOUT_BOUNDS) 안에서만 찾는다. 가장 가까운 빈 자리가 원작 방향과 반대쪽(예: 베인스가 라헬 북쪽)이면
 그대로 쓰지 말고 길을 막는 노드를 먼저 옮긴 뒤 다시 돌린다(베인스: 새 세계 묶음을 남쪽으로 내리고 +1칸·+1칸).
 
 마을 이름은 build_prt_pilot의 BRIDGE_RULES로 원작 맵 번호 <-> TextRag 이름을 오간다(예: geffen <-> 게펜).
@@ -58,9 +58,9 @@ def side(vec):
 
 
 def read_bounds(margin=40):
-    """세계지도 화면(svg viewBox) 안쪽 — (최소 x, 최소 y, 최대 x, 최대 y). 칸이 화면 밖으로 나가지 않게."""
+    """세계지도 칸 범위(WM_LAYOUT_BOUNDS) 안쪽 — (최소 x, 최소 y, 최대 x, 최대 y). 칸이 화면 밖으로 나가지 않게."""
     src = open(os.path.join(BASE, "source", "world-map.js"), encoding="utf-8").read()
-    x0, y0, w, h = map(int, re.search(r'class="wm-svg" viewBox="(-?\d+) (-?\d+) (\d+) (\d+)"', src).groups())
+    x0, y0, w, h = map(int, re.search(r"WM_LAYOUT_BOUNDS = \[(-?\d+), (-?\d+), (\d+), (\d+)\]", src).groups())
     return (x0 + margin, y0 + margin, x0 + w - margin, y0 + h - margin)
 
 

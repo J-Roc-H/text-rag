@@ -21,7 +21,7 @@ assert find_free_offset([(500, 500)], [(540, 520)]) != (0, 0)
 assert find_free_offset([(0, 0)], [(0, 0)]) == (1, 0)
 # 오른쪽 끝이 막혀 있으면 화면 안쪽(서쪽)으로
 assert find_free_offset([(500, 500)], [(500, 500)], bounds=(0, 0, 520, 1000)) == (-1, 0)
-# 실제 세계지도 화면 경계를 읽는다(svg viewBox)
+# 실제 세계지도 칸 범위를 읽는다(WM_LAYOUT_BOUNDS)
 from world_grid_from_warps import read_bounds  # noqa: E402
 bx0, by0, bx1, by1 = read_bounds()
 assert bx0 < 0 < bx1 <= 1600 and by0 < 0 < by1, (bx0, by0, bx1, by1)
