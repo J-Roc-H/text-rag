@@ -70424,7 +70424,7 @@ const DB_SKILLS = {
 ,"디스펠":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>60+l*10, cooldown:5000, req:{"스펠 브레이커":3}, emoji:"❌", desc:"대상의 버프를 해제 (플레이어가 건 디버프는 유지).", effect(p,s,t,slv){
   // [FIX 2-4] 플레이어가 건 디버프(stun/sleep 등)는 보존
   if(t.statusEffects){
-    const _keep=['rooted','quagmire',...Object.keys(MOB_STATUS_DEF)];
+    const _keep=['quagmire',...Object.keys(MOB_STATUS_DEF)];
     const _kept={};
     _keep.forEach(k=>{ if(t.statusEffects[k]) _kept[k]=t.statusEffects[k]; });
     t.statusEffects=_kept;
@@ -70505,12 +70505,11 @@ const DB_SKILLS = {
   }
   return {msg:`💊 <b>[큐어]</b> 침묵·암흑·혼란 해제!`, type:'heal'};
 }}
-,"민첩성 감소":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"민첩성 증가":1}, emoji:"🐢", desc:"대상 AGI 감소 디버프.", effect(p,s,t,slv){
+,"민첩성 감소":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"민첩성 증가":1}, emoji:"🐢", desc:"적의 AGI를 2+Lv 낮추고 이동속도를 25% 늦춘다. MDEF가 높으면 저항한다. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('🐢','민첩성 감소',slv);
-  t.flee=Math.max(0,(t.flee||0)-slv*5);
-  if(!t.statusEffects)t.statusEffects={};
-  t.statusEffects.slowAgi=3;
-  return {msg:`🐢 <b>[민첩성 감소 Lv.${slv}]</b> 적 AGI -${slv*5}! 이동속도 하락!`, type:'system'};
+  let secs=applyMobStatus(t,'decAgi',{chance:(50+slv*3+Math.floor((p.baseLv+(s.int||0))/5))/100,secs:30+slv*10,quiet:true});
+  if(secs) t._decAgi=2+slv;
+  return {msg:`🐢 <b>[민첩성 감소 Lv.${slv}]</b> ${secs?`적 AGI -${2+slv}, 이동속도 하락! (${secs}초)`:debuffIsIdle('민첩성 감소',t,[])?'이미 걸려 있습니다.':'저항했습니다.'}`, type:secs?'system':'miss'};
 }}
 ,"시그넘 크루시스":{ rank:1, job:"JOB_ACO", type:"버프", maxLv:10, spCost:(l)=>35, cooldown:5000, req:{"데몬 베인":3}, emoji:"✝️", desc:"주변 언데드·암 계열 몬스터 방어력 감소.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
@@ -70579,10 +70578,9 @@ const DB_SKILLS = {
   p.statusEffects.lexAeterna={count:1};
   return {msg:`💥 <b>[렉스 에테르나]</b> 다음 공격 피해 2배!`, type:'level-up'};
 }}
-,"턴 언데드":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>20, cooldown:3000, req:{"리저렉션":4}, emoji:"☀️", desc:"언데드 즉사 확률 (INT·LUK·BaseLv 기반).", effect(p,s,t,slv){
+,"턴 언데드":{ rank:2, job:"JOB_PRI", type:"액티브", maxLv:10, spCost:(l)=>20, cooldown:3000, req:{"리저렉션":4}, emoji:"☀️", desc:"불사속성 적을 즉사시킨다. 확률은 스킬 레벨·INT·LUK·레벨이 높고 적의 남은 HP가 적을수록 오르며 최대 70%. 보스형은 즉사하지 않는다.", effect(p,s,t,slv){
   if(mobElem(t)==='불사속성'){
-    let chance=(p.baseLv+s.int+p.luk)*0.001*slv;
-    if(!isBossType(t) && Math.random()<chance){ t.currentHp=0; return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성스러운 빛! 언데드 즉사!`, type:'crit'}; }
+    if(!isBossType(t) && Math.random()<turnUndeadChance(p,s,t,slv)){ t.currentHp=0; return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성스러운 빛! 언데드 즉사!`, type:'crit'}; }
     let d=elemDmg(DB,"성속성",t,Math.floor(s.matk*(0.5+slv*0.1)));
     t.currentHp-=d;
     return {msg:`☀️ <b>[턴 언데드 Lv.${slv}]</b> 성광 <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
@@ -70694,9 +70692,9 @@ const DB_SKILLS = {
   G.battles.forEach(m=>{ m.flee=Math.max(0,(m.flee||0)-slv*10); });
   return {msg:`🪤 <b>[스키드 트랩 Lv.${slv}]</b> 함정 폭발! 적 밀려남!`, type:'system'};
 }}
-,"앵클 스네어":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"이동 불가 함정 설치.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ if(!m.statusEffects)m.statusEffects={}; m.statusEffects.rooted=3+slv; });
-  return {msg:`🪤 <b>[앵클 스네어 Lv.${slv}]</b> 적 전체 이동 불가! (${3+slv}턴)`, type:'system'};
+,"앵클 스네어":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>12, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"가장 먼저 다가오는 적 하나의 발을 묶는다. 4×Lv초(AGI가 높으면 짧고 보스형은 1/5). 이미 붙은 적의 공격은 막지 못한다.", effect(p,s,t,slv){
+  let m=ankleTarget(G.battles), secs=m?applyMobStatus(m,'ankle',{secs:slv*4,srcLv:p.baseLv,quiet:true}):0;
+  return {msg:`🪤 <b>[앵클 스네어 Lv.${slv}]</b> ${secs?`${m.name}의 발을 묶었습니다! (${secs}초)`:'다가오는 적이 없어 걸리지 않았습니다.'}`, type:secs?'system':'miss'};
 }}
 ,"플래셔":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"실명 함정 설치.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'blind',{srcLv:p.baseLv,log}));
@@ -70866,10 +70864,10 @@ const DB_SKILLS = {
   p.statusEffects.serviceForYou={turns:20+slv*5, spBonus:slv*50, spReduce:slv*0.04};
   return {msg:`💝 <b>[당신을 위한 서비스 Lv.${slv}]</b> MaxSP +${slv*50}, SP소모 ${slv*4}% 감소! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"매혹의 윙크":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:1, spCost:30, cooldown:8000, emoji:"😉", desc:"대상 몬스터를 10초간 무력화. 인간형·천사형·악마형만 효과. 보스 무효.", effect(p,s,t,slv){
-  if(isBossType(t)) return bossResistMsg('😉','매혹의 윙크',slv);
-  if(!t.statusEffects)t.statusEffects={}; t.statusEffects.charm=5;
-  return {msg:`😉 <b>[매혹의 윙크]</b> 대상 매혹! 5턴간 공격 불가!`, type:'system'};
+,"매혹의 윙크":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:1, spCost:30, cooldown:8000, emoji:"😉", desc:"인간형·천사·악마 적이 10초간 스킬을 쓰지 못한다. 성공률 40% + 레벨 차이. 피해를 받으면 풀린다.", effect(p,s,t,slv){
+  if(!CHARM_RACES.includes(t.race)) return {msg:`😉 <b>[매혹의 윙크]</b> 인간형·천사·악마에게만 통합니다.`, type:'miss'};
+  let secs=applyMobStatus(t,'charm',{chance:(p.baseLv-(t.lv||1)+40)/100,secs:10,quiet:true});
+  return {msg:`😉 <b>[매혹의 윙크]</b> ${secs?`대상 매혹! ${secs}초간 스킬 사용 불가!`:'실패했습니다.'}`, type:secs?'system':'miss'};
 }}
 
 // ══════════════════════════════════════════════
@@ -70945,9 +70943,12 @@ const DB_SKILLS = {
 // ── [Rank 2] 로그 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"터널 드라이브":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:5, spCost:0, req:{"하이딩":1}, emoji:"🌑", desc:"하이딩 상태에서 이동 가능.", effect:null }
-,"스트립 헬름":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스틸 코인":3}, emoji:"👑", desc:"적 투구 강제 해제.", effect(p,s,t,slv){
+,"스트립 헬름":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스틸 코인":3}, emoji:"👑", desc:"적의 투구를 벗겨 INT를 40% 낮춘다(마법 공격이 약해지고 수면·암흑·혼란에 잘 걸린다). 성공률 5×(Lv+1)% + DEX 차이×0.2%. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('👑','스트립 헬름',slv);
-  return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> 적 투구를 벗겼습니다! DEF 감소!`, type:'system'};
+  if(debuffIsIdle('스트립 헬름',t,[])) return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> 이미 벗겨져 있습니다.`, type:'miss'};
+  let gap=(s.dex||0)-(t.dex||0);
+  let secs=applyMobStatus(t,'stripHelm',{chance:(50*(slv+1)+2*gap)/1000,secs:75+15*slv+Math.max(0,gap/2),quiet:true});
+  return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> ${secs?`적 투구를 벗겼습니다! INT 40% 감소! (${secs}초)`:'실패했습니다.'}`, type:secs?'system':'miss'};
 }}
 ,"스트립 쉴드":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 헬름":5}, emoji:"🛡️", desc:"적 방패 강제 해제.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('🛡️','스트립 쉴드',slv);
@@ -70965,11 +70966,12 @@ const DB_SKILLS = {
   t.atk=Math.max(1,Math.floor((t.atk||t.hp*0.1)*0.3));
   return {msg:`⚔️ <b>[스트립 웨폰 Lv.${slv}]</b> 적 무기 해제! 공격력 70% 감소!`, type:'system'};
 }}
-,"클로즈 컨파인":{ rank:2, job:"JOB_ROG", type:"hidden", maxLv:1, spCost:25, cooldown:8000, emoji:"⛓️", desc:"자신과 적을 10초간 이동 불가로 묶음.", effect(p,s,t,slv){
+,"클로즈 컨파인":{ rank:2, job:"JOB_ROG", type:"hidden", maxLv:1, spCost:25, cooldown:8000, emoji:"⛓️", desc:"붙어 있는 적과 10초간 서로 묶이고 그동안 회피 +10. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('⛓️','클로즈 컨파인',slv);
-  if(!p.statusEffects)p.statusEffects={}; p.statusEffects.confined={turns:5};
-  if(!t.statusEffects)t.statusEffects={}; t.statusEffects.rooted=5;
-  return {msg:`⛓️ <b>[클로즈 컨파인]</b> 자신과 적을 5턴간 이동 불가로 묶음!`, type:'system'};
+  if((t.distance||1)>1) return {msg:`⛓️ <b>[클로즈 컨파인]</b> 붙어 있는 적에게만 쓸 수 있습니다.`, type:'miss'};
+  let secs=applyMobStatus(t,'confine',{secs:10,quiet:true});
+  if(secs){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.confined={turns:secs}; }
+  return {msg:`⛓️ <b>[클로즈 컨파인]</b> ${secs?`적과 ${secs}초간 서로 묶였습니다! 회피 +10`:'이미 묶여 있습니다.'}`, type:secs?'system':'miss'};
 }}
 
 // ══════════════════════════════════════════════
@@ -73551,6 +73553,7 @@ function calcStats(playerOverride){
   if(se.armorResist)   { bonus.elemReduce=Object.assign({},bonus.elemReduce); ['수속성','지속성','화속성','풍속성'].forEach(k=>{ bonus.elemReduce[k]=(bonus.elemReduce[k]||0)+se.armorResist.v; }); } // 불사속성 스크롤
   if(se.berserk)       { bonus.maxHpPct=(bonus.maxHpPct||0)+200; }
   if(se.whistle)       { bonus.flee+=(se.whistle.flee||0); }
+  if(se.confined)      { bonus.flee+=10; } // 클로즈 컨파인
   if(se.humming)       { bonus.hit+=(se.humming.hit||0); }
   if(se.luckyKiss)     { bonus.crit+=(se.luckyKiss.crit||0); }
   if(se.idunApple)     { bonus.maxHp+=(se.idunApple.hpBonus||0); }
@@ -74034,6 +74037,7 @@ function getSeStatBonus(p){
   if(se.endure)        { mdef+=se.endure.mdef||0; }
   if(se.warDrum)       { def+=se.warDrum.def||0; }
   if(se.whistle)       { flee+=se.whistle.flee||0; }
+  if(se.confined)      { flee+=10; }
   if(se.humming)       { hit+=se.humming.hit||0; }
   if(se.luckyKiss)     { crit+=se.luckyKiss.crit||0; }
   if(se.idunApple)     { maxHp+=se.idunApple.hpBonus||0; }
@@ -74684,10 +74688,11 @@ const ELEM_ICO={'무':'⚪','화':'🔥','수':'💧','풍':'💨','지':'⛰️
 function mobStatusBadges(m){
   let se=m.statusEffects||{};
   return Object.keys(se).filter(k=>se[k]>0).map(k=>{
-    let d=DB.statusEffects[k==='stoneCurse'||k==='stoneWait'?'stone':k==='iceWall'?'freeze':k==='jointBeat'||k==='fullStrip'?'bleeding':k]; if(!d) return '';
+    let own=MOB_STATUS_DEF[k]&&!DB.statusEffects[k]&&k!=='stoneCurse'; // 몬스터에게만 있는 상태
+    let d=DB.statusEffects[k==='stoneCurse'||k==='stoneWait'?'stone':k==='iceWall'?'freeze':own?'bleeding':k]; if(!d) return '';
     if(MOB_STATUS_DEF[k]&&MOB_STATUS_DEF[k].wake&&!_mobHas(m,k)) return ''; // 방금 맞아서 풀림
     let nm=(MOB_STATUS_DEF[k]||d).name;
-    return ` <span class="s-badge ${d.cssClass}" title="${nm}">${k==='iceWall'||k==='jointBeat'||k==='fullStrip'?MOB_STATUS_DEF[k].emoji:d.emoji}${nm} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
+    return ` <span class="s-badge ${d.cssClass}" title="${nm}">${own?MOB_STATUS_DEF[k].emoji:d.emoji}${nm} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
   }).join('');
 }
 function renderMonsters(){
@@ -75582,7 +75587,7 @@ const BUFF_DEFS = {
   sleep:         { emoji:'💤', name:'수면',             cat:'negative', desc:'행동 불능 (피격 시 해제)' },
   bleeding:      { emoji:'🩸', name:'출혈',             cat:'negative', desc:'자연회복 정지 · 10초마다 HP 200~799 감소' },
   chaos:         { emoji:'🌀', name:'혼란',             cat:'negative', desc:'방향 감각 상실' },
-  confined:      { emoji:'⛓️', name:'구속',             cat:'negative', desc:'이동 불가' },
+  confined:      { emoji:'⛓️', name:'구속',             cat:'negative', desc:'적과 서로 묶임 · 회피 +10' },
 };
 
 function renderStatusHUD(){
@@ -75762,6 +75767,7 @@ function procPlayerStatusTick(p){
   // processTurn 호출 빈도(=ASPD)가 올라가도 이 함수 내부 로직(turns--, 독/생츄어리/맥시마이즈파워
   // 매턴 효과)은 실제 1초에 1회만 돈다. 자연회복(procNaturalRegen)과 같은 패턴 — 몬스터가 건 CC가
   // 플레이어 ASPD에 비례해 실시간으로 빨리 풀리던 문제(고AGI 사실상 무적)의 근본 원인이었다.
+  if(p.statusEffects&&p.statusEffects.confined&&!G.battles.some(m=>m.currentHp>0&&_mobHas(m,'confine'))) delete p.statusEffects.confined; // 묶인 적이 없으면 풀린다
   let now = Date.now();
   let bled = tickPlayerBad(p,DB,log,true); // 상태이상은 자기 시계로 센다. 출혈로 쓰러지면 true
   if(!p._lastStatusTickAt) p._lastStatusTickAt = now;
@@ -76007,7 +76013,7 @@ function processTurn(){
           let slv=effSkills[sn]||0; if(!slv) continue;
           if(sn==='아이스 월'&&!G.battles.some(canIceWallBlock)) continue;
           if((sn==='큐어'||sn==='리커버리')&&!PLAYER_BAD_KEYS.some(k=>k!=='stoneWait'&&k!=='bleeding'&&(sn!=='큐어'||['silence','blind','chaos'].includes(k))&&p.statusEffects&&p.statusEffects[k])) continue; // 풀 상태이상이 없다
-          if(bossResistsSkill(sn,t)) continue;
+          if(bossResistsSkill(sn,t)||debuffIsIdle(sn,t,G.battles)) continue;
           if(t._immuneSkills&&t._immuneSkills[sn]) continue; // 이 적에게 속성이 통하지 않는 스킬
           let sk=DB.skills[sn]; if(!sk) continue;
           let cost=getSkillSpCost(typeof sk.spCost==='function'?sk.spCost(slv):sk.spCost, s);
@@ -76059,7 +76065,7 @@ function processTurn(){
       if(!pick){
         let fallback = mySkillNames.find(sn=>{
           let sk=DB.skills[sn]; if(!sk||sk.type!=='액티브'||typeof sk.effect!=='function') return false;
-          if(sn==='죽은척하기'||_NC.has(sn)||!hotbarSkillSet.has(sn)||(sn==='아이스 월'&&!G.battles.some(canIceWallBlock))||bossResistsSkill(sn,t)||(t._immuneSkills&&t._immuneSkills[sn])) return false;
+          if(sn==='죽은척하기'||_NC.has(sn)||!hotbarSkillSet.has(sn)||(sn==='아이스 월'&&!G.battles.some(canIceWallBlock))||bossResistsSkill(sn,t)||debuffIsIdle(sn,t,G.battles)||(t._immuneSkills&&t._immuneSkills[sn])) return false;
           let slv=effSkills[sn]||0; if(!slv) return false;
           let cost=getSkillSpCost(typeof sk.spCost==='function'?sk.spCost(slv):sk.spCost, s);
           return p.sp>=cost && canUseSkillItemCost(p,sk) && !G.cooldowns[sn] && !(p.skillToggles&&p.skillToggles[sn]===false);
@@ -76330,7 +76336,7 @@ function processTurn(){
       mobSk=rollMobInflict(m,true); // 다가오면서 쓰는 원거리·광역 상태이상 스킬
       if(!mobSk){
       if(!mobCanApproach(m)){
-        log(m.statusEffects.iceWall>0?`🧊 <b>${m.name}</b>${josa(m.name,'이가')} 얼음벽에 가로막혔습니다. (${m.statusEffects.iceWall}초 남음)`:m.statusEffects.chaos>0?`🌀 <b>${m.name}</b>${josa(m.name,'이가')} 혼란에 빠져 엉뚱한 곳을 헤맵니다.`:`👻 <b>${m.name}</b>${josa(m.name,'이가')} 저주로 느리게 다가옵니다.`,'system');
+        log(m.statusEffects.ankle>0||m.statusEffects.confine>0?`🪤 <b>${m.name}</b>${josa(m.name,'이가')} 묶여서 다가오지 못합니다. (${Math.max(m.statusEffects.ankle||0,m.statusEffects.confine||0)}초 남음)`:m.statusEffects.iceWall>0?`🧊 <b>${m.name}</b>${josa(m.name,'이가')} 얼음벽에 가로막혔습니다. (${m.statusEffects.iceWall}초 남음)`:m.statusEffects.chaos>0?`🌀 <b>${m.name}</b>${josa(m.name,'이가')} 혼란에 빠져 엉뚱한 곳을 헤맵니다.`:`👻 <b>${m.name}</b>${josa(m.name,'이가')} 저주로 느리게 다가옵니다.`,'system');
         continue;
       }
       m.distance--;
@@ -76394,7 +76400,7 @@ function processTurn(){
           let isSkillMagic = !!inf || ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
           let mdg;
           if(isSkillMagic){
-            mdg = Math.max(1, Math.floor((m.atk * mul - s.softMDef) * (1 - s.hardMDef/100)));
+            mdg = Math.max(1, Math.floor((m.atk * mobMagicMul(m) * mul - s.softMDef) * (1 - s.hardMDef/100)));
           } else {
             mdg = Math.max(1, Math.floor((mobAtk(m) * mul - s.softDef) * (1 - s.hardDef/100)));
           }
@@ -87855,7 +87861,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
 // 뜻일 뿐이라(출현·부하·처치 기록) 전투 특성에 쓰지 않는다: 프루스는 맵 보스지만 원작에서 보통 몬스터다.
 function isBossType(m) { return !!(m && m.bossType); }
 // 보스형에게 아무 효과가 없는 스킬(원작 status.yml의 BossResist, pc_steal_item). 자동 사냥은 고르지 않는다
-var BOSS_RESIST_SKILLS = ['프로보크', '민첩성 감소', '스트립 헬름', '스트립 쉴드', '스트립 아머', '스트립 웨폰', '풀 스트립', '클로즈 컨파인', '매혹의 윙크', '스톤 커스', '렉스 디비나', '팽 보이스', '스틸', '스틸 코인'];
+var BOSS_RESIST_SKILLS = ['프로보크', '민첩성 감소', '스트립 헬름', '스트립 쉴드', '스트립 아머', '스트립 웨폰', '풀 스트립', '클로즈 컨파인', '스톤 커스', '렉스 디비나', '팽 보이스', '스틸', '스틸 코인'];
 function bossResistsSkill(name, m) { return isBossType(m) && BOSS_RESIST_SKILLS.indexOf(name) !== -1; }
 function bossResistMsg(emoji, name, lv) { return { msg: emoji + ' <b>[' + name + ' Lv.' + lv + ']</b> 보스형에게는 통하지 않습니다.', type: 'miss' }; }
 var MOB_STATUS_DEF = {
@@ -87877,6 +87883,41 @@ var MOB_STATUS_DEF = {
 // 조인트 비트(부위는 m._joint)는 보스에게도 걸린다. 풀 스트립: 공격력 -25%, 방어력 -15%, VIT·INT -40%
 MOB_STATUS_DEF.jointBeat = { name: '관절 부상', emoji: '🦴', secs: 30, boss: true };
 MOB_STATUS_DEF.fullStrip = { name: '장비 해제', emoji: '🧤', secs: 90 };
+// 약화 스킬(2027-01-01). 앵클 스네어와 매혹의 윙크는 원작에서 보스형에게도 걸린다(BossResist 없음).
+// 매혹: 스킬만 못 쓰고, 피해를 받으면 풀린다. 민첩성 감소량은 m._decAgi. 스트립 헬름: INT -40%
+MOB_STATUS_DEF.ankle = { name: '발 묶임', emoji: '🪤', secs: 4, boss: true };
+MOB_STATUS_DEF.confine = { name: '구속', emoji: '⛓️', secs: 10 };
+MOB_STATUS_DEF.charm = { name: '매혹', emoji: '😉', secs: 10, boss: true, wake: true };
+MOB_STATUS_DEF.decAgi = { name: '민첩성 감소', emoji: '🐢', secs: 40 };
+MOB_STATUS_DEF.stripHelm = { name: '투구 해제', emoji: '👑', secs: 90 };
+var CHARM_RACES = ['악마', '인간형', '천사'];
+function mobAgi(m) { return Math.max(0, (m.agi || 0) - (_mobHas(m, 'decAgi') ? m._decAgi || 0 : 0)); }
+function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
+// 몬스터의 마법 위력: 원작 마법 공격력(INT + (INT/7)² ~ INT + (INT/5)²)의 평균이 INT와 함께 줄어든 비율
+function mobMagicMul(m) {
+  var avg = function (i) { return i + (Math.pow(Math.floor(i / 7), 2) + Math.pow(Math.floor(i / 5), 2)) / 2; };
+  return m.int > 0 ? avg(mobInt(m)) / avg(m.int) : 1;
+}
+// 함정은 가장 먼저 다가오는 적 하나만 문다
+function ankleTarget(mobs) {
+  return mobs.filter(function (m) { return m.currentHp > 0 && (m.distance || 1) > 1 && !_mobHas(m, 'ankle'); })
+    .sort(function (a, b) { return a.distance - b.distance; })[0] || null;
+}
+// 턴 언데드 즉사 확률(pre-re): 남은 HP가 적을수록 높고 70%를 넘지 않는다
+function turnUndeadChance(p, s, m, lv) {
+  var luk = s.luk == null ? p.luk || 0 : s.luk;
+  return Math.min(700, 20 * lv + luk + (s.int || 0) + p.baseLv + 200 - Math.floor(200 * m.currentHp / (m.maxHp || m.hp))) / 1000;
+}
+// 자동 사냥이 지금 써도 소용없는 약화 스킬을 고르지 않게 한다
+function debuffIsIdle(name, m, mobs) {
+  if (name === '앵클 스네어') return !ankleTarget(mobs);
+  if (name === '클로즈 컨파인') return (m.distance || 1) > 1 || _mobHas(m, 'confine');
+  if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
+  if (name === '민첩성 감소') return _mobHas(m, 'decAgi');
+  if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
+  if (name === '턴 언데드') return mobElem(m) !== '불사속성';
+  return false;
+}
 MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
 function canIceWallBlock(m) { return m.currentHp > 0 && !isBossType(m) && (m.distance || 1) > 1 && !_mobHas(m, 'iceWall'); }
 function raiseIceWall(mobs, lv) {
@@ -87934,8 +87975,8 @@ function applyMobStatus(m, key, opt) {
   if ((key === 'freeze' || key === 'stoneCurse') && MOB_HOLD_KEYS.some(function (k) { return se[k] > 0; })) return 0; // 이미 묶인 적은 얼거나 굳지 않는다
   var full = !(opt.chance < 1);
   if (isBossType(m) && !def.boss) { if (full && !opt.quiet) log(tag + ' — 보스에게는 통하지 않습니다.', 'miss'); return 0; }   // BossResist
-  var vit = m.vit || 0, int = m.int || 0, luk = m.luk || 0, str = m.str || 0;
-  if (_mobHas(m, 'fullStrip')) { vit = Math.floor(vit * 0.6); int = Math.floor(int * 0.6); }
+  var vit = m.vit || 0, int = mobInt(m), luk = m.luk || 0, str = m.str || 0;
+  if (_mobHas(m, 'fullStrip')) vit = Math.floor(vit * 0.6);
   var srcLv = opt.srcLv || m.lv || 1, ms = (opt.secs || def.secs) * 1000;
   var scDef = vit * 100, scDef2 = luk * 10 + ((m.lv || 1) - srcLv) * 10, tickDef = null, tickDef2 = luk * 10;
   if (key === 'poison') { ms /= 2; tickDef = vit * 200 / 3; tickDef2 = 0; }
@@ -87946,8 +87987,14 @@ function applyMobStatus(m, key, opt) {
   else if (key === 'blind') scDef = (vit + int) * 50;
   else if (key === 'chaos') { scDef = (str + int) * 50; scDef2 = -scDef2; }
   else if (key === 'sleep') scDef = int * 100;
-  else if (key === 'jointBeat') { scDef = scDef2 = tickDef = 0; tickDef2 = 1000 * Math.floor((Math.floor(luk / 2) + Math.floor((m.agi || 0) / 5)) / 2); }
-  else if (key === 'fullStrip') scDef = scDef2 = tickDef = tickDef2 = 0;
+  else if (key === 'jointBeat') { scDef = scDef2 = tickDef = 0; tickDef2 = 1000 * Math.floor((Math.floor(luk / 2) + Math.floor(mobAgi(m) / 5)) / 2); }
+  else if (key === 'fullStrip' || key === 'stripHelm' || key === 'confine' || key === 'charm') scDef = scDef2 = tickDef = tickDef2 = 0;
+  else if (key === 'decAgi') { scDef = (m.mdef || 0) * 100; scDef2 = tickDef = tickDef2 = 0; }
+  else if (key === 'ankle') {                                 // 보스형은 1/5, AGI 1당 0.5% 짧다. 아무리 짧아도 30ms×(시전자 레벨+100)
+    scDef = scDef2 = tickDef = tickDef2 = 0;
+    if (isBossType(m)) ms /= 5;
+    ms = Math.max(ms - ms * mobAgi(m) / 200, 30 * (srcLv + 100));
+  }
   else if (key === 'freeze' || key === 'stoneCurse') {
     if (m.element === '불사속성') { if (full && !opt.quiet) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
     scDef = (m.mdef || 0) * 100;
@@ -87965,6 +88012,9 @@ function applyMobStatus(m, key, opt) {
   startMobClock(m);
   if (def.hold) {
     MOB_HOLD_KEYS.forEach(function (k) { delete se[k]; });    // 행동 불능끼리는 새 것이 앞의 것을 밀어낸다
+    m._holdHp = m.currentHp;
+  } else if (def.wake) {                                      // 방금 맞아 풀린 수면 등을 되살리지 않고 기준 HP만 옮긴다
+    Object.keys(se).forEach(function (k) { if (MOB_STATUS_DEF[k] && MOB_STATUS_DEF[k].wake && !_mobHas(m, k)) delete se[k]; });
     m._holdHp = m.currentHp;
   }
   if (key === 'stoneCurse') m._stoneSecs = secs;
@@ -88164,14 +88214,15 @@ function mobAtk(m) { return m.atk * (1 - 0.25 * (_mobHas(m, 'curse') + _mobHas(m
 // 관절 부상: 손목 25%·무릎 10%만큼 공격이 느려진다
 function mobDelayMul(m) { var j = mobJoint(m); return 1 + (j & JOINT.wrist ? 0.25 : 0) + (j & JOINT.knee ? 0.1 : 0); }
 function mobHit(m) { return _mobHas(m, 'blind') ? mobCut25(m.hit || 0) : (m.hit || 0); }
-function mobFlee(m) { return _mobHas(m, 'blind') ? mobCut25(m.flee || 0) : (m.flee || 0); }
-// 침묵: 스킬을 쓰지 못한다
-function mobCanCast(m) { return !_mobHas(m, 'silence'); }
+function mobFlee(m) { var v = Math.max(0, (m.flee || 0) - (m.agi || 0) + mobAgi(m)); return _mobHas(m, 'blind') ? mobCut25(v) : v; }
+// 침묵·매혹: 스킬을 쓰지 못한다
+function mobCanCast(m) { return !_mobHas(m, 'silence') && !_mobHas(m, 'charm'); }
 // 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못하고, 저주면 이동 속도가 1/4이다
 function mobCanApproach(m) {
-  if (_mobHas(m, 'iceWall') || _mobHas(m, 'chaos')) return false;
+  if (['iceWall', 'chaos', 'ankle', 'confine'].some(function (k) { return _mobHas(m, k); })) return false;
   if (!_mobHas(m, 'curse')) {
     var j = mobJoint(m), slow = (j & JOINT.ankle ? 50 : 0) + (j & JOINT.knee ? 30 : 0); // 관절 부상: 걸음이 그만큼 느리다
+    if (_mobHas(m, 'decAgi')) slow = Math.max(slow, 25);      // 이동속도 감소는 겹치지 않고 가장 큰 것만
     if (!slow) return true;
     m._stepAcc = (m._stepAcc || 0) + 100;
     if (m._stepAcc < 100 + slow) return false;
