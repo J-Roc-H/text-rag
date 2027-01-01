@@ -41,6 +41,12 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
       // 휴대폰 사냥 화면의 로그 높이: 적 한 마리, 스킬 하나 등록 (개편 전 같은 조건의 값보다 커야 한다)
       if(h===812){const r=await page.evaluate(()=>{G.currentMap='prt_fild08';toggleHunt();clearTimeout(G.huntTimer);if(!G.battles.length)spawnMonsters();G.battles=[G.battles[0]];G.player.hotbar={q:{type:'skill',name:'배쉬'}};updateUI();const v=document.getElementById('log-viewport').offsetHeight;G.autoHunt=false;G.battles=[];return v;});
         console.log('로그 높이',r);assert(r>=LOG_MIN,String(r));}
+      // 휴대폰 적 안내: 피해 계산을 누르는 자리는 44px, 이름이 길고 HP가 큰 보스도 체력 막대가 보인다
+      if(mobile){const c=await page.evaluate(()=>{const [id,d]=Object.entries(DB.monsters).filter(e=>e[1].hp>1e6).sort((a,b)=>b[1].name.length-a[1].name.length)[0];
+          G.battles=[createCombatMonster(id,d,{currentHp:d.hp,distance:9,provoked:true,isMvp:true})];updateUI();document.getElementById('notif-area').innerHTML='';
+          const b=document.querySelector('.hit-link button'),r=b.getBoundingClientRect(),x=r.left+r.width/2;let hit=0;for(let y=r.top-30;y<r.bottom+40;y++)if(document.elementFromPoint(x,y)===b)hit++;
+          const o={hit,track:document.querySelector('.mon-hp-track').offsetWidth,name:document.querySelector('.mon-name').offsetWidth};G.battles=[];updateUI();return o;});
+        console.log(at,'보스 카드',JSON.stringify(c));assert(c.hit>=42&&c.track>=20&&c.name>=40,`${at} ${JSON.stringify(c)}`);}
       // PC 전투 칸: 몬스터 정보가 잘리지 않는다
       if(!mobile){const cut=await page.evaluate(()=>{G.currentMap='prt_fild08';spawnMonsters();updateUI();const box=document.getElementById('mon-list').getBoundingClientRect().right,o=[...document.querySelectorAll('.mon-card *')].filter(e=>e.offsetWidth&&(e.getBoundingClientRect().right>box+1||(getComputedStyle(e).overflow==='hidden'&&e.scrollWidth>e.clientWidth+1))).map(e=>e.className+':'+e.textContent.slice(0,30));const n=document.querySelectorAll('.mon-card').length;G.battles=[];updateUI();return {n,o};});
         assert(cut.n>0);assert.deepEqual(cut.o,[],at);}

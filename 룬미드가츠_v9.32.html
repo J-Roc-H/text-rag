@@ -834,9 +834,16 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   #main-area .mon-info{display:flex;align-items:center;gap:6px;min-width:0;}
   #main-area .mon-dist{flex:none;margin-left:0;white-space:nowrap;}
   #main-area .mon-name{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%;}
-  #main-area .mon-hp-track{flex:1;margin-top:0;}
+  #main-area .mon-hp-track{flex:1 0 32px;margin-top:0;}
   #main-area .mon-hp-txt{flex:0 0 auto;}
   #main-area .mon-emoji{font-size:18px;}
+  /* 로그 자리를 위해 안내와 상성은 한 줄로 잇고, 피해 계산은 그 줄 오른쪽 끝에 둔다(누르는 자리는 아래 카드까지 44px) */
+  #main-area .target-line{font-size:12px;line-height:17px;padding-bottom:1px;}
+  #main-area .target-line>div{display:inline;padding:0;line-height:inherit;}
+  #main-area .target-line>.matchup::before{content:' · ';font-weight:normal;}
+  #main-area .hit-name{display:none;}
+  #main-area .hit-link button{float:right;position:relative;margin-left:8px;padding:0;line-height:17px;border:0;background:none;text-decoration:underline;text-underline-offset:2px;}
+  #main-area .hit-link button::after{content:'';position:absolute;inset:-4px -6px -23px -10px;}
   /* 핫바 가로 스트립 (main-area 하단, 주행동 위로 JS 이동) */
   #main-area #hotbar-panel{border-top:1px solid var(--border);border-bottom:none;}
   #main-area #hotbar-panel .panel-hdr{display:none;}
@@ -80431,10 +80438,11 @@ function renderMonsters(){
   const target=combatTarget();
   const {chance}=weaponRates(stats,target);
   const aim=stats.usesArrow&&!stats.arrowName?'화살 없음':'평타 명중 '+chance+'%';
-  let h=`<div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span>${target.name} · ${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
+  let h=`<div class="target-line"><div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span><span class="hit-name">${target.name} · </span>${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
   h+=matchupLine(G.player,stats,target);
   const last=lastSkillMatchup.get(target);
   if(last) h+='<div class="matchup">직전 스킬 · '+airshipEsc(last)+'</div>';
+  h+='</div>';
   const boss=G.battles.find(m=>m.isMvp&&m.currentHp>0&&m.slaves?.length);
   if(boss){
     const count=bossFollowers(boss).length;
