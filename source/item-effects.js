@@ -1186,8 +1186,8 @@ function wakePlayer(p, DB, log) {
   });
 }
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
-function tickPlayerBad(p, DB, log, inBattle, random) {
-  var se = p.statusEffects || {}, now = Date.now();
+function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now()) {
+  var se = p.statusEffects || {};
   var keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
   if (!keys.length || !p._badAt || p._badAt > now) { p._badAt = now; if (!keys.length) return false; }
   var n = Math.floor((now - p._badAt) / 1000); if (n < 1) return false;
@@ -1503,7 +1503,19 @@ function getCardCritBonus(target,stats){
   return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.isRangedWeapon&&c.rangedCrit)||0);
 }
 // 스킬 피해(bSkillAtk)·마법 종족 피해(bMagicAddRace): 스킬이 실제로 깎은 HP를 기준으로 덧붙인다
-function applyCardSkillBonus(name,skill,hpBefore,stats,log){
+function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target){
+  const se=p?.statusEffects;
+  if(se&&(se.ampMagic||se.lexAeterna)){
+    const hit=hpBefore.find(([m,hp])=>m===target&&hp>m.currentHp)||hpBefore.find(([m,hp])=>hp>m.currentHp);
+    if(skill.usesMatk&&(hit||name==='화이어 월')) delete se.ampMagic;
+    if(hit&&se.lexAeterna){
+      const [m,hp]=hit, extra=hp-m.currentHp, held=!(m._holdHp>m.currentHp);
+      m.currentHp-=extra;
+      if(held) m._holdHp=m.currentHp;
+      delete se.lexAeterna;
+      log('📖 렉스 에테르나로 '+m.name+'에게 추가 피해 '+extra+'.','combat');
+    }
+  }
   var fx=stats&&stats.itemEffects; if(!fx) return;
   var sd=(fx.skill.skillDmg&&fx.skill.skillDmg[name])||0;
   var mr=skill&&skill.damageType!=='physical'&&fx.combat.magicRaceAtk;

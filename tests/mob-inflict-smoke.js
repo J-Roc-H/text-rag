@@ -124,7 +124,7 @@ assert.strictEqual(put('freeze', 100, 12, { itemEffects: { combat: { armorElemen
 }
 
 // 7. 연결: 침묵·행동 불능·치료
-assert.ok(html.includes("if(!manualOverride && !playerHeldBy(G.player)) autoPotion()"));
+assert.ok(html.includes("if(!bledOut&&!manualOverride&&!playerHeldBy(p)) autoPotion()"));
 assert.ok(html.includes('if(p.statusEffects&&(p.statusEffects.silence||p.statusEffects.berserk)) return null;'));
 assert.ok(html.includes("let dd = bledOut || runMonsterTurn(p, s);") && html.includes('clearPlayerBad(p);'));
 assert.ok(!html.includes('"confusion"]') && !fs.readFileSync(path.join(root, 'source/data/db-items.json'), 'utf8').includes('"blind", "confusion"'));
