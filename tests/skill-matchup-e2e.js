@@ -1,0 +1,104 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+ try{
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ page.setDefaultTimeout(5000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('https://**/*',r=>r.abort());
+ await page.goto(require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../index.html')).href);
+ await page.click('.char-slot');await page.click('#stage-go');await page.fill('#nn','전투시험');
+ await page.click('#modal-actions .ok');await page.waitForSelector('#app');
+ const shot=async name=>{
+  if(process.env.HIT_PROOF)await page.screenshot({path:process.env.HIT_PROOF+'/'+name+'.png'});
+ };
+ const report=await page.evaluate(()=>{
+  closeModal();
+  const p=G.player;
+  G.currentMap='prt_fild08';
+  Object.assign(p,{job:'마법사',baseLv:75,jobLv:45,int:90,dex:150,agi:20,vit:20,skills:{'화이어 볼트':2},
+    hotbar:{q:{type:'skill',name:'화이어 볼트'}},equip:{투구_중단:'이프리트의 귀'},statusEffects:{},
+    options:{huntStyle:'immediate',hpPotPct:0,spPotPct:0}});
+  const m=createCombatMonster('31',DB.monsters['31'],{hp:90000,currentHp:90000,distance:1,statusEffects:{},atkDelay:90000,inflict:[]});
+  G.battles=[m];G.combatWorld=null;G.cooldowns={};G.autoHunt=false;
+  const s=calcStats();p.hp=p.maxHp=s.maxHp;p.sp=p.maxSp=s.maxSp;
+  setLogFilter('lf-battle',document.querySelector('[data-lf="lf-battle"]'));
+  toggleHunt();
+  processTurn();clearTimeout(G.huntTimer);
+  updateUI();logJumpToBottom();
+  return {damage:m.hp-m.currentHp,a:p.records.lastMatchup,cast:G.combatWorld.cast};
+ });
+ console.log(report);
+ const skill=report.a.skills[0];
+ assert.equal(skill.casts,1);
+ assert.equal(skill.damage,report.damage);
+ assert.equal(skill.elements[0].up,1);
+ assert.equal(skill.extra,Math.floor((skill.damage-skill.extra)*0.02));
+ assert.ok(skill.extra>0);
+ assert.deepEqual(skill.sources,['이프리트의 귀']);
+ const log=await page.innerText('#game-log');
+ assert.ok(log.includes('오크 워리어에게 2회 적중 · 총 '+skill.damage.toLocaleString()+' 피해 (장비 +'+skill.extra+' 포함)'));
+ assert.equal((log.match(/화이어 볼트/g)||[]).length,1);
+ await page.waitForSelector('.notif',{state:'detached',timeout:10000});
+ assert.equal(await page.locator('#game-log .sep:visible').count(),0);
+ assert.ok(!(await page.innerText('#action-status')).includes('오크 워리어'));
+ await shot('skill-matchup');
+ await page.click('#log-expand-btn');
+ assert.ok((await page.innerText('#action-status')).includes('오크 워리어'));
+ await page.click('#log-expand-btn');
+ assert.match(await page.innerText('#mon-list'),/화이어 볼트.*화속성 \+50%/);
+ await page.click('#hunt-btn');
+ await page.click('.hunt-analysis-btn');
+ assert.match(await page.innerText('.hunt-analysis'),/이프리트의 귀/);
+ await shot('skill-analysis');
+ await page.evaluate(()=>{closeModal();showCombatOptionModal();});
+ const box=page.locator('#opt-showHuntAnalysis');
+ assert.ok(await box.isChecked());
+ await box.uncheck();
+ assert.ok(await box.evaluate(el=>el.closest('#modal-body').scrollWidth<=el.closest('#modal-body').clientWidth));
+ await shot('analysis-option');
+ await page.selectOption('#opt-huntStyle','aggressive');
+ assert.match(await page.innerText('#hint-huntStyle'),/20%/);
+ await page.selectOption('#opt-huntStyle','immediate');
+ assert.doesNotMatch(await page.innerText('#hint-huntStyle'),/20%/);
+ await page.selectOption('#opt-bossMode','보스우선탐사');
+ assert.match(await page.innerText('#hint-bossMode'),/먼저/);
+ assert.equal(await page.locator('#opt-useBuffNpc').count(),0);
+ await page.selectOption('#opt-bossMode','기척기록');
+ await page.click('#modal-actions .ok');
+ assert.equal(await page.locator('.hunt-analysis-btn').count(),0);
+ const off=await page.evaluate(()=>{
+  showRecordModal();
+  const hidden=!document.querySelector('.hunt-analysis');
+  closeModal();showHuntAnalysis();
+  loadSlots();
+  return [hidden,!document.querySelector('.hunt-analysis'),slots[activeSlot].options.showHuntAnalysis];
+ });
+ assert.deepEqual(off,[true,true,false]);
+ await page.evaluate(()=>showCombatOptionModal());
+ await box.check();await page.click('#modal-actions .ok');
+ await page.click('.hunt-analysis-btn');
+ assert.match(await page.innerText('.hunt-analysis'),/화이어 볼트/);
+ const area=await page.evaluate(()=>{
+  closeModal();
+  const p=G.player,t=G.battles[0],other={...t,element:'화속성',elementLv:4};
+  G.battles=[other];renderMonsters();
+  const clean=!$('mon-list').innerText.includes('화이어 볼트');
+  const s=calcStats(),trace=new Map(),before=[[t,t.currentHp],[other,other.currentHp]];
+  G.battles=[t,other];G.autoHunt=true;
+  runSkillEffect(DB.skills['매그넘 브레이크'],p,s,t,1,trace);
+  trackSkillMatchup('매그넘 브레이크',before,trace,p,s);
+  G.autoHunt=false;
+  return {clean,aoe:p.records.lastMatchup.skills.at(-1)};
+ });
+ console.log(area);
+ assert.ok(area.clean);
+ assert.equal(area.aoe.name,'매그넘 브레이크');
+ assert.equal(area.aoe.casts,1);
+ assert.equal(area.aoe.elements[0].immune,1);
+ assert.equal(area.aoe.elements[0].up,1);
+ assert.deepEqual(errors,[]);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

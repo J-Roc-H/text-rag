@@ -83,7 +83,7 @@ BLOCKS = {
 }
 
 NPC_SERVICES = {
-    "", "kafra", "shop", "refine", "job_change", "dungeon_access",
+    "", "kafra", "shop", "refine", "barber", "job_change", "dungeon_access",
     "exchange", "exchange_gem", "exchange_smile", "ymir_donate", "ymir_book", "airship",
 }
 
@@ -980,6 +980,16 @@ def main():
         ("__ARCHER_MALE__", "archer-idle.png"),
         ("__ARCHER_FEMALE__", "archer-gear.png"),
         ("__KNIGHT_SHEET__", "knight-mail.png"),
+        ("__WIZARD_MALE__", "wizard-male.png"),
+        ("__WIZARD_FEMALE__", "wizard-female.png"),
+        ("__ASSASSIN_MALE__", "assassin-male.png"),
+        ("__ASSASSIN_FEMALE__", "assassin-female.png"),
+        ("__PRIEST_MALE__", "priest-male.png"),
+        ("__PRIEST_FEMALE__", "priest-female.png"),
+        ("__BLACKSMITH_MALE__", "blacksmith-male.png"),
+        ("__BLACKSMITH_FEMALE__", "blacksmith-female.png"),
+        ("__HUNTER_MALE__", "hunter-male.png"),
+        ("__HUNTER_FEMALE__", "hunter-female.png"),
     ):
         with open(os.path.join(BASE, "source", filename), "rb") as sheet:
             template = template.replace(marker, base64.b64encode(sheet.read()).decode("ascii"), 1)

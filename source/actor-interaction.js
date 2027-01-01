@@ -411,6 +411,7 @@ function aiRenderActor(name,extraNotice){
     }
     if(n.service==='shop') aiAddAction('🛒 물건을 본다','service',()=>{ if(typeof showShopModal==='function') showShopModal(name,n); });
     if(n.service==='airship') aiAddAction('🛫 비공정 노선·탑승 안내','service',()=>showAirshipModal());
+    if(n.service==='barber' && n.map===G.currentMap) aiAddAction('✂️ 머리 모양과 색을 바꾼다','service',openBarber);
     if(n.service==='refine') aiAddAction('🔨 장비를 제련한다','service',()=>{ if(typeof showRefineModal==='function') showRefineModal(); });
     if(n.service==='dungeon_access'){
       let st=aiDungeonState(n,p); special+=aiDungeonHtml(st);

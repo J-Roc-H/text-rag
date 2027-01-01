@@ -29,7 +29,7 @@ const {pathToFileURL}=require('node:url');
       const heads=new Set();
       const bodies=new Set();
       for(const sex of ['m','f']){
-        for(let style=0;style<3;style++){
+        for(let style=0;style<noviceStyles[sex].length;style++){
           for(let color=0;color<noviceDyes.length;color++){
             const frame=noviceFrame(sex,style,color);
             const ctx=frame.getContext('2d');
@@ -44,7 +44,7 @@ const {pathToFileURL}=require('node:url');
       }
       return [heads.size,bodies.size];
     });
-    assert.deepEqual(result,[48,2]);
+    assert.deepEqual(result,[96,2]);
     assert.equal(await page.locator('#presets, #stat-controls input').count(),0);
     for(const [a,b] of [['str','int'],['agi','dex'],['vit','luk']]){
       const arrow=key=>page.locator('#raise-'+key);

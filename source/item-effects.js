@@ -660,28 +660,35 @@ function applyIncomingItemReduction(damage, context, stats) {
   if (!stats || !damage) return damage;
   var ctx = context || {};
   var result = damage;
+  // 소수점은 기존처럼 마지막까지 유지한다. 분석에는 각 단계의 누적 결과만 전달한다.
+  function scale(factor,key,label,condition){
+    result *= factor;
+    if(ctx.trace && factor!==1) ctx.trace.step(label,result,key,condition);
+  }
   var all = stats.cardDmgReduceAll;
-  if (all) result *= (1 - all / 100);
+  if (all) scale(1 - all / 100,'dmgReduceAll','전체 피해');
   var raceMap = stats.cardRaceDmgReduce;
   if (raceMap && ctx.attackerRace != null) { // 원작: subrace[종족] + subrace[RC_ALL]을 더한 뒤 한 번 적용
-    result *= (1 - ((raceMap[ctx.attackerRace] || 0) + (raceMap['모든 종족'] || 0)) / 100);
+    scale(1 - ((raceMap[ctx.attackerRace] || 0) + (raceMap['모든 종족'] || 0)) / 100,'raceDmgReduce',ctx.attackerRace+' 내성',ctx.attackerRace);
   }
   var elemMap = stats.cardElemReduce;
-  if (elemMap && ctx.element != null) result *= (1 - elemMapValue(elemMap, ctx.element) / 100);
+  if (elemMap && ctx.element != null) scale(1 - elemMapValue(elemMap, ctx.element) / 100,'elemReduce',ctx.element+' 내성',ctx.element);
   var mobCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.mobDmgReduce; // bAddDefMonster
-  if (mobCut && mobCut[ctx.attackerName]) result *= (1 - mobCut[ctx.attackerName] / 100);
+  if (mobCut && mobCut[ctx.attackerName]) scale(1 - mobCut[ctx.attackerName] / 100,'mobDmgReduce',ctx.attackerName+' 내성',ctx.attackerName);
   var physCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.physDmgReduce;
-  if (physCut) result *= (1 - physCut / 100);
+  if (physCut) scale(1 - physCut / 100,'physDmgReduce','물리 내성');
   var sizeMap = stats.itemEffects && stats.itemEffects.combat.sizeDmgReduce;
-  if (sizeMap && sizeMap[ctx.attackerSize]) result *= (1 - sizeMap[ctx.attackerSize] / 100);
+  if (sizeMap && sizeMap[ctx.attackerSize]) scale(1 - sizeMap[ctx.attackerSize] / 100,'sizeDmgReduce',ctx.attackerSize+' 내성',ctx.attackerSize);
   var classMap = stats.itemEffects && stats.itemEffects.combat.classDmgReduce;
   var cls = ctx.boss ? '보스' : '일반';
-  if (classMap && classMap[cls]) result *= (1 - classMap[cls] / 100);
+  if (classMap && classMap[cls]) scale(1 - classMap[cls] / 100,'classDmgReduce',cls+' 몬스터 내성',cls);
   // rAthena BF_LONG: 공격자 사거리 > 3 (battle.cpp is_infinite_defense/range 판정과 같은 기준)
-  if (stats.cardRangedDmgReduce && ctx.kind === 'physical' && ctx.ranged) result *= (1 - stats.cardRangedDmgReduce / 100);
+  if (stats.cardRangedDmgReduce && ctx.kind === 'physical' && ctx.ranged) scale(1 - stats.cardRangedDmgReduce / 100,'rangedDmgReduce','원거리 내성');
   // 갑옷 속성(bDefEle): 게임이 이미 쓰는 속성표를 방어 쪽에 그대로 적용한다
   var armor = stats.statusElement || stats.buffElement || (stats.itemEffects && stats.itemEffects.combat.armorElement); // 얼면 수, 굳으면 지속성
-  if (armor && ctx.element != null) result *= elemRate(ctx.elementMatrix, ctx.element, armor, 1); // 갑옷 속성은 항상 1레벨
+  if (armor && ctx.element != null) scale(elemRate(ctx.elementMatrix, ctx.element, armor, 1),
+    stats.statusElement||stats.buffElement?null:'armorElement',
+    (stats.statusElement?'상태 이상':stats.buffElement?'속성 부여':'방어구')+' · '+ctx.element+' → '+armor,armor); // 갑옷 속성은 항상 1레벨
   return result;
 }
 
@@ -1024,8 +1031,10 @@ function elemRate(matrix, atk, def, lv) {
   return v == null ? 1 : Math.max(0, v) / 100;
 }
 // 몬스터가 받는 속성 배율(평타·스킬 공용). 0이면 전혀 통하지 않는다.
+var activeSkillMatchup=null;
 function skillElem(DB, elem, m) {
   var v = elemRate(DB.elementMatrix, elem, mobElem(m), mobElemLv(m));
+  if(activeSkillMatchup) activeSkillMatchup.set(m,{...activeSkillMatchup.get(m),element:elem,rate:v});
   if (v === 0) m._elemZero = true; // 이번 공격이 속성 때문에 막혔다는 표시(noteImmune)
   return v;
 }
@@ -1390,8 +1399,9 @@ function grandCrossRisky(p,s,lv,DB){
   return p.hp-Math.floor(p.hp*0.2)-worst<=p.maxHp*0.2;
 }
 // 평타 방어 계산. 두 단계 사이의 횟수제 보호막은 실제 전투에서만 소모한다.
-function monsterBasicDamage(p,s,m,raw){
+function monsterBasicDamage(p,s,m,raw,trace){
   let damage=defendedDamage(raw,s.hardDef,s.softDef);
+  trace?.step('물리 방어력',damage);
   const devotion=p.statusEffects?.devotion;
   if(devotion) damage=Math.max(1,Math.floor(damage*(1-devotion.dmgReduce)));
   const lv=p.skills?.['디바인 프로텍션']||0;
@@ -1399,15 +1409,17 @@ function monsterBasicDamage(p,s,m,raw){
     damage=Math.max(1,Math.floor(damage*(1-lv*0.03)));
   return damage;
 }
-function finishMonsterBasicDamage(p,s,m,mdg){
-  if(mdg>0) mdg=incomingDamage(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical' }, s);
+function finishMonsterBasicDamage(p,s,m,mdg,trace){
+  trace?.step("방어 스킬",mdg);
+  if(mdg>0) mdg=incomingDamage(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical', trace }, s);
   mdg=armorChangeDamage(p,mdg,false);
+  trace?.step("스톤 스킨·안티 매직",mdg);
   if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
   return mdg;
 }
-function estimatedMonsterBasicDamage(p,s,m){
-  const damage=monsterBasicDamage(p,s,m,Math.floor(mobAtk(m)));
-  return finishMonsterBasicDamage(p,s,m,damage);
+function estimatedMonsterBasicDamage(p,s,m,trace){
+  const damage=monsterBasicDamage(p,s,m,Math.floor(mobAtk(m)),trace);
+  return finishMonsterBasicDamage(p,s,m,damage,trace);
 }
 function incomingDamage(raw,context,s){
   const reduced=applyIncomingItemReduction(raw,context,s);
@@ -1573,8 +1585,8 @@ function weaponRates(s,t){
   const double=s.daggerDoubleLv?s.doubleAtkRate/100:0;
   const boosted=physicalHitRate(s.hit+(s.daggerDoubleLv||0),mobFlee(t),s.researchHitPct);
   const doubleHit=held?100:boosted+(100-boosted)*perfect/100;
-  const chance=Math.floor(double*doubleHit+(1-double)*(crit+(100-crit)*hit/100));
-  return {crit,hit,double,doubleHit,chance};
+  const hitChance=double*doubleHit+(1-double)*(crit+(100-crit)*hit/100);
+  return {crit,hit,double,doubleHit,hitChance,chance:Math.floor(hitChance)};
 }
 function rollWeaponHit(rates){
   // 단검 더블 어택은 치명타보다 먼저 굴리고 두 타에 한 번만 명중 판정한다.
@@ -1743,7 +1755,9 @@ function brandishRatio(lv,distance){
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};
-  return rolledAttack(s,se,se.weaponPerfect?1:weaponSize(p,s,t,DB),false,Math.random,freeShot)*getOutgoingAtkPctMul(s);
+  const size=se.weaponPerfect?1:weaponSize(p,s,t,DB);
+  if(activeSkillMatchup) activeSkillMatchup.set(t,{...activeSkillMatchup.get(t),size});
+  return rolledAttack(s,se,size,false,Math.random,freeShot)*getOutgoingAtkPctMul(s);
 }
 function normalWeaponDamage(p,s,t,se,DB,isC,random){
   const size=weaponSize(p,s,t,DB);
@@ -1775,8 +1789,9 @@ function normalWeaponDamage(p,s,t,se,DB,isC,random){
   let tot = plainPhysicalDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
+  const beforeElement=tot;
   tot = elM > 0 ? Math.max(1, Math.floor(tot * elM)) : 0;
-  return {tot,rawAtk,effSoftDef:mobSoftDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
+  return {tot,attack,raceMul,cardAtkMul,beforeElement,rawAtk,effSoftDef:mobSoftDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
 }
 // ── 카드 원작 대조(2026-12-31)로 연결한 소비처. 효과가 없으면 난수를 부르지 않고 값도 바꾸지 않는다 ──
 // 원작 getskilllv("X")==10 : 그 스킬을 끝까지 배웠으면 높은 레벨로 나간다
@@ -1791,7 +1806,7 @@ function getCardCritBonus(target,stats){
   return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.usesArrow&&c.rangedCrit)||0);
 }
 // 스킬 피해(bSkillAtk): 스킬이 실제로 깎은 HP를 기준으로 덧붙인다
-function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target){
+function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target,trace){
   const se=p?.statusEffects;
   if(se&&(se.ampMagic||se.lexAeterna)){
     const hit=hpBefore.find(([m,hp])=>m===target&&hp>m.currentHp)||hpBefore.find(([m,hp])=>hp>m.currentHp);
@@ -1817,9 +1832,10 @@ function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target){
     var m=e[0], dealt=e[1]-m.currentHp; if(dealt<=0) return;
     var extra=Math.floor(dealt*sd/100); if(!extra) return;
     var held=!(m._holdHp>m.currentHp);
+    if(trace) trace.set(m,{...trace.get(m),extra});
     m.currentHp-=extra;
     if(held) m._holdHp=m.currentHp; // 같은 공격의 덧붙은 피해라 방금 건 동빙 등을 풀지 않는다
-    log('🃏 <b>[카드 효과]</b> '+m.name+' 추가 피해 <span class="hl-dmg">+'+extra+'</span>','combat');
+    if(!trace) log('<b>['+name+' · 장비 효과]</b> '+m.name+' 피해 '+dealt+' → <span class="hl-dmg">'+(dealt+extra)+'</span> ('+(extra>0?'+':'')+extra+')','combat');
   });
 }
 // 마법 면역(bNoMagicDamage)·마법 반사(bMagicDamageReturn). 남은 피해를 돌려준다

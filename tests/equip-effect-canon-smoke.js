@@ -138,7 +138,11 @@ near(api.getCardExpMul(mob(), wear('황금 튤립머리핀').s), 1.05, '경험�
   near(api.applyIncomingItemReduction(1000, ctx('physical'), wear('아스프리카').s), 700, '물리 -30%'); near(api.applyIncomingItemReduction(1000, ctx('magic'), wear('아스프리카').s), 1000, '마법은 그대로'); }
 assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('본 플레이트').s, 100, 50, true), 550 - 90, '동물형 방어 10% 무시');
 near(api.applyOutgoingRaceElemSizeBossAtk(1, mob({ name: '나가' }), wear('마력 깃든 돌').s), 1.1, '나가 +10%');
-assert.ok(wear('궁수 입문서').s.hit > wear().s.hit, '올빼미의 눈 패시브가 작동'); assert.ok(wear('맥주 모자', 0, { vit: 99 }).s.hpRegen > wear(null, 0, { vit: 99 }).s.hpRegen, 'HP 회복력 향상');
+assert.ok(wear('궁수 입문서').s.hit > wear().s.hit, '올빼미의 눈 패시브가 작동');
+{ const {s}=wear('맥주 모자', 0, {vit:99});
+  assert.equal(s.hpExtraRegen,15+Math.floor(s.maxHp*3/500),'장비 HP 회복력 향상 3');
+  assert.equal(s.spExtraRegen,9+Math.floor(s.maxSp*3/500),'장비 SP 회복력 향상 3');
+}
 console.log('OK - 방어 비율·회복 아이템·패시브 부여');
 { const { p, s } = wear('리프레쉬 슈즈', 0, { hp: 100 }); for (let i = 0; i < 10; i++) api.applySelfDrain(p, s, i, log); assert.deepStrictEqual([p.hp, p.sp], [120, 53], '10초에 HP 20·SP 3'); }
 assert.strictEqual(onHit('엣지', 0.0005).t.currentHp, 1, '코마'); assert.strictEqual(onHit('엣지', 0.002).t.currentHp, 1e6);

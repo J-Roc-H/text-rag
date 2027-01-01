@@ -420,7 +420,7 @@ function companionBestHunt(s, p) {
   return { best, next };
 }
 function companionPotionCount(p) {
-  const list = (typeof AUTO_HP_POTS !== 'undefined' && AUTO_HP_POTS) || ['이그드라실의 열매', '하얀포션', '주홍포션', '노란포션', '빨간포션'];
+  const list = typeof autoHpItems==='function'?autoHpItems(p):['하얀포션','주홍포션','노란포션','빨간포션'];
   return list.reduce((a, n) => a + ((p.inventory || {})[n] || 0), 0);
 }
 
@@ -492,7 +492,7 @@ function companionDeathNote(p, rec, s) {
   if(last.amount>=p?.maxHp) tip='한 번에 최대 HP 이상을 잃었습니다. 더 약한 사냥터로 옮기세요.';
   else if(last.magic) tip='마법 방어(MDEF)를 높여 보세요.';
   else if(p?.options?.hpPotPct===0) tip='전투 설정에서 HP 포션 자동 사용이 꺼져 있습니다.';
-  else if(typeof AUTO_HP_POTS!=='undefined'&&!AUTO_HP_POTS.some(n=>p?.inventory?.[n]>0)) tip='자동으로 쓸 HP 포션이 없습니다. 마을에서 보충하세요.';
+  else if(typeof autoHpItems==='function'&&!autoHpItems(p).some(n=>p?.inventory?.[n]>0)) tip='자동으로 쓸 HP 포션이 없습니다. 마을에서 보충하세요.';
   else if(j?.hitShort) tip='DEX를 올리면 평타가 더 잘 맞습니다.';
   else tip='방어구를 강화하거나 더 약한 사냥터로 옮기세요.';
   if(death?.cause&&!p?.companions?.pet) return tip;

@@ -12,7 +12,7 @@ const ctx = { DB: { items, skills, jobCode: codes }, G: { battles: [], itemCoold
   recordCombatEvent: (t, d) => events.push([t, d.amount]), applyPlayerStatus: (p, s, k, o) => { p.statusEffects[k] = { secs: o.secs }; }, Math, Object, Date };
 vm.createContext(ctx);
 const cut = (a, b) => html.slice(html.indexOf(a), html.indexOf(b, html.indexOf(a)));
-vm.runInContext(cut('const JOB_BEFORE_REBIRTH', 'function resolveEquipSlot') + extractFunction(html, 'function useItem(n,auto=false){'), ctx);
+vm.runInContext(cut('const AUTO_HP_POTS=', 'function autoPotion(') + cut('const JOB_BEFORE_REBIRTH', 'function resolveEquipSlot') + extractFunction(html, 'function useItem(n,auto=false){'), ctx);
 const use = (k, over) => { ctx.G.itemCooldowns = {}; logs.length = calls.length = events.length = 0; const p = ctx.G.player = Object.assign({ job: '노비스', baseLv: 50, hp: 1, sp: 0, maxHp: 1000, maxSp: 500, skills: {}, statusEffects: {}, inventory: { [k]: 2 } }, over); const ok = ctx.useItem(k); return { p, ok, left: p.inventory[k] }; };
 
 // 1. 음식: 원작 회복량 범위

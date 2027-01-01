@@ -39,7 +39,7 @@ const races = new Set(Object.values(monsters).map((m) => m.race)); F.CHARM_RACES
 assert(cast('민첩성 감소', mob(), 5, 0.92).se.decAgi && !cast('민첩성 감소', mob(), 5, 0.94).se.decAgi); assert(cast('민첩성 감소', mob({ mdef: 50 }), 5, 0.46).se.decAgi && !cast('민첩성 감소', mob({ mdef: 50 }), 5, 0.47).se.decAgi);
 // 5. 스트립 헬름: (50×(Lv+1) + 2×DEX 차)/1000, INT -40%
 { const r = cast('스트립 헬름', mob(), 5, 0.299); assert.strictEqual(r.se.stripHelm, 150); assert.strictEqual(F.mobInt(r.t), 30); near(F.mobMagicMul(r.t), (30 + (16 + 36) / 2) / (50 + (49 + 100) / 2)); assert.strictEqual(F.mobMagicMul(mob()), 1); assert.strictEqual(F.mobMagicMul(mob({ int: 0 })), 1); }
-assert(!cast('스트립 헬름', mob(), 5, 0.301).se.stripHelm); assert(!cast('스트립 헬름', mob({ dex: 250 }), 5, 0).se.stripHelm); assert(html.includes('defendedDamage(m.atk * mobMagicMul(m) * mul,s.hardMDef,s.softMDef)'));
+assert(!cast('스트립 헬름', mob(), 5, 0.301).se.stripHelm); assert(!cast('스트립 헬름', mob({ dex: 250 }), 5, 0).se.stripHelm); assert(html.includes('const raw=(isSkillMagic?m.atk*mobMagicMul(m):mobAtk(m))*mul;') && html.includes('defendedDamage(raw,s.hardMDef,s.softMDef)'));
 for (const n of ['클로즈 컨파인', '민첩성 감소', '스트립 헬름']) assert.deepStrictEqual(cast(n, mob({ bossType: 'MVP', distance: 1 }), 5).se, {}, n);
 // 6. 턴 언데드: (20Lv + LUK + INT + 레벨 + 200 - 200×HP 비율)/1000, 최대 70%
 { const u = (hp, lv, s) => F.turnUndeadChance(P(), s || S, mob({ currentHp: hp }), lv); near(u(1000, 10), 0.37); near(u(500, 10), 0.47); near(u(1, 10), 0.57); near(u(1, 10, { int: 500, luk: 99 }), 0.7); near(u(1000, 1), 0.19); }

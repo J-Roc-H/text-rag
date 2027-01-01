@@ -32,11 +32,11 @@ assert(/<b>마타 카드<\/b> ×3 <span class="away-est">추정 2<\/span>/.test(
 assert(/희귀 드롭: <b>앙크 오브 파라오<\/b>(?! <span)/.test(text), '표본 구간 희귀 드롭은 추정 표기 없음');
 assert(/1회 쓰러짐/.test(text));
 assert(/자동 회복약이 떨어졌다/.test(text));
-assert(/처음 30분은 실제 기록, 이후 1시간 30분은/.test(text), '표본/추정 구간 주석');
+assert(/30분 전투 계산 · 1시간 30분 추정/.test(text), '표본/추정 구간 주석');
 
 // 표본만 있는 짧은 부재 — 주석 없음, 사건 없음이면 주요 사건 헤더도 없음
 const short = api.awaySummaryLines({ kills: 3, exp: 10, items: {}, meta: { timeStr: '1분 0초', sampleMs: 60000, restMs: 0 } }, false).join('\n');
-assert(!/추정한 결과/.test(short));
+assert(!/추정/.test(short));
 assert(!/주요 사건/.test(short));
 
 console.log('away-summary-smoke: PASS');

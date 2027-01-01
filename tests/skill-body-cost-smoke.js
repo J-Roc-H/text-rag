@@ -18,6 +18,6 @@ assert.deepStrictEqual([use('민첩성 증가', 1, 0, 15), use('민첩성 증가
 assert(F.skillBodyBlock({ hp: 9, statusEffects: {} }, skills['탄지신통'], 5).includes('필요: 1개')); assert.strictEqual(F.skillBodyCost({}, skills['탄지신통'], 5).sphere, 5, '설명 화면은 레벨만큼');
 assert.deepStrictEqual(use('힐', 1, 2, 1), [1, 2]);
 // 사용 경로 두 곳이 모두 확인하고 뺀다
-assert.strictEqual(html.split('paySkillBody(p, bodyCost);').length - 1, 2); assert(html.includes('|| skillBodyBlock(p,skill,lv)') && html.includes('const bodyError=skillBodyBlock(p,sk,slv);'));
+assert.strictEqual(html.split('paySkillBody(p, bodyCost);').length - 1, 2); assert(html.includes('const body=skillBodyBlock(p,skill,lv);') && html.includes('const bodyError=skillBodyBlock(p,sk,slv);'));
 assert.strictEqual(html.split('statusEffects.spiritSphere=0').length - 1, 2, '흡기와 진기주입만 effect에서 기를 모두 비운다'); assert(!html.includes('Empty Bottle'));
 console.log('OK - HP 소모', Object.keys(got.hp).length, '종, 기 구체 소모', Object.keys(got.sphere).length, '종 원작과 일치');

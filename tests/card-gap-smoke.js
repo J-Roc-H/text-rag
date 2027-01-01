@@ -85,7 +85,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 }
 // 9. 실제 몬스터 차례: 아숨프티오는 절반, 뉴마는 원거리 평타를 막는다
 {
-  const turn = extractFunction(html, 'function runMonsterTurn(p, s){');
+  const turn = 'const efficiency=null, incomingTrace=()=>null, recordDefense=()=>{};\n' + extractFunction(html, 'function runMonsterTurn(p, s){');
   const run = (se, o) => {
     const { p, s } = wear('__없음', { statusEffects: se, hp: 1e5, maxHp: 1e5 }); Object.assign(s, { flee: 0, pd: 0, softDef: 0, hardDef: 0 }); const m = mob({atkDelay:s.aspdDelay,...o});
     const M = Object.create(Math); ['floor', 'max', 'min', 'round', 'trunc', 'abs'].forEach(k => M[k] = Math[k]); M.random = () => 0.5;

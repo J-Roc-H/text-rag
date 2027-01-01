@@ -72,6 +72,13 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 #maker input{font:inherit;border:1px solid #90aec9;border-radius:6px;padding:7px;width:60%}
 #maker .choices{display:flex;gap:4px;margin:8px auto;justify-content:center;flex-wrap:wrap}
 #maker button{padding:4px 8px}
+.modal-box:has(#hair-editor){width:410px}
+#hair-editor #maker-doll{width:116px;height:220px}
+#hair-editor .choices{display:grid;grid-template-columns:repeat(3,1fr)}
+#hair-editor #dye-options{grid-template-columns:repeat(4,1fr)}
+#hair-editor button{padding:5px 2px}
+#hair-editor i.swatch{display:block;margin:0 auto 3px;width:20px;height:20px;border-radius:50%;border:1px solid #0002}
+#hair-summary{display:block;margin:8px 0 14px}
 #maker-doll{margin:auto}
 .maker-grid{display:grid;grid-template-columns:1fr 300px;align-items:center;gap:4px;margin:12px 0}
 #maker .hair-row{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;max-width:194px;margin:6px auto;background:#80aadd19;border-radius:8px}
@@ -243,6 +250,7 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 /* 중립/비중요 */
 .le.narrate{color:#566670;}
 .le.system{color:#66747e;font-size:13px;}
+#game-log.lf-battle .le.sep:not(.lg-detail){display:none;}
 .le.sep{color:var(--border);font-size:11px;text-align:center;opacity:.4;}
 .le.miss{color:#75838c;}
 /* 플레이어 행동/유리 — 저채도 블루그레이 */
@@ -486,6 +494,27 @@ button{touch-action:manipulation;}
 }
 /* 중앙: 현재 행동 상태 + 주행동 */
 #action-bar{border-top:1px solid var(--border-gold);background:var(--bg-panel);padding:6px 10px;display:flex;flex-direction:column;gap:6px;}
+.hunt-stats{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}
+.hunt-stats th,.hunt-stats td{padding:6px 3px;border-bottom:1px solid var(--border);text-align:right;}
+.hunt-stats th:first-child{text-align:left;}
+.combat-options{font-size:13px;line-height:1.5;word-break:keep-all;}
+.combat-options section+section{border-top:1px solid var(--border);padding-top:10px;margin-top:10px;}
+.combat-options section>div,.combat-options section:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;margin:5px 0;}
+.combat-options section:first-child{grid-template-columns:auto minmax(0,1fr);column-gap:14px;}
+.combat-options section:first-child label:not(.opt-check){font-weight:bold;}
+.combat-options section>div.opt-pair{display:flex;flex-wrap:wrap;justify-content:space-between;}
+.combat-options small,.combat-options details{display:block;font-size:12px;color:var(--text-dim);}
+.combat-options section:first-child :is(small,.opt-check){grid-column:1/-1;}
+.combat-options select,.combat-options input[type=number]{padding:5px;font:inherit;color:var(--text);background:var(--bg-panel);border:1px solid var(--border);border-radius:4px;min-width:0;}
+.combat-options input[type=number]{width:56px;text-align:center;margin:0 3px;}
+.combat-options .opt-check{display:flex;align-items:center;gap:7px;min-height:32px;cursor:pointer;}
+.combat-options input[type=checkbox]{width:17px;height:17px;margin:0;flex:none;}
+.combat-options summary{cursor:pointer;font-weight:bold;padding:6px 0;color:var(--text);}
+.hunt-compare .hunt-stats{table-layout:fixed;margin-top:6px;}
+.hunt-compare .hunt-stats th:first-child{width:21%;}
+.hunt-compare .hunt-stats td{overflow-wrap:anywhere;}
+.hunt-stats thead{background:var(--bg-deep);}
+.hunt-stats small{display:block;font-weight:normal;color:var(--text-dim);font-size:11px;}
 .action-status{font-size:13px;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:18px;}
 .as-sep{color:var(--text-dim);margin:0 2px;}
 .as-sep:has(+ .as-alert){display:none;} /* 단추가 다음 줄로 넘어갈 때 가운뎃점만 남지 않게 */
@@ -550,6 +579,25 @@ button{touch-action:manipulation;}
 .bag-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:10px;background:#f2f7fa;}
 .bag-tab{flex:1;min-height:40px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;}
 .bag-tab.active{color:var(--blue-light);border-bottom-color:var(--blue-light);background:#fff;}
+.boss-focus{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:3px 6px;font-size:12px;color:var(--text);}
+.boss-focus button{order:-1;background:var(--bg-deep);color:var(--text);font:inherit;border:1px solid var(--border);border-radius:4px;min-height:34px;cursor:pointer;}
+.matchup{font-size:12px;line-height:1.55;padding-bottom:3px;font-weight:bold;}
+.matchup span{display:inline-block;}
+.bonus-up{color:#167345;}
+.bonus-down{color:#b33724;}
+html[data-theme="dark"] .bonus-up{color:#7ee2a0;}
+html[data-theme="dark"] .bonus-down{color:#ffa08a;}
+.hit-link{display:flex;align-items:center;gap:7px;font-size:12px;padding:2px 0;}
+.hit-link button{color:var(--text);border:1px solid var(--border);background:var(--bg-panel);padding:5px 8px;border-radius:4px;cursor:pointer;font:inherit;font-weight:bold;}
+.hit-info{line-height:1.55;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.hit-info h4{margin:10px 0 2px;border-bottom:1px solid var(--border);padding-bottom:4px;}
+.hit-info small{display:block;color:var(--text-dim);font-size:12px;margin:3px 0;}
+.hit-line{display:flex;justify-content:space-between;gap:8px;padding:4px 0;}
+.hit-line b{text-align:right;max-width:64%;text-wrap:balance;}
+.hunt-analysis>.hunt-session>summary,.hunt-analysis>.hunt-compare>summary{border-bottom:1px solid var(--border);margin-top:4px;}
+.hunt-session>h4:first-of-type{margin-top:6px;}
+.hit-info summary{cursor:pointer;padding:6px 0;font-weight:bold;}
+.boss-focus button[aria-pressed=true]{background:var(--blue-light);color:white;}
 .mon-more{display:none;font-size:12px;color:var(--text-dim);text-align:center;padding:2px;}
 /* [P1-13 2차] 상태줄 알림 · 우측 상황 패널 */
 .as-alert{border:1px solid var(--gold);background:#fff7e6;color:var(--gold-light);border-radius:16px;min-height:32px;padding:2px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
@@ -650,12 +698,18 @@ html[data-theme="dark"] .stat-tooltip {
 .hb-name{font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:96%;text-align:center;}
 .hb-cd{position:absolute;bottom:1px;right:3px;font-size:11px;color:#e74c3c;font-weight:bold;}
 /* ── [UI-③] 핫바 슬롯 상태 ── */
-.hotbar-slot.nosp:not(.cd){opacity:.45;filter:grayscale(.6);}
+.hotbar-slot.nosp:not(.cd) .hb-icon{font-size:0;}
+.hotbar-slot.nosp:not(.cd) .hb-icon::after{content:'SP 부족';font-size:11px;line-height:1.9;font-weight:bold;color:var(--red-light);}
+.skill-hint{font-weight:bold;color:var(--job-color);overflow-wrap:anywhere;}
 .hotbar-slot.cd .hb-icon{visibility:hidden;}
 .hb-cd-ov{position:absolute;inset:0 0 18px;background:#344f68;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;pointer-events:none;}
 .hotbar-slot.used{animation:hbFlash .3s ease;}
 @keyframes hbFlash{0%{background:#fff3c4;border-color:var(--gold);box-shadow:0 0 8px rgba(241,196,15,.7);}100%{box-shadow:none;}}
 .hb-list-row{display:flex;align-items:center;gap:8px;padding:5px 6px;cursor:pointer;border-radius:3px;font-size:11px;}
+.hb-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;}
+.hb-mode span{margin-right:auto;font-weight:bold;}
+.hb-mode .m-btn{margin:0;padding:6px 9px;min-height:34px;}
+#hb-content-skill .hb-list-row{min-height:38px;box-sizing:border-box;}
 .hb-list-row:hover{background:#e8f4fc;}
 html[data-theme="dark"] .hotbar-slot{background:#1a2430;}
 html[data-theme="dark"] .hotbar-slot.empty{background:#131c26;}
@@ -788,7 +842,7 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   #main-area .hotbar-slot .hb-key{display:none;} /* 자판이 없는 화면 */
   #main-area .hotbar-grid.no-slots{grid-template-columns:1fr;}
   #main-area .no-slots .hb-add{min-height:36px;flex-direction:row;gap:6px;border-style:dashed;}
-  #main-area .no-slots .hb-add::after{content:'핫바에 스킬·아이템 등록';font-size:12px;color:var(--text-dim);}
+  #main-area .no-slots .hb-add::after{content:'핫바 등록 · 길게 눌러 변경';font-size:12px;color:var(--text-dim);}
   .hb-hint{display:none;}
   /* 지역 이름은 맨 위 줄에 이미 있다. 구역 게이지가 있는 지역에서만 이 줄을 보인다(출현 대기는 상태줄이 표시) */
   .map-hdr{display:none;padding:3px 10px;} .map-hdr:has(.zone-chip:not(.regen)){display:flex;}
@@ -1337,7 +1391,7 @@ body.work-mode p {
 <div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">📜 요약</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">⚔ 전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">🎁 보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">📋 시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">💬 채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
 <!-- [P1-13] 현재 행동 상태 + 주행동 (자동사냥은 여기로 이동, id 유지) -->
 <div id="action-bar"><div class="action-status" id="action-status">대기 중</div><button class="primary-action" id="hunt-btn" onclick="primaryAction()">▶ 사냥 시작</button></div></div>
-<div id="right-panel"><div id="hotbar-panel"><div class="panel-hdr" title="슬롯 클릭으로 등록 / 키보드 QWERASDFZXCV">핫바 <span class="hb-hint" style="font-size:11px;font-weight:normal;color:var(--text-dim)">⌨ QWER…</span></div><div class="hotbar-grid" id="hotbar-grid"></div></div><div id="situation"></div><div class="panel-hdr" id="enc-hdr">교전 중</div><div id="mon-list"><div class="no-target">현재 전투 없음</div></div></div>
+<div id="right-panel"><div id="hotbar-panel"><div class="panel-hdr" title="＋ 등록 · 짧게 눌러 사용 · 길게 눌러 변경 · 키보드 QWERASDFZXCV">핫바 <span class="hb-hint" style="font-size:11px;font-weight:normal;color:var(--text-dim)">⌨ QWER…</span></div><div class="hotbar-grid" id="hotbar-grid"></div></div><div id="situation"></div><div class="panel-hdr" id="enc-hdr">교전 중</div><div id="mon-list"><div class="no-target">현재 전투 없음</div></div></div>
 <div id="bottom-menu">
 <!-- [P1-13 2차] 상황별 보조행동: NPC는 그 맵에 있을 때만, 귀환은 던전+날개 보유 시. 도감은 ⋯ 메뉴 -->
 <button class="menu-btn" id="ctx-airship" style="display:none" onclick="showAirshipModal()">🛫 비공정</button>
@@ -1996,24 +2050,24 @@ const DB_SKILLS = {
 "응급치료":{ rank:0, job:"JOB_NOV", type:"액티브", maxLv:1, spCost:3, cooldown:5000, emoji:"🩹", desc:"HP를 소량 즉시 회복한다.", effect(p,s,t,slv){ p.hp=Math.min(p.maxHp,p.hp+5); return {msg:`🩹 <b>[응급치료]</b> HP +5 회복.`, type:'heal'}; }},
   "죽은척하기":{ rank:0, job:"JOB_NOV", type:"액티브", maxLv:1, spCost:5, cooldown:8000, emoji:"💨", desc:"전투에서 강제 이탈한다.", effect(p,s,t,slv){ G.battles=[]; renderMonsters(); return {msg:`💨 <b>[죽은척하기]</b> 전투 이탈.`, type:'system'}; }},
 // ── [Rank 1] 마법사 스킬 ──
- "SP 회복력 향상":{ rank:1, job:"JOB_MG", type:"패시브", alsoJob:"JOB_PRI", maxLv:10, spCost:0, emoji:"💙", desc:"전투 중 SP 자연 회복량이 상승한다.", effect:null },
+ "SP 회복력 향상":{ rank:1, job:"JOB_MG", type:"패시브", alsoJob:"JOB_PRI", maxLv:10, spCost:0, emoji:"💙", desc:"10초마다 레벨당 SP 3과 최대 SP의 0.2%를 추가 회복합니다. 파란포션 회복량도 레벨당 10% 증가합니다.", effect:null },
   "네이팜 비트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>[9,9,9,12,12,12,15,15,15,18][Math.min(l,10)-1], cooldown:1000, emoji:"💥", desc:"염속성 마법 데미지.", effect(p,s,t,slv){ let el=skillElem(DB,"염속성",t); let d=magicDamage(s.matk*(0.8+slv*0.1),t,s,el); t.currentHp-=d; return {msg:`💥 <b>[네이팜 비트 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "소울 스트라이크":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>[18,14,24,20,30,26,36,32,42,38][Math.min(l,10)-1], cooldown:1500, req:{"네이팜 비트":4}, emoji:"💀", desc:"염속성 연타. 불사형에게 추가 피해.", effect(p,s,t,slv){ let hits=Math.floor(1+slv/2); let el=skillElem(DB,"염속성",t)*(mobElem(t)==='불사속성'?1.5:1.0); let d=magicDamage(s.matk*(0.5+slv*0.1),t,s,el)*hits; t.currentHp-=d; return {msg:`💀 <b>[소울 스트라이크 Lv.${slv}]</b> 영혼 충격 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "세이프티 월":{ rank:1, job:"JOB_MG", type:"액티브", itemCost:{"블루 젬스톤":1}, maxLv:10, spCost:(l)=>[30,30,30,35,35,35,40,40,40,40][Math.min(l,10)-1], cooldown:5000, req:{"소울 스트라이크":5, "네이팜 비트":7}, emoji:"🛡️", desc:"물리 공격을 방어하는 빛의 장벽.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.safetyWall={count:2+slv, turns:5+slv*5}; return {msg:`🛡️ <b>[세이프티 월 Lv.${slv}]</b> 방어막 생성! ${2+slv}회 물리 공격 차단.`, type:'level-up'}; }},
   "사이트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:1, spCost:10, cooldown:5000, emoji:"👁️", desc:"주변을 밝힌다.", effect(p,s,t,slv){ return {msg:`👁️ <b>[사이트]</b> 빛의 구체 생성.`, type:'system'}; }},
-  "화이어 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"🔥", desc:"화속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"화속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`🔥 <b>[화이어 볼트 Lv.${slv}]</b> 불꽃 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "화이어 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"🔥", desc:"화속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"화속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {boltHits:hits,msg:`🔥 <b>[화이어 볼트 Lv.${slv}]</b> 불꽃 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "화이어 볼":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:25, cooldown:2000, req:{"화이어 볼트":4}, emoji:"☄️", desc:"화속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(70+slv*10)/100,m,s,el); m.currentHp-=d; }); return {msg:`☄️ <b>[화이어 볼 Lv.${slv}]</b> 화염 폭발! 적 전체 피해!`, type:'crit'}; }},
   "화이어 월":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:40, cooldown:15000, req:{"화이어 볼":5}, emoji:"🌋", desc:"불의 장벽을 세운다.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects['fireWall']={turns:2+Math.floor(slv/3), matk:s.matk*(0.5+slv*0.1)}; return {msg:`🌋 <b>[화이어 월 Lv.${slv}]</b> 불의 장벽이 솟구쳤습니다!`, type:'system'}; }},
-  "콜드 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"❄️", desc:"수속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`❄️ <b>[콜드 볼트 Lv.${slv}]</b> 냉기 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "콜드 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"❄️", desc:"수속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {boltHits:hits,msg:`❄️ <b>[콜드 볼트 Lv.${slv}]</b> 냉기 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "프로스트 다이버":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>26-l, cooldown:2000, req:{"콜드 볼트":5}, emoji:"🧊", desc:"수속성 데미지 및 동빙 효과.", effect(p,s,t,slv){ let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk*(100+slv*10)/100,t,s,el); t.currentHp-=d; if(applyMobStatus(t,'freeze',{chance:Math.min(35+3*slv,60+slv)/100,secs:slv*3,srcLv:p.baseLv,srcLuk:s.luk,log})){ return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해 및 동빙!`, type:'crit'}; } return {msg:`🧊 <b>[프로스트 다이버 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
-  "라이트닝 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"⚡", desc:"풍속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"풍속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`⚡ <b>[라이트닝 볼트 Lv.${slv}]</b> 번개 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "라이트닝 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"⚡", desc:"풍속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"풍속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {boltHits:hits,msg:`⚡ <b>[라이트닝 볼트 Lv.${slv}]</b> 번개 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "썬더 스톰":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>24+5*l, cooldown:3000, req:{"라이트닝 볼트":4}, emoji:"🌩️", desc:"풍속성 광역 마법. 레벨당 1타, 타격마다 MATK 80%.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"풍속성",m); let d=magicDamage(s.matk*0.8,m,s,el)*slv; m.currentHp-=d; }); return {msg:`🌩️ <b>[썬더 스톰 Lv.${slv}]</b> 벼락이 내리칩니다! 적 전체 피해!`, type:'crit'}; }},
   "스톤 커스":{ rank:1, job:"JOB_MG", type:"액티브", itemCost:{"레드 젬스톤":1}, keepCostOnMiss:6, maxLv:10, spCost:(l)=>26-l, cooldown:2000, emoji:"🗿", desc:"적 1체를 돌로 만든다.", effect(p,s,t,slv){
   if(applyMobStatus(t,'stoneCurse',{chance:(20+4*slv)/100,srcLv:p.baseLv,wait:5,log})) return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화 저주!`, type:'system'};
   return {msg:`🗿 <b>[스톤 커스 Lv.${slv}]</b> 석화 실패.`, type:'miss'};
 }},
   // ── [Rank 2] 위저드 스킬 ──
- "어스 스파이크":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:5, spCost:(l)=>10+2*l, cooldown:2000, req:{"스톤 커스":1}, emoji:"⛰️", desc:"지속성 피해 연타.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"지속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`⛰️ <b>[어스 스파이크 Lv.${slv}]</b> 땅의 가시 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+ "어스 스파이크":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:5, spCost:(l)=>10+2*l, cooldown:2000, req:{"스톤 커스":1}, emoji:"⛰️", desc:"지속성 피해 연타.", effect(p,s,t,slv){ let hits=slv; let el=skillElem(DB,"지속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {boltHits:hits,msg:`⛰️ <b>[어스 스파이크 Lv.${slv}]</b> 땅의 가시 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "헤븐즈 드라이브":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:5, spCost:(l)=>24+4*l, cooldown:3000, req:{"어스 스파이크":1}, emoji:"🌍", desc:"지속성 광역 연타.", effect(p,s,t,slv){ let hits=slv; G.battles.forEach(m=>{ let el=skillElem(DB,"지속성",m); let d=magicDamage(s.matk,m,s,el)*hits; m.currentHp-=d; }); return {msg:`🌍 <b>[헤븐즈 드라이브 Lv.${slv}]</b> 대지가 갈라집니다!`, type:'crit'}; }},
   "콰그마이어":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>5*l, cooldown:5000, req:{"헤븐즈 드라이브":3}, emoji:"늪", desc:"늪을 생성하여 적 레벨 하락 (${8+slv*2}턴).", effect(p,s,t,slv){
   // [FIX 2-4] 원본 lv 저장 후 SE 타이머로 관리
@@ -2027,7 +2081,7 @@ const DB_SKILLS = {
 }},
   "아이스 월":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:20, cooldown:10000, req:{"프로스트 다이버":1, "스톤 커스":1}, emoji:"🧊", desc:"거리가 있는 적 앞에 얼음벽을 세워 4+4×Lv초 동안 다가오지 못하게 함. 보스는 돌아서 온다.", effect(p,s,t,slv){ let n=raiseIceWall(G.battles,slv); return n?{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 얼음벽이 적 ${n}마리를 가로막습니다! (${4+4*slv}초)`, type:'system'}:{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 가로막을 적이 없습니다.`, type:'miss'}; }},
   "프로스트 노바":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>47-2*l, cooldown:3000, req:{"아이스 월":1}, emoji:"❄️", desc:"강력한 수속성 폭발. 38~83% 확률로 동빙.", effect(p,s,t,slv){ G.battles.forEach(m=>{ if(mobHeldBy(m)==='freeze') return; /* 이미 언 적은 때리지 않는다 */ let el=skillElem(DB,"수속성",m); let d=magicDamage(s.matk*1.5,m,s,el); m.currentHp-=d; applyMobStatus(m,'freeze',{chance:0.33+slv*0.05,secs:slv*1.5,srcLv:p.baseLv,srcLuk:s.luk,log}); }); return {msg:`❄️ <b>[프로스트 노바 Lv.${slv}]</b> 냉기 폭발! 적 전체 피해!`, type:'crit'}; }},
-  "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:5, spCost:(l)=>[15,20,20,25,25][Math.min(l,5)-1], cooldown:2000, req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ let hits=slv*2; let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
+  "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:5, spCost:(l)=>[15,20,20,25,25][Math.min(l,5)-1], cooldown:2000, req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ let hits=slv*2; let el=skillElem(DB,"수속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {boltHits:hits,msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "사이트래셔":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>33+2*l, cooldown:3000, req:{"사이트":1, "라이트닝 볼트":1}, emoji:"💥", desc:"화염구를 사방으로 날린다.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*1.5,m,s,el); m.currentHp-=d; }); return {msg:`💥 <b>[사이트래셔 Lv.${slv}]</b> 화염구 방출! 적 전체 피해!`, type:'crit'}; }},
   "유피텔 썬더":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>17+3*l, castElement:"풍속성", req:{"라이트닝 볼트":1, "네이팜 비트":1}, emoji:"🌩️", desc:"풍속성 3~12연타. 기본 시전 2.5~7초. 이동 가능한 일반 적을 2~7칸 밀어냅니다.", effect(p,s,t,slv){
     const hits=2+slv;
@@ -2069,10 +2123,10 @@ const DB_SKILLS = {
     p.statusEffects.angelus={turns:30+slv*10, def:slv*5};
     return {msg:`👼 <b>[안젤루스 Lv.${slv}]</b> DEF +${slv*5} (${30+slv*10}턴)`, type:'level-up'};
   }},
-"마니피캇":{ rank:1, job:"JOB_PRI", type:"버프", buffKey:"magnificat", maxLv:5, spCost:40, cooldown:8000, emoji:"🌟", desc:"HP/SP 자연회복 2배.", effect(p,s,t,slv){
+"마니피캇":{ rank:1, job:"JOB_PRI", type:"버프", buffKey:"magnificat", maxLv:5, spCost:40, cooldown:8000, emoji:"🌟", desc:"SP 자연회복 간격 절반.", effect(p,s,t,slv){
     if(!p.statusEffects)p.statusEffects={};
     p.statusEffects.magnificat={turns:20+slv*5, regenMul:2};
-    return {msg:`🌟 <b>[마니피캇 Lv.${slv}]</b> HP/SP 자연회복 2배 (${20+slv*5}턴)`, type:'level-up'};
+    return {msg:`🌟 <b>[마니피캇 Lv.${slv}]</b> SP 자연회복 간격 절반 (${20+slv*5}턴)`, type:'level-up'};
   }},
 "볼링 배쉬":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12+l, cooldown:3500, req:{"양손검 수련":5,"배쉬":10,"투핸드 퀵큰":10,"오토 카운터":5,"매그넘 브레이크":3}, emoji:"🎳", desc:"적 전체에 ATK 140~500% 피해.", effect(p,s,t,slv){
     const hit=landed('볼링 배쉬',s,G.battles,slv);
@@ -2120,7 +2174,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 1] 소드맨 스킬 ──
 // ══════════════════════════════════════════════
-,"HP 회복력 향상":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"❤️", desc:"비전투 시 HP 자연 회복량 증가.", effect:null },
+,"HP 회복력 향상":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"❤️", desc:"10초마다 레벨당 HP 5와 최대 HP의 0.2%를 추가 회복합니다. HP 포션 회복량도 레벨당 10% 증가합니다.", effect:null },
 "매그넘 브레이크":{ rank:1, job:"JOB_SWD", type:"액티브", hpCost:(l)=>[20,20,19,19,18,18,17,17,16,16][Math.min(l,10)-1], damageType:"physical", maxLv:10, spCost:(l)=>30, cooldown:3000, req:{"배쉬":5}, emoji:"🔥", desc:"주변 적에게 화속성 물리 피해. 명중률이 레벨당 10% 늘어난다. 붙은 적은 ATK 120~300%, 떨어진 적은 110~200%.", effect(p,s,t,slv){
   const hit=landed('매그넘 브레이크',s,G.battles,slv);
   if(!hit.length) return missed('매그넘 브레이크');
@@ -2377,10 +2431,11 @@ const DB_SKILLS = {
   });
   return {msg:`☩ <b>[마그누스 엑소르시스무스 Lv.${slv}]</b> 악마·언데드 심판!`, type:'crit'};
 }},
-"리저렉션":{ rank:2, job:"JOB_PRI", type:"버프", itemCost:{"블루 젬스톤":1}, buffKey:"resurrectBuff", maxLv:4, spCost:60, cooldown:60000, req:{"리커버리":1,"SP 회복력 향상":4}, emoji:"💫", desc:"다음 사망 시 현재 위치에서 자동 부활. HP 회복 Lv1:10% / Lv2:30% / Lv3:50% / Lv4:80%.", effect(p,s,t,slv){
+"리저렉션":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"resurrectBuff", maxLv:4, spCost:60, itemCost:{"블루 젬스톤":1}, cooldown:60000, req:{"리커버리":1,"SP 회복력 향상":4}, emoji:"💫", desc:"블루 젬스톤 1개로 부활을 준비합니다. 다음에 쓰러지면 제자리에서 HP Lv1:10% / Lv2:30% / Lv3:50% / Lv4:80%로 부활합니다.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.resurrectBuff={turns:9999, hp:[0.1,0.3,0.5,0.8][slv-1]}; // 원작 ALL_RESURRECTION
-  return {msg:`💫 <b>[리저렉션 Lv.${slv}]</b> 부활 준비! 다음 사망 시 HP ${Math.round(p.statusEffects.resurrectBuff.hp*100)}%로 현재 위치 부활.`, type:'level-up'};
+  const pct=[0,10,30,50,80][slv];
+  p.statusEffects.resurrectBuff={turns:9999,hp:pct/100};
+  return {msg:`💫 <b>[리저렉션 Lv.${slv}]</b> 부활 준비! 다음 사망 시 HP ${pct}%로 현재 위치 부활.`, type:'level-up'};
 }},
 
 // ══════════════════════════════════════════════
@@ -3561,6 +3616,10 @@ function skillItemCost(p, sk, s){
   }
   return out;
 }
+function missingSkillItems(p,skill,s){
+  return Object.entries(skillItemCost(p,skill,s)||{}).map(([name,n])=>[name,n-(p.inventory?.[name]||0)])
+    .filter(([,n])=>n>0).map(([name,n])=>name+' '+n+'개').join(', ')+' 부족';
+}
 function skillItemText(cost){ return Object.entries(cost||{}).map(([k,n])=>`${k} ${n}개`).join(', '); }
 function canUseSkillItemCost(p, sk, s){
   const cost=skillItemCost(p,sk,s);
@@ -3678,7 +3737,7 @@ function saveSlots(){ try{ localStorage.setItem('rmc_v3',JSON.stringify(slots));
 // [P1-09] 현재 캐릭터를 브라우저 저장소 슬롯에 기록 — 수동 저장·자동저장 공통 경로.
 // 위치 규칙: 안전지역(safe 맵)에서만 savedMap 갱신, 필드면 기존 귀환지점 유지.
 // 쓰기 직전 저장소를 다시 읽어 자기 슬롯만 덮는다 — 다른 탭이 바꾼 다른 슬롯을 낡은 메모리로 되돌리지 않게.
-function saveLocal(){
+function saveLocal(requireWrite=false){
   if(activeSlot < 0 || !G.player) return false;
   G.player.lastSavedAt = new Date().toISOString();
   // [P1-16] 노점에 걸린 재고는 개설 때 인벤에서 빠져 있다 -- 같은 시점 스냅샷(제니·인벤·노점)으로 저장하고,
@@ -3690,8 +3749,9 @@ function saveLocal(){
   loadSlots();
   slots[activeSlot] = JSON.parse(JSON.stringify(G.player));
   slots[activeSlot].savedMap = isSafeMap(G.currentMap) && !(getMap(G.currentMap)||{}).noSavePoint ? mapKey(G.currentMap) : (G.player.savedMap||'프론테라');
-  setSaveState(saveSlots() ? 'saved' : 'fail'); // [P1-13] 반환값(true)은 기존 호출부 계약대로 유지
-  return true;
+  const written=saveSlots();
+  setSaveState(written ? 'saved' : 'fail');
+  return written || !requireWrite; // 기존 호출부는 저장 시도 여부만 사용한다.
 }
 function deleteSlot(idx, e) {
   if (e) e.stopPropagation();
@@ -3718,19 +3778,107 @@ async function importCharacter(event, i) {
 }
 
 // 로비와 생성 창은 같은 인형을 표시한다. 예전 저장본은 기본 외형으로 표시.
-const hairColors=['#9c5036','#33547b','#91478a','#d89732','#398779'];
 // 머리 원화의 녹색 명암을 선택한 염색 팔레트로 바꾼다.
 const noviceDyes=[
   ['적갈색', [186,68,72]],['금발',[234,163,89]],['밤색',[141,80,49]],
   ['은발',[176,181,203]],['남색',[60,92,166]],['보라',[155,83,169]],
   ['흑발',[59,53,69]],['초록',[58,153,113]]
 ];
-const noviceStyles={m:['뾰족머리','가르마','올림머리'],f:['단발','숏컷','양갈래']};
+const noviceStyles={
+  m:['뾰족머리','가르마','올림머리','상투','사자머리','울프컷'],
+  f:['단발','숏컷','양갈래','만두머리','옆묶음','땋은머리']
+};
 const skinSheet=new Image();
 skinSheet.src="data:image/png;base64,__NOVICE_SKIN__";
 const noviceAtlas=new Image();
 noviceAtlas.src='data:image/png;base64,__NOVICE_SHEET__';
 const noviceFrames=new Map();
+
+// 원화의 염색된 정수리와 옆머리를 겹친다. 얼굴과 목은 기준 프레임 그대로 둔다.
+function drawHairLayers(ctx,sex,style,color){
+  const male=sex==='m';
+  const crown=noviceFrame('m',1,color);
+  const tufts=noviceFrame('m',0,color);
+  const tails=noviceFrame('f',2,color);
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  function knot(x,y,w,h){
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(x,y,w,h,0,0,Math.PI*2);
+    ctx.clip();
+    ctx.drawImage(crown,66,40,104,48,x-w,y-h,w*2,h+1);
+    ctx.translate(x,y+h);
+    ctx.scale(1,-1);
+    ctx.drawImage(crown,66,42,104,40,-w,0,w*2,h);
+    ctx.fillStyle='#24152f66';
+    ctx.fillRect(-w,0,w*2,h);
+    ctx.restore();
+    ctx.lineWidth=3;
+    ctx.strokeStyle='#28182b';
+    ctx.stroke();
+  }
+  if(male && style===3){
+    knot(120,24,29,21);
+    ctx.fillStyle='#451c33';
+    ctx.fillRect(100,34,40,9);
+    ctx.fillStyle='#eb9258';
+    ctx.fillRect(105,36,27,3);
+  }else if(!male && style===4){
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(8,17);ctx.lineTo(96,17);ctx.lineTo(96,112);
+    ctx.lineTo(58,112);ctx.lineTo(71,144);ctx.lineTo(56,154);
+    ctx.lineTo(8,154);ctx.closePath();ctx.clip();
+    ctx.drawImage(tails,14,20,76,154,9,18,88,136);
+    ctx.restore();
+  }else{
+    for(let side=0;side<2;side++){
+      ctx.save();
+      if(side){ctx.translate(240,0);ctx.scale(-1,1);}
+      if(male && style===4){
+        // 정수리의 뾰족한 다발을 양쪽으로 펼친다.
+        for(let i=2;i>=0;i--){
+          ctx.save();
+          ctx.translate(68-i*4,59+i*29);
+          ctx.rotate(-.96-i*.42);
+          ctx.drawImage(tufts,87,3,69,61,-36,-46,72,65);
+          ctx.restore();
+        }
+      }else if(male && style===5){
+        ctx.translate(65,105);
+        ctx.rotate(-2.65);
+        ctx.drawImage(tufts,84,3,71,65,-25,-47,51,67);
+      }else if(style===3){
+        knot(54,46,32,31);
+      }else{
+        for(let i=5;i>=0;i--){
+          ctx.save();
+          ctx.translate(47+i%2*7,91+i*12);
+          ctx.rotate(i%2?.7:-.7);
+          knot(0,0,11-i*.6,18-i);
+          ctx.restore();
+        }
+        ctx.drawImage(tails,32,138,32,36,39,156,22,18);
+        ctx.fillStyle='#701e39';
+        ctx.fillRect(41,153,19,7);
+        ctx.fillStyle='#f99c71';
+        ctx.fillRect(44,154,11,2);
+      }
+      ctx.restore();
+    }
+  }
+  const base=male?[1,0,1]:[0,1,0];
+  ctx.drawImage(noviceFrame(sex,base[style-3],color),0,0);
+  if(male && style===5){
+    ctx.beginPath();
+    ctx.moveTo(45,89);ctx.lineTo(76,54);ctx.lineTo(138,38);
+    ctx.lineTo(148,51);ctx.lineTo(126,92);ctx.lineTo(95,118);
+    ctx.lineTo(70,129);ctx.closePath();ctx.clip();
+    ctx.drawImage(noviceFrame('f',1,color),3,11);
+  }
+  ctx.restore();
+}
 
 function noviceFrame(sex,style,color){
   const cacheKey=sex+style+':'+color;
@@ -3739,6 +3887,11 @@ function noviceFrame(sex,style,color){
   frame.width=240;
   frame.height=480;
   const ctx=frame.getContext('2d');
+  if(style>=3){
+    drawHairLayers(ctx,sex,style,color);
+    noviceFrames.set(cacheKey,frame);
+    return frame;
+  }
   const female=sex==='f';
   // 3열 × 2행. 각 머리의 목 중심을 첫 번째 몸과 맞춘다.
   const x=(female?[274,768,1261]:[276,767,1260])[style];
@@ -3829,6 +3982,21 @@ const archerFit={shoulder:150,width:28,collar:150};
 const knightSheet=new Image();
 knightSheet.src='data:image/png;base64,__KNIGHT_SHEET__';
 const knightFit={sheet:knightSheet,collar:150,shoulder:150,width:28,top:0};
+const wizardMale=new Image(), wizardFemale=new Image();
+wizardMale.src='data:image/png;base64,__WIZARD_MALE__';
+wizardFemale.src='data:image/png;base64,__WIZARD_FEMALE__';
+const assassinMale=new Image(), assassinFemale=new Image();
+assassinMale.src='data:image/png;base64,__ASSASSIN_MALE__';
+assassinFemale.src='data:image/png;base64,__ASSASSIN_FEMALE__';
+const priestMale=new Image(), priestFemale=new Image();
+priestMale.src='data:image/png;base64,__PRIEST_MALE__';
+priestFemale.src='data:image/png;base64,__PRIEST_FEMALE__';
+const blacksmithMale=new Image(), blacksmithFemale=new Image();
+blacksmithMale.src='data:image/png;base64,__BLACKSMITH_MALE__';
+blacksmithFemale.src='data:image/png;base64,__BLACKSMITH_FEMALE__';
+const hunterMale=new Image(), hunterFemale=new Image();
+hunterMale.src='data:image/png;base64,__HUNTER_MALE__';
+hunterFemale.src='data:image/png;base64,__HUNTER_FEMALE__';
 const outfits=new Map([
  ['소드맨',{css:'swordman-body',
    m:{sheet:swordmanSheet,top:0,height:480,shoulder:161,width:33},
@@ -3848,7 +4016,22 @@ const outfits=new Map([
    f:{...archerFit,sheet:archerFemaleSheet,top:0,height:480,smooth:false}}],
  ['기사',{css:'knight-body',
    m:{...knightFit,drawWidth:248,height:496},
-   f:{...knightFit,drawWidth:246,height:488}}]
+   f:{...knightFit,drawWidth:246,height:488}}],
+ ['위저드',{css:'wizard-body',
+   m:{sheet:wizardMale,body:wizardMale},
+   f:{sheet:wizardFemale,body:wizardFemale}}],
+ ['어쌔신',{css:'assassin-body',
+   m:{sheet:assassinMale,body:assassinMale},
+   f:{sheet:assassinFemale,body:assassinFemale}}],
+ ['프리스트',{css:'priest-body',
+   m:{sheet:priestMale,body:priestMale},
+   f:{sheet:priestFemale,body:priestFemale}}],
+ ['블랙스미스',{css:'blacksmith-body',
+   m:{sheet:blacksmithMale,body:blacksmithMale},
+   f:{sheet:blacksmithFemale,body:blacksmithFemale}}],
+ ['헌터',{css:'hunter-body',
+   m:{sheet:hunterMale,body:hunterMale},
+   f:{sheet:hunterFemale,body:hunterFemale}}]
 ]);
 function jobBody(fit,sex){
  if(fit.body) return fit.body;
@@ -3877,7 +4060,7 @@ function drawJobHead(head,frame,sex,style){
  const female=sex==='f';
  const ctx=head.getContext('2d');
  ctx.save();ctx.beginPath();
- const tail=female&&style===2?178:female&&style===0?155:140;
+ const tail=female&&[2,5].includes(style)?178:female&&style!==1?155:140;
  const margin=tail===178?69:50;
  ctx.moveTo(0,0);ctx.lineTo(240,0);ctx.lineTo(240,tail);
  ctx.lineTo(120+margin,tail);ctx.lineTo(120+margin,Math.min(tail,154));ctx.lineTo(164,Math.min(tail,153));ctx.lineTo(162,142);ctx.lineTo(149,142);
@@ -3919,12 +4102,25 @@ function noviceSprite(sex,look={},job='노비스'){
   if(!outfit) return head;
   return `<i class="job-sprite"><canvas class="${outfit.css}" data-outfit="${job}" width="240" height="480" aria-hidden="true"></canvas>${head}</i>`;
 }
+// 전용 도트가 없는 직업의 간이 초상에도 새 머리의 윤곽을 표시한다.
+function extraHairOutline(sex,style){
+  if(style===3) return sex==='f'
+    ? '<circle cx="8" cy="7" r="6"/><circle cx="32" cy="7" r="6"/>'
+    : '<ellipse cx="20" cy="4" rx="6" ry="3"/>';
+  if(style===4) return sex==='f'
+    ? '<path d="M13 6Q2 -4 1 14L5 24L6 18L10 21L8 12Z"/>'
+    : '<path d="M10 21L1 19L6 15L1 10L7 11L3 4L12 7L15 1L20 6L25 1L28 7L37 4L33 11L39 10L34 15L39 19L30 21Z"/>';
+  if(style===5) return sex==='f'
+    ? [6,34].map(x=>`<g transform="translate(${x},0)"><path d="M0 24L-3 30H3Z"/><circle cy="22" r="3"/><circle cy="18" r="3"/><circle cy="14" r="3"/></g>`).join('')
+    : '<path d="M10 9L3 17L7 16L2 22L12 19H28L38 22L33 16L37 17L30 9Z"/>';
+  return '';
+}
 function lobbyDoll(look={},job='노비스'){
   const name=normalizeJob(job);
   if((name==='노비스'||outfits.has(name)) && (look?.sex==='m'||look?.sex==='f')){
     return noviceSprite(look.sex,look,name);
   }
-  const hair=hairColors[look?.color]||hairColors[0];
+  const hair='rgb('+(noviceDyes[look?.color]?.[1]||noviceDyes[0][1]).join(',')+')';
   const style=Number(look?.style)||0;
   return `<svg aria-hidden="true" viewBox="0 0 40 44" width="100%" height="100%" shape-rendering="crispEdges" stroke="#38324b" stroke-width="1.4" stroke-linejoin="round">
     <ellipse cx="20" cy="41" rx="15" ry="2" fill="#294964" opacity=".24" stroke="none"/>
@@ -3933,6 +4129,7 @@ function lobbyDoll(look={},job='노비스'){
     <path fill="#fff6da" d="M14 22h12l7 8-5 3-3-5v5H15v-5l-3 5-5-3Z"/>
     <path fill="#ed6952" d="M13 23l-7 3-4-4 12-2h13v4l-9 4Z"/>
     <path fill="#f9b842" d="M14 31h12v3H14Z"/>
+    <g fill="${hair}">${extraHairOutline(look?.sex,style)}</g>
     ${style===2?`<path fill="${hair}" d="M10 9H3v13H1l7 6 6-15h12l6 15 7-6h-2V9h-7Z"/>`:''}
     <path fill="#ffdbb3" d="M9 10h22v5h2v5h-4v2h-4v2H15v-2h-4v-2H7v-5h2Z"/>
     <path fill="${hair}" d="${style===1?'M8 18L4 9h5L7 4l8 2 5-6 3 5 9-2-2 5h5l-4 11-4-7-3 3-6-5-5 6-1-4Z':'M8 18V9l5-5h5V2h7v2h4l4 6v8h-4l-3-7-3 3-2-4-8 5v-3l-2 6Z'}"/>
@@ -3973,6 +4170,61 @@ function initLobby(){
   selectLobbySlot(lobbyIndex ?? Math.max(0,slots.findIndex(Boolean)));
   let rb = $('lobby-restore-btn');                 // [P1-10] 가져오기 복구 지점이 있을 때만
   if(rb){ let r = readRestore(); rb.style.display = r ? '' : 'none'; if(r) rb.title = `${r.slot+1}번 슬롯 · ${fmtSaveTime(r.at)} 가져오기 직전 상태`; }
+}
+
+function openBarber(){
+  const player=G.player;
+  const here=()=>player && player===G.player && activeSlot>=0 &&
+    $('app').style.display==='block' && G.currentMap===DB.npcs['이발사'].map;
+  if(!here()) return;
+  const look={...player.look};
+  const chooseSex=look.sex!=='m' && look.sex!=='f';
+  if(chooseSex) look.sex='m';
+  if(!Number.isInteger(look.style)||!noviceStyles[look.sex][look.style]) look.style=0;
+  if(!Number.isInteger(look.color)||!noviceDyes[look.color]) look.color=0;
+
+  function apply(){
+    if(!here()){ closeModal(); return; }
+    const previous=player.look;
+    const slot=slots[activeSlot];
+    player.look=look;
+    if(!saveLocal(true)){
+      player.look=previous;
+      slots[activeSlot]=slot;
+      alert('저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.');
+      return;
+    }
+    closeModal();
+    notify('머리 모양과 색을 변경했습니다.','green');
+  }
+  openModal('이발사 · 머리 변경',`
+    <div id="maker"><div id="hair-editor">
+      <div id="maker-doll"></div>
+      <b id="hair-summary" aria-live="polite"></b>
+      ${chooseSex?'<div id="appearance" class="choices" role="group" aria-label="기본 외형"><button>남자</button><button>여자</button></div>':''}
+      <div id="style-options" class="choices" role="group" aria-label="머리 모양">
+        ${noviceStyles[look.sex].map(()=>'<button></button>').join('')}
+      </div>
+      <div id="dye-options" class="choices" role="group" aria-label="머리색">
+        ${noviceDyes.map(([name,rgb])=>`<button><i class="swatch" style="background:rgb(${rgb.join(',')})"></i>${name}</button>`).join('')}
+      </div>
+    </div></div>`,[{label:'취소',action:()=>{}},{label:'적용',cls:'ok',close:false,action:apply}]);
+  function refresh(){
+    $('maker-doll').innerHTML=lobbyDoll(look,player.job);
+    drawNovices($('maker-doll'));
+    const styles=noviceStyles[look.sex];
+    $('hair-summary').textContent=player.job+' · '+styles[look.style]+' · '+noviceDyes[look.color][0];
+    for(const [id,key] of [['appearance','sex'],['style-options','style'],['dye-options','color']]){
+      if(!$(id)) continue;
+      Array.from($(id).children).forEach((button,n)=>{
+        const value=key==='sex'?['m','f'][n]:n;
+        if(key==='style') button.textContent=styles[n];
+        button.setAttribute('aria-pressed',look[key]===value);
+        button.onclick=()=>{ look[key]=value; refresh(); };
+      });
+    }
+  }
+  refresh();
 }
 
 function createCharacter(i){
@@ -5183,7 +5435,10 @@ function loadCharacter(i){
   }
   G.cooldowns={}; G.buffTick=0; G.skillTiers=null;
   watchBag(p); G.bagViews={}; G.bagScroll={}; G.invTab="all";
-  G.player = p; G.bossRoomIn = null; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
+  G.huntRest=null;G.huntStopHome=null;
+  if(p.hp<=0){p.hp=p.maxHp;p.sp=p.maxSp;}
+  G.pendingBossEncounter=null;
+  G.player = p; G.huntSess = null; G.bossRoomIn = null; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
   const airshipRestored=typeof airshipRestore==='function' && airshipRestore();
   G.vendingSlots = []; G.lastVendingCheck = 0; // [P1-16] 이전 캐릭터의 노점이 새 캐릭터로 새지 않게(재고는 위 로드에서 환급됨)
   { let _vb=document.getElementById('vending-badge'); if(_vb) _vb.style.display='none'; }
@@ -5725,24 +5980,31 @@ function stealItem(p, s, t, lv){
   return '';
 }
 
+// 몬스터 도감과 지급에서 같은 배율을 사용한다. 장비와 김서방 보너스는 배율에 더한다.
+function monsterDropRate(p,stats,item,base){
+  const set=p.settings||{};
+  const rate=item.type==='카드'?set.cardRate:set.dropRate;
+  const bonus=(p.statusEffects?.richManKim?.dropBonus||0)+getItemDropBonus(stats);
+  const pct=Number(base)*((rate||1)+bonus)*returnerMult(p);
+  return Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0;
+}
+function monsterExp(p,mon,set,stats){
+  const mul=returnerMult(p)*getCardExpMul(mon,stats);
+  const rate=set?.expRate||1;
+  return {exp:Math.floor((mon.exp||0)*rate*mul),jexp:Math.floor((mon.jexp||0)*rate*mul)};
+}
 function rollDrops(p, mon, opts, stats){
-  if(!mon || !mon.drops) return;
+  if(!mon) return 0;
   opts = opts || {};
   // [P0-02③] 무음 모드에서는 호출부가 opts를 안 넘겨도 오프라인 요약에 집계한다
   if(G.silentMode && !opts.summary && G.silentSummary){ opts.silent = true; opts.summary = G.silentSummary; }
-  let set = ensureSettings(p);
-  let rich = (p.statusEffects && p.statusEffects.richManKim) ? p.statusEffects.richManKim.dropBonus : 0;
-  // P0-C4: 아이템 dropBonus -- richManKim.dropBonus와 정확히 같은 자리(같은 방식의 소수
-  // 가산항)에 합류시킨다. 카드/일반 구분 없이 둘 다 같은 rich 항을 더하는 기존 richManKim
-  // 선례를 그대로 따른다(patch notes §11 참조. 근거: 유일하게 존재하는 기존 dropBonus
-  // 소비처인 richManKim이 isCard 여부와 무관하게 이 항 하나에 더해진다).
-  let itemDropBonus = getItemDropBonus(stats);
+  ensureSettings(p);
   if(!p.inventory) p.inventory = {};
 
   // 몬스터 자신의 드롭 + 카드가 더해 주는 드롭(bAddMonsterDropItem)
   let cardZeny = rollCardKillZeny(stats); // 크램프 카드
   if(cardZeny){ p.zeny += cardZeny; if(p.records) p.records.totalZeny += cardZeny; if(!opts.silent) log(`💰 <b>[카드 효과]</b> +${cardZeny}z`,'loot'); }
-  Object.entries(mon.drops).concat(getCardKillDrops(mon, stats)).forEach(([k, baseRate])=>{
+  Object.entries(mon.drops||{}).concat(getCardKillDrops(mon, stats)).forEach(([k, baseRate])=>{
     let it = DB.items[k];
     if(!it){
       // 데이터에 없는 이름은 아예 굴리지 않는다. 인벤에 유령 키가 쌓이면
@@ -5750,9 +6012,9 @@ function rollDrops(p, mon, opts, stats){
       if(window.__dropWarn) console.warn('[drop] 미등록 아이템:', k, '←', mon.name);
       return;
     }
-    let isCard = k.includes('카드') && it.type!=='잡템'; // 백지 카드는 재료다
-    let chance = baseRate * ((isCard ? set.cardRate : set.dropRate) + rich + itemDropBonus) * returnerMult(p);
-    if(Math.random()*100 > chance) return;
+    const isCard=it.type==='카드';
+    const chance=monsterDropRate(p,stats,it,baseRate);
+    if(Math.random()*100>=chance) return;
 
     // [P1-03] slots는 이 아이템이 원래 가진 소켓 수(무/유슬롯 쌍을 병합한 필드) —
     // 드롭명에도 그대로 반영해야 parseItem() 폴백(이름에 [N] 없으면 base.slots로 추정)과
@@ -5784,6 +6046,7 @@ function rollDrops(p, mon, opts, stats){
   });
   // [P3-11] 펫 채집 — 처치 한 번마다 원작 풀·버섯 비율로 기회(온라인·방치 표본·외삽 공통 경로)
   if(typeof companionGatherOnKill==='function') companionGatherOnKill(p, opts);
+  return cardZeny;
 }
 
 // ── 아이템 표시명 생성 (카드 접두/접미어 + 배수 처리) ──────────────────────────
@@ -6332,16 +6595,12 @@ function calcStats(playerOverride){
   if(soulDrainLv > 0) totalMaxSp += Math.floor(totalMaxSp * soulDrainLv * 0.02);
 
   // ── [ 6. 자연 회복량 (원작 공식) ] ──
-  // HP 자연회복: floor(VIT/5) + 1 per tick (비전투 시 2배)
-  // SP 자연회복: floor(INT/6) + 2 per tick (비전투 시 2배)
-  let hpRegen = Math.max(1, Math.floor((Math.floor(totVit / 5) + 1) * (1 + (bonus.hpRegenPct||0)/100)));
-  let spRegen  = Math.max(1, Math.floor((Math.floor(totInt / 6) + 2) * (1 + (bonus.spRegenPct||0)/100)));
-  // 패시브 스킬 보너스
-  let _passive=getEffectiveSkills(p,{cardGrantSkill:bonus.grantSkill});
-  let hpRecLv = _passive["HP 회복력 향상"]||0;
-  let spRecLv = _passive["SP 회복력 향상"]||0;
-  if(hpRecLv>0) hpRegen = Math.floor(hpRegen * (1 + hpRecLv*0.1));
-  if(spRecLv>0) spRegen  = Math.floor(spRegen  * (1 + spRecLv*0.1));
+  const baseHpRegen=Math.max(1,Math.floor(totalMaxHp/200))+Math.floor(totVit/5);
+  const baseSpRegen=1+Math.floor(totalMaxSp/100)+Math.floor(totInt/6)+(totInt>=120?Math.floor(totInt/2-56):0);
+  let hpRegen=Math.max(0,Math.floor(baseHpRegen*(100+(bonus.hpRegenPct||0))/100));
+  let spRegen=Math.max(0,Math.floor(baseSpRegen*(100+(bonus.spRegenPct||0))/100));
+  const passive=getEffectiveSkills(p,{cardGrantSkill:bonus.grantSkill});
+  const hpRecLv=passive['HP 회복력 향상']||0, spRecLv=passive['SP 회복력 향상']||0;
   // 운기조식 패시브: HP/SP 자연회복 +20%×Lv
   { let okkiLv=(p.skills&&p.skills["운기조식"])||0;
     if(okkiLv>0){ hpRegen=Math.floor(hpRegen*(1+okkiLv*0.2)); spRegen=Math.floor(spRegen*(1+okkiLv*0.2)); }
@@ -6350,9 +6609,8 @@ function calcStats(playerOverride){
     let sphCnt=(se.spiritSphere||0);
     if(ihwaLv>0&&sphCnt>0) hpRegen=Math.floor(hpRegen*(1+ihwaLv*0.1));
   }
-  // 마니피캇 버프: 회복 2배
   let noRegenSe = !!(se.berserk || se.berserkAfter || se.bleeding || (se.poison && !se.slowPoison)); // 독·출혈: 자연회복 정지
-  if(se.magnificat){ hpRegen*=se.magnificat.regenMul||2; spRegen*=se.magnificat.regenMul||2; }
+
 
   // ── [ ASPD (공격 속도) ] ──
   // 무기별 기본 딜레이 (원작 근사값)
@@ -6465,7 +6723,10 @@ function calcStats(playerOverride){
     bonusMaxHp:bonus.maxHp, bonusMaxSp:bonus.maxSp,
     maxHp:totalMaxHp, maxSp:totalMaxSp,
     // 자연회복
-    hpRegen:(noRegenSe||(fx.combat.noRegen||[]).includes('hp'))?0:hpRegen, spRegen:(noRegenSe||se.explosion||se.asuraAfter||(fx.combat.noRegen||[]).includes('sp'))?0:spRegen,
+    hpRecLv, spRecLv,
+    hpExtraRegen:5*hpRecLv+Math.floor(totalMaxHp*hpRecLv/500),
+    spExtraRegen:3*spRecLv+Math.floor(totalMaxSp*spRecLv/500),
+    hpRegen:(weightNoRegen||noRegenSe||(fx.combat.noRegen||[]).includes('hp'))?0:hpRegen, spRegen:(weightNoRegen||noRegenSe||se.explosion||se.asuraAfter||(fx.combat.noRegen||[]).includes('sp'))?0:spRegen,
     // 속도
     aspdDelay, aspdDisplay, castReduction, instantCast, bragiDelayReduce,
     // 소지/무게
@@ -6843,11 +7104,16 @@ function updateUI(){
   // MaxHP/SP 장비/카드 보너스는 괄호로 표기 (예: 1520/1520 (+800))
   let _hpB = s.bonusMaxHp||0, _spB = s.bonusMaxSp||0;
   updateBar('hp',p.hp,p.maxHp,`${p.hp}/${p.maxHp}${_hpB?` (+${_hpB})`:''}`); updateBar('sp',p.sp,p.maxSp,`${p.sp}/${p.maxSp}${_spB?` (+${_spB})`:''}`);
-  let eN=baseExpNeed(p)||1; updateBar('exp',p.baseExp,eN,Math.floor(p.baseExp/eN*100)+'%');
-  // 잡 상한은 getJobLvCap 하나로 판정 (노비스·노비스 하이 10 / 전승 2차 70 / 나머지 50)
-  let _jCap=(typeof getJobLvCap==='function')?getJobLvCap(p.job):50;
-  let jN=p.jobLv>=_jCap?1:jobExpNeed(p.job,p.jobLv); updateBar('jexp',jN===1?1:p.jobExp,jN,jN===1?'MAX':Math.floor(p.jobExp/jN*100)+'%');
-  
+  function progress(id,current,need,capped){
+    if(capped){updateBar(id,1,1,'MAX');return;}
+    if(!Number.isFinite(need)||need<=0){updateBar(id,0,1,'—');return;}
+    const left=Math.max(0,need-current);
+    const pct=Math.min(100,Math.floor(current*100/need));
+    updateBar(id,current,need,`${pct}% · ${left.toLocaleString()} 남음`);
+  }
+  progress('exp',p.baseExp,baseExpNeed(p),p.baseLv>=99);
+  progress('jexp',p.jobExp||0,jobExpNeed(p.job,p.jobLv),p.jobLv>=getJobLvCap(p.job));
+
   // 스탯 포인트 기반 스탯 표시 (앞스탯+뒷스탯)
   let seB = getSeStatBonus(p);
   // 파생 스탯: 기본치 + 장비/카드(파랑, 음수는 빨강) + SE버프(초록) 분리 표시
@@ -6910,8 +7176,10 @@ function updateUI(){
   if($('stat-pd')) $('stat-pd').textContent = s.pd||0;
   if($('stat-maxhp')) $('stat-maxhp').innerHTML = `<span>${s.maxHp}</span>${s.bonusMaxHp?`<span style="color:var(--blue-light);font-size:11px">+${s.bonusMaxHp}</span>`:''}`;
   if($('stat-maxsp')) $('stat-maxsp').innerHTML = `<span>${s.maxSp}</span>${s.bonusMaxSp?`<span style="color:var(--blue-light);font-size:11px">+${s.bonusMaxSp}</span>`:''}`;
-  if($('stat-hpregen')) $('stat-hpregen').textContent = s.hpRegen||0;
-  if($('stat-spregen')) $('stat-spregen').textContent = s.spRegen||0;
+  const restFactor=G.battles.length?1:2;
+  const regenLabel=(base,sec)=>base?base+' / '+(sec/restFactor)+'초':'정지';
+  if($('stat-hpregen')) $('stat-hpregen').textContent=regenLabel(s.hpRegen,6);
+  if($('stat-spregen')) $('stat-spregen').textContent=regenLabel(s.spRegen,p.statusEffects?.magnificat?4:8);
 
   // [P1-B] 적용 효과 — s.itemEffects(ledger/unsupported/pending, P0 정본)만 읽는다.
   // DB.items 재파싱 없음, 새 게임 계산 없음(표시 전용 변환).
@@ -7052,22 +7320,34 @@ function getUiState(){
 function updateActionStatus(){
   let el=document.getElementById('action-status'); let p=G.player; if(!el||!p) return;
   let st=getUiState(), parts=[], spot=companionGatherSpot(G.currentMap);
-  let tgt=G.battles.length?`${G.battles[0].isMvp?'👑 ':''}${G.battles[0].name}${G.battles.length>1?` 외 ${G.battles.length-1}`:''}`:'';
+  const target=G.battles.length?combatTarget():null;
+  const expanded=$('main-area')?.classList.contains('log-expanded');
+  let tgt=expanded&&target?`${target.isMvp?'👑 ':''}${target.name}${G.battles.length>1?` 외 ${G.battles.length-1}`:''}`:'';
+  if(!G.autoHunt&&p.options?.showHuntAnalysis!==false&&p.records?.lastMatchup&&st!=='airship'&&!spot)
+    parts.push('<button class="as-alert hunt-analysis-btn" onclick="showHuntAnalysis()">최근 사냥 분석</button>');
   let kills=(G.huntSess&&G.huntSess.kills)||0;
   const world=G.combatWorld, cast=world?.cast;
   if(st==='hunt'&&G.combatWorld?.gravity) parts.push('중력장 유지 · '+G.combatWorld.gravity.left+'초');
   if(st==='hunt'&&cast) parts.push(`<b>${cast.name} 시전 중 · ${(cast.left/1000).toFixed(1)}초</b>`);
   else if(st==='hunt'&&world?.delayMs>0) parts.push(`스킬 대기 ${(world.delayMs/1000).toFixed(1)}초`);
-  if(st==='dead') parts.push('<b style="color:var(--red-light)">전투불능</b> · 휴식 중');
+  const hint=world?.skillHint;
+  if(st==='hunt'&&hint&&target?.entityId===hint.id)
+    parts.push(`<span class="skill-hint">${hint.text}</span>`);
+  if(st==='dead'){
+    const rest=G.huntRest;
+    const sec=rest?Math.max(1,Math.ceil((rest.until-Date.now())/1000)):0;
+    parts.push(rest&&G.autoHunt?`<b>${sec}초 뒤 ${mapLabel(rest.map)} 복귀</b>`:
+      (rest?.stopped?'연속 사망 2회 · 자동사냥 중지':'마을에서 회복 중'));
+  }
   else if(spot&&(st==='hunt'||st==='regen')) parts.push('<b>약초 캐는 중</b>');
   else if(st==='hunt') parts.push(`<b>${G.battles.some(m=>m.isMvp)?'MVP 교전 중':'자동사냥 중'}</b>${tgt?` · ${tgt}`:''} · 처치 ${kills}`);
   else if(st==='regen') parts.push(`<b>자동사냥 중</b> · 다음 출현 ${Math.ceil(((G.nextSpawnAt||0)-Date.now())/1000)}초 · 처치 ${kills}`);
-  else if(st==='residual') parts.push(`<b>자동사냥 일시정지</b> · ${tgt}`);
+  else if(st==='residual') parts.push(`<b>자동사냥 일시정지</b>${tgt?' · '+tgt:''}`);
   else if(st==='airship') parts.push(`<b>🛫 ${airshipEsc(airshipSummary())}</b>`);
-  else if(st==='town') parts.push('마을 · 대기 중');
+  else if(st==='town') parts.push(G.huntStopHome===mapKey(G.currentMap)?'<b>처치 없이 2회 사망 · 자동사냥 중지</b>':'마을 · 대기 중');
   else parts.push('대기 중');
   let inv=p.inventory||{};
-  let hpN=AUTO_HP_POTS.reduce((a,n)=>a+(inv[n]||0),0), spN=AUTO_SP_POTS.reduce((a,n)=>a+(inv[n]||0),0);
+  let hpN=autoHpItems(p).reduce((a,n)=>a+(inv[n]||0),0), spN=AUTO_SP_POTS.reduce((a,n)=>a+(inv[n]||0),0);
   const hpOn=(p.options?.hpPotPct ?? 40)>0, spOn=(p.options?.spPotPct ?? 0)>0;
   if(!spot && (st==='hunt'||st==='regen'||st==='residual'||st==='idle')){
     const pot=(kind,on,n)=>`<span class="as-pot${on&&!n?' empty':''}">${kind} ${on?n+'개':'꺼짐'}</span>`;
@@ -7122,6 +7402,27 @@ function countCompletableQuests(){
   return Object.keys(q).filter(k=>q[k]&&q[k].state==='completable').length;
 }
 // [P1-13 2차] 상황별 보조행동 — NPC는 그 맵에 있을 때만, 귀환은 던전+날개 보유 시. 퀘스트 ! 배지
+function bossWait(record){
+  const ms=Math.max(0,record.respawnAt-Date.now());
+  return ms>=60000?'약 '+Math.ceil(ms/60000)+'분':Math.ceil(ms/1000)+'초';
+}
+function updateBossAction(p){
+  const btn=$('ctx-boss');
+  if(!btn||!p) return;
+  const md=getMap(G.currentMap);
+  const gid=md?.hasMvp?String(md.hasMvp):'';
+  const record=gid&&getBossRecord(p,gid);
+  const waiting=record&&!isBossAlive(p,gid,Date.now());
+  const tracking=G.pendingBossEncounter===gid;
+  const visible=record&&!md.bossRoom&&!G.battles.some(m=>m.isMvp)&&(waiting||record.charges>0);
+  btn.style.display=visible?'':'none';
+  if(!visible) return;
+  const name=DB.monsters[gid]?.name||'MVP';
+  const label=waiting?'⏳ '+name+' · '+bossWait(record):tracking?'👣 추적 취소':'👣 '+name+' 흔적 '+record.charges;
+  if(btn.textContent!==label) btn.textContent=label;
+  btn.disabled=!!waiting;
+  btn.title=waiting?'다음 출현까지 '+bossWait(record):tracking?'기척을 쓰지 않고 추적을 취소합니다.':'기척 '+record.charges+'/'+BOSS_CHARGE_CAP+' · 직접 도전';
+}
 function updateContextActions(){
   let p=G.player; if(!p) return;
   let md=getMap(G.currentMap)||{};
@@ -7132,16 +7433,7 @@ function updateContextActions(){
   show('ctx-npc',hasNpc);
   show('ctx-return',md.type==='던전'&&wing>0);
   let rb=document.getElementById('ctx-return'); if(rb) rb.title=`나비의 날개 (${wing}개) — 귀환 지점으로`;
-  // [보스 기척] 이 맵의 보스 기척이 있을 때만. 리젠 대기 중이면 비활성 + 남은 시간
-  let br=md.hasMvp?getBossRecord(p,String(md.hasMvp)):null, bb=document.getElementById('ctx-boss');
-  show('ctx-boss',!!(br&&br.charges>0));
-  if(bb&&br&&br.charges>0){
-    let bm=DB.monsters[String(md.hasMvp)]||{}, alive=isBossAlive(p,String(md.hasMvp),Date.now());
-    let lab=`👣 ${bm.name} 흔적 ${br.charges}`+(G.pendingBossEncounter===String(md.hasMvp)?' · 추적 중':'');
-    if(bb.textContent!==lab) bb.textContent=lab;
-    bb.disabled=!alive;
-    bb.title=alive?`기척 ${br.charges}/${BOSS_CHARGE_CAP} — 눌러서 직접 조우`:`아직 돌아오지 않았다 — 약 ${Math.max(1,Math.ceil((br.respawnAt-Date.now())/60000))}분 뒤`;
-  }
+  updateBossAction(p);
   let qn=countCompletableQuests(), qb=document.getElementById('quest-badge');
   if(qb){ qb.textContent=qn?'!':''; qb.style.display=qn?'':'none'; }
   // [P1-13 3차] 점진 공개 — 스킬·퀘스트 버튼, 스킬 포인트 배지, 핫바(등록 슬롯이 있거나 스킬 공개 후)
@@ -7263,8 +7555,463 @@ function mobStatusBadges(m){
     return ` <span class="s-badge ${d.cssClass}" title="${nm}">${own?MOB_STATUS_DEF[k].emoji:d.emoji}${nm} ${se[k]}${MOB_STATUS_DEF[k]?'초':''}</span>`;
   }).join('');
 }
+function toggleBossFocus(){
+  const boss=G.battles.find(m=>m.isMvp&&m.currentHp>0&&m.slaves?.length);
+  if(!boss) return;
+  boss.focused=!boss.focused;
+  renderMonsters();
+  updateActionStatus();
+}
 function combatTarget(){
+  const focused=G.battles.find(m=>m.isMvp&&m.focused&&m.currentHp>0);
+  if(focused) return focused;
   return G.battles.reduce((a,b)=>b.currentHp<a.currentHp?b:a);
+}
+// 전투 대상의 속성 무효 표시와 실제 장비를 건드리지 않는 평타 미리보기.
+function basicPreview(p,s,monster,defense){
+  const m={...monster}, se=p.statusEffects||{};
+  const hit=normalWeaponDamage(p,s,m,se,DB,false);
+  const ready=!s.usesArrow||!!s.arrowName;
+  return {
+    hit, ready, damage:ready?hit.tot:0,
+    critical:ready?normalWeaponDamage(p,s,m,se,DB,true).tot:0,
+    chance:ready?weaponRates(s,m).chance:0,
+    taken:estimatedMonsterBasicDamage(p,s,m,defense)
+  };
+}
+function previewChange(from,to){
+  const d=to-from;
+  return from+' → '+to+(d?' ('+(d>0?'+':'')+d+')':'');
+}
+function previewDiff(a,b){
+  const parts=[];
+  for(const [key,label] of [['damage','평타'],['critical','치명타'],['chance','명중률'],['taken','받는 피해']]){
+    if(a[key]===b[key]) continue;
+    parts.push(label+' '+(key==='chance'?a[key]+'% → '+b[key]+'%':previewChange(a[key],b[key])));
+  }
+  return parts.join(' · ');
+}
+function damageDetails(monster){
+  const p=_cloneLoadoutForComparison(G.player), m={...monster};
+  const s=calcStats(p), se=p.statusEffects||{};
+  const defense=defenseTrace(s,Math.floor(mobAtk(m)));
+  const now=basicPreview(p,s,m,defense), h=now.hit, taken=now.taken;
+  const pct=x=>Math.round(100*x)+'%';
+  const row=(title,value)=>'<div class="hit-line"><span>'+airshipEsc(title)+'</span><b>'+airshipEsc(String(value)).replaceAll(' · 치명타 ', '<br>치명타 ')+'</b></div>';
+  let html='<div class="hit-info"><b>'+airshipEsc([m.name,mobElem(m)+' Lv.'+mobElemLv(m),m.race,m.size].filter(Boolean).join(' · '))+'</b>';
+  if(now.ready){
+    const roll=r=>normalWeaponDamage(p,s,m,se,DB,false,()=>r).tot;
+    const lo=roll(0), hi=roll(1-Number.EPSILON);
+    html+=row('평타 피해',lo===hi?lo:lo+'~'+hi+' · 중간값 기준 '+now.damage);
+    html+=row('명중률 '+now.chance+'%','치명타 피해 '+now.critical);
+    if(now.chance<80) html+='<small>DEX를 올리면 평타가 더 잘 맞습니다.</small>';
+    if(!h.elM) html+='<div>이 속성으로는 피해를 줄 수 없습니다. 무기나 화살의 속성을 바꿔 보세요.</div>';
+    html+='<h4>평타 한 번의 계산 순서</h4>';
+    const full=rolledAttack(s,se,1,false);
+    html+=row(p.weaponType+' → '+m.size+' · 무기 위력 '+pct(h.szP),full===h.attack?h.attack:previewChange(full,h.attack));
+    if(h.wpNegated||s.itemEffects.combat.noSizePenalty) html+='<small>무기 크기 보정 무시</small>';
+    if(h.raceMul!==1||h.cardAtkMul!==1||se.berserk)
+      html+=row([se.berserk?'버서크 ×2':'',h.raceMul!==1?'대상 보너스 포함 '+pct(h.raceMul):'',h.cardAtkMul!==1?'ATK '+pct(h.cardAtkMul):''].filter(Boolean).join(' · '),previewChange(h.attack,h.rawAtk));
+    html+=row('물리 피해 보정 및 방어 적용',previewChange(h.rawAtk,h.beforeElement));
+    html+=row(p.weaponElement+' → '+mobElem(m)+' · '+pct(h.elM),previewChange(h.beforeElement,h.tot));
+    if(s.arrowName) html+=row('사용 화살',s.arrowName);
+  }else html+='<div>화살이 없어 활 평타를 쓸 수 없습니다.</div>';
+  defense.step('아숨프티오',taken);
+  html+=row('상대 평타에 받는 예상 피해',taken);
+  if(defense.result.steps.length) html+='<details class="defense-details"><summary>방어 내역 · 무속성 평타 '+defense.result.start+' → '+taken+'</summary>'+
+    defenseRows(defense.result.steps)+'<small>횟수제 보호막과 확률 차단은 예상치에서 제외합니다.</small></details>';
+  const labels=getItemEffectAtomicRows(s);
+  const gear=[],cards=[];
+  function compare(slot,key){
+    const clone=_cloneLoadoutForComparison(p);
+    if(key) clone.equip[slot]=key; else delete clone.equip[slot];
+    return previewDiff(basicPreview(clone,calcStats(clone),m),now);
+  }
+  for(const [slot,key] of Object.entries(p.equip)){
+    if(!key) continue;
+    const it=parseItem(key);
+    if(!it?.base) continue;
+    const diff=compare(slot,null);
+    if(diff) gear.push(row((it.refine?'+'+it.refine+' ':'')+it.baseName,diff));
+    it.cards.forEach((shortName,index)=>{
+      const name=shortName+' 카드';
+      const without=buildEquipKey(it.baseName,it.slots,it.cards.filter((_,i)=>i!==index),it.refine);
+      const change=compare(slot,without);
+      const desc=[...new Set(labels.filter(r=>r.source===name).map(r=>r.label))].join(' · ');
+      cards.push(row(name,change||'이 상대의 평타 수치 변화 없음')+(desc?'<small>'+airshipEsc(desc)+'</small>':''));
+    });
+  }
+  if(cards.length||gear.length){
+    html+='<h4>하나씩 제외한 값 → 현재 값</h4>';
+    if(cards.length) html+=cards.join('');
+    if(gear.length) html+='<details><summary>장비별 차이 · 장착 카드 포함</summary>'+gear.join('')+'</details>';
+    html+='<small>각 항목은 따로 비교한 값입니다. 차이를 더하면 중복됩니다.</small>';
+  }
+  return html+'<small>열었을 때의 평타 기준입니다. 스킬·발동 효과·추가타는 제외합니다.</small></div>';
+}
+function showHitDetails(){
+  if(!G.battles.length) return;
+  openModal('피해 계산',damageDetails(combatTarget()),[{label:'확인',cls:'ok',action:()=>{}}]);
+}
+// 대상별 보너스의 출처는 장착 효과 원장, 조건 판정은 실제 평타 계산을 사용한다.
+function basicModifiers(s,t){
+  const entries=new Map();
+  const keys={raceAtk:'cardRaceAtk',sizeAtk:'cardSizeAtk',elemAtk:'cardElemAtk',bossAtk:'cardBossAtk'};
+  function add(source,key,value){
+    const field=keys[key];
+    let pct;
+    if(field||['groupAtk','mobAtk','rangedAtkPct'].includes(key)){
+      const one=field?{[field]:value}:{usesArrow:s.usesArrow,itemEffects:{combat:{[key]:value}}};
+      pct=Math.round((applyOutgoingRaceElemSizeBossAtk(1,t,one)-1)*10000)/100;
+    }else if(key==='atkPct'||key==='physicalDamagePct') pct=value;
+    else return;
+    const id=source+'|'+key;
+    const entry=entries.get(id)||{source,key,pct:0};
+    entry.pct+=Number(pct)||0;
+    entries.set(id,entry);
+  }
+  for(const e of s.itemEffects.ledger){
+    if(!e.active||e.type!=='combat') continue;
+    add(e.sourceType==='equipment'?parseItem(e.source)?.baseName||e.source:e.source,e.key,e.value);
+  }
+  const arrow=DB.items[s.arrowName];
+  if(arrow?.raceAtk) add(s.arrowName,'raceAtk',arrow.raceAtk);
+  return Array.from(entries.values());
+}
+function signedBonus(n){
+  return (n>0?'+':'')+Number(n.toFixed(2))+'%';
+}
+function matchupLine(p,s,t){
+  if(s.usesArrow&&!s.arrowName) return '';
+  const element=elemRate(DB.elementMatrix,p.weaponElement,mobElem(t),mobElemLv(t));
+  const size=p.statusEffects?.weaponPerfect?1:weaponSize(p,s,t,DB);
+  const parts=[];
+  const add=(label,pct)=>parts.push('<span class="'+(pct>0?'bonus-up':'bonus-down')+'">'+airshipEsc(label)+' '+signedBonus(pct)+'</span>');
+  if(!element) parts.push('<span class="bonus-down">'+airshipEsc(p.weaponElement)+' 무효</span>');
+  else{
+    if(element!==1) add(p.weaponElement,(element-1)*100);
+    for(const e of basicModifiers(s,t)) if(e.pct) add(e.source,e.pct);
+    if(size!==1) add(p.weaponType+' 크기',(size-1)*100);
+  }
+  if(!parts.length) return '';
+  const more=parts.length>3?' · 외 '+(parts.length-3)+'개':'';
+  return '<div class="matchup">'+parts.slice(0,3).join(' · ')+more+'</div>';
+}
+// 스킬 효과가 실제로 읽은 배율만 기록한다. 광역은 시전 한 번에 대상별 결과를 남긴다.
+const lastSkillMatchup=new WeakMap();
+function runSkillEffect(skill,p,s,target,lv,trace){
+  const prior=activeSkillMatchup;
+  activeSkillMatchup=trace;
+  try{return skill.effect(p,s,target,lv);}
+  finally{activeSkillMatchup=prior;}
+}
+function tallyMatchup(list,name,rate){
+  let row=list.find(x=>x.name===name);
+  if(!row){row={name,up:0,down:0,even:0,immune:0};list.push(row);}
+  row[!rate?'immune':rate>1?'up':rate<1?'down':'even']++;
+}
+function trackSkillMatchup(name,before,trace,p,s,result,level){
+  if(!trace) return;
+  let rec, total=0, bonus=0, count=0, targetName;
+
+  for(const [m,hp] of before){
+    const {element,rate,size,extra=0}=trace.get(m)||{};
+    const damage=Math.max(0,hp-m.currentHp);
+    if(!damage&&rate!==0) continue;
+    total+=damage;
+    bonus+=extra;
+    count++;
+    targetName=m.name;
+    const text=[name,damage?damage.toLocaleString()+' 피해':'무효'];
+    if(element) text.push(element+(rate===0?'':rate===1?' 보통':' '+signedBonus((rate-1)*100)));
+    if(size!=null&&size!==1) text.push('크기 '+signedBonus((size-1)*100));
+    if(extra) text.push('장비 '+(extra>0?'+':'')+extra+' 포함');
+    lastSkillMatchup.set(m,text.join(' · '));
+    if(!G.autoHunt||!G.huntSess||!p.records) continue;
+    if(!rec){
+      const list=currentHuntAnalysis(p).skills??=[];
+      rec=list.find(x=>x.name===name);
+      if(!rec){
+        rec={name,casts:0,targets:0,damage:0,extra:0,elements:[],sizes:[],sources:[]};
+        list.push(rec);
+      }
+      rec.casts++;
+    }
+    if(damage) rec.targets++;
+    rec.damage+=damage;
+    rec.extra+=extra;
+    if(element) tallyMatchup(rec.elements,element,rate);
+    if(size!=null&&damage) tallyMatchup(rec.sizes,p.weaponType+' 크기',size);
+    if(extra){
+      for(const e of s.itemEffects.ledger){
+        if(!e.active) continue;
+        const pct=e.key==='skillDmg'?e.value[name]:e.key==='magicRaceAtk'&&DB.skills[name]?.damageType!=='physical'?e.value[m.race]:0;
+        if(!pct) continue;
+        const source=e.sourceType==='equipment'?parseItem(e.source)?.baseName||e.source:e.source;
+        if(!rec.sources.includes(source)) rec.sources.push(source);
+      }
+    }
+  }
+  if(!result||!count||(!result.boltHits&&!bonus)) return;
+  const target=count===1?airshipEsc(targetName):'적 '+count+'마리';
+  const amount='<span class="hl-dmg">'+total.toLocaleString()+'</span>';
+  const note=bonus?' (장비 '+(bonus>0?'+':'')+bonus.toLocaleString()+' 포함)':'';
+  if(result.boltHits){
+    result.msg=DB.skills[name].emoji+' <b>['+name+' Lv.'+level+']</b> '+target+'에게 '+
+      (total?result.boltHits+'회 적중 · 총 '+amount+' 피해'+note:'속성 무효로 피해를 주지 못했습니다.');
+  }else if(bonus){
+    result.msg+=' · '+target+' 최종 '+amount+' 피해'+note;
+  }
+}
+// 각 단계의 표시값 차이를 합하면 최초 피해와 최종 피해의 차이가 된다.
+// 계산 경로를 다시 실행하지 않아 보호막 횟수나 반사 판정을 소모하지 않는다.
+function defenseTrace(s,raw){
+  const start=Math.floor(raw);
+  const result={start,end:start,steps:[]};
+  return {
+    result,
+    step(label,value,key,condition){
+      const after=value>0?Math.max(1,Math.floor(value)):0;
+      const before=result.end;
+      if(before===after) return;
+      const sources=new Set();
+      if(key) for(const e of s.itemEffects?.ledger||[]){
+        if(!e.active||e.key!==key) continue;
+        if(key==='armorElement'&&e.value!==condition) continue;
+        if(typeof e.value==='object'&&!(e.value[condition]||
+          key==='raceDmgReduce'&&e.value['모든 종족']||
+          key==='elemReduce'&&elemMapValue(e.value,condition))) continue;
+        sources.add(e.sourceType==='equipment'?parseItem(e.source)?.baseName||e.source:e.source);
+      }
+      result.steps.push({label,sources:[...sources],before,after});
+      result.end=after;
+    }
+  };
+}
+function incomingTrace(p,s,raw){
+  return G.autoHunt&&!G.silentMode&&G.huntSess&&p.records?defenseTrace(s,raw):null;
+}
+function recordDefense(p,m,attack,trace,damage){
+  if(!trace) return;
+  trace.step('아숨프티오',damage);
+  const hit=trace.result;
+  const total=currentHuntAnalysis(p).defense??={count:0,start:0,end:0,blocked:0,rows:[]};
+  total.count++;
+  total.start+=hit.start;
+  total.end+=hit.end;
+  if(!damage) total.blocked++;
+  total.last={...hit,monster:m.name,attack};
+  for(const step of hit.steps){
+    const change=step.after-step.before;
+    let row=total.rows.find(r=>r.label===step.label&&Math.sign(r.change)===Math.sign(change));
+    if(!row){row={label:step.label,change:0,sources:[]};total.rows.push(row);}
+    row.change+=change;
+    for(const src of step.sources) if(!row.sources.includes(src)) row.sources.push(src);
+  }
+}
+function defenseRows(steps){
+  return steps.map(x=>{
+    const delta=x.change??x.after-x.before;
+    const detail=x.sources.length?'<small>'+airshipEsc(x.sources.join(' · '))+'</small>':'';
+    const value=x.change!=null?Math.abs(delta).toLocaleString()+(delta>0?' 증가':' 감소'):previewChange(x.before,x.after);
+    return '<div class="hit-line"><span>'+airshipEsc(x.label)+detail+'</span><b class="'+(delta>0?'bonus-down':'bonus-up')+'">'+value+'</b></div>';
+  }).join('');
+}
+function defenseSummary(d){
+  if(!d) return '';
+  const net=d.start-d.end;
+  const change=net===0?'변화 없음':Math.abs(net).toLocaleString()+(net>0?' 감소':' 증가');
+  const last=d.last;
+  return '<h4>방어 결과 · '+d.count+'회'+(d.blocked?' 중 '+d.blocked+'회 차단':'')+'</h4>'+
+    '<div class="hit-line"><span>받은 피해 <b>'+d.end.toLocaleString()+'</b></span><b>'+change+'</b></div>'+
+    '<details class="defense-details"><summary>방어 내역 · '+d.start.toLocaleString()+' → '+d.end.toLocaleString()+'</summary>'+
+    defenseRows(d.rows)+'<h4>마지막 공격 · '+airshipEsc(last.monster+'의 '+last.attack)+'</h4>'+
+    defenseRows(last.steps)+'<small>공격 피해 '+last.start+' → 받은 피해 '+last.end+' · 단계별 소수점은 표시할 때만 버립니다.</small></details>';
+}
+function currentHuntAnalysis(p){
+  const a=G.huntSess.analysis??={map:G.currentMap,hits:0,immune:0,elements:[],sizes:[],effects:[]};
+  p.records.lastMatchup=a;
+  return a;
+}
+// 한 몬스터를 여러 번 때려도 적용 대상은 한 번만 센다. 개체 참조는 저장하지 않는다.
+const huntSeenTargets=new WeakMap();
+function trackBasicMatchup(p,s,t,hit){
+  if(!G.autoHunt||G.silentMode||!G.huntSess||!p.records) return;
+  const a=currentHuntAnalysis(p);
+  a.hits++;
+  let seen=huntSeenTargets.get(t);
+  if(seen?.analysis!==a){
+    seen={analysis:a,sources:new Set()};
+    huntSeenTargets.set(t,seen);
+  }
+  tallyMatchup(a.elements,p.weaponElement,hit.elM);
+  if(!hit.elM) a.immune++;
+  else tallyMatchup(a.sizes,p.weaponType,hit.szP);
+  const applied=new Set();
+  for(const e of basicModifiers(s,t)){
+    let row=a.effects.find(x=>x.name===e.source);
+    if(!row){row={name:e.source,hits:0,targets:0};a.effects.push(row);}
+    if(!hit.elM||!e.pct||applied.has(e.source)) continue;
+    applied.add(e.source);
+    row.hits++;
+    if(!seen.sources.has(e.source)){seen.sources.add(e.source);row.targets++;}
+  }
+}
+// 실전 비율은 실제 판정만 집계한다. 교전 간 시간은 합치지 않는다.
+// 캐릭터의 사냥터별 직전/현재 세팅만 보관한다. 일시 버프와 보너스 스탯은 구간을 나누지 않는다.
+function huntLoadout(p){
+  const stats={};
+  for(const k of ['str','agi','vit','int','dex','luk']) stats[k.toUpperCase()]=p[k]??1;
+  const gear={};
+  for(const slot of Object.keys(p.equip||{}).sort()) if(p.equip[slot]) gear[slot]=p.equip[slot];
+  return {gear,stats};
+}
+function huntBuild(p){
+  const key=mapKey(G.currentMap);
+  const byMap=p.records.huntBuilds??={};
+  const pair=byMap[key]??={};
+  const loadout=huntLoadout(p);
+  const last=pair.current;
+  const signature=JSON.stringify(loadout);
+  if(!last||JSON.stringify(last.loadout)!==signature){
+    // 장비를 잠깐 벗거나 스탯을 연속으로 올리는 동안 전투가 없었다면 이전 비교 기준을 보존한다.
+    if(last&&(last.turns||last.kills)) pair.previous=last;
+    else if(pair.previous&&JSON.stringify(pair.previous.loadout)===signature){
+      pair.current=pair.previous;
+      delete pair.previous;
+      return pair.current;
+    }
+    pair.current={loadout,turns:0,seconds:0,kills:0,exp:0,zeny:0,attempts:0,hits:0,crits:0,
+      checks:0,dodges:0,intervals:0,elapsed:0};
+    if(G.combatWorld) delete G.combatWorld.lastSwing;
+  }
+  return pair.current;
+}
+function countHuntSecond(){
+  const local=activeHuntStats();
+  if(!local||document.hidden) return;
+  local.seconds++;
+  huntBuild(G.player).seconds++;
+}
+function huntComparisonHtml(pair){
+  if(!pair?.current) return '';
+  const {previous:a,current:b}=pair;
+  if(!a) return '<small>비교 기준 · '+formatTime(b.seconds)+' 사냥<br>같은 사냥터에서 장비나 기본 스탯을 바꾸고 사냥하면 전후를 비교할 수 있습니다.</small>';
+  const changes=[];
+  for(const kind of ['gear','stats']){
+    const prev=a.loadout[kind],next=b.loadout[kind];
+    for(const k of new Set([...Object.keys(prev),...Object.keys(next)])){
+      if(prev[k]===next[k]) continue;
+      changes.push('<div><b>'+airshipEsc(k)+'</b> '+airshipEsc(prev[k]??'없음')+' → '+airshipEsc(next[k]??'없음')+'</div>');
+    }
+  }
+  const num=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+  const ready=a.seconds>=60&&b.seconds>=60;
+  const perMin=(x,key)=>x.seconds>=60?x[key]*60/x.seconds:null;
+  const ratio=(x,k,n)=>x[n]?100*x[k]/x[n]:null;
+  const delay=x=>x.intervals?x.elapsed/x.intervals/1000:null;
+  function diff(from,to,unit){
+    if(from==null||to==null) return '—';
+    let delta=to-from;
+    if(unit==='%'){
+      if(!from) return delta?'—':'동일';
+      delta=delta/from*100;
+    }
+    delta=Number(delta.toFixed(2));
+    if(!delta) return '동일';
+    return (delta>0?'+':'')+num(delta)+unit;
+  }
+  function row(label,value,unit='',change=unit){
+    const x=value(a),y=value(b);
+    const fmt=v=>v==null?'—':num(v)+unit;
+    const delta=diff(x,y,change);
+    const good=change==='초'?y<x:y>x;
+    const tone=delta==='—'||delta==='동일'?'':good?'bonus-up':'bonus-down';
+    return '<tr><th>'+label+'</th><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td><td class="'+tone+'">'+delta+'</td></tr>';
+  }
+  const headline=ready?'분당 처치 '+num(perMin(a,'kills'))+' → '+num(perMin(b,'kills')):'분당 비교는 양쪽 모두 1분부터';
+  return '<details class="hunt-compare" name="hunt-analysis-view"><summary>장비·스탯 변경 전후 · 세팅별 누적<small>'+headline+'</small></summary>'+
+    changes.join('')+'<table class="hunt-stats"><thead><tr><th>항목</th><th>변경 전</th><th>변경 후</th><th>차이</th></tr></thead><tbody>'+
+    '<tr><th>사냥 시간</th><td>'+formatTime(a.seconds)+'</td><td>'+formatTime(b.seconds)+'</td><td>—</td></tr>'+
+    '<tr><th>처치 수</th><td>'+num(a.kills)+'</td><td>'+num(b.kills)+'</td><td>—</td></tr>'+
+    row('처치/분',x=>perMin(x,'kills'),'','%')+
+    row('EXP/분',x=>perMin(x,'exp'),'','%')+
+    row('제니/분',x=>perMin(x,'zeny'),'','%')+
+    row('명중',x=>ratio(x,'hits','attempts'),'%','%p')+
+    row('회피',x=>ratio(x,'dodges','checks'),'%','%p')+
+    row('치명타',x=>ratio(x,'crits','attempts'),'%','%p')+
+    row('평타 간격',delay,'초')+'</tbody></table>'+
+    '<small>장비와 기본 스탯이 유지된 기간의 온라인 사냥을 합산합니다. 출현 대기 포함 · 제니는 획득액 기준입니다. 몬스터 구성과 버프도 결과에 영향을 줍니다.</small></details>';
+}
+function huntEfficiency(p){
+  if(!G.autoHunt||G.silentMode||!G.huntSess||!p.records) return null;
+  return currentHuntAnalysis(p).efficiency??={
+    turns:0,attempts:0,hits:0,crits:0,hitSum:0,critSum:0,
+    checks:0,dodges:0,dodgeSum:0,perfect:0,
+    intervals:0,elapsed:0,baseMs:0
+  };
+}
+function trackWeaponRoll(e,s,rates,outcome,build){
+  const world=G.combatWorld, now=performance.now(), prev=world.lastSwing;
+  e.hitSum+=rates.hitChance;
+  e.critSum+=(1-rates.double)*rates.crit;
+  for(const sample of [e,build]){
+    if(!sample) continue;
+    sample.attempts++;
+    if(outcome!=='miss') sample.hits++;
+    if(outcome==='crit') sample.crits++;
+    if(prev&&now>prev.time){
+      sample.intervals++;
+      sample.elapsed+=now-prev.time;
+    }
+  }
+  if(prev&&now>prev.time) e.baseMs+=prev.delay;
+  world.lastSwing={time:now,delay:s.aspdDelay};
+}
+function huntEfficiencyHtml(e){
+  if(!e) return '';
+  const percent=n=>Number(n.toFixed(1))+'%';
+  const secs=ms=>ms<10?'0.01초 미만':Number((ms/1000).toFixed(2))+'초';
+  function rate(label,n,count,sum){
+    if(!count) return '<tr><th>'+label+'</th><td colspan="3">판정 없음</td></tr>';
+    return '<tr><th>'+label+'</th><td>'+n+'/'+count+'</td><td>'+percent(sum/count)+'</td><td><b>'+percent(100*n/count)+'</b></td></tr>';
+  }
+  const speed=e.intervals?'<td>'+e.intervals+'구간</td><td>'+secs(e.baseMs/e.intervals)+'</td><td><b>'+secs(e.elapsed/e.intervals)+'</b></td>':
+    '<td colspan="3">같은 교전에서 평타 2회 필요</td>';
+  return '<h4>실전 효율</h4><table class="hunt-stats hunt-efficiency"><thead><tr><th>항목</th><th>횟수</th><th>예상</th><th>실전</th></tr></thead><tbody>'+
+    rate('평타 명중',e.hits,e.attempts,e.hitSum)+rate('치명타',e.crits,e.attempts,e.critSum)+
+    rate('일반 회피',e.dodges,e.checks,e.dodgeSum)+
+    '<tr><th>평타 간격</th>'+speed+'</tr></tbody></table>'+
+    '<small>전투 행동 '+e.turns+'회 중 평타 '+e.attempts+'회'+(e.perfect?' · 완전 회피로 '+e.perfect+'타 회피':'')+'</small>'+
+    '<details><summary>수치 읽는 법</summary>'+
+    '<small>예상은 상대와 장비, 상태에 따라 매번 달라진 판정 확률의 평균입니다. 횟수가 적으면 실전과 차이가 클 수 있습니다.</small>'+
+    '<small>명중과 치명타는 빗나간 평타까지 포함합니다. 더블 어택은 한 번, 속성 무효도 명중으로 셉니다.</small>'+
+    '<small>일반 회피는 회피 판정을 거친 공격만 셉니다. 완전 회피는 별도입니다.</small>'+
+    '<small>평타 간격은 짧을수록 빠릅니다. 예상은 공격속도 기준이고, 실전은 두 평타 사이의 스킬과 행동 불가 시간도 포함합니다. 사냥 중지와 다음 출현 대기는 뺍니다.</small></details>';
+}
+function huntAnalysisHtml(a){
+  if(!a.hits&&!a.skills?.length&&!a.defense&&!a.efficiency) return '<div class="hit-info hunt-analysis">'+airshipEsc(mapLabel(a.map))+' · 기록된 공격이 없습니다.</div>';
+  const row=(name,text)=>'<div class="hit-line"><span>'+airshipEsc(name)+'</span><b>'+text+'</b></div>';
+  const rates=list=>list.map(x=>row(x.name,[x.up&&'유리 '+x.up+'회',x.down&&'불리 '+x.down+'회',x.even&&'보통 '+x.even+'회',x.immune&&'무효 '+x.immune+'회'].filter(Boolean).join(' · '))).join('');
+  return '<div class="hit-info hunt-analysis"><b>'+airshipEsc(mapLabel(a.map))+(a.hits&&!a.efficiency?' · 평타 명중 '+a.hits+'회':'')+'</b>'+
+    huntComparisonHtml(G.player?.records?.huntBuilds?.[mapKey(a.map)])+
+    '<details class="hunt-session" name="hunt-analysis-view" open><summary>이번 사냥 전체</summary>'+
+    huntEfficiencyHtml(a.efficiency)+
+    defenseSummary(a.defense)+
+    (a.effects.length?'<h4>평타 카드·장비 보너스</h4>'+a.effects.map(x=>row(x.name,x.hits?x.targets+'마리 · '+x.hits+'회 적용':'적용 대상 없음')).join(''):'')+
+    (a.elements.length?'<h4>평타 속성 상성</h4>'+rates(a.elements):'')+
+    (a.sizes.length?'<h4>무기와 상대 크기</h4>'+rates(a.sizes):'')+
+    (a.skills||[]).map(x=>'<h4>'+airshipEsc(x.name)+' · '+x.casts+'회 사용</h4>'+
+      row('피해를 준 대상 · 누적 '+x.targets+'마리',x.damage.toLocaleString()+' 피해')+
+      rates(x.elements)+rates(x.sizes)+
+      (x.extra?row(x.sources.join(' · ')||'장비 효과',(x.extra>0?'+':'')+x.extra.toLocaleString()+' 피해 포함'):'')).join('')+
+    '<small>온라인 사냥 기준 · 광역은 대상별로 집계합니다. 상성 집계에서 빗나감·추가타·지속 피해는 제외합니다.</small>'+
+    (a.immune?'<small>속성 무효 '+a.immune+'회는 장비 보너스와 크기 집계에서 제외했습니다.</small>':'')+'</details></div>';
+}
+function showHuntAnalysis(){
+  if(G.player?.options?.showHuntAnalysis===false) return;
+  const a=G.player?.records?.lastMatchup;
+  if(a) openModal('최근 사냥 분석',huntAnalysisHtml(a),[{label:'확인',cls:'ok',action:()=>{}}]);
 }
 function renderMonsters(){
   if(G.silentMode) return; // [P0-02③] 무음 모드
@@ -7273,10 +8020,18 @@ function renderMonsters(){
   const stats=calcStats(), count=counterattackCount(G.battles);
   const target=combatTarget();
   const {chance}=weaponRates(stats,target);
-  const hints=[];
-  if(chance<80) hints.push(`평타 명중 ${chance}% · DEX를 올리면 더 잘 맞습니다`);
-  if(count>=3) hints.push(`${count}마리 포위 · 회피 수치 ${stats.flee} → ${combatFlee(stats,count)}`);
-  let h=hints.map(line=>`<div class="multi-warn">${line}</div>`).join('');
+  const aim=stats.usesArrow&&!stats.arrowName?'화살 없음':'평타 명중 '+chance+'%';
+  let h=`<div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span>${target.name} · ${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
+  h+=matchupLine(G.player,stats,target);
+  const last=lastSkillMatchup.get(target);
+  if(last) h+='<div class="matchup">직전 스킬 · '+airshipEsc(last)+'</div>';
+  if(count>=3) h+=`<div class="multi-warn">${count}마리 포위 · 회피 수치 ${stats.flee} → ${combatFlee(stats,count)}</div>`;
+  const boss=G.battles.find(m=>m.isMvp&&m.currentHp>0&&m.slaves?.length);
+  if(boss){
+    const count=bossFollowers(boss).length;
+    const wave=boss._slaveWaveAt&&!count?' · 재소환 '+Math.max(0,Math.ceil((boss._slaveWaveAt-Date.now())/1000))+'초':'';
+    h+=`<div class="boss-focus"><span>부하 ${count}마리${wave}</span><button type="button" aria-pressed="${!!boss.focused}" onclick="toggleBossFocus()">${boss.focused?'MVP 집중 해제':'MVP 집중 공격'}</button></div>`;
+  }
   G.battles.forEach((m,i)=>{
     let pct=Math.max(0,(m.currentHp/m.hp)*100);
     // [UI-⑥] 메타라인: Lv·속성·크기·종족 / 거리 칩 / MVP 연출
@@ -7525,6 +8280,8 @@ function toggleLogExpand(){
   let ma=document.getElementById('main-area'); if(!ma) return;
   let on=ma.classList.toggle('log-expanded');
   $('log-expand-btn').classList.toggle('expanded',on);
+  $('log-expand-btn').title=on?'로그 축소':'로그 확대';
+  updateActionStatus();
 }
 
 // 자동사냥 중의 공방 기록. 요약 탭에서는 숨기고 전투 탭에서 본다. MVP전은 요약 탭에서도 전부 보여 준다
@@ -7564,7 +8321,8 @@ function appendAttackRow(gl,t,c,hit){
   run.details.append(item);
   run.total+=hit.amount;
   run.count++;
-  run.title.textContent=hit.target.name+' · '+(hit.incoming?'피격':'일반 공격')+' '+run.count+'회 · 총 '+run.total+' 피해';
+  const [from,to]=hit.incoming?[hit.target.name,G.player.name]:[G.player.name,hit.target.name];
+  run.title.textContent=from+josa(from,'이가')+' '+to+'에게 일반 공격 '+run.count+'회 · 총 '+run.total+' 피해';
   return last;
 }
 function appendLogRow(gl,t,c,isImportant,hit){
@@ -7632,12 +8390,14 @@ function logEvent(cls, lines, title){
 /** [세계경험 개편 3단계] MVP 등장/처치 사건 블록. 몬스터 DB에 mvpAppearDesc/mvpDeathDesc가
  *  없으면(아직 대부분) 범용 문구로 폴백 — entryDesc 폴백과 같은 패턴. */
 function logMvpAppear(mon){
-  let lines = mon.mvpAppearDesc ? [mon.mvpAppearDesc, `<b>${mon.emoji}${mon.name}</b>이(가) 나타났다.`]
-                                 : [`<b>${mon.emoji}${mon.name}</b>이(가) 나타났다.`];
+  const appearance = `<b>${mon.emoji}${mon.name}</b>${josa(mon.name,'이가')} 나타났다.`;
+  let lines = mon.mvpAppearDesc ? [mon.mvpAppearDesc, appearance] : [appearance];
   logEvent('warning', lines, mon.name);
 }
 function logMvpDefeat(mon){
   let lines = mon.mvpDeathDesc ? [mon.mvpDeathDesc] : [];
+  const record=getBossRecord(G.player,mon.sourceId);
+  if(record) lines.push('다음 출현까지 '+bossWait(record)+' · 누적 '+record.defeats+'회 처치');
   logEvent('gold', lines, `MVP · ${mon.name}`);
 }
 
@@ -7705,12 +8465,28 @@ function updateChatBadge(){
 }
 // ── [UI-①] 방치 요약 카드: 자동사냥 중 5분마다 처치/EXP/제니 집계 ──
 const IDLE_SUMMARY_MS = 300000;
+// 온라인 자동사냥만 집계한다. 다음 출현 대기는 포함하고 마을·채집·오프라인 정산은 뺀다.
+function activeHuntStats(){
+  const p=G.player;
+  if(!p?.records||!G.autoHunt||G.silentMode||p.hp<=0) return null;
+  const key=mapKey(G.currentMap);
+  if(!key||isSafeMap(key)||companionGatherSpot(key)||!getMap(key).monsters?.length) return null;
+  const maps=p.records.huntsByMap??={};
+  return maps[key]??={seconds:0,kills:0,exp:0,zeny:0};
+}
 function idleTrack(exp,zeny){
   if(!G.autoHunt)return;
+  const local=activeHuntStats();
+  if(local){
+    for(const sample of [local,huntBuild(G.player)]){
+      sample.kills++;sample.exp+=exp||0;sample.zeny+=zeny||0;
+    }
+  }
   if(!G.idleSum)G.idleSum={t0:Date.now(),kills:0,exp:0,zeny:0};
   G.idleSum.kills++; G.idleSum.exp+=(exp||0); G.idleSum.zeny+=(zeny||0);
   // [P1-13 2차] 표시 전용 집계 — 이번 사냥(상태줄 처치 수) / 현재 교전 웨이브(리젠 대기 중 직전 전투 요약)
   if(!G.huntSess)G.huntSess={kills:0,exp:0,zeny:0};
+  if(!G.silentMode&&G.player.records&&!G.huntSess.analysis) currentHuntAnalysis(G.player);
   G.huntSess.kills++; G.huntSess.exp+=(exp||0); G.huntSess.zeny+=(zeny||0);
   if(!G.curWave)G.curWave={kills:0,exp:0,zeny:0};
   G.curWave.kills++; G.curWave.exp+=(exp||0); G.curWave.zeny+=(zeny||0);
@@ -7739,65 +8515,78 @@ function spawnDmg(txt,typ){ if(G.silentMode) return; /* [P0-02③] 무음 모드
 function startRegenTimer(){ 
   clearInterval(regenTimer); 
   regenTimer=setInterval(()=>{
-    if(!G.player||G.battles.length>0||G.reviving===G.player)return;
+    if(!G.player||G.battles.length>0||G.huntRest||(document.hidden&&G.autoHunt))return;
     let p=G.player;
     const hadBad=PLAYER_BAD_KEYS.some(k=>p.statusEffects?.[k]);
     tickPlayerBad(p,DB,log,false);
-    if(hadBad) updateUI();
-    let s=calcStats(); let h=false;
-    if(p.statusEffects&&(p.statusEffects.bleeding||(p.statusEffects.poison&&!p.statusEffects.slowPoison))){ updateUI(); return; } // 독·출혈 중에는 쉬어도 회복되지 않는다
-    ensureSettings(p);
-    
-    // 자동 회복 배율 적용
-    let hr=Math.max(1,Math.floor(p.maxHp*(0.03+(s.vit/500)))) * p.settings.regenRate;
-    let sr=Math.max(1,Math.floor(p.maxSp*(0.04+(s.int/500)))) * p.settings.regenRate;
-    
-    let actualHpRec = 0;
-    let actualSpRec = 0;
-
-    if(p.hp<p.maxHp){
-      actualHpRec = Math.min(hr, p.maxHp - p.hp);
-      p.hp+=actualHpRec; 
-      h=true;
-    }
-    if(p.sp<p.maxSp){
-      actualSpRec = Math.min(sr, p.maxSp - p.sp);
-      p.sp+=actualSpRec; 
-      h=true;
-    }
-    if(h){
-      log(`🌿 <b>[자동 휴식]</b> 체력(HP) +${actualHpRec}, 마나(SP) +${actualSpRec} 회복되었습니다.`, 'heal');
-      updateUI();
-    }
-  },3000); 
+    if(procNaturalRegen(p,calcStats(),true)||hadBad) updateUI();
+  },1000);
 }
 
-// [P1-13] 자동포션 대상(우선순위 순) — 상태줄 잔량 표시와 공용
-const AUTO_HP_POTS=['이그드라실의 열매','하얀포션','주홍포션','노란포션','빨간포션'];
+const AUTO_HP_POTS=['빨간포션','주홍포션','노란포션','하얀포션'];
 const AUTO_SP_POTS=['파란포션'];
-function autoPotion(){
-  let p=G.player;
-  let hpPct = (p.options && p.options.hpPotPct != null) ? p.options.hpPotPct : 40;
-  let spPct = (p.options && p.options.spPotPct != null) ? p.options.spPotPct : 0;
-  // HP 자동 포션
-  if(hpPct > 0 && p.hp < p.maxHp * hpPct / 100){
-    let pots=AUTO_HP_POTS;
-    let _now=Date.now(); for(let i=0;i<pots.length;i++){if((p.inventory[pots[i]]||0)>0&&!(G.itemCooldowns[pots[i]]&&_now<G.itemCooldowns[pots[i]])){useItem(pots[i],true);return;}}
+const FULL_BERRY='이그드라실의 열매';
+function autoHpItems(p){
+  return p.options?.autoBerry?[...AUTO_HP_POTS,FULL_BERRY]:AUTO_HP_POTS;
+}
+function potionRecovery(p,s,name,base){
+  const hp=AUTO_HP_POTS.includes(name);
+  const lv=hp?s.hpRecLv:s.spRecLv;
+  const stat=hp?s.vit*2:s.int;
+  const research=p.skills?.['러닝 포션']||0;
+  const scaled=Math.floor(base*(100+stat+10*lv+5*research)/100);
+  return Math.floor(scaled*itemHealMul(s,name));
+}
+function autoPotion(stats){
+  const p=G.player, o=p.options||{}, now=Date.now();
+  if(p.hp<=0||playerHeldBy(p)||isBerserk(p)) return;
+  const ready=n=>p.inventory?.[n]>0&&!(G.itemCooldowns[n]>now);
+  const need=Math.ceil(p.maxHp*(o.hpPotPct??40)/100)-p.hp;
+  if(need>0){
+    const available=AUTO_HP_POTS.filter(ready);
+    if(available.length){
+      stats=stats||calcStats();
+      // 최소 회복량으로 기준을 넘기는 첫 포션. 부족하면 가장 많이 회복하는 것을 쓴다.
+      let best,amount=0;
+      for(const name of available){
+        const value=potionRecovery(p,stats,name,DB.items[name].healMin);
+        if(value>amount){best=name;amount=value;}
+        if(amount>=need) break;
+      }
+      if(best) return useItem(best,true);
+    }
+    if(o.autoBerry&&ready(FULL_BERRY)&&!AUTO_HP_POTS.some(n=>p.inventory?.[n]>0))
+      return useItem(FULL_BERRY,true);
   }
-  // 독·침묵·암흑: 가진 초록포션을 자동으로 마신다
-  if(p.statusEffects&&['poison','silence','blind'].some(k=>p.statusEffects[k])&&(p.inventory['초록포션']||0)>0){ useItem('초록포션',true); return; }
-  // SP 자동 포션 (설정 비율 미만)
-  if(spPct > 0 && p.sp < p.maxSp * spPct / 100){
-    let spPots=AUTO_SP_POTS;
-    let _now2=Date.now(); for(let i=0;i<spPots.length;i++){if((p.inventory[spPots[i]]||0)>0&&!(G.itemCooldowns[spPots[i]]&&_now2<G.itemCooldowns[spPots[i]])){useItem(spPots[i],true);return;}}
-  }
+  if(o.autoGreen!==false&&ready('초록포션')&&['poison','silence','blind'].some(k=>p.statusEffects?.[k]))
+    return useItem('초록포션',true);
+  if(p.sp<p.maxSp*(o.spPotPct??0)/100&&ready('파란포션')) return useItem('파란포션',true);
 }
 
 function toggleHunt(){
   if((getMap(G.currentMap)||{}).transport){ showAirshipModal(); return; }
+  if(G.huntRest&&!G.autoHunt) return;
+  delete G.player.lastHuntDeath;
+  G.huntStopHome=null;
+  if(G.autoHunt) G.pendingBossEncounter=null;
+  if(G.combatWorld) delete G.combatWorld.lastSwing;
+  const resume=G.huntSess?.pausedTarget&&G.battles.includes(G.huntSess.pausedTarget);
+  if(G.autoHunt&&G.huntSess) G.huntSess.pausedTarget=G.battles[0];
   G.autoHunt=!G.autoHunt; let b=$('hunt-btn');
-  if(G.autoHunt){ if(b){b.classList.add('hunt-on'); b.textContent='⏹ 사냥중지';} G.idleSum={t0:Date.now(),kills:0,exp:0,zeny:0}; G.huntSess={kills:0,exp:0,zeny:0}; log('🔁 <b>자동 사냥</b> 시작','system'); scheduleTickAspd(100); schedulePasserby(); } // [UI-①] 요약 카운터 리셋
-  else { if(b){b.classList.remove('hunt-on'); b.textContent='▶ 자동사냥';} clearTimeout(G.huntTimer); clearTimeout(G.passerbyTimer); log('⏹ 자동 사냥 중지','system'); }
+  if(G.autoHunt){
+    if(b){b.classList.add('hunt-on'); b.textContent='⏹ 사냥중지';}
+    G.idleSum={t0:Date.now(),kills:0,exp:0,zeny:0};
+    if(!resume) G.huntSess={kills:0,exp:0,zeny:0};
+    else delete G.huntSess.pausedTarget;
+    log(resume?'🔁 <b>자동 사냥</b> 재개':'🔁 <b>자동 사냥</b> 시작','system');
+    scheduleTickAspd(100);
+    schedulePasserby();
+  }else{
+    if(b){b.classList.remove('hunt-on'); b.textContent='▶ 자동사냥';}
+    clearTimeout(G.huntTimer);
+    clearTimeout(G.passerbyTimer);
+    log('⏹ 자동 사냥 중지','system');
+  }
   updateActionStatus(); // [P1-13]
 }
 function scheduleTick(d=1000){ clearTimeout(G.huntTimer); G.huntTimer=setTimeout(huntTick,d); }
@@ -8092,8 +8881,12 @@ function townChatTick(){
 // ─────────────────────────────────────────────────────────────
 
 function huntTick(){
-  if(!G.autoHunt)return; autoPotion(); flushIdleSummary(); let p=G.player; // [UI-①]
+  if(!G.autoHunt||G.huntRest)return; flushIdleSummary(); let p=G.player; // [UI-①]
   if(!G.battles.length){
+    if(!companionGatherSpot(G.currentMap)){
+      if(G.silentMode) procNaturalRegen(p,calcStats(),true);
+      autoPotion();
+    }
     // [2-9] 리젠 딜레이: 전투 전멸 직후 10~20초 무작위 대기 후 스폰 (구역 전환과 독립)
     ensureZoneState();
     if(G._battleWasActive){
@@ -8139,7 +8932,7 @@ const BUFF_DEFS = {
   serviceForYou: { emoji:'💙', name:'당신을 위한 서비스', cat:'positive', desc:'maxSP 증가' },
   imposMannus:   { emoji:'🙌', name:'임포시티오 마누스', cat:'positive', desc:'ATK/MATK 증가' },
   massGrace:     { emoji:'🙏', name:'매스 그레이스',    cat:'positive', desc:'SP 자연회복 증가' },
-  magnificat:    { emoji:'💫', name:'마니피캇',         cat:'positive', desc:'HP/SP 자연회복 2배' },
+  magnificat:    { emoji:'💫', name:'마니피캇',         cat:'positive', desc:'SP 자연회복 간격 절반' },
   // ─── 공격속도 버프 ───
   aspdBuff:      { emoji:'⚡', name:'공격속도 UP',      cat:'positive', desc:'공격 딜레이 감소' },
   thQuicken:     { emoji:'⚡', name:'투핸드 퀵큰',      cat:'positive', desc:'양손검 공격속도 대폭 상승' },
@@ -8210,7 +9003,7 @@ const BUFF_DEFS = {
   // ─── 회복/특수 버프 ───
   sanctuary:     { emoji:'💚', name:'생츄어리',         cat:'positive', desc:'매초 HP 회복' },
   redemptio:     { emoji:'💛', name:'리뎀프티오',       cat:'positive', desc:'부활 준비 상태' },
-  resurrectBuff: { emoji:'💛', name:'부활 준비',        cat:'positive', desc:'쓰러지면 그 자리에서 한 번 부활' },
+  resurrectBuff: { emoji:'💛', name:'부활 준비',        cat:'positive', desc:'다음에 쓰러지면 제자리에서 한 번 부활' },
   richManKim:    { emoji:'💰', name:'부자킴',           cat:'positive', desc:'아이템 드롭률 증가' },
   volcano:       { emoji:'🌋', name:'불카노',           cat:'positive', desc:'화속성 공격력 강화 지형' },
   deluge:        { emoji:'🌊', name:'델루지',           cat:'positive', desc:'수속성 공격력 강화 지형' },
@@ -8340,42 +9133,42 @@ function procAutoBerserk(p){
     log('💢 <b>[오토 버서크]</b> HP 위기! 자동 전투 광기 발동! ATK +30%!','level-up');
   }
 }
-function procNaturalRegen(p, s){
-    // [2-2 FIX] 자연회복: 실시간 초 기반 (ASPD 무관) — 1초마다 1회
-    let now = Date.now();
-    // [P2-02] 무게 50% 초과 — 자연회복 정지
-    if(s.weightNoRegen){
-      // 해제 순간 밀린 시간만큼 몰아서 회복되지 않도록 타임스탬프를 계속 갱신
-      p.lastHpRegenTime = now; p.lastSpRegenTime = now;
-      if(!G._wRegenWarnAt || now - G._wRegenWarnAt >= 30000){
-        G._wRegenWarnAt = now;
-        log(`🎒 <b>[과적재]</b> 무게 ${Math.floor(s.weightRatio*100)}% — 자연회복이 멈췄습니다. (50% 이하로 줄이세요)`, 'warning');
-      }
-      return;
+// 공격속도와 무관하게 경과 시간을 쌓는다. 전투 밖에서는 앉아 쉬는 것으로 본다.
+function procNaturalRegen(p,s,resting=false){
+  const now=Date.now();
+  const clock=p.recoveryClock??={at:now};
+  const elapsed=now-clock.at;
+  clock.at=now;
+  if(elapsed<0||elapsed>10000||p.hp<=0){
+    p.recoveryClock={at:now};
+    return false;
+  }
+  if(s.weightNoRegen&&(!G._wRegenWarnAt||now-G._wRegenWarnAt>=30000)){
+    G._wRegenWarnAt=now;
+    log('🎒 무게가 50%를 넘어 자연회복이 멈췄습니다.','warning');
+  }
+  const speed=resting?2:1;
+  const rate=Math.max(0,p.settings?.regenRate??1);
+  function recover(key,max,base,period,extra){
+    const passive=key+'Extra';
+    if(!base||p[key]>=max){
+      clock[key]=clock[passive]=0;
+      return 0;
     }
-    if (!p.lastHpRegenTime) p.lastHpRegenTime = now;
-    if (!p.lastSpRegenTime) p.lastSpRegenTime = now;
-    let actHp = 0, actSp = 0;
-    if (now - p.lastHpRegenTime >= 1000) {
-      if(p.hp < p.maxHp) {
-        let recVal = s.hpRegen;
-        actHp = Math.min(recVal, p.maxHp - p.hp);
-        p.hp += actHp;
-        p.lastHpRegenTime = now;
-      }
-    }
-    if (now - p.lastSpRegenTime >= 1000) {
-      if(p.sp < p.maxSp) {
-        let recVal = s.spRegen;
-        actSp = Math.min(recVal, p.maxSp - p.sp);
-        p.sp += actSp;
-        p.lastSpRegenTime = now;
-      }
-    }
-    if(actHp > 0 || actSp > 0){
-      let magStr = p.statusEffects?.magnificat ? ` <span style="font-size:11px;color:#f1c40f;">(💫 마니피캇)</span>` : '';
-      log(`🌿 <b>[자연회복]</b> HP <span style="color:#27ae60">+${actHp}</span> / SP <span style="color:#3498db">+${actSp}</span>${magStr}`, 'system lg-detail');
-    }
+    const regular=(clock[key]||0)+elapsed*speed;
+    const bonus=extra?(clock[passive]||0)+elapsed:0;
+    const value=base*Math.floor(regular/period)+extra*Math.floor(bonus/10000);
+    clock[key]=regular%period;
+    clock[passive]=bonus%10000;
+    const gain=Math.min(max-p[key],Math.floor(value*rate));
+    p[key]+=gain;
+    return gain;
+  }
+  const hp=recover('hp',p.maxHp,s.hpRegen,6000,s.hpExtraRegen);
+  const sp=recover('sp',p.maxSp,s.spRegen,p.statusEffects?.magnificat?4000:8000,s.spExtraRegen);
+  if(!hp&&!sp) return false;
+  log('🌿 <b>['+(resting?'자동 휴식':'자연회복')+']</b> '+[hp?'HP +'+hp:'',sp?'SP +'+sp:''].filter(Boolean).join(' · '),resting?'heal':'system lg-detail');
+  return true;
 }
 // 몰이는 교전 시작 때만 한 행동에 한 마리씩 더 찾는다. 보스전·빈 구역에서는 바로 공격한다.
 function procAggressiveSpawn(p,world){
@@ -8397,30 +9190,25 @@ function procAggressiveSpawn(p,world){
   return gathering&&G.battles.length<3;
 }
 function procResummonSlaves(p){
-    // MVP 살아있고 슬레이브 부족 시 15% 확률 1마리 보충
-    { let _mvp=G.battles.find(m=>m.isMvp&&m.currentHp>0);
-      if(_mvp&&_mvp.slaves&&_mvp.slaves.length){
-        let _maxSl=_mvp.slaves.reduce((s,e)=>s+e[1],0);
-        let _curSl=G.battles.filter(m=>!m.isMvp).length;
-        // 부하가 강한 보스(타나토스의 기억)는 원작처럼 부하가 모두 쓰러지고 일정 시간이 지나야 한꺼번에 다시 부른다
-        if(_mvp.slaveWaveMs){
-          if(_curSl>0) _mvp._slaveWaveAt=null;
-          else if(!_mvp._slaveWaveAt) _mvp._slaveWaveAt=Date.now()+_mvp.slaveWaveMs;
-          else if(Date.now()>=_mvp._slaveWaveAt){ _mvp._slaveWaveAt=null; spawnMvpSlaves(_mvp,getInitialDistance(p)); renderMonsters(); }
-          return;
-        }
-        if(_curSl<_maxSl&&Math.random()<0.15){
-          let _se=_mvp.slaves[Math.floor(Math.random()*_mvp.slaves.length)];
-          let _sm=summonedForm(DB.monsters[String(_se[0])]);
-          if(_sm){
-            G.battles.push(createCombatMonster(_se[0],_sm,{currentHp:_sm.hp,maxHp:_sm.hp,statusEffects:{},distance:getInitialDistance(p),isSlave:true}));
-            recordCombatEvent('monster_join',{monster:_sm.name,source:'legacy_mvp_slave'});
-            log(`👥 <b>${_mvp.emoji}${_mvp.name}</b>${josa(_mvp.name,'이가')} <b>${_sm.emoji}${_sm.name}</b>${josa(_sm.name,'을를')} 소환!`,'warning');
-            renderMonsters();
-          }
-        }
+  for(const boss of G.battles.slice()){
+    if(!boss.isMvp||boss.currentHp<=0||!boss.slaves?.length) continue;
+    const alive=bossFollowers(boss);
+    if(boss.slaveWaveMs){
+      if(alive.length) boss._slaveWaveAt=null;
+      else if(!boss._slaveWaveAt) boss._slaveWaveAt=Date.now()+boss.slaveWaveMs;
+      else if(Date.now()>=boss._slaveWaveAt){
+        boss._slaveWaveAt=null;
+        spawnMvpSlaves(boss,getInitialDistance(p));
+        renderMonsters();
       }
+      continue;
     }
+    const missing=boss.slaves.filter(([id,count])=>alive.filter(m=>m.sourceId===String(id)).length<count);
+    if(!missing.length||Math.random()>=0.15) continue;
+    const [id]=missing[Math.floor(Math.random()*missing.length)];
+    spawnMvpSlaves(boss,getInitialDistance(p),[[id,1]]);
+    renderMonsters();
+  }
 }
 // 전투 중 경과한 온전한 초만 처리한다. 긴 공백의 장비 피해·회복을 한꺼번에 청구하지 않는다.
 function logBleedDamage(amount){
@@ -8494,47 +9282,94 @@ G.silentMode = false;
 G.silentSummary = null;
 G.silentDead = false;
 
-// ══ [P4-01] processTurn 잔여 정리 (2026-09-13) — 복붙 3벌 중 2벌만 안전하게 통합 ══
-// "함수 중간 return 3곳"은 없애지 않았다 — 셋 다 "이번 턴은 여기서 끝" 조기 종료일 뿐이고,
-// P0-02③④가 온라인/오프라인 통합을 G.silentMode 플래그로 우회 해결하면서 이 return을
-// 신호값으로 바꿔야 할 이유 자체가 사라졌다(DEVREF-A 참조). 실제로 정리한 건 "복붙된 코드"뿐.
 function _endTurnIfBattlesEmpty(){
   if(G.battles.length) return false;
   finishCombatRecord('victory');
   updateUI(); if(G.autoHunt) scheduleTickAspd(600);
   return true;
 }
-// 스킬 단일킬(구 5081행대)과 평타킬(구 5291행대) 두 곳이 몬스터 제거 로그만 다르고
-// 완전히 같은 보상 처리(킬카운트·EXP·잡레벨업·제니·드롭·퀘스트훅)를 반복하고 있었다.
-// AOE 사망 경로(광역기로 여러 마리 동시 처치)는 baseExp를 누적한 뒤 루프 끝에서 한 번만
-// gainBaseExp로 반영하는 별개 방식이라 — 매 킬마다 즉시 레벨업하는 이 함수로 합치면
-// 레벨업 타이밍이 달라진다 — 의도적으로 통합하지 않았다.
-function awardKillReward(p, mon, set, stats){
-  recordCombatEvent('kill',{monster:mon.name,id:mon.sourceId||mon.id||null,entityId:mon.entityId||null});
+// 광역기로 추가 처치한 적은 보상만 쌓고 같은 공격이 끝나면 레벨업을 한 번에 판정한다.
+function awardKillReward(p, mon, set, stats, deferLevel=false){
+  recordCombatEvent('kill',{monster:mon.name,id:mon.sourceId||mon.id||null,entityId:mon.entityId||null,...(deferLevel?{action:'aoe'}:{})});
+  p.records??={playTime:0,totalExp:0,totalZeny:0,mapTime:{}};
   p.totalKills = (p.totalKills||0) + 1;
   if(!p.killCount) p.killCount = {};
   p.killCount[mon.name] = (p.killCount[mon.name]||0) + 1;
   addZoneKill();
   noteBossRoomKill(mon);
-  if(mon.isMvp){ logMvpDefeat(mon); noteBossDefeat(mon); } // [세계경험 개편 3단계] 사건 블록 → 그 아래 기존 EXP/제니/드롭 로그가 그대로 이어진다
-  let _rm = returnerMult(p) * getCardExpMul(mon, stats);
-  let getExp = Math.floor((mon.exp||0) * (set.expRate||1) * _rm);
-  let getJexp = Math.floor((mon.jexp||0) * (set.expRate||1) * _rm);
-  p.records.totalExp += getExp;
-  log(`✨ EXP +${getExp} JEXP +${getJexp}`, 'system lg-detail');
-  let z = mon.zeny[0] + Math.floor(Math.random()*(mon.zeny[1]-mon.zeny[0]));
-  recordCombatEvent('reward',{monster:mon.name,exp:getExp,jexp:getJexp,zeny:z});
-  p.zeny += z; p.records.totalZeny += z;
+  if(mon.isMvp){
+    dismissBossFollowers(mon);
+    noteBossDefeat(mon);
+    logMvpDefeat(mon);
+  }
+  const {exp,jexp}=monsterExp(p,mon,set,stats);
+  p.records.totalExp+=exp;
+  log(`✨ EXP +${exp} JEXP +${jexp}`, 'system lg-detail');
+  const [low,high]=mon.zeny||[0,0];
+  const z=low+Math.floor(Math.random()*(high-low+1));
+  p.zeny+=z; p.records.totalZeny+=z;
   log(`💰 +${z}z`, 'system lg-detail');
-  idleTrack(getExp, z);
-  let got = []; rollDrops(p, mon, {got}, stats);
-  logKillSummary(mon, getExp, getJexp, z, got);
-  gainBaseExp(p, getExp); gainJobExp(p, getJexp);
+  const got=[];
+  const totalZeny=z+rollDrops(p,mon,{got},stats);
+  recordCombatEvent('reward',{monster:mon.name,exp,jexp,zeny:totalZeny});
+  idleTrack(exp,totalZeny);
+  logKillSummary(mon,exp,jexp,totalZeny,got);
+  if(deferLevel){
+    p.baseExp+=exp;p.jobExp=(p.jobExp||0)+jexp;
+  }else{
+    gainBaseExp(p,exp);gainJobExp(p,jexp);
+  }
   checkQuestKill(mon.name);
   checkJobQuestKill(mon.name);
 }
 
-function logCombatDeath(p){
+function applyDeathLoss(p,summary){
+  const loss=p.baseLv>1&&p.baseLv<99?Math.min(p.baseExp||0,Math.floor(baseExpNeed(p)*0.01)):0;
+  if(loss>0){
+    p.baseExp-=loss;
+    if(summary) summary.expLoss=(summary.expLoss||0)+loss;
+  }
+  return loss;
+}
+function settleHuntDeath(p,map){
+  G.pendingBossEncounter=null;
+  const boss=getMap(map)?.bossRoom;
+  const automatic=G.autoHunt&&!boss;
+  const prev=p.lastHuntDeath, kills=p.totalKills||0;
+  const stopped=automatic&&prev?.map===mapKey(map)&&prev.kills===kills;
+  if(automatic&&!stopped) p.lastHuntDeath={map:mapKey(map),kills};
+  else delete p.lastHuntDeath;
+  G.currentMap=p.savedMap||'프론테라';
+  if(G.silentMode){
+    G.silentDead=true;
+    if(stopped){
+      G.autoHunt=false;
+      G.huntStopHome=mapKey(G.currentMap);
+      if(G.silentSummary) G.silentSummary.huntStopped=G.silentSummary.deathStop=true;
+    }
+    return;
+  }
+  if((boss||stopped)&&G.autoHunt) toggleHunt();
+  if(!automatic) return;
+  if(stopped) G.huntStopHome=mapKey(G.currentMap);
+  const rest=G.huntRest={map,stopped,until:Date.now()+2000};
+  const home=G.currentMap;
+  log(stopped?'🛑 같은 사냥터에서 처치 없이 두 번 쓰러져 자동사냥을 멈췄습니다. 회복 후 사냥터를 다시 선택하세요.':
+    '🏥 2초 후 복귀합니다. 처치 없이 다시 쓰러지면 마을에 남습니다.','system combat');
+  setTimeout(()=>{
+    if(G.player!==p||G.huntRest!==rest) return;
+    G.huntRest=null;
+    p.hp=p.maxHp;p.sp=p.maxSp;
+    if(G.autoHunt&&G.currentMap===home){
+      G.currentMap=map;
+      log('🏃 <b>'+mapLabel(map)+'</b> 복귀 완료.','location');
+      if(document.hidden) G.lastTickTime=Date.now();
+      else scheduleTickAspd(600);
+    }
+    updateUI();
+  },2000);
+}
+function logCombatDeath(p,loss){
   const hit=G.combatRecord?.rawEvents.findLast(e=>e.type==='damage_taken'&&e.tick===G.combatTick&&e.hpBefore!=null);
   const bleed=hit?.action==='bleeding';
   const cause=bleed?'출혈':[hit?.monster,hit?.skill].filter(Boolean).join(' · ');
@@ -8545,7 +9380,16 @@ function logCombatDeath(p){
     const states=hit.conditions.filter(name=>!bleed||name!=='출혈');
     if(states.length) line+=' · 당시 상태 · '+states.join(', ');
   }
-  recordCombatEvent('death',{player:p.name,cause,action:hit?.action});
+  line+=loss?'<br>경험치 손실 -'+loss.toLocaleString()+' EXP':'<br>경험치 손실 없음';
+  const boss=G.battles.find(m=>m.isMvp);
+  if(boss){
+    const charges=getBossRecord(p,boss.sourceId)?.charges||0;
+    const retry=getMap(G.currentMap)?.bossRoom?'봉인 파편을 다시 모아야 합니다.':
+      charges?'재도전 가능 · 기척 '+charges+'회 남음':
+      normalizeBossMode(p.options?.bossMode)==='조우하지않음'?'전투 설정에서 기척 기록을 켜세요.':'이 지역에서 자동사냥으로 기척을 다시 모으세요.';
+    line+='<br>'+boss.name+' · '+retry;
+  }
+  recordCombatEvent('death',{player:p.name,cause,action:hit?.action,expLoss:loss});
   log(line,'error combat death-note',true);
 }
 function processTurn(){
@@ -8553,13 +9397,15 @@ function processTurn(){
   if(!G.battles.length)return;
   ensureCombatRecord(); G.combatTick=(G.combatTick||0)+1;
   let combatWorld=ensureCombatWorld(); combatWorld.tick=G.combatTick;
+  combatWorld.skillHint=null;
   let manualOverride=G.pendingManualOverride||null; G.pendingManualOverride=null;
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
   const p=G.player;
   const bledOut=procPlayerStatusTick(p);
   if(!bledOut) tickGravity(combatWorld,Date.now());
-  if(!bledOut&&!manualOverride&&!playerHeldBy(p)) autoPotion();
   let s=calcStats(), t=combatTarget();
+  if(!bledOut) procNaturalRegen(p,s);
+  if(!bledOut&&!manualOverride&&!playerHeldBy(p)&&autoPotion(s)) s=calcStats();
   if(!manualOverride && typeof companionAutoTameItem==='function'){ let _ti=companionAutoTameItem(p,G.battles); if(_ti) manualOverride={type:'item',name:_ti}; } // [펫 2단계] 만나면 던지기
   let se=p.statusEffects||{}; let sk=bledOut||!!combatWorld.gravity||t.currentHp<=0||!!playerHeldBy(p)||!!se.stoneWait;
   combatWorld.delayMs=Math.max(0,(combatWorld.delayMs||0)-s.aspdDelay);
@@ -8579,14 +9425,15 @@ function processTurn(){
   ensureSettings(p);
   if (!p.records) p.records = { playTime: 0, totalExp: 0, totalZeny: 0, mapTime: {} };
   if (!p.options) p.options = { huntStyle: 'immediate', workMode: false };
+  const efficiency=huntEfficiency(p);
+  const build=efficiency&&activeHuntStats()?huntBuild(p):null;
+  if(efficiency) efficiency.turns++;
+  if(build) build.turns++;
   let set = p.settings;
 
   // D. 오토 버서크 패시브 (procAutoBerserk)
   procAutoBerserk(p);
   if(!sk){
-    // ── 자연회복 (procNaturalRegen) ──
-    procNaturalRegen(p, s);
-
     // ── 공격적 전투 추가 스폰 (procAggressiveSpawn) ──
     const gathering=!manualOverride&&!combatWorld.cast&&procAggressiveSpawn(p,combatWorld);
     if(!gathering) combatWorld.gathered=true;
@@ -8610,6 +9457,10 @@ function processTurn(){
     if (!skipAttack) {
       // ── [ 플레이어: 스킬 자동 사용 AI ] ──
       let sUsed=false, selfHeal=false, chosenLv=0;
+      let skipped='';
+      function explain(name,reason){
+        if(!skipped) skipped=name+' · '+reason;
+      }
       // P0-C4: 영구 습득 스킬 + 장비 grantSkill을 합친 "현재 사용 가능한" 스킬 목록.
       // 자동사냥 후보 산정(pickPlayerSkill 내부)과 아래 실제 시전 모두 이 목록만 본다 --
       // p.skills 자체는 여기서 바뀌지 않는다.
@@ -8649,27 +9500,23 @@ function processTurn(){
       }
       if(manualOverride&&manualOverride.type==='skill'){
         const name=manualOverride.name, skill=DB.skills[name], lv=effSkills[name]||0, wait=skillWait(name);
-        const blocked=skill&&combatSkillBlock(name,skill,p,s,t);
         let reason='';
         if(!lv||!skill||!['액티브','버프'].includes(skill.type)||typeof skill.effect!=='function') reason='지금 사용할 수 없는 스킬입니다.';
         else if(se.silence||se.berserk) reason='침묵 또는 버서크 상태입니다.';
         else if(se.diamondBody) reason='금강불괴 중에는 스킬을 쓸 수 없습니다.';
         else if(wait) reason='재사용까지 '+waitLabel(wait)+' 남았습니다.';
-        else if(blocked) reason=blocked;
-        else if(skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) reason=skill.zenyCost(lv)+'제니가 필요합니다.';
-        else if(skillBodyBlock(p,skill,lv)) reason=skillBodyBlock(p,skill,lv);
-        else if(!canUseSkillItemCost(p,skill,s)) reason='재료가 부족합니다. (필요: '+skillItemText(skillItemCost(p,skill,s))+')';
-        else {
-          const cost=skillSpCost(skill,lv,s);
-          if(p.sp>=cost) return name;
-          reason='SP가 '+(cost-p.sp)+' 부족합니다.';
-        }
+        else reason=blockReason(name,lv);
+        if(!reason) return name;
         log('['+name+'] '+reason,'warning');
         return null;
       }
 
-      if(p.statusEffects&&(p.statusEffects.silence||p.statusEffects.berserk||p.statusEffects.diamondBody)) return null; // 침묵·버서크·금강불괴: 평타만
-      // [P2-02] 무게 70% 초과 — 자동 스킬 사용 불가 (평타만). 쿨다운 차감은 위에서 이미 끝났음
+      if(se.diamondBody){skipped='금강불괴 중 · 스킬 사용 불가';return null;}
+      if(se.silence||se.berserk){
+        skipped=(se.silence?'침묵':'버서크')+' 중 · 스킬 사용 불가';
+        return null;
+      }
+      // [P2-02] 무게 70% 초과 — 자동 스킬 사용 불가 (평타만).
       if(s.weightNoAutoSkill){
         let _wNow = Date.now();
         if(!G._wSkillWarnAt || _wNow - G._wSkillWarnAt >= 30000){
@@ -8681,16 +9528,11 @@ function processTurn(){
 
       // 등록한 공격 스킬만 등급별로 순환한다. 치료는 현재 증상이 있을 때만 따로 선택한다.
       const cures={해독:['poison'],큐어:['blind','chaos','silence'],리커버리:['poison','stone','sleep','silence','blind','chaos','curse']};
-      // 전투 자동 로테이션에서 제외할 no-op·제조·유틸 스킬
-      const _NC=new Set(['몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
-        '파머시','화살 제조','단검 제작','검 제작','양손검 제작','도끼 제작','너클 제작','메이스 제작','창 제작',
-        '철 제조','속성석 제조','강철 제조','노점 개설',
-        '포션 피쳐']); // [제조·파머시 통합 v0.2] 포션 피쳐는 시전 레벨(소비 포션)을 수동 선택해야 하므로 자동전투 제외
       // [2-8] 핫바 등록 스킬만 자동 전투 풀 사용 (공격·힐·버프 공통). 핫바에 스킬 0개면 평타만.
       const hotbarSkillSet = new Set(Object.values(p.hotbar||{}).filter(sl=>sl&&sl.type==='skill').map(sl=>sl.name));
       let allActSkills = mySkillNames.filter(sn=>{
         let sk=DB.skills[sn];
-        return sk&&sk.type==='액티브'&&typeof sk.effect==='function'&&!_NC.has(sn)&&sn!=='죽은척하기'&&(effSkills[sn]||0)>0&&!(p.skillToggles&&p.skillToggles[sn]===false)&&hotbarSkillSet.has(sn);
+        return sk&&sk.type==='액티브'&&canAutoSkill(sn)&&(effSkills[sn]||0)>0&&!(p.skillToggles&&p.skillToggles[sn]===false)&&hotbarSkillSet.has(sn);
       });
       let sigStr = allActSkills.map(sn=>sn+'@'+effSkills[sn]).sort().join(',');
       if(!G.skillTiers || G.skillTierSig !== sigStr){
@@ -8711,13 +9553,27 @@ function processTurn(){
       }
       if(!G.tierIdx) G.tierIdx={high:0,mid:0,low:0};
 
-      function affordable(name,lv=effSkills[name]){
+      function blockReason(name,lv){
         const skill=DB.skills[name];
-        if(skillWait(name) || combatSkillBlock(name,skill,p,s,t) || (skill.zenyCost&&(p.zeny||0)<skill.zenyCost(lv)) || p.sp<skillSpCost(skill,lv,s) || skillBodyBlock(p,skill,lv)
-          || (name!==monkFollowUp(combatWorld,t) && sphereReserved(p,skill,lv,[...hotbarSkillSet].filter(n=>!(p.skillToggles&&p.skillToggles[n]===false)),effSkills,DB.skills,G.cooldowns))) return false;
-        if(canUseSkillItemCost(p,skill,s)) return true;
-        noteSkillMaterial(name,skill,p,s);
-        return false;
+        const blocked=combatSkillBlock(name,skill,p,s,t);
+        if(blocked) return blocked;
+        const zeny=skill.zenyCost?skill.zenyCost(lv)-(p.zeny||0):0;
+        if(zeny>0) return zeny.toLocaleString()+'제니 부족';
+        const body=skillBodyBlock(p,skill,lv);
+        if(body) return body;
+        if(!canUseSkillItemCost(p,skill,s)) return missingSkillItems(p,skill,s);
+        const short=skillSpCost(skill,lv,s)-p.sp;
+        return short>0?'SP '+short+' 부족':'';
+      }
+      // 회복량·연계기·저레벨 볼트 탐색 중의 임시 실패는 표시하지 않는다.
+      function affordable(name,lv=effSkills[name],report=false){
+        if(skillWait(name)) return false;
+        const skill=DB.skills[name];
+        if(name!==monkFollowUp(combatWorld,t) && sphereReserved(p,skill,lv,[...hotbarSkillSet].filter(n=>!(p.skillToggles&&p.skillToggles[n]===false)),effSkills,DB.skills,G.cooldowns)) return false;
+        const reason=blockReason(name,lv);
+        if(reason&&!canUseSkillItemCost(p,skill,s)) noteSkillMaterial(name,skill,p,s);
+        if(report&&reason) explain(name,reason);
+        return !reason;
       }
       const threshold=p.options.healHpPct??60;
       if(threshold>0 && p.hp<p.maxHp*threshold/100){
@@ -8762,10 +9618,13 @@ function processTurn(){
           if((sn==='세이프티 월'||sn==='세이프티 월 (프리스트)')&&se.safetyWall) continue;
           if(sn==='화이어 월'&&se.fireWall) continue;
           if(sn==='스틸'&&!stealChance(s,t,slv)) continue;
-          if(sn==='인베넘'&&!elemRate(DB.elementMatrix,'독속성',mobElem(t),mobElemLv(t))) continue;
           if(sn==='그랜드 크로스'&&grandCrossRisky(p,s,slv,DB)) continue;
-          if(bossResistsSkill(sn,t)||debuffIsIdle(sn,t,G.battles)||materialSkillIdle(sn,p,t,G.battles)) continue;
-          if(!autoMagicEffective(sn,t)) continue;
+          if(bossResistsSkill(sn,t)){explain(sn,'보스에게 통하지 않음');continue;}
+          if(debuffIsIdle(sn,t,G.battles)||materialSkillIdle(sn,p,t,G.battles)) continue;
+          if((sn==='인베넘'&&!elemRate(DB.elementMatrix,'독속성',mobElem(t),mobElemLv(t)))||!autoMagicEffective(sn,t)){
+            explain(sn,'이 적에게 통하지 않음');
+            continue;
+          }
           const element=BOLT_ELEMENTS[sn];
           if(element){
             const rate=elemRate(DB.elementMatrix,element,mobElem(t),mobElemLv(t));
@@ -8773,10 +9632,10 @@ function processTurn(){
             // 한 번에 잡을 수 있는 가장 낮은 레벨까지만 준비한다.
             const needed=Math.ceil(t.currentHp/magicDamage(s.matk,t,s,rate));
             slv=Math.min(slv,needed);
-            while(slv>0&&!affordable(sn,slv)) slv--;
+            while(slv>0&&!affordable(sn,slv,slv===1)) slv--;
             if(!slv) continue;
             chosenLv=slv;
-          }else if(!affordable(sn)) continue;
+          }else if(!affordable(sn,slv,true)) continue;
           // 선택됨 → 포인터를 다음으로 전진
           G.tierIdx[tier]=(idx+1)%arr.length;
           return sn;
@@ -8795,7 +9654,7 @@ function processTurn(){
           let buffCandidates = mySkillNames.filter(sn=>{
             let sk=DB.skills[sn];
             // [2-8] 버프도 핫바 등록 필수
-            return sk&&sk.type==='버프'&&typeof sk.effect==='function'&&(effSkills[sn]||0)>0&&!(p.skillToggles&&p.skillToggles[sn]===false)&&hotbarSkillSet.has(sn);
+            return sk&&sk.type==='버프'&&canAutoSkill(sn)&&(effSkills[sn]||0)>0&&!(p.skillToggles&&p.skillToggles[sn]===false)&&hotbarSkillSet.has(sn);
           });
           // 버프를 쓴 뒤에도 실제로 발동할 공격 한 번의 SP를 남긴다.
           const after=name=>p.sp-skillSpCost(DB.skills[name],effSkills[name],s);
@@ -8827,7 +9686,7 @@ function processTurn(){
             if(sn==='슈링크'&&!se.autoGuard) continue; // 오토 가드로 막을 때만 뜻이 있다
             if(debuffIsIdle(sn,t,G.battles)) continue;
             if(sn==='시그넘 크루시스'&&!G.battles.some(m=>['암속성','불사속성'].includes(m.element))) continue;
-            if(!affordable(sn)) continue;
+            if(!affordable(sn,effSkills[sn],true)) continue;
             buffPick=sn; break;
           }
         }
@@ -8838,6 +9697,7 @@ function processTurn(){
       // 육합권은 평타를 대체한다. 후속기는 명중한 대상에게 다음 한 행동만 허용한다.
       if(!pick&&!sUsed&&!manualOverride&&effSkills['육합권']&&p.skillToggles?.['육합권']!==false&&
          !se.berserk&&!s.usesArrow&&Math.random()*100<30-effSkills['육합권']) pick='육합권';
+      if(skipped&&!pick&&!sUsed&&!manualOverride) combatWorld.skillHint={id:t.entityId,text:skipped};
       combatWorld.chain=null;
       if(pick){
         const slv=chosenLv||effSkills[pick], skObj=DB.skills[pick];
@@ -8851,14 +9711,16 @@ function processTurn(){
         const bodyCost=skillBodyCost(p, skObj, slv), usedMats=commitSkillItemCost(p, skObj, s); // [제조·파머시 통합 v0.2]
         let _battleHpBefore=G.battles.map(_m=>[_m,_m.currentHp]);
         t._elemZero=false;
-        let res = skObj.effect(p, s, selfHeal?null:t, slv);
+        const trace=G.silentMode?null:new Map();
+        let res = runSkillEffect(skObj,p,s,selfHeal?null:t,slv,trace);
         const fell=p.hp<=0; // 처치 회복·레벨업으로 HP가 차도 이미 쓰러진 것이다
         refundSkillItemCost(p, skObj, slv, res, usedMats);
         paySkillBody(p, bodyCost);
         advanceMonkChain(combatWorld,t,pick,_battleHpBefore.some(([mob,hp])=>mob===t&&hp>mob.currentHp));
         if(skObj.instrumentShot) spendArrow(p);
         if(t._elemZero&&_battleHpBefore.every(_e=>_e[0].currentHp>=_e[1])) noteImmune(t,pick);
-        applyCardSkillBonus(pick, skObj, _battleHpBefore, s, log, p, t);
+        applyCardSkillBonus(pick, skObj, _battleHpBefore, s, log, p, t, trace);
+        trackSkillMatchup(pick,_battleHpBefore,trace,p,s,res,slv);
         triggerSkillCardUse(p,s,t,DB,log,pick,skObj,_battleHpBefore.some(e=>e[0].currentHp<e[1]));
         if(skObj.damageType==='physical' && _battleHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true,pick);
         _battleHpBefore.forEach(_entry=>{let _m=_entry[0],_before=_entry[1];if(_before>_m.currentHp)recordCombatEvent('damage_dealt',{target:_m.name,amount:_before-_m.currentHp,action:'skill',skill:pick});});
@@ -8886,22 +9748,11 @@ function processTurn(){
           if(!fell&&_endTurnIfBattlesEmpty()) return;
         }
         // ── AOE 사망 처리: t 외 광역기에 사망한 몬스터 보상 처리 및 배열 정리 ──
-        for(let _ai=G.battles.length-1;_ai>=0;_ai--){
-          let _am=G.battles[_ai]; if(_am===t||_am.currentHp>0) continue;
-          G.battles.splice(_ai,1); recordCombatEvent('kill',{monster:_am.name,action:'aoe'}); logSep(true);
+        for(const _am of G.battles.slice().reverse()){
+          if(_am===t||_am.currentHp>0) continue;
+          G.battles.splice(G.battles.indexOf(_am),1); logSep(true);
           log(`✅ ${_am.emoji}${_am.name} 처치! (광역)`,'combat lg-detail');
-          p.totalKills=(p.totalKills||0)+1;
-          if(!p.killCount)p.killCount={};p.killCount[_am.name]=(p.killCount[_am.name]||0)+1;
-          noteBossRoomKill(_am); noteBossDefeat(_am); // [보스 기척]
-          addZoneKill(); // [2-9]
-          let _rm=returnerMult(p)*getCardExpMul(_am,s), _ae=Math.floor((_am.exp||0)*(set.expRate||1)*_rm),_aj=Math.floor((_am.jexp||0)*(set.expRate||1)*_rm);
-          p.baseExp+=_ae;p.jobExp+=_aj;p.records.totalExp+=_ae;
-          log(`✨ EXP +${_ae} JEXP +${_aj}`,'system lg-detail');
-          let _az=_am.zeny[0]+Math.floor(Math.random()*(_am.zeny[1]-_am.zeny[0]));
-          recordCombatEvent('reward',{monster:_am.name,exp:_ae,jexp:_aj,zeny:_az});
-          p.zeny+=_az;p.records.totalZeny+=_az;log(`💰 +${_az}z`,'system lg-detail'); idleTrack(_ae,_az); // [UI-①]
-          let _got=[]; rollDrops(p, _am, {got:_got}, s); logKillSummary(_am,_ae,_aj,_az,_got);
-          checkQuestKill(_am.name);checkJobQuestKill(_am.name);
+          awardKillReward(p,_am,set,s,true);
         }
         // AOE 사망 후 레벨업/잡레벨 체크
         gainBaseExp(p);
@@ -8924,10 +9775,13 @@ function processTurn(){
         if(p.statusEffects?.hiding?.raidTick!=null) delete p.statusEffects.hiding; // 평타를 치면 모습이 드러난다
         if(s.arrowName) spendArrow(p); // 빗나감과 속성 무효도 한 발 소모
         t.provoked=true; // 빗나가도 공격을 받은 비선공 몬스터는 반격한다.
-        const outcome=rollWeaponHit(weaponRates(s,t));
+        const rates=weaponRates(s,t), outcome=rollWeaponHit(rates);
+        if(efficiency) trackWeaponRoll(efficiency,s,rates,outcome,build);
         if(outcome!=='miss'){
           const isC=outcome==='crit';
-          let {tot,rawAtk,effSoftDef,effHardDef,szP,elM,wpNegated}=normalWeaponDamage(p,s,t,se,DB,isC,Math.random);
+          const hitResult=normalWeaponDamage(p,s,t,se,DB,isC,Math.random);
+          trackBasicMatchup(p,s,t,hitResult);
+          let {tot,elM}=hitResult;
           let _targetHpBefore=t.currentHp;
           if(tot>0&&se.lexAeterna){ tot*=2; delete se.lexAeterna; }
           let dmg = tot; t.currentHp -= dmg;
@@ -8982,22 +9836,10 @@ function processTurn(){
             dmg = _ctx.damage;
           }
 
-          let advLog = [];
-          if(!wpNegated && szP !== 1) advLog.push(`크기 ${Math.floor(szP * 100)}%`); if (elM !== 1) advLog.push(`속성 ${Math.floor(elM * 100)}%`);
-          let advStr = advLog.length > 0 ? ` <span style="font-size:11px;color:#d35400;font-weight:bold;">[${advLog.join(', ')}]</span>` : '';
-          let wpStr = wpNegated ? ` <span style="font-size:11px;color:#f39c12;font-weight:bold;">[⚔️ 효과는 굉장했다!]</span>` : '';
-          // 피해 분해 로그: softDEF 또는 hardDEF 감소가 있을 때만 표시
-          let dmgBrkStr = '';
-          if(isC || effSoftDef > 0 || effHardDef > 0){
-            let brkParts = [`ATK ${rawAtk}`];
-            if(effHardDef > 0) brkParts.push(`×${Math.round((1-effHardDef/100)*100)}%`);
-            if(effSoftDef > 0) brkParts.push(`-${effSoftDef}`);
-            if(isC) brkParts.push(`크리티컬 · 방어 무시`);
-            dmgBrkStr = ` <span style="font-size:11px;color:var(--text-dim);">[${brkParts.join(' ')}]</span>`;
-          }
           if(t.currentHp<_targetHpBefore) recordCombatEvent('damage_dealt',{target:t.name,amount:_targetHpBefore-t.currentHp,action:'attack'});
-          if(isC){ log(`💥 <b>[크리티컬 일격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span>의 치명타!${advStr}${wpStr}${dmgBrkStr}`,'crit'); }
-          else { log(`⚔ <b>[일반 공격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span> 피해.${advStr}${wpStr}${dmgBrkStr}`,'dmg-dealt',false,{target:t,amount:dmg}); }
+          const actor=p.name+josa(p.name,'이가'), enemy=t.emoji+t.name;
+          if(isC) log(`💥 ${actor} ${enemy}에게 치명타! 방어를 무시해 <span class="hl-dmg">${dmg}</span> 피해.`,'crit');
+          else log(`⚔ ${actor} ${enemy}에게 일반 공격! <span class="hl-dmg">${dmg}</span> 피해.`,'dmg-dealt',false,{target:t,amount:dmg});
           // 인챈트 포이즌: 평타 명중 시 독 부여 확률
           if(t.currentHp>0&&p.statusEffects&&p.statusEffects.enchantPoison){
             applyMobStatus(t,'poison',{chance:p.statusEffects.enchantPoison.poisonChance||0,secs:p.statusEffects.enchantPoison.poisonSecs,srcLv:p.baseLv,log});
@@ -9018,7 +9860,7 @@ function processTurn(){
             }
           }
           if(t.currentHp<=0) applyCardKillGain(p, t, s, log); // 카드: 근접 물리 처치 회복
-        } else { log(`💨 <b>[공격 빗나감]</b> ${p.name}의 공격이 빗나갔습니다.`,'miss'); }
+        } else { log(`💨 ${t.name}에게 빗나감 · 평타 명중 ${rates.chance}%`,'miss'); }
         const blitz=p.skills?.['블리츠 비트'];
         if(t.currentHp>0&&s.usesArrow&&s.arrowName&&blitz&&p.skills['팔콘 수련']&&p.skillToggles?.['블리츠 비트']!==false&&Math.random()*100<s.luk/3){
           const result=falconAttack(p,s,t,blitz,true,DB);
@@ -9115,6 +9957,7 @@ function processTurn(){
     const attackCount=mobSk?1:monsterSwings(m,m,attackTime);
     // Perfect Dodge: LUK/10 % 확률로 해당 몬스터의 모든 공격 회피
     if(attackCount > 0 && !mobSk && s.pd > 0 && Math.random()*100 < s.pd){
+      if(efficiency) efficiency.perfect+=attackCount;
       log(`✨ <b>[완전 회피]</b> ${m.name}의 공격을 모두 흘려냈습니다! (PD ${s.pd}%)`,'miss'); continue;
     }
     if(attackCount === 0){ continue; } // 플레이어가 빨라서 몬스터 공격 기회 없음
@@ -9125,7 +9968,17 @@ function processTurn(){
       let inf=mobSk||rollMobInflict(m,false), took=0;
       if(inf) log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,'warning');
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
-      if(!(inf&&inf.kind==='magic')&&!playerHeldBy(p)&&Math.random()*100>=mh){ log(`🌀 <b>[회피]</b> ${p.name}${josa(p.name,'이가')} ${m.name}의 공격을 피했습니다.`,'miss'); }
+      const canDodge=inf?.kind!=='magic'&&!playerHeldBy(p);
+      const dodged=canDodge&&Math.random()*100>=mh;
+      if(efficiency&&canDodge){
+        efficiency.dodgeSum+=100-mh;
+        for(const sample of [efficiency,build]){
+          if(!sample) continue;
+          sample.checks++;
+          if(dodged) sample.dodges++;
+        }
+      }
+      if(dodged){ log(`🌀 <b>[회피]</b> ${p.name}${josa(p.name,'이가')} ${m.name}의 공격을 피했습니다.`,'miss'); }
       else { 
         let skillUsed = false;
         // 🦇 [보스 & 속성 스킬] 15% 확률로 몬스터 전용 스킬 시전!
@@ -9147,29 +10000,34 @@ function processTurn(){
             // 보스 스킬: 마법 계열이면 MDEF 적용, 물리면 DEF 적용
           let isSkillMagic = !!inf || ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
           if(!isSkillMagic&&autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
-          let mdg;
-          if(isSkillMagic){
-            mdg = defendedDamage(m.atk * mobMagicMul(m) * mul,s.hardMDef,s.softMDef);
-          } else {
-            mdg = defendedDamage(mobAtk(m) * mul,s.hardDef,s.softDef);
-          }
+          const raw=(isSkillMagic?m.atk*mobMagicMul(m):mobAtk(m))*mul;
+          const defense=incomingTrace(p,s,raw);
+          let mdg=isSkillMagic?defendedDamage(raw,s.hardMDef,s.softMDef):defendedDamage(raw,s.hardDef,s.softDef);
+          defense?.step(isSkillMagic?'마법 방어력':'물리 방어력',mdg);
           if(p.statusEffects&&p.statusEffects.devotion) mdg=Math.max(1,Math.floor(mdg*(1-p.statusEffects.devotion.dmgReduce)));
           // C. 디바인 프로텍션: 암/불사 속성 몬스터 피해 감소
           { let dvLv=(p.skills&&p.skills["디바인 프로텍션"])||0;
             if(dvLv>0&&(m.element==='암속성'||m.element==='불사속성'))
               mdg=Math.max(1,Math.floor(mdg*(1-dvLv*0.03)));
           }
+          defense?.step('방어 스킬',mdg);
           // 방어 SE 적용
           if(!isSkillMagic&&pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
           else if(p.statusEffects&&p.statusEffects.safetyWall&&!isSkillMagic){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
+          defense?.step('뉴마·세이프티 월',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
+          defense?.step('기리에',mdg);
           if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&!isSkillMagic&&(inf?.ranged||(m.range||1)>3))mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           if(mdg>0&&p.statusEffects&&p.statusEffects.siegfried&&isSkillMagic)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.siegfried.eleRes||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
-          if(mdg>0) mdg=incomingDamage(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s);
+          defense?.step('방어 스킬',mdg);
+          if(mdg>0) mdg=incomingDamage(mdg, { trace:defense, attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s);
           if(isSkillMagic) mdg=resolveCardMagicDefense(mdg, m, s, log, null, p.statusEffects);
+          defense?.step('마법 면역·반사',mdg);
           mdg=armorChangeDamage(p,mdg,isSkillMagic);
+          defense?.step('스톤 스킨·안티 매직',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
+          recordDefense(p,m,skName,defense,mdg);
           p.hp -= mdg; took=mdg;
             if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill',skill:skName,magic:isSkillMagic});
             log(`💥 <b>[${m.name}의 ${skName}]</b> ${skDesc} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
@@ -9181,14 +10039,19 @@ function processTurn(){
           // 오토 가드: 방패 장착 시 확률로 공격 차단. 슈링크로 사거리 밖까지 밀리면 남은 타격도 끊긴다
           if(autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
           const mraw=Math.floor(mobAtk(m)*(0.9+Math.random()*0.2));
-          let mdg=monsterBasicDamage(p,s,m,mraw);
-          // 방어 SE: safetyWall / kyrie / defender
+          const defense=incomingTrace(p,s,mraw);
+          let mdg=monsterBasicDamage(p,s,m,mraw,defense);
+          defense?.step('방어 스킬',mdg);
+          // 방어 SE: safetyWall / kyrie / diamondBody / defender
           if(pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
           else if(p.statusEffects&&p.statusEffects.safetyWall){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
+          defense?.step('뉴마·세이프티 월',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
+          defense?.step('기리에',mdg);
           if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&(m.range||1)>3)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소 -- 몬스터 일반 공격은 무속성(rAthena: 몬스터 rhw.ele는 기본값 ELE_NEUTRAL)
-          mdg=finishMonsterBasicDamage(p,s,m,mdg);
+          mdg=finishMonsterBasicDamage(p,s,m,mdg,defense);
+          recordDefense(p,m,'일반 공격',defense,mdg);
           p.hp-=mdg; took=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'attack'});
           reflectShieldBack(p,m,mdg,log,inf?.ranged);
@@ -9226,57 +10089,34 @@ function processTurn(){
   else if(G.autoHunt) scheduleTickAspd();
 }
 function playerDown(p,s){
-  clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 쓰러지면 상태이상이 모두 풀린다
-  if(p.statusEffects) delete p.statusEffects.berserk;
-  let fullRevive=!!(s.itemEffects&&s.itemEffects.combat.fullRevive); // 오시리스 카드
-  // 희생: 사망 직전 HP 1 생존
-  if(p.statusEffects&&p.statusEffects.redemptio){
-    delete p.statusEffects.redemptio;
-    p.hp=1;
-    log('✨ <b>[희생]</b> 기적적으로 HP 1로 생존했습니다!','level-up');
-    if(G.autoHunt) scheduleTickAspd();
-  }
-  // 리저렉션: 현재 위치에서 자동 부활
-  else if(p.statusEffects&&p.statusEffects.resurrectBuff){
-    let revHp=p.statusEffects.resurrectBuff.hp;
-    delete p.statusEffects.resurrectBuff;
-    G.battles=[]; finishCombatRecord('resurrect'); p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
-    if(fullRevive){ revHp=1; p.hp=p.maxHp; p.sp=p.maxSp; }
-    log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.round(revHp*100)}%로 부활했습니다!`,'level-up');
-    updateUI(); if(G.autoHunt) scheduleTickAspd(600);
-  }
-  else {
-    logCombatDeath(p);
-    G.battles=[]; finishCombatRecord('death'); p.hp=0;
-    pbReact('death');
-    if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats());
-    // 경험치 손실 (Pre-Renewal: 현재 레벨 필요 EXP의 1%. Lv1·Lv99 제외. 레벨 다운 없음)
-    if(p.baseLv > 1 && p.baseLv < 99){
-      const expLoss=Math.min(p.baseExp,Math.floor(baseExpNeed(p)*0.01));
-      if(expLoss > 0){ p.baseExp -= expLoss; log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error combat'); }
+    clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 쓰러지면 상태이상이 모두 풀린다
+    if(p.statusEffects) delete p.statusEffects.berserk;
+    let fullRevive=!!(s.itemEffects&&s.itemEffects.combat.fullRevive); // 오시리스 카드
+    // 희생: 사망 직전 HP 1 생존
+    if(p.statusEffects&&p.statusEffects.redemptio){
+      delete p.statusEffects.redemptio;
+      p.hp=1;
+      updateUI(); if(G.autoHunt) scheduleTickAspd();
+      log('✨ <b>[희생]</b> 기적적으로 HP 1로 생존했습니다!','level-up');
     }
-    let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라';
-    if((getMap(huntMap)||{}).bossRoom && G.autoHunt && !G.silentMode) toggleHunt(); // 보스 방으로는 저절로 되돌아가지 않는다
-    // [P0-02④] 무음 모드: 실시간 타이머를 쓸 수 없으므로 신호만 올린다.
-    // EXP 손실은 위에서 온라인과 같은 규칙으로 이미 적용됐고, 휴식(2초)·사냥터 귀환은 러너가 처리.
-    if (G.silentMode) { G.silentDead = true; }
-    else if(G.autoHunt){
-      log('🏥 2초 후 사냥터에 복귀합니다. 마을에 남으려면 아래 복귀 취소를 누르세요.','system combat');
-      G.reviving=p;
-      setTimeout(()=>{
-        if(G.reviving===p) G.reviving=null;
-        if(G.player!==p||p.hp>0) return;
-        p.hp=p.maxHp; p.sp=p.maxSp;
-        if(G.autoHunt){
-          G.currentMap=huntMap;
-          log('🏃 <b>'+huntMap+'</b> 복귀 완료.','location');
-          scheduleTickAspd(600);
-        }
-        updateUI();
-      },2000);
-    } else { p.hp = fullRevive ? p.maxHp : 1; if(fullRevive) p.sp = p.maxSp; }
-    updateUI();
-  }
+    // 리저렉션: 현재 위치에서 자동 부활
+    else if(p.statusEffects&&p.statusEffects.resurrectBuff){
+      let revHp=Math.min(1,p.statusEffects.resurrectBuff.hp);
+      delete p.statusEffects.resurrectBuff;
+      G.battles=[]; finishCombatRecord('resurrect'); p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
+      if(fullRevive){ revHp=1; p.hp=p.maxHp; p.sp=p.maxSp; }
+      log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.floor(revHp*100)}%로 부활했습니다!`,'level-up');
+      updateUI(); if(G.autoHunt) scheduleTickAspd(600);
+    }
+    else {
+      logCombatDeath(p,applyDeathLoss(p,G.silentSummary));
+      G.battles=[]; finishCombatRecord('death'); p.hp=0;
+      pbReact('death');
+      if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats());
+      settleHuntDeath(p,G.currentMap);
+      if(!G.silentMode&&!G.huntRest){p.hp=fullRevive?p.maxHp:1;if(fullRevive) p.sp=p.maxSp;}
+      updateUI();
+    }
 }
 
 // ── 노점 시뮬레이션: 랜덤 구매자 이름 ──
@@ -9410,18 +10250,27 @@ function useItem(n,auto=false){
   }
   if(it.type==='소모품'&&(it.reqLv||0)>p.baseLv){ if(!auto) log(`⚠️ <b>${n}</b> — Lv.${it.reqLv} 이상만 사용 가능`,'warning'); return false; }
   if(it.type==='소모품'&&G.itemCooldowns[n]&&now<G.itemCooldowns[n]){if(!auto)log(`⏳ 쿨타임 중`,'warning');return false;}
+  if((AUTO_HP_POTS.includes(n)&&p.hp>=p.maxHp)||(AUTO_SP_POTS.includes(n)&&p.sp>=p.maxSp)||
+     (it.effect==='full'||it.effect==='half')&&p.hp>=p.maxHp&&p.sp>=p.maxSp){
+    if(!auto) log(n+' · 이미 가득 차서 사용하지 않았습니다.','system');
+    return false;
+  }
   p.inventory[n]--; if(p.inventory[n]<=0)delete p.inventory[n];
   if(!p.statusEffects)p.statusEffects={};
   let hpHeal=(it.healMin!=null&&it.healMax!=null)
     ? it.healMin+Math.floor(Math.random()*(it.healMax-it.healMin+1))
     : it.heal||(it.effect==='hp'?it.value:0)||0;
-  // E. 러닝 포션: HP 회복 아이템 효율 +10%×Lv
-  { let prLv=(p.skills&&p.skills["러닝 포션"])||0;
-    if(prLv>0&&hpHeal>0) hpHeal=Math.floor(hpHeal*(1+prLv*0.1));
+  if(hpHeal>0){
+    const stats=calcStats();
+    if(AUTO_HP_POTS.includes(n)) hpHeal=potionRecovery(p,stats,n,hpHeal);
+    else hpHeal=Math.floor(Math.floor(hpHeal*(1+(p.skills?.['러닝 포션']||0)*0.1))*itemHealMul(stats,n));
   }
-  if(hpHeal>0) hpHeal=Math.floor(hpHeal*itemHealMul(calcStats(),n)); // 회복 아이템 효율 장비
   let spHeal=it.spMin!=null?it.spMin+Math.floor(Math.random()*(it.spMax-it.spMin+1)):it.spHeal||(it.effect==='sp'?it.value:0)||0;
   if(hpHeal>0){let r=Math.min(hpHeal,p.maxHp-p.hp);p.hp+=r;log(`${it.emoji||'🧪'} <b>${n}</b> HP <span style="color:#27ae60">+${r}</span>`,'heal');G.itemCooldowns[n]=now+2000;}
+  if(spHeal>0&&AUTO_SP_POTS.includes(n)){
+    spHeal=potionRecovery(p,calcStats(),n,spHeal);
+    G.itemCooldowns[n]=now+2000;
+  }
   if(spHeal>0){let r=Math.min(spHeal,p.maxSp-p.sp);p.sp+=r;log(`${it.emoji||'💙'} <b>${n}</b> SP <span style="color:#3498db">+${r}</span>`,'heal');}
   if(it.hpPct||it.spPct){ // 원작 percentheal
     let rh=Math.min(Math.floor(p.maxHp*(it.hpPct||0)/100),p.maxHp-p.hp), rs=Math.min(Math.floor(p.maxSp*(it.spPct||0)/100),p.maxSp-p.sp);
@@ -9443,7 +10292,7 @@ function useItem(n,auto=false){
   }
   if(it.effect==='revive'){ p.statusEffects.resurrectBuff={turns:9999,hp:it.reviveHp}; log(`${it.emoji} <b>${n}</b> 부활 준비! 쓰러지면 그 자리에서 HP ${Math.round(it.reviveHp*100)}%로 되살아납니다.`,'level-up'); }
   if(it.effect==='full'){p.hp=p.maxHp;p.sp=p.maxSp;log(`${it.emoji||'🍎'} <b>${n}</b> 완전 회복!`,'heal');G.itemCooldowns[n]=now+10000;}
-  else if(it.effect==='half'){let rh=Math.floor(p.maxHp*0.5),rs=Math.floor(p.maxSp*0.5);p.hp=Math.min(p.maxHp,p.hp+rh);p.sp=Math.min(p.maxSp,p.sp+rs);log(`${it.emoji||'🌰'} <b>${n}</b> HP <span style="color:#27ae60">+${rh}</span> / SP <span style="color:#3498db">+${rs}</span>`,'heal');G.itemCooldowns[n]=now+8000;}
+  else if(it.effect==='half'){let rh=Math.min(p.maxHp-p.hp,Math.floor(p.maxHp*0.5)),rs=Math.min(p.maxSp-p.sp,Math.floor(p.maxSp*0.5));p.hp=Math.min(p.maxHp,p.hp+rh);p.sp=Math.min(p.maxSp,p.sp+rs);log(`${it.emoji||'🌰'} <b>${n}</b> HP <span style="color:#27ae60">+${rh}</span> / SP <span style="color:#3498db">+${rs}</span>`,'heal');G.itemCooldowns[n]=now+8000;}
   else if(it.effect==='cure'){
     (Array.isArray(it.cure)?it.cure:['poison','silence','blind']).forEach(s=>delete p.statusEffects[s]);
     log(`💚 <b>${n}</b> 상태이상 치료`,'heal');
@@ -9501,7 +10350,7 @@ function useItem(n,auto=false){
     const _mvpIds=allMapMvpIds();
     let isMvp=!!(mon.slaves&&mon.slaves.length)||_mvpIds.has(mid);
     G.battles.push(createCombatMonster(mid,mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:isMvp}));
-    if(isMvp) spawnMvpSlaves(mon,initDist);
+    if(isMvp) spawnMvpSlaves(G.battles.at(-1),initDist);
     log(`🌿 <b>고목나무 가지</b>를 부러뜨리자 <b>${mon.emoji}${mon.name}</b>${josa(mon.name,'이가')} 나타났다!`,'warning');
     renderMonsters();
   }
@@ -10042,6 +10891,7 @@ function mapEntryLock(fromRef, toRef, player){
 }
 
 window.tryMove = function(nm){
+  if(G.huntRest){log('회복이 끝나면 이동할 수 있습니다.','system');return;}
 
 
   let c = getMap(G.currentMap);
@@ -10084,6 +10934,7 @@ window.tryMove = function(nm){
     renderMonsters();
   }
 
+  G.huntStopHome=null;G.pendingBossEncounter=null;
   G.currentMap = mapKey(nm);
 
   enterMap(G.currentMap);
@@ -10223,6 +11074,7 @@ window.talkNPC = function(nm){
   }
 
   if (n.service === 'shop') { showShopModal(nm, n); return; }
+  if (n.service === 'barber') { openBarber(); return; }
   if (n.service === 'refine') { showRefineModal(); return; }
 
   // ── 던전 입장료 NPC ──
@@ -10864,7 +11716,7 @@ function getEquipmentComparison(candidateKey, it, preferred){
   return {
     blocked: false, slot: slot,
     prevAtSlot: applied.prevAtSlot, shieldRemoved: applied.shieldRemoved, weaponRemoved: applied.weaponRemoved,
-    currentStats: currentStats, candidateStats: candidateStats,
+    currentStats: currentStats, candidateStats: candidateStats, candidatePlayer:clone,
     statDiffs: statDiffs, aspdDiff: aspdDiff, castDiff: castDiff,
     gainedEffects: effectDiff.gained, lostEffects: effectDiff.lost, changedEffects: effectDiff.changed,
     gainedUnsupported: effectDiff.gainedUnsupported, lostUnsupported: effectDiff.lostUnsupported,
@@ -10949,18 +11801,25 @@ function renderEquipmentCompareHtml(candidateKey, it, opt={}){
     ? `<div class="eqcmp-note">🛡️ 양손무기라 방패(${cmp.shieldRemoved}) 자동 해제됨</div>`
     : cmp.weaponRemoved ? `<div class="eqcmp-note">⚔️ 방패를 차면 양손무기(${cmp.weaponRemoved}) 자동 해제됨</div>` : '';
 
+  let hitNote='';
+  if(G.battles?.length){
+    const target=combatTarget();
+    const change=previewDiff(basicPreview(G.player,cmp.currentStats,target),basicPreview(cmp.candidatePlayer,cmp.candidateStats,target));
+    if(change) hitNote='<div class="eqcmp-note">'+airshipEsc(target.name)+' 기준 · 장착 전 → 후<br>'+change+'</div>';
+  }
   let changeCount = cmp.statDiffs.length + (cmp.aspdDiff?1:0) + (cmp.castDiff?1:0);
   let effectPlus = cmp.gainedEffects.length + cmp.changedEffects.length;
   let summaryParts = [];
   if(changeCount) summaryParts.push(`변화 ${changeCount}개`);
   if(effectPlus || cmp.lostEffects.length) summaryParts.push(`효과 +${effectPlus}/-${cmp.lostEffects.length}`);
   if(cmp.gainedUnsupported.length) summaryParts.push(`미지원 ${cmp.gainedUnsupported.length}`);
+  if(hitNote&&!summaryParts.length) summaryParts.push('평타 변화');
   let summaryText = summaryParts.length ? summaryParts.join(' · ') : '변화 없음';
-  let isEmpty = !rows && !effectHtml && !unsupportedHtml && !pendingHtml;
+  let isEmpty = !hitNote && !rows && !effectHtml && !unsupportedHtml && !pendingHtml;
 
   return `<div class="eqcmp-box">
     <div class="eqcmp-hdr" onclick="toggleEqCmpBody(this)">📊 현재 장비 대비 <span class="eqcmp-summary">${summaryText}</span><span class="eqcmp-arrow">${opt.open?'▴':'▾'}</span></div>
-    <div class="eqcmp-body${opt.open?' eqcmp-open':''}">${rows}${effectHtml}${unsupportedHtml}${pendingHtml}${shieldNote}${isEmpty?'<div class="eqcmp-empty">변화 없음</div>':''}</div>
+    ${hitNote}<div class="eqcmp-body${opt.open?' eqcmp-open':''}">${rows}${effectHtml}${unsupportedHtml}${pendingHtml}${shieldNote}${isEmpty?'<div class="eqcmp-empty">변화 없음</div>':''}</div>
   </div>`;
 }
 function toggleEqCmpBody(hdrEl){
@@ -11332,6 +12191,23 @@ function huntMapHint(report,s){
   if(risk.hr<COMPANION_HIT_MIN) parts.push('내 명중 '+risk.hr+'%');
   return parts.map(t=>'<span style="display:inline-block">'+t+'</span>').join(' · ');
 }
+function huntPerMinute(row,field){
+  return Math.floor(row[field]*60/row.seconds);
+}
+function huntHistoryLine(map){
+  const key=mapKey(map), p=G.player;
+  if(!key) return '';
+  const recent=(p.combatRecords||[]).filter(r=>r?.summary&&mapKey(r.map)===key).slice(-5);
+  const row=p.records?.huntsByMap?.[key];
+  const parts=[];
+  if(recent.length){
+    const kills=recent.reduce((sum,r)=>sum+(r.summary.kills||0),0);
+    const deaths=recent.filter(r=>r.endReason==='death').length;
+    parts.push(`최근 ${recent.length}전 · ${kills}마리 처치 · ${deaths?'사망 '+deaths+'회':'사망 없음'}`);
+  }
+  if(row?.seconds>=60) parts.push(`자동사냥 누적 · 분당 ${huntPerMinute(row,'exp').toLocaleString()} EXP`);
+  return parts.length?`<div class="hunt-history" style="flex-basis:100%;font-size:12px;line-height:1.55;color:var(--text)">${parts.join('<br>')}</div>`:'';
+}
 function moveAndHunt(dest){
   if(G.autoHunt || G.battles.length || G.player.hp<=0) return;
   tryMove(dest);
@@ -11366,12 +12242,13 @@ function showMapModal(){
       ${c?c.emoji:'📍'} ${mapLabel(G.currentMap)}
     </div>
     <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">${c?c.type:'미상'} | 권장 Lv.${c?c.level:'?'}</div>
+    ${c&&!c.safe?huntHistoryLine(G.currentMap):''}
     ${zh}
   </div>`;
   
   const stats=calcStats();
   h+=`<div style="font-size:12px;margin-bottom:6px"><b>연결된 지역</b> · 지역명을 누르면 이동합니다.</div>
-    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px">평타 기준 · 한 대에 최대 HP의 몇 %를 잃는지 보여줍니다.</div>`;
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px">평타 예상치 · 한 대에 최대 HP의 ${Math.round(COMPANION_HEAVY_HIT*100)}% 이상을 잃거나 내 명중률이 ${COMPANION_HIT_MIN}% 미만이면 ⚠로 표시합니다.</div>`;
   for(const n of mapConnections(G.currentMap)){
     const m=getMap(n);
     if(!m) continue;
@@ -11386,7 +12263,7 @@ function showMapModal(){
     }
     const spot=companionGatherSpot(n);
     const report=spot?null:companionJudgeMap(stats,n);
-    const hint=spot?'약초 채집':m.bossRoom?'보스 방':m.safe?'안전 지역':report?huntMapHint(report,stats):m.type;
+    const hint=spot?'약초 채집':m.bossRoom?(bossRoomRun(G.player,mapKey(n))?'봉인 해제 진행 중 · 이어서 도전':'파편 4종 소모 · 퇴장하거나 쓰러지면 다시 모아야 합니다.'):m.safe?'안전 지역':report?huntMapHint(report,stats):m.type;
     const canStart=report && !G.autoHunt && !G.battles.length && G.player.hp>0;
     h+=`<div style="${row};display:flex;align-items:center;gap:6px;flex-wrap:wrap">
       <button type="button" onclick="tryMove('${n}')" style="flex:1;min-width:0;text-align:left;background:transparent;border:0;color:var(--text);font:inherit;cursor:pointer;padding:0;min-height:44px">
@@ -11394,6 +12271,7 @@ function showMapModal(){
       </button>
       ${canStart?`<button class="m-btn ok" style="min-height:44px;padding:0 9px" aria-label="${mapLabel(n)} 이동 후 사냥" onclick="moveAndHunt('${n}')">이동 후 사냥</button>`:''}
         <span style="flex-basis:${report?'100%':'auto'};font-size:12px;color:${hint.includes('⚠')?'var(--red)':'var(--text-dim)'}">${hint}</span>
+        ${report?huntHistoryLine(n):''}
     </div>`;
   }
   openModal('🗺 이동', h, [{label:'닫기',action:()=>{}}]);
@@ -11605,8 +12483,7 @@ function useSkill(name){
   const bodyError=skillBodyBlock(p,sk,slv);
   if(bodyError){ log(`❌ <b>[${name}]</b> ${bodyError}`,'error'); closeModal(); return; }
   if(!canUseSkillItemCost(p, sk, s)){
-    let need = skillItemText(skillItemCost(p, sk, s));
-    log(`❌ <b>[${name}]</b> 재료가 부족합니다. (필요: ${need})`, 'error'); closeModal(); return;
+    log(`❌ <b>[${name}]</b> ${missingSkillItems(p,sk,s)}`, 'error'); closeModal(); return;
   }
 
   // SP 체크 (P0-C2: getSkillSpCost 하나로 판정/차감/환불/표시 전부 통일. s는 위에서 이미 계산됨)
@@ -11647,13 +12524,15 @@ function useSkill(name){
   }
   const bodyCost=skillBodyCost(p, sk, slv), usedMats=commitSkillItemCost(p, sk, s);
   let cardHpBefore=G.battles.map(m=>[m,m.currentHp]);
-  let result = sk.effect(p, s, t, slv);
+  const trace=new Map();
+  let result = runSkillEffect(sk,p,s,t,slv,trace);
   const fell=p.hp<=0;
   refundSkillItemCost(p, sk, slv, result, usedMats);
   paySkillBody(p, bodyCost);
   advanceMonkChain(G.combatWorld,t,name,cardHpBefore.some(([mob,hp])=>mob===t&&hp>mob.currentHp));
   if(sk.instrumentShot) spendArrow(p);
-  applyCardSkillBonus(name, sk, cardHpBefore, s, log, p, t);
+  applyCardSkillBonus(name, sk, cardHpBefore, s, log, p, t, trace);
+  trackSkillMatchup(name,cardHpBefore,trace,p,s,result,slv);
   if(sk.bowShot&&!sk.freeShot){
     spendArrow(p);
     for(const [mob,hp] of cardHpBefore) if(mob.currentHp<hp) arrowOnHit(p,s,mob,DB,log);
@@ -11670,19 +12549,7 @@ function useSkill(name){
     // 기존 동작 그대로 useSkill()의 수동 처치 경로에만 적용(범위 확대 없음, patch notes 참조).
     triggerItemEffects('onKill', { player:p, target:t, stats:s, log:log }, (s.itemEffects&&s.itemEffects.events.onKill)||[]);
     applyCardKillGain(p, t, s, log, sk.damageType==='physical'?'':'magic');
-    p.totalKills = (p.totalKills||0) + 1;
-    if(!p.killCount) p.killCount = {}; p.killCount[t.name] = (p.killCount[t.name] || 0) + 1; // ⚔️ 스킬 처치 기록!
-    noteBossRoomKill(t); noteBossDefeat(t); // [보스 기척]
-    addZoneKill(); // [2-9]
-
-    let set = p.settings || {expRate:1, dropRate:1, cardRate:1}; let _rm = returnerMult(p) * getCardExpMul(t, s); let getExp = Math.floor(t.exp * set.expRate * _rm); let getJexp = Math.floor(t.jexp * set.expRate * _rm);
-    if(!p.records) p.records={playTime:0,totalExp:0,totalZeny:0,mapTime:{}};
-    p.records.totalExp += getExp;
-    log(`✨ EXP +${getExp} JEXP +${getJexp}`, 'system lg-detail');
-    let z=t.zeny[0]+Math.floor(Math.random()*(t.zeny[1]-t.zeny[0])); p.zeny+=z; p.records.totalZeny+=z; log(`💰 +${z}z`,'system lg-detail'); idleTrack(getExp,z); // [UI-①]
-    let got=[]; rollDrops(p, t, {got}, s); logKillSummary(t, getExp, getJexp, z, got);
-    gainBaseExp(p, getExp); gainJobExp(p, getJexp);
-    checkQuestKill(t.name); checkJobQuestKill(t.name);
+    awardKillReward(p,t,p.settings,s);
   }
   for(let dead of G.battles.slice()){
     if(dead.currentHp>0) continue;
@@ -11690,6 +12557,8 @@ function useSkill(name){
     log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail');
     awardKillReward(p,dead,p.settings||{expRate:1,dropRate:1,cardRate:1},s);
   }
+  if(G.combatRecord&&!G.battles.length&&cardHpBefore.some(([mob,hp])=>hp>0&&mob.currentHp<=0))
+    finishCombatRecord('victory');
   if(fell) playerDown(p,s);
   updateUI(); if(!sk.opensModal) closeModal();
 }
@@ -11859,14 +12728,6 @@ function showSkillModal(){
   }
   const targetSkills=Object.keys(DB.skills).filter(sn=>skillInJobs(DB.skills[sn],tabJobSet));
   if(!targetSkills.includes(selectedSkillName)) selectedSkillName=null;
-window.setSkillToggle = function(skillName, val){
-  let p = G.player;
-  if(!p.skillToggles) p.skillToggles = {};
-  p.skillToggles[skillName] = val;
-  G.skillTiers = null;
-  log(`${val ? '🟢' : '🔴'} <b>[${skillName}]</b> 자동 시전 ${val ? '활성화' : '비활성화'}`, 'system');
-  showSkillModal();
-}
   // 3. 선행 조건에 따른 티어(계층) 계산기
   function getTier(sn, visited = new Set()) {
     if(visited.has(sn)) return 0; // 순환참조 방지
@@ -11927,27 +12788,8 @@ window.setSkillToggle = function(skillName, val){
 // 독립적인 패시브/보조 트리(SP 회복력 등)는 우측에 20px 마진을 주어 완전히 분리
       let extraMargin = (uiOrders[sn] === 0) ? 'margin-right:20px;' : '';
 	  
-      let isActive = sk.type === '액티브';
-let togOn = true;
-if(isActive && p.skillToggles && p.skillToggles[sn] === false) togOn = false;
-
-let togHtml = '';
-if(isActive && myLv > 0){
-  togHtml = `<div class="sk-tog" style="display:flex;gap:0;margin-top:2px;">
-    <button onclick="event.stopPropagation();setSkillToggle('${sn}',true)"
-      style="flex:1;padding:2px 0;font-size:11px;
-             border:1px solid ${togOn?'var(--blue-light)':'#ccc'};
-             background:${togOn?'var(--blue-light)':'#f0f0f0'};
-             color:${togOn?'#fff':'#66747e'};
-             border-radius:2px 0 0 2px;cursor:pointer;">자동</button>
-    <button onclick="event.stopPropagation();setSkillToggle('${sn}',false)"
-      style="flex:1;padding:2px 0;font-size:11px;
-             border:1px solid ${!togOn?'#e74c3c':'#ccc'};
-             background:${!togOn?'#e74c3c':'#f0f0f0'};
-             color:${!togOn?'#fff':'#66747e'};
-             border-radius:0 2px 2px 0;cursor:pointer;">수동</button>
-  </div>`;
-}
+      const key=myLv>0&&skillSlot(sn);
+      const togHtml=key?`<div style="text-align:center;font-size:11px;color:var(--text)">${key.toUpperCase()} · ${skillMode(sn)}</div>`:'';
 
 h += `<div id="sknode-${sn}" onclick="selectSkill('${sn}')" class="sk-node" style="width:${currentSkillTab===3?'128px':'62px'}; border:2px solid ${bdColor}; border-radius:4px; background:${bg}; opacity:${op}; cursor:pointer; transition:0.2s; position:relative; ${selBox}">
   <div style="font-size:20px; text-align:center; padding:4px 0; background:#f2f7fa; border-bottom:1px solid ${bdColor}; border-radius:2px 2px 0 0; ${!reqMet?'filter:grayscale(1)':''}">${sk.emoji}</div>
@@ -12076,7 +12918,8 @@ function selectSkill(name){
       </div>
     </div>
     <div style="font-size:11px; color:var(--text-dim); line-height:1.4;">${sk.desc}</div>
-    ${matTxt}${reqTxt}
+${matTxt}    ${reqTxt}
+    ${isLearned&&sk.type!=='패시브'?skillControls(name):''}
   `;
 
   let panel = document.getElementById('skill-detail-panel');
@@ -12308,6 +13151,9 @@ function showCodexModal(tab = 'all'){
   h += `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; max-height:60vh; overflow-y:auto; padding-right:4px;">`;
 
   if (tab !== 'card') {
+      const stats=calcStats();
+      const pct=value=>value.toLocaleString('ko-KR',{maximumFractionDigits:6})+'%';
+      h+='<div style="font-size:11px;color:var(--text-dim);margin-bottom:8px">처치한 몬스터의 현재 보상입니다. 드롭률이 달라지면 기본 → 현재 순으로 표시합니다.</div>';
       let sortedKeys = Object.keys(DB.monsters).sort((a,b) => parseInt(a) - parseInt(b));
       sortedKeys.forEach(k => {
         let m = DB.monsters[k];
@@ -12343,16 +13189,14 @@ function showCodexModal(tab = 'all'){
               </div>
             </div>`;
         } else {
-            let dropsHtml = '';
-            if(m.drops) {
-              let dropArr = [];
-              Object.keys(m.drops).forEach(dk => {
-                let chance = m.drops[dk];
-                let color = chance <= 1 ? '#c0392b' : (chance < 10 ? '#2980b9' : '#27ae60');
-                dropArr.push(`<span style="color:${color}">${dk}(${chance}%)</span>`);
-              });
-              dropsHtml = dropArr.join(', ');
-            } else dropsHtml = '<span style="color:var(--text-dim)">없음</span>';
+            const {exp,jexp}=monsterExp(p,m,p.settings,stats);
+            const [low,high]=m.zeny||[0,0];
+            const zeny=low===high?low:low+'~'+high;
+            const dropsHtml=Object.entries(m.drops||{}).filter(([name])=>DB.items[name]).map(([name,base])=>{
+              const chance=monsterDropRate(p,stats,DB.items[name],base);
+              const pair=pct(base)===pct(chance)?pct(chance):pct(base)+' → '+pct(chance);
+              return `<div style="display:flex;justify-content:space-between;gap:5px;padding:2px 0;flex-wrap:wrap"><span>${name}</span><span style="color:var(--text-dim);white-space:nowrap">${pair}</span></div>`;
+            }).join('');
 
             let nameColor = isBoss ? 'var(--red)' : 'var(--text)';
             let bgStyle = isBoss ? 'background:linear-gradient(135deg, #fffcfc 0%, #fff 100%); border-color:#fadbd8;' : 'background:#fff;';
@@ -12374,7 +13218,10 @@ function showCodexModal(tab = 'all'){
                   📍 ${mapStr}
                 </div>
                 <div style="font-size:11px; color:var(--text); line-height:1.3;">
-                  🎁 ${dropsHtml}
+                  <b style="display:block;margin:5px 0">EXP +${exp.toLocaleString()} · JEXP +${jexp.toLocaleString()}</b>
+                  <div style="margin-bottom:3px">기본 제니 ${zeny}z</div>
+                  <details class="codex-hit" ontoggle="if(this.open)this.lastElementChild.innerHTML=damageDetails(DB.monsters[this.dataset.id])" data-id="${k}"><summary style="cursor:pointer;padding:6px 0">피해 계산</summary><div></div></details>
+                  <details class="codex-drops"><summary style="cursor:pointer;padding:6px 0">🎁 드롭률 보기</summary>${dropsHtml||'드롭 아이템 없음'}</details>
                 </div>
               </div>
             </div>`;
@@ -13629,17 +14476,31 @@ function getInitialDistance(player) {
 
 // 원작의 소환판: 부하로 불려 나오면 경험치가 적고 카드·파편을 떨어뜨리지 않는다(타나토스의 고뇌·슬픔·절망·증오)
 function summonedForm(m){ return m && m.summoned ? Object.assign({}, m, m.summoned) : m; }
-function spawnMvpSlaves(mvpMon, initDist){
-  if(!mvpMon.slaves || !mvpMon.slaves.length) return;
-  let slaveNames = [];
-  mvpMon.slaves.forEach(([sid,cnt])=>{
-    let sm = summonedForm(DB.monsters[String(sid)]); if(!sm) return;
-    for(let i=0;i<cnt;i++){
-      G.battles.push(createCombatMonster(sid,sm,{currentHp:sm.hp,maxHp:sm.hp,statusEffects:{},distance:initDist,isSlave:true}));
-      slaveNames.push(sm.emoji+sm.name);
+function bossFollowers(boss){
+  return G.battles.filter(m=>m.isSlave&&m.masterId===boss.entityId&&m.currentHp>0);
+}
+function spawnMvpSlaves(boss,initDist,group=boss.slaves){
+  if(!group?.length) return;
+  ensureCombatWorld();
+  const names=[];
+  for(const [id,count] of group){
+    const sm=summonedForm(DB.monsters[String(id)]);
+    if(!sm) continue;
+    for(let i=0;i<count;i++){
+      G.battles.push(createCombatMonster(id,sm,{currentHp:sm.hp,maxHp:sm.hp,statusEffects:{},distance:initDist,isSlave:true,masterId:boss.entityId}));
+      recordCombatEvent('monster_join',{monster:sm.name,source:'legacy_mvp_slave',masterId:boss.entityId});
     }
-  });
-  if(slaveNames.length) log(`👥 슬레이브 소환: ${slaveNames.join(', ')}`, 'warning');
+    names.push(sm.name+(count>1?' ×'+count:''));
+  }
+  if(names.length) log('👥 <b>'+boss.name+'</b> 소환 · '+names.join(', '),'warning');
+}
+function dismissBossFollowers(boss){
+  const alive=bossFollowers(boss);
+  for(const m of alive) G.battles.splice(G.battles.indexOf(m),1);
+  if(alive.length){
+    recordCombatEvent('summons_dismissed',{masterId:boss.entityId,count:alive.length});
+    log('👥 '+boss.name+'의 부하 '+alive.length+'마리가 물러났습니다.','system combat');
+  }
 }
 
 // ══════════════════════════════════════════════
@@ -13745,7 +14606,7 @@ function updateZoneHud(){
     h+=`<span class="zone-chip regen" title="다음 몬스터 리젠 대기">💤 ${Math.ceil(wait/1000)}s<span class="zc-bar"><span class="zc-fill" style="width:${pct}%"></span></span></span>`;
   }
   el.innerHTML=h;
-  if(!G.silentMode){ updateActionStatus(); renderSituation(); townChatTick(); } // [P1-13 2차] 리젠 카운트다운·상태 전환을 같은 0.5초 주기로 · 마을 외침
+  if(!G.silentMode){ updateActionStatus(); updateBossAction(p); renderSituation(); townChatTick(); } // [P1-13 2차] 리젠 카운트다운·상태 전환을 같은 0.5초 주기로 · 마을 외침
 }
 function startZoneHudTimer(){
   if(G._zoneHudTimer) clearInterval(G._zoneHudTimer);
@@ -13908,10 +14769,11 @@ function noteBossRoomKill(mon){
 }
 function spawnBossEncounter(gid, initDist){
   let p = G.player, mvpMon = DB.monsters[String(gid)]; if(!mvpMon) return false;
+  G.pendingBossEncounter=null;
   G.battles.push(createCombatMonster(gid,mvpMon,{currentHp:mvpMon.hp,maxHp:mvpMon.hp,statusEffects:{},distance:initDist,isMvp:true}));
   if(!p.seenCount) p.seenCount = {};
   p.seenCount[mvpMon.name] = (p.seenCount[mvpMon.name]||0) + 1;
-  spawnMvpSlaves(mvpMon, initDist);
+  spawnMvpSlaves(G.battles.at(-1),initDist);
   logSep();
   logMvpAppear(mvpMon);
   ensureCombatRecord();
@@ -13921,16 +14783,28 @@ function spawnBossEncounter(gid, initDist){
 // 하단 「흔적」 — 기척 1회를 소모해 다음 출현을 보스로 지정한다. 자동사냥이 꺼져 있으면 켠다.
 function challengeBoss(){
   let p = G.player; if(!p) return;
-  let md = DB.maps[G.currentMap]; if(!md || !md.hasMvp) return;
+  let md=getMap(G.currentMap); if(!md?.hasMvp||md.bossRoom||p.hp<=0||G.battles.some(m=>m.isMvp)) return;
   let gid = String(md.hasMvp), r = getBossRecord(p, gid), mon = DB.monsters[gid];
   if(!mon || !r || !r.charges) return;
   if(!isBossAlive(p, gid, Date.now())){ notify(`${mon.name}은(는) 아직 돌아오지 않았습니다.`, 'gold'); return; }
-  if(G.pendingBossEncounter === gid){ notify('이미 흔적을 쫓고 있습니다.', 'gold'); return; }
+  if(G.pendingBossEncounter===gid){
+    G.pendingBossEncounter=null;
+    updateBossAction(p);
+    notify('추적 취소 · 기척을 쓰지 않았습니다.','gold');
+    return;
+  }
+  const members=(mon.slaves||[]).map(([id,count])=>DB.monsters[id].name+' ×'+count);
+  const stats=calcStats(), chance=weaponRates(stats,mon).chance;
+  const damage=estimatedMonsterBasicDamage(p,stats,mon);
+  const place=mapKey(G.currentMap);
   openModal(`${mon.emoji} ${mon.name}의 흔적`,
     `<div style="line-height:1.7">Lv.${mon.lv} · HP ${Number(mon.hp).toLocaleString()} · ${mon.element||''} ${mon.race||''}<br>`+
-    `내 캐릭터: Lv.${p.baseLv} · HP ${p.hp}/${p.maxHp}<br>`+
-    `<span style="color:var(--text-dim)">기척 1회(보유 ${r.charges})를 소모합니다. 지금 교전이 끝나면 다음 출현으로 나타납니다.</span></div>`,
+    `<b>내 HP ${p.hp}/${p.maxHp}</b> · 평타 명중 ${chance}%<br>보스 평타 한 대에 예상 피해 ${damage.toLocaleString()}<br>`+
+    (members.length?`<div style="margin:8px 0;padding:8px;background:var(--bg-deep)">부하 · ${members.join(' / ')}<br>보스 처치 시 남은 부하는 보상 없이 물러납니다.</div>`:'')+
+    `<span style="color:var(--text-dim)">다음 교전에서 보스가 나타날 때 기척 1회를 씁니다. (보유 ${r.charges}회)</span></div>`,
     [{label:'흔적을 쫓는다', cls:'danger', action:()=>{
+        if(G.player!==p||p.hp<=0||mapKey(G.currentMap)!==place||G.battles.some(m=>m.isMvp)||
+           !r.charges||!isBossAlive(p,gid,Date.now())||String(md.hasMvp)!==gid) return;
         G.pendingBossEncounter = gid;
         log(`👣 <b>${mon.name}</b>의 흔적을 쫓기 시작했다.`, 'location');
         if(!G.autoHunt) toggleHunt();
@@ -13973,7 +14847,7 @@ function spawnMonsters(){
   if(bossGid && G.pendingBossEncounter === bossGid){
     G.pendingBossEncounter = null;
     let r = getBossRecord(p, bossGid);
-    if(r && r.charges > 0 && isBossAlive(p, bossGid, Date.now()) && spawnBossEncounter(bossGid, initDist)){ r.charges--; return; }
+    if(r && r.charges > 0 && isBossAlive(p, bossGid, Date.now()) && spawnBossEncounter(bossGid, initDist)){ r.charges--; r.priorityPending=false; updateBossAction(p); return; }
   }
   // ── [보스 우선 탐사] 이긴 적 있는 보스가 리젠됐으면 먼저 조우 (리젠당 1회) ──
   if(bossGid && bossMode === '보스우선탐사'){
@@ -14099,12 +14973,10 @@ setInterval(() => {
 
   if(!p.records) p.records = { playTime: 0, totalExp: 0, totalZeny: 0, mapTime: {} };
   if(!p.achieves) p.achieves = [];
-  if(!p.options) p.options = {};
-  // 신규 옵션 누락 시 기본값 보완 (레거시 세이브 호환)
-  const _optDef = { huntStyle:'immediate', workMode:false, hpPotPct:40, spPotPct:0, healHpPct:60, buffFreq:0, bossMode:'기척기록', useBuffNpc:false, respawnMin:0, respawnMax:2, zoneKillTh:50 };
-  Object.keys(_optDef).forEach(k=>{ if(!(k in p.options)) p.options[k]=_optDef[k]; });
+  combatOptions(p);
 
   p.records.playTime++;
+  countHuntSecond();
   if(G.currentMap) {
     p.records.mapTime[G.currentMap] = (p.records.mapTime[G.currentMap] || 0) + 1;
   }
@@ -14160,6 +15032,20 @@ function formatTime(sec) {
   return `${h>0?h+'시간 ':''}${m}분 ${s}초`;
 }
 
+function huntStatsTable(records){
+  const entries=Object.entries(records.huntsByMap||{}).filter(([key,r])=>getMap(key)&&r&&(r.seconds||r.kills));
+  const score=r=>r.seconds>=60?huntPerMinute(r,'exp'):-1;
+  entries.sort((a,b)=>score(b[1])-score(a[1])||b[1].seconds-a[1].seconds);
+  const rows=entries.map(([key,r])=>{
+    const rates=r.seconds>=60
+      ?`<td>${score(r).toLocaleString()}</td><td>${huntPerMinute(r,'zeny').toLocaleString()}</td>`
+      :'<td colspan="2">1분 미만</td>';
+    return `<tr><th scope="row">${mapLabel(key)}<small>${formatTime(r.seconds)} · ${r.kills.toLocaleString()}마리</small></th>${rates}</tr>`;
+  });
+  return `<section style="margin-top:12px"><b>지역별 자동사냥</b>
+    ${rows.length?`<table class="hunt-stats"><thead><tr><th>지역</th><th>EXP/분</th><th>제니/분</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:''}
+    <div style="color:var(--text-dim);font-size:11px">지역마다 온라인 자동사냥 1분부터 분당 획득량을 표시합니다. 출현 대기 시간을 포함하고 지출은 빼지 않습니다.</div></section>`;
+}
 function showRecordModal() {
   let p = G.player; if(!p) return;
   if(!p.records) p.records = { playTime: 0, totalExp: 0, totalZeny: 0, mapTime: {} };
@@ -14177,139 +15063,78 @@ function showRecordModal() {
     <div style="border-bottom:1px solid var(--border); margin-bottom:5px; padding-bottom:5px;"><b>⚔️ 총 처치 몬스터:</b> ${(p.totalKills||0).toLocaleString()} 마리</div>
     <div style="border-bottom:1px solid var(--border); margin-bottom:5px; padding-bottom:5px;"><b>✨ 누적 획득 경험치:</b> ${(r.totalExp||0).toLocaleString()} EXP</div>
     <div style="border-bottom:1px solid var(--border); margin-bottom:5px; padding-bottom:5px;"><b>💰 누적 획득 제니:</b> ${(r.totalZeny||0).toLocaleString()} z</div>
-    <div style="border-bottom:1px solid var(--border); margin-bottom:5px; padding-bottom:5px;"><b>📍 최애 사냥터:</b> ${favMap} <span style="color:var(--text-dim);">(${formatTime(r.mapTime[favMap]||0)} 체류)</span></div>
+    <div style="border-bottom:1px solid var(--border); margin-bottom:5px; padding-bottom:5px;"><b>📍 가장 오래 머문 지역:</b> ${favMap==='없음'?favMap:mapLabel(favMap)} <span style="color:var(--text-dim);">(${formatTime(r.mapTime[favMap]||0)} 체류)</span></div>
     <div style="border-bottom:1px solid var(--border); margin-bottom:5px; padding-bottom:5px;"><b>🎯 동네북 몬스터:</b> ${favMob} <span style="color:var(--text-dim);">(${maxKills}회 처치)</span></div>
-    <div style="background:#f0f5f9; padding:8px; border-radius:4px; margin-top:10px;">
-      <b style="color:var(--blue-light);">📈 분당 사냥 효율</b><br>
-      경험치: 분당 <b>${effExp.toLocaleString()}</b> EXP<br>
-      제니: 분당 <b>${effZeny.toLocaleString()}</b> z
+    <div style="background:var(--bg-deep);padding:8px;border-radius:4px;margin-top:10px;">
+      <b>전체 플레이 시간 기준 · 마을 포함</b><br>
+      분당 ${effExp.toLocaleString()} EXP · ${effZeny.toLocaleString()} 제니
     </div>
+    ${p.options?.showHuntAnalysis!==false&&r.lastMatchup?'<details><summary style="cursor:pointer;padding:8px 0">최근 사냥 분석</summary>'+huntAnalysisHtml(r.lastMatchup)+'</details>':''}
+    ${huntStatsTable(r)}
   </div>`;
   openModal('📊 플레이 통계 기록', h, [{label:'닫기', action:()=>{}}]);
 }
 
 // [전투설정] 전투 스타일 옵션 — 구 showOptionModal에서 분화
-function showCombatOptionModal() {
-  let p = G.player; if(!p) return;
-  if(!p.options) p.options = {};
-  const _optDef2 = { huntStyle:'immediate', workMode:false, hpPotPct:40, spPotPct:0, healHpPct:60, buffFreq:0, bossMode:'기척기록', useBuffNpc:false, respawnMin:0, respawnMax:2, zoneKillTh:50 };
-  Object.keys(_optDef2).forEach(k=>{ if(!(k in p.options)) p.options[k]=_optDef2[k]; });
-  let o = p.options;
-
-  let h = `<div style="line-height:1.8; font-size:12px;">
-
-    <!-- ■ 사냥 방식 -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <div class="opt-row">
-        <b>⚔️ 사냥 방식</b>
-        <select id="opt-huntStyle">
-          <option value="immediate" ${o.huntStyle==='immediate'?'selected':''}>⚔️ 소극적 — 마주치면 즉시 1마리 처치</option>
-          <option value="aggressive" ${o.huntStyle==='aggressive'?'selected':''}>🔥 공격적 — 행동마다 20% 확률로 추가 합류 (최대 5마리)</option>
-          <option value="wait" ${o.huntStyle==='wait'?'selected':''}>👀 몰이 사냥 — 처음에 최대 3마리를 모아 공격</option>
-        </select>
-      </div>
-      <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">공격적 모드는 매 전투 틱마다 새 몬스터가 합류할 수 있습니다. 세 마리부터 한 마리 늘 때마다 기본·장비 회피가 10%씩 줄어듭니다.</div>
-    </div>
-
-    <!-- ■ 보스 조우 설정 -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <div class="opt-row">
-        <b>👑 보스(MVP) 조우</b>
-        <select id="opt-bossMode">
-          <option value="기척기록" ${normalizeBossMode(o.bossMode)==='기척기록'?'selected':''}>기척 기록 (자동 중 교전 안 함)</option>
-          <option value="보스우선탐사" ${normalizeBossMode(o.bossMode)==='보스우선탐사'?'selected':''}>보스 우선 탐사</option>
-          <option value="조우하지않음" ${normalizeBossMode(o.bossMode)==='조우하지않음'?'selected':''}>조우하지 않음</option>
-        </select>
-      </div>
-      <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">MVP가 있는 맵에서만 적용됩니다. 자동사냥은 보스와 싸우지 않고 기척을 기록합니다 — 기척이 있으면 하단 「흔적」으로 직접 조우하세요. 보스 우선 탐사: 이긴 적 있는 보스가 리젠되면 자동사냥이 먼저 조우합니다.</div>
-    </div>
-
-    <!-- ■ 리젠 대기시간 [전투설정 신규] -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <b>💤 몬스터 리젠 대기시간</b>
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">구역 몬스터 전멸 후 다음 몬스터가 나타날 때까지의 대기시간 범위입니다. (0~0 = 즉시)</div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <span style="width:90px; font-size:11px;">💤 최소~최대</span>
-        <input id="opt-respawnMin" type="number" min="0" max="999" value="${o.respawnMin}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px;">~</span>
-        <input id="opt-respawnMax" type="number" min="0" max="999" value="${o.respawnMax}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px; color:var(--text-dim);">초</span>
-        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 0~2)</span>
-      </div>
-    </div>
-
-    <!-- ■ 구역 자동 전환 [전투설정 신규] -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <b>⚡ 구역 자동 전환 킬 수</b>
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">현재 구역에서 이 수만큼 처치하면 다음 구역으로 자동 이동합니다. (0 = 자동 전환 안 함, 수동 이동만)</div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <span style="width:90px; font-size:11px;">⚡ 처치 수</span>
-        <input id="opt-zoneKillTh" type="number" min="0" max="9999" value="${o.zoneKillTh}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px; color:var(--text-dim);">킬</span>
-        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 50)</span>
-      </div>
-    </div>
-
-    <!-- ■ 자동 포션 -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <b>💊 자동 포션</b>
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">0을 입력하면 자동 사용을 끕니다.</div>
-      <div style="display:flex; gap:10px; align-items:center; margin-bottom:4px;">
-        <label for="opt-hpPotPct" style="width:90px; font-size:11px;">HP 포션</label>
-        <input id="opt-hpPotPct" type="number" min="0" max="99" value="${o.hpPotPct}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px; color:var(--text-dim);">% 미만</span>
-        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 40)</span>
-      </div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <label for="opt-spPotPct" style="width:90px; font-size:11px;">SP 포션</label>
-        <input id="opt-spPotPct" type="number" min="0" max="99" value="${o.spPotPct}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px; color:var(--text-dim);">% 미만</span>
-        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 0)</span>
-      </div>
-    </div>
-
-    <!-- ■ 힐 사용 임계값 -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <b>💚 자동 회복 스킬</b>
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">힐은 잃은 HP와 남은 SP에 맞춰 레벨을 낮춰 씁니다. 응급치료는 HP가 5 이상 줄었을 때 씁니다. 0을 입력하면 끕니다.</div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <label for="opt-healHpPct" style="width:90px; font-size:11px;">남은 HP</label>
-        <input id="opt-healHpPct" type="number" min="0" max="99" value="${o.healHpPct}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px; color:var(--text-dim);">% 미만</span>
-        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 60)</span>
-      </div>
-    </div>
-
-    <!-- ■ 버프 사용 빈도 -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <b>✨ 버프 스킬 사용 빈도</b>
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">0 = 쿨다운 끝나면 즉시 사용 / N = 매 N턴마다 1회만 사용</div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <span style="font-size:11px;">매</span>
-        <input id="opt-buffFreq" type="number" min="0" max="999" value="${o.buffFreq}"
-          style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
-        <span style="font-size:11px;">턴마다 1회 사용 &nbsp;<span style="color:var(--text-dim);">(0 = 제한없음)</span></span>
-      </div>
-    </div>
-
-    <!-- ■ 버프 NPC -->
-    <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
-      <b>🧙 마을 귀환 시 버프 NPC 이용</b>
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">마을 복귀 시 자동으로 버프 NPC를 이용합니다. (미구현 NPC는 무시됩니다)</div>
-      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-        <input type="checkbox" id="opt-useBuffNpc" ${o.useBuffNpc?'checked':''} style="width:14px; height:14px;">
-        <span style="font-size:11px;">민블레인 / 속성 버프 / 엑스트라 버프 NPC 자동 이용</span>
-      </label>
-    </div>
-
+const combatDefaults={huntStyle:'immediate',workMode:false,hpPotPct:40,spPotPct:0,healHpPct:60,buffFreq:0,bossMode:'기척기록',respawnMin:0,respawnMax:2,zoneKillTh:50};
+function combatOptions(p){
+  const o=p.options??={};
+  for(const k in combatDefaults) if(!(k in o)) o[k]=combatDefaults[k];
+  return o;
+}
+function showCombatOptionModal(){
+  const p=G.player; if(!p) return;
+  const o=combatOptions(p);
+  function choose(key,label,choices){
+    const value=key==='bossMode'?normalizeBossMode(o[key]):o[key];
+    const selected=choices.find(x=>x[0]===value)||choices[0];
+    return `<label for="opt-${key}">${label}</label>
+      <select id="opt-${key}" aria-describedby="hint-${key}" onchange="this.nextElementSibling.textContent=this.selectedOptions[0].dataset.hint">
+        ${choices.map(([id,title,hint])=>`<option value="${id}" data-hint="${hint}" ${id===selected[0]?'selected':''}>${title}</option>`).join('')}
+      </select><small id="hint-${key}" aria-live="polite">${selected[2]}</small>`;
+  }
+  function number(key,label,max=99){
+    return `<input type="number" id="opt-${key}" aria-label="${label}" min="0" max="${max}" value="${Number(o[key])}">`;
+  }
+  function check(key,label,on){
+    return `<label class="opt-check"><input type="checkbox" id="opt-${key}" ${on?'checked':''}>${label}</label>`;
+  }
+  const h=`<div class="combat-options">
+    <section>
+      ${choose('huntStyle','사냥 방식',[
+        ['immediate','즉시 공격','적을 만나면 추가로 모으지 않고 바로 공격합니다.'],
+        ['aggressive','공격적 사냥','행동마다 20% 확률로 적이 합류합니다. 최대 5마리까지 늘어나며 3마리부터 회피가 줄어듭니다.'],
+        ['wait','몰이 사냥','처음에 최대 3마리까지 모아 공격합니다. 보스전에서는 바로 공격합니다.']
+      ])}
+      ${choose('bossMode','보스 조우',[
+        ['기척기록','기척 기록','기척을 모읍니다. 흔적을 쫓으면 전투가 시작됩니다.'],
+        ['보스우선탐사','보스 우선 탐사','전에 처치한 보스가 다시 나타나면 먼저 싸웁니다.'],
+        ['조우하지않음','조우하지 않음','자동사냥 중 보스 기척을 모으지 않습니다.']
+      ])}
+      ${check('showHuntAnalysis','최근 사냥 분석 표시',o.showHuntAnalysis!==false)}
+      <small>꺼도 전투 중 상성과 집계는 유지됩니다.</small>
+    </section>
+    <section>
+      <b>자동 포션</b>
+      <div class="opt-pair"><label>HP ${number('hpPotPct','HP 포션')}% 미만</label><label>SP ${number('spPotPct','SP 포션')}% 미만</label></div>
+      <small>0은 사용 안 함 · 한 행동에 HP → 초록 → SP 순으로 하나만 씁니다.</small>
+      ${check('autoGreen','독·침묵·암흑에 초록포션 사용',o.autoGreen!==false)}
+      ${check('autoBerry','HP 포션 소진 시 이그드라실의 열매 사용',o.autoBerry)}
+    </section>
+    <section>
+      <b>핫바 자동 스킬</b>
+      <div><span>회복 스킬</span><label>HP ${number('healHpPct','회복 스킬')}% 미만</label></div>
+      <div><span>버프 간격</span><label>${number('buffFreq','버프 간격',999)}턴</label></div>
+      <small>회복 0%는 사용 안 함 · 버프 0턴은 간격 제한 없음<br>핫바를 길게 눌러 자동 사용을 지정하세요.</small>
+      <details><summary>회복량 선택 기준</summary>HP 포션은 기준까지 채울 수 있는 가장 작은 것부터 씁니다. 힐은 잃은 HP와 남은 SP에 맞춰 레벨을 낮춥니다. 응급치료는 HP가 5 이상 줄었을 때 씁니다.</details>
+    </section>
+    <section>
+      <b>다음 전투와 구역 이동</b>
+      <div><span>다음 출현</span><span>${number('respawnMin','최소 대기 시간',999)} ~ ${number('respawnMax','최대 대기 시간',999)}초</span></div>
+      <div><span>다음 구역</span><label>${number('zoneKillTh','구역 이동 처치 수',9999)}마리 처치 후</label></div>
+      <small>기본 0~2초 · 50마리. 0~0초면 바로 출현하고, 0마리면 수동으로만 이동합니다.</small>
+    </section>
   </div>`;
-
   openModal('⚔️ 전투 설정', h, [
     { label:'적용', cls:'ok', action:()=>{
       o.huntStyle  = document.getElementById('opt-huntStyle').value;
@@ -14323,11 +15148,15 @@ function showCombatOptionModal() {
         const n=document.getElementById('opt-'+key).valueAsNumber;
         return Number.isFinite(n)?Math.min(99,Math.max(0,Math.trunc(n))):fallback;
       };
+      o.showHuntAnalysis=$('opt-showHuntAnalysis').checked;
+      o.autoGreen=$('opt-autoGreen').checked;
+      o.autoBerry=$('opt-autoBerry').checked;
       o.hpPotPct   = readPercent('hpPotPct', 40);
       o.spPotPct   = readPercent('spPotPct', 0);
       o.healHpPct  = readPercent('healHpPct', 60);
       o.buffFreq   = Math.min(999, Math.max(0, parseInt(document.getElementById('opt-buffFreq').value)||0));
-      o.useBuffNpc = !!document.getElementById('opt-useBuffNpc').checked;
+      updateActionStatus();
+      saveLocal();
       log('⚔️ <b>[옵션]</b> 전투 설정이 적용되었습니다.', 'system');
       if(typeof updateZoneHud==='function') updateZoneHud();
     }},
@@ -14534,6 +15363,8 @@ function showDBViewer() {
         if (it.atk)   statParts.push(`ATK+${it.atk}`);
         if (it.def)   statParts.push(`DEF+${it.def}`);
         if (it.mdef)  statParts.push(`MDEF+${it.mdef}`);
+        if(it.healMin!=null) statParts.push(`HP+${it.healMin}~${it.healMax}`);
+        if(it.spMin!=null) statParts.push(`SP+${it.spMin}~${it.spMax}`);
         if (it.heal)  statParts.push(`HP+${it.heal}`);
         if (it.spHeal)statParts.push(`SP+${it.spHeal}`);
         if (it.effect)statParts.push(`효과:${it.effect}`);
@@ -15088,6 +15919,7 @@ const AWAY_RARE_DROP_PCT = 1;          // 원작 드롭률(%) 이하 비카드 �
 const AWAY_MODAL_MIN_MS = 5 * 60000;   // 이보다 짧은 부재는 로그 카드만
 const AWAY_LIST_MAX = 6;
 function _awayFmtMs(ms){
+  if(ms<60000) return Math.floor(ms/1000)+"초";
   let m = Math.round(ms / 60000);
   return m >= 60 ? `${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}` : `${Math.max(1,m)}분`;
 }
@@ -15101,10 +15933,24 @@ function _awayCount(n, est){ return `${n>1?` ×${n}`:''}${est?` <span class="awa
 function awaySummaryLines(summary, full){
   let m = summary.meta || {}, L = [];
   L.push(`${m.timeStr||''}${m.map?` · ${mapLabel(m.map)}`:''}${m.wasCapped?' (최대 12시간치)':''}`);
+  if(m.sampleMs>0){
+    let span = _awayFmtMs(m.sampleMs)+(m.gather?' 채집 계산':' 전투 계산');
+    if(m.restMs>0) span+=' · '+_awayFmtMs(m.restMs)+' 추정';
+    if(summary.ammoOut) span+=' · 화살 소진으로 추정 종료';
+    else if(summary.huntStopped) span+=summary.deathStop?' · 연속 사망으로 중단':' · 사냥 중단';
+    else if(summary.noSample) span+=' · 일반 몬스터 처치 기록이 없어 추가 보상 없음';
+    L.push(span);
+  }
   let nums = [`⚔ 처치 <b>${(summary.kills||0).toLocaleString()}</b>`, `✨ EXP <b>+${(summary.exp||0).toLocaleString()}</b>`];
   if(summary.jexp) nums.push(`JEXP +${summary.jexp.toLocaleString()}`);
   if(summary.zeny) nums.push(`💰 <b>+${summary.zeny.toLocaleString()}z</b>`);
   L.push(nums.join(' · '));
+  if(summary.expLoss){
+    const net=summary.exp-summary.expLoss;
+    L.push('사망 손실 반영 후 EXP '+(net>0?'+':'')+net.toLocaleString());
+  }
+  const used=Object.entries(summary.used||{});
+  if(used.length) L.push('사용 · '+used.map(([k,n])=>k+' ×'+n.toLocaleString()).join(', '));
   let ups = [];
   if(m.lv && m.lv[1] > m.lv[0]) ups.push(`Base Lv ${m.lv[0]}→<b>${m.lv[1]}</b>`);
   if(m.jlv && m.jlv[1] > m.jlv[0]) ups.push(`Job Lv ${m.jlv[0]}→<b>${m.jlv[1]}</b>`);
@@ -15117,7 +15963,8 @@ function awaySummaryLines(summary, full){
   let rare = _awayGroup(evs.filter(e=>e.kind==='rare'), x=>x.item);
   rare.slice(0, full ? rare.length : 3).forEach(g=>ev.push(`💎 희귀 드롭: <b>${g.x.item}</b>${_awayCount(g.n,g.est)}`));
   if(!full && rare.length > 3) ev.push(`💎 그 밖의 희귀 드롭 ${rare.length-3}종`);
-  if(summary.deaths) ev.push(`💀 ${summary.deaths}회 쓰러짐 (휴식 후 사냥터로 복귀)`);
+  if(summary.deaths) ev.push(`💀 ${summary.deaths}회 쓰러짐 · 경험치 손실 ${(summary.expLoss||0).toLocaleString()} EXP`);
+  if(summary.deathStop) ev.push('🛑 같은 사냥터에서 처치 없이 두 번 쓰러져 자동사냥을 멈췄습니다.');
   if(summary.companion) ev.push(summary.companion);
   if(m.potOut) ev.push('🧪 자동 회복약이 떨어졌다 — 보충 필요');
   if(ev.length){ L.push('<b>주요 사건</b>'); ev.forEach(x=>L.push('&nbsp;&nbsp;' + x)); }
@@ -15127,8 +15974,6 @@ function awaySummaryLines(summary, full){
     let shown = full ? keys : keys.slice(0, AWAY_LIST_MAX);
     L.push(`🎁 아이템 ${keys.length}종 ${total.toLocaleString()}개: ` + shown.map(k=>`${k}×${summary.items[k]}`).join(', ') + (shown.length < keys.length ? ` 외 ${keys.length-shown.length}종` : ''));
   }
-  if(m.restMs > 0 && m.sampleMs > 0)
-    L.push(`<span class="away-note">처음 ${_awayFmtMs(m.sampleMs)}은 실제 기록, 이후 ${_awayFmtMs(m.restMs)}은 그 비율로 추정한 결과입니다.</span>`);
   return L;
 }
 // 다른 창(귀환 선물·스탯 환급 등)이 열려 있으면 닫힐 때까지 기다렸다 띄운다
@@ -15151,7 +15996,7 @@ function showAwaySummaryModal(summary){
 function processOfflineTicks(elapsedMs, resume = true) {
   // [동반자] 헤드리스 표본이 시계를 과거로 돌리기 전에, 실제 시각으로 펫 시간을 한 번만 진행 (P3-10)
   let companionRes = (G.player && typeof companionAdvance==='function') ? companionAdvance(G.player, Date.now()) : null;
-  if(!G.autoHunt || !G.player) return;
+  if(!G.autoHunt || !G.player || G.huntRest) return;
   if((getMap(G.currentMap)||{}).bossRoom){ log('🔮 보스 방에서는 자리를 비운 동안의 사냥이 진행되지 않습니다.','system'); return; }
   let huntMap = G.currentMap; // 오프라인 처리 전 사냥 맵 저장
   let s = calcStats();
@@ -15166,13 +16011,16 @@ function processOfflineTicks(elapsedMs, resume = true) {
   let p = G.player;
   let kc0 = Object.assign({}, p.killCount || {});
   let inv0 = Object.assign({}, p.inventory || {});
-  let lv0 = p.baseLv||1, jl0 = p.jobLv||1, pot0 = AUTO_HP_POTS.reduce((a,n)=>a+(inv0[n]||0),0);
+  let lv0 = p.baseLv||1, jl0 = p.jobLv||1, pot0 = autoHpItems(p).reduce((a,n)=>a+(inv0[n]||0),0);
 
   // [P0-02③④] 온라인 엔진(huntTick→processTurn)을 그대로 N틱 돌린다.
   // 구버전은 여기서 _silentTurn() 이라는 별도 축약 전투식을 돌렸다 — 아래 함수 주석 참조.
   runHeadlessTicks(ticks, tickMs, summary, huntMap);
   let sampleMs = summary.ticksRun * tickMs;
-  extrapolateOffline(p, summary, kc0, inv0, effMs - sampleMs, sampleMs, huntMap);
+  // 새로 주운 포션과 화살도 포함해 실제로 소모한 수량을 구한다.
+  summary.used = offlineUsage(inv0, p.inventory, summary.items);
+  const restMs = effMs - sampleMs;
+  if(restMs >= tickMs) extrapolateOffline(p, summary, kc0, restMs, sampleMs, huntMap);
   let ns = calcStats(); p.maxHp = ns.maxHp; p.maxSp = ns.maxSp;
   p.hp = Math.min(p.hp, p.maxHp); p.sp = Math.min(p.sp, p.maxSp);
 
@@ -15182,17 +16030,17 @@ function processOfflineTicks(elapsedMs, resume = true) {
   let timeStr = offSec >= 3600 ? `${Math.floor(offSec/3600)}시간 ${Math.floor((offSec%3600)/60)}분`
               : offSec >= 60   ? `${Math.floor(offSec/60)}분 ${offSec%60}초`
               : `${offSec}초`;
-  log(`🌙 <b>[오프라인 사냥 보상]</b> 자리를 비운 <b>${timeStr}</b>동안 자동 사냥이 진행되었습니다.${wasCapped?' (최대 12시간치 적용)':''}${summary.timeCapped?' (계산 시간 상한 도달 — 일부 구간 생략)':''}`, 'level-up');
+  log(`🌙 <b>[오프라인 사냥 보상]</b> 자리를 비운 시간 <b>${timeStr}</b> · ${summary.deathStop?'연속 사망으로 사냥 중지':'자동사냥 정산 완료'}${wasCapped?' (최대 12시간치 적용)':''}${summary.timeCapped?' (전투 계산 시간 상한 도달)':''}`, 'level-up');
   // [방치 요약] 세부 수치·사건은 요약 카드 하나로. 오래 비웠으면 창으로도 보여준다
-  summary.meta = { elapsedMs, timeStr, wasCapped, map:huntMap, sampleMs, restMs:Math.max(0, effMs - sampleMs),
+  summary.meta = { elapsedMs, timeStr, wasCapped, map:huntMap, gather:!!companionGatherSpot(huntMap), sampleMs, restMs:summary.estimatedMs||0,
     lv:[lv0, p.baseLv||1], jlv:[jl0, p.jobLv||1],
-    potOut: pot0 > 0 && AUTO_HP_POTS.reduce((a,n)=>a+((p.inventory||{})[n]||0),0) === 0 };
+    potOut: pot0 > 0 && autoHpItems(p).reduce((a,n)=>a+((p.inventory||{})[n]||0),0) === 0 };
   logEvent('system', awaySummaryLines(summary, false), '자리를 비운 동안');
   if(elapsedMs >= AWAY_MODAL_MIN_MS) showAwaySummaryModal(summary);
   logSep();
   // 오프라인 처리 중 사망으로 마을에 있으면 원래 사냥 맵으로 복귀 → 자동사냥 즉시 재개
   // (재접속 정산은 resume:false — 위치는 마지막 안전지역 규칙을 호출부가 적용)
-  if(resume && isSafeMap(G.currentMap) && huntMap && !isSafeMap(huntMap)){
+  if(resume && !summary.huntStopped && isSafeMap(G.currentMap) && huntMap && !isSafeMap(huntMap)){
     G.currentMap = huntMap;
     log(`🗺️ <b>[${mapLabel(G.currentMap)}]</b>으로 복귀하여 사냥을 재개합니다.`, 'system');
   }
@@ -15203,10 +16051,20 @@ function processOfflineTicks(elapsedMs, resume = true) {
 // [P1-11] 표본 구간의 비율로 나머지 시간을 채운다. 보상은 전부 기존 경로로 흘린다 —
 // 처치마다 awardKillReward(EXP·레벨업·제니·드롭 굴림·퀘스트 카운트), 사망은 온라인과 같은 1% EXP 손실.
 // 비율을 곱해 한 번에 더하지 않는 이유: 레벨업 중간 정산과, 0.01% 카드가 표본에 0장이면 영원히 0장이 되는 문제.
-function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
+function offlineUsage(before, after, drops){
+  const used={};
+  for(const k of new Set([...Object.keys(before),...Object.keys(drops)])){
+    const n=(before[k]||0)+(drops[k]||0)-(after[k]||0);
+    if(n>0) used[k]=n;
+  }
+  return used;
+}
+
+function extrapolateOffline(p, summary, kc0, restMs, sampleMs, huntMap){
   if(restMs <= 0 || sampleMs <= 0 || summary.huntStopped) return;
   if(companionGatherSpot(huntMap)){ // 채집 길은 처치가 없다 — 남은 시간만큼 풀을 마저 캔다
     summary.phase = 'extrapolate';
+    summary.estimatedMs=restMs;
     for(let i = Math.floor(restMs / COMPANION_SPOT_MS); i > 0; i--) companionGatherAtSpot(p, { map:huntMap, silent:true, summary });
     return;
   }
@@ -15218,20 +16076,38 @@ function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
     let d = (p.killCount[n]||0) - (kc0[n]||0);
     if(d > 0){ dist.push([n, d]); sampleKills += d; }
   }
-  if(!sampleKills) return;
+  if(!sampleKills){ summary.noSample=true; return; }
   let factor = restMs / sampleMs;
-  // 소모품: 표본에서 줄어든 만큼 같은 속도로 더 쓴다. 탄약(ammo)이 바닥나면 공격 불가라 거기서 외삽을 끊고,
-  // 포션 등은 바닥나도 사냥은 계속되므로 재고만 0으로 막는다.
-  let used = [];
-  for(let k in inv0){
-    let d = (inv0[k]||0) - ((p.inventory&&p.inventory[k])||0);
-    if(d <= 0) continue;
-    used.push([k, d]);
-    let it = DB.items[k];
-    if(it && it.ammo) factor = Math.min(factor, ((p.inventory&&p.inventory[k])||0) / d);
+  // 온라인처럼 장전한 종류가 떨어지면 다음 화살로 이어 쏜다.
+  const used=Object.entries(summary.used);
+  const shots=used.reduce((sum,[k,n])=>sum+(DB.items[k]?.ammo?n:0),0);
+  if(shots){
+    const stock=Object.entries(p.inventory).reduce((sum,[k,n])=>sum+(DB.items[k]?.ammo?n:0),0);
+    if(stock<shots*factor){
+      factor=stock/shots;
+      summary.ammoOut=true;
+    }
   }
-  let extraKills = Math.round(sampleKills * factor);
-  if(extraKills <= 0) return;
+  if(factor<=0) return;
+  const extraKills=Math.round(sampleKills*factor);
+  summary.estimatedMs=Math.round(sampleMs*factor);
+  const spend=(k,n)=>{
+    const count=Math.min(p.inventory[k]||0,n);
+    if(!count) return;
+    summary.used[k]=(summary.used[k]||0)+count;
+    p.inventory[k]-=count;
+    if(!p.inventory[k]) delete p.inventory[k];
+  };
+  for(const [k,n] of used) if(!DB.items[k]?.ammo) spend(k,Math.round(n*factor));
+  let remaining=Math.round(shots*factor);
+  while(remaining>0){
+    const k=currentArrow(p,DB);
+    if(!k) break;
+    const n=Math.min(remaining,p.inventory[k]);
+    spend(k,n);
+    remaining-=n;
+  }
+  if(!extraKills) return;
   let deathRate = summary.deaths / sampleKills;
   let monByName = {};
   Object.values(DB.monsters).forEach(m => { if(m && m.name && !monByName[m.name]) monByName[m.name] = m; });
@@ -15252,21 +16128,13 @@ function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
       if(mon) awardKillReward(p, mon, p.settings || {}, s);
       if(Math.random() < deathRate){
         summary.deaths++;
-        if(p.baseLv > 1 && p.baseLv < 99){
-          let expLoss = Math.floor(baseExpNeed(p) * 0.01);
-          if(expLoss > 0) p.baseExp = Math.max(0, p.baseExp - expLoss);
-        }
+        applyDeathLoss(p,summary);
       }
     }
     extrapolateBossSightings(p, summary, factor, huntMap); // [보스 기척]
   } finally {
     G.silentMode = false; G.silentSummary = null;
   }
-  used.forEach(([k, d]) => {
-    if(!p.inventory || !p.inventory[k]) return;
-    p.inventory[k] = Math.max(0, p.inventory[k] - Math.round(d * factor));
-    if(p.inventory[k] === 0) delete p.inventory[k];
-  });
   summary.kills += (p.totalKills||0) - k0;
   summary.exp   += (p.records.totalExp||0) - e0;
   summary.zeny  += (p.records.totalZeny||0) - z0;
@@ -15320,6 +16188,7 @@ function runHeadlessTicks(nTicks, tickMs, summary, huntMap){
         summary.deaths++;
         G.battles = [];
         p.hp = p.maxHp; p.sp = p.maxSp;
+        if(summary.deathStop){i++;break;}
         G.currentMap = huntMap;
         i += restTicks; simT += restTicks * tickMs;
       }
@@ -15343,15 +16212,16 @@ function runHeadlessTicks(nTicks, tickMs, summary, huntMap){
 
 // Page Visibility API: 탭/창 전환 감지
 document.addEventListener('visibilitychange', ()=>{
-  if(!G.player||!G.autoHunt) return;
+  if(!G.player||!G.autoHunt||G.huntRest) return;
   if(document.hidden){
+    if(G.combatWorld) delete G.combatWorld.lastSwing;
     G.lastTickTime = Date.now();
     clearTimeout(G.huntTimer); // [P0-02②] 숨김 즉시 중단 — 복귀까지 미루면 백그라운드 틱과 오프라인 시뮬이 격친다
   } else {
     if(G.lastTickTime && G.autoHunt){
       let elapsed = Date.now() - G.lastTickTime;
       if(elapsed > 3000) processOfflineTicks(elapsed);
-      scheduleTickAspd(500);
+      if(G.autoHunt) scheduleTickAspd(500);
     }
     G.lastTickTime = null;
   }
@@ -19174,6 +20044,47 @@ function drawJobTreeLines(kind){
 // ══════════════════════════════════════════════════
 const HOTBAR_KEYS = ['q','w','e','r','a','s','d','f','z','x','c','v'];
 
+const MANUAL_SKILLS=new Set(['죽은척하기','몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
+        '파머시','화살 제조','단검 제작','검 제작','양손검 제작','도끼 제작','너클 제작','메이스 제작','창 제작',
+        '철 제조','속성석 제조','강철 제조','노점 개설',
+        '포션 피쳐']);
+function canAutoSkill(name){
+  const sk=DB.skills[name];
+  return sk&&['액티브','버프'].includes(sk.type)&&typeof sk.effect==='function'&&!MANUAL_SKILLS.has(name);
+}
+function skillSlot(name){
+  return HOTBAR_KEYS.find(k=>G.player.hotbar?.[k]?.type==='skill'&&G.player.hotbar[k].name===name);
+}
+function skillMode(name){
+  return canAutoSkill(name)&&G.player.skillToggles?.[name]!==false?'자동':'수동';
+}
+function skillControls(name,key){
+  const slot=key||skillSlot(name);
+  const auto=canAutoSkill(name);
+  const on=skillMode(name)==='자동';
+  const empty=HOTBAR_KEYS.find(k=>!G.player.hotbar?.[k]);
+  const status=slot?(on?'자동 사용':'직접 사용만'):empty?'핫바 미등록':'핫바가 가득 찼습니다';
+  const button=(text,mode)=>`<button class="m-btn" onclick="setHotbarMode('${name}',${mode},'${key||''}')">${text}</button>`;
+  const controls=slot?(auto?button(on?'수동으로 변경':'자동으로 변경',!on):''):
+    empty?((auto?button('자동 등록',true):'')+button('수동 등록',false)):'';
+  return `<div class="hb-mode"><span>${key?getHotbarEmoji(G.player.hotbar[key])+' '+name+' · ':slot?slot.toUpperCase()+' · ':''}${status}</span>${controls}</div>`;
+}
+function setHotbarMode(name,auto,key){
+  const p=G.player;
+  const slot=key||skillSlot(name)||HOTBAR_KEYS.find(k=>!p.hotbar?.[k]);
+  if(!slot||!getEffectiveSkills(p,calcStats())[name]||(auto&&!canAutoSkill(name))) return;
+  if(!p.hotbar) p.hotbar={};
+  if(!p.hotbar[slot]) p.hotbar[slot]={type:'skill',name};
+  if(canAutoSkill(name)){
+    if(!p.skillToggles) p.skillToggles={};
+    p.skillToggles[name]=auto;
+  }
+  G.skillTiers=null;
+  renderHotbar();
+  if(key) openHotbarModal(key);
+  else showSkillModal();
+}
+
 const HOTBAR_ACTIONS = {
   '도망': { emoji:'🏃', desc:'전투 이탈 (쿨타임 30턴, 아이템 불필요)' },
   '구역 전진': { emoji:'⏩', desc:'다음 구역으로 이동 (전투 중 불가)' }, // [2-9]
@@ -19260,7 +20171,8 @@ function renderHotbar(stats){
       if(cdTxt) stCls+=' cd';
       if(slot.type==='skill'){
         const skill=DB.skills[slot.name];
-        if(skill&&p.sp<skillSpCost(skill,levels[slot.name]||1,stats)) stCls+=' nosp';
+        const level=BOLT_ELEMENTS[slot.name]&&skillMode(slot.name)==='자동'?1:levels[slot.name]||1;
+        if(skill&&p.sp<skillSpCost(skill,level,stats)) stCls+=' nosp';
       }
       h+=`<button class="hotbar-slot${stCls}" id="hb-slot-${k}" onclick="hotbarTap('${k}')" onpointerdown="hotbarPointerDown(event,'${k}')" onpointerup="hotbarPointerEnd()" onpointerleave="hotbarPointerEnd()" onpointercancel="hotbarPointerCancel('${k}')" title="${slot.name} (${k.toUpperCase()})"><span class="hb-key">${k.toUpperCase()}</span><span class="hb-icon">${em}</span><span class="hb-name">${nm}</span>${cdTxt?`<span class="hb-cd-ov">${cdTxt}</span>`:''}</button>`;
     } else {
@@ -19275,9 +20187,11 @@ function openHotbarModal(key){
   let p=G.player; if(!p) return;
   if(!p.hotbar) p.hotbar={};
   let cur=p.hotbar[key];
-  let curInfo=cur?`<div style="margin-bottom:6px;font-size:11px;padding:4px 6px;background:var(--panel);border-radius:3px;border:1px solid var(--border)">현재 [${key.toUpperCase()}]: ${getHotbarEmoji(cur)} ${cur.name}</div>`:'';
+  let curInfo=cur&&cur.type!=='skill'?`<div style="margin-bottom:6px;font-size:11px;padding:4px 6px;background:var(--panel);border-radius:3px;border:1px solid var(--border)">현재 [${key.toUpperCase()}]: ${getHotbarEmoji(cur)} ${cur.name}</div>`:'';
   let clearBtn=cur?`<button class="m-btn" style="margin-top:6px" onclick="clearHotbarSlot('${key}')">🗑 슬롯 비우기</button>`:'';
-  let body=`${curInfo}
+  const controls=cur?.type==='skill'?skillControls(cur.name,key):'';
+  let body=`${curInfo}${controls}
+<div style="font-size:11px;margin:8px 0;color:var(--text-dim)">짧게 눌러 사용 · 길게 눌러 변경</div>
 <div class="inv-tabs" style="margin-bottom:6px;">
   <div class="inv-tab active" id="hb-tab-skill" onclick="switchHbTab('skill')">스킬</div>
   <div class="inv-tab" id="hb-tab-item" onclick="switchHbTab('item')">아이템</div>
@@ -19287,7 +20201,7 @@ function openHotbarModal(key){
 <div id="hb-content-item" style="display:none;max-height:220px;overflow-y:auto;">${buildItemTab(key)}</div>
 <div id="hb-content-action" style="display:none;max-height:220px;overflow-y:auto;">${buildActionTab(key)}</div>
 ${clearBtn}`;
-  openModal(`핫바 [${key.toUpperCase()}] 등록`, body, []);
+  openModal(`핫바 [${key.toUpperCase()}] ${cur?'변경':'등록'}`, body, []);
 }
 
 function switchHbTab(tab){
@@ -19302,12 +20216,13 @@ function buildSkillTab(key){
   // P0-C4: 핫바 등록 가능 목록도 영구 습득 + 장비 grantSkill을 합친 effective skill 기준.
   let effSkills=getEffectiveSkills(p, calcStats());
   let list=Object.keys(effSkills).filter(sn=>
-    effSkills[sn]>0 && DB.skills[sn] && DB.skills[sn].type!=='패시브'
+    effSkills[sn]>0 && DB.skills[sn] && ['액티브','버프'].includes(DB.skills[sn].type)&&!DB.skills[sn].deferred
+    && !(p.hotbar?.[key]?.type==='skill'&&p.hotbar[key].name===sn)
   );
-  if(!list.length) return '<div style="color:var(--text-dim);font-size:11px;padding:10px">등록 가능한 액티브/버프 스킬 없음</div>';
+  if(!list.length) return '<div style="color:var(--text-dim);font-size:11px;padding:10px">등록할 다른 스킬이 없습니다.</div>';
   return list.map(sn=>{
     let sk=DB.skills[sn]; let slv=effSkills[sn];
-    return `<div class="hb-list-row" onclick="assignHotbar('${key}','skill','${sn}')"><span>${sk.emoji||'✨'}</span><span style="flex:1">${sn} <span style="color:var(--text-dim);font-size:11px">Lv.${slv}</span></span><span style="font-size:11px;color:var(--text-dim);white-space:nowrap">${sk.type}</span></div>`;
+    return `<div class="hb-list-row" onclick="assignHotbar('${key}','skill','${sn}')"><span>${sk.emoji||'✨'}</span><span style="flex:1">${sn} <span style="color:var(--text-dim);font-size:11px">Lv.${slv}</span></span><span style="font-size:11px;color:var(--text-dim);white-space:nowrap">${skillSlot(sn)?.toUpperCase()||''} ${skillMode(sn)==="자동"?"자동 사용":"직접 사용만"}</span></div>`;
   }).join('');
 }
 
@@ -19408,7 +20323,7 @@ function updateStealth(){
   set('st-sp-b',f(p.maxSp)); set('st-sp-u',f(p.maxSp-p.sp)); set('st-sp-r',f(p.sp)); set('st-sp-p',(p.sp/p.maxSp*100).toFixed(1)+'%');
   set('st-zeny',f(p.zeny));
   let eN=baseExpNeed(p)||1;
-  set('st-exp',(p.baseExp/eN*100).toFixed(1)+'%');
+  set('st-exp',p.baseLv>=99?'MAX':(p.baseExp/eN*100).toFixed(1)+'%');
   set('st-sum','합계: '+f(p.zeny)+'  개수: '+(p.totalKills||0));
 }
 

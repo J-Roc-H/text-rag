@@ -18,7 +18,7 @@ assert.strictEqual(run(mob(), 1, 1, 0).got, '젤로피', '20 낮으면 (−19/2�
 { const t = mob(), a = run(t, 60, 10, 0, 0); assert.deepStrictEqual(a.inv, { 젤로피: 1 }); assert.strictEqual(run(t, 60, 10, 0).got, ''); const f = mob(); run(f, 60, 10); assert.strictEqual(run(f, 60, 10, 0).got, '젤로피'); }
 // 4. 보스·부하·행동 불능은 못 훔친다. 부하는 소환할 때 표시한다
 for (const o of [{ bossType: '보스형' }, { isSlave: true }, { statusEffects: { stun: 3 } }, { statusEffects: { stoneWait: 2 } }]) assert.strictEqual(run(mob(o), 99, 10, 0).got, '');
-assert.strictEqual(html.split('isSlave:true').length - 1, 2);
+assert.match(extractFunction(html,'function spawnMvpSlaves('),/isSlave:true,masterId:boss.entityId/);
 // 5. 소켓 장비는 드롭과 같은 이름으로 들어온다
 { const k = Object.keys(items).find(x => items[x].type === '무기' && items[x].slots === 3); assert.deepStrictEqual(run(mob({ drops: { [k]: 100 } }), 99, 10, 0).inv, { [`${k} [3]`]: 1 }); }
 // 6. 스내쳐 발동: (5.5 + 1.5×레벨 + 스틸 레벨)%, 활 제외

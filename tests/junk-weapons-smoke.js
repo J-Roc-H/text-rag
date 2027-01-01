@@ -34,7 +34,7 @@ assert.strictEqual(Object.keys(W).length, 23);
 // 2. 실제 드롭 함수가 장비로 넣는다
 const c = { DB: { items }, G: {}, ensureSettings: () => ({ dropRate: 1, cardRate: 1 }), getItemDropBonus: () => 0, rollCardKillZeny: () => 0,
   getCardKillDrops: () => [], returnerMult: () => 1, registerLegacyAutoPickup() {}, recordCombatEvent() {}, window: {} };
-vm.createContext(c); vm.runInContext('Math.random=()=>0;' + extractFunction(html, 'function rollDrops(p, mon, opts, stats){') + ';this.roll=rollDrops;', c);
+vm.createContext(c); vm.runInContext('Math.random=()=>0;' + extractFunction(html, 'function monsterDropRate(') + '\n' + extractFunction(html, 'function rollDrops(p, mon, opts, stats){') + ';this.roll=rollDrops;', c);
 const got = name => { const p = { inventory: {} }; c.roll(p, mons.find(m => m.name === name), { silent: true }, {}); return Object.keys(p.inventory); };
 assert(got('오시리스').some(k => /^차크람( \[2\])?$/.test(k)) && got('메두사').includes('홍염의 채찍'), got('오시리스').join());
 

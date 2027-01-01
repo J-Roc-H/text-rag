@@ -20,7 +20,7 @@ ref.asura.flat.forEach((f, k) => { const p = { sp: 600, statusEffects: { explosi
 // 폭기·금강불괴의 지속 시간과 수치, 계산 자리
 for (let lv = 1; lv <= 5; lv++) { const p = {}; F.S['폭기'].effect(p, {}, null, lv); F.S['금강불괴'].effect(p, {}, null, lv);
   assert.deepStrictEqual(p.statusEffects, { explosion: { turns: ref.fury.sec, crit: ref.fury.crit[lv - 1] }, diamondBody: { turns: ref.steelbody.sec[lv - 1] } }); }
-for (const x of ['if(se.diamondBody) hardDef=hardMDef=90;', 'if(se.diamondBody) aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.25));', 'bonus.crit+=(se.explosion.crit||0)', 'spRegen:(noRegenSe||se.explosion||se.asuraAfter||(', '||p.statusEffects.diamondBody)) return null;', 'clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter;']) assert(html.includes(x), x);
+for (const x of ['if(se.diamondBody) hardDef=hardMDef=90;', 'if(se.diamondBody) aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.25));', 'bonus.crit+=(se.explosion.crit||0)', 'spRegen:(weightNoRegen||noRegenSe||se.explosion||se.asuraAfter||(', 'if(se.diamondBody){skipped=\'금강불괴 중 · 스킬 사용 불가\';return null;}', 'clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter;']) assert(html.includes(x), x);
 assert(!/explosion\.atkRate|diamondBody\.dmgReduce/.test(html));
 // 침투경: 방어력이 높을수록 세다
 damage = real.physicalCardDamage;

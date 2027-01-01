@@ -129,7 +129,7 @@ function makeEquipmentCompareApi(DB, G) {
   );
 }
 
-const rollDropsSrc = extractFunction(html, 'function rollDrops(p, mon, opts, stats){');
+const rollDropsSrc = extractFunction(html, 'function monsterDropRate(') + '\n' + extractFunction(html, 'function rollDrops(p, mon, opts, stats){');
 
 // 실제 rollDrops()를 그대로 실행한다(재구현 아님). 로그/이벤트 기록/오토픽업 등록 등
 // 드롭 확률 계산과 무관한 부수효과는 no-op으로 스텁하되, 확률 계산에 관여하는
@@ -173,6 +173,7 @@ function runNormalAttackFormula(p, t, s, se, DB, randomFn) {
   const fnSrc =
     itemEffectsSrc + '\n' +
     'let sUsed = false;\n' +
+    'const G={autoHunt:false}, efficiency=null;' + extractFunction(html,'function trackBasicMatchup(') +
     normalAttackBody +
     'return { dmg: dmg, isC: isC, missed: false };\n' +
     '}\n}\n' +
@@ -209,11 +210,14 @@ function runUseSkill(DB, G, name) {
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
     'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk',
-    'const noteBossRoomKill = () => {}, gainJobExp = () => {}, logKillSummary = () => {};\n' + consumeMatsSrc + '\n' + skillItemCostSrc + '\n' +
+    'const awardKillReward = () => {};\n' + consumeMatsSrc + '\n' + skillItemCostSrc + '\n' +
       html.slice(html.indexOf('const MAGIC_JOB_CODES ='),html.indexOf('function isMagicJobCode')) + extractFunction(html,'function isMagicJobCode(') + '\n' +
       extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('function bowSkillBlock('),itemEffectsSrc.indexOf('function weaponSize(')) + '\n' +
+      'let activeSkillMatchup=null; const lastSkillMatchup=new WeakMap(); const airshipEsc=String;' +
+      extractFunction(html,'function runSkillEffect(') + extractFunction(html,'function trackSkillMatchup(') +
+      extractFunction(html,'function signedBonus(') +
       useSkillSrc + '\nreturn useSkill;'
   );
   const useSkillFn = fn(
