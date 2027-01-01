@@ -58,10 +58,10 @@
     style.id = 'ux-hotfix-style';
     style.textContent = `
       .hotbar-slot{position:relative;}
-      .hb-item-count{position:absolute;right:3px;bottom:1px;min-width:18px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.92);border:1px solid var(--border);font-size:10px;line-height:14px;text-align:center;font-weight:700;color:var(--text);pointer-events:none;}
+      .hb-item-count{position:absolute;right:3px;bottom:1px;min-width:18px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.92);border:1px solid var(--border);font-size:11px;line-height:14px;text-align:center;font-weight:700;color:var(--text);pointer-events:none;}
       .hotbar-slot.item-empty .hb-icon,.hotbar-slot.item-empty .hb-name{opacity:.38;}
       .hotbar-slot.item-empty .hb-item-count{color:var(--red-light);border-color:var(--red-light);}
-      .inv-weight-meta{font-size:10px;color:var(--text-dim);white-space:nowrap;}
+      .inv-weight-meta{font-size:11px;color:var(--text-dim);white-space:nowrap;}
       .item-weight-detail{margin:0 0 8px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:rgba(0,0,0,.025);font-size:11px;color:var(--text-dim);}
     `;
     document.head.appendChild(style);

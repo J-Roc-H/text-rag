@@ -258,15 +258,15 @@ function companionEggCard(key) {
   const d = companionPetData(key) || {};
   const talk = (typeof DB !== 'undefined' && DB.petTalk && DB.petTalk.pets && DB.petTalk.pets[key]) || {};
   return `<div style="border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin:6px 0">
-    <b>🥚 ${d.name || key}</b> <span style="font-size:10px;color:var(--text-dim)">${COMPANION_TIER_LABELS[d.tier] || ''} · Lv ${d.lv || '?'}</span>
+    <b>🥚 ${d.name || key}</b> <span style="font-size:11px;color:var(--text-dim)">${COMPANION_TIER_LABELS[d.tier] || ''} · Lv ${d.lv || '?'}</span>
     <div style="font-size:11px;margin-top:3px">${talk.persona || ''}</div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:2px">먹이: ${d.food || '—'}</div></div>`;
+    <div style="font-size:11px;color:var(--text-dim);margin-top:2px">먹이: ${d.food || '—'}</div></div>`;
 }
 function companionOpenStarterModal(p) {
   const roll = p && p.companions && p.companions.starterRoll;
   if (!roll || companionHasStarter(p) || typeof openModal !== 'function') return;
   const body = `<div style="font-size:12px;line-height:1.6">「혼자 다니는 모험은 쓸쓸한 법이지. 알 셋 중 하나를 데려가게.」<br>
-    <span style="font-size:10px;color:var(--text-dim)">고르지 않은 알은 ${COMPANION_ELDER}이 맡아 둡니다. 24시간 안에 노인을 찾아가면 한 번 바꿀 수 있습니다.</span></div>`
+    <span style="font-size:11px;color:var(--text-dim)">고르지 않은 알은 ${COMPANION_ELDER}이 맡아 둡니다. 24시간 안에 노인을 찾아가면 한 번 바꿀 수 있습니다.</span></div>`
     + roll.map(companionEggCard).join('');
   openModal('🥚 첫 동료', body, roll.map((k) => ({
     label: `🥚 ${(companionPetData(k) || {}).name || k}`,
@@ -277,7 +277,7 @@ function companionOpenSwapModal(p) {
   const o = p && p.companions && p.companions.starterOffer;
   if (!o || typeof openModal !== 'function') return;
   const left = Math.max(0, Math.ceil((o.expiresAt - Date.now()) / 3600000));
-  openModal('🥚 맡겨 둔 알', `<div style="font-size:12px">「어느 쪽으로 바꾸겠나? 한 번뿐일세.」 <span style="font-size:10px;color:var(--text-dim)">(남은 시간 약 ${left}시간)</span></div>`
+  openModal('🥚 맡겨 둔 알', `<div style="font-size:12px">「어느 쪽으로 바꾸겠나? 한 번뿐일세.」 <span style="font-size:11px;color:var(--text-dim)">(남은 시간 약 ${left}시간)</span></div>`
     + o.eggs.map(companionEggCard).join(''),
     o.eggs.map((k) => ({ label: `🥚 ${(companionPetData(k) || {}).name || k}`, action: () => {
       companionSwapStarter(p, k, Date.now()); if (typeof saveLocal === 'function') saveLocal(); if (typeof updateUI === 'function') updateUI();
@@ -927,7 +927,7 @@ function showCompanionModal() {
   companionNormalize(p);
   companionTickOnline(p, Date.now(), false);
   const pet = p.companions.pet, on = p.companions.advice.on;
-  const css = '<style>.cmp-sub{font-size:10px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
+  const css = '<style>.cmp-sub{font-size:11px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
   const body = `${css}<div style="font-size:12px;line-height:1.7;text-align:left">${companionPetSectionHtml(p)}${companionEggSectionHtml(p)}${companionTameSectionHtml(p)}</div>`;
   openModal('🐾 펫', body, (pet ? [
     { label: '🐾 어디서 사냥할까?', action: () => { if (typeof calcStats === 'function') companionPetAdvice(p, calcStats(), 'ask'); } },

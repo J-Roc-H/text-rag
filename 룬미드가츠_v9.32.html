@@ -6,7 +6,7 @@
 <title>룬 미드가츠 연대기</title>
 <!-- ════ BLOCK 1: STYLE ════ -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap');
 :root{
   /* Classic RO Light Blue & White Theme */
   --bg-deep: #e3edf3; 
@@ -47,34 +47,34 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 }
 .slot-emoji{font-size:28px;margin-bottom:6px;}
 .slot-name{font-size:12px;color:var(--gold-light);font-weight:700;}
-.slot-info{font-size:10px;color:var(--text-dim);margin-top:2px;}
+.slot-info{font-size:11px;color:var(--text-dim);margin-top:2px;}
 .lobby-btns{display:flex;gap:10px;margin-top:20px;}
 .lobby-btn{padding:6px 16px;border:1px solid var(--border-gold);background:var(--bg-dark);color:var(--gold);cursor:pointer;font-size:11px;font-family:'Cinzel',serif;border-radius:2px;}
 .lobby-btn.danger{border-color:var(--red);color:var(--red-light);}
 
 #app{display:none;height:100%;overflow:hidden;}
-.app-inner{display:grid;grid-template-columns:200px 1fr 185px;grid-template-rows:38px 1fr 52px;height:100%;}
+.app-inner{display:grid;grid-template-columns:208px 1fr 232px;grid-template-rows:38px 1fr 52px;height:100%;}
 #titlebar{grid-column:1/-1;background:#c3d6e3;border-bottom:1px solid var(--border-gold);display:flex;align-items:center;padding:0 6px;gap:6px;z-index:10;overflow:hidden;flex-wrap:nowrap;} /* [스타일] 플랫화 · [P1-13] 관리기능 나열·가로스크롤 제거 */
 .title-spacer{flex:1;min-width:0;}
 .save-state{font-size:11px;color:var(--text-dim);white-space:nowrap;flex-shrink:0;}
 .save-state.fail{color:var(--red-light);font-weight:700;}
 .icon-btn{font-size:16px;line-height:1;min-width:32px;height:28px;padding:0 6px;font-family:inherit;}
 .title-logo{font-family:'Cinzel',serif;font-size:13px;font-weight:900;color:var(--gold-light);letter-spacing:2px;white-space:nowrap;flex-shrink:0;}
-.title-map{font-size:11px;color:var(--gold);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
-.sys-btn{background:#ffffff;border:1px solid var(--border-gold);color:var(--gold);padding:2px 6px;cursor:pointer;font-size:10px;border-radius:2px;font-family:'Cinzel',serif;white-space:nowrap;flex-shrink:0;}
+.title-map{font-size:14px;color:var(--gold);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.sys-btn{background:#ffffff;border:1px solid var(--border-gold);color:var(--gold);padding:2px 6px;cursor:pointer;font-size:11px;border-radius:2px;white-space:nowrap;flex-shrink:0;}
 
 #left-panel,#right-panel{background:var(--bg-panel);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
 #left-panel{border-right:1px solid var(--border);} #right-panel{border-left:1px solid var(--border);}
-.panel-hdr{background:#dfeaf1;border-bottom:1px solid var(--border-gold);padding:5px 8px;font-family:'Cinzel',serif;font-size:11px;color:var(--gold-light);font-weight:700;display:flex;justify-content:space-between;} /* [스타일] 플랫화 */
+.panel-hdr{background:#dfeaf1;border-bottom:1px solid var(--border-gold);padding:5px 8px;font-size:11px;color:var(--gold-light);font-weight:700;display:flex;justify-content:space-between;} /* [스타일] 플랫화 */
 .m-close{display:none;cursor:pointer;color:var(--gold-dim);font-size:14px;}
 
 .char-portrait{padding:8px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid var(--border);background:#f2f7fa;}
 .portrait-frame{width:60px;height:60px;border:2px solid var(--border-gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:5px;border-radius:3px;}
-.char-name{font-family:'Noto Serif KR',serif;font-size:12px;color:var(--gold-light);font-weight:700;}
-.char-job{font-size:11px;color:var(--text-dim);} .char-lv{font-size:10px;color:var(--gold);font-weight:600;}
+.char-name{font-size:14px;color:var(--gold-light);font-weight:700;}
+.char-job{font-size:11px;color:var(--text-dim);} .char-lv{font-size:12px;color:var(--gold);font-weight:600;}
 
 .bars-sec{padding:6px 8px;border-bottom:1px solid var(--border);background:#fff;}
-.bar-row{margin-bottom:4px;} .bar-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);font-weight:500;}
+.bar-row{margin-bottom:4px;} .bar-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);font-weight:500;}
 .bar-track{height:6px;background:#e5eef3;border:1px solid #bdcdd6;overflow:hidden;border-radius:1px;}
 .bar-fill{height:100%;transition:width .3s;}
 .hp-bar{background:linear-gradient(90deg,#e74c3c,#ff6b6b);}
@@ -83,33 +83,36 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 .job-bar{background:linear-gradient(90deg,#8e44ad,#9b59b6);}
 
 .zeny-row{padding:3px 8px 4px;display:flex;align-items:center;border-bottom:1px solid var(--border);font-size:11px;background:#f2f7fa;}
-.zeny-val{font-family:'Cinzel',serif;font-size:11px;color:var(--gold-light);font-weight:700;margin-left:auto;}
+.zeny-val{font-size:13px;white-space:nowrap;padding-left:6px;color:var(--gold-light);font-weight:700;margin-left:auto;}
 
 .status-row{padding:3px 8px;display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--border);min-height:20px;background:#fff;}
-.s-badge{padding:1px 4px;border:1px solid;font-size:11px;font-family:'Cinzel',serif;border-radius:2px;}
+.s-badge{padding:1px 4px;border:1px solid;font-size:11px;border-radius:2px;}
 .mon-name .s-badge{display:inline-block;white-space:nowrap;line-height:1.3;font-weight:400;}
 
 .stats-sec{padding:5px 8px;background:#fff;}
 .stat-r{display:flex;justify-content:space-between;align-items:center;padding:2px 0;border-bottom:1px dashed #e0e8ed;}
-.stat-lbl{font-size:11px;color:var(--text-dim);font-weight:600;} .stat-v{font-family:'Cinzel',serif;font-size:10px;color:var(--text-bright);font-weight:600;}
-.stat-cost{font-size:10px;color:var(--text-dim);margin:0 4px;white-space:nowrap;}
+.stat-lbl{font-size:12px;color:var(--text-dim);font-weight:600;} .stat-v{font-size:13px;color:var(--text-bright);font-weight:600;}
+.stat-r:has(> .stat-bonus-detail){display:grid;grid-template-columns:36px 30px minmax(0,1fr) auto auto;column-gap:4px;} /* 여섯 능력치의 숫자·단추 세로줄 맞춤 */
+.stat-r > .stat-bonus-detail{white-space:normal;}
+.stat-plusmax{min-width:44px;padding:0 4px;font-size:12px;white-space:nowrap;font-family:inherit;}
+.stat-cost{font-size:11px;color:var(--text-dim);margin:0 4px;white-space:nowrap;}
 .pts-row{font-size:11px;color:var(--red-light);text-align:right;font-weight:700;}
-.stat-plus{background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:28px;height:26px;font-size:11px;cursor:pointer;display:none;align-items:center;justify-content:center;border-radius:2px;}
+.stat-plus{background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:36px;height:32px;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;border-radius:2px;}
 /* [P1-B] 기본 능력치 보너스 출처(직업/장비/카드/버프/기타) — 값은 전부 기존 s.job*/s.bonus*/
    ledger를 읽기만 한다(재계산 없음). */
-.stat-bonus-detail{font-size:9px;color:var(--text-dim);margin-left:4px;white-space:nowrap;}
-.combat-sec-hdr{font-size:10px;color:var(--gold);font-weight:700;margin:5px 0 2px;letter-spacing:.3px;}
+.stat-bonus-detail{font-size:11px;color:var(--text-dim);margin-left:4px;white-space:nowrap;}
+.combat-sec-hdr{font-size:11px;color:var(--gold);font-weight:700;margin:5px 0 2px;letter-spacing:.3px;}
 /* [P1-B] 적용 효과 섹션 — s.itemEffects(ledger/unsupported/pending) 표시 전용 변환 */
 .fx-hdr{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;color:var(--gold);font-weight:700;padding:5px 0 3px;user-select:none;}
-.fx-hdr .fx-arrow{margin-left:auto;font-size:10px;color:var(--text-dim);}
+.fx-hdr .fx-arrow{margin-left:auto;font-size:11px;color:var(--text-dim);}
 .fx-body{display:block;}
 .fx-empty{font-size:11px;color:var(--text-dim);padding:3px 0;}
 .fx-group{margin-bottom:3px;}
-.fx-group-hdr{font-size:10px;color:var(--text-dim);font-weight:700;padding:2px 0;}
+.fx-group-hdr{font-size:11px;color:var(--text-dim);font-weight:700;padding:2px 0;}
 .fx-row{display:flex;justify-content:space-between;gap:6px;font-size:11px;padding:1px 0 1px 6px;color:var(--text);}
-.fx-row-src{font-size:10px;color:var(--text-dim);white-space:nowrap;}
+.fx-row-src{font-size:11px;color:var(--text-dim);white-space:nowrap;}
 .fx-row-warn{color:var(--text-dim);font-style:italic;}
-.fx-subhdr{font-size:10px;color:var(--text-dim);cursor:pointer;padding:3px 0;border-top:1px dashed var(--border);margin-top:3px;user-select:none;}
+.fx-subhdr{font-size:11px;color:var(--text-dim);cursor:pointer;padding:3px 0;border-top:1px dashed var(--border);margin-top:3px;user-select:none;}
 @media(max-width:700px){
   #char-detail .fx-body{display:none;}
   #char-detail .fx-body.fx-open{display:block;}
@@ -118,21 +121,21 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
    (SHOP비교 단계에서 확장). 새 색 하드코딩 없이 기존 CSS 변수만 사용. */
 .eqcmp-box{margin-top:10px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:rgba(0,0,0,0.03);font-size:11px;text-align:left;}
 .eqcmp-hdr{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--gold);font-weight:700;user-select:none;}
-.eqcmp-summary{font-size:10px;color:var(--text-dim);font-weight:400;}
-.eqcmp-arrow{margin-left:auto;font-size:10px;color:var(--text-dim);}
+.eqcmp-summary{font-size:11px;color:var(--text-dim);font-weight:400;}
+.eqcmp-arrow{margin-left:auto;font-size:11px;color:var(--text-dim);}
 .eqcmp-body{display:block;margin-top:4px;}
 .eqcmp-blocked{color:var(--red-light);font-weight:700;}
 .eqcmp-row{display:flex;justify-content:space-between;gap:6px;padding:1px 0;}
 .eqcmp-lbl{color:var(--text-dim);}
 .eqcmp-val{white-space:nowrap;}
 .eqcmp-effects{margin-top:4px;}
-.eqcmp-effect-hdr{font-size:10px;color:var(--text-dim);font-weight:700;margin-top:3px;}
+.eqcmp-effect-hdr{font-size:11px;color:var(--text-dim);font-weight:700;margin-top:3px;}
 .eqcmp-effect-row{display:flex;justify-content:space-between;gap:6px;padding:1px 0 1px 6px;}
 .eqcmp-gain{color:var(--green);}
 .eqcmp-loss{color:var(--red-light);}
 .eqcmp-changed{color:var(--gold);}
-.eqcmp-effect-src{font-size:10px;color:var(--text-dim);white-space:nowrap;}
-.eqcmp-warn-hdr{font-size:10px;color:var(--text-dim);font-weight:700;margin-top:3px;}
+.eqcmp-effect-src{font-size:11px;color:var(--text-dim);white-space:nowrap;}
+.eqcmp-warn-hdr{font-size:11px;color:var(--text-dim);font-weight:700;margin-top:3px;}
 .eqcmp-warn-row{color:var(--text-dim);font-style:italic;}
 .eqcmp-note{color:#e67e22;margin-top:3px;}
 .eqcmp-empty{color:var(--text-dim);}
@@ -150,8 +153,8 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 
 #main-area{background:var(--bg-dark);display:flex;flex-direction:column;overflow:hidden;}
 .map-hdr{background:#f2f7fa;border-bottom:1px solid var(--border);padding:6px 10px;display:flex;justify-content:space-between;} /* [스타일] 플랫화 */
-.map-name-disp{font-family:'Cinzel',serif;font-size:12px;color:var(--gold-light);font-weight:700;}
-.map-info-disp{font-size:10px;color:var(--text-dim);}
+.map-name-disp{font-size:14px;color:var(--gold-light);font-weight:700;}
+.map-info-disp{font-size:11px;color:var(--text-dim);}
 /* ── [UI-②] 구역/리젠 HUD ── */
 #zone-hud{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;min-width:0;}
 .zone-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-dim);background:rgba(0,0,0,0.04);border:1px solid var(--border);border-radius:8px;padding:1px 7px;white-space:nowrap;}
@@ -168,17 +171,17 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 .log-expand-btn{display:none;margin-left:auto;}
 .log-expand-btn.expanded{background:var(--blue-light);border-color:var(--blue-light);color:#fff;font-weight:600;}
 @media(max-width:700px){
-  .log-expand-btn{display:inline-block;}
+  .log-expand-btn{display:inline-block;position:sticky;right:0;background:var(--bg-panel);}
   #main-area.log-expanded #hotbar-panel,#main-area.log-expanded #mon-list{display:none;}
   #main-area.log-expanded #action-bar{padding:4px 8px;}
 }
-.le{line-height:1.5;animation:fadeIn .15s ease;font-size:12px;}
+.le{line-height:1.55;animation:fadeIn .15s ease;font-size:14px;}
 /* [스타일 감산] 신문 톤 — 회색 베이스 + 저채도 강조 3계열. 중요도는 색 대신 굵기로 */
 /* 중립/비중요 */
-.le.narrate{color:#6b7b85;font-style:italic;}
-.le.system{color:#8b98a1;font-size:11px;font-style:italic;}
+.le.narrate{color:#566670;}
+.le.system{color:#66747e;font-size:13px;}
 .le.sep{color:var(--border);font-size:11px;text-align:center;opacity:.4;}
-.le.miss{color:#a5b1b9;font-style:italic;}
+.le.miss{color:#75838c;}
 /* 플레이어 행동/유리 — 저채도 블루그레이 */
 .le.combat{color:#3d5466;font-weight:600;}
 .le.dmg-dealt{color:#52697a;}
@@ -206,7 +209,7 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1}}
 /* ── [UI-①] 로그 채널 필터 + 요약 카드 ── */
 #log-filter{display:flex;gap:4px;padding:4px 10px;background:var(--bg-panel);border-bottom:1px solid var(--border);}
-.lf-chip{font-size:11px;color:var(--text-dim);border:1px solid var(--border);border-radius:8px;padding:1px 8px;cursor:pointer;user-select:none;transition:all .12s;}
+.lf-chip{font-size:12px;color:var(--text-dim);border:1px solid var(--border);border-radius:8px;padding:1px 8px;cursor:pointer;user-select:none;transition:all .12s;}
 .lf-chip:hover{border-color:var(--blue-light);color:var(--blue-light);}
 .lf-chip.active{background:var(--blue-light);border-color:var(--blue-light);color:#fff;font-weight:600;}
 #game-log.lf-battle .le:not(.combat):not(.dmg-dealt):not(.dmg-recv):not(.crit):not(.miss):not(.heal):not(.warning):not(.summary):not(.sep){display:none;}
@@ -218,7 +221,7 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 #game-log:not(.lf-battle):not(.lf-loot):not(.lf-sys) .le.lg-detail{display:none;}
 #game-log.lf-battle .le.kill-sum,#game-log.lf-loot .le.kill-sum,#game-log.lf-sys .le.kill-sum{display:none;}
 .le.kill-sum{color:var(--text);}
-.le.kill-sum .ks-num{color:var(--text-dim);font-size:11px;}
+.le.kill-sum .ks-num{color:var(--text-dim);font-size:12px;}
 .le.kill-sum .ks-item{color:#77683d;font-weight:600;}
 html[data-theme="dark"] .le.kill-sum .ks-item{color:#a89a6e;}
 .le.level-up,.le.rare-loot{border-left:3px solid var(--job-color);background:rgba(155,89,182,.08);padding:3px 8px;margin:2px 0;border-radius:2px;}
@@ -280,13 +283,13 @@ button{touch-action:manipulation;}
 .lf-chip{background:none;min-height:28px;}
 .eq-slot{display:block;width:100%;min-width:0;text-align:left;min-height:36px;box-sizing:border-box;}
 .eq-slot-lbl,.eq-slot-item{display:block;}
-.modal-close{background:none;border:none;min-width:44px;min-height:40px;}
+.modal-close{background:none;border:none;width:44px;height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
 .hotbar-slot{width:100%;padding:0;color:inherit;}
 /* 좌측: 상세 진입 버튼 + 미분배 포인트 배지 */
 .char-detail-btns{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--border);}
 .cd-open-btn{flex:1;height:32px;white-space:nowrap;padding:0 4px;background:#f7fafc;border:1px solid var(--border-gold);color:var(--gold-light);font-size:12px;cursor:pointer;border-radius:3px;font-family:inherit;}
 .cd-open-btn:hover{border-color:var(--blue-light);}
-.pts-badge,.tab-badge{margin-left:4px;color:#fff;background:var(--red-light);border-radius:8px;padding:0 5px;font-size:11px;font-weight:700;font-style:normal;}
+.pts-badge,.tab-badge{min-width:18px;line-height:18px;text-align:center;margin-left:4px;color:#fff;background:var(--red-light);border-radius:8px;padding:0 5px;font-size:11px;font-weight:700;font-style:normal;}
 /* 캐릭터 상세 시트 (모달 z 1000 아래 — 장비 슬롯 클릭 시 장비 모달이 위로) */
 #char-detail{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;background:rgba(20,30,40,.45);}
 #char-detail.open{display:flex;}
@@ -326,6 +329,7 @@ button{touch-action:manipulation;}
 #action-bar{border-top:1px solid var(--border-gold);background:var(--bg-panel);padding:6px 10px;display:flex;flex-direction:column;gap:6px;}
 .action-status{font-size:13px;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:18px;}
 .as-sep{color:var(--text-dim);margin:0 2px;}
+.as-sep:has(+ .as-alert){display:none;} /* 단추가 다음 줄로 넘어갈 때 가운뎃점만 남지 않게 */
 .as-pot.empty{color:var(--red-light);font-weight:700;}
 .primary-action{height:44px;width:100%;background:#eaf4fb;border:1px solid var(--blue-light);color:var(--gold-light);font-size:15px;font-weight:700;border-radius:4px;cursor:pointer;font-family:inherit;}
 .primary-action:hover{background:#dcedf8;}
@@ -341,7 +345,7 @@ button{touch-action:manipulation;}
 .bag-tab.active{color:var(--blue-light);border-bottom-color:var(--blue-light);background:#fff;}
 .mon-more{display:none;font-size:12px;color:var(--text-dim);text-align:center;padding:2px;}
 /* [P1-13 2차] 상태줄 알림 · 우측 상황 패널 */
-.as-alert{border:1px solid var(--gold);background:#fff7e6;color:var(--gold-light);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+.as-alert{border:1px solid var(--gold);background:#fff7e6;color:var(--gold-light);border-radius:16px;min-height:32px;padding:2px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
 .primary-action:disabled{opacity:.6;cursor:default;}
 #situation{display:flex;flex-direction:column;}
 .sit-body{padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:var(--bg-panel);}
@@ -412,7 +416,7 @@ button{touch-action:manipulation;}
 
 .stat-tooltip-formula {
   color: #87ceeb;
-  font-size: 10px;
+  font-size:11px;
   margin-top: 2px;
   margin-left: 10px;
 }
@@ -429,7 +433,7 @@ html[data-theme="dark"] .stat-tooltip {
 
 /* ── 핫바 ── */
 #hotbar-panel{border-bottom:1px solid var(--border);background:var(--panel);}
-#hotbar-panel .panel-hdr{font-size:10px;padding:3px 6px;}
+#hotbar-panel .panel-hdr{font-size:11px;padding:3px 6px;}
 .hotbar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px 6px 6px;}
 .hotbar-slot{position:relative;border:1px solid var(--border);border-radius:3px;background:#f8fbfd;cursor:pointer;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:background .12s;}
 .hotbar-slot:hover{background:#e8f4fc;border-color:var(--blue-light);}
@@ -465,7 +469,7 @@ html[data-theme="dark"] .hb-list-row:hover{background:#1e3045;}
 @keyframes mvpPulse{from{box-shadow:0 0 3px rgba(212,175,55,.35);}to{box-shadow:0 0 9px rgba(212,175,55,.75);}}
 html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫화 */
 .mon-hp-txt{font-size:11px;color:var(--text-dim);text-align:right;}
-.no-target{text-align:center;color:var(--text-dim);padding:15px 5px;font-size:10px;background:#fff;}
+.no-target{text-align:center;color:var(--text-dim);padding:15px 5px;font-size:11px;background:#fff;}
 
 .inv-tabs{display:flex;border-bottom:1px solid var(--border);background:#f2f7fa;}
 .inv-tab{flex:1;padding:5px 2px;text-align:center;font-size:11px;color:var(--text-dim);font-weight:600;cursor:pointer;border-right:1px solid var(--border);}
@@ -480,13 +484,13 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
 #modal-overlay.open{display:flex;}
 /* 기존: width:480px; -> 변경: width:640px; */
 .modal-box{background:#ffffff;border:1px solid var(--border-gold);width:760px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;border-radius:4px;box-shadow:0 10px 25px rgba(0,0,0,0.2);}
-.modal-hdr{padding:8px 12px;background:#ccdce8;border-bottom:1px solid var(--border-gold);display:flex;justify-content:space-between;border-radius:3px 3px 0 0;} /* [스타일] 플랫화 */
-.modal-title-txt{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-light);font-weight:700;}
+.modal-hdr{align-items:center;padding:0 0 0 14px;background:#ccdce8;border-bottom:1px solid var(--border-gold);display:flex;justify-content:space-between;border-radius:3px 3px 0 0;} /* [스타일] 플랫화 */
+.modal-title-txt{flex:1;min-width:0;font-size:16px;color:var(--gold-light);font-weight:700;}
 .modal-close{cursor:pointer;color:var(--text-dim);font-size:15px;font-weight:bold;}
 .modal-body{padding:12px;overflow-y:auto;flex:1;line-height:1.8;background:#f8fbfd;}
 .modal-actions{border-top:1px solid var(--border);padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;background:#edf4f8;border-radius:0 0 3px 3px;}
 
-.m-btn{padding:5px 14px;background:#ffffff;border:1px solid var(--border-gold);color:var(--gold-light);font-size:11px;cursor:pointer;border-radius:2px;font-weight:500;}
+.m-btn{min-height:36px;font-family:inherit;padding:5px 16px;background:#ffffff;border:1px solid var(--border-gold);color:var(--gold-light);font-size:13px;cursor:pointer;border-radius:2px;font-weight:500;}
 .m-btn:hover{background:#f2f7fa;}
 .m-btn.danger{border-color:var(--red);color:var(--red-light);} .m-btn.ok{border-color:var(--blue-light);color:var(--gold-light);background:#eaf4fb;}
 
@@ -495,17 +499,17 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
 .form-input{background:#ffffff;border:1px solid var(--border-gold);color:var(--text);padding:4px 8px;font-size:11px;width:130px;text-align:right;border-radius:2px;}
 .form-input:focus{outline:none;border-color:var(--blue-light);}
 
-#notif-area{position:fixed;top:46px;right:195px;display:flex;flex-direction:column;gap:3px;z-index:200;pointer-events:none;}
-.notif{background:rgba(255,255,255,0.95);border:1px solid;padding:5px 12px;font-size:11px;font-weight:600;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,0.1);animation:nslide .25s ease,nfade .3s ease 2.7s forwards;}
+#notif-area{position:fixed;top:46px;right:242px;display:flex;flex-direction:column;gap:3px;z-index:200;pointer-events:none;}
+.notif{background:rgba(255,255,255,0.95);border:1px solid;padding:5px 12px;font-size:12px;font-weight:600;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,0.1);animation:nslide .25s ease,nfade .3s ease 2.7s forwards;}
 @keyframes nslide{from{transform:translateX(15px);opacity:0}to{transform:translateX(0);opacity:1}} @keyframes nfade{from{opacity:1}to{opacity:0}}
-.away-sum{line-height:1.75;font-size:12px}.away-sum b{font-variant-numeric:tabular-nums}.away-est{font-size:10px;padding:0 4px;border:1px solid var(--border);border-radius:3px;color:var(--text-dim)}.away-note{font-size:11px;color:var(--text-dim)}
+.away-sum{line-height:1.75;font-size:12px}.away-sum b{font-variant-numeric:tabular-nums}.away-est{font-size:11px;padding:0 4px;border:1px solid var(--border);border-radius:3px;color:var(--text-dim)}.away-note{font-size:11px;color:var(--text-dim)}
 .notif.gold{border-color:var(--blue-light);color:var(--gold-light);} .notif.red{border-color:var(--red);color:var(--red);}
 
 #battle-flash{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:0;}
 .battle-flash.red{animation:flashR .3s ease;background:rgba(231,76,60,.15);} .battle-flash.gold{animation:flashG .4s ease;background:rgba(52,152,219,.15);}
 @keyframes flashR{0%{opacity:0}30%{opacity:1}100%{opacity:0}} @keyframes flashG{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 
-.dmg-float{position:fixed;font-family:'Cinzel',serif;font-size:18px;font-weight:900;pointer-events:none;z-index:300;animation:dmgflt 1.1s ease forwards;text-shadow:1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0px 2px 4px rgba(0,0,0,0.3);}
+.dmg-float{position:fixed;font-size:18px;font-weight:900;pointer-events:none;z-index:300;animation:dmgflt 1.1s ease forwards;text-shadow:1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0px 2px 4px rgba(0,0,0,0.3);}
 @keyframes dmgflt{0%{transform:translateY(0) scale(1.2);opacity:1}70%{transform:translateY(-38px) scale(1);opacity:1}100%{transform:translateY(-56px) scale(.8);opacity:0}}
 .dmg-float.enemy{color:#c0392b;} .dmg-float.self{color:#e74c3c;} .dmg-float.healf{color:#27ae60;}
 
@@ -542,12 +546,18 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   /* 보조행동 칩 1줄 */
   #bottom-menu{grid-column:1;grid-row:4;flex-wrap:nowrap;height:auto;padding:4px;gap:4px;}
   .menu-btn{flex:1;min-width:0;height:44px;font-size:12px;padding:0 2px;white-space:nowrap;}
-  #notif-area{right:8px;}
+  #notif-area{top:216px;right:8px;align-items:flex-end;} /* HP·제니·적 정보를 가리지 않게 로그 위쪽에 */
+  .title-map{font-size:15px;}
+  #log-filter{padding:4px 6px;gap:3px;overflow-x:auto;scrollbar-width:none;}
+  .lf-chip{min-height:36px;padding:1px 7px;white-space:nowrap;flex:0 0 auto;}
+  .m-btn{min-height:44px;min-width:56px;font-size:14px;}
+  .stat-plus{width:44px;height:40px;}
+  .stat-r{min-height:30px;}
   /* 하단 탭 바 */
   #mobile-tabbar{display:flex;grid-column:1;grid-row:5;background:var(--bg-panel);border-top:1px solid var(--border-gold);height:52px;}
   .mtab{flex:1;background:none;border:none;color:var(--text-dim);font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0;position:relative;}
   .mtab span{font-size:11px;line-height:1;}
-  .mtab.active{color:var(--blue-light);font-weight:700;}
+  .mtab.active{color:#1f6fa5;font-weight:700;} html[data-theme="dark"] .mtab.active{color:var(--blue-light);}
   .mtab .tab-badge{position:absolute;top:4px;left:55%;margin:0;}
   /* 상황 카드 — 전투 중에만, 몬스터 1마리 1줄 · 최대 3줄 + "외 N마리" */
   #main-area #mon-list{flex:0 0 auto;overflow:visible;padding:4px 6px 0;border-bottom:1px solid var(--border);background:var(--bg-panel);}
@@ -566,8 +576,16 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   #main-area #hotbar-panel .panel-hdr{display:none;}
   #main-area .hotbar-grid{grid-template-columns:repeat(6,1fr);gap:2px;padding:3px 4px 4px;}
   #main-area .hotbar-slot{min-height:44px;}
+  #main-area .hotbar-slot.empty:not(.hb-add){display:none;}
+  #main-area .hotbar-slot .hb-key{display:none;} /* 자판이 없는 화면 */
+  #main-area .hotbar-grid.no-slots{grid-template-columns:1fr;}
+  #main-area .no-slots .hb-add{min-height:36px;flex-direction:row;gap:6px;border-style:dashed;}
+  #main-area .no-slots .hb-add::after{content:'핫바에 스킬·아이템 등록';font-size:12px;color:var(--text-dim);}
   .hb-hint{display:none;}
-  #zone-hud{justify-content:flex-end;}
+  /* 지역 이름은 맨 위 줄에 이미 있다. 구역 게이지가 있는 지역에서만 이 줄을 보인다(출현 대기는 상태줄이 표시) */
+  .map-hdr{display:none;padding:3px 10px;} .map-hdr:has(.zone-chip:not(.regen)){display:flex;}
+  .map-hdr .map-name-disp,.map-hdr .zone-chip.regen{display:none;}
+  #zone-hud{justify-content:flex-start;}
   .map-info-disp{display:none;} /* 좁은 화면: 구역 HUD 우선 */
   .title-logo{display:none;}
   /* 캐릭터 상세 = 탭 바 위 전체 폭 시트 */
@@ -591,7 +609,7 @@ html[data-theme="dark"]{
   --green:#27ae60;
   --green-light:#2ecc71;
   --text:#b8c9d9;
-  --text-dim:#6b8499;
+  --text-dim:#8ba1b4;
   --text-bright:#dce8f0;
 }
 html[data-theme="dark"] #titlebar{background:#1a2634;} /* [스타일] 플랫화 */
@@ -655,8 +673,8 @@ html[data-theme="dark"] .tab-b.active{color:var(--gold-light);}
 html[data-theme="dark"] #modal-overlay{background:rgba(5,10,15,.75);}
 /* 다크 모드 로그 텍스트 */
 /* [스타일 감산] 다크 로그 — 라이트와 동일 기조의 저채도 */
-html[data-theme="dark"] .le.narrate{color:#8494a3;}
-html[data-theme="dark"] .le.system{color:#66788a;}
+html[data-theme="dark"] .le.narrate{color:#9aa9b7;}
+html[data-theme="dark"] .le.system{color:#8a9bab;}
 html[data-theme="dark"] .le.combat{color:#8fa9bf;}
 html[data-theme="dark"] .le.dmg-dealt{color:#7c94a8;}
 html[data-theme="dark"] .le.crit{color:#aec4d6;}
@@ -728,6 +746,7 @@ html[data-theme="dark"] .modal-body [style*="border-color:#e0e8ed"]{ border-colo
 html[data-theme="dark"] .modal-body select,
 html[data-theme="dark"] .modal-body input[type="number"],
 html[data-theme="dark"] .modal-body input[type="text"],
+html[data-theme="dark"] .modal-body input[type="search"],
 html[data-theme="dark"] .modal-body textarea{
   background:var(--bg-panel) !important;
   color:var(--text) !important;
@@ -745,6 +764,17 @@ html[data-theme="dark"] .form-row{ border-bottom-color:var(--border); }
 /* refine 뱃지 (제련도 표시) */
 html[data-theme="dark"] .refine-bdg{ background:#1d3a5a; color:#7bb3d4; }
 
+/* 스킬 카드: 선택할 때 el.style을 바꾸면 인라인 #fff가 rgb()로 다시 쓰여 [style*=] 덮어쓰기가 풀린다 → 클래스로 지정 */
+html[data-theme="dark"] .sk-node{background:var(--bg-panel) !important;}
+html[data-theme="dark"] .sk-node > div:first-child{background:#22303f !important;}
+html[data-theme="dark"] .sk-node button[style*="#f0f0f0"]{background:#1d2b3a !important;border-color:var(--border) !important;color:var(--text-dim) !important;}
+/* 밝은 채로 남던 카드·끔 단추: 이동 창의 마을/던전, 미달성 업적, 환경 설정 */
+html[data-theme="dark"] .modal-body div[style*="#eafaf1"]{background:#0a1f16 !important;}
+html[data-theme="dark"] .modal-body div[style*="#fdedec"]{background:#200a0a !important;}
+html[data-theme="dark"] .modal-body div[style*="#f5f7f8"]{background:#1a2430 !important;}
+html[data-theme="dark"] .modal-body button[style*="background:#eee"]{background:#1d2b3a !important;border-color:var(--border) !important;}
+/* 밝은 파랑 바탕에는 어두운 글자 */
+html[data-theme="dark"] .lf-chip.active,html[data-theme="dark"] .log-jump-btn,html[data-theme="dark"] .modal-body button[style*="background:var(--blue-light)"]{color:#0d1a24 !important;}
 /* 로딩/이미 덮인 stat-plusmax 버튼 (P1-A 이전: stat-plus10) */
 html[data-theme="dark"] .stat-plusmax{
   background:#22303f !important;
@@ -858,7 +888,7 @@ body.work-mode p {
   transform:translateY(-50%);
   background:rgba(255,255,255,0.95);
   color:#222;
-  font-size:10px;
+  font-size:11px;
   white-space:nowrap;
   padding:4px 8px;
   border-radius:4px;
@@ -69472,14 +69502,14 @@ body.work-mode p {
     <div id="mount-overlay" style="display:none;position:absolute;bottom:-4px;right:-4px;font-size:18px;line-height:1;filter:drop-shadow(0 0 3px #fff);"></div>
   </div>
   <div id="mount-btn-row" style="display:none;margin-top:4px;">
-    <button onclick="dismount()" style="width:100%;padding:3px 6px;font-size:10px;background:var(--bg-panel);border:1px solid var(--gold);border-radius:3px;color:var(--gold);cursor:pointer;"><span id="mount-btn-label">🦤 하차</span></button>
+    <button onclick="dismount()" style="width:100%;padding:3px 6px;font-size:11px;background:var(--bg-panel);border:1px solid var(--gold);border-radius:3px;color:var(--gold);cursor:pointer;"><span id="mount-btn-label">🦤 하차</span></button>
   </div><div class="char-name" id="char-name">모험가</div><div class="char-job" id="char-job">노비스</div><div class="char-lv" id="char-lv">Base.1</div></div><div class="bars-sec"><div class="bar-row"><div class="bar-lbl"><span>HP</span><span id="hp-text">50/50</span></div><div class="bar-track"><div class="bar-fill hp-bar" id="hp-bar" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>SP</span><span id="sp-text">50/50</span></div><div class="bar-track"><div class="bar-fill sp-bar" id="sp-bar" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>EXP</span><span id="exp-text">0%</span></div><div class="bar-track"><div class="bar-fill exp-bar" id="exp-bar" style="width:0%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>JEXP</span><span id="jexp-text">0%</span></div><div class="bar-track"><div class="bar-fill job-bar" id="jexp-bar" style="width:0%"></div></div></div></div><div class="zeny-row"><span class="label">💰 제니</span><span class="zeny-val" id="zeny-disp">500 z</span></div><div id="vending-badge" onclick="showVendingStatus()" style="display:none;padding:3px 8px;border-bottom:1px solid var(--border);font-size:11px;color:var(--gold-light);font-weight:bold;cursor:pointer;background:#fff7e6;"></div><div class="status-row" id="status-row"></div>
 <div class="char-detail-btns"><button class="cd-open-btn" onclick="openCharDetail('stats')">📊 능력치<span class="pts-badge" id="pts-badge" style="display:none"></span></button><button class="cd-open-btn" onclick="openCharDetail('equip')">🛡 장비</button></div>
 </div>
 <div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">📜 요약</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">⚔ 전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">🎁 보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">📋 시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">💬 채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
 <!-- [P1-13] 현재 행동 상태 + 주행동 (자동사냥은 여기로 이동, id 유지) -->
 <div id="action-bar"><div class="action-status" id="action-status">대기 중</div><button class="primary-action" id="hunt-btn" onclick="primaryAction()">▶ 사냥 시작</button></div></div>
-<div id="right-panel"><div id="hotbar-panel"><div class="panel-hdr" title="슬롯 클릭으로 등록 / 키보드 QWERASDFZXCV">HOTBAR <span class="hb-hint" style="font-size:11px;font-weight:normal;color:var(--text-dim)">⌨ QWER…</span></div><div class="hotbar-grid" id="hotbar-grid"></div></div><div id="situation"></div><div class="panel-hdr" id="enc-hdr">ENCOUNTER</div><div id="mon-list"><div class="no-target">현재 전투 없음</div></div></div>
+<div id="right-panel"><div id="hotbar-panel"><div class="panel-hdr" title="슬롯 클릭으로 등록 / 키보드 QWERASDFZXCV">핫바 <span class="hb-hint" style="font-size:11px;font-weight:normal;color:var(--text-dim)">⌨ QWER…</span></div><div class="hotbar-grid" id="hotbar-grid"></div></div><div id="situation"></div><div class="panel-hdr" id="enc-hdr">교전 중</div><div id="mon-list"><div class="no-target">현재 전투 없음</div></div></div>
 <div id="bottom-menu">
 <!-- [P1-13 2차] 상황별 보조행동: NPC는 그 맵에 있을 때만, 귀환은 던전+날개 보유 시. 도감은 ⋯ 메뉴 -->
 <button class="menu-btn" id="ctx-airship" style="display:none" onclick="showAirshipModal()">🛫 비공정</button>
@@ -69507,12 +69537,12 @@ body.work-mode p {
 <div class="stats-sec">
   <div class="pts-row" id="pts-row"></div>
   <div class="combat-sec-hdr">기본 능력치</div>
-  <div class="stat-r"><span class="stat-lbl">STR</span><span class="stat-v" id="stat-str">1</span><span class="stat-bonus-detail" id="bonus-str"></span><span class="stat-cost" id="cost-str"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-str" onclick="addStat('str',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-str" onclick="addStatMax('str')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:34px;height:26px;font-size:11px;cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">AGI</span><span class="stat-v" id="stat-agi">1</span><span class="stat-bonus-detail" id="bonus-agi"></span><span class="stat-cost" id="cost-agi"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-agi" onclick="addStat('agi',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-agi" onclick="addStatMax('agi')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:34px;height:26px;font-size:11px;cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">VIT</span><span class="stat-v" id="stat-vit">1</span><span class="stat-bonus-detail" id="bonus-vit"></span><span class="stat-cost" id="cost-vit"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-vit" onclick="addStat('vit',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-vit" onclick="addStatMax('vit')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:34px;height:26px;font-size:11px;cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">INT</span><span class="stat-v" id="stat-int">1</span><span class="stat-bonus-detail" id="bonus-int"></span><span class="stat-cost" id="cost-int"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-int" onclick="addStat('int',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-int" onclick="addStatMax('int')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:34px;height:26px;font-size:11px;cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">DEX</span><span class="stat-v" id="stat-dex">1</span><span class="stat-bonus-detail" id="bonus-dex"></span><span class="stat-cost" id="cost-dex"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-dex" onclick="addStat('dex',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-dex" onclick="addStatMax('dex')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:34px;height:26px;font-size:11px;cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
-  <div class="stat-r"><span class="stat-lbl">LUK</span><span class="stat-v" id="stat-luk">1</span><span class="stat-bonus-detail" id="bonus-luk"></span><span class="stat-cost" id="cost-luk"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-luk" onclick="addStat('luk',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-luk" onclick="addStatMax('luk')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);width:34px;height:26px;font-size:11px;cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">STR</span><span class="stat-v" id="stat-str">1</span><span class="stat-bonus-detail" id="bonus-str"></span><span class="stat-cost" id="cost-str"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-str" onclick="addStat('str',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-str" onclick="addStatMax('str')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">AGI</span><span class="stat-v" id="stat-agi">1</span><span class="stat-bonus-detail" id="bonus-agi"></span><span class="stat-cost" id="cost-agi"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-agi" onclick="addStat('agi',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-agi" onclick="addStatMax('agi')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">VIT</span><span class="stat-v" id="stat-vit">1</span><span class="stat-bonus-detail" id="bonus-vit"></span><span class="stat-cost" id="cost-vit"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-vit" onclick="addStat('vit',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-vit" onclick="addStatMax('vit')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">INT</span><span class="stat-v" id="stat-int">1</span><span class="stat-bonus-detail" id="bonus-int"></span><span class="stat-cost" id="cost-int"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-int" onclick="addStat('int',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-int" onclick="addStatMax('int')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">DEX</span><span class="stat-v" id="stat-dex">1</span><span class="stat-bonus-detail" id="bonus-dex"></span><span class="stat-cost" id="cost-dex"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-dex" onclick="addStat('dex',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-dex" onclick="addStatMax('dex')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
+  <div class="stat-r"><span class="stat-lbl">LUK</span><span class="stat-v" id="stat-luk">1</span><span class="stat-bonus-detail" id="bonus-luk"></span><span class="stat-cost" id="cost-luk"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-luk" onclick="addStat('luk',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-luk" onclick="addStatMax('luk')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
   <div class="combat-sec-hdr">전투 능력치</div>
   <div class="stat-r"><span class="stat-lbl">⚔ ATK</span><span class="stat-v" id="stat-atk">3</span></div>
   <div class="stat-r"><span class="stat-lbl">🛡 DEF</span><span class="stat-v" id="stat-def">0</span></div>
@@ -71806,7 +71836,7 @@ function initLobby(){
     } else {
       d.innerHTML=`
         <div style="font-size:28px;opacity:.4">+</div>
-        <div style="font-size:10px;margin-top:4px;margin-bottom:12px;">새 캐릭터</div>
+        <div style="font-size:11px;margin-top:4px;margin-bottom:12px;">새 캐릭터</div>
         <label onclick="event.stopPropagation();" class="sys-btn" style="cursor:pointer; background:#ffffff; font-size:11px; padding:4px 8px; border-color:var(--blue-light);">
           📂 파일 불러오기
           <input type="file" style="display:none;" onchange="importCharacter(event, ${i})">
@@ -71870,7 +71900,7 @@ $('modal-overlay').classList.add('open');
         <span style="font-size:22px;">${jp.emoji}</span>
         <div>
           <div style="font-weight:700; font-size:12px; color:var(--gold-light);">${jk}</div>
-          <div style="font-size:10px; color:var(--text-dim); line-height:1.3;">${jp.desc}</div>
+          <div style="font-size:11px; color:var(--text-dim); line-height:1.3;">${jp.desc}</div>
         </div>
       </div>`;
     }).join('');
@@ -71881,8 +71911,8 @@ $('modal-overlay').classList.add('open');
   openModal('캐릭터 생성',
     `<div class="form-row" style="margin-bottom:10px;"><span class="form-lbl" style="font-size:11px;font-weight:700;">캐릭터 이름</span><input class="form-input" id="nn" value="모험가" style="margin-left:8px;padding:4px 8px;border:1px solid var(--border);border-radius:3px;font-size:12px;"></div>
     <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:6px;">⭐ 시작 특성 선택 <span style="color:var(--text-dim);font-weight:400;">(초기 스탯 배분이 달라집니다)</span></div>
-    <div style="max-height:min(50vh,360px);overflow-y:auto;">${buildJobSelectHTML()}</div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:8px;background:#f0f5f9;padding:6px;border-radius:4px;">💡 모든 캐릭터는 <b>노비스</b>로 시작하며, <b>스탯 포인트 48개</b>를 받습니다. 특성에 따라 초기 스탯 배분이 다릅니다.</div>`,
+    <div style="max-height:min(56vh,410px);overflow-y:auto;">${buildJobSelectHTML()}</div>
+    <div style="font-size:11px;color:var(--text-dim);margin-top:8px;background:#f0f5f9;padding:6px;border-radius:4px;">💡 모든 캐릭터는 <b>노비스</b>로 시작하며, <b>스탯 포인트 48개</b>를 받습니다. 특성에 따라 초기 스탯 배분이 다릅니다.</div>`,
     [{label:'생성',
   cls:'ok',
   close: false,
@@ -73285,7 +73315,7 @@ function checkImportedCharacter(ch){
   if((ch.saveVersion || 0) > SAVE_SCHEMA_VERSION) throw new Error(RMG_MSG_NEWER);
 }
 
-const RMG_TA_STYLE = 'width:100%; height:90px; margin:6px 0; font-family:monospace; font-size:10px; word-break:break-all; box-sizing:border-box;';
+const RMG_TA_STYLE = 'width:100%; height:90px; margin:6px 0; font-family:monospace; font-size:11px; word-break:break-all; box-sizing:border-box;';
 
 // 게임 안 진입점 — 보내기(지금 상태의 코드)와 가져오기(붙여넣기 → 비교 화면)를 한 창에
 async function showDeviceTransfer(){
@@ -73298,7 +73328,7 @@ async function showDeviceTransfer(){
       <b>📤 다른 기기로 보내기</b> — 코드를 복사해 다른 기기에서 「다른 기기에서 가져오기」에 붙여넣으세요.
       <textarea id="rmg-out" readonly style="${RMG_TA_STYLE}">${code}</textarea>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span style="font-size:10px; color:var(--text-dim);">${code.length.toLocaleString()}자${whNote} · 귀환 위치는 마지막 안전지역</span>
+        <span style="font-size:11px; color:var(--text-dim);">${code.length.toLocaleString()}자${whNote} · 귀환 위치는 마지막 안전지역</span>
         <button class="sys-btn" onclick="copySyncCode()">코드 복사</button>
       </div>
       <div style="border-top:1px solid var(--border); margin:10px 0 8px;"></div>
@@ -73364,7 +73394,7 @@ async function rmgPrepareImport(defaultSlot, text){
       <div style="display:flex; gap:6px; align-items:center;">넣을 곳 <select id="rmg-slot" onchange="rmgRenderCompare()" style="flex:1;">${opts}</select></div>
       <div id="rmg-cmp" style="margin-top:8px;"></div>
       ${whRow}
-      <div style="margin-top:8px; font-size:10px; color:var(--text-dim);">가져오기 직전 상태는 보관됩니다. 문제가 있으면 로비의 「↩ 가져오기 전으로 되돌리기」로 복구하세요.</div>
+      <div style="margin-top:8px; font-size:11px; color:var(--text-dim);">가져오기 직전 상태는 보관됩니다. 문제가 있으면 로비의 「↩ 가져오기 전으로 되돌리기」로 복구하세요.</div>
     </div>`, [
       { label:'가져오기', cls:'ok', close:false, action:()=>rmgApplyImport() },
       { label:'취소', action:()=>{ _rmgPending = null; } }
@@ -74336,11 +74366,11 @@ function renderChar(){
       if(seB.int)tags.push(`INT<span style="color:#27ae60">+${seB.int}▲</span>`);
       if(seB.dex)tags.push(`DEX<span style="color:#27ae60">+${seB.dex}▲</span>`);
       if(seB.luk)tags.push(`LUK<span style="color:#27ae60">+${seB.luk}▲</span>`);
-      return tags.length?`<span style="font-size:10px">[버프: ${tags.join(' / ')}]</span><br>`:'';})()}
+      return tags.length?`<span style="font-size:11px">[버프: ${tags.join(' / ')}]</span><br>`:'';})()}
     <hr style="border:0; border-top:1px dashed var(--border); margin:10px 0;">
     <b>ATK</b> <span data-stat="atk" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.baseAtk}</span><span style="color:#3498db">+${s.weaponAtk}</span> / <b>MATK</b> <span data-stat="matk" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.baseMAtk}</span><span style="color:#3498db">+${s.bonusMAtk||0}</span><br>
     <b>DEF</b> <span data-stat="def" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.softDef}</span><span style="color:#3498db">+${s.hardDef}</span> / <b>FLEE</b> <span data-stat="flee" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.flee}</span> / <b>HIT</b> <span data-stat="hit" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.hit}</span><br>
-    <b>ASPD</b> <span data-stat="aspd" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.aspdDisplay}</span> <span style="font-size:10px;color:var(--text-dim)">(${s.aspdDelay}ms/턴)</span> / <b>CAST</b> ${s.instantCast ? '<span style="color:#27ae60">무캐스팅</span>' : Math.floor(s.castReduction*100)+'% 단축'}
+    <b>ASPD</b> <span data-stat="aspd" style="cursor:pointer; color:#3498db; font-weight:bold;">${s.aspdDisplay}</span> <span style="font-size:11px;color:var(--text-dim)">(${s.aspdDelay}ms/턴)</span> / <b>CAST</b> ${s.instantCast ? '<span style="color:#27ae60">무캐스팅</span>' : Math.floor(s.castReduction*100)+'% 단축'}
   </div>`;
   
   const target = (typeof $ === 'function')
@@ -74721,7 +74751,7 @@ function updateUI(){
   // 빨강"이 아니라 "지금 즉시 하나 이상의 스탯을 +1 할 수 있으면 빨강"으로 바꿨다 --
   // canSpendStatPoint() 하나만 쓰므로 PC/모바일 배지가 서로 다른 기준으로 갈릴 수 없다.
   let canSpend = canSpendStatPoint(p);
-  ['pts-badge','m-pts-badge'].forEach(id=>{ let b=document.getElementById(id); if(b){ b.textContent=canSpend?`●${pts}`:''; b.style.display=canSpend?'':'none'; } });
+  ['pts-badge','m-pts-badge'].forEach(id=>{ let b=document.getElementById(id); if(b){ b.textContent=canSpend?(pts>99?'99+':pts):''; b.style.display=canSpend?'':'none'; } });
 
   // [P1-A] 스탯별 다음 1칸 비용을 항상 표시하고, +10 대신 +1/최대만 남긴다. 버튼은
   // 포인트가 부족해도 자리를 유지한 채 활성/비활성(투명도+커서)만 바뀐다 -- 포인트가
@@ -74833,7 +74863,7 @@ function updateActionStatus(){
   let inv=p.inventory||{};
   let hpN=AUTO_HP_POTS.reduce((a,n)=>a+(inv[n]||0),0), spN=AUTO_SP_POTS.reduce((a,n)=>a+(inv[n]||0),0);
   parts.push(`<span class="as-pot${hpN?'':' empty'}" title="자동 HP 포션 잔량">🧪${hpN}</span>`+(spN?`<span class="as-pot" title="자동 SP 포션 잔량">💧${spN}</span>`:''));
-  let w=G._weight; if(w&&w.pct>50) parts.push(`<span style="color:${w.color}" title="무게 패널티: ${w.tip}">⚠무게 ${w.pct}%</span>`);
+  let w=G._weight; if(w&&w.pct>50) parts.push(`<span style="color:${w.color}" title="무게 패널티: ${w.tip}">⚠ 무게 ${w.pct}%</span>`);
   if(canJobAdvanceNow()) parts.push(`<button class="as-alert" onclick="showJobTreeModal()" title="전직 조건 충족 — 전직 안내 열기">🌟 전직 가능</button>`);
   let tut=tutorialStep(p);
   if(tut) parts.push(`<button class="as-alert" onclick="talkNPC('${tut.npc}')" title="${tut.title}">${tut.done?'✅':'❗'} ${tut.npc}${tut.done?'에게 보고':'과 대화'}</button>`);
@@ -74908,7 +74938,7 @@ function updateContextActions(){
   show('ctx-skill',isUnlocked('skill'));
   show('quest-btn',isUnlocked('quest'));
   let spn=p.skillPoints||0, sb=document.getElementById('skill-badge');
-  if(sb){ sb.textContent=spn?`●${spn}`:''; sb.style.display=spn?'':'none'; }
+  if(sb){ sb.textContent=spn||''; sb.style.display=spn?'':'none'; }
   let hbUsed=!!p.hotbar&&Object.keys(p.hotbar).some(k=>p.hotbar[k]);
   show('hotbar-panel',hbUsed||isUnlocked('skill'));
 }
@@ -74990,7 +75020,7 @@ function renderInvPanel(){
   });
   
   if(!f.length){
-    c.innerHTML = '<div style="text-align:center;padding:15px;font-size:10px;color:var(--text-dim)">아이템 없음</div>';
+    c.innerHTML = '<div style="text-align:center;padding:15px;font-size:11px;color:var(--text-dim)">아이템 없음</div>';
     return;
   }
   
@@ -75418,7 +75448,15 @@ function flushIdleSummary(){
   }
   G.idleSum={t0:Date.now(),kills:0,exp:0,zeny:0};
 }
-function notify(m,c='gold'){ if(G.silentMode) return; /* [P0-02③] 무음 모드 */ let n=document.createElement('div'); n.className=`notif ${c}`; n.textContent=m; $('notif-area').appendChild(n); setTimeout(()=>n.remove(),3000); }
+const NOTIF_MAX=3;
+function notify(m,c='gold'){
+  if(G.silentMode) return; /* [P0-02③] 무음 모드 */
+  let area=$('notif-area'), same=[...(area.children||[])].find(x=>x._msg===m);
+  let n=document.createElement('div'); n._msg=m; n._n=same?same._n+1:1; if(same) same.remove();
+  n.className=`notif ${c}`; n.textContent=n._n>1?`${m} ×${n._n}`:m; area.appendChild(n);
+  while(area.children&&area.children.length>NOTIF_MAX) area.firstChild.remove(); // 겹겹이 쌓여 화면을 가리지 않게
+  setTimeout(()=>n.remove(),3000);
+}
 function spawnDmg(txt,typ){ if(G.silentMode) return; /* [P0-02③] 무음 모드 */ let el=document.createElement('div'); el.className='dmg-float '+typ; el.textContent=txt; let r=$('main-area').getBoundingClientRect(); el.style.left=(r.left+r.width/2-15+(Math.random()*50-25))+'px'; el.style.top=(r.top+r.height/2+(Math.random()*30-15))+'px'; document.body.appendChild(el); setTimeout(()=>el.remove(),1200); }
 
 function startRegenTimer(){ 
@@ -76044,7 +76082,7 @@ function procNaturalRegen(p, s){
       }
     }
     if(actHp > 0 || actSp > 0){
-      let magStr = p.statusEffects?.magnificat ? ` <span style="font-size:10px;color:#f1c40f;">(💫 마니피캇)</span>` : '';
+      let magStr = p.statusEffects?.magnificat ? ` <span style="font-size:11px;color:#f1c40f;">(💫 마니피캇)</span>` : '';
       log(`🌿 <b>[자연회복]</b> HP <span style="color:#27ae60">+${actHp}</span> / SP <span style="color:#3498db">+${actSp}</span>${magStr}`, 'system lg-detail');
     }
 }
@@ -76442,7 +76480,7 @@ function processTurn(){
         if(skObj.damageType==='physical' && _battleHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true,pick);
         _battleHpBefore.forEach(_entry=>{let _m=_entry[0],_before=_entry[1];if(_before>_m.currentHp)recordCombatEvent('damage_dealt',{target:_m.name,amount:_before-_m.currentHp,action:'skill',skill:pick});});
         if(res){
-          let spStr = cost > 0 ? ` <span style="font-size:10px;color:#3498db;opacity:0.85;">[-${cost} SP]</span>` : '';
+          let spStr = cost > 0 ? ` <span style="font-size:11px;color:#3498db;opacity:0.85;">[-${cost} SP]</span>` : '';
           log(res.msg + spStr, res.type || 'combat');
           sUsed = true;
         }
@@ -76559,8 +76597,8 @@ function processTurn(){
 
           let advLog = [];
           if(!wpNegated && szP !== 1) advLog.push(`크기 ${Math.floor(szP * 100)}%`); if (elM !== 1) advLog.push(`속성 ${Math.floor(elM * 100)}%`);
-          let advStr = advLog.length > 0 ? ` <span style="font-size:10px;color:#d35400;font-weight:bold;">[${advLog.join(', ')}]</span>` : '';
-          let wpStr = wpNegated ? ` <span style="font-size:10px;color:#f39c12;font-weight:bold;">[⚔️ 효과는 굉장했다!]</span>` : '';
+          let advStr = advLog.length > 0 ? ` <span style="font-size:11px;color:#d35400;font-weight:bold;">[${advLog.join(', ')}]</span>` : '';
+          let wpStr = wpNegated ? ` <span style="font-size:11px;color:#f39c12;font-weight:bold;">[⚔️ 효과는 굉장했다!]</span>` : '';
           // 피해 분해 로그: softDEF 또는 hardDEF 감소가 있을 때만 표시
           let dmgBrkStr = '';
           if(effSoftDef > 0 || effHardDef > 0){
@@ -76568,7 +76606,7 @@ function processTurn(){
             if(effSoftDef > 0) brkParts.push(`-${effSoftDef}`);
             if(effHardDef > 0) brkParts.push(`×${Math.round((1-effHardDef/100)*100)}%`);
             if(isC) brkParts.push(`×크리`);
-            dmgBrkStr = ` <span style="font-size:10px;color:var(--text-dim);">[${brkParts.join(' ')}]</span>`;
+            dmgBrkStr = ` <span style="font-size:11px;color:var(--text-dim);">[${brkParts.join(' ')}]</span>`;
           }
           if(t.currentHp<_targetHpBefore) recordCombatEvent('damage_dealt',{target:t.name,amount:_targetHpBefore-t.currentHp,action:'attack'});
           if(isC){ log(`💥 <b>[크리티컬 일격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span>의 치명타!${advStr}${wpStr}${dmgBrkStr}`,'crit'); }
@@ -77201,7 +77239,7 @@ function confirmOverLevelOff(keys){
 function reqLvHtml(it){
   if(!it||!(it.reqLv>1)) return '';
   let ok=(G.player.baseLv||1)>=it.reqLv;
-  return `<span style="font-size:10px;color:${ok?'var(--text-dim)':'var(--red)'};">요구 레벨 ${it.reqLv}${ok?'':' (부족)'}</span>`;
+  return `<span style="font-size:11px;color:${ok?'var(--text-dim)':'var(--red)'};">요구 레벨 ${it.reqLv}${ok?'':' (부족)'}</span>`;
 }
 
 function equipItem(k){
@@ -77356,7 +77394,7 @@ function showInvModal(tab = G.invTab || 'all'){
 
     // 퀘스트아이템은 사용/판매 불가 표시
     if(i.type === '퀘스트아이템') {
-      btn = `<span style="font-size:10px; color:var(--text-dim); padding:4px 6px;">📜 퀘스트</span>`;
+      btn = `<span style="font-size:11px; color:var(--text-dim); padding:4px 6px;">📜 퀘스트</span>`;
     } else if(i.type === '소모품') {
       btn = `<button onclick="event.stopPropagation();useItem('${safeK}');showInvModal()" class="m-btn ok">사용</button>`;
     } else if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(i.type)) {
@@ -77371,7 +77409,7 @@ function showInvModal(tab = G.invTab || 'all'){
     // 아이템도 이걸로 정보를 볼 수 있어야 한다(버튼 클릭은 stopPropagation으로 분리)
     h += `<div class="bag-row" data-search="${safeK.toLocaleLowerCase().replace(/"/g,'&quot;')}" onclick="showItemDetail('${safeK}')" style="cursor:pointer;border:1px solid ${isEq?'var(--border-gold)':'var(--border)'}; padding:8px; border-radius:4px; display:flex; justify-content:space-between; align-items:center; background:${isEq?'#fdfaf0':'#fff'};">
       <div style="display:flex; align-items:center; gap:8px;"><span style="font-size:20px;">${i.emoji||'📦'}</span>
-      <div style="line-height:1.2;"><b style="font-size:12px;">${parsed?getItemDisplayName(parsed):k}</b>${equipLabel}<br><span style="font-size:10px; color:var(--text-dim);">${countLabel}</span></div></div>
+      <div style="line-height:1.2;"><b style="font-size:12px;">${parsed?getItemDisplayName(parsed):k}</b>${equipLabel}<br><span style="font-size:11px; color:var(--text-dim);">${countLabel}</span></div></div>
       <div>${btn}</div></div>`;
   });
 
@@ -77397,7 +77435,7 @@ function openCardSlotModal(equipName) {
       if(cardData && cardData.target === parsed.base.type) {
         hasCard = true;
         h += `<div style="border:1px solid var(--border); padding:8px; margin-bottom:5px; border-radius:4px; display:flex; justify-content:space-between; align-items:center; background:#f8fbfd;">
-          <div><b>${k}</b> <span style="font-size:10px;color:var(--text-dim); display:block; margin-top:2px;">${cardData.desc}</span></div>
+          <div><b>${k}</b> <span style="font-size:11px;color:var(--text-dim); display:block; margin-top:2px;">${cardData.desc}</span></div>
           <button onclick="compoundCard('${equipName}', '${k}')" style="background:var(--gold);color:#fff;border:none;padding:4px 10px;border-radius:3px;cursor:pointer;font-weight:bold;">장착</button>
         </div>`;
       }
@@ -77757,7 +77795,7 @@ window.talkNPC = function(nm){
       let result = gems[(i + 1) % gems.length];
       let have = p.inventory[g] || 0;
       btns += `<div style="display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px dashed var(--border);">
-        <span style="font-size:12px;">${g} x2 → ${result} x1 <span style="color:var(--text-dim); font-size:10px;">(보유: ${have})</span></span>
+        <span style="font-size:12px;">${g} x2 → ${result} x1 <span style="color:var(--text-dim); font-size:11px;">(보유: ${have})</span></span>
         <button onclick="exchangeGem('${g}','${result}')" class="m-btn ok" style="padding:3px 10px;" ${have<2?'disabled':''}>교환</button>
       </div>`;
     });
@@ -78046,7 +78084,7 @@ function kafraWarpMenu(){
     h += `<button onclick="kafraWarpTo('${dest}',${cost})" class="m-btn" ${disabledAttr}
       style="padding:10px;text-align:left;opacity:${opacity};${canAfford?'':'cursor:not-allowed;'}">
       ${emoji} <b>${mapLabel(dest)}</b>
-      <span style="font-size:10px;color:var(--text-dim);margin-left:4px;">${desc}</span>
+      <span style="font-size:11px;color:var(--text-dim);margin-left:4px;">${desc}</span>
       <span style="float:right;color:${costColor};">${cost.toLocaleString()}z</span>
     </button>`;
   });
@@ -78094,13 +78132,13 @@ function kafraWarehouse(){
       <div style="font-weight:bold;font-size:11px;color:var(--blue-light);padding:5px;background:#eaf4fb;border-radius:4px 4px 0 0;">🎒 내 인벤토리</div>
       <div style="flex:1;overflow-y:auto;border:1px solid var(--border);border-top:none;padding:4px;">`;
 
-  if(!invKeys.length) h+=`<div style="color:var(--text-dim);font-size:10px;padding:10px;">아이템 없음</div>`;
+  if(!invKeys.length) h+=`<div style="color:var(--text-dim);font-size:11px;padding:10px;">아이템 없음</div>`;
   invKeys.forEach(k=>{
     let safeK=k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
     let prK=parseItem(k); let it=prK?prK.base:DB.items[k]; let qty=p.inventory[k];
     h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 5px;border-bottom:1px dashed #eee;font-size:11px;">
       <span>${it?it.emoji:'📦'} ${safeK} <span style="color:var(--text-dim)">x${qty}</span></span>
-      <button onclick="warehouseDeposit('${safeK}')" style="background:var(--blue-light);color:#fff;border:none;padding:2px 7px;border-radius:3px;font-size:10px;cursor:pointer;">맡기기 ▶</button>
+      <button onclick="warehouseDeposit('${safeK}')" style="background:var(--blue-light);color:#fff;border:none;padding:2px 7px;border-radius:3px;font-size:11px;cursor:pointer;">맡기기 ▶</button>
     </div>`;
   });
 
@@ -78110,18 +78148,18 @@ function kafraWarehouse(){
       <div style="font-weight:bold;font-size:11px;color:var(--gold-light);padding:5px;background:#fdfaf0;border-radius:4px 4px 0 0;">📦 공유 창고 (전 캐릭터 공용)</div>
       <div style="flex:1;overflow-y:auto;border:1px solid var(--border-gold);border-top:none;padding:4px;">`;
 
-  if(!whKeys.length) h+=`<div style="color:var(--text-dim);font-size:10px;padding:10px;">창고 비어있음</div>`;
+  if(!whKeys.length) h+=`<div style="color:var(--text-dim);font-size:11px;padding:10px;">창고 비어있음</div>`;
   whKeys.forEach(k=>{
     let safeK=k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
     let prK=parseItem(k); let it=prK?prK.base:DB.items[k]; let qty=wh[k];
     h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 5px;border-bottom:1px dashed #eee;font-size:11px;">
       <span>${it?it.emoji:'📦'} ${safeK} <span style="color:var(--text-dim)">x${qty}</span></span>
-      <button onclick="warehouseWithdraw('${safeK}')" style="background:var(--gold);color:#fff;border:none;padding:2px 7px;border-radius:3px;font-size:10px;cursor:pointer;">◀ 찾기</button>
+      <button onclick="warehouseWithdraw('${safeK}')" style="background:var(--gold);color:#fff;border:none;padding:2px 7px;border-radius:3px;font-size:11px;cursor:pointer;">◀ 찾기</button>
     </div>`;
   });
 
   h+=`</div></div></div>
-  <div style="font-size:10px;color:var(--text-dim);margin-top:6px;">※ 창고는 모든 캐릭터가 공유합니다. 아이템은 1개씩 이동합니다.</div>`;
+  <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">※ 창고는 모든 캐릭터가 공유합니다. 아이템은 1개씩 이동합니다.</div>`;
 
   openModal('📦 카프라 창고', h, [{label:'닫기',action:()=>{}}]);
 }
@@ -78397,7 +78435,7 @@ function shopEquipQuickHint(it){
   else if(it.def!=null || curIt.def!=null){ d=(it.def||0)-(curIt.def||0); label='DEF'; }
   if(label===null || d===0) return '';
   let cl=d>0?'#2e7d32':'#c62828';
-  return `<div style="font-size:9px;color:${cl};">현재 장비 대비 ${label} ${d>0?'+':''}${d}</div>`;
+  return `<div style="font-size:11px;color:${cl};">현재 장비 대비 ${label} ${d>0?'+':''}${d}</div>`;
 }
 
 /** 아이템 한 종류를 N개 판매 — 판매 로직 공통 처리 (인벤토리 차감 + 제니 지급) */
@@ -78523,13 +78561,13 @@ function renderShopBuyList(){
       <span style="font-size:18px;">${it.emoji||'📦'}</span>
       <div style="flex:1;min-width:0;">
         <div style="font-size:12px;font-weight:bold;">${itemName}</div>
-        <div style="font-size:10px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.desc||''}</div>
+        <div style="font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.desc||''}</div>
         ${reqLvHtml(it)}${shopEquipQuickHint(it)}
       </div>
       <div style="text-align:right;flex-shrink:0;">
-        ${dcLv>0?`<div style="font-size:9px;color:var(--text-dim);text-decoration:line-through;">${(it.buy||0).toLocaleString()}z</div>`:''}
+        ${dcLv>0?`<div style="font-size:11px;color:var(--text-dim);text-decoration:line-through;">${(it.buy||0).toLocaleString()}z</div>`:''}
         <div style="font-size:12px;color:var(--gold);font-weight:bold;">${price.toLocaleString()} z</div>
-        <div style="font-size:9px;color:var(--text-dim);">보유 ${owned}</div>
+        <div style="font-size:11px;color:var(--text-dim);">보유 ${owned}</div>
       </div>
     </div>`;
   });
@@ -78553,9 +78591,9 @@ function renderShopSellList(){
 
   let h=`<div style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap;align-items:center;">`;
   [['all','전체'],['junk','잡동사니'],['equip','장비'],['consume','소모품'],['card','카드']].forEach(([key,label])=>{
-    h+=`<button onclick="shopSetSellFilter('${key}')" style="padding:3px 8px;font-size:10px;border-radius:10px;border:1px solid ${filter===key?'var(--gold)':'var(--border)'};background:${filter===key?'var(--gold)':'#fff'};color:${filter===key?'#fff':'var(--text-dim)'};cursor:pointer;">${label}</button>`;
+    h+=`<button onclick="shopSetSellFilter('${key}')" style="padding:3px 8px;font-size:11px;border-radius:10px;border:1px solid ${filter===key?'var(--gold)':'var(--border)'};background:${filter===key?'var(--gold)':'#fff'};color:${filter===key?'#fff':'var(--text-dim)'};cursor:pointer;">${label}</button>`;
   });
-  h+=`<button onclick="shopSelectJunk()" style="margin-left:auto;padding:3px 8px;font-size:10px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-dim);cursor:pointer;white-space:nowrap;">잡동사니 모두 선택</button><button onclick="shopSelectByPolicy()" title="카프라 창고의 🧹 가방 정리에서 「판매」로 정한 아이템을 한 번에 선택합니다" style="padding:3px 8px;font-size:10px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-dim);cursor:pointer;white-space:nowrap;">📋 방침대로 선택</button></div>`;
+  h+=`<button onclick="shopSelectJunk()" style="margin-left:auto;padding:3px 8px;font-size:11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-dim);cursor:pointer;white-space:nowrap;">잡동사니 모두 선택</button><button onclick="shopSelectByPolicy()" title="카프라 창고의 🧹 가방 정리에서 「판매」로 정한 아이템을 한 번에 선택합니다" style="padding:3px 8px;font-size:11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-dim);cursor:pointer;white-space:nowrap;">📋 방침대로 선택</button></div>`;
 
   if(!sellable.length){
     h+=`<div style="color:var(--text-dim);text-align:center;padding:20px;font-size:11px;">판매 가능한 아이템이 없습니다.</div>`;
@@ -78573,7 +78611,7 @@ function renderShopSellList(){
     let checked=!!shopState.sel[itemName];
     let sel=shopState.selected===itemName;
     let eqCount=equippedCountOf(p,itemName);
-    let eqBadge=eqCount>0?`<span style="font-size:9px;color:var(--blue-light);border:1px solid var(--blue-light);border-radius:8px;padding:1px 5px;margin-left:5px;white-space:nowrap;" title="장착 중인 동일 아이템은 판매 목록에 포함되지 않습니다">⚔️ 장착중 ${eqCount}개 별도</span>`:'';
+    let eqBadge=eqCount>0?`<span style="font-size:11px;color:var(--blue-light);border:1px solid var(--blue-light);border-radius:8px;padding:1px 5px;margin-left:5px;white-space:nowrap;" title="장착 중인 동일 아이템은 판매 목록에 포함되지 않습니다">⚔️ 장착중 ${eqCount}개 별도</span>`:'';
     h+=`<div onclick="shopSelectItem('${itemName}')" style="display:flex;align-items:center;gap:8px;padding:7px 8px;background:#fff;border:1px solid ${sel?'var(--gold)':'var(--border)'};border-radius:4px;cursor:pointer;">
       ${locked
         ?`<span style="width:15px;text-align:center;flex-shrink:0;" title="판매 보호 중">🔒</span>`
@@ -78581,7 +78619,7 @@ function renderShopSellList(){
       <span style="font-size:18px;">${it.emoji||'📦'}</span>
       <div style="flex:1;min-width:0;">
         <div style="font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${displayName} <span style="color:var(--text-dim);font-weight:normal;">×${qty}</span>${eqBadge}</div>
-        <div style="font-size:10px;color:var(--text-dim);">${sellPrice.toLocaleString()} z/개 · 합계 ${(sellPrice*qty).toLocaleString()} z</div>
+        <div style="font-size:11px;color:var(--text-dim);">${sellPrice.toLocaleString()} z/개 · 합계 ${(sellPrice*qty).toLocaleString()} z</div>
       </div>
       ${lockable?`<span onclick="event.stopPropagation();shopToggleLock('${itemName}')" style="font-size:14px;cursor:pointer;flex-shrink:0;" title="${locked?'판매 보호 해제':'판매 보호'}">${locked?'🔒':'🔓'}</span>`:''}
     </div>`;
@@ -78684,17 +78722,17 @@ function renderShopBuyDetail(itemName){
   <div style="font-size:11px;line-height:2;">
     <div style="display:flex;justify-content:space-between;"><span>보유</span><b>${owned}개</b></div>
     <div style="display:flex;justify-content:space-between;"><span>단가</span><b>${dcLv>0?`<span style="text-decoration:line-through;color:var(--text-dim);font-weight:normal;margin-right:4px;">${base.toLocaleString()}z</span>`:''}${price.toLocaleString()} z</b></div>
-    ${dcLv>0?`<div style="text-align:right;color:#4caf50;font-size:10px;">디스카운트 Lv.${dcLv} · ${Math.round(dcLv*2.4)}%↓</div>`:''}
+    ${dcLv>0?`<div style="text-align:right;color:#4caf50;font-size:11px;">디스카운트 Lv.${dcLv} · ${Math.round(dcLv*2.4)}%↓</div>`:''}
     ${it.weight?`<div style="display:flex;justify-content:space-between;"><span>무게</span><b>${it.weight}</b></div>`:''}
   </div>
   ${cmpHtml}
   <div style="margin-top:10px;">
-    <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;">수량${maxQty<=0?' <span style="color:var(--red);">(제니 부족)</span>':''}</div>
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">수량${maxQty<=0?' <span style="color:var(--red);">(제니 부족)</span>':''}</div>
     <div style="display:flex;align-items:center;gap:6px;">
       <button onclick="shopStepQty(-1)" ${qty<=0?'disabled':''} class="m-btn" style="padding:4px 10px;">−</button>
       <input type="number" min="0" max="${maxQty}" value="${qty}" oninput="shopSetTradeQty(this.value)" style="width:52px;text-align:center;font-size:12px;padding:4px;border:1px solid var(--border);border-radius:3px;">
       <button onclick="shopStepQty(1)" ${qty>=maxQty?'disabled':''} class="m-btn" style="padding:4px 10px;">＋</button>
-      <button onclick="shopMaxTradeQty()" class="m-btn" style="padding:4px 8px;font-size:10px;">MAX</button>
+      <button onclick="shopMaxTradeQty()" class="m-btn" style="padding:4px 8px;font-size:11px;">MAX</button>
     </div>
   </div>
   <div style="margin-top:10px;font-size:11px;">
@@ -78724,21 +78762,21 @@ function renderShopSellDetail(itemName){
     <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">${it.desc||''}</div>
   </div>
   <div style="font-size:11px;line-height:2;">
-    <div style="display:flex;justify-content:space-between;"><span>보유</span><b>${have}개${eqCount>0?` <span style="font-size:10px;color:var(--blue-light);font-weight:normal;">(+장착 중 ${eqCount}개, 판매 불가)</span>`:''}</b></div>
+    <div style="display:flex;justify-content:space-between;"><span>보유</span><b>${have}개${eqCount>0?` <span style="font-size:11px;color:var(--blue-light);font-weight:normal;">(+장착 중 ${eqCount}개, 판매 불가)</span>`:''}</b></div>
     <div style="display:flex;justify-content:space-between;"><span>판매가</span><b>${unitPrice.toLocaleString()} z<span style="font-weight:normal;color:var(--text-dim);"> /개</span></b></div>
-    ${ocLv>0?`<div style="text-align:right;color:#4caf50;font-size:10px;">오버챠지 Lv.${ocLv} · +${Math.round(ocLv*2.4)}%</div>`:''}
+    ${ocLv>0?`<div style="text-align:right;color:#4caf50;font-size:11px;">오버챠지 Lv.${ocLv} · +${Math.round(ocLv*2.4)}%</div>`:''}
   </div>
   ${lockable?`<label style="display:flex;align-items:center;gap:6px;font-size:11px;margin-top:6px;cursor:pointer;">
     <input type="checkbox" ${locked?'checked':''} onchange="shopToggleLock('${itemName}')" style="width:14px;height:14px;">
     🔒 판매 보호 (선택·잡동사니 일괄판매에서 제외)
   </label>`:''}
   <div style="margin-top:10px;">
-    <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;">판매 수량</div>
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">판매 수량</div>
     <div style="display:flex;align-items:center;gap:6px;">
       <button onclick="shopStepQty(-1)" ${qty<=0?'disabled':''} class="m-btn" style="padding:4px 10px;">−</button>
       <input type="number" min="0" max="${have}" value="${qty}" oninput="shopSetTradeQty(this.value)" style="width:52px;text-align:center;font-size:12px;padding:4px;border:1px solid var(--border);border-radius:3px;">
       <button onclick="shopStepQty(1)" ${qty>=have?'disabled':''} class="m-btn" style="padding:4px 10px;">＋</button>
-      <button onclick="shopMaxTradeQty()" class="m-btn" style="padding:4px 8px;font-size:10px;">MAX</button>
+      <button onclick="shopMaxTradeQty()" class="m-btn" style="padding:4px 8px;font-size:11px;">MAX</button>
     </div>
   </div>
   <div style="margin-top:10px;font-size:11px;">
@@ -78830,16 +78868,16 @@ function showMapModal(){
   }
 
   let h=`<div style="text-align:center; margin-bottom:15px; background:var(--bg-deep); border-radius:8px; padding:15px 10px; box-shadow:inset 0 2px 4px rgba(0,0,0,0.05); position:relative;">
-    <button onclick="showWorldMapModal()" style="position:absolute; top:10px; right:10px; background:var(--blue-light); color:#fff; border:none; padding:5px 10px; border-radius:4px; font-size:10px; font-weight:bold; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);">🗺️ 전체지도</button>
+    <button onclick="showWorldMapModal()" style="position:absolute; top:10px; right:10px; background:var(--blue-light); color:#fff; border:none; padding:5px 10px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);">🗺️ 전체지도</button>
     <div style="font-size:11px; color:var(--text-dim); font-weight:bold; letter-spacing:1px; margin-bottom:5px;">🧭 현재 위치</div>
     <div style="display:inline-block; padding:8px 25px; background:#fff; border:2px solid var(--gold); border-radius:20px; font-weight:bold; font-size:15px; color:var(--gold-light); box-shadow:0 4px 6px rgba(0,0,0,0.1);">
       ${c?c.emoji:'📍'} ${mapLabel(G.currentMap)}
     </div>
-    <div style="font-size:10px; color:var(--text-dim); margin-top:8px;">${c?c.type:'미상'} | 권장 Lv.${c?c.level:'?'}</div>
+    <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">${c?c.type:'미상'} | 권장 Lv.${c?c.level:'?'}</div>
     ${zh}
   </div>`;
   
-  h += `<div style="text-align:center; margin:15px 0; font-size:12px; color:var(--border-gold); font-weight:bold;">▼ 연결된 지역으로 이동 ▼</div>`;
+  h += `<div style="text-align:center; margin:15px 0; font-size:12px; color:var(--text-dim); font-weight:bold;">▼ 연결된 지역으로 이동 ▼</div>`;
   h += `<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:5px;">`;
   
   if(c&&c.connected) {
@@ -78859,7 +78897,7 @@ function showMapModal(){
     });
   }
   h += `</div>`;
-  openModal('🗺 미니맵 네비게이션', h, [{label:'닫기',action:()=>{}}]);
+  openModal('🗺 이동', h, [{label:'닫기',action:()=>{}}]);
 }
 function showWorldMapModal() {
   let h = `<div style="font-size:12px; line-height:1.6; background:#1e272e; color:#ecf0f1; padding:15px; border-radius:5px; overflow-x:auto; white-space:pre; font-family:monospace; border:2px solid var(--gold);">
@@ -78916,9 +78954,9 @@ function showItemDetail(n){
         let cn = parsed.cards[i];
         let cd = DB.items[cn+' 카드'] || DB.items[cn];
         let cdDesc = cd ? (cd.desc||'') : '';
-        slotHtml += `<div style="border:1px solid var(--border-gold);background:#fdfaf0;border-radius:3px;padding:4px 8px;margin-bottom:3px;font-size:10px;color:var(--gold-light);">🃏 ${cn} 카드${cdDesc?' — '+cdDesc:''}</div>`;
+        slotHtml += `<div style="border:1px solid var(--border-gold);background:#fdfaf0;border-radius:3px;padding:4px 8px;margin-bottom:3px;font-size:11px;color:var(--gold-light);">🃏 ${cn} 카드${cdDesc?' — '+cdDesc:''}</div>`;
       } else {
-        slotHtml += `<div style="border:1px dashed var(--border);background:#f9f9f9;border-radius:3px;padding:4px 8px;margin-bottom:3px;font-size:10px;color:var(--text-dim);">[ 빈 소켓 ]</div>`;
+        slotHtml += `<div style="border:1px dashed var(--border);background:#f9f9f9;border-radius:3px;padding:4px 8px;margin-bottom:3px;font-size:11px;color:var(--text-dim);">[ 빈 소켓 ]</div>`;
       }
     }
     slotHtml += '</div>';
@@ -78935,7 +78973,7 @@ function showItemDetail(n){
     cmpHtml=renderEquipmentCompareHtml(n, it);
   }
 
-  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:10px;color:var(--text-dim)">보유: ${q}</div>${reqLvHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
+  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:11px;color:var(--text-dim)">보유: ${q}</div>${reqLvHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
   let a=[{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
   if(it.type==='소모품'&&q>0)a.unshift({label:'사용',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
   if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type)){
@@ -78992,7 +79030,7 @@ function showCardCompoundModal(preSelectedCard) {
     openModal('🃏 카드 합성',
       `<div style="text-align:center; padding:20px; color:var(--text-dim); font-size:12px;">
         이 카드를 합성할 수 있는 <b>${typeLabel}</b> 장비가 없습니다.<br>
-        <span style="font-size:10px;">소켓이 있는 ${typeLabel} 장비를 먼저 획득하세요.</span>
+        <span style="font-size:11px;">소켓이 있는 ${typeLabel} 장비를 먼저 획득하세요.</span>
       </div>`,
       [{ label: '닫기', action: () => {} }]
     );
@@ -79024,8 +79062,8 @@ function showCardCompoundModal(preSelectedCard) {
         <span style="font-size:24px;">${cardEmoji}</span>
         <div style="line-height:1.5;">
           <b style="font-size:12px; color:var(--gold-light);">${preSelectedCard}</b><br>
-          <span style="font-size:10px; color:var(--text);">${cardDesc}</span><br>
-          <span style="font-size:10px; color:var(--blue-light);">📌 장착 부위: <b>${targetLabel}</b></span>
+          <span style="font-size:11px; color:var(--text);">${cardDesc}</span><br>
+          <span style="font-size:11px; color:var(--blue-light);">📌 장착 부위: <b>${targetLabel}</b></span>
         </div>
       </div>
     </div>
@@ -79050,14 +79088,14 @@ function showCardCompoundModal(preSelectedCard) {
              border-radius:3px; background:#f2f7fa;
              padding:8px 10px; display:flex; flex-wrap:wrap;
              gap:6px; align-items:center;">
-      <span style="color:var(--text-dim); font-size:10px;">
+      <span style="color:var(--text-dim); font-size:11px;">
         장비를 선택하면 소켓 현황이 표시됩니다.
       </span>
     </div>
 
     <!-- 경고/안내 메세지 -->
     <div id="cmp-warning"
-      style="font-size:10px; color:var(--red-light); min-height:14px;">
+      style="font-size:11px; color:var(--red-light); min-height:14px;">
     </div>
 
   </div>`;
@@ -79103,7 +79141,7 @@ function showCardCompoundModal(preSelectedCard) {
 
     function renderSocketPanel(equipKey) {
       if (!equipKey) {
-        sockPanel.innerHTML = '<span style="color:var(--text-dim);font-size:10px;">장비를 선택하면 소켓 현황이 표시됩니다.</span>';
+        sockPanel.innerHTML = '<span style="color:var(--text-dim);font-size:11px;">장비를 선택하면 소켓 현황이 표시됩니다.</span>';
         return;
       }
       let pr = parseItem(equipKey);
@@ -79116,12 +79154,12 @@ function showCardCompoundModal(preSelectedCard) {
           let cn = usedCards[i];
           let cd = DB.items[cn + " 카드"] || DB.items[cn] || null;
           let label = cd ? (cd.prefix || cd.suffix || cn) : cn;
-          html += `<div style="padding:4px 10px; border:1px solid var(--border-gold); background:#fdfaf0; border-radius:3px; font-size:10px; color:var(--gold-light); font-weight:700; white-space:nowrap;">🃏 ${label}</div>`;
+          html += `<div style="padding:4px 10px; border:1px solid var(--border-gold); background:#fdfaf0; border-radius:3px; font-size:11px; color:var(--gold-light); font-weight:700; white-space:nowrap;">🃏 ${label}</div>`;
         } else {
-          html += `<div style="padding:4px 10px; border:1px dashed var(--border); background:#fff; border-radius:3px; font-size:10px; color:var(--text-dim);">[ 빈 소켓 ]</div>`;
+          html += `<div style="padding:4px 10px; border:1px dashed var(--border); background:#fff; border-radius:3px; font-size:11px; color:var(--text-dim);">[ 빈 소켓 ]</div>`;
         }
       }
-      sockPanel.innerHTML = html || '<span style="font-size:10px;color:var(--text-dim);">슬롯 정보 없음</span>';
+      sockPanel.innerHTML = html || '<span style="font-size:11px;color:var(--text-dim);">슬롯 정보 없음</span>';
     }
 
     equipSel.addEventListener('change', () => {
@@ -79503,13 +79541,13 @@ if(isActive && myLv > 0){
       style="flex:1;padding:2px 0;font-size:11px;
              border:1px solid ${togOn?'var(--blue-light)':'#ccc'};
              background:${togOn?'var(--blue-light)':'#f0f0f0'};
-             color:${togOn?'#fff':'#aaa'};
+             color:${togOn?'#fff':'#66747e'};
              border-radius:2px 0 0 2px;cursor:pointer;">자동</button>
     <button onclick="event.stopPropagation();setSkillToggle('${sn}',false)"
       style="flex:1;padding:2px 0;font-size:11px;
              border:1px solid ${!togOn?'#e74c3c':'#ccc'};
              background:${!togOn?'#e74c3c':'#f0f0f0'};
-             color:${!togOn?'#fff':'#aaa'};
+             color:${!togOn?'#fff':'#66747e'};
              border-radius:0 2px 2px 0;cursor:pointer;">수동</button>
   </div>`;
 }
@@ -79517,7 +79555,7 @@ if(isActive && myLv > 0){
 h += `<div id="sknode-${sn}" onclick="selectSkill('${sn}')" class="sk-node" style="width:62px; border:2px solid ${bdColor}; border-radius:4px; background:${bg}; opacity:${op}; cursor:pointer; transition:0.2s; position:relative; ${selBox}">
   <div style="font-size:20px; text-align:center; padding:4px 0; background:#f2f7fa; border-bottom:1px solid ${bdColor}; border-radius:2px 2px 0 0; ${!reqMet?'filter:grayscale(1)':''}">${sk.emoji}</div>
   <div style="font-size:11px; text-align:center; padding:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text);">${sn}</div>
-  <div style="font-size:10px; font-weight:bold; text-align:center; background:var(--bg-deep); color:${isMax?'var(--gold)':'var(--text-dim)'}; border-radius:0 0 2px 2px;">Lv.${myLv}</div>
+  <div style="font-size:11px; font-weight:bold; text-align:center; background:var(--bg-deep); color:${isMax?'var(--gold)':'var(--text-dim)'}; border-radius:0 0 2px 2px;">Lv.${myLv}</div>
   ${togHtml}
 </div>`;
     });
@@ -79586,21 +79624,21 @@ function selectSkill(name){
   let maxLv = sk.maxLv || 10;
   let isLearned = myLv > 0; let isMax = myLv >= maxLv;
 
-  // 모든 단추 선택 효과 초기화 후, 현재 단추만 빨간 테두리 강조
+  // 모든 단추 선택 효과 초기화 후, 현재 단추만 굵은 테두리로 강조
   document.querySelectorAll('.sk-node').forEach(el => {
     el.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
     el.style.transform = 'scale(1)';
   });
   let selEl = document.getElementById('sknode-' + name);
   if(selEl) {
-    selEl.style.boxShadow = '0 0 0 2px var(--red-light)';
+    selEl.style.boxShadow = '0 0 0 3px var(--gold)'; // 빨강은 오류로 읽힌다
     selEl.style.transform = 'scale(1.05)';
   }
 
   // 선행 조건 표시 텍스트 생성
   let reqTxt = ""; let reqMet = true;
   if (sk.req) {
-    reqTxt += `<div style="font-size:10px; margin-top:6px; padding:5px; background:#f8fbfd; border-radius:3px; border:1px dashed var(--border);"><b>[선행 조건]</b> `;
+    reqTxt += `<div style="font-size:11px; margin-top:6px; padding:5px; background:#f8fbfd; border-radius:3px; border:1px dashed var(--border);"><b>[선행 조건]</b> `;
     let reqArr = [];
     Object.keys(sk.req).forEach(rn => {
       let rlv = sk.req[rn]; let clv = (p.skills && p.skills[rn]) || 0;
@@ -79632,7 +79670,7 @@ function selectSkill(name){
       </div>
       <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
         <button onclick="${btnAction}" style="background:${btnColor}; color:#fff; padding:5px 14px; border:none; border-radius:3px; cursor:${cursorStyle}; font-weight:bold;">${btnText}</button>
-        ${(isLearned && sk.type!=='패시브') ? `<button onclick="useSkill('${name}')" style="background:#fff; color:var(--text); border:1px solid var(--border); padding:3px 14px; border-radius:3px; font-size:10px; cursor:pointer;">사용하기</button>` : ''}
+        ${(isLearned && sk.type!=='패시브') ? `<button onclick="useSkill('${name}')" style="background:#fff; color:var(--text); border:1px solid var(--border); padding:3px 14px; border-radius:3px; font-size:11px; cursor:pointer;">사용하기</button>` : ''}
       </div>
     </div>
     <div style="font-size:11px; color:var(--text-dim); line-height:1.4;">${sk.desc}</div>
@@ -79682,12 +79720,12 @@ function showVendingModal(lv){
       let maxQty=slot.item?(p.inventory[slot.item]||0):0;
       return `<div style="border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:6px;background:#fff;">
         <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:${base&&slot.price?'4px':'0'};">
-          <select onchange="window.__vs[${i}].item=this.value;window.__vs[${i}].qty=0;window.__vs[${i}].price=0;window.__vRender()" style="flex:2;min-width:100px;font-size:10px;padding:2px;border:1px solid var(--border);border-radius:2px;">
+          <select onchange="window.__vs[${i}].item=this.value;window.__vs[${i}].qty=0;window.__vs[${i}].price=0;window.__vRender()" style="flex:2;min-width:100px;font-size:11px;padding:2px;border:1px solid var(--border);border-radius:2px;">
             <option value="">-- 아이템 선택 --</option>
             ${invItems.map(k=>{let sk2=k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return `<option value="${sk2}"${slot.item===k?' selected':''}>${sk2} (${p.inventory[k]}개)</option>`;}).join('')}
           </select>
-          <input type="number" placeholder="가격(z)" min="1" value="${slot.price||''}" oninput="window.__vs[${i}].price=Math.max(0,parseInt(this.value)||0);window.__vRender()" style="width:75px;font-size:10px;padding:2px;border:1px solid var(--border);border-radius:2px;">
-          <input type="number" placeholder="수량" min="1" max="${maxQty}" value="${slot.qty||''}" oninput="window.__vs[${i}].qty=Math.min(Math.max(0,parseInt(this.value)||0),${maxQty});window.__vRender()" style="width:50px;font-size:10px;padding:2px;border:1px solid var(--border);border-radius:2px;">
+          <input type="number" placeholder="가격(z)" min="1" value="${slot.price||''}" oninput="window.__vs[${i}].price=Math.max(0,parseInt(this.value)||0);window.__vRender()" style="width:75px;font-size:11px;padding:2px;border:1px solid var(--border);border-radius:2px;">
+          <input type="number" placeholder="수량" min="1" max="${maxQty}" value="${slot.qty||''}" oninput="window.__vs[${i}].qty=Math.min(Math.max(0,parseInt(this.value)||0),${maxQty});window.__vRender()" style="width:50px;font-size:11px;padding:2px;border:1px solid var(--border);border-radius:2px;">
         </div>
         ${base&&slot.price?`<div style="font-size:11px;color:var(--text-dim);">기준가 <b>${base.toLocaleString()}z</b> · 배율 <b>${ratio.toFixed(1)}x</b> <span style="font-family:monospace;color:${chColor};letter-spacing:-1px;">${bar}</span> <b style="color:${chColor}">${Math.round(chance)}%</b>/30초</div>`:''}
       </div>`;
@@ -79756,7 +79794,7 @@ function showVendingStatus(){
         <div style="font-size:11px;color:var(--gold-light);font-weight:bold;">${s.price.toLocaleString()}z</div>
         <div style="font-size:11px;color:var(--text-dim);">잔여 ${s.quantity}개</div>
       </div>
-      <div style="font-size:10px;font-weight:bold;color:${chColor};min-width:36px;text-align:right;">${chance}%<br><span style="font-size:11px;font-weight:normal;">/ 30초</span></div>
+      <div style="font-size:11px;font-weight:bold;color:${chColor};min-width:36px;text-align:right;">${chance}%<br><span style="font-size:11px;font-weight:normal;">/ 30초</span></div>
     </div>`;
   }).join('');
 
@@ -79806,7 +79844,7 @@ function showJobModal(){
     if(!highCode){
       openModal('전직 오류',
         `전승 이전의 직업 계보를 찾을 수 없습니다.<br>
-        <span style="font-size:10px;color:var(--text-dim)">
+        <span style="font-size:11px;color:var(--text-dim)">
         정상적으로 전승한 캐릭터라면 발생하지 않습니다.
         </span>`,
         [{label:'닫기',action:()=>{}}]);
@@ -79893,7 +79931,7 @@ function showCodexModal(tab = 'all'){
               <div style="font-size:36px; min-width:54px; height:54px; display:flex; align-items:center; justify-content:center; background:#e0e8ed; border-radius:4px; filter:grayscale(100%);">${m.emoji}</div>
               <div style="flex:1; line-height:1.4;">
                 <div style="font-size:12px; font-weight:bold; color:var(--text-dim); border-bottom:1px dashed var(--border); padding-bottom:3px; margin-bottom:3px;">${m.name}</div>
-                <div style="font-size:10px; color:var(--text-dim);">상세 정보 불명 (조우 기록 없음)</div>
+                <div style="font-size:11px; color:var(--text-dim);">상세 정보 불명 (조우 기록 없음)</div>
               </div>
             </div>`;
         } else if (seen && !killed) {
@@ -79902,7 +79940,7 @@ function showCodexModal(tab = 'all'){
               <div style="flex:1; line-height:1.4;">
                 <div style="font-size:12px; font-weight:bold; color:var(--text); border-bottom:1px dashed var(--border); padding-bottom:3px; margin-bottom:3px;">${m.name}</div>
                 <div style="font-size:11px; color:var(--gold-dim); background:#fcf9f2; padding:3px 5px; border-radius:2px; margin-bottom:3px; display:inline-block;">📍 ${mapStr}</div>
-                <div style="font-size:10px; color:var(--text-dim); margin-top:2px;">사냥 성공 기록이 없어 상세 정보를 알 수 없습니다.</div>
+                <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">사냥 성공 기록이 없어 상세 정보를 알 수 없습니다.</div>
               </div>
             </div>`;
         } else {
@@ -79927,10 +79965,10 @@ function showCodexModal(tab = 'all'){
                   <span>${m.name} <span style="font-size:11px;color:var(--text-dim);font-weight:normal;">(처치: ${p.killCount[m.name]})</span></span>
                   ${isBoss ? `<span style="color:#fff; background:#e74c3c; font-size:11px; padding:1px 4px; border-radius:2px;">${m.bossType}</span>` : ''}
                 </div>
-                <div style="font-size:10px; color:var(--text-dim); margin-bottom:2px;">
+                <div style="font-size:11px; color:var(--text-dim); margin-bottom:2px;">
                   <b style="color:var(--gold-light);">Lv.${m.lv}</b> | ${m.element} | ${m.size}
                 </div>
-                <div style="font-size:10px; color:var(--text-dim); margin-bottom:3px;">
+                <div style="font-size:11px; color:var(--text-dim); margin-bottom:3px;">
                   <span style="color:#e74c3c; font-weight:600;">HP ${m.hp}</span> / <span style="color:#2980b9; font-weight:600;">ATK ${m.atk}</span> / DEF ${m.def}
                 </div>
                 <div style="font-size:11px; color:var(--gold-dim); background:#fcf9f2; padding:3px 5px; border-radius:2px; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${mapStr}">
@@ -79960,7 +79998,7 @@ function showCodexModal(tab = 'all'){
                 <div style="flex:1; line-height:1.4;">
                   <div style="font-size:12px; font-weight:bold; color:var(--gold-light);">${k}</div>
                   <div style="font-size:11px; color:var(--blue-light); margin-bottom:2px;">[장착 부위: ${c.target}] ${c.prefix ? `접두어: ${c.prefix}` : (c.suffix ? `접미어: ${c.suffix}` : '')}</div>
-                  <div style="font-size:10px; color:var(--text);">${c.desc}</div>
+                  <div style="font-size:11px; color:var(--text);">${c.desc}</div>
                 </div>
               </div>`;
           }
@@ -79978,7 +80016,7 @@ function showRefineModal(){
     let n=p.equip&&p.equip[sl];
     if(n){
       let parsedN=parseItem(n); let dispN=parsedN?getItemDisplayName(parsedN):n;
-      h+=`<div style="padding:8px;border-bottom:1px solid #3d3020;cursor:pointer" onclick="refine('${sl}')">${dispN} <span style="font-size:10px;color:var(--text-dim)">제련▶</span></div>`;
+      h+=`<div style="padding:8px;border-bottom:1px solid #3d3020;cursor:pointer" onclick="refine('${sl}')">${dispN} <span style="font-size:11px;color:var(--text-dim)">제련▶</span></div>`;
     }
   });
   openModal('🔨 제련',h||'장착된 장비 없음',[{label:'닫기',action:()=>{}}]);
@@ -80128,7 +80166,7 @@ function showEditModal(){
             <input type="number" id="mat-${name}" value="10" min="1" max="999"
               style="width:55px;padding:3px 5px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;">
             <button onclick="editorGiveMat('${name}')"
-              style="flex:1;padding:3px 6px;background:var(--gold);color:#fff;border:none;border-radius:3px;font-size:10px;font-weight:bold;cursor:pointer;">지급</button>
+              style="flex:1;padding:3px 6px;background:var(--gold);color:#fff;border:none;border-radius:3px;font-size:11px;font-weight:bold;cursor:pointer;">지급</button>
           </div>
         </div>
       `).join('')}
@@ -80142,7 +80180,7 @@ function showEditModal(){
       <span class="form-lbl" style="font-size:11px;">전직 조건 무시</span>
       <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
         <input type="checkbox" id="tog-skipjob" ${f.skipJobReq?'checked':''} style="width:16px;height:16px;cursor:pointer;">
-        <span style="font-size:10px;color:var(--text-dim);">ON 시 Job Lv 무관하게 전직 가능</span>
+        <span style="font-size:11px;color:var(--text-dim);">ON 시 Job Lv 무관하게 전직 가능</span>
       </label>
     </div>
     <div class="form-row" style="margin-top:6px;">
@@ -80163,7 +80201,7 @@ function showEditModal(){
 <!-- ■ 전직 직접 변경 -->
 <div style="background:#f0f5fb;border-radius:4px;padding:8px 10px;margin-bottom:8px;">
   <div style="font-size:11px;font-weight:bold;color:#2471a3;margin-bottom:6px;">🎓 직업 직접 변경 (에디터 전직)</div>
-  <div style="font-size:10px;color:var(--text-dim);margin-bottom:8px;">선택 즉시 전직되며, 해당 직업의 전용 스킬이 지급됩니다.</div>
+  <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">선택 즉시 전직되며, 해당 직업의 전용 스킬이 지급됩니다.</div>
   
   ${[
     { group: '기초', jobs: ['노비스'] },
@@ -80184,7 +80222,7 @@ function showEditModal(){
     { group: '전승 2차 (상인)', jobs: ['화이트스미스','크리에이터'] },
   ].map(grp => `
     <div style="margin-bottom:7px;">
-      <div style="font-size:10px;color:var(--text-dim);font-weight:bold;margin-bottom:4px;border-bottom:1px dashed #ddd;padding-bottom:2px;">${grp.group}</div>
+      <div style="font-size:11px;color:var(--text-dim);font-weight:bold;margin-bottom:4px;border-bottom:1px dashed #ddd;padding-bottom:2px;">${grp.group}</div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;">
         ${grp.jobs.map(jname => {
           let jcode = JOB_NAME2CODE[normalizeJob(jname)] || null;
@@ -80436,12 +80474,12 @@ function showMonsterListEditor() {
   let listRows = ids.map(id => {
     let m = DB.monsters[id];
     return `<div style="display:flex;align-items:center;gap:4px;padding:3px 6px;border-bottom:1px solid var(--border);font-size:11px;">
-      <span style="color:var(--text-dim);font-size:10px;min-width:26px;flex-shrink:0;">#${id}</span>
+      <span style="color:var(--text-dim);font-size:11px;min-width:26px;flex-shrink:0;">#${id}</span>
       <span style="min-width:16px;flex-shrink:0;">${m.emoji||''}</span>
       <span style="flex:1;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.name}</span>
-      <span style="color:var(--text-dim);font-size:10px;white-space:nowrap;flex-shrink:0;">Lv${m.lv}</span>
+      <span style="color:var(--text-dim);font-size:11px;white-space:nowrap;flex-shrink:0;">Lv${m.lv}</span>
       <button onclick="showMonsterEditModal('${id}')"
-        style="padding:1px 6px;background:#d6eaf8;color:#2471a3;border:1px solid #85c1e9;border-radius:3px;font-size:10px;cursor:pointer;flex-shrink:0;">
+        style="padding:1px 6px;background:#d6eaf8;color:#2471a3;border:1px solid #85c1e9;border-radius:3px;font-size:11px;cursor:pointer;flex-shrink:0;">
         ✏️
       </button>
     </div>`;
@@ -80452,12 +80490,12 @@ function showMonsterListEditor() {
     <input type="text" id="mle-filter" value="${curFilter.replace(/"/g,'&quot;')}" placeholder="ID 또는 이름 검색..."
       oninput="showMonsterListEditor()"
       style="flex:1;padding:5px 8px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;">
-    <span style="font-size:10px;color:var(--text-dim);white-space:nowrap;">${ids.length}마리</span>
+    <span style="font-size:11px;color:var(--text-dim);white-space:nowrap;">${ids.length}마리</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;max-height:400px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;background:#fff;">
     ${listRows || '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-dim);font-size:12px;">검색 결과 없음</div>'}
   </div>
-  <div style="margin-top:6px;font-size:10px;color:var(--text-dim);">편집 완료 후 💾 HTML 저장을 눌러야 파일에 영구 반영됩니다.</div>`;
+  <div style="margin-top:6px;font-size:11px;color:var(--text-dim);">편집 완료 후 💾 HTML 저장을 눌러야 파일에 영구 반영됩니다.</div>`;
 
   openModal('🐉 몬스터 DB 편집', h, [
     {label:'💾 HTML 저장', cls:'ok', action: exportModifiedHTML, close:false},
@@ -80490,7 +80528,7 @@ function showMonsterEditModal(id) {
     '<select class="drop-item-sel" style="flex:2;padding:3px 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;">' + _mkOpts(item) + '</select>' +
     '<input type="number" class="drop-item-rate" value="' + rate + '" step="0.01" min="0" max="100" style="width:52px;padding:3px 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;">' +
     '<span style="font-size:11px;color:var(--text-dim);">%</span>' +
-    '<button onclick="this.closest(\'.mon-drop-row\').remove()" style="padding:2px 6px;background:#fee;color:#c0392b;border:1px solid #f1948a;border-radius:3px;font-size:10px;cursor:pointer;">✕</button>' +
+    '<button onclick="this.closest(\'.mon-drop-row\').remove()" style="padding:2px 6px;background:#fee;color:#c0392b;border:1px solid #f1948a;border-radius:3px;font-size:11px;cursor:pointer;">✕</button>' +
     '</div>'
   ).join('');
 
@@ -80509,7 +80547,7 @@ function showMonsterEditModal(id) {
 
   // 컴팩트 입력 헬퍼 (라벨 위, 인풋 아래)
   let inp = 'width:100%;box-sizing:border-box;padding:3px 5px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;';
-  let lbl = 'font-size:10px;color:var(--text-dim);margin-bottom:1px;';
+  let lbl = 'font-size:11px;color:var(--text-dim);margin-bottom:1px;';
   let fi = (label, eid, val, type, extra) =>
     '<div style="margin-bottom:5px;"><div style="' + lbl + '">' + label + '</div>' +
     '<input id="' + eid + '" type="' + (type||'text') + '" value="' + String(val).replace(/"/g,'&quot;') + '" ' + (extra||'') + ' style="' + inp + '"></div>';
@@ -80606,7 +80644,7 @@ function monEditAddDrop() {
     '<select class="drop-item-sel" style="flex:2;padding:3px 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;">' + (window._monItemOpts||'') + '</select>' +
     '<input type="number" class="drop-item-rate" value="1" step="0.01" min="0" max="100" style="width:52px;padding:3px 4px;border:1px solid var(--border);border-radius:3px;font-size:11px;font-family:inherit;">' +
     '<span style="font-size:11px;color:var(--text-dim);">%</span>' +
-    '<button onclick="this.closest(\'.mon-drop-row\').remove()" style="padding:2px 6px;background:#fee;color:#c0392b;border:1px solid #f1948a;border-radius:3px;font-size:10px;cursor:pointer;">✕</button>';
+    '<button onclick="this.closest(\'.mon-drop-row\').remove()" style="padding:2px 6px;background:#fee;color:#c0392b;border:1px solid #f1948a;border-radius:3px;font-size:11px;cursor:pointer;">✕</button>';
   c.appendChild(div);
 }
 
@@ -81714,7 +81752,7 @@ function showCombatOptionModal() {
           <option value="wait" ${o.huntStyle==='wait'?'selected':''}>👀 몰이 사냥 — 3마리 모일 때까지 대기</option>
         </select>
       </div>
-      <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">공격적 모드는 매 전투 틱마다 새 몬스터가 합류할 수 있습니다. 다수 포위 시 회피율 감소에 주의.</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">공격적 모드는 매 전투 틱마다 새 몬스터가 합류할 수 있습니다. 다수 포위 시 회피율 감소에 주의.</div>
     </div>
 
     <!-- ■ 보스 조우 설정 -->
@@ -81727,13 +81765,13 @@ function showCombatOptionModal() {
           <option value="조우하지않음" ${normalizeBossMode(o.bossMode)==='조우하지않음'?'selected':''}>조우하지 않음</option>
         </select>
       </div>
-      <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">MVP가 있는 맵에서만 적용됩니다. 자동사냥은 보스와 싸우지 않고 기척을 기록합니다 — 기척이 있으면 하단 「흔적」으로 직접 조우하세요. 보스 우선 탐사: 이긴 적 있는 보스가 리젠되면 자동사냥이 먼저 조우합니다.</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">MVP가 있는 맵에서만 적용됩니다. 자동사냥은 보스와 싸우지 않고 기척을 기록합니다 — 기척이 있으면 하단 「흔적」으로 직접 조우하세요. 보스 우선 탐사: 이긴 적 있는 보스가 리젠되면 자동사냥이 먼저 조우합니다.</div>
     </div>
 
     <!-- ■ 리젠 대기시간 [전투설정 신규] -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <b>💤 몬스터 리젠 대기시간</b>
-      <div style="font-size:10px; color:var(--text-dim); margin-bottom:6px;">구역 몬스터 전멸 후 다음 몬스터가 나타날 때까지의 대기시간 범위입니다. (0~0 = 즉시)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">구역 몬스터 전멸 후 다음 몬스터가 나타날 때까지의 대기시간 범위입니다. (0~0 = 즉시)</div>
       <div style="display:flex; gap:10px; align-items:center;">
         <span style="width:90px; font-size:11px;">💤 최소~최대</span>
         <input id="opt-respawnMin" type="number" min="0" max="999" value="${o.respawnMin}"
@@ -81742,60 +81780,60 @@ function showCombatOptionModal() {
         <input id="opt-respawnMax" type="number" min="0" max="999" value="${o.respawnMax}"
           style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
         <span style="font-size:11px; color:var(--text-dim);">초</span>
-        <span style="font-size:10px; color:var(--text-dim); margin-left:4px;">(기본값: 0~2)</span>
+        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 0~2)</span>
       </div>
     </div>
 
     <!-- ■ 구역 자동 전환 [전투설정 신규] -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <b>⚡ 구역 자동 전환 킬 수</b>
-      <div style="font-size:10px; color:var(--text-dim); margin-bottom:6px;">현재 구역에서 이 수만큼 처치하면 다음 구역으로 자동 이동합니다. (0 = 자동 전환 안 함, 수동 이동만)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">현재 구역에서 이 수만큼 처치하면 다음 구역으로 자동 이동합니다. (0 = 자동 전환 안 함, 수동 이동만)</div>
       <div style="display:flex; gap:10px; align-items:center;">
         <span style="width:90px; font-size:11px;">⚡ 처치 수</span>
         <input id="opt-zoneKillTh" type="number" min="0" max="9999" value="${o.zoneKillTh}"
           style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
         <span style="font-size:11px; color:var(--text-dim);">킬</span>
-        <span style="font-size:10px; color:var(--text-dim); margin-left:4px;">(기본값: 50)</span>
+        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 50)</span>
       </div>
     </div>
 
     <!-- ■ 자동 포션 -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <b>💊 자동 포션 사용 임계값</b>
-      <div style="font-size:10px; color:var(--text-dim); margin-bottom:6px;">해당 % 이하일 때 포션을 자동 사용합니다. (0 = 사용 안 함)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">해당 % 이하일 때 포션을 자동 사용합니다. (0 = 사용 안 함)</div>
       <div style="display:flex; gap:10px; align-items:center; margin-bottom:4px;">
         <span style="width:90px; font-size:11px;">❤️ HP 임계값</span>
         <input id="opt-hpPotPct" type="number" min="0" max="99" value="${o.hpPotPct}"
           style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
         <span style="font-size:11px; color:var(--text-dim);">% 이하</span>
-        <span style="font-size:10px; color:var(--text-dim); margin-left:4px;">(기본값: 40)</span>
+        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 40)</span>
       </div>
       <div style="display:flex; gap:10px; align-items:center;">
         <span style="width:90px; font-size:11px;">💙 SP 임계값</span>
         <input id="opt-spPotPct" type="number" min="0" max="99" value="${o.spPotPct}"
           style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
         <span style="font-size:11px; color:var(--text-dim);">% 이하</span>
-        <span style="font-size:10px; color:var(--text-dim); margin-left:4px;">(0 = 비활성)</span>
+        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(0 = 비활성)</span>
       </div>
     </div>
 
     <!-- ■ 힐 사용 임계값 -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <b>💚 힐 계열 스킬 사용 임계값</b>
-      <div style="font-size:10px; color:var(--text-dim); margin-bottom:6px;">HP가 해당 % 이하이고 회복량 이상 결손일 때만 힐을 사용합니다. (0 = 힐 자동 사용 안 함)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">HP가 해당 % 이하이고 회복량 이상 결손일 때만 힐을 사용합니다. (0 = 힐 자동 사용 안 함)</div>
       <div style="display:flex; gap:10px; align-items:center;">
         <span style="width:90px; font-size:11px;">💚 힐 임계값</span>
         <input id="opt-healHpPct" type="number" min="0" max="99" value="${o.healHpPct}"
           style="width:55px; padding:3px 5px; border:1px solid var(--border); border-radius:3px; font-size:11px; font-family:inherit;">
         <span style="font-size:11px; color:var(--text-dim);">% 이하</span>
-        <span style="font-size:10px; color:var(--text-dim); margin-left:4px;">(기본값: 60)</span>
+        <span style="font-size:11px; color:var(--text-dim); margin-left:4px;">(기본값: 60)</span>
       </div>
     </div>
 
     <!-- ■ 버프 사용 빈도 -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <b>✨ 버프 스킬 사용 빈도</b>
-      <div style="font-size:10px; color:var(--text-dim); margin-bottom:6px;">0 = 쿨다운 끝나면 즉시 사용 / N = 매 N턴마다 1회만 사용</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">0 = 쿨다운 끝나면 즉시 사용 / N = 매 N턴마다 1회만 사용</div>
       <div style="display:flex; gap:10px; align-items:center;">
         <span style="font-size:11px;">매</span>
         <input id="opt-buffFreq" type="number" min="0" max="999" value="${o.buffFreq}"
@@ -81807,7 +81845,7 @@ function showCombatOptionModal() {
     <!-- ■ 버프 NPC -->
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;">
       <b>🧙 마을 귀환 시 버프 NPC 이용</b>
-      <div style="font-size:10px; color:var(--text-dim); margin-bottom:6px;">마을 복귀 시 자동으로 버프 NPC를 이용합니다. (미구현 NPC는 무시됩니다)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">마을 복귀 시 자동으로 버프 NPC를 이용합니다. (미구현 NPC는 무시됩니다)</div>
       <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
         <input type="checkbox" id="opt-useBuffNpc" ${o.useBuffNpc?'checked':''} style="width:14px; height:14px;">
         <span style="font-size:11px;">민블레인 / 속성 버프 / 엑스트라 버프 NPC 자동 이용</span>
@@ -81852,7 +81890,7 @@ function showEnvOptionModal() {
         <b>💼 업무 모드 (Boss Key)</b>
         <button onclick="toggleWorkMode(); showEnvOptionModal();" style="padding:4px 10px; cursor:pointer; background:${o.workMode?'var(--blue-light)':'#eee'}; color:${o.workMode?'#fff':'#333'}; font-weight:bold; border:1px solid #ccc; border-radius:3px;">${o.workMode ? 'ON (적용중)' : 'OFF'}</button>
       </div>
-      <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">가짜 엑셀 화면으로 위장합니다. 백틱(\`) 키 또는 엑셀 리본 클릭으로 언제든 즉시 전환/해제. 게임은 뒤에서 계속 진행되며 로그는 하단 상태표시줄에 한 줄로 표시됩니다.</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">가짜 엑셀 화면으로 위장합니다. 백틱(\`) 키 또는 엑셀 리본 클릭으로 언제든 즉시 전환/해제. 게임은 뒤에서 계속 진행되며 로그는 하단 상태표시줄에 한 줄로 표시됩니다.</div>
     </div>
 
     <!-- ■ 다크 모드 -->
@@ -81861,7 +81899,7 @@ function showEnvOptionModal() {
         <b>🌙 다크 모드</b>
         <button onclick="toggleDarkMode(); showEnvOptionModal();" style="padding:4px 10px; cursor:pointer; background:${isDark?'var(--blue-light)':'#eee'}; color:${isDark?'#fff':'#333'}; font-weight:bold; border:1px solid #ccc; border-radius:3px;">${isDark ? 'ON (다크)' : 'OFF (라이트)'}</button>
       </div>
-      <div style="font-size:10px; color:var(--text-dim); margin-top:4px;">어두운 테마로 전환합니다. 타이틀바의 🌙 버튼과 동일하며 브라우저에 저장됩니다.</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">어두운 테마로 전환합니다. 타이틀바의 🌙 버튼과 동일하며 브라우저에 저장됩니다.</div>
     </div>
 
   </div>`;
@@ -81886,8 +81924,8 @@ function showAchieveModal() {
     h += `<div style="border:1px solid ${isDone?'var(--border-gold)':'var(--border)'}; background:${isDone?'#fdfaf0':'#f5f7f8'}; opacity:${isDone?1:0.6}; padding:10px; border-radius:4px; display:flex; gap:10px; align-items:center;">
       <div style="font-size:24px; filter:${isDone?'none':'grayscale(100%)'};">🏆</div>
       <div>
-        <div style="font-weight:bold; color:${isDone?'var(--gold-light)':'var(--text-dim)'};">${a.title} ${isDone?'<span style="font-size:10px; color:green; background:#e8f8f5; padding:2px 4px; border-radius:2px;">달성완료</span>':''}</div>
-        <div style="font-size:10px; color:var(--text-dim); margin-top:2px;">${a.desc}</div>
+        <div style="font-weight:bold; color:${isDone?'var(--gold-light)':'var(--text-dim)'};">${a.title} ${isDone?'<span style="font-size:11px; color:green; background:#e8f8f5; padding:2px 4px; border-radius:2px;">달성완료</span>':''}</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">${a.desc}</div>
       </div>
     </div>`;
   });
@@ -81941,7 +81979,7 @@ function showDBViewer() {
     tabHtml += `</div>`;
 
     // ── 범례 ──
-    const legend = `<div style="display:flex;gap:8px;margin-bottom:8px;font-size:10px;flex-wrap:wrap;">
+    const legend = `<div style="display:flex;gap:8px;margin-bottom:8px;font-size:11px;flex-wrap:wrap;">
       <span style="background:#ffeaea;padding:2px 6px;border-radius:2px;">🔴 오류 (필수값 누락/이상)</span>
       <span style="background:#fff8e1;padding:2px 6px;border-radius:2px;">🟡 경고 (권장값 누락)</span>
       <span style="background:#eaf4fb;padding:2px 6px;border-radius:2px;">🔵 정상</span>
@@ -82215,7 +82253,7 @@ function showDBViewer() {
         const issueHtml = issues.map(i => badge(i[1], i[0]==='err'?'#c0392b':'#d35400')).join(' ');
 
         tbl += `<tr class="dbv-row" data-name="${name.toLowerCase()}" style="${rowCls}">
-          <td style="${tdStyle};font-size:10px;color:#7093ab;">${code}</td>
+          <td style="${tdStyle};font-size:11px;color:#7093ab;">${code}</td>
           <td style="${tdStyle}">${jobEmoji[code]||'?'} ${name}</td>
           <td style="${tdStyle}">${advNames}</td>
           <td style="${tdStyle};font-size:11px;">${skHtml}</td>
@@ -82331,10 +82369,10 @@ function showCombatSim() {
           <div>⏱ 평균 소요 <b>${avgTurns}턴</b></div>
           <div>💚 평균 HP 소모 <b>${avgHp}%</b></div>
         </div>
-        <div style="color:var(--text-dim);font-size:10px;margin-bottom:4px;">처치 성공 기준 턴 분포:</div>
+        <div style="color:var(--text-dim);font-size:11px;margin-bottom:4px;">처치 성공 기준 턴 분포:</div>
         ${bars}
         <div style="margin-top:10px;padding:6px 10px;border-radius:3px;background:rgba(0,0,0,0.05);font-weight:700;color:${vColor};">${verdict}</div>
-        <div style="margin-top:6px;font-size:10px;color:var(--text-dim);">
+        <div style="margin-top:6px;font-size:11px;color:var(--text-dim);">
           💡 HP소모 &lt;20% = 안정 &nbsp;|&nbsp; 20~40% = 포션 필요 &nbsp;|&nbsp; &gt;40% 또는 사망&gt;3% = 위험<br>
           ※ 스킬·버프·포션·자동회복 미반영 순수 평타 기준
         </div>
@@ -82399,7 +82437,7 @@ function showCombatSim() {
         <td style="padding:3px 6px;text-align:right;">${m.hp.toLocaleString()}</td>
         <td style="padding:3px 6px;text-align:center;">${m.softDef||0} / ${m.def||0}%</td>
         <td style="padding:3px 6px;text-align:center;font-weight:600;color:${effDmg>0?'#1565c0':'#b71c1c'};">
-          ${effDmg>0 ? `${effDmg}<span style="font-size:10px;color:var(--text-dim)">(크${crtDmg})</span>` : '0 ❌'}
+          ${effDmg>0 ? `${effDmg}<span style="font-size:11px;color:var(--text-dim)">(크${crtDmg})</span>` : '0 ❌'}
         </td>
         <td style="padding:3px 6px;text-align:center;">${hr}%</td>
         <td style="padding:3px 6px;text-align:center;font-weight:700;">${estKill<999?estKill+'턴':'∞'}</td>
@@ -82426,7 +82464,7 @@ function showCombatSim() {
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <div style="margin-top:6px;font-size:10px;color:var(--text-dim);">
+    <div style="margin-top:6px;font-size:11px;color:var(--text-dim);">
       💡 크기·속성 보정 반영 &nbsp;|&nbsp; 버팀타수 = 내 HP ÷ 몬스터 평균피해 &nbsp;|&nbsp; 스킬·포션 미반영 순수 평타 기준
     </div>`;
   }
@@ -83777,7 +83815,7 @@ function renderDialogNode() {
 
   let h = `<div style="display:flex; flex-direction:column; gap:10px; min-height:120px;">
     <div style="padding:12px 14px; ${bubbleStyle}">
-      <div style="font-size:10px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
+      <div style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
       <div style="font-size:12px; line-height:1.7;">${node.text || ''}</div>
     </div>`;
 
@@ -83952,7 +83990,7 @@ function showJobRecommendModal() {
     <div style="font-size:11px; color:var(--text-dim); margin-bottom:16px;">${reasons[rec]}</div>
     <div style="font-size:11px; background:#fdfaf0; border:1px solid var(--border-gold); border-radius:4px; padding:10px; margin-bottom:12px;">
       <b>${dest}</b>에 있는 스승에게 가면 전직할 수 있습니다.<br>
-      <span style="font-size:10px; color:var(--text-dim);">Job Lv.10 달성 후 전직 가능</span>
+      <span style="font-size:11px; color:var(--text-dim);">Job Lv.10 달성 후 전직 가능</span>
     </div>
   </div>`;
 
@@ -83988,8 +84026,8 @@ function showJobManualModal() {
       <span style="font-size:28px;">${jobEmojis[job]}</span>
       <div>
         <div style="font-weight:bold; color:var(--gold-light); font-size:13px;">${job}</div>
-        <div style="font-size:10px; color:var(--text-dim); margin-top:2px;">${jobDescs[job]}</div>
-        <div style="font-size:10px; color:var(--blue-light); margin-top:2px;">📍 ${dest} 이동</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">${jobDescs[job]}</div>
+        <div style="font-size:11px; color:var(--blue-light); margin-top:2px;">📍 ${dest} 이동</div>
       </div>
     </div>`;
   });
@@ -84042,7 +84080,7 @@ function showQuestModal() {
           <span style="font-size:20px;">✅</span>
           <div>
             <div style="font-size:12px; font-weight:bold; color:#1e8449;">${q.title}</div>
-            <div style="font-size:10px; color:var(--text-dim);">완료됨</div>
+            <div style="font-size:11px; color:var(--text-dim);">완료됨</div>
           </div>
         </div>`;
       return;
@@ -84056,7 +84094,7 @@ function showQuestModal() {
             <div style="font-size:12px; font-weight:bold; color:var(--gold-light);">${q.title}</div>
             <span style="font-size:11px; background:#e67e22; color:#fff; padding:2px 6px; border-radius:10px; white-space:nowrap;">수락 가능</span>
           </div>
-          <div style="font-size:10px; color:var(--text-dim); margin-top:3px;">📍 ${q.npc}에게 말을 걸어보세요.</div>
+          <div style="font-size:11px; color:var(--text-dim); margin-top:3px;">📍 ${q.npc}에게 말을 걸어보세요.</div>
         </div>`;
       return;
     }
@@ -84070,7 +84108,7 @@ function showQuestModal() {
         let pct = Math.min(100, Math.floor(cur / total * 100));
         progressHtml = `
           <div style="margin-top:6px;">
-            <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-dim); margin-bottom:2px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-bottom:2px;">
               <span>${q.type === 'kill' ? q.target + ' 처치' : q.target + ' 수집'}</span>
               <span>${cur} / ${total}</span>
             </div>
@@ -84087,7 +84125,7 @@ function showQuestModal() {
           let pct2 = Math.min(100, Math.floor(have / t.count * 100));
           progressHtml += `
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-dim); margin-bottom:1px;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-bottom:1px;">
                 <span>${t.item}</span><span>${have}/${t.count}</span>
               </div>
               <div style="height:4px; background:#e0e8ed; border-radius:3px; overflow:hidden;">
@@ -84098,7 +84136,7 @@ function showQuestModal() {
         progressHtml += `</div>`;
       }
       if (q.type === 'interact') {
-        progressHtml = `<div style="font-size:10px; color:var(--text-dim); margin-top:4px;">📍 ${q.target_npc}에게 말을 걸어보세요.</div>`;
+        progressHtml = `<div style="font-size:11px; color:var(--text-dim); margin-top:4px;">📍 ${q.target_npc}에게 말을 걸어보세요.</div>`;
       }
     }
 
@@ -84131,7 +84169,7 @@ function showQuestModal() {
             <span style="font-size:20px;">✅</span>
             <div>
               <div style="font-size:12px; font-weight:bold; color:#1e8449;">${q.title}</div>
-              <div style="font-size:10px; color:var(--text-dim);">전직 완료</div>
+              <div style="font-size:11px; color:var(--text-dim);">전직 완료</div>
             </div>
           </div>`;
         return;
@@ -84145,7 +84183,7 @@ function showQuestModal() {
               <div style="font-size:12px; font-weight:bold; color:var(--gold-light);">${q.title}</div>
               <span style="font-size:11px; background:#e67e22; color:#fff; padding:2px 6px; border-radius:10px; white-space:nowrap;">전직 퀘스트</span>
             </div>
-            <div style="font-size:10px; color:var(--text-dim); margin-top:3px;">📍 ${q.npc}에게 말을 걸어보세요.</div>
+            <div style="font-size:11px; color:var(--text-dim); margin-top:3px;">📍 ${q.npc}에게 말을 걸어보세요.</div>
           </div>`;
         return;
       }
@@ -84161,7 +84199,7 @@ function showQuestModal() {
           let pct   = Math.min(100, Math.floor(cur / total * 100));
           progressHtml = `
             <div style="margin-top:6px;">
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-dim); margin-bottom:2px;">
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-bottom:2px;">
                 <span>${step.desc || (step.target + (step.type==='kill'?' 처치':' 수집'))}</span>
                 <span>${cur} / ${total}</span>
               </div>
@@ -84170,7 +84208,7 @@ function showQuestModal() {
               </div>
             </div>`;
         } else {
-          progressHtml = `<div style="font-size:10px; color:var(--text-dim); margin-top:4px;">📍 ${q.npc}에게 말을 걸어보세요.</div>`;
+          progressHtml = `<div style="font-size:11px; color:var(--text-dim); margin-top:4px;">📍 ${q.npc}에게 말을 걸어보세요.</div>`;
         }
       }
 
@@ -84197,16 +84235,16 @@ function showQuestModal() {
     if (hasAvailable) {
       let availOpen = G.questAvailOpen || false;
       h += `<div style="display:flex; align-items:center; gap:6px; margin-top:${hasActive?'8px':'0'}; cursor:pointer; user-select:none;" onclick="G.questAvailOpen=!G.questAvailOpen; showQuestModal();">
-        <span style="font-size:10px; color:var(--text-dim); font-weight:bold;">─── 수락 가능한 퀘스트 ───</span>
-        <span style="font-size:10px; color:var(--text-dim);">${availOpen ? '▲ 접기' : '▼ 펼치기'}</span>
+        <span style="font-size:11px; color:var(--text-dim); font-weight:bold;">─── 수락 가능한 퀘스트 ───</span>
+        <span style="font-size:11px; color:var(--text-dim);">${availOpen ? '▲ 접기' : '▼ 펼치기'}</span>
       </div>`;
       if (availOpen) h += availableSections;
     }
     if (hasDone) {
       let doneOpen = G.questDoneOpen || false;
       h += `<div style="display:flex; align-items:center; gap:6px; margin-top:8px; cursor:pointer; user-select:none;" onclick="G.questDoneOpen=!G.questDoneOpen; showQuestModal();">
-        <span style="font-size:10px; color:var(--text-dim); font-weight:bold;">─── 완료된 퀘스트 ───</span>
-        <span style="font-size:10px; color:var(--text-dim);">${doneOpen ? '▲ 접기' : '▼ 펼치기'}</span>
+        <span style="font-size:11px; color:var(--text-dim); font-weight:bold;">─── 완료된 퀘스트 ───</span>
+        <span style="font-size:11px; color:var(--text-dim);">${doneOpen ? '▲ 접기' : '▼ 펼치기'}</span>
       </div>`;
       if (doneOpen) h += doneSections;
     }
@@ -86019,7 +86057,7 @@ function renderJobDialogNode() {
 
   let h = `<div style="display:flex; flex-direction:column; gap:10px; min-height:120px;">
     <div style="padding:12px 14px; ${bubbleStyle}">
-      <div style="font-size:10px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
+      <div style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
       <div style="font-size:12px; line-height:1.7;">${node.text || ''}</div>
     </div>`;
 
@@ -86208,7 +86246,7 @@ function buildJobDialogHtml(node, p) {
     : `background:#fdfaf0; border:1px solid var(--border-gold); border-radius:10px 10px 10px 0; margin-right:40px;`;
   let nameStyle = isPlayer ? `color:var(--blue-light);` : `color:var(--gold-light);`;
   return `<div style="padding:12px 14px; ${bubbleStyle}">
-    <div style="font-size:10px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
+    <div style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
     <div style="font-size:12px; line-height:1.7;">${node.text || ''}</div>
   </div>`;
 }
@@ -86435,7 +86473,7 @@ function showJobTreeModal(){
   });
   h += `</div>`;
 
-  h += `<div style="font-size:10px; color:var(--text-dim); margin-bottom:8px;">
+  h += `<div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">
     현재 <b style="color:var(--gold-light)">${(p.rebirth?'[전승] ':'')+p.job}</b>
     · Base Lv.${p.baseLv} / Job Lv.${p.jobLv}
     ${(p.skillPoints||0)>0?` · <span style="color:var(--red-light)">미사용 스킬 포인트 ${p.skillPoints}</span>`:''}
@@ -86558,8 +86596,8 @@ function buildJobDetail(code){
   let h = `<div style="font-size:11px; line-height:1.7;">
     <div style="font-weight:bold; font-size:13px; color:var(--gold-light); margin-bottom:6px;">
       ${DB.jobEmoji[code]||''} ${name}
-      <span style="font-size:10px; font-weight:normal; color:var(--text-dim);">　${entry} → ${name}</span>
-      <span style="float:right; font-size:10px; color:${s.bd};">${s.tag||'아직 이릅니다'}</span>
+      <span style="font-size:11px; font-weight:normal; color:var(--text-dim);">　${entry} → ${name}</span>
+      <span style="float:right; font-size:11px; color:${s.bd};">${s.tag||'아직 이릅니다'}</span>
     </div>`;
 
   h += row('조건', cond.length?cond.join(' · '):'없음');
@@ -86577,7 +86615,7 @@ function buildJobDetail(code){
                       ③ 발할라 <b>발키리</b>와 대화`);
     h += row('자격', `일반 2차 직업 · Base Lv.99 · Job Lv.50 · 스킬 포인트 0 · 탈것 해제 · 무게 ${REBIRTH_MAX_WEIGHT} 미만`);
     h += row('보상', `스탯 포인트 <b>100</b> · 최대 HP/SP 영구 <b>+25%</b> · Base/Job Lv.1로 재시작`);
-    h += `<div style="margin-top:4px; font-size:10px; color:var(--red-light);">※ 자격 미달로 발키리를 만나면 발할라 밖으로 쫓겨납니다.</div>`;
+    h += `<div style="margin-top:4px; font-size:11px; color:var(--red-light);">※ 자격 미달로 발키리를 만나면 발할라 밖으로 쫓겨납니다.</div>`;
   } else {
     h += row('장소', `<b>${where}</b>`);
     h += row('NPC', `<b>${npc}</b>`);
@@ -86681,7 +86719,8 @@ function renderHotbar(){
   let hg=$('hotbar-grid'); if(!hg) return;
   let p=G.player; if(!p){ hg.innerHTML=''; return; }
   let hb=p.hotbar||{};
-  let h='';
+  let h='', firstEmpty=HOTBAR_KEYS.find(k=>!hb[k]);
+  hg.classList.toggle('no-slots',HOTBAR_KEYS.every(k=>!hb[k])); // 휴대폰: 등록한 칸과 추가 칸 하나만 보인다
   HOTBAR_KEYS.forEach(k=>{
     let slot=hb[k];
     let cdTxt='';
@@ -86701,7 +86740,7 @@ function renderHotbar(){
       }
       h+=`<button class="hotbar-slot${stCls}" id="hb-slot-${k}" onclick="hotbarTap('${k}')" onpointerdown="hotbarPointerDown(event,'${k}')" onpointerup="hotbarPointerEnd()" onpointerleave="hotbarPointerEnd()" onpointercancel="hotbarPointerCancel('${k}')" title="${slot.name} (${k.toUpperCase()})"><span class="hb-key">${k.toUpperCase()}</span><span class="hb-icon">${em}</span><span class="hb-name">${nm}</span>${cdTxt?`<span class="hb-cd-ov">${cdTxt}</span>`:''}</button>`;
     } else {
-      h+=`<button class="hotbar-slot empty" onclick="hotbarTap('${k}')" onpointerdown="hotbarPointerDown(event,'${k}')" onpointerup="hotbarPointerEnd()" onpointerleave="hotbarPointerEnd()" onpointercancel="hotbarPointerCancel('${k}')"><span class="hb-key">${k.toUpperCase()}</span><span class="hb-icon" style="font-size:14px;color:#ccc">＋</span></button>`;
+      h+=`<button class="hotbar-slot empty${k===firstEmpty?' hb-add':''}" aria-label="핫바 ${k.toUpperCase()} 등록" onclick="hotbarTap('${k}')" onpointerdown="hotbarPointerDown(event,'${k}')" onpointerup="hotbarPointerEnd()" onpointerleave="hotbarPointerEnd()" onpointercancel="hotbarPointerCancel('${k}')"><span class="hb-key">${k.toUpperCase()}</span><span class="hb-icon" style="font-size:14px;color:#ccc">＋</span></button>`;
     }
   });
   hg.innerHTML=h;
@@ -86743,7 +86782,7 @@ function buildSkillTab(key){
   if(!list.length) return '<div style="color:var(--text-dim);font-size:11px;padding:10px">등록 가능한 액티브/버프 스킬 없음</div>';
   return list.map(sn=>{
     let sk=DB.skills[sn]; let slv=effSkills[sn];
-    return `<div class="hb-list-row" onclick="assignHotbar('${key}','skill','${sn}')"><span>${sk.emoji||'✨'}</span><span style="flex:1">${sn} <span style="color:var(--text-dim);font-size:10px">Lv.${slv}</span></span><span style="font-size:11px;color:var(--text-dim);white-space:nowrap">${sk.type}</span></div>`;
+    return `<div class="hb-list-row" onclick="assignHotbar('${key}','skill','${sn}')"><span>${sk.emoji||'✨'}</span><span style="flex:1">${sn} <span style="color:var(--text-dim);font-size:11px">Lv.${slv}</span></span><span style="font-size:11px;color:var(--text-dim);white-space:nowrap">${sk.type}</span></div>`;
   }).join('');
 }
 
@@ -86755,7 +86794,7 @@ function buildItemTab(key){
   if(!list.length) return '<div style="color:var(--text-dim);font-size:11px;padding:10px">보유 중인 소모품 없음</div>';
   return list.map(n=>{
     let it=DB.items[n];
-    return `<div class="hb-list-row" onclick="assignHotbar('${key}','item','${n}')"><span>${it.emoji||'🎒'}</span><span style="flex:1">${n}</span><span style="font-size:10px;color:var(--text-dim)">×${p.inventory[n]}</span></div>`;
+    return `<div class="hb-list-row" onclick="assignHotbar('${key}','item','${n}')"><span>${it.emoji||'🎒'}</span><span style="flex:1">${n}</span><span style="font-size:11px;color:var(--text-dim)">×${p.inventory[n]}</span></div>`;
   }).join('');
 }
 
@@ -89758,7 +89797,7 @@ function applyComboEffects(p, DB, fx, parseItem) {
       .wm-shell{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;min-height:560px;color:var(--text)}
       .wm-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:11px}
       .wm-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--text-dim)}
-      .wm-view-controls{display:flex;gap:5px;margin-left:auto}.wm-control{padding:4px 7px;border:1px solid var(--border);border-radius:4px;background:var(--bg-panel);color:var(--text);font-size:10px;cursor:pointer}.wm-control.active{background:var(--blue-light);border-color:var(--blue-light);color:#fff}
+      .wm-view-controls{display:flex;gap:5px;margin-left:auto}.wm-control{padding:4px 7px;border:1px solid var(--border);border-radius:4px;background:var(--bg-panel);color:var(--text);font-size:11px;cursor:pointer}.wm-control.active{background:var(--blue-light);border-color:var(--blue-light);color:#fff}
       .wm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}.wm-dot.town{background:#4f8c77}.wm-dot.field{background:#5d87a4}.wm-dot.dungeon{background:#9a6060}
       .wm-canvas{border:1px solid var(--border);background:linear-gradient(180deg,#f7fbfd,#eef5f8);border-radius:8px;overflow:auto;min-height:520px}
       html[data-theme="dark"] .wm-canvas{background:linear-gradient(180deg,#101923,#15212d)}
@@ -89769,10 +89808,10 @@ function applyComboEffects(p, DB, fx, parseItem) {
       .wm-node{cursor:pointer}.wm-node .wm-ring{fill:transparent;stroke:transparent;stroke-width:4}.wm-node .wm-core{stroke-width:2}.wm-node.town .wm-core{fill:#e9f4ef;stroke:#4f8c77}.wm-node.field .wm-core{fill:#eaf2f7;stroke:#5d87a4}.wm-node.dungeon .wm-core{fill:#f6eaea;stroke:#9a6060}
       html[data-theme="dark"] .wm-node.town .wm-core{fill:#183027} html[data-theme="dark"] .wm-node.field .wm-core{fill:#172c39} html[data-theme="dark"] .wm-node.dungeon .wm-core{fill:#352020}
       .wm-node.current .wm-ring{stroke:#d39a35}.wm-node.selected .wm-ring{stroke:#3979a8;stroke-dasharray:3 2}.wm-node.current.selected .wm-ring{stroke:#d39a35;stroke-dasharray:none}
-      .wm-emoji{font-size:16px;pointer-events:none}.wm-label{font-size:11px;fill:var(--text);font-weight:600;pointer-events:none}.wm-node.compact .wm-label{font-size:10px;font-weight:500}.wm-mvp{font-size:11px;fill:#a34f4f;pointer-events:none}
+      .wm-emoji{font-size:16px;pointer-events:none}.wm-label{font-size:11px;fill:var(--text);font-weight:600;pointer-events:none}.wm-node.compact .wm-label{font-size:11px;font-weight:500}.wm-mvp{font-size:11px;fill:#a34f4f;pointer-events:none}
       #wm-detail{position:sticky;top:8px}
-      .wm-side{border:1px solid var(--border);border-radius:8px;background:var(--bg-dark);padding:12px;align-self:stretch}.wm-side h4{font-size:11px;color:var(--text-dim);margin:0 0 10px}.wm-detail-head{display:flex;align-items:center;gap:9px}.wm-detail-head b{font-size:14px}.wm-detail-icon{font-size:26px}.wm-sub{font-size:10px;color:var(--text-dim);margin-top:2px}.wm-badges{margin:9px 0 4px}.wm-badge{display:inline-block;font-size:9px;padding:2px 5px;border:1px solid var(--border);border-radius:10px;margin-right:4px}.wm-badge.safe{color:#3b745d}.wm-badge.danger{color:#9a4c4c}.wm-desc{font-size:11px;line-height:1.55;color:var(--text);min-height:34px}.wm-dungeon-list{margin:10px 0;padding:8px;background:var(--bg-panel);border-radius:5px}.wm-list-title{font-size:10px;font-weight:700;color:var(--text-dim);margin-bottom:5px}.wm-dungeon-list ul{margin:0;padding:0;list-style:none;max-height:190px;overflow:auto}.wm-dungeon-list li{padding:5px 0;border-top:1px solid var(--border);font-size:10px;line-height:1.4}.wm-dungeon-list li:first-child{border-top:0}.wm-dungeon-list li b{display:block;color:var(--text)}.wm-dungeon-list li span{display:block;color:var(--text-dim);font-size:9px}.wm-route-label{font-size:10px;color:var(--text-dim);margin-top:14px}.wm-route{font-size:11px;line-height:1.5;margin:4px 0 12px;padding:7px;background:var(--bg-panel);border-radius:5px;word-break:keep-all}.wm-action{width:100%;padding:7px;border-radius:5px;border:1px solid var(--border);background:var(--bg-panel);color:var(--text);font-size:11px}.wm-action.primary{background:var(--blue-light);border-color:var(--blue-light);color:#fff;cursor:pointer}.wm-action:disabled{opacity:.6}
-      .wm-note{grid-column:1/-1;color:var(--text-dim);font-size:10px;margin-top:-5px}
+      .wm-side{border:1px solid var(--border);border-radius:8px;background:var(--bg-dark);padding:12px;align-self:stretch}.wm-side h4{font-size:11px;color:var(--text-dim);margin:0 0 10px}.wm-detail-head{display:flex;align-items:center;gap:9px}.wm-detail-head b{font-size:14px}.wm-detail-icon{font-size:26px}.wm-sub{font-size:11px;color:var(--text-dim);margin-top:2px}.wm-badges{margin:9px 0 4px}.wm-badge{display:inline-block;font-size:11px;padding:2px 5px;border:1px solid var(--border);border-radius:10px;margin-right:4px}.wm-badge.safe{color:#3b745d}.wm-badge.danger{color:#9a4c4c}.wm-desc{font-size:11px;line-height:1.55;color:var(--text);min-height:34px}.wm-dungeon-list{margin:10px 0;padding:8px;background:var(--bg-panel);border-radius:5px}.wm-list-title{font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:5px}.wm-dungeon-list ul{margin:0;padding:0;list-style:none;max-height:190px;overflow:auto}.wm-dungeon-list li{padding:5px 0;border-top:1px solid var(--border);font-size:11px;line-height:1.4}.wm-dungeon-list li:first-child{border-top:0}.wm-dungeon-list li b{display:block;color:var(--text)}.wm-dungeon-list li span{display:block;color:var(--text-dim);font-size:11px}.wm-route-label{font-size:11px;color:var(--text-dim);margin-top:14px}.wm-route{font-size:11px;line-height:1.5;margin:4px 0 12px;padding:7px;background:var(--bg-panel);border-radius:5px;word-break:keep-all}.wm-action{width:100%;padding:7px;border-radius:5px;border:1px solid var(--border);background:var(--bg-panel);color:var(--text);font-size:11px}.wm-action.primary{background:var(--blue-light);border-color:var(--blue-light);color:#fff;cursor:pointer}.wm-action:disabled{opacity:.6}
+      .wm-note{grid-column:1/-1;color:var(--text-dim);font-size:11px;margin-top:-5px}
       .wm-quick{display:none}
       @media(max-width:760px){.wm-quick{display:flex;position:sticky;bottom:0;z-index:5;gap:8px;align-items:center;margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg-dark);box-shadow:0 -2px 8px rgba(0,0,0,.12)}.wm-quick-name{flex:0 1 40%;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wm-quick-act{flex:1}.wm-quick-act .wm-action{padding:9px;font-size:12px}.wm-toolbar{align-items:flex-start}.wm-view-controls{margin-left:0;width:100%}.wm-control{flex:1}.wm-shell{grid-template-columns:1fr;min-height:0}.wm-side{min-height:180px}.wm-canvas{min-height:430px}.wm-svg{min-width:1200px;min-height:680px}.wm-note{grid-column:1}}
     </style>
@@ -89943,15 +89982,15 @@ function svcRefineRow(target, label, qty){
     for(let g = m.cur + 2; g <= 10; g++){
       opts += `<option value="${g}"${g === defGoal ? ' selected' : ''}>+${g}${g > safe ? ' ⚠' : ''}</option>`;
     }
-    auto = `<div style="margin-top:4px;display:flex;gap:4px;align-items:center;font-size:10px;color:var(--text-dim);">
-      목표 <select id="svc-rf-goal-${idx}" style="font-size:10px;padding:1px 2px;" title="⚠ = 안전 한계(+${safe}) 초과 — 실패 시 장비 파괴">${opts}</select>
-      <button class="m-btn" style="padding:2px 8px;font-size:10px;" onclick="serviceRefineAuto(${idx})" ${affordable?'':'disabled'}>⚡ 자동</button>
+    auto = `<div style="margin-top:4px;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--text-dim);">
+      목표 <select id="svc-rf-goal-${idx}" style="font-size:11px;padding:1px 2px;" title="⚠ = 안전 한계(+${safe}) 초과 — 실패 시 장비 파괴">${opts}</select>
+      <button class="m-btn" style="padding:2px 8px;font-size:11px;" onclick="serviceRefineAuto(${idx})" ${affordable?'':'disabled'}>⚡ 자동</button>
     </div>`;
   }
   return `<div style="padding:7px 4px;border-bottom:1px dashed var(--border);display:flex;gap:8px;align-items:center;">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${label}${q}</div>
-      <div style="font-size:10px;color:var(--text-dim);">${state}</div>
+      <div style="font-size:11px;color:var(--text-dim);">${state}</div>
       ${auto}
       ${svcRefineGuide(m)}
     </div>
@@ -89983,9 +90022,9 @@ window.showRefineModal = function(){
     장착 장비뿐 아니라 가방 장비도 1개씩 제련합니다. 실패 시 해당 1개가 파괴됩니다.<br>⚡ 자동은 목표 제련도까지 연속으로 제련하며, 실패하거나 재료·제니가 떨어지면 멈춥니다.
   </div>
   <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:6px 0;">착용 장비</div>
-  ${equipRows || '<div style="font-size:10px;color:var(--text-dim);padding:6px;">제련 가능한 착용 장비 없음</div>'}
+  ${equipRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 착용 장비 없음</div>'}
   <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:10px 0 6px;">가방 장비</div>
-  ${invRows || '<div style="font-size:10px;color:var(--text-dim);padding:6px;">제련 가능한 가방 장비 없음</div>'}`;
+  ${invRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 가방 장비 없음</div>'}`;
   openModal('🔨 제련', body, [{label:'닫기',action:()=>{}}]);
 };
 window.serviceRefineTarget = function(idx){
@@ -90164,7 +90203,7 @@ function svcKeepScroll(ids, render){
 }
 function svcFilterChips(handler){
   return [['all','전체'],['junk','잡템·재료'],['consume','소모품'],['card','카드'],['equip','장비'],['rare','희귀']]
-    .map(([v, n])=>`<button class="m-btn${svcBagFilter===v?' ok':''}" style="padding:2px 8px;font-size:10px;" onclick="${handler}('${v}')">${n}</button>`).join('');
+    .map(([v, n])=>`<button class="m-btn${svcBagFilter===v?' ok':''}" style="padding:2px 8px;font-size:11px;" onclick="${handler}('${v}')">${n}</button>`).join('');
 }
 function svcWeightLine(){
   let s = calcStats(), c = svcR(s.carriedWeight), m = s.maxWeight || 0, lim = svcRebirthLimit(), ok = c < lim;
@@ -90220,9 +90259,9 @@ function svcWarehouseBulk(moves, label){
 function svcWarehouseButtons(idx, direction, qty){
   let n10 = Math.min(10, qty);
   return `<span style="display:flex;gap:2px;flex-shrink:0;">
-    <button class="m-btn" style="padding:2px 5px;font-size:9px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',1)">1</button>
-    <button class="m-btn" style="padding:2px 5px;font-size:9px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',${n10})">${n10}</button>
-    <button class="m-btn ok" style="padding:2px 5px;font-size:9px;" onclick="serviceWarehouseTransfer(${idx},'${direction}','all')">전부</button>
+    <button class="m-btn" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',1)">1</button>
+    <button class="m-btn" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',${n10})">${n10}</button>
+    <button class="m-btn ok" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}','all')">전부</button>
   </span>`;
 }
 window.kafraWarehouse = function(){
@@ -90237,7 +90276,7 @@ window.kafraWarehouse = function(){
     let pr = parseItem(k), it = pr ? pr.base : DB.items[k], qty = p.inventory[k];
     let nm = pr ? getItemDisplayName(pr) : k;
     let pol = svcBagPolicyOf(p, k), tw = svcR(svcUnitWeight(k)*qty);
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:10px;">
+    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="정리 방침: ${polTag[pol]}">${it?it.emoji:'📦'} ${svcHtml(nm)} <span style="color:var(--text-dim);">x${qty} · ${tw}</span> <span style="color:var(--text-dim);border:1px solid var(--border);border-radius:6px;padding:0 3px;">${polTag[pol]}</span></span>
       ${svcWarehouseButtons(idx,'deposit',qty)}
     </div>`;
@@ -90247,7 +90286,7 @@ window.kafraWarehouse = function(){
     let idx = window.__svcWarehouseTargets.push(k)-1;
     let pr = parseItem(k), it = pr ? pr.base : DB.items[k], qty = wh[k];
     let nm = pr ? getItemDisplayName(pr) : k;
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:10px;">
+    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(nm)} <span style="color:var(--text-dim);">x${qty}</span></span>
       ${svcWarehouseButtons(idx,'withdraw',qty)}
     </div>`;
@@ -90256,21 +90295,21 @@ window.kafraWarehouse = function(){
   let body = `${svcWeightLine()}
   <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">${svcFilterChips('svcWarehouseSetFilter')}</div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
-    <button class="m-btn ok" style="padding:3px 9px;font-size:10px;" onclick="svcWarehouseDepositVisible()">보이는 것 모두 맡기기</button>
-    <button class="m-btn" style="padding:3px 9px;font-size:10px;" onclick="svcRebirthPrep()">🎓 전승 준비</button>
-    <button class="m-btn" style="padding:3px 9px;font-size:10px;" onclick="svcBagOrganize()">🧹 가방 정리</button>
+    <button class="m-btn ok" style="padding:3px 9px;font-size:11px;" onclick="svcWarehouseDepositVisible()">보이는 것 모두 맡기기</button>
+    <button class="m-btn" style="padding:3px 9px;font-size:11px;" onclick="svcRebirthPrep()">🎓 전승 준비</button>
+    <button class="m-btn" style="padding:3px 9px;font-size:11px;" onclick="svcBagOrganize()">🧹 가방 정리</button>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;height:46vh;">
     <div style="display:flex;flex-direction:column;overflow:hidden;">
       <div style="font-weight:700;font-size:11px;color:var(--blue-light);padding:5px;">🎒 내 인벤토리 (${invKeys.length}종)</div>
-      <div id="svc-wh-inv" style="flex:1;overflow:auto;border:1px solid var(--border);padding:3px;">${invRows||'<div style="padding:10px;color:var(--text-dim);font-size:10px;">아이템 없음</div>'}</div>
+      <div id="svc-wh-inv" style="flex:1;overflow:auto;border:1px solid var(--border);padding:3px;">${invRows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">아이템 없음</div>'}</div>
     </div>
     <div style="display:flex;flex-direction:column;overflow:hidden;">
       <div style="font-weight:700;font-size:11px;color:var(--gold-light);padding:5px;">📦 공유 창고 (${whKeys.length}종)</div>
-      <div id="svc-wh-box" style="flex:1;overflow:auto;border:1px solid var(--border-gold);padding:3px;">${whRows||'<div style="padding:10px;color:var(--text-dim);font-size:10px;">창고 비어있음</div>'}</div>
+      <div id="svc-wh-box" style="flex:1;overflow:auto;border:1px solid var(--border-gold);padding:3px;">${whRows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">창고 비어있음</div>'}</div>
     </div>
   </div>
-  <div style="font-size:10px;color:var(--text-dim);margin-top:6px;">각 아이템을 1개 · 10개 · 전부 단위로 옮깁니다. 「유지」로 정한 항목과 퀘스트 아이템은 일괄 이동에서 빠집니다. 창고는 전 캐릭터 공용이며 이 기기의 브라우저에 저장됩니다.</div>`;
+  <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">각 아이템을 1개 · 10개 · 전부 단위로 옮깁니다. 「유지」로 정한 항목과 퀘스트 아이템은 일괄 이동에서 빠집니다. 창고는 전 캐릭터 공용이며 이 기기의 브라우저에 저장됩니다.</div>`;
   openModal('📦 카프라 창고', body, [{label:'닫기',action:()=>{}}]);
 };
 window.svcWarehouseSetFilter = function(f){
@@ -90334,14 +90373,14 @@ window.svcRebirthPrep = function(){
     let it = svcItemOf(x.k), pr = parseItem(x.k);
     return `<div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;padding:2px 0;border-bottom:1px dashed var(--border);"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(pr?getItemDisplayName(pr):x.k)} ×${x.n}${x.tier?' <span style="color:var(--red);">(기본 유지 항목)</span>':''}</span><span style="color:var(--text-dim);flex-shrink:0;">-${svcR(x.w)}</span></div>`;
   }).join('');
-  let more = plan.picks.length > 12 ? `<div style="font-size:10px;color:var(--text-dim);margin-top:3px;">… 외 ${plan.picks.length-12}종</div>` : '';
+  let more = plan.picks.length > 12 ? `<div style="font-size:11px;color:var(--text-dim);margin-top:3px;">… 외 ${plan.picks.length-12}종</div>` : '';
   let warnKeep = plan.picks.some(x=>x.tier) ? `<div style="font-size:11px;color:var(--red);margin-top:6px;">기본값이 「유지」인 소모품·장비도 일부 포함됩니다. 맡기고 싶지 않은 것은 🧹 가방 정리에서 「유지」로 지정하면 빠집니다.</div>` : '';
   let status = plan.enough
     ? `무게 <b>${plan.cur}</b> → <b style="color:var(--green);">${plan.after}</b> (기준 ${plan.lim} 미만 충족)`
     : `무게 <b>${plan.cur}</b> → <b style="color:var(--red);">${plan.after}</b> — 옮길 수 있는 것을 모두 맡겨도 기준(${plan.lim} 미만)에 <b>${svcR(plan.need)}</b> 모자랍니다. 「유지」 지정이나 퀘스트 아이템의 무게가 남아 있습니다.`;
   body = `<div style="font-size:12px;line-height:1.6;margin-bottom:8px;">${status}</div>
     <div style="max-height:34vh;overflow:auto;border:1px solid var(--border);padding:4px 6px;">${shown}${more}</div>${warnKeep}
-    <div style="font-size:10px;color:var(--text-dim);margin-top:8px;line-height:1.6;">방침이 판매·창고인 것을 무게 큰 순서로, 필요한 만큼만 맡깁니다. 창고는 이 기기의 브라우저에 저장되므로 브라우저 데이터를 지우면 사라집니다 — 휴대형 세이브에는 창고도 함께 담깁니다.</div>`;
+    <div style="font-size:11px;color:var(--text-dim);margin-top:8px;line-height:1.6;">방침이 판매·창고인 것을 무게 큰 순서로, 필요한 만큼만 맡깁니다. 창고는 이 기기의 브라우저에 저장되므로 브라우저 데이터를 지우면 사라집니다 — 휴대형 세이브에는 창고도 함께 담깁니다.</div>`;
   openModal('🎓 전승 준비', body, [
     plan.picks.length ? { label:'맡기기 실행', cls:'ok', close:false, action:()=>svcRebirthRun() } : null,
     { label:'창고로 돌아가기', close:false, action:()=>kafraWarehouse() }
@@ -90384,11 +90423,11 @@ window.svcBagOrganize = function(){
     let canSell = !!it && (Number(it.sell)||0) > 0;
     let seg = SVC_BAG_POLICIES.map(([v, n])=>{
       let off = v === 'sell' && !canSell;
-      return `<button class="m-btn${pol===v?' ok':''}" ${off?'disabled':''} style="padding:2px 6px;font-size:9px;${off?'opacity:.35;':''}" onclick="svcBagSetPolicy(${idx},'${v}')">${n}</button>`;
+      return `<button class="m-btn${pol===v?' ok':''}" ${off?'disabled':''} style="padding:2px 6px;font-size:11px;${off?'opacity:.35;':''}" onclick="svcBagSetPolicy(${idx},'${v}')">${n}</button>`;
     }).join('');
-    let reset = explicit ? `<button class="m-btn" style="padding:2px 4px;font-size:9px;" title="기본값으로" onclick="svcBagSetPolicy(${idx},'')">↺</button>` : '';
+    let reset = explicit ? `<button class="m-btn" style="padding:2px 4px;font-size:11px;" title="기본값으로" onclick="svcBagSetPolicy(${idx},'')">↺</button>` : '';
     let lock = (p.sellLocked && p.sellLocked[k]) ? ' 🔒' : '';
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:10px;">
+    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(nm)}${lock} <span style="color:var(--text-dim);">x${qty} · ${svcR(svcUnitWeight(k)*qty)}</span></span>
       <span style="display:flex;gap:2px;flex-shrink:0;">${seg}${reset}</span>
     </div>`;
@@ -90398,8 +90437,8 @@ window.svcBagOrganize = function(){
     💰 판매 <b>${sm.sell.kinds}</b>종 (+${Math.floor(sm.sell.zeny).toLocaleString()}z · 무게 ${svcR(sm.sell.w)}) · 📦 창고 <b>${sm.store.kinds}</b>종 (무게 ${svcR(sm.store.w)}) · 🔒 유지 <b>${sm.keep.kinds}</b>종 (무게 ${svcR(sm.keep.w)})
   </div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">${svcFilterChips('svcBagSetFilter')}</div>
-  <div id="svc-bag-list" style="height:44vh;overflow:auto;border:1px solid var(--border);padding:3px;">${rows||'<div style="padding:10px;color:var(--text-dim);font-size:10px;">해당 분류의 아이템이 없습니다.</div>'}</div>
-  <div style="font-size:10px;color:var(--text-dim);margin-top:6px;line-height:1.6;">종류별 기본값: 잡템=판매 · 재료·카드·희귀 잡템=창고 · 소모품·장비=유지. 「유지」로 직접 지정한 항목은 일괄 이동에서 빠집니다. 「판매」 방침은 상점 판매 탭의 <b>📋 방침대로 선택</b>으로 팔고, 「창고」 방침은 아래 버튼으로 맡깁니다.</div>`;
+  <div id="svc-bag-list" style="height:44vh;overflow:auto;border:1px solid var(--border);padding:3px;">${rows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">해당 분류의 아이템이 없습니다.</div>'}</div>
+  <div style="font-size:11px;color:var(--text-dim);margin-top:6px;line-height:1.6;">종류별 기본값: 잡템=판매 · 재료·카드·희귀 잡템=창고 · 소모품·장비=유지. 「유지」로 직접 지정한 항목은 일괄 이동에서 빠집니다. 「판매」 방침은 상점 판매 탭의 <b>📋 방침대로 선택</b>으로 팔고, 「창고」 방침은 아래 버튼으로 맡깁니다.</div>`;
   openModal('🧹 가방 정리', body, [
     { label:'📦 창고 방침 항목 맡기기', cls:'ok', close:false, action:()=>svcBagStoreByPolicy() },
     { label:'창고 보기', close:false, action:()=>kafraWarehouse() },
@@ -90473,15 +90512,15 @@ function svcShowDungeonAccess(nm,n){
   let p=G.player, st=svcDungeonState(n,p);
   if(st.already){
     openModal(`${n.emoji||'🗺️'} ${nm}`,
-      `<div style="font-size:12px;line-height:1.8;"><b>${svcHtml(((typeof mapLabel==='function'&&mapLabel(st.target))||st.target))}</b> 입장 허가는 이미 등록되어 있습니다.<br><span style="font-size:10px;color:var(--text-dim);">입장료를 다시 지불하지 않습니다.</span></div>`,
+      `<div style="font-size:12px;line-height:1.8;"><b>${svcHtml(((typeof mapLabel==='function'&&mapLabel(st.target))||st.target))}</b> 입장 허가는 이미 등록되어 있습니다.<br><span style="font-size:11px;color:var(--text-dim);">입장료를 다시 지불하지 않습니다.</span></div>`,
       [{label:'확인',action:()=>{}}]);
     return;
   }
   let cond = st.rows.length ? st.rows.map(x=>`<div>${x}</div>`).join('') : '<div>추가 조건 없음</div>';
   let body = `<div style="font-size:12px;line-height:1.7;">
     <b>${svcHtml(((typeof mapLabel==='function'&&mapLabel(st.target))||st.target))}</b> 입장 허가
-    <div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:3px;font-size:10px;">${cond}</div>
-    ${n.consumeReqItems?'<div style="margin-top:5px;font-size:10px;color:var(--text-dim);">요구 아이템은 허가 시 소모됩니다.</div>':''}
+    <div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:3px;font-size:11px;">${cond}</div>
+    ${n.consumeReqItems?'<div style="margin-top:5px;font-size:11px;color:var(--text-dim);">요구 아이템은 허가 시 소모됩니다.</div>':''}
   </div>`;
   let buttons = [];
   if(st.canEnter){
@@ -90563,8 +90602,8 @@ function svcShowExchange(nm,n){
     let disable=!valid || max<1;
     return `<div style="padding:7px 3px;border-bottom:1px dashed var(--border);">
       <div style="font-size:11px;font-weight:600;">${svcHtml(r.label||`교환 ${i+1}`)}</div>
-      <div style="font-size:10px;color:var(--text-dim);margin:2px 0 5px;">${svcRecipeDesc(r,p)}</div>
-      ${valid?'':`<div style="font-size:10px;color:var(--red-light);">⚠ 출력 아이템이 DB에 없어 교환 차단</div>`}
+      <div style="font-size:11px;color:var(--text-dim);margin:2px 0 5px;">${svcRecipeDesc(r,p)}</div>
+      ${valid?'':`<div style="font-size:11px;color:var(--red-light);">⚠ 출력 아이템이 DB에 없어 교환 차단</div>`}
       <div style="display:flex;gap:3px;">
         <button class="m-btn" onclick="serviceRunExchange(${i},1)" ${disable?'disabled':''}>1회</button>
         <button class="m-btn" onclick="serviceRunExchange(${i},10)" ${disable?'disabled':''}>10회</button>
@@ -90686,12 +90725,12 @@ function svcCraftCard(name,product){
   return `<div style="padding:8px 4px;border-bottom:1px dashed var(--border);">
     <div style="display:flex;justify-content:space-between;gap:8px;">
       <b style="font-size:11px;">${sk.emoji||'🛠️'} ${svcHtml(name)} Lv.${lv}${product?` · ${svcHtml(product)}`:''}</b>
-      <span style="font-size:10px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
+      <span style="font-size:11px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
     </div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">${matText}</div>
-    <div style="font-size:10px;margin-top:2px;">→ ${svcHtml(svcCraftOutputLabel(name,lv,product))} · SP ${sp}/회</div>
-    ${materialValid?'':`<div style="font-size:10px;color:var(--red-light);margin-top:3px;">⚠ 재료 DB 미등록: ${missingMats.map(svcHtml).join(', ')}</div>`}
-    ${outputValid?'':`<div style="font-size:10px;color:var(--red-light);margin-top:3px;">⚠ 산출물 DB 미등록 — 유령 아이템 생성을 차단했습니다.</div>`}
+    <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">${matText}</div>
+    <div style="font-size:11px;margin-top:2px;">→ ${svcHtml(svcCraftOutputLabel(name,lv,product))} · SP ${sp}/회</div>
+    ${materialValid?'':`<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 재료 DB 미등록: ${missingMats.map(svcHtml).join(', ')}</div>`}
+    ${outputValid?'':`<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 산출물 DB 미등록 — 유령 아이템 생성을 차단했습니다.</div>`}
     <div style="display:flex;gap:3px;margin-top:5px;">
       <button class="m-btn" onclick="serviceCraftBatch(${id},1)" ${!valid||max<1?'disabled':''}>1회</button>
       <button class="m-btn" onclick="serviceCraftBatch(${id},5)" ${!valid||max<1?'disabled':''}>5회</button>
@@ -90734,12 +90773,12 @@ function svcPharmacyCard(rid,recipe){
   return `<div style="padding:8px 4px;border-bottom:1px dashed var(--border);">
     <div style="display:flex;justify-content:space-between;gap:8px;">
       <b style="font-size:11px;">⚗️ ${svcHtml(recipe.category||'')} · ${svcHtml(recipe.result.item)} x${recipe.result.amount}</b>
-      <span style="font-size:10px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
+      <span style="font-size:11px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
     </div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">재료: ${matText}</div>
-    ${sharedText?`<div style="font-size:10px;color:var(--text-dim);">공용 소모: ${sharedText}</div>`:''}
-    <div style="font-size:10px;margin-top:2px;">SP ${sp}/회 · 실패해도 재료·공용 소모는 차감됩니다.</div>
-    ${valid?'':'<div style="font-size:10px;color:var(--red-light);margin-top:3px;">⚠ 재료/산출물 DB 미등록 — 제조를 차단했습니다.</div>'}
+    <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">재료: ${matText}</div>
+    ${sharedText?`<div style="font-size:11px;color:var(--text-dim);">공용 소모: ${sharedText}</div>`:''}
+    <div style="font-size:11px;margin-top:2px;">SP ${sp}/회 · 실패해도 재료·공용 소모는 차감됩니다.</div>
+    ${valid?'':'<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 재료/산출물 DB 미등록 — 제조를 차단했습니다.</div>'}
     <div style="display:flex;gap:3px;margin-top:5px;">
       <button class="m-btn" onclick="servicePharmacyBatch(${id},1)" ${!valid||max<1?'disabled':''}>1회</button>
       <button class="m-btn" onclick="servicePharmacyBatch(${id},5)" ${!valid||max<1?'disabled':''}>5회</button>
@@ -90804,10 +90843,10 @@ function svcShowCraftHub(focusName){
     if(name==='파머시'){
       let manualsMissing = svcPharmacyRecipeList(p).length===0;
       svcPharmacyRecipeList(p).forEach(rid=>{ rows+=svcPharmacyCard(rid,DB.production[rid]); });
-      if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:10px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
+      if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:11px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
     }else rows+=svcCraftCard(name,null);
   });
-  let head = focusName ? `<div style="font-size:10px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
+  let head = focusName ? `<div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
   openModal('🛠️ 제조',head+(rows||'<div style="padding:10px;color:var(--text-dim);">배운 제조 스킬이 없습니다.</div>'),[{label:'닫기',action:()=>{}}]);
 }
 window.serviceCraftBatch = function(idx,requested){
@@ -91002,10 +91041,10 @@ window.__serviceSystemsV2 = {
     style.id = 'ux-hotfix-style';
     style.textContent = `
       .hotbar-slot{position:relative;}
-      .hb-item-count{position:absolute;right:3px;bottom:1px;min-width:18px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.92);border:1px solid var(--border);font-size:10px;line-height:14px;text-align:center;font-weight:700;color:var(--text);pointer-events:none;}
+      .hb-item-count{position:absolute;right:3px;bottom:1px;min-width:18px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.92);border:1px solid var(--border);font-size:11px;line-height:14px;text-align:center;font-weight:700;color:var(--text);pointer-events:none;}
       .hotbar-slot.item-empty .hb-icon,.hotbar-slot.item-empty .hb-name{opacity:.38;}
       .hotbar-slot.item-empty .hb-item-count{color:var(--red-light);border-color:var(--red-light);}
-      .inv-weight-meta{font-size:10px;color:var(--text-dim);white-space:nowrap;}
+      .inv-weight-meta{font-size:11px;color:var(--text-dim);white-space:nowrap;}
       .item-weight-detail{margin:0 0 8px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:rgba(0,0,0,.025);font-size:11px;color:var(--text-dim);}
     `;
     document.head.appendChild(style);
@@ -91369,7 +91408,7 @@ window.__serviceSystemsV2 = {
     if(state!=='active' || !qid || !Array.isArray(q.targets) || typeof G==='undefined' || !G.player) return '';
     const inv=G.player.inventory||{};
     return q.targets.filter(t=>t.questSource && t.questSource.map===G.currentMap && (Number(inv[t.item])||0)<Number(t.count||0)).map(t=>
-      `<button class="m-btn ok" style="margin:6px 4px 0 62px;padding:4px 8px;font-size:10px;" onclick="questGuideClaim('${qid}','${t.item}')">🔎 ${esc(t.questSource.label||'조사')}</button>`
+      `<button class="m-btn ok" style="margin:6px 4px 0 62px;padding:4px 8px;font-size:11px;" onclick="questGuideClaim('${qid}','${t.item}')">🔎 ${esc(t.questSource.label||'조사')}</button>`
     ).join('');
   }
 
@@ -91464,14 +91503,14 @@ window.__serviceSystemsV2 = {
       .qg-card{border:1px solid var(--border);border-left:4px solid var(--blue-light);border-radius:6px;background:var(--bg-dark);padding:10px 11px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
       .qg-card.qg-avail{border-left-color:#e67e22}.qg-card.qg-ready{border-left-color:var(--green)}.qg-card.qg-done{border-left-color:#93a1aa;opacity:.72}
       .qg-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;margin-bottom:6px}.qg-title{font-size:13px;font-weight:700;color:var(--gold-light)}
-      .qg-head em{font-style:normal;font-size:10px;line-height:18px;padding:0 7px;border-radius:9px;background:var(--bg-panel);white-space:nowrap}.qg-req{font-size:10px;color:var(--text-dim);margin-top:2px}
-      .qg-story{font-size:10px;line-height:1.55;color:var(--text-dim);padding:6px 7px;margin-bottom:6px;background:rgba(0,0,0,.025);border-radius:4px}
-      .qg-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;align-items:start;font-size:10px;line-height:1.5;margin-top:3px}.qg-row>span,.qg-source>span{color:var(--text-dim)}.qg-row>b{font-weight:600;color:var(--text);overflow-wrap:anywhere}.qg-now>b{color:var(--gold-light);font-size:11px}
-      .qg-source{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;font-size:10px;line-height:1.5;margin-top:3px}.qg-source>div{color:var(--text);overflow-wrap:anywhere}
-      .qg-progress{margin:7px 0 2px 62px}.qg-progress>div:first-child{display:flex;justify-content:space-between;font-size:10px;color:var(--text-dim)}.qg-bar{height:5px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin-top:2px}.qg-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue-light),var(--gold))}
-      .qg-multi{margin:6px 0 2px 62px;display:flex;flex-wrap:wrap;gap:4px}.qg-multi span{font-size:10px;border:1px solid var(--border);border-radius:9px;padding:1px 6px;background:var(--bg-panel)}
-      .qg-map{margin-left:6px;font-size:10px;padding:1px 7px;border:1px solid var(--border);border-radius:9px;background:var(--bg-panel);color:var(--text);cursor:pointer;white-space:nowrap}
-      .qg-section{display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;user-select:none;font-size:10px;color:var(--text-dim);font-weight:700}.qg-empty{text-align:center;padding:28px;color:var(--text-dim);font-size:11px;line-height:1.7}
+      .qg-head em{font-style:normal;font-size:11px;line-height:18px;padding:0 7px;border-radius:9px;background:var(--bg-panel);white-space:nowrap}.qg-req{font-size:11px;color:var(--text-dim);margin-top:2px}
+      .qg-story{font-size:11px;line-height:1.55;color:var(--text-dim);padding:6px 7px;margin-bottom:6px;background:rgba(0,0,0,.025);border-radius:4px}
+      .qg-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;align-items:start;font-size:11px;line-height:1.5;margin-top:3px}.qg-row>span,.qg-source>span{color:var(--text-dim)}.qg-row>b{font-weight:600;color:var(--text);overflow-wrap:anywhere}.qg-now>b{color:var(--gold-light);font-size:11px}
+      .qg-source{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;font-size:11px;line-height:1.5;margin-top:3px}.qg-source>div{color:var(--text);overflow-wrap:anywhere}
+      .qg-progress{margin:7px 0 2px 62px}.qg-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)}.qg-bar{height:5px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin-top:2px}.qg-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue-light),var(--gold))}
+      .qg-multi{margin:6px 0 2px 62px;display:flex;flex-wrap:wrap;gap:4px}.qg-multi span{font-size:11px;border:1px solid var(--border);border-radius:9px;padding:1px 6px;background:var(--bg-panel)}
+      .qg-map{margin-left:6px;font-size:11px;padding:1px 7px;border:1px solid var(--border);border-radius:9px;background:var(--bg-panel);color:var(--text);cursor:pointer;white-space:nowrap}
+      .qg-section{display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;user-select:none;font-size:11px;color:var(--text-dim);font-weight:700}.qg-empty{text-align:center;padding:28px;color:var(--text-dim);font-size:11px;line-height:1.7}
       @media(max-width:700px){.qg-wrap{max-height:72vh}.qg-card{padding:9px}.qg-row,.qg-source{grid-template-columns:52px minmax(0,1fr)}.qg-progress,.qg-multi{margin-left:58px}}
     `;
     document.head.appendChild(s);
@@ -91582,17 +91621,17 @@ function aiInstallStyle(){
     #modal-overlay:has(.ai-shell) .modal-box{width:min(540px,94vw);max-width:540px}
     .ai-shell{font-size:12px;color:var(--text);line-height:1.55}
     .ai-scene-desc{padding:10px 12px;margin-bottom:12px;border-left:3px solid var(--border-gold);background:rgba(127,127,127,.055);color:var(--text-dim);line-height:1.7}
-    .ai-section{margin-top:12px}.ai-section-title{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--text-dim);margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+    .ai-section{margin-top:12px}.ai-section-title{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--text-dim);margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid var(--border)}
     .ai-scene-list{display:flex;flex-direction:column;gap:5px}
     .ai-scene-row{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-dark);color:var(--text);cursor:pointer}
     .ai-scene-row:hover{border-color:var(--border-gold);background:rgba(127,127,127,.06)}
-    .ai-scene-icon{width:29px;flex:0 0 29px;text-align:center;font-size:21px}.ai-scene-main{min-width:0;flex:1}.ai-scene-name{font-size:12px;font-weight:750;display:flex;gap:5px;align-items:center}.ai-scene-summary{display:block;font-size:10px;color:var(--text-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ai-badge{font-size:11px;flex:0 0 auto}
-    .ai-actor-head{display:flex;gap:10px;align-items:center;padding-bottom:9px;border-bottom:1px solid var(--border)}.ai-actor-icon{font-size:31px;width:38px;text-align:center}.ai-actor-name{font-weight:800;font-size:14px}.ai-actor-map{font-size:10px;color:var(--text-dim);margin-top:2px}
+    .ai-scene-icon{width:29px;flex:0 0 29px;text-align:center;font-size:21px}.ai-scene-main{min-width:0;flex:1}.ai-scene-name{font-size:12px;font-weight:750;display:flex;gap:5px;align-items:center}.ai-scene-summary{display:block;font-size:11px;color:var(--text-dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ai-badge{font-size:11px;flex:0 0 auto}
+    .ai-actor-head{display:flex;gap:10px;align-items:center;padding-bottom:9px;border-bottom:1px solid var(--border)}.ai-actor-icon{font-size:31px;width:38px;text-align:center}.ai-actor-name{font-weight:800;font-size:14px}.ai-actor-map{font-size:11px;color:var(--text-dim);margin-top:2px}
     .ai-dialog{margin:11px 0;padding:11px 12px;border:1px solid var(--border);border-radius:7px;background:rgba(127,127,127,.045);line-height:1.75}.ai-dialog.object{font-style:italic;color:var(--text-dim)}
     .ai-notice{margin:7px 0;padding:8px 10px;border-radius:5px;border:1px solid var(--border);font-size:11px;background:rgba(127,127,127,.045)}.ai-notice.warn{border-color:var(--border-gold)}.ai-notice.good{border-color:#86a78f}.ai-notice.bad{border-color:#c58b8b}
-    .ai-card{padding:9px 10px;border:1px solid var(--border);border-radius:6px;margin:6px 0;background:rgba(127,127,127,.035)}.ai-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.ai-card-title{font-size:11px;font-weight:800}.ai-card-state{font-size:10px;color:var(--text-dim)}.ai-progress{font-size:10px;color:var(--text-dim);margin-top:5px;line-height:1.55}.ai-progress-row{display:flex;justify-content:space-between;gap:10px}.ai-progress-row.done{opacity:.65}
-    .ai-actions{display:flex;flex-direction:column;gap:6px;margin-top:12px}.ai-action{width:100%;min-height:39px;padding:8px 11px;border-radius:5px;border:1px solid var(--border);background:var(--bg-dark);color:var(--text);font-size:11px;text-align:left;cursor:pointer}.ai-action:hover:not(:disabled){border-color:var(--border-gold)}.ai-action.primary{border-color:var(--border-gold);font-weight:800}.ai-action.service{background:rgba(127,127,127,.045)}.ai-action.quiet{opacity:.72}.ai-action:disabled{opacity:.42;cursor:not-allowed}.ai-action-hint{display:block;font-size:9px;color:var(--text-dim);font-weight:400;margin-top:2px}
-    .ai-cond{margin-top:5px;font-size:10px;color:var(--text-dim)}.ai-cond div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+    .ai-card{padding:9px 10px;border:1px solid var(--border);border-radius:6px;margin:6px 0;background:rgba(127,127,127,.035)}.ai-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.ai-card-title{font-size:11px;font-weight:800}.ai-card-state{font-size:11px;color:var(--text-dim)}.ai-progress{font-size:11px;color:var(--text-dim);margin-top:5px;line-height:1.55}.ai-progress-row{display:flex;justify-content:space-between;gap:10px}.ai-progress-row.done{opacity:.65}
+    .ai-actions{display:flex;flex-direction:column;gap:6px;margin-top:12px}.ai-action{width:100%;min-height:39px;padding:8px 11px;border-radius:5px;border:1px solid var(--border);background:var(--bg-dark);color:var(--text);font-size:11px;text-align:left;cursor:pointer}.ai-action:hover:not(:disabled){border-color:var(--border-gold)}.ai-action.primary{border-color:var(--border-gold);font-weight:800}.ai-action.service{background:rgba(127,127,127,.045)}.ai-action.quiet{opacity:.72}.ai-action:disabled{opacity:.42;cursor:not-allowed}.ai-action-hint{display:block;font-size:11px;color:var(--text-dim);font-weight:400;margin-top:2px}
+    .ai-cond{margin-top:5px;font-size:11px;color:var(--text-dim)}.ai-cond div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
     @media(max-width:700px){
       #modal-overlay:has(.ai-shell){align-items:flex-end;padding:0}
       #modal-overlay:has(.ai-shell) .modal-box{width:100%;max-width:none;max-height:80dvh;margin:0;border-radius:12px 12px 0 0}
@@ -92093,8 +92132,8 @@ function rrResultDialog(refiner,success){
 }
 function rrShowResult(refiner,success,oldName,newName,rate,newRefine){
   let result=success
-    ? `<div style="margin-top:12px;padding:9px 11px;border:1px solid var(--border-gold);border-radius:5px;"><b>✅ ${rrEsc(newName)}</b><br><span style="font-size:10px;color:var(--text-dim);">제련 +${newRefine} 성공 · 성공률 ${rate}%</span></div>`
-    : `<div style="margin-top:12px;padding:9px 11px;border:1px solid #c58b8b;border-radius:5px;"><b>💥 ${rrEsc(oldName)} 파괴</b><br><span style="font-size:10px;color:var(--text-dim);">제련 실패 · 성공률 ${rate}%</span></div>`;
+    ? `<div style="margin-top:12px;padding:9px 11px;border:1px solid var(--border-gold);border-radius:5px;"><b>✅ ${rrEsc(newName)}</b><br><span style="font-size:11px;color:var(--text-dim);">제련 +${newRefine} 성공 · 성공률 ${rate}%</span></div>`
+    : `<div style="margin-top:12px;padding:9px 11px;border:1px solid #c58b8b;border-radius:5px;"><b>💥 ${rrEsc(oldName)} 파괴</b><br><span style="font-size:11px;color:var(--text-dim);">제련 실패 · 성공률 ${rate}%</span></div>`;
   let body=`<div style="font-size:12px;line-height:1.75;">
     <div style="padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:rgba(127,127,127,.045);">${rrResultDialog(refiner,success)}</div>
     ${result}
@@ -92232,7 +92271,7 @@ function rrAutoRender(refiner,run,upto,done){
     let dlg=(run.reason==='goal'||boom)
       ? `<div style="margin-top:10px;padding:9px 11px;border:1px solid var(--border);border-radius:6px;background:rgba(127,127,127,.045);font-size:12px;line-height:1.75;">${rrResultDialog(refiner,!boom)}</div>`
       : '';
-    end=`${dlg}<div style="margin-top:8px;font-size:10px;color:var(--text-dim);">${run.steps.length}회 시도 · ${rrEsc(run.oreName)} ${run.ore}개 · ${run.zeny.toLocaleString()}z 사용</div>`;
+    end=`${dlg}<div style="margin-top:8px;font-size:11px;color:var(--text-dim);">${run.steps.length}회 시도 · ${rrEsc(run.oreName)} ${run.ore}개 · ${run.zeny.toLocaleString()}z 사용</div>`;
   }
   return `<div style="text-align:center;padding:6px 4px 2px;">
     <div style="font-size:11px;color:var(--text-dim);">${sub}</div>
@@ -92851,15 +92890,15 @@ function companionEggCard(key) {
   const d = companionPetData(key) || {};
   const talk = (typeof DB !== 'undefined' && DB.petTalk && DB.petTalk.pets && DB.petTalk.pets[key]) || {};
   return `<div style="border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin:6px 0">
-    <b>🥚 ${d.name || key}</b> <span style="font-size:10px;color:var(--text-dim)">${COMPANION_TIER_LABELS[d.tier] || ''} · Lv ${d.lv || '?'}</span>
+    <b>🥚 ${d.name || key}</b> <span style="font-size:11px;color:var(--text-dim)">${COMPANION_TIER_LABELS[d.tier] || ''} · Lv ${d.lv || '?'}</span>
     <div style="font-size:11px;margin-top:3px">${talk.persona || ''}</div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:2px">먹이: ${d.food || '—'}</div></div>`;
+    <div style="font-size:11px;color:var(--text-dim);margin-top:2px">먹이: ${d.food || '—'}</div></div>`;
 }
 function companionOpenStarterModal(p) {
   const roll = p && p.companions && p.companions.starterRoll;
   if (!roll || companionHasStarter(p) || typeof openModal !== 'function') return;
   const body = `<div style="font-size:12px;line-height:1.6">「혼자 다니는 모험은 쓸쓸한 법이지. 알 셋 중 하나를 데려가게.」<br>
-    <span style="font-size:10px;color:var(--text-dim)">고르지 않은 알은 ${COMPANION_ELDER}이 맡아 둡니다. 24시간 안에 노인을 찾아가면 한 번 바꿀 수 있습니다.</span></div>`
+    <span style="font-size:11px;color:var(--text-dim)">고르지 않은 알은 ${COMPANION_ELDER}이 맡아 둡니다. 24시간 안에 노인을 찾아가면 한 번 바꿀 수 있습니다.</span></div>`
     + roll.map(companionEggCard).join('');
   openModal('🥚 첫 동료', body, roll.map((k) => ({
     label: `🥚 ${(companionPetData(k) || {}).name || k}`,
@@ -92870,7 +92909,7 @@ function companionOpenSwapModal(p) {
   const o = p && p.companions && p.companions.starterOffer;
   if (!o || typeof openModal !== 'function') return;
   const left = Math.max(0, Math.ceil((o.expiresAt - Date.now()) / 3600000));
-  openModal('🥚 맡겨 둔 알', `<div style="font-size:12px">「어느 쪽으로 바꾸겠나? 한 번뿐일세.」 <span style="font-size:10px;color:var(--text-dim)">(남은 시간 약 ${left}시간)</span></div>`
+  openModal('🥚 맡겨 둔 알', `<div style="font-size:12px">「어느 쪽으로 바꾸겠나? 한 번뿐일세.」 <span style="font-size:11px;color:var(--text-dim)">(남은 시간 약 ${left}시간)</span></div>`
     + o.eggs.map(companionEggCard).join(''),
     o.eggs.map((k) => ({ label: `🥚 ${(companionPetData(k) || {}).name || k}`, action: () => {
       companionSwapStarter(p, k, Date.now()); if (typeof saveLocal === 'function') saveLocal(); if (typeof updateUI === 'function') updateUI();
@@ -93520,7 +93559,7 @@ function showCompanionModal() {
   companionNormalize(p);
   companionTickOnline(p, Date.now(), false);
   const pet = p.companions.pet, on = p.companions.advice.on;
-  const css = '<style>.cmp-sub{font-size:10px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
+  const css = '<style>.cmp-sub{font-size:11px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
   const body = `${css}<div style="font-size:12px;line-height:1.7;text-align:left">${companionPetSectionHtml(p)}${companionEggSectionHtml(p)}${companionTameSectionHtml(p)}</div>`;
   openModal('🐾 펫', body, (pet ? [
     { label: '🐾 어디서 사냥할까?', action: () => { if (typeof calcStats === 'function') companionPetAdvice(p, calcStats(), 'ask'); } },

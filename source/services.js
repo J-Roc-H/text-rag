@@ -90,15 +90,15 @@ function svcRefineRow(target, label, qty){
     for(let g = m.cur + 2; g <= 10; g++){
       opts += `<option value="${g}"${g === defGoal ? ' selected' : ''}>+${g}${g > safe ? ' ⚠' : ''}</option>`;
     }
-    auto = `<div style="margin-top:4px;display:flex;gap:4px;align-items:center;font-size:10px;color:var(--text-dim);">
-      목표 <select id="svc-rf-goal-${idx}" style="font-size:10px;padding:1px 2px;" title="⚠ = 안전 한계(+${safe}) 초과 — 실패 시 장비 파괴">${opts}</select>
-      <button class="m-btn" style="padding:2px 8px;font-size:10px;" onclick="serviceRefineAuto(${idx})" ${affordable?'':'disabled'}>⚡ 자동</button>
+    auto = `<div style="margin-top:4px;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--text-dim);">
+      목표 <select id="svc-rf-goal-${idx}" style="font-size:11px;padding:1px 2px;" title="⚠ = 안전 한계(+${safe}) 초과 — 실패 시 장비 파괴">${opts}</select>
+      <button class="m-btn" style="padding:2px 8px;font-size:11px;" onclick="serviceRefineAuto(${idx})" ${affordable?'':'disabled'}>⚡ 자동</button>
     </div>`;
   }
   return `<div style="padding:7px 4px;border-bottom:1px dashed var(--border);display:flex;gap:8px;align-items:center;">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${label}${q}</div>
-      <div style="font-size:10px;color:var(--text-dim);">${state}</div>
+      <div style="font-size:11px;color:var(--text-dim);">${state}</div>
       ${auto}
       ${svcRefineGuide(m)}
     </div>
@@ -130,9 +130,9 @@ window.showRefineModal = function(){
     장착 장비뿐 아니라 가방 장비도 1개씩 제련합니다. 실패 시 해당 1개가 파괴됩니다.<br>⚡ 자동은 목표 제련도까지 연속으로 제련하며, 실패하거나 재료·제니가 떨어지면 멈춥니다.
   </div>
   <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:6px 0;">착용 장비</div>
-  ${equipRows || '<div style="font-size:10px;color:var(--text-dim);padding:6px;">제련 가능한 착용 장비 없음</div>'}
+  ${equipRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 착용 장비 없음</div>'}
   <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin:10px 0 6px;">가방 장비</div>
-  ${invRows || '<div style="font-size:10px;color:var(--text-dim);padding:6px;">제련 가능한 가방 장비 없음</div>'}`;
+  ${invRows || '<div style="font-size:11px;color:var(--text-dim);padding:6px;">제련 가능한 가방 장비 없음</div>'}`;
   openModal('🔨 제련', body, [{label:'닫기',action:()=>{}}]);
 };
 window.serviceRefineTarget = function(idx){
@@ -311,7 +311,7 @@ function svcKeepScroll(ids, render){
 }
 function svcFilterChips(handler){
   return [['all','전체'],['junk','잡템·재료'],['consume','소모품'],['card','카드'],['equip','장비'],['rare','희귀']]
-    .map(([v, n])=>`<button class="m-btn${svcBagFilter===v?' ok':''}" style="padding:2px 8px;font-size:10px;" onclick="${handler}('${v}')">${n}</button>`).join('');
+    .map(([v, n])=>`<button class="m-btn${svcBagFilter===v?' ok':''}" style="padding:2px 8px;font-size:11px;" onclick="${handler}('${v}')">${n}</button>`).join('');
 }
 function svcWeightLine(){
   let s = calcStats(), c = svcR(s.carriedWeight), m = s.maxWeight || 0, lim = svcRebirthLimit(), ok = c < lim;
@@ -367,9 +367,9 @@ function svcWarehouseBulk(moves, label){
 function svcWarehouseButtons(idx, direction, qty){
   let n10 = Math.min(10, qty);
   return `<span style="display:flex;gap:2px;flex-shrink:0;">
-    <button class="m-btn" style="padding:2px 5px;font-size:9px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',1)">1</button>
-    <button class="m-btn" style="padding:2px 5px;font-size:9px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',${n10})">${n10}</button>
-    <button class="m-btn ok" style="padding:2px 5px;font-size:9px;" onclick="serviceWarehouseTransfer(${idx},'${direction}','all')">전부</button>
+    <button class="m-btn" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',1)">1</button>
+    <button class="m-btn" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',${n10})">${n10}</button>
+    <button class="m-btn ok" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}','all')">전부</button>
   </span>`;
 }
 window.kafraWarehouse = function(){
@@ -384,7 +384,7 @@ window.kafraWarehouse = function(){
     let pr = parseItem(k), it = pr ? pr.base : DB.items[k], qty = p.inventory[k];
     let nm = pr ? getItemDisplayName(pr) : k;
     let pol = svcBagPolicyOf(p, k), tw = svcR(svcUnitWeight(k)*qty);
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:10px;">
+    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="정리 방침: ${polTag[pol]}">${it?it.emoji:'📦'} ${svcHtml(nm)} <span style="color:var(--text-dim);">x${qty} · ${tw}</span> <span style="color:var(--text-dim);border:1px solid var(--border);border-radius:6px;padding:0 3px;">${polTag[pol]}</span></span>
       ${svcWarehouseButtons(idx,'deposit',qty)}
     </div>`;
@@ -394,7 +394,7 @@ window.kafraWarehouse = function(){
     let idx = window.__svcWarehouseTargets.push(k)-1;
     let pr = parseItem(k), it = pr ? pr.base : DB.items[k], qty = wh[k];
     let nm = pr ? getItemDisplayName(pr) : k;
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:10px;">
+    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(nm)} <span style="color:var(--text-dim);">x${qty}</span></span>
       ${svcWarehouseButtons(idx,'withdraw',qty)}
     </div>`;
@@ -403,21 +403,21 @@ window.kafraWarehouse = function(){
   let body = `${svcWeightLine()}
   <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">${svcFilterChips('svcWarehouseSetFilter')}</div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
-    <button class="m-btn ok" style="padding:3px 9px;font-size:10px;" onclick="svcWarehouseDepositVisible()">보이는 것 모두 맡기기</button>
-    <button class="m-btn" style="padding:3px 9px;font-size:10px;" onclick="svcRebirthPrep()">🎓 전승 준비</button>
-    <button class="m-btn" style="padding:3px 9px;font-size:10px;" onclick="svcBagOrganize()">🧹 가방 정리</button>
+    <button class="m-btn ok" style="padding:3px 9px;font-size:11px;" onclick="svcWarehouseDepositVisible()">보이는 것 모두 맡기기</button>
+    <button class="m-btn" style="padding:3px 9px;font-size:11px;" onclick="svcRebirthPrep()">🎓 전승 준비</button>
+    <button class="m-btn" style="padding:3px 9px;font-size:11px;" onclick="svcBagOrganize()">🧹 가방 정리</button>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;height:46vh;">
     <div style="display:flex;flex-direction:column;overflow:hidden;">
       <div style="font-weight:700;font-size:11px;color:var(--blue-light);padding:5px;">🎒 내 인벤토리 (${invKeys.length}종)</div>
-      <div id="svc-wh-inv" style="flex:1;overflow:auto;border:1px solid var(--border);padding:3px;">${invRows||'<div style="padding:10px;color:var(--text-dim);font-size:10px;">아이템 없음</div>'}</div>
+      <div id="svc-wh-inv" style="flex:1;overflow:auto;border:1px solid var(--border);padding:3px;">${invRows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">아이템 없음</div>'}</div>
     </div>
     <div style="display:flex;flex-direction:column;overflow:hidden;">
       <div style="font-weight:700;font-size:11px;color:var(--gold-light);padding:5px;">📦 공유 창고 (${whKeys.length}종)</div>
-      <div id="svc-wh-box" style="flex:1;overflow:auto;border:1px solid var(--border-gold);padding:3px;">${whRows||'<div style="padding:10px;color:var(--text-dim);font-size:10px;">창고 비어있음</div>'}</div>
+      <div id="svc-wh-box" style="flex:1;overflow:auto;border:1px solid var(--border-gold);padding:3px;">${whRows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">창고 비어있음</div>'}</div>
     </div>
   </div>
-  <div style="font-size:10px;color:var(--text-dim);margin-top:6px;">각 아이템을 1개 · 10개 · 전부 단위로 옮깁니다. 「유지」로 정한 항목과 퀘스트 아이템은 일괄 이동에서 빠집니다. 창고는 전 캐릭터 공용이며 이 기기의 브라우저에 저장됩니다.</div>`;
+  <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">각 아이템을 1개 · 10개 · 전부 단위로 옮깁니다. 「유지」로 정한 항목과 퀘스트 아이템은 일괄 이동에서 빠집니다. 창고는 전 캐릭터 공용이며 이 기기의 브라우저에 저장됩니다.</div>`;
   openModal('📦 카프라 창고', body, [{label:'닫기',action:()=>{}}]);
 };
 window.svcWarehouseSetFilter = function(f){
@@ -481,14 +481,14 @@ window.svcRebirthPrep = function(){
     let it = svcItemOf(x.k), pr = parseItem(x.k);
     return `<div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;padding:2px 0;border-bottom:1px dashed var(--border);"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(pr?getItemDisplayName(pr):x.k)} ×${x.n}${x.tier?' <span style="color:var(--red);">(기본 유지 항목)</span>':''}</span><span style="color:var(--text-dim);flex-shrink:0;">-${svcR(x.w)}</span></div>`;
   }).join('');
-  let more = plan.picks.length > 12 ? `<div style="font-size:10px;color:var(--text-dim);margin-top:3px;">… 외 ${plan.picks.length-12}종</div>` : '';
+  let more = plan.picks.length > 12 ? `<div style="font-size:11px;color:var(--text-dim);margin-top:3px;">… 외 ${plan.picks.length-12}종</div>` : '';
   let warnKeep = plan.picks.some(x=>x.tier) ? `<div style="font-size:11px;color:var(--red);margin-top:6px;">기본값이 「유지」인 소모품·장비도 일부 포함됩니다. 맡기고 싶지 않은 것은 🧹 가방 정리에서 「유지」로 지정하면 빠집니다.</div>` : '';
   let status = plan.enough
     ? `무게 <b>${plan.cur}</b> → <b style="color:var(--green);">${plan.after}</b> (기준 ${plan.lim} 미만 충족)`
     : `무게 <b>${plan.cur}</b> → <b style="color:var(--red);">${plan.after}</b> — 옮길 수 있는 것을 모두 맡겨도 기준(${plan.lim} 미만)에 <b>${svcR(plan.need)}</b> 모자랍니다. 「유지」 지정이나 퀘스트 아이템의 무게가 남아 있습니다.`;
   body = `<div style="font-size:12px;line-height:1.6;margin-bottom:8px;">${status}</div>
     <div style="max-height:34vh;overflow:auto;border:1px solid var(--border);padding:4px 6px;">${shown}${more}</div>${warnKeep}
-    <div style="font-size:10px;color:var(--text-dim);margin-top:8px;line-height:1.6;">방침이 판매·창고인 것을 무게 큰 순서로, 필요한 만큼만 맡깁니다. 창고는 이 기기의 브라우저에 저장되므로 브라우저 데이터를 지우면 사라집니다 — 휴대형 세이브에는 창고도 함께 담깁니다.</div>`;
+    <div style="font-size:11px;color:var(--text-dim);margin-top:8px;line-height:1.6;">방침이 판매·창고인 것을 무게 큰 순서로, 필요한 만큼만 맡깁니다. 창고는 이 기기의 브라우저에 저장되므로 브라우저 데이터를 지우면 사라집니다 — 휴대형 세이브에는 창고도 함께 담깁니다.</div>`;
   openModal('🎓 전승 준비', body, [
     plan.picks.length ? { label:'맡기기 실행', cls:'ok', close:false, action:()=>svcRebirthRun() } : null,
     { label:'창고로 돌아가기', close:false, action:()=>kafraWarehouse() }
@@ -531,11 +531,11 @@ window.svcBagOrganize = function(){
     let canSell = !!it && (Number(it.sell)||0) > 0;
     let seg = SVC_BAG_POLICIES.map(([v, n])=>{
       let off = v === 'sell' && !canSell;
-      return `<button class="m-btn${pol===v?' ok':''}" ${off?'disabled':''} style="padding:2px 6px;font-size:9px;${off?'opacity:.35;':''}" onclick="svcBagSetPolicy(${idx},'${v}')">${n}</button>`;
+      return `<button class="m-btn${pol===v?' ok':''}" ${off?'disabled':''} style="padding:2px 6px;font-size:11px;${off?'opacity:.35;':''}" onclick="svcBagSetPolicy(${idx},'${v}')">${n}</button>`;
     }).join('');
-    let reset = explicit ? `<button class="m-btn" style="padding:2px 4px;font-size:9px;" title="기본값으로" onclick="svcBagSetPolicy(${idx},'')">↺</button>` : '';
+    let reset = explicit ? `<button class="m-btn" style="padding:2px 4px;font-size:11px;" title="기본값으로" onclick="svcBagSetPolicy(${idx},'')">↺</button>` : '';
     let lock = (p.sellLocked && p.sellLocked[k]) ? ' 🔒' : '';
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:10px;">
+    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(nm)}${lock} <span style="color:var(--text-dim);">x${qty} · ${svcR(svcUnitWeight(k)*qty)}</span></span>
       <span style="display:flex;gap:2px;flex-shrink:0;">${seg}${reset}</span>
     </div>`;
@@ -545,8 +545,8 @@ window.svcBagOrganize = function(){
     💰 판매 <b>${sm.sell.kinds}</b>종 (+${Math.floor(sm.sell.zeny).toLocaleString()}z · 무게 ${svcR(sm.sell.w)}) · 📦 창고 <b>${sm.store.kinds}</b>종 (무게 ${svcR(sm.store.w)}) · 🔒 유지 <b>${sm.keep.kinds}</b>종 (무게 ${svcR(sm.keep.w)})
   </div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">${svcFilterChips('svcBagSetFilter')}</div>
-  <div id="svc-bag-list" style="height:44vh;overflow:auto;border:1px solid var(--border);padding:3px;">${rows||'<div style="padding:10px;color:var(--text-dim);font-size:10px;">해당 분류의 아이템이 없습니다.</div>'}</div>
-  <div style="font-size:10px;color:var(--text-dim);margin-top:6px;line-height:1.6;">종류별 기본값: 잡템=판매 · 재료·카드·희귀 잡템=창고 · 소모품·장비=유지. 「유지」로 직접 지정한 항목은 일괄 이동에서 빠집니다. 「판매」 방침은 상점 판매 탭의 <b>📋 방침대로 선택</b>으로 팔고, 「창고」 방침은 아래 버튼으로 맡깁니다.</div>`;
+  <div id="svc-bag-list" style="height:44vh;overflow:auto;border:1px solid var(--border);padding:3px;">${rows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">해당 분류의 아이템이 없습니다.</div>'}</div>
+  <div style="font-size:11px;color:var(--text-dim);margin-top:6px;line-height:1.6;">종류별 기본값: 잡템=판매 · 재료·카드·희귀 잡템=창고 · 소모품·장비=유지. 「유지」로 직접 지정한 항목은 일괄 이동에서 빠집니다. 「판매」 방침은 상점 판매 탭의 <b>📋 방침대로 선택</b>으로 팔고, 「창고」 방침은 아래 버튼으로 맡깁니다.</div>`;
   openModal('🧹 가방 정리', body, [
     { label:'📦 창고 방침 항목 맡기기', cls:'ok', close:false, action:()=>svcBagStoreByPolicy() },
     { label:'창고 보기', close:false, action:()=>kafraWarehouse() },
@@ -620,15 +620,15 @@ function svcShowDungeonAccess(nm,n){
   let p=G.player, st=svcDungeonState(n,p);
   if(st.already){
     openModal(`${n.emoji||'🗺️'} ${nm}`,
-      `<div style="font-size:12px;line-height:1.8;"><b>${svcHtml(((typeof mapLabel==='function'&&mapLabel(st.target))||st.target))}</b> 입장 허가는 이미 등록되어 있습니다.<br><span style="font-size:10px;color:var(--text-dim);">입장료를 다시 지불하지 않습니다.</span></div>`,
+      `<div style="font-size:12px;line-height:1.8;"><b>${svcHtml(((typeof mapLabel==='function'&&mapLabel(st.target))||st.target))}</b> 입장 허가는 이미 등록되어 있습니다.<br><span style="font-size:11px;color:var(--text-dim);">입장료를 다시 지불하지 않습니다.</span></div>`,
       [{label:'확인',action:()=>{}}]);
     return;
   }
   let cond = st.rows.length ? st.rows.map(x=>`<div>${x}</div>`).join('') : '<div>추가 조건 없음</div>';
   let body = `<div style="font-size:12px;line-height:1.7;">
     <b>${svcHtml(((typeof mapLabel==='function'&&mapLabel(st.target))||st.target))}</b> 입장 허가
-    <div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:3px;font-size:10px;">${cond}</div>
-    ${n.consumeReqItems?'<div style="margin-top:5px;font-size:10px;color:var(--text-dim);">요구 아이템은 허가 시 소모됩니다.</div>':''}
+    <div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:3px;font-size:11px;">${cond}</div>
+    ${n.consumeReqItems?'<div style="margin-top:5px;font-size:11px;color:var(--text-dim);">요구 아이템은 허가 시 소모됩니다.</div>':''}
   </div>`;
   let buttons = [];
   if(st.canEnter){
@@ -710,8 +710,8 @@ function svcShowExchange(nm,n){
     let disable=!valid || max<1;
     return `<div style="padding:7px 3px;border-bottom:1px dashed var(--border);">
       <div style="font-size:11px;font-weight:600;">${svcHtml(r.label||`교환 ${i+1}`)}</div>
-      <div style="font-size:10px;color:var(--text-dim);margin:2px 0 5px;">${svcRecipeDesc(r,p)}</div>
-      ${valid?'':`<div style="font-size:10px;color:var(--red-light);">⚠ 출력 아이템이 DB에 없어 교환 차단</div>`}
+      <div style="font-size:11px;color:var(--text-dim);margin:2px 0 5px;">${svcRecipeDesc(r,p)}</div>
+      ${valid?'':`<div style="font-size:11px;color:var(--red-light);">⚠ 출력 아이템이 DB에 없어 교환 차단</div>`}
       <div style="display:flex;gap:3px;">
         <button class="m-btn" onclick="serviceRunExchange(${i},1)" ${disable?'disabled':''}>1회</button>
         <button class="m-btn" onclick="serviceRunExchange(${i},10)" ${disable?'disabled':''}>10회</button>
@@ -833,12 +833,12 @@ function svcCraftCard(name,product){
   return `<div style="padding:8px 4px;border-bottom:1px dashed var(--border);">
     <div style="display:flex;justify-content:space-between;gap:8px;">
       <b style="font-size:11px;">${sk.emoji||'🛠️'} ${svcHtml(name)} Lv.${lv}${product?` · ${svcHtml(product)}`:''}</b>
-      <span style="font-size:10px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
+      <span style="font-size:11px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
     </div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">${matText}</div>
-    <div style="font-size:10px;margin-top:2px;">→ ${svcHtml(svcCraftOutputLabel(name,lv,product))} · SP ${sp}/회</div>
-    ${materialValid?'':`<div style="font-size:10px;color:var(--red-light);margin-top:3px;">⚠ 재료 DB 미등록: ${missingMats.map(svcHtml).join(', ')}</div>`}
-    ${outputValid?'':`<div style="font-size:10px;color:var(--red-light);margin-top:3px;">⚠ 산출물 DB 미등록 — 유령 아이템 생성을 차단했습니다.</div>`}
+    <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">${matText}</div>
+    <div style="font-size:11px;margin-top:2px;">→ ${svcHtml(svcCraftOutputLabel(name,lv,product))} · SP ${sp}/회</div>
+    ${materialValid?'':`<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 재료 DB 미등록: ${missingMats.map(svcHtml).join(', ')}</div>`}
+    ${outputValid?'':`<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 산출물 DB 미등록 — 유령 아이템 생성을 차단했습니다.</div>`}
     <div style="display:flex;gap:3px;margin-top:5px;">
       <button class="m-btn" onclick="serviceCraftBatch(${id},1)" ${!valid||max<1?'disabled':''}>1회</button>
       <button class="m-btn" onclick="serviceCraftBatch(${id},5)" ${!valid||max<1?'disabled':''}>5회</button>
@@ -881,12 +881,12 @@ function svcPharmacyCard(rid,recipe){
   return `<div style="padding:8px 4px;border-bottom:1px dashed var(--border);">
     <div style="display:flex;justify-content:space-between;gap:8px;">
       <b style="font-size:11px;">⚗️ ${svcHtml(recipe.category||'')} · ${svcHtml(recipe.result.item)} x${recipe.result.amount}</b>
-      <span style="font-size:10px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
+      <span style="font-size:11px;color:var(--gold-light);">성공 ${Math.round(rate)}%</span>
     </div>
-    <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">재료: ${matText}</div>
-    ${sharedText?`<div style="font-size:10px;color:var(--text-dim);">공용 소모: ${sharedText}</div>`:''}
-    <div style="font-size:10px;margin-top:2px;">SP ${sp}/회 · 실패해도 재료·공용 소모는 차감됩니다.</div>
-    ${valid?'':'<div style="font-size:10px;color:var(--red-light);margin-top:3px;">⚠ 재료/산출물 DB 미등록 — 제조를 차단했습니다.</div>'}
+    <div style="font-size:11px;color:var(--text-dim);margin-top:3px;">재료: ${matText}</div>
+    ${sharedText?`<div style="font-size:11px;color:var(--text-dim);">공용 소모: ${sharedText}</div>`:''}
+    <div style="font-size:11px;margin-top:2px;">SP ${sp}/회 · 실패해도 재료·공용 소모는 차감됩니다.</div>
+    ${valid?'':'<div style="font-size:11px;color:var(--red-light);margin-top:3px;">⚠ 재료/산출물 DB 미등록 — 제조를 차단했습니다.</div>'}
     <div style="display:flex;gap:3px;margin-top:5px;">
       <button class="m-btn" onclick="servicePharmacyBatch(${id},1)" ${!valid||max<1?'disabled':''}>1회</button>
       <button class="m-btn" onclick="servicePharmacyBatch(${id},5)" ${!valid||max<1?'disabled':''}>5회</button>
@@ -951,10 +951,10 @@ function svcShowCraftHub(focusName){
     if(name==='파머시'){
       let manualsMissing = svcPharmacyRecipeList(p).length===0;
       svcPharmacyRecipeList(p).forEach(rid=>{ rows+=svcPharmacyCard(rid,DB.production[rid]); });
-      if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:10px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
+      if(manualsMissing) rows+=`<div style="padding:10px;color:var(--text-dim);font-size:11px;">보유한 제조 메뉴얼 조건을 만족하는 레시피가 없습니다. 알데바란 알케미스트 길드 등에서 메뉴얼을 먼저 구입하세요.</div>`;
     }else rows+=svcCraftCard(name,null);
   });
-  let head = focusName ? `<div style="font-size:10px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
+  let head = focusName ? `<div style="font-size:11px;color:var(--text-dim);margin-bottom:5px;">선택 스킬: <b>${svcHtml(focusName)}</b> · 배운 제조 스킬을 한 곳에서 처리합니다.</div>` : '';
   openModal('🛠️ 제조',head+(rows||'<div style="padding:10px;color:var(--text-dim);">배운 제조 스킬이 없습니다.</div>'),[{label:'닫기',action:()=>{}}]);
 }
 window.serviceCraftBatch = function(idx,requested){

@@ -82,8 +82,8 @@ function rrResultDialog(refiner,success){
 }
 function rrShowResult(refiner,success,oldName,newName,rate,newRefine){
   let result=success
-    ? `<div style="margin-top:12px;padding:9px 11px;border:1px solid var(--border-gold);border-radius:5px;"><b>✅ ${rrEsc(newName)}</b><br><span style="font-size:10px;color:var(--text-dim);">제련 +${newRefine} 성공 · 성공률 ${rate}%</span></div>`
-    : `<div style="margin-top:12px;padding:9px 11px;border:1px solid #c58b8b;border-radius:5px;"><b>💥 ${rrEsc(oldName)} 파괴</b><br><span style="font-size:10px;color:var(--text-dim);">제련 실패 · 성공률 ${rate}%</span></div>`;
+    ? `<div style="margin-top:12px;padding:9px 11px;border:1px solid var(--border-gold);border-radius:5px;"><b>✅ ${rrEsc(newName)}</b><br><span style="font-size:11px;color:var(--text-dim);">제련 +${newRefine} 성공 · 성공률 ${rate}%</span></div>`
+    : `<div style="margin-top:12px;padding:9px 11px;border:1px solid #c58b8b;border-radius:5px;"><b>💥 ${rrEsc(oldName)} 파괴</b><br><span style="font-size:11px;color:var(--text-dim);">제련 실패 · 성공률 ${rate}%</span></div>`;
   let body=`<div style="font-size:12px;line-height:1.75;">
     <div style="padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:rgba(127,127,127,.045);">${rrResultDialog(refiner,success)}</div>
     ${result}
@@ -221,7 +221,7 @@ function rrAutoRender(refiner,run,upto,done){
     let dlg=(run.reason==='goal'||boom)
       ? `<div style="margin-top:10px;padding:9px 11px;border:1px solid var(--border);border-radius:6px;background:rgba(127,127,127,.045);font-size:12px;line-height:1.75;">${rrResultDialog(refiner,!boom)}</div>`
       : '';
-    end=`${dlg}<div style="margin-top:8px;font-size:10px;color:var(--text-dim);">${run.steps.length}회 시도 · ${rrEsc(run.oreName)} ${run.ore}개 · ${run.zeny.toLocaleString()}z 사용</div>`;
+    end=`${dlg}<div style="margin-top:8px;font-size:11px;color:var(--text-dim);">${run.steps.length}회 시도 · ${rrEsc(run.oreName)} ${run.ore}개 · ${run.zeny.toLocaleString()}z 사용</div>`;
   }
   return `<div style="text-align:center;padding:6px 4px 2px;">
     <div style="font-size:11px;color:var(--text-dim);">${sub}</div>
