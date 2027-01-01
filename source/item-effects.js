@@ -1540,11 +1540,20 @@ function combatSkillBlock(name,skill,p,s,t){
   if(name==='해머폴'&&!itemTargets(t,2,t).some(m=>!isBossType(m)&&!_mobHas(m,'stun'))) return '주변에 스턴을 걸 수 있는 적이 없습니다.';
   return '';
 }
-function autoSpellChoices(p,lv){
+const AUTO_MAGIC_ELEMENTS={...BOLT_ELEMENTS,'네이팜 비트':'염속성','소울 스트라이크':'염속성','네이팜 발칸':'염속성','화이어 볼':'화속성','프로스트 다이버':'수속성'};
+function autoMagicEffective(name,t){
+  const element=AUTO_MAGIC_ELEMENTS[name]||DB.skills[name]?.castElement;
+  if(!element) return !t._immuneSkills?.[name];
+  const hits=m=>m.currentHp>0&&elemRate(DB.elementMatrix,element,mobElem(m),mobElemLv(m))>0;
+  if(name==='화이어 볼') return G.battles.some(hits);
+  if(name==='네이팜 발칸') return itemTargets(t,1,t).some(hits);
+  return hits(t);
+}
+function autoSpellChoices(p,lv,target){
   const limits={'네이팜 비트':3,'화이어 볼트':lv-1,'콜드 볼트':lv-1,'라이트닝 볼트':lv-1,
     '소울 스트라이크':lv-4,'화이어 볼':Math.min(2,lv-7),'프로스트 다이버':lv-9};
   return Object.entries(limits).map(([name,cap])=>[name,Math.min(3,cap,p.skills?.[name]||0)])
-    .filter(([name,level])=>level>0&&DB.skills[name]?.effect);
+    .filter(([name,level])=>level>0&&DB.skills[name]?.effect&&(!target||autoMagicEffective(name,target)));
 }
 function arrowOnHit(p,s,t,DB,log){
   const effect=DB.items[s.arrowName]?.hitEffect;

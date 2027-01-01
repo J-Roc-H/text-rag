@@ -78306,8 +78306,7 @@ function processTurn(){
           if(sn==='스틸'&&!stealChance(s,t,slv)) continue;
           if(sn==='인베넘'&&!elemRate(DB.elementMatrix,'독속성',mobElem(t),mobElemLv(t))) continue;
           if(bossResistsSkill(sn,t)||debuffIsIdle(sn,t,G.battles)) continue;
-          const castElem=DB.skills[sn].castElement;
-          if(castElem&&!elemRate(DB.elementMatrix,castElem,mobElem(t),mobElemLv(t))) continue;
+          if(!autoMagicEffective(sn,t)) continue;
           const element=BOLT_ELEMENTS[sn];
           if(element){
             const rate=elemRate(DB.elementMatrix,element,mobElem(t),mobElemLv(t));
@@ -78318,7 +78317,7 @@ function processTurn(){
             while(slv>0&&!affordable(sn,slv)) slv--;
             if(!slv) continue;
             chosenLv=slv;
-          }else if(t._immuneSkills?.[sn]||!affordable(sn)) continue;
+          }else if(!affordable(sn)) continue;
           // 선택됨 → 포인터를 다음으로 전진
           G.tierIdx[tier]=(idx+1)%arr.length;
           return sn;
@@ -78339,12 +78338,32 @@ function processTurn(){
             // [2-8] 버프도 핫바 등록 필수
             return sk&&sk.type==='버프'&&typeof sk.effect==='function'&&(effSkills[sn]||0)>0&&!(p.skillToggles&&p.skillToggles[sn]===false)&&hotbarSkillSet.has(sn);
           });
+          // 버프를 쓴 뒤에도 실제로 발동할 공격 한 번의 SP를 남긴다.
+          const after=name=>p.sp-skillSpCost(DB.skills[name],effSkills[name],s);
+          function canFollow(budget,boltsOnly){
+            return allActSkills.some(name=>{
+              const skill=DB.skills[name];
+              const bolt=BOLT_ELEMENTS[name];
+              if(!(boltsOnly?bolt:skill.usesMatk)||!autoMagicEffective(name,t)) return false;
+              const lv=bolt?1:effSkills[name];
+              return affordable(name,lv)&&budget>=skillSpCost(skill,lv,s);
+            });
+          }
+          function canTrigger(lv,budget,boltsOnly){
+            return autoSpellChoices(p,lv,t).some(([name,level])=>
+              (!boltsOnly||BOLT_ELEMENTS[name])&&budget>=Math.floor(skillSpCost(DB.skills[name],level,s)*2/3));
+          }
+          const replaces={'기리에 엘레이손':'아숨프티오','오버 트러스트':'맥시멈 오버 트러스트'};
           for(let sn of buffCandidates){
+            const better=replaces[sn];
+            if(better&&buffCandidates.includes(better)&&affordable(better)) continue;
             const key=DB.skills[sn].buffKey;
             if(key&&se[key]&&!(sn==='블레싱'&&(se.curse||se.stone))) continue;
-            if(sn==='마법력 증폭'&&!allActSkills.some(n=>DB.skills[n].usesMatk&&affordable(n)&&p.sp>=skillSpCost(DB.skills[n],effSkills[n],s)+skillSpCost(DB.skills[sn],effSkills[sn],s))) continue;
+            if(sn==='마법력 증폭'&&!canFollow(after(sn),false)) continue;
             if(sn==='기리에 엘레이손'&&se.assumptio) continue;
-            if(sn==='오토 스펠'&&!autoSpellChoices(p,effSkills[sn]).length) continue;
+            if(sn==='오토 스펠'&&!canTrigger(effSkills[sn],after(sn),false)) continue;
+            if(sn==='더블 캐스팅'&&!canFollow(after(sn),true)&&
+               !(se.autoSpell&&canTrigger(se.autoSpell.lv||effSkills['오토 스펠'],after(sn),true))) continue;
             if(sn==='슬로우 포이즌'&&!se.poison) continue;
             if(sn==='시그넘 크루시스'&&!G.battles.some(m=>['암속성','불사속성'].includes(m.element))) continue;
             if(!affordable(sn)) continue;
@@ -78521,7 +78540,7 @@ function processTurn(){
           } // 속성 무효가 아닐 때만
           // 오토 스펠: 평타 명중 시 확률로 마법 자동 발동
           if(t.currentHp>0&&p.statusEffects&&p.statusEffects.autoSpell&&Math.random()<(p.statusEffects.autoSpell.rate||0)){
-            const choices=autoSpellChoices(p,se.autoSpell.lv||p.skills['오토 스펠']||1)
+            const choices=autoSpellChoices(p,se.autoSpell.lv||p.skills['오토 스펠']||1,t)
               .filter(([name,lv])=>p.sp>=Math.floor(skillSpCost(DB.skills[name],lv,s)*2/3));
             if(choices.length){
               const [name,lv]=choices[Math.floor(Math.random()*choices.length)];
@@ -90823,11 +90842,20 @@ function combatSkillBlock(name,skill,p,s,t){
   if(name==='해머폴'&&!itemTargets(t,2,t).some(m=>!isBossType(m)&&!_mobHas(m,'stun'))) return '주변에 스턴을 걸 수 있는 적이 없습니다.';
   return '';
 }
-function autoSpellChoices(p,lv){
+const AUTO_MAGIC_ELEMENTS={...BOLT_ELEMENTS,'네이팜 비트':'염속성','소울 스트라이크':'염속성','네이팜 발칸':'염속성','화이어 볼':'화속성','프로스트 다이버':'수속성'};
+function autoMagicEffective(name,t){
+  const element=AUTO_MAGIC_ELEMENTS[name]||DB.skills[name]?.castElement;
+  if(!element) return !t._immuneSkills?.[name];
+  const hits=m=>m.currentHp>0&&elemRate(DB.elementMatrix,element,mobElem(m),mobElemLv(m))>0;
+  if(name==='화이어 볼') return G.battles.some(hits);
+  if(name==='네이팜 발칸') return itemTargets(t,1,t).some(hits);
+  return hits(t);
+}
+function autoSpellChoices(p,lv,target){
   const limits={'네이팜 비트':3,'화이어 볼트':lv-1,'콜드 볼트':lv-1,'라이트닝 볼트':lv-1,
     '소울 스트라이크':lv-4,'화이어 볼':Math.min(2,lv-7),'프로스트 다이버':lv-9};
   return Object.entries(limits).map(([name,cap])=>[name,Math.min(3,cap,p.skills?.[name]||0)])
-    .filter(([name,level])=>level>0&&DB.skills[name]?.effect);
+    .filter(([name,level])=>level>0&&DB.skills[name]?.effect&&(!target||autoMagicEffective(name,target)));
 }
 function arrowOnHit(p,s,t,DB,log){
   const effect=DB.items[s.arrowName]?.hitEffect;
