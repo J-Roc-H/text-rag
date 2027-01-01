@@ -75520,25 +75520,25 @@ const DB_SKILLS = {
   G.battles.forEach(m=>applyMobStatus(m,'eternalChaos',{srcLv:p.baseLv,log}));
   return {msg:`🎶 <b>[영원의 혼돈]</b> (앙상블) 적 전체의 VIT 방어가 사라집니다!`, type:'system'};
 }}
-,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"siegfried", maxLv:5, spCost:20, cooldown:15000, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)속성 저항 증가.", effect(p,s,t,slv){
+,"불사신 지그프리드":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"siegfried", maxLv:5, spCost:20, req:{"브라기의 시":10}, emoji:"🛡️", desc:"(앙상블)60초 동안 무속성을 뺀 모든 속성 피해 -(55+5×Lv)%, 상태이상 저항 +10×Lv%.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.siegfried={turns:20+slv*5, eleRes:slv*0.05};
-  return {msg:`🛡️ <b>[불사신 지그프리드 Lv.${slv}]</b> (앙상블) 속성 저항 ${slv*5}% 상승!`, type:'level-up'};
+  const b=p.statusEffects.siegfried=songBuff('siegfried',slv);
+  return {msg:`🛡️ <b>[불사신 지그프리드 Lv.${slv}]</b> (앙상블) 속성 피해 ${Math.round(b.eleRes*100)}% 감소 · 상태이상 저항 +${Math.round(b.statusRes*100)}%! (${b.turns}초)`, type:'level-up'};
 }}
-,"김서방 돈벌었네":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"richManKim", maxLv:5, spCost:20, cooldown:15000, req:{"불사신 지그프리드":3}, emoji:"💰", desc:"드랍률 +5~25% 상승 버프. Lv당 5% 증가.", effect(p,s,t,slv){
+,"김서방 돈벌었네":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"richManKim", maxLv:5, spCost:20, req:{"불사신 지그프리드":3}, emoji:"💰", desc:"(앙상블)60초 동안 처치 경험치 +(25+11×Lv)%. 보스형 몬스터 제외.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.richManKim={turns:20+slv*5, dropBonus:slv*0.05};
-  return {msg:`💰 <b>[김서방 돈벌었네 Lv.${slv}]</b> 드랍률 +${slv*5}%! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.richManKim=songBuff('richManKim',slv);
+  return {msg:`💰 <b>[김서방 돈벌었네 Lv.${slv}]</b> (앙상블) 처치 경험치 +${b.expPct}%! (${b.turns}초)`, type:'level-up'};
 }}
-,"전장의 북소리":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"warDrum", maxLv:5, spCost:(l)=>35+5*l, cooldown:15000, req:{"이둔의 사과":10}, emoji:"🥁", desc:"(앙상블)파티 DEF·MDEF 증가.", effect(p,s,t,slv){
+,"전장의 북소리":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"warDrum", maxLv:5, spCost:(l)=>35+5*l, req:{"이둔의 사과":10}, emoji:"🥁", desc:"(앙상블)60초 동안 무기 공격력 +25×(Lv+1), DEF +2×(Lv+1).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.warDrum={turns:20+slv*5, def:slv*5};
-  return {msg:`🥁 <b>[전장의 북소리 Lv.${slv}]</b> (앙상블) DEF·MDEF +${slv*5}!`, type:'level-up'};
+  const b=p.statusEffects.warDrum=songBuff('warDrum',slv);
+  return {msg:`🥁 <b>[전장의 북소리 Lv.${slv}]</b> (앙상블) 무기 공격력 +${b.atk} · DEF +${b.def}! (${b.turns}초)`, type:'level-up'};
 }}
-,"니벨룽겐의 반지":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"nibelung", maxLv:5, spCost:(l)=>35+3*l, cooldown:15000, req:{"전장의 북소리":3}, emoji:"💍", desc:"(앙상블)무기 공격 추가 피해.", effect(p,s,t,slv){
+,"니벨룽겐의 반지":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"nibelung", maxLv:5, spCost:(l)=>35+3*l, req:{"전장의 북소리":3}, emoji:"💍", desc:"(앙상블)60초 동안 4레벨 무기의 공격력 +25×(Lv+2).", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.nibelung={turns:20+slv*5, weaponBonus:slv*0.1};
-  return {msg:`💍 <b>[니벨룽겐의 반지 Lv.${slv}]</b> (앙상블) 무기 공격 +${slv*10}%!`, type:'level-up'};
+  const b=p.statusEffects.nibelung=songBuff('nibelung',slv);
+  return {msg:`💍 <b>[니벨룽겐의 반지 Lv.${slv}]</b> (앙상블) 무기 공격력 +${b.atk}! (${b.turns}초)`, type:'level-up'};
 }}
 
 // ══════════════════════════════════════════════
@@ -78306,16 +78306,17 @@ function stealItem(p, s, t, lv){
   return '';
 }
 
-// 몬스터 도감과 지급에서 같은 배율을 사용한다. 장비와 김서방 보너스는 배율에 더한다.
+// 몬스터 도감과 지급에서 같은 배율을 사용한다. 장비 보너스는 배율에 더한다.
 function monsterDropRate(p,stats,item,base){
   const set=p.settings||{};
   const rate=item.type==='카드'?set.cardRate:set.dropRate;
-  const bonus=(p.statusEffects?.richManKim?.dropBonus||0)+getItemDropBonus(stats);
+  const bonus=getItemDropBonus(stats);
   const pct=Number(base)*((rate||1)+bonus)*returnerMult(p);
   return Number.isFinite(pct)?Math.max(0,Math.min(100,pct)):0;
 }
 function monsterExp(p,mon,set,stats){
-  const mul=returnerMult(p)*getCardExpMul(mon,stats);
+  const song=isBossType(mon)?0:p.statusEffects?.richManKim?.expPct||0; // 김서방 돈벌었네
+  const mul=returnerMult(p)*getCardExpMul(mon,stats)*(1+song/100);
   const rate=set?.expRate||1;
   return {exp:Math.floor((mon.exp||0)*rate*mul),jexp:Math.floor((mon.jexp||0)*rate*mul)};
 }
@@ -78749,11 +78750,12 @@ function calcStats(playerOverride){
     let atkRateMul=1.0;
     if(se.maxThrust) atkRateMul+=se.maxThrust.rate;
     else if(se.overThrust) atkRateMul+=(se.overThrust.rate||0);
-    if(se.nibelung)    atkRateMul+=(se.nibelung.weaponBonus||0);
     if(se.loudBang)    atkRateMul+=(se.loudBang.atkRate||0);
     if(atkRateMul>1.0) wAtk=Math.floor(wAtk*atkRateMul);
     // F. 고정 ATK 버프 SE
     if(se.imposMannus) wAtk+=(se.imposMannus.atkBonus||0);
+    if(se.warDrum) wAtk+=(se.warDrum.atk||0);
+    if(se.nibelung&&weaponLevel===4) wAtk+=(se.nibelung.atk||0);
   }
 
   // ── [ 3. 잡레벨 보너스 스탯 (원작: 직업별 Job Lv당 스탯 가산) ] ──
@@ -79081,6 +79083,7 @@ function calcStats(playerOverride){
     // P2-A.5: bMatkRate/bUseSPrate 신규 필드. cardMatkPct는 표시/진단용(실제 MATK
     // 반영은 이미 위 matk:totalMAtk에 끝남 -- P1 "단일 calcStats 정본" 원칙 유지).
     // cardSpCostRatePct는 getSkillSpCost()가 직접 읽는 소비 경로다.
+    weaponLevel, songElemReduce:(se.siegfried?.eleRes||0)*100,
     cardMatkPct:bonus.matkPct, cardSpCostRatePct:(bonus.spCostRatePct||0)-(se.serviceForYou?.spReduce||0),
     // P0-B: 아이템/카드 효과 집계 원본(ledger/pending/unsupported/events 포함) — P0-C 이후
     // 소비처가 이 값을 재사용한다. calcStats 자신의 위 cardXxx 필드들과 별개로, 집계
@@ -79178,7 +79181,7 @@ function getSeStatBonus(p){
   if(se.gloria)        { luk+=se.gloria.luk||0; }
   if(se.angelus)       { def+=se.angelus.def||0; }
   if(se.endure)        { mdef+=se.endure.mdef||0; }
-  if(se.warDrum)       { def+=se.warDrum.def||0; }
+  if(se.warDrum)       { def+=se.warDrum.def||0; atk+=se.warDrum.atk||0; }
   if(se.whistle)       { flee+=se.whistle.flee||0; }
   if(se.confined)      { flee+=10; }
   if(se.humming)       { hit+=se.humming.hit||0; }
@@ -81067,7 +81070,7 @@ const PASSERBY_DATA = {
     get whistle(){ return songBuff('whistle',10,{},10); },
     get idunApple(){ return songBuff('idunApple',10,{},10); },
     get bragi(){ return songBuff('bragi',10,{},10); },
-    warDrum:       { turns:45, def:25 },
+    get warDrum(){ return songBuff('warDrum',5); },
     get humming(){ return songBuff('humming',10,{},10); },
     get luckyKiss(){ return songBuff('luckyKiss',10,{},10); },
     get serviceForYou(){ return songBuff('serviceForYou',10,{},10); },
@@ -81331,7 +81334,7 @@ const BUFF_DEFS = {
   angelus:       { emoji:'👼', name:'안젤루스',         cat:'positive', desc:'DEF 증가' },
   concentration: { emoji:'🎯', name:'집중력 향상',      cat:'positive', desc:'AGI·DEX 증가' },
   gloria:        { emoji:'🍀', name:'글로리아',         cat:'positive', desc:'LUK 대폭 상승' },
-  warDrum:       { emoji:'🥁', name:'전장의 북소리',    cat:'positive', desc:'DEF 증가' },
+  warDrum:       { emoji:'🥁', name:'전장의 북소리',    cat:'positive', desc:'무기 공격력 · DEF 증가' },
   whistle:       { emoji:'🎶', name:'휘파람',           cat:'positive', desc:'회피 · 완전 회피 증가' },
   dissonance:    { emoji:'🎵', name:'불협화음',         cat:'positive', desc:'3초마다 적 전체에 피해' },
   dontForget:    { emoji:'💃', name:'나를 잊지 말아요', cat:'positive', desc:'적의 걸음이 느려짐' },
@@ -81356,7 +81359,7 @@ const BUFF_DEFS = {
   doubleCast:    { emoji:'🔮', name:'더블 캐스팅', cat:'positive', desc:'볼트 추가 발동' },
   maxThrust:     { emoji:'⚒️', name:'맥시멈 오버 트러스트', cat:'positive', desc:'공격력 증가' },
   overThrust:    { emoji:'⚔️', name:'오버 트러스트',    cat:'positive', desc:'무기 ATK% 증가' },
-  nibelung:      { emoji:'💍', name:'니벨룽겐의 반지',  cat:'positive', desc:'무기 ATK 증폭' },
+  nibelung:      { emoji:'💍', name:'니벨룽겐의 반지',  cat:'positive', desc:'4레벨 무기 공격력 증가' },
   loudBang:      { emoji:'📢', name:'고성방가',         cat:'positive', desc:'ATK 증폭' },
   maximizePower: { emoji:'🔥', name:'맥시마이즈 파워',  cat:'positive', desc:'최대 데미지 고정 (SP 소모)' },
   weaponPerfect: { emoji:'⚔️', name:'웨폰 퍼펙션',     cat:'positive', desc:'크기 패널티 무시' },
@@ -81383,7 +81386,7 @@ const BUFF_DEFS = {
   defender:      { emoji:'🛡', name:'디펜더',           cat:'positive', desc:'원거리 물리 피해 감소' },
   reflectShield: { emoji:'🔄', name:'리플렉트 쉴드',    cat:'positive', desc:'근거리 물리 피해 일부 반사' },
   diamondBody:   { emoji:'💎', name:'금강불괴',         cat:'positive', desc:'DEF·MDEF 90 · 공격 속도 감소 · 스킬 사용 불가' },
-  siegfried:     { emoji:'🗡️', name:'지크프리트',      cat:'positive', desc:'속성 마법 피해 감소' },
+  siegfried:     { emoji:'🗡️', name:'불사신 지그프리드', cat:'positive', desc:'속성 피해 감소 · 상태이상 저항' },
   godsBless:     { emoji:'☀️', name:'신의 뜻',          cat:'positive', desc:'성속성·악마형 피해 감소' },
   energyCoat:    { emoji:'💠', name:'에너지 코트',      cat:'positive', desc:'마법 피해 감소' },
   shrink:        { emoji:'🔰', name:'슈링크',           cat:'positive', desc:'오토 가드로 막을 때 적을 2칸 밀어냄' },
@@ -81420,7 +81423,7 @@ const BUFF_DEFS = {
   sanctuary:     { emoji:'💚', name:'생츄어리',         cat:'positive', desc:'매초 HP 회복' },
   redemptio:     { emoji:'💛', name:'리뎀프티오',       cat:'positive', desc:'부활 준비 상태' },
   resurrectBuff: { emoji:'💛', name:'부활 준비',        cat:'positive', desc:'다음에 쓰러지면 제자리에서 한 번 부활' },
-  richManKim:    { emoji:'💰', name:'부자킴',           cat:'positive', desc:'아이템 드롭률 증가' },
+  richManKim:    { emoji:'💰', name:'김서방 돈벌었네',   cat:'positive', desc:'처치 경험치 증가(보스형 제외)' },
   volcano:       { emoji:'🌋', name:'불카노',           cat:'positive', desc:'화속성 공격력 강화 지형' },
   deluge:        { emoji:'🌊', name:'델루지',           cat:'positive', desc:'수속성 공격력 강화 지형' },
   violentGale:   { emoji:'🌪️', name:'바이올런트 게일', cat:'positive', desc:'풍속성 공격력 강화 지형' },
@@ -82455,7 +82458,6 @@ function processTurn(){
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
           defense?.step('기리에',mdg);
           if(mdg>0&&p.equip?.['방패']&&p.statusEffects?.defender&&!isSkillMagic&&(inf?.ranged||(m.range||1)>3))mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.defender.reduce||0))));
-          if(mdg>0&&p.statusEffects&&p.statusEffects.siegfried&&isSkillMagic)mdg=Math.max(1,Math.floor(mdg*(1-(p.statusEffects.siegfried.eleRes||0))));
           // P0-C3: 아이템/카드 유래 받는 피해 감소(전체/종족/속성) -- 기존 방어 체인 맨 끝에 한 단계로 추가
           defense?.step('방어 스킬',mdg);
           if(mdg>0) mdg=incomingDamage(mdg, { trace:defense, attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:isSkillMagic?(inf?inf.elem:m.element):'무속성', elementMatrix:DB.elementMatrix, kind:isSkillMagic?'magic':'physical' }, s);
@@ -86733,14 +86735,14 @@ const _BUFF_VAL_HINTS = {
   concentration:'AGI·DEX +수치', gloria:'LUK +수치', warDrum:'DEF +수치',
   whistle:'FLEE +수치', humming:'HIT +수치', luckyKiss:'CRIT +수치',
   idunApple:'MaxHP +%', serviceForYou:'MaxSP +%', imposMannus:'ATK/MATK +수치',
-  sanctuary:'턴당 HP 회복량', richManKim:'드롭률 보너스(%)',
+  sanctuary:'턴당 HP 회복량', richManKim:'처치 경험치 보너스(%)',
   thQuicken:'ASPD 감소율 (0~1)', spearQuicken:'ASPD 감소율 (0~1)', sunsetCross:'ASPD 감소율 (0~1)',
   bragi:'시전·딜레이 감소율 (0~1)', suffragium:'시전 감소율 (0~1)',
   explosion:'크리티컬 +수치', overThrust:'ATK 배율 추가 (0~1)',
-  nibelung:'무기ATK 배율 (0~1)', loudBang:'ATK 배율 추가 (0~1)',
+  nibelung:'4레벨 무기 공격력 +수치', loudBang:'ATK 배율 추가 (0~1)',
   ampMagic:'MATK 배율 추가 (0~2)', kyrie:'흡수 횟수',
   safetyWall:'방어 횟수', devotion:'피해 감소율 (0~1)',
-  siegfried:'속성 저항 (0~1)', godsBless:'성속성 저항 (0~1)',
+  siegfried:'속성 · 상태이상 저항 (0~1)', godsBless:'성속성 저항 (0~1)',
   defender:'원거리 피해 감소율 (0~1)', reflectShield:'반사율 (0~1)',
   autoGuard:'방어 확률 (0~1)', endure:'MDEF +수치',
   autoSpell:'발동 확률 (0~1)', enchantPoison:'독 확률 (0~1)',
@@ -86783,7 +86785,7 @@ function buildEditorSE(key, turns, val, p){
     case 'maximizePower':   return {turns:t, spDrainPerTurn:2};
     case 'explosion':       return {turns:t, crit:v};
     case 'overThrust':      return {turns:t, rate:v};
-    case 'nibelung':        return {turns:t, weaponBonus:v};
+    case 'nibelung':        return {turns:t, atk:v};
     case 'loudBang':        return {turns:t, atkRate:v};
     case 'ampMagic':        return {count:1, matkBonus:v};
     case 'lexAeterna':      return {count:1};
@@ -86793,12 +86795,12 @@ function buildEditorSE(key, turns, val, p){
     case 'defender':        return {turns:t, reduce:v};
     case 'reflectShield':   return {turns:t, rate:v};
     case 'diamondBody':     return {turns:t};
-    case 'siegfried':       return {turns:t, eleRes:v};
+    case 'siegfried':       return {turns:t, eleRes:v, statusRes:v};
     case 'godsBless':       return {turns:t, holyRes:v};
     case 'endure':          return {turns:t, mdef:v};
     case 'autoGuard':       return {turns:t, rate:v};
     case 'sanctuary':       return {turns:t, healPerTurn:v};
-    case 'richManKim':      return {turns:t, dropBonus:v};
+    case 'richManKim':      return {turns:t, expPct:v};
     case 'redemptio':       return {turns:9999};
     case 'resurrectBuff':   return {turns:9999, hp:0.5};
     case 'poisonReact':     return {count:Math.floor(v)||5, turns:t, lv:10};
@@ -93968,7 +93970,10 @@ function applyIncomingItemReduction(damage, context, stats) {
     scale(1 - ((raceMap[ctx.attackerRace] || 0) + (raceMap['모든 종족'] || 0)) / 100,'raceDmgReduce',ctx.attackerRace+' 내성',ctx.attackerRace);
   }
   var elemMap = stats.cardElemReduce;
-  if (elemMap && ctx.element != null) scale(1 - elemMapValue(elemMap, ctx.element) / 100,'elemReduce',ctx.element+' 내성',ctx.element);
+  // 불사신 지그프리드는 장비의 속성 내성과 더한 뒤 한 번 적용한다(원작 subele)
+  var gearElem = elemMap && ctx.element != null ? elemMapValue(elemMap, ctx.element) : 0;
+  var songElem = ctx.element != null && ctx.element !== '무속성' ? stats.songElemReduce || 0 : 0;
+  if (gearElem || songElem) scale(Math.max(0, 100 - gearElem - songElem) / 100,gearElem?'elemReduce':null,ctx.element+' 내성',ctx.element);
   var mobCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.mobDmgReduce; // bAddDefMonster
   if (mobCut && mobCut[ctx.attackerName]) scale(1 - mobCut[ctx.attackerName] / 100,'mobDmgReduce',ctx.attackerName+' 내성',ctx.attackerName);
   var physCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.physDmgReduce;
@@ -94037,15 +94042,7 @@ function getEffectiveSkills(player, stats) {
 // getItemDropBonus(stats)는 stats.cardDropBonus(collectItemEffects가 이미 소스별로 모아둔
 // 원시 값 배열)를 합산해 하나의 가산 비율로 만든다.
 //
-// 단위/결합 방식은 db-items.json에 dropBonus를 쓰는 항목이 0건이라 실제 데이터로 확정할 수
-// 없다 -- 대신 이 엔진에 이미 존재하는 유일한 "dropBonus"라는 이름의 소비처인 부자킴
-// (richManKim) 버프를 그대로 따른다: `p.statusEffects.richManKim={..., dropBonus:slv*0.05}`로
-// 만들어지고, rollDrops()에서 `(isCard?set.cardRate:set.dropRate) + rich` 형태로 카드/일반
-// 드롭 구분 없이 그 rate 항에 직접 더해진다. 즉 이 필드는 이미 "0.05 = +5%p" 같은 소수
-// 가산값이고, 카드 여부와 무관하게 같은 항에 합류하는 것이 기존 유일한 선례다 -- 이것은
-// TextRAG canonical rule이 아니라 이미 코드에 있는 사실이며, item dropBonus는 이름이 같은
-// 값이므로 그 사실을 그대로 물려받는다. 여러 소스가 있으면 richManKim 자신의 스타일(단일
-// 가산항)대로 합산한다 -- 곱연산으로 새로 설계하지 않는다.
+// 0.05 = +5%p인 소수 가산값이고 카드와 일반 드롭에 똑같이 더한다. 여러 소스도 더한다.
 function getItemDropBonus(stats) {
   var list = stats && stats.cardDropBonus;
   if (!list || !list.length) return 0;
@@ -94302,6 +94299,11 @@ function songBuff(key, lv, s, lesson) {
     case 'idunApple': return { turns: 180, sec: 0, hpPct: 5 + 2 * lv + by('vit', 10) + lesson, heal: 30 + 5 * lv + by('vit', 2) + 5 * lesson };
     case 'humming': return { turns: 60, hit: 1 + 2 * lv + by('dex', 10) + lesson };
     case 'luckyKiss': return { turns: 120, crit: 10 + lv + by('luk', 10) + lesson / 2 };
+    // 합주: 능력치와 수련이 들어가지 않는다
+    case 'warDrum': return { turns: 60, atk: 25 * (lv + 1), def: 2 * (lv + 1) };
+    case 'nibelung': return { turns: 60, atk: 25 * (lv + 2) };                                   // 4레벨 무기에만
+    case 'siegfried': return { turns: 60, eleRes: (55 + 5 * lv) / 100, statusRes: lv / 10 };      // 무속성을 뺀 모든 속성
+    case 'richManKim': return { turns: 60, expPct: 25 + 11 * lv };                               // 보스형 제외
     case 'serviceForYou': return { turns: 180, spPct: 15 + lv + by('int', 10) + half, spReduce: 20 + 3 * lv + by('int', 10) + half };
   }
 }
@@ -94538,7 +94540,7 @@ function applyPlayerStatus(p, s, key, opt, DB) {
   else if (key === 'freeze') { scDef = (s.hardMDef || 0) * 100; tickDef2 = -(opt.srcLuk || 0) * 10; }
   else if (key === 'stone') { scDef = (s.hardMDef || 0) * 100; tickDef = 0; tickDef2 = 0; }
   scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
-  if (se.siegfried) scDef += Math.round((se.siegfried.eleRes || 0) * 10000);                    // 지크프리트: 레벨당 5% 저항
+  if (se.siegfried) scDef += Math.round((se.siegfried.statusRes || 0) * 10000);                 // 불사신 지그프리드: 레벨당 10% 저항
   if (tickDef === null) tickDef = scDef;
   var rate = Math.round(opt.chance * 100);
   rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
@@ -94746,7 +94748,6 @@ function grandCrossSelfDamage(p,s,lv,DB){
   const base=grandCrossPower(p,s,self,lv,{hard:s.hardDef,soft:s.softDef},{hard:s.hardMDef,soft:s.softMDef},DB)*magicCardMul(self,s);
   let d=Math.floor(incomingDamage(base,{attackerRace:self.race,attackerSize:self.size,boss:false,element:'성속성',elementMatrix:DB.elementMatrix,kind:'magic'},s)/2);
   if(se.devotion) d=Math.floor(d*(1-se.devotion.dmgReduce));
-  if(se.siegfried) d=Math.floor(d*(1-(se.siegfried.eleRes||0)));
   d=armorChangeDamage(p,d,true);
   return se.assumptio?Math.floor(d/2):d;
 }
@@ -95021,7 +95022,8 @@ function hiddenStrike(p,s,t,reserve){
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
-  if(name==='앵콜'){ const reason=encoreBlock(p); if(reason) return reason; }
+  if(name==='앵콜'){ const reason=encoreBlock(p)||combatSkillBlock(p.lastSong.name,DB.skills[p.lastSong.name],p,s,t); if(reason) return reason; }
+  if(name==='니벨룽겐의 반지'&&s.weaponLevel!==4) return '4레벨 무기를 들어야 효과가 있습니다.';
   if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
   if(name==='정신구 한꺼번에 모으기'&&spheres>=5) return '기 구체가 이미 5개입니다.';
   if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';

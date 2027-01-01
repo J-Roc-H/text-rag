@@ -675,7 +675,10 @@ function applyIncomingItemReduction(damage, context, stats) {
     scale(1 - ((raceMap[ctx.attackerRace] || 0) + (raceMap['모든 종족'] || 0)) / 100,'raceDmgReduce',ctx.attackerRace+' 내성',ctx.attackerRace);
   }
   var elemMap = stats.cardElemReduce;
-  if (elemMap && ctx.element != null) scale(1 - elemMapValue(elemMap, ctx.element) / 100,'elemReduce',ctx.element+' 내성',ctx.element);
+  // 불사신 지그프리드는 장비의 속성 내성과 더한 뒤 한 번 적용한다(원작 subele)
+  var gearElem = elemMap && ctx.element != null ? elemMapValue(elemMap, ctx.element) : 0;
+  var songElem = ctx.element != null && ctx.element !== '무속성' ? stats.songElemReduce || 0 : 0;
+  if (gearElem || songElem) scale(Math.max(0, 100 - gearElem - songElem) / 100,gearElem?'elemReduce':null,ctx.element+' 내성',ctx.element);
   var mobCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.mobDmgReduce; // bAddDefMonster
   if (mobCut && mobCut[ctx.attackerName]) scale(1 - mobCut[ctx.attackerName] / 100,'mobDmgReduce',ctx.attackerName+' 내성',ctx.attackerName);
   var physCut = ctx.kind === 'physical' && stats.itemEffects && stats.itemEffects.combat.physDmgReduce;
@@ -744,15 +747,7 @@ function getEffectiveSkills(player, stats) {
 // getItemDropBonus(stats)는 stats.cardDropBonus(collectItemEffects가 이미 소스별로 모아둔
 // 원시 값 배열)를 합산해 하나의 가산 비율로 만든다.
 //
-// 단위/결합 방식은 db-items.json에 dropBonus를 쓰는 항목이 0건이라 실제 데이터로 확정할 수
-// 없다 -- 대신 이 엔진에 이미 존재하는 유일한 "dropBonus"라는 이름의 소비처인 부자킴
-// (richManKim) 버프를 그대로 따른다: `p.statusEffects.richManKim={..., dropBonus:slv*0.05}`로
-// 만들어지고, rollDrops()에서 `(isCard?set.cardRate:set.dropRate) + rich` 형태로 카드/일반
-// 드롭 구분 없이 그 rate 항에 직접 더해진다. 즉 이 필드는 이미 "0.05 = +5%p" 같은 소수
-// 가산값이고, 카드 여부와 무관하게 같은 항에 합류하는 것이 기존 유일한 선례다 -- 이것은
-// TextRAG canonical rule이 아니라 이미 코드에 있는 사실이며, item dropBonus는 이름이 같은
-// 값이므로 그 사실을 그대로 물려받는다. 여러 소스가 있으면 richManKim 자신의 스타일(단일
-// 가산항)대로 합산한다 -- 곱연산으로 새로 설계하지 않는다.
+// 0.05 = +5%p인 소수 가산값이고 카드와 일반 드롭에 똑같이 더한다. 여러 소스도 더한다.
 function getItemDropBonus(stats) {
   var list = stats && stats.cardDropBonus;
   if (!list || !list.length) return 0;
@@ -1009,6 +1004,11 @@ function songBuff(key, lv, s, lesson) {
     case 'idunApple': return { turns: 180, sec: 0, hpPct: 5 + 2 * lv + by('vit', 10) + lesson, heal: 30 + 5 * lv + by('vit', 2) + 5 * lesson };
     case 'humming': return { turns: 60, hit: 1 + 2 * lv + by('dex', 10) + lesson };
     case 'luckyKiss': return { turns: 120, crit: 10 + lv + by('luk', 10) + lesson / 2 };
+    // 합주: 능력치와 수련이 들어가지 않는다
+    case 'warDrum': return { turns: 60, atk: 25 * (lv + 1), def: 2 * (lv + 1) };
+    case 'nibelung': return { turns: 60, atk: 25 * (lv + 2) };                                   // 4레벨 무기에만
+    case 'siegfried': return { turns: 60, eleRes: (55 + 5 * lv) / 100, statusRes: lv / 10 };      // 무속성을 뺀 모든 속성
+    case 'richManKim': return { turns: 60, expPct: 25 + 11 * lv };                               // 보스형 제외
     case 'serviceForYou': return { turns: 180, spPct: 15 + lv + by('int', 10) + half, spReduce: 20 + 3 * lv + by('int', 10) + half };
   }
 }
@@ -1245,7 +1245,7 @@ function applyPlayerStatus(p, s, key, opt, DB) {
   else if (key === 'freeze') { scDef = (s.hardMDef || 0) * 100; tickDef2 = -(opt.srcLuk || 0) * 10; }
   else if (key === 'stone') { scDef = (s.hardMDef || 0) * 100; tickDef = 0; tickDef2 = 0; }
   scDef = Math.min(scDef, 10000); scDef2 = Math.min(scDef2, 10000);
-  if (se.siegfried) scDef += Math.round((se.siegfried.eleRes || 0) * 10000);                    // 지크프리트: 레벨당 5% 저항
+  if (se.siegfried) scDef += Math.round((se.siegfried.statusRes || 0) * 10000);                 // 불사신 지그프리드: 레벨당 10% 저항
   if (tickDef === null) tickDef = scDef;
   var rate = Math.round(opt.chance * 100);
   rate = rate - Math.trunc(rate * scDef / 10000) - scDef2;
@@ -1453,7 +1453,6 @@ function grandCrossSelfDamage(p,s,lv,DB){
   const base=grandCrossPower(p,s,self,lv,{hard:s.hardDef,soft:s.softDef},{hard:s.hardMDef,soft:s.softMDef},DB)*magicCardMul(self,s);
   let d=Math.floor(incomingDamage(base,{attackerRace:self.race,attackerSize:self.size,boss:false,element:'성속성',elementMatrix:DB.elementMatrix,kind:'magic'},s)/2);
   if(se.devotion) d=Math.floor(d*(1-se.devotion.dmgReduce));
-  if(se.siegfried) d=Math.floor(d*(1-(se.siegfried.eleRes||0)));
   d=armorChangeDamage(p,d,true);
   return se.assumptio?Math.floor(d/2):d;
 }
@@ -1728,7 +1727,8 @@ function hiddenStrike(p,s,t,reserve){
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
-  if(name==='앵콜'){ const reason=encoreBlock(p); if(reason) return reason; }
+  if(name==='앵콜'){ const reason=encoreBlock(p)||combatSkillBlock(p.lastSong.name,DB.skills[p.lastSong.name],p,s,t); if(reason) return reason; }
+  if(name==='니벨룽겐의 반지'&&s.weaponLevel!==4) return '4레벨 무기를 들어야 효과가 있습니다.';
   if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
   if(name==='정신구 한꺼번에 모으기'&&spheres>=5) return '기 구체가 이미 5개입니다.';
   if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';

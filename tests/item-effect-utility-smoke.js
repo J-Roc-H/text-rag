@@ -197,26 +197,26 @@ function statsWithDropBonus(bonus) {
   console.log('OK - DROP B: dropBonus(0.1) 만큼 경계가 정확히 55%로 이동');
 }
 
-// ── C. 기존 dropRate/richManKim과 함께 적용(같은 항에 합산) ──
+// ── C. 기존 dropRate와 같은 항에 합산, richManKim은 드롭과 무관 ──
 {
   const DB = makeDB({ '테스트드롭템': { type: '무기' } });
   const mon = { name: '테스트몬스터', drops: { '테스트드롭템': 50 } };
   const s = statsWithDropBonus(0.05);
   const p = makePlayer(null);
   p.settings = { dropRate: 1.2, cardRate: 1 };
-  p.statusEffects = { richManKim: { dropBonus: 0.1 } };
-  // chance = 50 * (1.2 + 0.1 + 0.05) = 67.5
-  withFixedRandom(0.6749, () => runRollDrops(DB, {}, p, mon, s));
-  assert.strictEqual(p.inventory['테스트드롭템'], 1, 'C: dropRate(1.2)+richManKim(0.1)+item(0.05) 합산 경계(67.5%) 안쪽 -> 드롭');
+  p.statusEffects = { richManKim: { turns: 60, expPct: 80, dropBonus: 0.1 } };
+  // 김서방 돈벌었네는 경험치 버프라 드롭에 더하지 않는다: 50 * (1.2 + 0.05) = 62.5
+  withFixedRandom(0.6249, () => runRollDrops(DB, {}, p, mon, s));
+  assert.strictEqual(p.inventory['테스트드롭템'], 1, 'C: dropRate(1.2)+item(0.05) 합산 경계(62.5%) 안쪽 -> 드롭');
   const p2 = makePlayer(null);
   p2.settings = { dropRate: 1.2, cardRate: 1 };
-  p2.statusEffects = { richManKim: { dropBonus: 0.1 } };
-  withFixedRandom(0.6751, () => runRollDrops(DB, {}, p2, mon, s));
-  assert.strictEqual(p2.inventory['테스트드롭템'], undefined, 'C: 경계(67.5%) 밖 -> 드롭 실패');
-  console.log('OK - DROP C: 기존 dropRate/richManKim과 item dropBonus가 같은 항에 정확히 합산');
+  p2.statusEffects = { richManKim: { turns: 60, expPct: 80, dropBonus: 0.1 } };
+  withFixedRandom(0.6251, () => runRollDrops(DB, {}, p2, mon, s));
+  assert.strictEqual(p2.inventory['테스트드롭템'], undefined, 'C: 경계(62.5%) 밖 -> 드롭 실패');
+  console.log('OK - DROP C: 기존 dropRate와 item dropBonus가 같은 항에 정확히 합산');
 }
 
-// ── D. 카드 드롭에도 동일하게 적용(richManKim 선례와 동일하게 카드/일반 구분 없음) ──
+// ── D. 카드 드롭에도 동일하게 적용(카드/일반 구분 없음) ──
 {
   const DB = makeDB({ '테스트카드 카드': { type: '카드' } });
   const mon = { name: '테스트몬스터', drops: { '테스트카드 카드': 10 } };
@@ -228,7 +228,7 @@ function statsWithDropBonus(bonus) {
   const p2 = makePlayer(null); p2.settings = { dropRate: 1, cardRate: 1 };
   withFixedRandom(0.1201, () => runRollDrops(DB, {}, p2, mon, s));
   assert.strictEqual(p2.inventory['테스트카드 카드'], undefined, 'D: 경계 밖 -> 드롭 실패');
-  console.log('OK - DROP D: 카드 드롭에도 동일하게 적용(richManKim 선례와 동일 범위)');
+  console.log('OK - DROP D: 카드 드롭에도 동일하게 적용');
 }
 
 // ── E. 장착 해제 -> 원복 ──

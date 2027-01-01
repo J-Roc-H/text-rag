@@ -48,7 +48,7 @@ assert.strictEqual(put('stone', 100, 20, { hardMDef: 50 }, 0.49)[0], 20, '석화
 assert.strictEqual(put('stun', 100, 5, { itemEffects: { combat: { statusResist: { stun: 100 } } } }, 0)[0], 0);
 assert.strictEqual(put('stun', 100, 5, { cardImmune: ['stun'] }, 0)[0], 0);
 assert.strictEqual(put('freeze', 100, 12, { itemEffects: { combat: { armorElement: '불사속성' } } }, 0)[0], 0);
-{ const o = { p: { statusEffects: { siegfried: { turns: 9, eleRes: 0.25 } } } }; assert.strictEqual(put('stun', 100, 4, {}, 0.74, o)[0], 3); assert.strictEqual(put('stun', 100, 4, {}, 0.76, o)[0], 0); }
+{ const o = { p: { statusEffects: { siegfried: { turns: 9, eleRes: 0.8, statusRes: 0.25 } } } }; assert.strictEqual(put('stun', 100, 4, {}, 0.74, o)[0], 3); assert.strictEqual(put('stun', 100, 4, {}, 0.76, o)[0], 0); }
 { // 겹침 규칙
   const p = P(), s = S(), add = (k, x) => F.applyPlayerStatus(p, s, k, Object.assign({ chance: 100, secs: 20, srcLv: 50, random: () => 0 }, x), DB);
   assert.ok(add('stun')); assert.strictEqual(add('stun'), 0); assert.strictEqual(add('freeze'), 0); assert.strictEqual(add('stone'), 0);
