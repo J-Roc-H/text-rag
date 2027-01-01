@@ -247,6 +247,9 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 .le.miss{color:#75838c;}
 /* 플레이어 행동/유리 — 저채도 블루그레이 */
 .le.combat{color:#3d5466;font-weight:600;}
+.le.death-note{border-left:3px solid currentColor;padding:4px 8px;background:rgba(205,63,55,.07);}
+.le .attack-run summary{cursor:pointer;padding:4px 0;}
+.le .attack-run div{padding-left:12px;}
 .le .log-repeat{display:inline-block;margin-left:5px;padding:0 5px;border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;font-weight:700;font-style:normal;}
 .le.dmg-dealt{color:#52697a;}
 .le.crit{color:#2c3e50;font-weight:700;}
@@ -72985,6 +72988,11 @@ function ensureCombatRecord(){
 function recordCombatEvent(type,detail){
   let rec=G.combatRecord; if(!rec) return;
   let event=Object.assign({tick:G.combatTick||0,type},detail||{});
+  if(type==='damage_taken'&&G.player?.hp<=0){
+    // 피격으로 빙결·수면이 풀리기 전에 보존한다.
+    event.hpBefore=G.player.hp+event.amount;
+    event.conditions=PLAYER_BAD_KEYS.filter(k=>G.player.statusEffects?.[k]).map(k=>playerBad(DB,k).name);
+  }
   rec.rawEvents.push(event); if(rec.rawEvents.length>COMBAT_EVENT_LIMIT) rec.rawEvents.shift();
   if(['combat_start','kill','death','manual_override','escape','combat_end','monster_join','loot'].includes(type)){
     rec.incidents.push(Object.assign({},event)); if(rec.incidents.length>80) rec.incidents.shift();
@@ -76963,7 +76971,35 @@ function logKillSummary(mon, exp, jexp, z, got){
   log(`⚔ <b>${mon.emoji||''}${mon.name}</b> 처치 <span class="ks-num">EXP +${exp.toLocaleString()} · JEXP +${jexp.toLocaleString()} · ${z.toLocaleString()}z</span>${items?` <span class="ks-item">🎁 ${items}</span>`:''}`,'kill-sum');
 }
 // 화면에 바로 이어진 같은 판정만 묶는다. 전투 기록과 새 로그 알림은 매번 남긴다.
-function appendLogRow(gl,t,c,isImportant){
+function appendAttackRow(gl,t,c,hit){
+  const last=gl.lastElementChild;
+  const run=last?._attackRun;
+  if(!run||run.target!==hit.target||last.className!=='le '+c||run.count>=30){
+    const row=document.createElement('div');
+    row.className='le '+c;
+    row.innerHTML=t;
+    row._attackRun={target:hit.target,count:1,total:hit.amount};
+    return gl.appendChild(row);
+  }
+  if(!run.details){
+    run.details=document.createElement('details');
+    run.details.className='attack-run';
+    run.title=document.createElement('summary');
+    const first=document.createElement('div');
+    first.append(...last.childNodes);
+    run.details.append(run.title,first);
+    last.append(run.details);
+  }
+  const item=document.createElement('div');
+  item.innerHTML=t;
+  run.details.append(item);
+  run.total+=hit.amount;
+  run.count++;
+  run.title.textContent=hit.target.name+' · '+(hit.incoming?'피격':'일반 공격')+' '+run.count+'회 · 총 '+run.total+' 피해';
+  return last;
+}
+function appendLogRow(gl,t,c,isImportant,hit){
+  if(hit&&!isImportant&&c.includes('lg-detail')) return appendAttackRow(gl,t,c,hit);
   const canGroup=!isImportant && typeof t==='string' && ['dmg-dealt','dmg-recv','miss','combat'].includes(c.split(' ')[0]) && !t.startsWith('✅');
   const last=gl.lastElementChild;
   if(canGroup && last && last.className==='le '+c && last._combatText===t){
@@ -76979,7 +77015,7 @@ function appendLogRow(gl,t,c,isImportant){
   if(canGroup){ el._combatText=t; el._repeatCount=1; }
   return gl.appendChild(el);
 }
-function log(t,c='narrate',important){
+function log(t,c='narrate',important,hit){
   if(G.silentMode) return; /* [P0-02③] 무음 모드 */
   if(c.indexOf('chat')>=0) chatAppend(t,c); /* [채팅 탭] */
   if(isBattleDetail(c)) c+=' lg-detail';
@@ -76987,7 +77023,7 @@ function log(t,c='narrate',important){
   let gl=$('game-log');
   let wasFollowing=logState.following;
   let isImportant=important===true||LOG_IMPORTANT_CLASSES.includes(c);
-  let el=appendLogRow(gl,t,c,isImportant);
+  let el=appendLogRow(gl,t,c,isImportant,hit);
   let peers=gl.querySelectorAll(detail?'.le.lg-detail':'.le:not(.lg-detail)');
   for(let i=0;i<peers.length-LOG_MAX;i++){
     let beforeH=gl.scrollHeight;
@@ -77813,6 +77849,9 @@ function procResummonSlaves(p){
     }
 }
 // 전투 중 경과한 온전한 초만 처리한다. 긴 공백의 장비 피해·회복을 한꺼번에 청구하지 않는다.
+function logBleedDamage(amount){
+  recordCombatEvent('damage_taken',{action:'bleeding',amount});
+}
 function procPlayerStatusTick(p){
   if(p.statusEffects?.confined&&!G.battles.some(m=>m.currentHp>0&&_mobHas(m,'confine'))) delete p.statusEffects.confined;
   const now=Date.now(), elapsed=now-(p._lastStatusTickAt??now);
@@ -77821,7 +77860,7 @@ function procPlayerStatusTick(p){
   p._lastStatusTickAt+=seconds*1000;
   for(let i=0;i<seconds;i++){
     const tickAt=p._lastStatusTickAt-(seconds-i-1)*1000;
-    if(tickAt>=(p._badAt||0)&&tickPlayerBad(p,DB,log,true,Math.random,tickAt)) return true;
+    if(tickAt>=(p._badAt||0)&&tickPlayerBad(p,DB,log,true,Math.random,tickAt,logBleedDamage)) return true;
     tickBerserk(p,log);
     const se=p.statusEffects||{};
     G._drainSec=((G._drainSec||0)+1)%10;
@@ -77842,10 +77881,10 @@ function procPlayerStatusTick(p){
       if(!(effect.turns<=0||effect.count<=0)) continue;
       delete se[key];
       const def=BUFF_DEFS[key];
-      log((def?.emoji||'✦')+' ['+(def?.name||key)+'] 효과가 끝났습니다.','system');
+      log((def?.emoji||'✦')+' ['+(def?.name||key)+'] 효과가 끝났습니다.',G.autoHunt?'system combat lg-detail':'system');
     }
   }
-  return tickPlayerBad(p,DB,log,true);
+  return tickPlayerBad(p,DB,log,true,Math.random,now,logBleedDamage);
 }
 
 // ══ [P0-02③④] 무음(헤드리스) 전투 모드 스위치 ══════════════════════════════
@@ -77903,6 +77942,20 @@ function awardKillReward(p, mon, set, stats){
   checkJobQuestKill(mon.name);
 }
 
+function logCombatDeath(p){
+  const hit=G.combatRecord?.rawEvents.findLast(e=>e.type==='damage_taken'&&e.tick===G.combatTick&&e.hpBefore!=null);
+  const bleed=hit?.action==='bleeding';
+  const cause=bleed?'출혈':[hit?.monster,hit?.skill].filter(Boolean).join(' · ');
+  let line='💀 <b>쓰러짐 · 마을 귀환</b>';
+  if(hit){
+    line+='<br>'+(bleed?'':'마지막 피격 · ')+cause+' · '+hit.amount+' 피해';
+    line+='<br>HP '+hit.hpBefore+' → 0';
+    const states=hit.conditions.filter(name=>!bleed||name!=='출혈');
+    if(states.length) line+=' · 당시 상태 · '+states.join(', ');
+  }
+  recordCombatEvent('death',{player:p.name,cause,action:hit?.action});
+  log(line,'error combat death-note',true);
+}
 function processTurn(){
   if(typeof companionTickOnline==='function' && G.player) companionTickOnline(G.player, Date.now(), !!(G.battles&&G.battles.length)); // [동반자] 펫 시간·대사 (헤드리스 중엔 무시)
   if(!G.battles.length)return;
@@ -78168,7 +78221,8 @@ function processTurn(){
         _battleHpBefore.forEach(_entry=>{let _m=_entry[0],_before=_entry[1];if(_before>_m.currentHp)recordCombatEvent('damage_dealt',{target:_m.name,amount:_before-_m.currentHp,action:'skill',skill:pick});});
         if(res){
           let spStr = cost > 0 ? ` <span style="font-size:11px;color:#3498db;opacity:0.85;">[-${cost} SP]</span>` : '';
-          log(res.msg + spStr, res.type || 'combat');
+          const autoBuff=!manualOverride&&skObj.type==='버프'&&skObj.buffKey&&se[skObj.buffKey];
+          log(res.msg + spStr, autoBuff?'system combat lg-detail':res.type || 'combat');
           sUsed = true;
         }
         if(manualOverride&&manualOverride.type==='skill'){sUsed=true;recordCombatEvent('skill_used',{skill:pick,target:t&&t.name||null});}
@@ -78297,7 +78351,7 @@ function processTurn(){
           }
           if(t.currentHp<_targetHpBefore) recordCombatEvent('damage_dealt',{target:t.name,amount:_targetHpBefore-t.currentHp,action:'attack'});
           if(isC){ log(`💥 <b>[크리티컬 일격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span>의 치명타!${advStr}${wpStr}${dmgBrkStr}`,'crit'); }
-          else { log(`⚔ <b>[일반 공격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span> 피해.${advStr}${wpStr}${dmgBrkStr}`,'dmg-dealt'); }
+          else { log(`⚔ <b>[일반 공격]</b> ${p.name}${josa(p.name,'이가')} ${t.emoji}${t.name}에게 <span class="hl-dmg">${dmg}</span> 피해.${advStr}${wpStr}${dmgBrkStr}`,'dmg-dealt',false,{target:t,amount:dmg}); }
           // 인챈트 포이즌: 평타 명중 시 독 부여 확률
           if(t.currentHp>0&&p.statusEffects&&p.statusEffects.enchantPoison){
             applyMobStatus(t,'poison',{chance:p.statusEffects.enchantPoison.poisonChance||0,secs:p.statusEffects.enchantPoison.poisonSecs,srcLv:p.baseLv,log});
@@ -78314,7 +78368,14 @@ function processTurn(){
         } else { log(`💨 <b>[공격 빗나감]</b> ${p.name}의 공격이 빗나갔습니다.`,'miss'); }
       }
     }
-  } else if(!bledOut&&t.currentHp>0) log('행동 불가!','warning');
+  } else if(!bledOut&&t.currentHp>0){
+    const held=playerHeldBy(p)||'stoneWait';
+    const effect=se[held];
+    if(effect&&!effect.blockNoted){
+      effect.blockNoted=true;
+      log(playerBad(DB,held).name+' 상태로 행동할 수 없습니다. 남은 시간 '+effect.turns+'초.','warning');
+    }
+  }
 
   // ── [ 몬스터 처치 및 보상 획득 로직 ] ──
   if(t.currentHp<=0){
@@ -78357,7 +78418,7 @@ function processTurn(){
     // [몬스터 SE] 스턴·수면·동빙·석화 → 행동 불가 (남은 시간은 tickMobStatus가 센다)
     let heldBy=mobHeldBy(m);
     if(heldBy){
-      log(`${MOB_STATUS_DEF[heldBy].emoji} <b>[${m.emoji||''}${m.name}]</b> ${MOB_STATUS_DEF[heldBy].name} 상태! (${m.statusEffects[heldBy]}초 남음)`,'system');
+      log(`${MOB_STATUS_DEF[heldBy].emoji} <b>[${m.emoji||''}${m.name}]</b> ${MOB_STATUS_DEF[heldBy].name} 상태! (${m.statusEffects[heldBy]}초 남음)`,'system combat lg-detail');
       continue;
     }
     if(m.statusEffects){
@@ -78384,7 +78445,7 @@ function processTurn(){
     }
 
     if(m.statusEffects&&m.statusEffects.stoneWait>0){
-      log(`🗿 <b>[${m.emoji||''}${m.name}]</b> 몸이 굳어 가 공격하지 못합니다. (${m.statusEffects.stoneWait}초 뒤 석화)`,'system');
+      log(`🗿 <b>[${m.emoji||''}${m.name}]</b> 몸이 굳어 가 공격하지 못합니다. (${m.statusEffects.stoneWait}초 뒤 석화)`,'system combat lg-detail');
       continue;
     }
     m.aiState='engaged'; if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='engaged';
@@ -78488,7 +78549,7 @@ function processTurn(){
             if(pr.count>0&&mdg>0){let _pd=elemDmg(DB,"무속성",m,pr.dmg||0);m.currentHp-=_pd;pr.count--;log(`☠️ <b>[포이즌 리액트]</b> 반격 ${_pd} 피해! (${pr.count}회 남음)`,'dmg-dealt');if(pr.count<=0)delete p.statusEffects.poisonReact;}
           }
           let atkTag = attackCount>1?` <span style="font-size:11px;color:var(--gold)">[${ac+1}/${attackCount}타]</span>`:'';
-          log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv');
+          log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv',false,{target:m,amount:mdg,incoming:true});
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
         if(took>0){ wakePlayer(p,DB,log); if(inf&&p.hp>0) castMobInflict(p,s,m,inf,DB,log); }
         if(p.hp<=0){dd=true;break;} 
@@ -78532,20 +78593,22 @@ function processTurn(){
       updateUI(); if(G.autoHunt) scheduleTickAspd(600);
     }
     else {
-      recordCombatEvent('death',{player:p.name}); G.battles=[]; finishCombatRecord('death'); p.hp=0; log('💀 <b>쓰러졌습니다...</b> 마을 귀환','error'); pbReact('death'); if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats()); /* [동반자] 쓰러진 원인 한 줄·펫 대사 */
+      logCombatDeath(p);
+      G.battles=[]; finishCombatRecord('death'); p.hp=0;
+      pbReact('death');
+      if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats());
       // 경험치 손실 (Pre-Renewal: 현재 레벨 필요 EXP의 1%. Lv1·Lv99 제외. 레벨 다운 없음)
       if(p.baseLv > 1 && p.baseLv < 99){
-        let expLoss = Math.floor(baseExpNeed(p) * 0.01);
-        if(expLoss > 0){ p.baseExp = Math.max(0, p.baseExp - expLoss); log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error'); }
+        const expLoss=Math.min(p.baseExp,Math.floor(baseExpNeed(p)*0.01));
+        if(expLoss > 0){ p.baseExp -= expLoss; log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error combat'); }
       }
       let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라';
       if((getMap(huntMap)||{}).bossRoom && G.autoHunt && !G.silentMode) toggleHunt(); // 보스 방으로는 저절로 되돌아가지 않는다
-      updateUI();
       // [P0-02④] 무음 모드: 실시간 타이머를 쓸 수 없으므로 신호만 올린다.
       // EXP 손실은 위에서 온라인과 같은 규칙으로 이미 적용됐고, 휴식(2초)·사냥터 귀환은 러너가 처리.
       if (G.silentMode) { G.silentDead = true; }
       else if(G.autoHunt){
-        log('🏥 2초 후 사냥터에 복귀합니다. 마을에 남으려면 아래 복귀 취소를 누르세요.','system');
+        log('🏥 2초 후 사냥터에 복귀합니다. 마을에 남으려면 아래 복귀 취소를 누르세요.','system combat');
         setTimeout(()=>{
           if(G.player!==p||p.hp>0) return;
           p.hp=p.maxHp; p.sp=p.maxSp;
@@ -78557,6 +78620,7 @@ function processTurn(){
           updateUI();
         },2000);
       } else { p.hp = fullRevive ? p.maxHp : 1; if(fullRevive) p.sp = p.maxSp; }
+      updateUI();
     }
   } else { if (G.autoHunt) scheduleTickAspd(); }
 }
@@ -90233,7 +90297,7 @@ function wakePlayer(p, DB, log) {
   });
 }
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
-function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now()) {
+function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   var se = p.statusEffects || {};
   var keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
   if (!keys.length || !p._badAt || p._badAt > now) { p._badAt = now; if (!keys.length) return false; }
@@ -90251,7 +90315,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now()) {
       if (se.stone && (se.stone.max - se.stone.turns + 1) % 5 === 0 && p.hp > p.maxHp / 4) p.hp -= Math.max(1, Math.floor(p.maxHp / 100));
       if (se.bleeding && (se.bleeding.max - se.bleeding.turns + 1) % 10 === 0) {                 // 10초마다 200~799
         var b = 200 + Math.floor(random() * 600);
-        p.hp -= b; log('🩸 출혈 피해 ' + b + '.', 'dmg-recv');
+        p.hp -= b; if (onBleed) onBleed(b); log('🩸 출혈 피해 ' + b + '.', 'dmg-recv');
         if (p.hp <= 0) { if (inBattle) { p.hp = 0; return true; } p.hp = 1; }
       }
     }
@@ -95053,6 +95117,8 @@ function companionPetAdvice(p, s, event, opt) {
 
 // ── 쓰러진 원인 한 줄 (P2-15 ①). 펫이 없으면 시스템 문구, 있으면 친밀도에 맞는 펫 말투 ────────
 function companionDeathNote(p, rec, s) {
+  const death=rec?.incidents?.findLast(e=>e.type==='death');
+  if(death?.action==='bleeding') return '출혈 중에는 10초마다 HP가 줄어듭니다. 다음 피해 전에 HP를 회복하세요.';
   const hits=(rec?.rawEvents||[]).filter(e=>e.type==='damage_taken'&&e.monster&&e.amount>0);
   const last=hits[hits.length-1];
   if(!last||!s) return '';
@@ -95067,12 +95133,14 @@ function companionDeathNote(p, rec, s) {
   else if(typeof AUTO_HP_POTS!=='undefined'&&!AUTO_HP_POTS.some(n=>p?.inventory?.[n]>0)) tip='자동으로 쓸 HP 포션이 없습니다. 마을에서 보충하세요.';
   else if(j?.hitShort) tip='DEX를 올리면 평타가 더 잘 맞습니다.';
   else tip='방어구를 강화하거나 더 약한 사냥터로 옮기세요.';
+  if(death?.cause&&!p?.companions?.pet) return tip;
   if(!p?.companions?.pet){
     const rates=j&&!last.magic?' · 평타 기준 명중 '+j.hr+'% / 피격 '+j.mhr+'%':'';
     return '마지막 피격 · '+blow+rates+'<br>'+tip;
   }
   const pn = `🐾 ${companionPetName(p)}`, lv = companionAdviceLevel(p);
   if (lv === 'hint') return `${pn}: …무서웠어.`;
+  if(death?.cause) return pn+' '+tip;
   if(lv==='kind') return pn+' '+top+'한테 마지막으로 맞았어. '+tip;
   return pn+' 마지막 피격 · '+blow+'<br>'+tip;
 }

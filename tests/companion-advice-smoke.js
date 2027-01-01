@@ -263,7 +263,7 @@ const REC = { rawEvents: [
 // 배선: 사망 지점에서 호출
 {
   const { html } = require('./_item-effect-harness');
-  assert(/finishCombatRecord\('death'\)[^\n]*companionOnOwnerDeath\(/.test(html), '사망 지점(finishCombatRecord death) 같은 줄에서 호출');
+  assert(/finishCombatRecord\('death'\)[\s\S]{0,180}companionOnOwnerDeath\(/.test(html), '사망 지점(finishCombatRecord death) 직후 호출');
 }
 
 console.log('companion-advice-smoke: OK');

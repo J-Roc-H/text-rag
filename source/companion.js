@@ -479,6 +479,8 @@ function companionPetAdvice(p, s, event, opt) {
 
 // ── 쓰러진 원인 한 줄 (P2-15 ①). 펫이 없으면 시스템 문구, 있으면 친밀도에 맞는 펫 말투 ────────
 function companionDeathNote(p, rec, s) {
+  const death=rec?.incidents?.findLast(e=>e.type==='death');
+  if(death?.action==='bleeding') return '출혈 중에는 10초마다 HP가 줄어듭니다. 다음 피해 전에 HP를 회복하세요.';
   const hits=(rec?.rawEvents||[]).filter(e=>e.type==='damage_taken'&&e.monster&&e.amount>0);
   const last=hits[hits.length-1];
   if(!last||!s) return '';
@@ -493,12 +495,14 @@ function companionDeathNote(p, rec, s) {
   else if(typeof AUTO_HP_POTS!=='undefined'&&!AUTO_HP_POTS.some(n=>p?.inventory?.[n]>0)) tip='자동으로 쓸 HP 포션이 없습니다. 마을에서 보충하세요.';
   else if(j?.hitShort) tip='DEX를 올리면 평타가 더 잘 맞습니다.';
   else tip='방어구를 강화하거나 더 약한 사냥터로 옮기세요.';
+  if(death?.cause&&!p?.companions?.pet) return tip;
   if(!p?.companions?.pet){
     const rates=j&&!last.magic?' · 평타 기준 명중 '+j.hr+'% / 피격 '+j.mhr+'%':'';
     return '마지막 피격 · '+blow+rates+'<br>'+tip;
   }
   const pn = `🐾 ${companionPetName(p)}`, lv = companionAdviceLevel(p);
   if (lv === 'hint') return `${pn}: …무서웠어.`;
+  if(death?.cause) return pn+' '+tip;
   if(lv==='kind') return pn+' '+top+'한테 마지막으로 맞았어. '+tip;
   return pn+' 마지막 피격 · '+blow+'<br>'+tip;
 }

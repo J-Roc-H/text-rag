@@ -1194,7 +1194,7 @@ function wakePlayer(p, DB, log) {
   });
 }
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
-function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now()) {
+function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   var se = p.statusEffects || {};
   var keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
   if (!keys.length || !p._badAt || p._badAt > now) { p._badAt = now; if (!keys.length) return false; }
@@ -1212,7 +1212,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now()) {
       if (se.stone && (se.stone.max - se.stone.turns + 1) % 5 === 0 && p.hp > p.maxHp / 4) p.hp -= Math.max(1, Math.floor(p.maxHp / 100));
       if (se.bleeding && (se.bleeding.max - se.bleeding.turns + 1) % 10 === 0) {                 // 10초마다 200~799
         var b = 200 + Math.floor(random() * 600);
-        p.hp -= b; log('🩸 출혈 피해 ' + b + '.', 'dmg-recv');
+        p.hp -= b; if (onBleed) onBleed(b); log('🩸 출혈 피해 ' + b + '.', 'dmg-recv');
         if (p.hp <= 0) { if (inBattle) { p.hp = 0; return true; } p.hp = 1; }
       }
     }
