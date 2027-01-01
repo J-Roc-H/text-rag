@@ -18,7 +18,7 @@ for (const [id, key] of Object.entries(KEYS)) {
   assert(items[key] && !items[key]._krPending, key);
   assert(spawned.has(id), `${monsters[id].name}이 5~11층에 나온다`);
   // 13층에서 깨어나는 쪽은 파편·카드를 떨어뜨리지 않는다(파편이 되돌아오지 않게)
-  assert.deepStrictEqual(Object.keys(monsters[id].summoned.drops), ['브리건', '다이아몬드 2캐럿', '다이아몬드 3캐럿']);
+  assert.deepStrictEqual(Object.keys(monsters[id].summoned.drops), ['브리간', '다이아몬드 2캐럿', '다이아몬드 3캐럿']);
 }
 
 // 2. 봉인: 입장 → 넷 → 보스 → 닫힘과 재가동

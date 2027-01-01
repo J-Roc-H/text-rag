@@ -775,7 +775,7 @@ function svcCraftRate(sk,lv,s){
 function svcCraftMaterials(name,lv,product){
   let sk=DB.skills[name];
   if(sk && sk.mats && sk.mats[lv]) return sk.mats[lv];
-  if(name==='화살 제조') return {'목재':5,'깃털':1};
+  if(name==='화살 제조') return {'목재':5,'부드러운 털':1};
   if(name==='철 제조') return {'철광석':1+lv};
   if(name==='속성석 제조') return {'속성석 원석':2+lv};
   if(name==='강철 제조') return {'철':1+lv,'석탄':1};

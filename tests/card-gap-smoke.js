@@ -48,7 +48,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 // 5. 처치: 제니·묶음 드롭·상자
 {
   const z = wear('크램프 카드').s; assert.strictEqual(F.rollCardKillZeny(z, seq([0.0099, 0.999])), 500); assert.strictEqual(F.rollCardKillZeny(z, seq([0.0101, 0.5])), 0); assert.strictEqual(F.rollCardKillZeny(wear('포링 카드').s, () => 0), 0);
-  const t = wear('텐구 카드').s; assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0), [['마스텔라의 열매', 0.05]]); assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0.999), [['뻥튀기', 6]]);
+  const t = wear('텐구 카드').s; assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0), [['마스테라의 열매', 0.05]]); assert.deepStrictEqual(F.getCardKillDrops(mob(), t, () => 0.999), [['뻥튀기', 6]]);
   const w = wear('스템웜 카드').s; assert.deepStrictEqual(F.getCardKillDrops(mob(), w), [['폭우의 상자', 1]]); assert.deepStrictEqual(F.getCardKillDrops(mob({ race: '식물' }), w), []);
 }
 // 6. 맞았을 때: 자신에게도 상태이상, 텔레포트·아숨프티오·뉴마·어스퀘이크

@@ -98,7 +98,7 @@ for (const [k, v] of Object.entries(items)) assert(!/아직 작동 안 함/.test
   has('0067-01', { spCostRatePct: -25 }); has('0068-01', { maxHp: 300, matkPct: 5, elemReduce: { 무속성: 5 } });
   for (const n of ['1', '2']) has('0069-0' + n, { matkPct: 10, int: 5, raceDmgReduce: { 천사: 10 } });
   has('0099-01', { str: 1 }); has('0100-01', { str: 1, aspdRatePct: 2 }); has('0103-01', { agi: 1, flee: 3 }); has('0104-01', { int: 1, matkPct: 2 });
-  has('0101-01', { itemHeal: { '잘 구워진 쿠키': 100 } });
+  has('0101-01', { itemHeal: { '잘 구운 쿠키': 100 } });
   // 직업 조건
   assert(!('magicReflectPct' in v('0089-01'))); has('0089-01', { magicReflectPct: 20, castReduction: 0.2 }, { job: '세이지' }); has('0086-01', { luk: 10 }); has('0086-01', { magicReflectPct: 20 }, { job: '알케미스트' });
   for (const [job, n] of [['알케미스트', 1], ['크리에이터', 1], ['블랙스미스', 0]]) assert.strictEqual(+('killDrop' in v('0074-01', { job })), n, job);

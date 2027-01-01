@@ -23,20 +23,20 @@ SOURCES = {"1078": ("풀", "빨간 풀"), "1079": ("풀", "파란 풀"), "1080":
 # 채집 결과로 나오는데 게임에 없거나 빈 칸(_stub: ❓ "용도가 알려지지 않은 물건")이던 아이템. 값은 xlsx(구매가는 다른 잡템처럼 0).
 # 빈 칸이던 이름은 예전 게임 판본(v8~v9.12) 드롭에서 이어진 이름이다.
 ITEMS = {
-    "쓴 약초": {"_aegis": "Bitter_Herb", "emoji": "🌱", "desc": "입이 오그라들 만큼 쓴 약초. 포포링이 좋아한다고 한다.",
+    "쓰디쓴 풀": {"_aegis": "Bitter_Herb", "emoji": "🌱", "desc": "입이 오그라들 만큼 쓰디쓴 풀. 포포링에게 쓰면 길들일 수 있다.",
               "sell": 10, "weight": 5},
     "환상의 꽃": {"_aegis": "Illusion_Flower", "emoji": "🌸", "desc": "보는 각도에 따라 빛깔이 바뀌는 신비한 꽃.",
               "sell": 500, "weight": 1},
-    "노래하는 식물": {"_aegis": "Singing_Plant", "emoji": "🎶", "desc": "바람이 스치면 가느다란 소리를 내는 식물.",
+    "노래하는 풀": {"_aegis": "Singing_Plant", "emoji": "🎶", "desc": "바람이 스치면 가느다란 소리를 내는 식물.",
               "sell": 250, "weight": 1},
     "히나레": {"_aegis": "Hinalle", "emoji": "🍃", "desc": "약효가 있다고 알려진 풀, 히나레.", "sell": 250, "weight": 1},
     "알로에": {"_aegis": "Aloe", "emoji": "🪴", "desc": "두툼한 잎에 진액이 가득한 알로에.", "sell": 250, "weight": 1},
-    "카르보데일니롤": {"_aegis": "Karvodailnirol", "emoji": "⚗️", "desc": "버섯에서 드물게 얻는 약품 원료. 연금술 재료로 귀하게 쓰인다.",
+    "카르보딜": {"_aegis": "Karvodailnirol", "emoji": "⚗️", "desc": "버섯에서 드물게 얻는 약품 원료. 연금술 재료로 귀하게 쓰인다.",
               "sell": 200, "weight": 3},
-    "데트리민덱스타": {"_aegis": "Detrimindexta", "emoji": "⚗️", "desc": "버섯에서 드물게 얻는 약품 원료. 연금술 재료로 귀하게 쓰인다.",
+    "디트리민": {"_aegis": "Detrimindexta", "emoji": "⚗️", "desc": "버섯에서 드물게 얻는 약품 원료. 연금술 재료로 귀하게 쓰인다.",
               "sell": 200, "weight": 3},
-    "뾰족한 비늘": {"_aegis": "Pointed_Scale", "emoji": "🔺", "desc": "풀줄기에 붙어 있던 끝이 뾰족한 비늘. (한국어 이름 잠정)",
-              "sell": 34, "weight": 1, "_krPending": True},  # 이름 근거 없음
+    "비늘로된 줄기": {"_aegis": "Pointed_Scale", "emoji": "🔺", "desc": "겉이 비늘처럼 덮인 풀줄기.",
+              "sell": 34, "weight": 1},
 }
 # 몬스터 없이 풀만 있는 원작 맵: 이그드라실 줄기(yggdrasil01, npc/pre-re/mobs/fields/yggdrasil* 식물 17줄).
 # 값은 원작에서 한 시간에 새로 돋는 포기 수(마릿수 ÷ 평균 리스폰) — 어느 풀이 보일지의 비율로만 쓴다.

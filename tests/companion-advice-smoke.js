@@ -17,7 +17,7 @@ function env(opt) {
   const ctx = {
     DB: {
       pets: { constants: { stages: [1, 100, 250, 750, 910, 1000], hungerStart: 100, feedAt: 25, fullGainMaxHunger: 75 },
-        pets: { PORING: { name: '포링', food: '사과 주스', fullness: 3, hungryDelaySec: 60, hungerIncrease: 20,
+        pets: { PORING: { name: '포링', food: '사과 쥬스', fullness: 3, hungryDelaySec: 60, hungerIncrease: 20,
           intimacy: { start: 250, fed: 50 } } } },
       petTalk: TALK,
       monsters: {
@@ -35,7 +35,7 @@ function env(opt) {
   if (opt.window) ctx.window = {};
   vm.createContext(ctx);
   vm.runInContext(SRC, ctx);
-  const p = { inventory: { '사과 주스': 10, '빨간포션': 20 } };
+  const p = { inventory: { '사과 쥬스': 10, '빨간포션': 20 } };
   ctx.companionNormalize(p);
   p.companions.pet = ctx.companionCreatePet('PORING', 0);
   return { ctx, p, logs, fakeDate };
@@ -71,7 +71,7 @@ const S = { hit: 60, flee: 30, carriedWeight: 100, maxWeight: 2000 };   // 오�
   const { ctx, p, logs } = env();
   for (let i = 0; i < 3; i++) ctx.companionPetAdvice(p, S, 'enter', { map: '오크 마을', now: (10 + i) * MIN });
   assert.strictEqual(logs.length, 1);
-  p.inventory['빨간포션'] = 2; p.inventory['사과 주스'] = 1;
+  p.inventory['빨간포션'] = 2; p.inventory['사과 쥬스'] = 1;
   ctx.companionPetAdvice(p, S, 'tick', { now: 20 * MIN });
   ctx.companionPetAdvice(p, S, 'tick', { now: 21 * MIN });
   assert.strictEqual(logs.length, 2, logs.join('\n'));             // 물약 또는 먹이 중 하나만
@@ -177,10 +177,10 @@ function withMap(ctx, links, locked, needKey) {
 // josa_by_final: 받침에 맞춘 조사 ('이(가)'·'(으)로' 같은 병기 대신)
 {
   const { ctx } = env();
-  assert.strictEqual(ctx.companionJosa('펫 사료', '이', '가'), '가');
+  assert.strictEqual(ctx.companionJosa('펫 푸드', '이', '가'), '가');
   assert.strictEqual(ctx.companionJosa('초록허브', '이', '가'), '가');
-  assert.strictEqual(ctx.companionJosa('바나나 주스', '이', '가'), '가');
-  assert.strictEqual(ctx.companionJosa('슛', '이', '가'), '이');
+  assert.strictEqual(ctx.companionJosa('바나나 쥬스', '이', '가'), '가');
+  assert.strictEqual(ctx.companionJosa('새싹', '이', '가'), '이');
   assert.strictEqual(ctx.companionJosa('게펜 평원', '으로', '로'), '으로');
   assert.strictEqual(ctx.companionJosa('프론테라 들', '으로', '로'), '로');   // ㄹ 받침
   assert.strictEqual(ctx.companionJosa('소그라트 사막', '으로', '로'), '으로');

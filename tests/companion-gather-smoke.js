@@ -16,7 +16,7 @@ function env() {
   const ctx = {
     DB: {
       pets: { constants: { stages: [1, 100, 250, 750, 910, 1000], hungerStart: 100 },
-        pets: { PORING: { name: '포링', food: '사과 주스', fullness: 3, hungryDelaySec: 60, intimacy: { start: 250 } } } },
+        pets: { PORING: { name: '포링', food: '사과 쥬스', fullness: 3, hungryDelaySec: 60, intimacy: { start: 250 } } } },
       gathering: GATHER, items: ITEMS,
     },
     G: { currentMap: 'pay_dun00' },
@@ -126,9 +126,9 @@ for (const [mid, t] of Object.entries(GATHER.maps)) assert(pilot.maps[mid] || t.
   const names = Object.values(GATHER.sources).map((s) => s.name);
   assert.deepStrictEqual(names, ['빨간 풀', '파란 풀', '초록 풀', '노란 풀', '하얀 풀', '빛나는 풀', '검은 버섯', '빨간 버섯']);
   for (const s of Object.values(GATHER.sources)) assert.deepStrictEqual(s.missing, [], `${s.name} 빠진 결과`);
-  assert(GATHER.sources['1084'].drops['데트리민덱스타'] === 0.5, '검은 버섯 -> 데트리민덱스타 0.5%');
-  assert(GATHER.sources['1085'].drops['카르보데일니롤'] === 0.5, '빨간 버섯 -> 카르보데일니롤 0.5%');
-  for (const k of ['데트리민덱스타', '카르보데일니롤', '쓴 약초', '환상의 꽃', '노래하는 식물', '히나레', '알로에', '꽃잎', '뾰족한 비늘']) {
+  assert(GATHER.sources['1084'].drops['디트리민'] === 0.5, '검은 버섯 -> 디트리민 0.5%');
+  assert(GATHER.sources['1085'].drops['카르보딜'] === 0.5, '빨간 버섯 -> 카르보딜 0.5%');
+  for (const k of ['디트리민', '카르보딜', '쓰디쓴 풀', '환상의 꽃', '노래하는 풀', '히나레', '알로에', '꽃잎', '비늘로된 줄기']) {
     assert(!ITEMS[k]._stub, `${k}가 아직 빈 칸`);
   }
   const { ctx, p } = env();
@@ -148,7 +148,7 @@ for (const [mid, t] of Object.entries(GATHER.maps)) assert(pilot.maps[mid] || t.
   ctx.G.currentMap = 'pay_fild11';
   const rng = lcg(5);
   for (let i = 0; i < 30000; i++) ctx.companionGatherOnKill(p, { silent: true }, rng);
-  assert((p.inventory['카르보데일니롤'] || 0) > 0, '카르보데일니롤이 나온다');
+  assert((p.inventory['카르보딜'] || 0) > 0, '카르보딜이 나온다');
 }
 
 // ⑨ 채집 길(이그드라실 줄기): 몬스터가 없고, 여기서도 펫 전용이다

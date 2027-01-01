@@ -667,7 +667,7 @@ function companionGatherAtSpot(p, opts, rng) {
 // ── 2단계: 알 보관·부화 · 원작 테이밍 · 절친 보너스 · 장신구 (계획_펫2단계_v0.1) ─────────────────────
 // 알은 가방이 아니라 p.companions.eggs에 둔다 — 알마다 친밀도·배고픔·장신구가 다르다(원작도 알에 펫 정보를 붙인다).
 // 알 속에서는 시간이 흐르지 않는다. 부화할 때마다 인큐베이터를 하나 쓴다(원작 Pet_Incubator).
-var COMPANION_INCUBATOR = '펫 인큐베이터';
+var COMPANION_INCUBATOR = '휴대용 알 부화기';
 
 function companionIsStarter(x) { return !!x && x.starter !== false; }   // 1단계 세이브의 펫은 표시가 없고 모두 첫 펫이다
 function companionHasStarter(p) {
@@ -838,12 +838,12 @@ function companionReclaimAccessories(p) {
     if (n && n !== name) { p.inventory[n] = (p.inventory[n] || 0) + p.inventory[name]; delete p.inventory[name]; }
   });
 }
-// 「Tropical Banana」는 「열대 바나나」와 같은 원작 아이템의 이름 없는 사본이었다
+// 「Tropical Banana」는 「열대의 바나나」와 같은 원작 아이템의 이름 없는 사본이었다
 function companionRenameItems(p) {
   const inv = p.inventory;
-  if (inv && inv['Tropical Banana'] > 0) inv['열대 바나나'] = (inv['열대 바나나'] || 0) + inv['Tropical Banana'];
+  if (inv && inv['Tropical Banana'] > 0) inv['열대의 바나나'] = (inv['열대의 바나나'] || 0) + inv['Tropical Banana'];
   if (inv) delete inv['Tropical Banana'];
-  Object.values(p.hotbar || {}).forEach((s) => { if (s && s.type === 'item' && s.name === 'Tropical Banana') s.name = '열대 바나나'; });
+  Object.values(p.hotbar || {}).forEach((s) => { if (s && s.type === 'item' && s.name === 'Tropical Banana') s.name = '열대의 바나나'; });
 }
 
 function companionSyncButton() {

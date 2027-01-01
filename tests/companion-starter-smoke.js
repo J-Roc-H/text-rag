@@ -100,19 +100,19 @@ const tierOf = (k) => PETS.pets[k].tier;
   p.quests.tut_06 = { state: 'active', count: 0 };
   p.companions.starterRoll = ['PORING', 'SPORE', 'ISIS'];
   ctx.companionChooseStarter(p, 'SPORE', 0);
-  assert.strictEqual(p.inventory['펫 사료'], 10);
-  assert(logs.some((m) => m.includes('펫 사료 10개를 함께 받았다')), logs.join('\n'));
-  ctx.companionSwapStarter(p, 'ISIS', 1000);                     // 같은 펫 사료 -> 더 주지 않음
-  assert.strictEqual(p.inventory['펫 사료'], 10);
+  assert.strictEqual(p.inventory['펫 푸드'], 10);
+  assert(logs.some((m) => m.includes('펫 푸드 10개를 함께 받았다')), logs.join('\n'));
+  ctx.companionSwapStarter(p, 'ISIS', 1000);                     // 같은 펫 푸드 -> 더 주지 않음
+  assert.strictEqual(p.inventory['펫 푸드'], 10);
   assert.strictEqual(Object.keys(p.inventory).length, 1);
 
   const b = env(), q = player(b.ctx);
   q.quests.tut_06 = { state: 'active', count: 0 };
   q.companions.starterRoll = ['PORING', 'SPORE', 'ISIS'];
   b.ctx.companionChooseStarter(q, 'SPORE', 0);
-  b.ctx.companionSwapStarter(q, 'PORING', 1000);                 // 사과 주스로 바뀜 -> 새 먹이
-  assert.strictEqual(q.inventory['펫 사료'], 10, '먼저 받은 먹이는 그대로');
-  assert.strictEqual(q.inventory['사과 주스'], 10);
+  b.ctx.companionSwapStarter(q, 'PORING', 1000);                 // 사과 쥬스로 바뀜 -> 새 먹이
+  assert.strictEqual(q.inventory['펫 푸드'], 10, '먼저 받은 먹이는 그대로');
+  assert.strictEqual(q.inventory['사과 쥬스'], 10);
 }
 
 // legacy_save_once: 튜토리얼을 마친 기존 세이브에 「첫 동료」가 한 번만 생김, 난수 호출 없음

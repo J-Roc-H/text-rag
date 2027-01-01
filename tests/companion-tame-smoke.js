@@ -80,9 +80,9 @@ function env(inventory, battles, roll) {
   assert.strictEqual(ctx.companionAutoTameItem(p, [mob('포링', 100)]), null);
 }
 { // 물약 자동 사용(auto)으로는 재료가 쓰이지 않는다 · 인큐베이터를 눌러도 저절로 줄지 않는다
-  const { ctx, p } = env({ [APPLE]: 1, '펫 인큐베이터': 1 }, [mob('포링', 1)], 0);
+  const { ctx, p } = env({ [APPLE]: 1, '휴대용 알 부화기': 1 }, [mob('포링', 1)], 0);
   assert.strictEqual(ctx.useItem(APPLE, true), false); assert.strictEqual(p.inventory[APPLE], 1);
-  assert.strictEqual(ctx.useItem('펫 인큐베이터'), false); assert.strictEqual(p.inventory['펫 인큐베이터'], 1);
+  assert.strictEqual(ctx.useItem('휴대용 알 부화기'), false); assert.strictEqual(p.inventory['휴대용 알 부화기'], 1);
 }
 { // 자료: 테이밍 26종 모두 재료 → 펫 → 게임 몬스터가 하나로 이어진다
   const { ctx } = env({}, [], 0), names = new Set(Object.values(monsters).map((m) => m.name));

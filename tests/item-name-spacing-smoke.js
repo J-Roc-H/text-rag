@@ -40,4 +40,7 @@ for (const [o, n] of Object.entries({ 불의갑옷: '루시우스의 화산의 �
 for (const [o, n, w] of [['도끼', '액스', '도끼'], ['책', '북', '책'], ['채찍', '라인', '채찍']]) { assert.strictEqual(mig(`+4 ${o} [3]`), `+4 ${n} [3]`); assert.strictEqual(items[n].wType, w); }
 // 8. 「투핸드소드」「투핸드액스」는 옛 세이브에서 다른 무기의 이름이라 새 이름으로 쓰지 않는다
 assert(items['투 핸드 소드'] && items['투 핸드 액스'] && mig('투핸드소드') === '카타나' && mig('투핸드액스') === '투핸드액스_C');
+// 9. 소모품·잡템도 한국 서버 이름(2027-01-01). 가진 개수는 합쳐지고, 「루비」는 원작의 다른 보석과 얽혀 있어 바꾸지 않았다
+{ const b = { '사과 주스': 3, '사과 쥬스': 2, Pellet: 4, '펫 인큐베이터': 1, '화염 스크롤 LV5(2)': 1, 루비: 2 }; ctx.migrateItemLedger(b); ctx.migrateItemLedger(b);
+  assert.deepStrictEqual(b, { '사과 쥬스': 5, 환약: 4, '휴대용 알 부화기': 1, '파이어 볼 5레벨': 1, 루비: 2 }); assert(items['루비'] && !ctx.A['루비']); }
 console.log('item-name-spacing-smoke OK');

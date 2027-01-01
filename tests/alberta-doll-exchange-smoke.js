@@ -13,7 +13,7 @@ assert.strictEqual(child.map, '알베르타');
 assert.strictEqual(child.service, 'exchange');
 assert(Array.isArray(child.exchanges) && child.exchanges.length >= 1, '인형 교환식 누락');
 
-const expectedOutputs = new Set(['사탕','캔디 스트라이퍼']);
+const expectedOutputs = new Set(['사탕','막대사탕']);
 const acceptedDolls = new Set();
 for (const r of child.exchanges) {
   for (const [item, qty] of Object.entries(r.give || {})) {
