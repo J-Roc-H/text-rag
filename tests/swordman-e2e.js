@@ -52,4 +52,5 @@ async function checkJob(job,npc,answer,bodyClass,shots){
   await checkJob('도둑','도둑 길드원','도둑 길드에 가입하겠습니다!','thief-body',process.env.THIEF_SHOTS);
   await checkJob('복사','성직자','복사가 되겠습니다!','acolyte-body',process.env.ACOLYTE_SHOTS);
   await checkJob('상인','상인 조합장','상인이 되겠습니다!','merchant-body',process.env.MERCHANT_SHOTS);
+  await checkJob('궁수','궁수 길드장','궁수가 되겠습니다!','archer-body',process.env.ARCHER_SHOTS);
 })();

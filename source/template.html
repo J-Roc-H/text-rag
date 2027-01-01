@@ -3591,6 +3591,10 @@ const acolyteFit={sheet:acolyteSheet,shoulder:150,width:28,collar:150};
 const merchantSheet=new Image();
 merchantSheet.src='data:image/png;base64,__MERCHANT_SHEET__';
 const merchantFit={sheet:merchantSheet,shoulder:150,width:28,collar:150};
+const archerMaleSheet=new Image(), archerFemaleSheet=new Image();
+archerMaleSheet.src='data:image/png;base64,__ARCHER_MALE__';
+archerFemaleSheet.src='data:image/png;base64,__ARCHER_FEMALE__';
+const archerFit={shoulder:150,width:28,collar:150};
 const outfits=new Map([
  ['소드맨',{css:'swordman-body',
    m:{sheet:swordmanSheet,top:0,height:480,shoulder:161,width:33},
@@ -3604,7 +3608,10 @@ const outfits=new Map([
    f:{...acolyteFit,drawWidth:288,top:0,height:481}}],
  ['상인',{css:'merchant-body',
    m:{...merchantFit,drawWidth:252,left:-2,top:13,height:485},
-   f:{...merchantFit,drawWidth:256,left:-5,top:19,height:471}}]
+   f:{...merchantFit,drawWidth:256,left:-5,top:19,height:471}}],
+ ['궁수',{css:'archer-body',
+   m:{...archerFit,sheet:archerMaleSheet,drawWidth:290,left:-19,top:10,height:491},
+   f:{...archerFit,sheet:archerFemaleSheet,top:0,height:480,smooth:false}}]
 ]);
 function jobBody(fit,sex){
  if(fit.body) return fit.body;
@@ -3613,6 +3620,7 @@ function jobBody(fit,sex){
  const female=sex==='f';
  const {sheet:armor,top,height,shoulder,width,collar=154,drawWidth=240,mirror=false}=fit;
  const layer=body.getContext('2d');
+ layer.imageSmoothingEnabled=fit.smooth!==false;
  layer.imageSmoothingQuality='high';
  if(mirror){layer.translate(240,0);layer.scale(-1,1);}
  layer.drawImage(armor,armor.width/3,female?armor.height/2:0,armor.width/3,armor.height/2,fit.left??(240-drawWidth)/2,top,drawWidth,height);
@@ -3659,7 +3667,12 @@ function drawNovices(root){
     }
   }
 }
-merchantSheet.onload=acolyteSheet.onload=thiefSheet.onload=mageMaleSheet.onload=mageFemaleSheet.onload=swordmanSheet.onload=skinSheet.onload=noviceAtlas.onload=()=>drawNovices(document);
+const spriteSheets=new Set([skinSheet,noviceAtlas]);
+for(const {m,f} of outfits.values()){
+  spriteSheets.add(m.sheet);
+  spriteSheets.add(f.sheet);
+}
+for(const sheet of spriteSheets) sheet.onload=()=>drawNovices(document);
 function noviceSprite(sex,look={},job='노비스'){
   const female=sex==='f';
   const style=Number.isInteger(look.style)&&noviceStyles[sex][look.style]?look.style:0;

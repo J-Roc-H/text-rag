@@ -28,6 +28,8 @@ USED = {
     "thief-idle.png": [MALE, FEMALE],
     "acolyte-pixel.png": [MALE, FEMALE],
     "merchant-idle.png": [MALE, FEMALE],
+    "archer-idle.png": [MALE],
+    "archer-gear.png": [FEMALE],
 }
 
 
