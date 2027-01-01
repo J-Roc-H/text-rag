@@ -73605,10 +73605,11 @@ const DB_SKILLS = {
 // ── [Rank 2] 크루세이더 스킬 ──
 // ══════════════════════════════════════════════
 "믿음":{ rank:2, job:"JOB_CRU", type:"패시브", maxLv:10, spCost:0, emoji:"✝️", desc:"Max HP +200×Lv 증가. 성속성 피해 저항 +2%×Lv.", effect:null },
-"오토 가드":{ rank:2, job:"JOB_CRU", type:"버프", shieldOnly:true, buffKey:"autoGuard", maxLv:10, spCost:(l)=>10+2*l, cooldown:6000, emoji:"🛡️", desc:"물리 공격을 확률적으로 완전 방어.", effect(p,s,t,slv){
+"오토 가드":{ rank:2, job:"JOB_CRU", type:"버프", shieldOnly:true, buffKey:"autoGuard", maxLv:10, spCost:(l)=>10+2*l, cooldown:6000, emoji:"🛡️", desc:"방패 전용. 5분 동안 평타와 물리 스킬을 5~30% 확률로 완전히 막음. 마법은 막지 못함.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.autoGuard={turns:20+slv*5, rate:slv*0.06, lv:slv};
-  return {msg:`🛡️ <b>[오토 가드 Lv.${slv}]</b> 방어 확률 ${Math.floor(slv*6)}%! (${20+slv*5}턴)`, type:'level-up'};
+  const pct=AUTO_GUARD_PCT[Math.min(10,slv)-1];
+  p.statusEffects.autoGuard={turns:300, rate:pct/100, lv:slv};
+  return {msg:`🛡️ <b>[오토 가드 Lv.${slv}]</b> 방어 확률 ${pct}%! (300초)`, type:'level-up'};
 }},
 "쉴드 부메랑":{ rank:2, job:"JOB_CRU", type:"액티브", shieldOnly:true, needsTarget:true, damageType:"physical", maxLv:5, spCost:(l)=>12, cooldown:700, req:{"쉴드 차지":3}, emoji:"🛡️", desc:"방패 전용. 무게와 제련치에 따라 무속성 원거리 피해 130~250%.", effect(p,s,t,slv){
   if(!skillHits('쉴드 부메랑',s,t,slv)) return missed('쉴드 부메랑');
@@ -80734,6 +80735,7 @@ function processTurn(){
             if(inf){ skName=inf.skill; skDesc='마법이 덮칩니다!'; mul=1.5; }
             // 보스 스킬: 마법 계열이면 MDEF 적용, 물리면 DEF 적용
           let isSkillMagic = !!inf || ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
+          if(!isSkillMagic&&autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
           let mdg;
           if(isSkillMagic){
             mdg = defendedDamage(m.atk * mobMagicMul(m) * mul,s.hardMDef,s.softMDef);
@@ -92849,11 +92851,13 @@ function knockBack(m,cells){
   m.walkElapsed=0;
   return cells;
 }
-// 오토 가드로 막았는가. 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다
+// 오토 가드 레벨별 방어 확률(%). 원작 status.cpp: 레벨마다 5·5·4·4·3·3·2·2·1·1씩 쌓인다
+const AUTO_GUARD_PCT=[5,10,14,18,21,24,26,28,29,30];
+// 오토 가드로 막았는가(평타와 물리 스킬. 마법은 못 막는다). 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다
 function autoGuardBlocks(p,m,log){
   const guard=p.statusEffects?.autoGuard;
   if(!guard||!p.equip?.['방패']||Math.random()>=(guard.rate||0)) return false;
-  const lv=guard.lv||Math.round((guard.rate||0)/0.06); // 예전 저장과 에디터 값에는 레벨이 없다
+  const lv=guard.lv||AUTO_GUARD_PCT.filter(v=>v<=Math.round((guard.rate||0)*100)).length; // 에디터로 넣은 값에는 레벨이 없다
   const push=p.statusEffects.shrink&&Math.random()*100<5*lv?knockBack(m,2):0;
   log('🛡️ <b>[오토 가드]</b> 공격 차단!'+(push?' <b>[슈링크]</b> '+m.name+' '+push+'칸 밀어냄':''),'system');
   return true;

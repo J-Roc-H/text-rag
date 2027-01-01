@@ -32,10 +32,20 @@ const cast = (name, lv, mobs, t, st) => { G.battles = mobs; const p = P(), res =
   const g = { autoGuard: { turns: 9, rate: 0.3, lv: 5 }, shrink: { turns: 9 } };
   assert.deepStrictEqual(guard([0.29, 0.249], g), [true, 3, 0]); assert.deepStrictEqual(guard([0.29, 0.25], g), [true, 1, 0]); assert.deepStrictEqual(guard([0.3, 0], g), [false, 1, 0]);
   assert.deepStrictEqual(guard([0, 0], { autoGuard: g.autoGuard }), [true, 1, 0], '슈링크가 없으면 막기만'); assert.deepStrictEqual(guard([0, 0], { shrink: g.shrink }), [false, 1, 0]); assert.deepStrictEqual(guard([0, 0], g, mob(), {}), [false, 1, 0], '방패가 없으면 못 막는다');
-  assert.deepStrictEqual(guard([0, 0.249], { ...g, autoGuard: { turns: 9, rate: 0.3 } }), [true, 3, 0], '레벨이 없는 예전 저장'); assert.deepStrictEqual(guard([0, 0.25], { ...g, autoGuard: { turns: 9, rate: 0.3 } }), [true, 1, 0]);
+  assert.deepStrictEqual(guard([0, 0.249], { ...g, autoGuard: { turns: 9, rate: 0.21 } }), [true, 3, 0], '에디터 값은 확률로 레벨을 찾는다'); assert.deepStrictEqual(guard([0, 0.25], { ...g, autoGuard: { turns: 9, rate: 0.21 } }), [true, 1, 0]);
   for (const o of [{ bossType: '보스형' }, { plant: true }, { statusEffects: { ankle: 3 } }]) assert.strictEqual(guard([0, 0], g, mob(o))[1], 1, JSON.stringify(o));
   const p = P({ equip: { 방패: '버클러' } }); make('슈링크').effect(p, stat, null, 1); assert.strictEqual(p.statusEffects.shrink.turns, 300); make('오토 가드').effect(p, stat, null, 7); assert.strictEqual(p.statusEffects.autoGuard.lv, 7);
   assert.ok(!/statusEffects\.shrink&&p\.equip/.test(html), '피격 스턴은 없어졌다'); assert.ok(html.includes('if(autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }'));
+}
+// 오토 가드: 5~30%, 300초. 평타와 물리 스킬만 막고 마법은 못 막는다
+{
+  const pct = [5, 10, 14, 18, 21, 24, 26, 28, 29, 30];
+  pct.forEach((v, i) => {
+    const p = P({ equip: { 방패: '버클러' } }); assert.match(make('오토 가드').effect(p, stat, null, i + 1).msg, new RegExp(` ${v}%`)); assert.deepStrictEqual(p.statusEffects.autoGuard, { turns: 300, rate: v / 100, lv: i + 1 });
+    assert.strictEqual(rolls([v / 100 - 0.001], () => F.autoGuardBlocks(p, mob(), () => {})), true); assert.strictEqual(rolls([v / 100 + 0.001], () => F.autoGuardBlocks(p, mob(), () => {})), false);
+  });
+  assert.strictEqual(html.split('autoGuardBlocks(p,m,log)').length - 1, 2, '평타와 물리 스킬 두 곳');
+  assert.match(html, /let isSkillMagic = [^\n]*\n\s*if\(!isSkillMagic&&autoGuardBlocks\(p,m,log\)\)/);
 }
 // 4. 영원의 혼돈: VIT 방어만 0, 혼란은 없다. 보스형에게도 걸리고 자동 사냥은 되풀이하지 않는다
 {

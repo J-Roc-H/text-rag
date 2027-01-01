@@ -1455,11 +1455,13 @@ function knockBack(m,cells){
   m.walkElapsed=0;
   return cells;
 }
-// 오토 가드로 막았는가. 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다
+// 오토 가드 레벨별 방어 확률(%). 원작 status.cpp: 레벨마다 5·5·4·4·3·3·2·2·1·1씩 쌓인다
+const AUTO_GUARD_PCT=[5,10,14,18,21,24,26,28,29,30];
+// 오토 가드로 막았는가(평타와 물리 스킬. 마법은 못 막는다). 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다
 function autoGuardBlocks(p,m,log){
   const guard=p.statusEffects?.autoGuard;
   if(!guard||!p.equip?.['방패']||Math.random()>=(guard.rate||0)) return false;
-  const lv=guard.lv||Math.round((guard.rate||0)/0.06); // 예전 저장과 에디터 값에는 레벨이 없다
+  const lv=guard.lv||AUTO_GUARD_PCT.filter(v=>v<=Math.round((guard.rate||0)*100)).length; // 에디터로 넣은 값에는 레벨이 없다
   const push=p.statusEffects.shrink&&Math.random()*100<5*lv?knockBack(m,2):0;
   log('🛡️ <b>[오토 가드]</b> 공격 차단!'+(push?' <b>[슈링크]</b> '+m.name+' '+push+'칸 밀어냄':''),'system');
   return true;
