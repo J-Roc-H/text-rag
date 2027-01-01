@@ -10,7 +10,7 @@ function skillSrc(name) { // "이름":{ ... } 를 문자열·템플릿을 건너
     if (c === '{') d++; if (c === '}' && --d === 0) return html.slice(i, k + 1); } }
 const G = { battles: [] };
 const ai = html.slice(html.indexOf('const MONSTER_AI_SCHEMA_VERSION='),html.indexOf('function registerLegacyAutoPickup('));
-const mk = name => new Function('G', 'DB', 'log', 'parseItem', 'Math', src + '\n' + ai + '\nreturn ' + skillSrc(name) + ';')(G, DB, () => {}, () => null, Object.assign(Object.create(Math), Object.fromEntries(['floor', 'max', 'min', 'round', 'trunc'].map(k => [k, Math[k]])), { random: () => 0 }));
+const mk = name => new Function('G', 'DB', 'log', 'parseItem', 'Math', src + '\n' + ai + '\nreturn ' + (name === '베넘 스플래셔' ? '{ effect: (p, s, t, lv) => splashVenom(p, s, t, lv, DB, log) }' : skillSrc(name)) + ';')(G, DB, () => {}, () => null, Object.assign(Object.create(Math), Object.fromEntries(['floor', 'max', 'min', 'round', 'trunc'].map(k => [k, Math[k]])), { random: () => 0 }));
 const mob = (element, elementLv) => ({ name: '허수아비', element, elementLv, race: '무형', size: '중형', def: 0, softDef: 0, vit: 0, luk: 0, lv: 1, hp: 1e7, currentHp: 1e7, statusEffects: {} });
 function dmg(name, weapon, element, lv) {
   const m = mob(element, lv); G.battles = [m];

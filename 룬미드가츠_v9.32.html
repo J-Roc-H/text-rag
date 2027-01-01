@@ -74117,7 +74117,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 "카타르 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"카타르 장착 시 데미지 증가.", effect:null },
 "양손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, emoji:"🗡️", desc:"쌍수 장착 시 양손 데미지 페널티 복구.", effect:null },
-"그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, cooldown:"ASPD", req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적과 그 주변 1칸을 공격. ATK 120~200%.", effect(p,s,t,slv){
+"그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, cooldown:"ASPD", req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적과 그 주변 1칸을 공격하고 1초 동안 이동 속도를 늦춤(보스형 제외). ATK 120~200%.", effect(p,s,t,slv){
   if(p.statusEffects?.hiding) p.statusEffects.hiding.raidTick=G.combatTick; // 숨은 채로 공격한다
   const hit=landed('그림투스',s,itemTargets(t,1,t),slv);
   if(!hit.length) return missed('그림투스');
@@ -74126,6 +74126,7 @@ const DB_SKILLS = {
     const d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*20)/100,m,farShot(s,slv>1),m.softDef,m.def,true));
     m.currentHp-=d;
     sum+=d;
+    if(d>0&&m.currentHp>0&&!isBossType(m)) setMobTimer(m,'slowed',1);
   }
   return {msg:`🌑 <b>[그림투스 Lv.${slv}]</b> ${hit.length>1?`적 ${hit.length}마리에게 총 `:''}<span class="hl-dmg">${sum}</span> 피해!${missTail(hit)}`, type:'crit'};
 }},
@@ -74896,16 +74897,10 @@ const DB_SKILLS = {
   G.battles.forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
   return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성!`, type:'system'};
 }}
-,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄 설치 후 폭발. 주변 2칸의 적도 같은 피해와 독을 받음. 보스형에게는 설치 불가. ATK 550~1000% + 포이즌 리액트 레벨당 20%p.", effect(p,s,t,slv){
-  const hit=itemTargets(t,2,t), ratio=(500+slv*50+20*((p.skills&&p.skills["포이즌 리액트"])||0))/100;
-  let sum=0;
-  for(const m of hit){
-    const d=elemDmg(DB,p.weaponElement,m,plainPhysicalDamage(skillAttack(p,s,m,DB)*ratio,m,s,m.softDef,m.def,true));
-    m.currentHp-=d;
-    sum+=d;
-    if(d>0) applyMobStatus(m,'poison',{srcLv:p.baseLv,log,quiet:m!==t});
-  }
-  return {msg:`💀 <b>[베넘 스플래셔 Lv.${slv}]</b> 독 폭발! ${hit.length>1?`적 ${hit.length}마리에게 총 `:''}<span class="hl-dmg">${sum}</span>!`, type:'crit'};
+,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄을 달아 11~2초 뒤 터뜨림. 주변 2칸의 적도 같은 피해와 독을 받음. 터지기 전에 쓰러지면 폭발하지 않음. 보스형에게는 설치 불가. ATK 550~1000% + 포이즌 리액트 레벨당 20%p.", effect(p,s,t,slv){
+  const secs=12-slv;
+  setMobTimer(t,'splasher',secs); t._splashLv=slv;
+  return {msg:`💣 <b>[베넘 스플래셔 Lv.${slv}]</b> ${t.emoji||''}${t.name}에게 독 폭탄을 달았습니다! (${secs}초 뒤 폭발)`, type:'system'};
 }}
 ,"소닉 가속":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:1, spCost:0, emoji:"⚡", desc:"소닉 블로우의 명중률을 1.5배, 피해를 1.1배로 높입니다.", effect:null }
 ,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:15, cooldown:4000, emoji:"🗡️", desc:"장착한 베넘 나이프 투척. ATK 100% + 독 부여.", effect(p,s,t,slv){
@@ -79324,6 +79319,17 @@ function runSkillEffect(skill,p,s,target,lv,trace){
   try{return skill.effect(p,s,target,lv);}
   finally{activeSkillMatchup=prior;}
 }
+// 달아 둔 독 폭탄이 터진다. 피해는 터지는 순간의 내 능력치로 계산한다
+function explodeVenom(p,s,t){
+  const name='베넘 스플래셔', skill=DB.skills[name], lv=t._splashLv||1;
+  const before=G.battles.map(m=>[m,m.currentHp]), trace=G.silentMode?null:new Map();
+  const res=runSkillEffect({effect:()=>splashVenom(p,s,t,lv,DB,log)},p,s,t,lv,trace);
+  applyCardSkillBonus(name,skill,before,s,log,p,t,trace);
+  trackSkillMatchup(name,before,trace,p,s,res,lv);
+  if(before.some(([m,hp])=>m.currentHp<hp)) triggerWeaponCardHit(p,s,t,DB,log,true,name);
+  for(const [m,hp] of before) if(hp>m.currentHp) recordCombatEvent('damage_dealt',{target:m.name,amount:hp-m.currentHp,action:'skill',skill:name});
+  log(res.msg,res.type);
+}
 function tallyMatchup(list,name,rate){
   let row=list.find(x=>x.name===name);
   if(!row){row={name,up:0,down:0,even:0,immune:0};list.push(row);}
@@ -81529,7 +81535,8 @@ function processTurn(){
   for(let i=0;i<G.battles.length;i++){
     let m=G.battles[i];
     if(m.currentHp<=0) continue; // 사망 몬스터 공격 차단
-    tickMobStatus(m, log); // 독·출혈 피해와 상태이상 남은 시간
+    if(tickMobStatus(m, log)) explodeVenom(p,s,m); // 독·출혈 피해와 상태이상 남은 시간
+    if(m.currentHp<=0) continue;
     if(p.statusEffects?.hiding?.raidTick!=null&&p.statusEffects.hiding.raidTick===G.combatTick&&
        !isBossType(m)&&!['곤충','악마'].includes(m.race)) continue;
     let aiDecision=evaluateMonsterAi(m);
@@ -93375,6 +93382,25 @@ MOB_STATUS_DEF.decAgi = { name: '민첩성 감소', emoji: '🐢', secs: 40 };
 MOB_STATUS_DEF.stripHelm = { name: '투구 해제', emoji: '👑', secs: 90 };
 // 영원의 혼돈(pre-re): VIT 방어만 0이 되고 장비 방어(DEF)는 그대로다. 보스형에게도 걸린다
 MOB_STATUS_DEF.eternalChaos = { name: '영원의 혼돈', emoji: '🎶', secs: 60, boss: true };
+// 베넘 스플래셔(pre-re): 폭탄을 단 적이 먼저 쓰러지면 터지지 않는다. 스킬 레벨은 m._splashLv
+MOB_STATUS_DEF.splasher = { name: '독 폭탄', emoji: '💣', secs: 2 };
+// 그림투스: 1초 동안 걸음만 50% 느려진다. 때릴 때마다 다시 걸리므로 알림은 내지 않는다
+MOB_STATUS_DEF.slowed = { name: '감속', emoji: '🦶', secs: 1, quiet: true };
+function setMobTimer(m, key, secs) {
+  if (!m.statusEffects) m.statusEffects = {};
+  startMobClock(m);
+  m.statusEffects[key] = secs;
+}
+function splashVenom(p, s, t, lv, DB, log) {
+  var ratio = (500 + lv * 50 + 20 * ((p.skills && p.skills['포이즌 리액트']) || 0)) / 100, sum = 0;
+  var hit = itemTargets(t, 2, t);
+  hit.forEach(function (m) {
+    var d = elemDmg(DB, p.weaponElement, m, plainPhysicalDamage(skillAttack(p, s, m, DB) * ratio, m, s, m.softDef, m.def, true));
+    m.currentHp -= d; sum += d;
+    if (d > 0) applyMobStatus(m, 'poison', { srcLv: p.baseLv, log: log, quiet: m !== t });
+  });
+  return { msg: '💀 <b>[베넘 스플래셔 Lv.' + lv + ']</b> 독 폭발! ' + (hit.length > 1 ? '적 ' + hit.length + '마리에게 총 ' : '') + '<span class="hl-dmg">' + sum + '</span>!', type: 'crit' };
+}
 var CHARM_RACES = ['악마', '인간형', '천사'];
 function mobAgi(m) { return Math.max(0, (m.agi || 0) - (_mobHas(m, 'decAgi') ? m._decAgi || 0 : 0)); }
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
@@ -93407,6 +93433,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '클로즈 컨파인') return (m.distance || 1) > 1 || _mobHas(m, 'confine');
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
   if (name === '민첩성 감소') return _mobHas(m, 'decAgi');
+  if (name === '베넘 스플래셔') return _mobHas(m, 'splasher');
   if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
   if (name === '해머폴') return _mobHas(m, 'stun') || isBossType(m);
   if (name === '턴 언데드') return mobElem(m) !== '불사속성';
@@ -93654,7 +93681,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   if (lost) log('☠️ 독 피해 ' + lost + '.', 'dmg-recv');
   return false;
 }
-// 실제 1초마다 지속 피해와 남은 시간을 처리한다(플레이어 쪽 procPlayerStatusTick과 같은 시계).
+// 실제 1초마다 지속 피해와 남은 시간을 처리한다(플레이어 쪽 procPlayerStatusTick과 같은 시계). 달린 폭탄이 터질 때가 되면 true.
 function tickMobStatus(m, log, random) {
   var se = m.statusEffects; if (!se) return;
   var keys = Object.keys(MOB_STATUS_DEF).filter(function (k) { return se[k] > 0; });
@@ -93670,7 +93697,7 @@ function tickMobStatus(m, log, random) {
   if (!m._seAt || m._seAt > now) m._seAt = now;
   var n = Math.floor((now - m._seAt) / 1000); if (n < 1) return;
   if (n > 5) { n = 5; m._seAt = now; } else m._seAt += n * 1000; // 사냥을 멈춰 둔 시간은 세지 않는다
-  var maxHp = m.maxHp || m.hp, pTotal = 0;
+  var maxHp = m.maxHp || m.hp, pTotal = 0, boom = false;
   while (n-- > 0) {
     if (se.poison > 0) {                                      // 초당 2 + 최대 HP 0.5%, HP 25%에서 멈춤
       var d = 2 + Math.floor(maxHp / 200);
@@ -93689,12 +93716,14 @@ function tickMobStatus(m, log, random) {
         log('🗿 <b>[석화]</b> ' + m.name + ' 돌로 굳었습니다! (' + se.stoneCurse + '초)', 'system');
         return;
       }
+      if (k === 'splasher' && se[k] === 1) { delete se[k]; boom = true; return; }
       if (k === 'iceWall' && se[k] === 1) { delete se[k]; log('🧊 ' + m.name + ' 앞의 얼음벽이 무너졌습니다.', 'system'); return; }
-      if (se[k] > 0 && --se[k] <= 0) { delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
+      if (se[k] > 0 && --se[k] <= 0) { delete se[k]; if (!MOB_STATUS_DEF[k].quiet) log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
     });
   }
   m._holdHp = m.currentHp;                                    // 독·출혈·석화 피해로는 깨어나지 않는다
   if (pTotal > 0) log('☠️ <b>[독]</b> ' + m.name + ' <span class="hl-dmg">' + pTotal + '</span> 피해!', 'combat');
+  return boom;
 }
 function _mobHas(m, key) {
   if (!(m && m.statusEffects && m.statusEffects[key] > 0)) return false;
@@ -93969,7 +93998,7 @@ function monsterAttackTime(m,ai,elapsed){
   if(monsterInRange(m)) return elapsed;
   if(!ai.canMove||!mobCanApproach(m)) return 0;
   const joint=mobJoint(m);
-  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'decAgi')?0.25:0); // 민첩성 감소는 겹치지 않고 큰 것만
+  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'slowed')?0.5:_mobHas(m,'decAgi')?0.25:0); // 민첩성 감소와 그림투스 감속은 겹치지 않고 큰 것만
   const step=Math.round((ai.walkMs||1000)*slow);
   const total=(m.walkElapsed||0)+elapsed;
   const cells=Math.min(m.distance-Math.max(1,m.range||1),Math.floor(total/step));

@@ -973,6 +973,25 @@ MOB_STATUS_DEF.decAgi = { name: '민첩성 감소', emoji: '🐢', secs: 40 };
 MOB_STATUS_DEF.stripHelm = { name: '투구 해제', emoji: '👑', secs: 90 };
 // 영원의 혼돈(pre-re): VIT 방어만 0이 되고 장비 방어(DEF)는 그대로다. 보스형에게도 걸린다
 MOB_STATUS_DEF.eternalChaos = { name: '영원의 혼돈', emoji: '🎶', secs: 60, boss: true };
+// 베넘 스플래셔(pre-re): 폭탄을 단 적이 먼저 쓰러지면 터지지 않는다. 스킬 레벨은 m._splashLv
+MOB_STATUS_DEF.splasher = { name: '독 폭탄', emoji: '💣', secs: 2 };
+// 그림투스: 1초 동안 걸음만 50% 느려진다. 때릴 때마다 다시 걸리므로 알림은 내지 않는다
+MOB_STATUS_DEF.slowed = { name: '감속', emoji: '🦶', secs: 1, quiet: true };
+function setMobTimer(m, key, secs) {
+  if (!m.statusEffects) m.statusEffects = {};
+  startMobClock(m);
+  m.statusEffects[key] = secs;
+}
+function splashVenom(p, s, t, lv, DB, log) {
+  var ratio = (500 + lv * 50 + 20 * ((p.skills && p.skills['포이즌 리액트']) || 0)) / 100, sum = 0;
+  var hit = itemTargets(t, 2, t);
+  hit.forEach(function (m) {
+    var d = elemDmg(DB, p.weaponElement, m, plainPhysicalDamage(skillAttack(p, s, m, DB) * ratio, m, s, m.softDef, m.def, true));
+    m.currentHp -= d; sum += d;
+    if (d > 0) applyMobStatus(m, 'poison', { srcLv: p.baseLv, log: log, quiet: m !== t });
+  });
+  return { msg: '💀 <b>[베넘 스플래셔 Lv.' + lv + ']</b> 독 폭발! ' + (hit.length > 1 ? '적 ' + hit.length + '마리에게 총 ' : '') + '<span class="hl-dmg">' + sum + '</span>!', type: 'crit' };
+}
 var CHARM_RACES = ['악마', '인간형', '천사'];
 function mobAgi(m) { return Math.max(0, (m.agi || 0) - (_mobHas(m, 'decAgi') ? m._decAgi || 0 : 0)); }
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
@@ -1005,6 +1024,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '클로즈 컨파인') return (m.distance || 1) > 1 || _mobHas(m, 'confine');
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
   if (name === '민첩성 감소') return _mobHas(m, 'decAgi');
+  if (name === '베넘 스플래셔') return _mobHas(m, 'splasher');
   if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
   if (name === '해머폴') return _mobHas(m, 'stun') || isBossType(m);
   if (name === '턴 언데드') return mobElem(m) !== '불사속성';
@@ -1252,7 +1272,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   if (lost) log('☠️ 독 피해 ' + lost + '.', 'dmg-recv');
   return false;
 }
-// 실제 1초마다 지속 피해와 남은 시간을 처리한다(플레이어 쪽 procPlayerStatusTick과 같은 시계).
+// 실제 1초마다 지속 피해와 남은 시간을 처리한다(플레이어 쪽 procPlayerStatusTick과 같은 시계). 달린 폭탄이 터질 때가 되면 true.
 function tickMobStatus(m, log, random) {
   var se = m.statusEffects; if (!se) return;
   var keys = Object.keys(MOB_STATUS_DEF).filter(function (k) { return se[k] > 0; });
@@ -1268,7 +1288,7 @@ function tickMobStatus(m, log, random) {
   if (!m._seAt || m._seAt > now) m._seAt = now;
   var n = Math.floor((now - m._seAt) / 1000); if (n < 1) return;
   if (n > 5) { n = 5; m._seAt = now; } else m._seAt += n * 1000; // 사냥을 멈춰 둔 시간은 세지 않는다
-  var maxHp = m.maxHp || m.hp, pTotal = 0;
+  var maxHp = m.maxHp || m.hp, pTotal = 0, boom = false;
   while (n-- > 0) {
     if (se.poison > 0) {                                      // 초당 2 + 최대 HP 0.5%, HP 25%에서 멈춤
       var d = 2 + Math.floor(maxHp / 200);
@@ -1287,12 +1307,14 @@ function tickMobStatus(m, log, random) {
         log('🗿 <b>[석화]</b> ' + m.name + ' 돌로 굳었습니다! (' + se.stoneCurse + '초)', 'system');
         return;
       }
+      if (k === 'splasher' && se[k] === 1) { delete se[k]; boom = true; return; }
       if (k === 'iceWall' && se[k] === 1) { delete se[k]; log('🧊 ' + m.name + ' 앞의 얼음벽이 무너졌습니다.', 'system'); return; }
-      if (se[k] > 0 && --se[k] <= 0) { delete se[k]; log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
+      if (se[k] > 0 && --se[k] <= 0) { delete se[k]; if (!MOB_STATUS_DEF[k].quiet) log(MOB_STATUS_DEF[k].emoji + ' ' + m.name + '의 ' + MOB_STATUS_DEF[k].name + ' 상태가 풀렸습니다.', 'system'); }
     });
   }
   m._holdHp = m.currentHp;                                    // 독·출혈·석화 피해로는 깨어나지 않는다
   if (pTotal > 0) log('☠️ <b>[독]</b> ' + m.name + ' <span class="hl-dmg">' + pTotal + '</span> 피해!', 'combat');
+  return boom;
 }
 function _mobHas(m, key) {
   if (!(m && m.statusEffects && m.statusEffects[key] > 0)) return false;
@@ -1567,7 +1589,7 @@ function monsterAttackTime(m,ai,elapsed){
   if(monsterInRange(m)) return elapsed;
   if(!ai.canMove||!mobCanApproach(m)) return 0;
   const joint=mobJoint(m);
-  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'decAgi')?0.25:0); // 민첩성 감소는 겹치지 않고 큰 것만
+  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'slowed')?0.5:_mobHas(m,'decAgi')?0.25:0); // 민첩성 감소와 그림투스 감속은 겹치지 않고 큰 것만
   const step=Math.round((ai.walkMs||1000)*slow);
   const total=(m.walkElapsed||0)+elapsed;
   const cells=Math.min(m.distance-Math.max(1,m.range||1),Math.floor(total/step));

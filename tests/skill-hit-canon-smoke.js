@@ -3,8 +3,9 @@
 const assert = require('assert'), fs = require('fs'), { html } = require('./_item-effect-harness');
 const src = fs.readFileSync('source/item-effects.js', 'utf8');
 const DB = { elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]), items: { 방패: { weight: 10 } } }, G = { battles: [] };
-const F = new Function('G', 'DB', 'log', 'parseItem', 'renderMonsters', 'evaluateMonsterAi', src + '\nreturn { physicalHitRate, weaponRates, CARD_SPELLS, make: code => eval("(" + code + ")") };')(G, DB, () => {}, k => ({ base: DB.items[k], refine: 0 }), () => {}, () => ({ canMove: true }));
+const F = new Function('G', 'DB', 'log', 'parseItem', 'renderMonsters', 'evaluateMonsterAi', src + '\nreturn { splashVenom, physicalHitRate, weaponRates, CARD_SPELLS, make: code => eval("(" + code + ")") };')(G, DB, () => {}, k => ({ base: DB.items[k], refine: 0 }), () => {}, () => ({ canMove: true }));
 function make(name) {
+  if (name === '베넘 스플래셔') return { effect: (p, s, t, lv) => F.splashVenom(p, s, t, lv, DB, () => {}) }; // 피해는 터질 때 난다
   const at = html.indexOf('"' + name + '":{ rank:'); assert(at >= 0, name);
   for (let e = html.indexOf('}}', at); ; e = html.indexOf('}}', e + 1)) { try { return F.make(html.slice(html.indexOf('{', at), e + 2)); } catch (err) { if (!(err instanceof SyntaxError)) throw err; } }
 }

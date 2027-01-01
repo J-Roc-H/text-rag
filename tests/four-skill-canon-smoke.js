@@ -3,7 +3,7 @@
 const assert = require('assert'), fs = require('fs'), { html } = require('./_item-effect-harness');
 const src = fs.readFileSync('source/item-effects.js', 'utf8');
 const DB = { elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]), items: {} }, G = { battles: [], combatTick: 7 };
-const F = new Function('G', 'DB', 'log', 'evaluateMonsterAi', src + '\nreturn { plainPhysicalDamage, mobSoftDef, mobHardDef, mobCanApproach, applyMobStatus, debuffIsIdle, autoGuardBlocks, knockBack, monsterInRange, make: code => eval("(" + code + ")") };')(G, DB, () => {}, m => ({ canMove: !m.plant }));
+const F = new Function('G', 'DB', 'log', 'evaluateMonsterAi', src + '\nreturn { splashVenom, tickMobStatus, monsterAttackTime, plainPhysicalDamage, mobSoftDef, mobHardDef, mobCanApproach, applyMobStatus, debuffIsIdle, autoGuardBlocks, knockBack, monsterInRange, make: code => eval("(" + code + ")") };')(G, DB, () => {}, m => ({ canMove: !m.plant }));
 function make(name) {
   const at = html.indexOf('"' + name + '":{ rank:'); assert(at >= 0, name);
   for (let e = html.indexOf('}}', at); ; e = html.indexOf('}}', e + 1)) { try { return F.make(html.slice(html.indexOf('{', at), e + 2)); } catch (err) { if (!(err instanceof SyntaxError)) throw err; } }
@@ -13,6 +13,7 @@ const stat = { hit: 9999, crit: 0, baseAtk: 100, weaponAtk: 0, matk: 100, int: 1
 const rolls = (seq, fn) => { let i = 0; Math.random = () => seq[Math.min(i++, seq.length - 1)]; try { return fn(); } finally { Math.random = real; } };
 const P = o => ({ baseLv: 50, hp: 100, maxHp: 100, sp: 99, weaponElement: '무속성', weaponType: '카타르', equip: {}, skills: {}, inventory: {}, statusEffects: { hiding: { turns: 9 } }, ...o });
 const cast = (name, lv, mobs, t, st) => { G.battles = mobs; const p = P(), res = rolls([0.5], () => make(name).effect(p, { ...stat, ...st }, t, lv)); return { p, res, lost: mobs.map(m => 1e9 - m.currentHp) }; };
+const boom = (lv, mobs, t) => { G.battles = mobs; const res = rolls([0.5], () => F.splashVenom(P(), stat, t, lv, DB, () => {})); return { res, lost: mobs.map(m => 1e9 - m.currentHp) }; };
 // 1. 그림투스: 대상과 그 둘레 1칸. 나누지 않고 각각 같은 피해, 적마다 따로 빗나간다
 {
   const at = ds => ds.map(d => mob({ distance: d }));
@@ -21,11 +22,25 @@ const cast = (name, lv, mobs, t, st) => { G.battles = mobs; const p = P(), res =
   ms = [mob({ distance: 3, flee: 9999999 }), mob({ distance: 3 })]; r = cast('그림투스', 1, ms, ms[0]); assert.deepStrictEqual(r.lost, [0, 120]); assert.match(r.res.msg, /빗나감 1마리/);
   ms = [mob(), mob({ bossType: '보스형' })]; assert.deepStrictEqual(cast('그림투스', 5, ms, ms[0]).lost, [200, 200], '보스형도 휘말린다');
 }
+// 맞은 적은 1초 동안 걸음만 50% 느려진다. 보스형과 피해가 없던 적은 제외
+{
+  const ms = [mob({ distance: 3 }), mob({ distance: 3, bossType: '보스형' }), mob({ distance: 3, element: '유령속성', elementLv: 4 })]; cast('그림투스', 5, ms, ms[0]);
+  assert.deepStrictEqual(ms.map(m => m.statusEffects.slowed || 0), [1, 0, 0]);
+  const walk = se => { const m = mob({ distance: 9, statusEffects: se }); F.monsterAttackTime(m, { canMove: true, walkMs: 200 }, 1200); return 9 - m.distance; };
+  assert.deepStrictEqual([walk({}), walk({ slowed: 1 }), walk({ slowed: 1, decAgi: 5 }), walk({ decAgi: 5 })], [6, 4, 4, 4]);
+}
 // 2. 베넘 스플래셔: 둘레 2칸, 회피 무시, 맞은 적은 모두 중독(보스형은 피해만)
 {
-  const ms = [mob({ distance: 1 }), mob({ distance: 3, flee: 9999999 }), mob({ distance: 4 }), mob({ distance: 2, bossType: '보스형' })], r = cast('베넘 스플래셔', 10, ms, ms[0]);
+  const ms = [mob({ distance: 1 }), mob({ distance: 3, flee: 9999999 }), mob({ distance: 4 }), mob({ distance: 2, bossType: '보스형' })], r = boom(10, ms, ms[0]);
   assert.deepStrictEqual(r.lost, [1000, 1000, 0, 1000]); assert.deepStrictEqual(ms.map(m => !!m.statusEffects.poison), [true, true, false, false]); assert.match(r.res.msg, /3마리/);
 }
+// 쓰는 순간에는 피해가 없고 12-Lv초 뒤에 한 번만 터진다. 이미 달린 적에게는 자동으로 다시 쓰지 않는다
+for (let lv = 1; lv <= 10; lv++) {
+  const m = mob(), now = Date.now, r = cast('베넘 스플래셔', lv, [m], m); assert.deepStrictEqual([r.lost[0], m.statusEffects.splasher, m._splashLv, F.debuffIsIdle('베넘 스플래셔', m, [m])], [0, 12 - lv, lv, true]);
+  let t = m._seAt, n = 0; Date.now = () => t; try { for (let i = 1; i <= 15; i++) { t += 1000; if (F.tickMobStatus(m, () => {})) { n++; assert.strictEqual(i, 12 - lv); } } } finally { Date.now = now; }
+  assert.strictEqual(n, 1); assert.ok(!F.debuffIsIdle('베넘 스플래셔', m, [m]));
+}
+assert.ok(/if\(tickMobStatus\(m, log\)\) explodeVenom\(p,s,m\);[^\n]*\n\s*if\(m\.currentHp<=0\) continue;/.test(html), '터져서 쓰러진 적은 공격하지 않는다');
 // 3. 슈링크: 막았을 때만 5×오토 가드 레벨 %로 2칸. 맞으면 아무 일도 없다
 {
   const guard = (seq, se, m = mob(), equip = { 방패: '버클러' }) => [rolls(seq, () => F.autoGuardBlocks(P({ equip, statusEffects: se }), m, () => {})), m.distance, Object.keys(m.statusEffects).length];

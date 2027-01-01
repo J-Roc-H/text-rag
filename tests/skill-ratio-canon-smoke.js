@@ -5,6 +5,7 @@ const src = fs.readFileSync('source/item-effects.js', 'utf8'), ref = JSON.parse(
 const DB = { elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]), items: { 가드: { def: 3, weight: 30 } } }, G = { battles: [] };
 const parse = k => { const m = k.match(/^(?:\+(\d+) )?(.*)$/); return { base: DB.items[m[2]], refine: Number(m[1] || 0) }; };
 function make(name) {
+  if (name === '베넘 스플래셔') return { effect: new Function('G', 'DB', src + '\nreturn (p, s, t, lv) => splashVenom(p, s, t, lv, DB, () => {});')(G, DB) }; // 피해는 터질 때 난다
   const at = html.indexOf('"' + name + '":{ rank:'); assert(at >= 0, name);
   for (let e = html.indexOf('}}', at); ; e = html.indexOf('}}', e + 1)) { try { const code = html.slice(html.indexOf('{', at), e + 2); return new Function('G', 'DB', 'log', 'parseItem', 'renderMonsters', 'evaluateMonsterAi', src + '\nreturn ' + code + ';')(G, DB, () => {}, parse, () => {}, ()=>({canMove:true})); } catch (x) { assert(e - at < 4000, name + x); } }
 }
