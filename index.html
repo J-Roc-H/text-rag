@@ -92102,23 +92102,25 @@ function getItemDropBonus(stats) {
 // (마법 피해는 스킬마다 개별 하드코딩), 단위/중첩 규칙을 뒷받침할 근거가 없다
 // (doubleAtkCard). collector는 계속 값을 모아 두므로 근거가 확보되면 나중에 연결한다.
 
-// 카드 종족/속성/크기/보스 배율 -- 기존 평타 raceMul에 이미 더해지던 4줄 그대로.
+// 카드 종족/속성/크기/보스 배율. 평타와 물리 스킬이 함께 쓴다.
 // target(t)에 없는 정보(예: race 미지정 몬스터)는 자동으로 미적용된다(추정하지 않음).
 // 고스트 속성은 몬스터 자료에 '유령속성', 속성표·카드에 '염속성'으로 적혀 있다 -- 같은 속성으로 읽는다
 function elemMapValue(map, element) {
   return (map && map[element === '유령속성' ? '염속성' : element]) || 0;
 }
+// 원작 battle_calc_cardfix: 같은 종류끼리는 더하고, 종류가 다르면 곱한다.
 function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
   if (!stats || !target) return mul;
-  if (stats.cardRaceAtk && target.race && stats.cardRaceAtk[target.race]) mul += stats.cardRaceAtk[target.race] / 100;
-  mul += elemMapValue(stats.cardElemAtk, mobElem(target)) / 100;
-  if (stats.cardSizeAtk && stats.cardSizeAtk[target.size]) mul += stats.cardSizeAtk[target.size] / 100;
-  if (stats.cardBossAtk && isBossType(target)) mul += stats.cardBossAtk / 100;
-  var c = stats.itemEffects && stats.itemEffects.combat;
-  if (c && c.groupAtk && target.group && c.groupAtk[target.group]) mul += c.groupAtk[target.group] / 100;
-  if (c && c.mobAtk && c.mobAtk[target.name]) mul += c.mobAtk[target.name] / 100;
-  if (c && c.rangedAtkPct && stats.isRangedWeapon) mul += c.rangedAtkPct / 100;
-  return mul;
+  var c = stats.itemEffects && stats.itemEffects.combat || {}, of = function (map, key) { return (map && map[key]) || 0; };
+  return [
+    of(stats.cardRaceAtk, target.race),
+    elemMapValue(stats.cardElemAtk, mobElem(target)),
+    of(stats.cardSizeAtk, target.size),
+    of(c.groupAtk, target.group),
+    (c.physicalDamagePct || 0) + (isBossType(target) && stats.cardBossAtk || 0), // bAddClass: Class_All과 Class_Boss는 한 묶음
+    of(c.mobAtk, target.name),
+    stats.isRangedWeapon && c.rangedAtkPct || 0
+  ].reduce(function (m, pct) { return m * (100 + pct) / 100; }, mul);
 }
 
 // ATK% -- 기존 cardAtkMul 그대로. 10=10%(퍼센트 값, 형제 필드 atkPct와 같은 관례).
@@ -92697,15 +92699,14 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
 function plainPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio){
   softDef=mobSoftDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
-  var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
   else if(allowRatio===2 || c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){ // 2: 침투경은 방어 비례 피해가 두 배
     // 침투(방어 비례 피해)는 종족별 부분 방어 무시와 겹치지 않는다
-    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))*(allowRatio===2?2:1)/100));
+    return Math.max(1,Math.floor(raw*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))*(allowRatio===2?2:1)/100));
   }
   var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
   if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
-  return defendedDamage(boosted,hardDef,softDef);
+  return defendedDamage(raw,hardDef,softDef);
 }
 // DB에 공격 간격이 없는 몬스터만 기존 레벨 근사식을 쓴다.
 function monsterSwings(m,clock,elapsed){
