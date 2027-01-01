@@ -52,4 +52,16 @@ assert(items['투 핸드 소드'] && items['투 핸드 액스'] && mig('투핸�
 for (const [o, c] of Object.entries({ 드롭스: '드롭프스', 파밀리어: '퍼밀리어', 미라: '미이라', 매그놀리아: '백련옥', 카하오: '카호', 히밤: '타락한 대신관', '스나이퍼 세실': '스나이퍼', '어쌔신크로스 에레메스': '에레메스 가일', '하이위자드 카트린느': '하이위자드', '하이위자드 카트린느(일반)': '카트린느 케이론', '적색 노버스': '레드 노버스' })) {
   assert(!items[o + ' 카드'] && items[c + ' 카드'].type === '카드', c); assert.strictEqual(ctx.migrateItemKey(o + ' 카드'), c + ' 카드');
   const k = `+7 나이프 [3] <${c}, 드레이크>`; assert.strictEqual(ctx.migrateItemKey(`+7 나이프 [3] <${o}, 드레이크>`), k); assert.strictEqual(ctx.migrateItemKey(k), k); }
+// 12. 같은 원작 아이템이 두 이름이던 16쌍은 하나로(2027-01-01). 개수는 더해지고, 두 번 불러도 같다
+{ const pair = { '어둠의 결정체': ['Crystal of Darkness', '어둠의결정체'], '끈적끈적한 독': ['끈적한 독', '끈적끈적한독'], '끈적끈적한 액체': ['끈적한 점액', '끈적끈적한액체'], '나무 조각': ['나무토막'], 집게발: ['니퍼'],
+    '독 송곳니': ['독니', '독송곳니'], '드래곤의 꼬리': ['드래곤 트레인', '드래곤의꼬리'], '사마귀의 팔': ['맨티스의 다리'], '죽은자의 유품': ['메멘토', '죽은 자의 유품'], '벌의 뒷침': ['벌침', '벌의뒷침'], 성냥: ['성냥개비'],
+    뼈조각: ['스켈레톤의 뼈'], '오리데오콘 망치': ['오리데콘 해머'], '제노크의 이빨': ['이빨'], '동물의 가죽': ['짐승의 가죽', '동물의가죽'], '불타는 심장': ['타오르는 마음', '불타는심장'] };
+  assert.strictEqual(Object.keys(pair).length, 16);
+  for (const [n, olds] of Object.entries(pair)) { const b = { [n]: 1 }; olds.forEach((o, i) => { b[o] = i + 2; }); const sum = Object.values(b).reduce((x, y) => x + y);
+    ctx.migrateItemLedger(b); ctx.migrateItemLedger(b); assert.deepStrictEqual(b, { [n]: sum }, n); } }
+// 13. 한국 서버에서도 이름이 같은 다른 아이템은 합치지 않고 (잡템)을 붙여 나눈다
+{ const mons = Object.values(data('db-monsters.json')), drop = (m, k) => mons.find(x => x.name === m).drops[k];
+  for (const [junk, other, t] of [['보물상자(잡템)', '보물상자', '소모품'], ['회중시계(잡템)', '회중시계', 'Accessory'], ['빨간 머플러(잡템)', '붉은색 머플러', '펫장신구']]) { assert.strictEqual(items[junk].type, '잡템'); assert.strictEqual(items[other].type, t, other); }
+  assert(drop('레이브올마이', '회중시계') && drop('키엘-D-01', '회중시계(잡템)') && drop('디스가이즈', '빨간 머플러(잡템)') && drop('아놀리안', '붉은색 머플러'));
+  assert(items['픽키 카드'] && items['픽키(알) 카드']); }
 console.log('item-name-spacing-smoke OK');

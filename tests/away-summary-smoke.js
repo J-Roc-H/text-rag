@@ -13,7 +13,7 @@ assert.strictEqual(api.AWAY_MODAL_MIN_MS, 5 * 60000);
 
 const summary = {
   kills: 200, exp: 182712, jexp: 93880, zeny: 35010, deaths: 1,
-  items: { '마타 카드': 3, '짐승의 가죽': 75 },
+  items: { '마타 카드': 3, '동물의 가죽': 75 },
   sightings: [{ id: '138', name: '오시리스', map: '모로크 피라미드 4층', phase: 'extrapolate' }],
   events: [
     { kind: 'card', item: '마타 카드', phase: 'sample' },

@@ -24,6 +24,8 @@ function companionNormalize(p) {
   if (!c.advice.lastSaid || typeof c.advice.lastSaid !== 'object') c.advice.lastSaid = {};
   if (!Array.isArray(c.eggs)) c.eggs = [];
   if (!c.autoTame || typeof c.autoTame !== 'object') c.autoTame = {};
+  // 펫이 끼고 있는 장신구도 이름표를 따른다. 안 그러면 뺄 때 없는 아이템이 된다
+  if (c.pet && typeof c.pet.equip === 'string' && typeof migrateItemKey === 'function') c.pet.equip = migrateItemKey(c.pet.equip);
   companionRenameItems(p);
   companionReclaimAccessories(p);
   companionRefundDeferredSkills(p);

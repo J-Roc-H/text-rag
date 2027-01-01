@@ -84,6 +84,14 @@ function withStarter(ctx, p) {
   ctx.companionBeginStarter(p, Math.random);
   assert(!c.starterRoll, '첫 펫이 알 속에 있어도 다시 굴리지 않음');
 }
+{ // 펫이 낀 장신구도 바뀐 이름을 따른다(빨간 머플러 → 붉은색 머플러). 빼면 그 이름으로 가방에 들어온다
+  const { ctx, p } = env({});
+  ctx.migrateItemKey = (k) => (k === '빨간 머플러' ? '붉은색 머플러' : k);
+  p.companions.pet = { key: 'SMOKIE', intimacy: 500, hunger: 50, lastAt: 5, equip: '빨간 머플러' };
+  ctx.companionNormalize(p); ctx.companionNormalize(p);
+  assert.strictEqual(p.companions.pet.equip, '붉은색 머플러');
+  assert(ctx.companionUnequipAccessory(p) && p.inventory['붉은색 머플러'] === 1);
+}
 { // legacy_twice: v9.30 세이브(표시 없는 펫 + 맡긴 알)를 두 번 불러도 그대로
   const { ctx } = env({});
   const p = { inventory: { 'Tropical Banana': 2, '열대의 바나나': 1 }, quests: { tut_06: { state: 'done' } }, hotbar: { 1: { type: 'item', name: 'Tropical Banana' } },

@@ -239,11 +239,10 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Treasure Box": {
+  "보물상자(잡템)": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
+    "emoji": "🧰",
+    "desc": "값비싼 물건이 든 잠긴 보물상자. 열 수는 없고 비싸게 팔린다.",
     "_aegis": "Treasure_Box",
     "buy": 300000,
     "sell": 150000,
@@ -260,11 +259,10 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "Crystal of Darkness": {
+  "어둠의 결정체": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
+    "emoji": "⚫",
+    "desc": "어둠이 결정화된 물질.",
     "_aegis": "Dark_Crystal",
     "buy": 10,
     "sell": 5,
@@ -396,11 +394,10 @@
     "weight": 3,
     "weightSrc": "official"
   },
-  "Pocket Watch": {
+  "회중시계(잡템)": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "원작 데이터(rAthena pre-re). 한글명 미정.",
-    "_krPending": true,
+    "emoji": "⏱️",
+    "desc": "멈춰 버린 회중시계. 착용할 수 없다.",
     "_aegis": "Pocket_Watch",
     "buy": 3420,
     "sell": 1710,
@@ -19488,8 +19485,8 @@
     "buy": 20,
     "sell": 10,
     "reqLv": 80,
-    "weight": 1,
-    "weightSrc": "stub"
+    "weight": 20,
+    "weightSrc": "official"
   },
   "컨티넨탈 가드의 인장": {
     "type": "Accessory",
@@ -20046,20 +20043,11 @@
   "뼈조각": {
     "type": "잡템",
     "emoji": "🦴",
-    "desc": "으스러진 뼈 조각.",
+    "desc": "스켈레톤류에게서 나온 뼛조각.",
     "buy": 0,
-    "sell": 6,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "독송곳니": {
-    "type": "잡템",
-    "emoji": "🦷",
-    "desc": "독이 든 날카로운 이빨.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 116,
+    "weight": 1,
+    "weightSrc": "official"
   },
   "오크의증표": {
     "type": "잡템",
@@ -20139,15 +20127,6 @@
     "desc": "단단한 악어 가죽.",
     "buy": 0,
     "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "동물의가죽": {
-    "type": "잡템",
-    "emoji": "🐾",
-    "desc": "일반적인 동물 가죽.",
-    "buy": 0,
-    "sell": 10,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -20986,24 +20965,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "끈적끈적한독": {
-    "type": "잡템",
-    "emoji": "☠️",
-    "desc": "독성 점액질.",
-    "buy": 0,
-    "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "끈적끈적한액체": {
-    "type": "잡템",
-    "emoji": "💦",
-    "desc": "끈적한 젤 형태 액체.",
-    "buy": 0,
-    "sell": 3,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "끈적이는거미줄": {
     "type": "잡템",
     "emoji": "🕷️",
@@ -21016,11 +20977,11 @@
   "나무 조각": {
     "type": "잡템",
     "emoji": "🪵",
-    "desc": "나무 조각.",
+    "desc": "베어낸 나무의 조각.",
     "buy": 0,
-    "sell": 4,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 30,
+    "weight": 1,
+    "weightSrc": "official"
   },
   "나뭇가지": {
     "type": "잡템",
@@ -21222,15 +21183,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "드래곤의꼬리": {
-    "type": "잡템",
-    "emoji": "🐉",
-    "desc": "드래곤의 긴 꼬리.",
-    "buy": 0,
-    "sell": 90,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "딱딱한껍질": {
     "type": "잡템",
     "emoji": "🐚",
@@ -21417,15 +21369,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "벌의뒷침": {
-    "type": "잡템",
-    "emoji": "🐝",
-    "desc": "벌의 독침.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "보물상자": {
     "type": "소모품",
     "emoji": "📦",
@@ -21496,15 +21439,6 @@
     "desc": "화염에 달궈진 말굽.",
     "buy": 0,
     "sell": 80,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "불타는심장": {
-    "type": "잡템",
-    "emoji": "❤️‍🔥",
-    "desc": "화염 속성 마물의 심장.",
-    "buy": 0,
-    "sell": 150,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -21584,12 +21518,12 @@
   },
   "사마귀의 팔": {
     "type": "잡템",
-    "emoji": "螳",
-    "desc": "날카로운 사마귀의 팔.",
+    "emoji": "🦂",
+    "desc": "낫처럼 날카로운 사마귀의 팔.",
     "buy": 0,
-    "sell": 35,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 98,
+    "weight": 1,
+    "weightSrc": "official"
   },
   "사악한눈물": {
     "type": "잡템",
@@ -21623,11 +21557,11 @@
   "성냥": {
     "type": "잡템",
     "emoji": "🔥",
-    "desc": "성냥개비.",
+    "desc": "불을 붙이는 작은 성냥.",
     "buy": 0,
-    "sell": 5,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 50,
+    "weight": 1,
+    "weightSrc": "official"
   },
   "성수": {
     "type": "소모품",
@@ -21790,15 +21724,6 @@
     "desc": "구미호의 꼬리 아홉 개.",
     "buy": 0,
     "sell": 300,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "어둠의결정체": {
-    "type": "잡템",
-    "emoji": "⚫",
-    "desc": "어둠이 결정화된 물질.",
-    "buy": 0,
-    "sell": 350,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22028,15 +21953,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "죽은 자의 유품": {
-    "type": "잡템",
-    "emoji": "💀",
-    "desc": "이름 모를 죽은 자의 유품.",
-    "buy": 0,
-    "sell": 35,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "죽은 자의 투구": {
     "type": "잡템",
     "emoji": "💀",
@@ -22076,11 +21992,11 @@
   "집게발": {
     "type": "잡템",
     "emoji": "🦀",
-    "desc": "갑각류의 집게발.",
+    "desc": "갑각류 몬스터의 집게발.",
     "buy": 0,
-    "sell": 12,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 57,
+    "weight": 1,
+    "weightSrc": "official"
   },
   "차디찬얼음": {
     "type": "잡템",
@@ -33153,18 +33069,15 @@
     "weightSrc": "official",
     "_aegis": "Monkey_Circlet"
   },
-  "붉은색 머플러": {
-    "type": "갑옷",
-    "emoji": "🥋",
-    "desc": "붉은색 머플러.",
-    "buy": 20,
-    "sell": 10,
-    "def": 0,
-    "slots": 0,
-    "reqLv": 0,
+  "빨간 머플러(잡템)": {
+    "type": "잡템",
+    "emoji": "🧣",
+    "desc": "디스가이즈가 두르고 있던 빨간 머플러.",
+    "_aegis": "Red_Scarf",
+    "buy": 0,
+    "sell": 330,
     "weight": 1,
-    "weightSrc": "stub",
-    "_src": "equipcsv"
+    "weightSrc": "official"
   },
   "뱀모양의 머리카락": {
     "type": "잡템",
@@ -33601,7 +33514,7 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "끈적한 독": {
+  "끈적끈적한 독": {
     "type": "잡템",
     "emoji": "☠️",
     "desc": "끈적하게 들러붙는 독액.",
@@ -33619,7 +33532,7 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "끈적한 점액": {
+  "끈적끈적한 액체": {
     "type": "잡템",
     "emoji": "💧",
     "desc": "몬스터가 흘리는 끈적한 점액.",
@@ -33665,15 +33578,6 @@
     "weight": 1,
     "weightSrc": "official",
     "_stub": true
-  },
-  "나무토막": {
-    "type": "잡템",
-    "emoji": "🪵",
-    "desc": "베어낸 나무의 토막.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 1,
-    "weightSrc": "official"
   },
   "나뭇잎옷": {
     "type": "잡템",
@@ -33918,15 +33822,6 @@
     "weightSrc": "official",
     "_aegis": "Earthworm_The_Dude"
   },
-  "니퍼": {
-    "type": "잡템",
-    "emoji": "🦀",
-    "desc": "갑각류 몬스터의 집게.",
-    "buy": 0,
-    "sell": 57,
-    "weight": 1,
-    "weightSrc": "official"
-  },
   "검은 수정의 조각": {
     "type": "잡템",
     "emoji": "❓",
@@ -34111,7 +34006,7 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "독니": {
+  "독 송곳니": {
     "type": "잡템",
     "emoji": "🦷",
     "desc": "독을 품고 있는 송곳니.",
@@ -34188,10 +34083,10 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "드래곤 트레인": {
+  "드래곤의 꼬리": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "원작 데이터(rAthena pre-re).",
+    "emoji": "🐉",
+    "desc": "드래곤의 긴 꼬리.",
     "_aegis": "Dragon_Train",
     "buy": 1200,
     "sell": 600,
@@ -34421,15 +34316,6 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "맨티스의 다리": {
-    "type": "잡템",
-    "emoji": "🦂",
-    "desc": "맨티스류 몬스터의 낫 모양 다리.",
-    "buy": 0,
-    "sell": 98,
-    "weight": 1,
-    "weightSrc": "official"
-  },
   "맹독초": {
     "type": "소모품",
     "emoji": "☘️",
@@ -34478,10 +34364,10 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "메멘토": {
+  "죽은자의 유품": {
     "type": "잡템",
     "emoji": "🕯️",
-    "desc": "죽음을 상징하는 작은 기념물.",
+    "desc": "이름 모를 죽은 자가 남긴 유품.",
     "buy": 0,
     "sell": 300,
     "weight": 1,
@@ -34768,7 +34654,7 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "벌침": {
+  "벌의 뒷침": {
     "type": "잡템",
     "emoji": "🐝",
     "desc": "벌 몬스터의 독침.",
@@ -35148,7 +35034,7 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "빨간 머플러": {
+  "붉은색 머플러": {
     "type": "펫장신구",
     "emoji": "🧣",
     "desc": "스모키 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
@@ -35242,16 +35128,6 @@
     "sell": 41,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "성냥개비": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 50,
-    "weight": 1,
-    "weightSrc": "official",
-    "_stub": true
   },
   "힐 3레벨": {
     "type": "잡템",
@@ -35367,15 +35243,6 @@
     "desc": "곤충류 몬스터의 겉껍질 조각.",
     "buy": 0,
     "sell": 80,
-    "weight": 1,
-    "weightSrc": "official"
-  },
-  "스켈레톤의 뼈": {
-    "type": "잡템",
-    "emoji": "🦴",
-    "desc": "스켈레톤류에게서 나온 뼛조각.",
-    "buy": 0,
-    "sell": 116,
     "weight": 1,
     "weightSrc": "official"
   },
@@ -35978,16 +35845,6 @@
     "weight": 20,
     "weightSrc": "official"
   },
-  "오리데콘 해머": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 2500,
-    "weight": 40,
-    "weightSrc": "official",
-    "_stub": true
-  },
   "분진": {
     "type": "잡템",
     "emoji": "☁️",
@@ -36195,15 +36052,6 @@
     "weight": 10,
     "weightSrc": "type",
     "_aegis": "Seyren_Card"
-  },
-  "이빨": {
-    "type": "잡템",
-    "emoji": "🦷",
-    "desc": "몬스터의 날카로운 이빨.",
-    "buy": 0,
-    "sell": 132,
-    "weight": 1,
-    "weightSrc": "official"
   },
   "아침이슬을 머금은 이끼": {
     "type": "소모품",
@@ -36507,7 +36355,7 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "짐승의 가죽": {
+  "동물의 가죽": {
     "type": "잡템",
     "emoji": "🟤",
     "desc": "동물에게서 벗겨낸 가죽.",
@@ -36819,10 +36667,10 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "타오르는 마음": {
+  "불타는 심장": {
     "type": "잡템",
     "emoji": "🔥",
-    "desc": "뜨겁게 타오르는 심장 모양의 결정.",
+    "desc": "뜨겁게 타오르는 심장.",
     "_aegis": "Burning_Heart",
     "buy": 924,
     "sell": 462,
@@ -37785,8 +37633,8 @@
     "desc": "무기 레벨 3 제조에 쓰이는 망치. 1회 소비.",
     "buy": 5000,
     "sell": 2500,
-    "weight": 50,
-    "weightSrc": "estimate"
+    "weight": 40,
+    "weightSrc": "official"
   },
   "모루": {
     "type": "잡템",

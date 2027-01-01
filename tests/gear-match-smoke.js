@@ -62,6 +62,9 @@ assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurt
   const load = new Function('DB', 'COMBAT_RECORD_LIMIT', 'VEND_SALES_LOG_LIMIT', 'migrateSkillKeys', 'normalizeBossMode',
     html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) + 'function migrateMonsterLedger(){} function migrateBossRecords(){}\n' +
     ['function canonicalItemName(', 'function buildEquipKey(', 'function parseItem(', 'function migrateItemKey(', 'function migrateItemLedger(', 'function releaseEtcGear(', 'function normalizeSave('].map(h => extractFunction(html, h)).join('\n') + '\nreturn normalizeSave;')({ items }, 100, 100, () => {}, x => x);
+  // 노점에 올려 둔 재고도 새 이름으로 돌려받는다
+  const st = load({ inventory: { '동물의 가죽': 1 }, equip: {}, stall: [{ itemId: '짐승의 가죽', quantity: 5 }] });
+  assert.strictEqual(st.inventory['동물의 가죽'], 6); assert(!('짐승의 가죽' in st.inventory)); assert.deepStrictEqual(st.stall, []);
   const p = load({ inventory: { 데스노트: 1, '바이슨혼': 2 }, equip: { 갑옷: '+7 Greaves', 투구_상단: '바이슨혼', 신발: '베리언트슈즈', 무기: '+5 디스트럭션로드', 악세1: '들소의 뿔', 걸칠것: '머플러' } });
   assert.deepStrictEqual(p.equip, { 신발: '배리언트 슈즈', 무기: Object.values(p.equip).find(x => /스태프 오브 디스트럭션/.test(x)), 악세1: '들소의 뿔', 걸칠것: '머플러' });
   assert.match(p.equip['무기'], /^\+5 스태프 오브 디스트럭션/); assert.strictEqual(p.inventory['+7 그리브 [1]'], 1); assert.strictEqual(p.inventory['들소의 뿔'], 3); assert.strictEqual(p.inventory['사신의 명부'], 1);
