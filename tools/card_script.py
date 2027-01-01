@@ -59,7 +59,8 @@ GEAR_SKILL = {'MO_TRIPLEATTACK': '육합권', 'MO_CHAINCOMBO': '연환전신장'
               'NV_FIRSTAID': '응급치료', 'HW_MAGICPOWER': '마법력 증폭', 'RG_BACKSTAP': '백 스탭', 'AM_ACIDTERROR': '애시드 테러',
               'AM_DEMONSTRATION': '데몬스트레이션', 'MO_EXPLOSIONSPIRITS': '폭기', 'AS_SPLASHER': '베넘 스플래셔',
               'PR_MAGNUS': '마그누스 엑소르시스무스', 'MO_INVESTIGATE': '침투경', 'BS_ADRENALINE': '아드레날린 러쉬', 'MO_EXTREMITYFIST': '아수라 패황권',
-              'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립', 'AS_KATAR': '카타르 수련'}
+              'CG_TAROTCARD': '타로카드 운명의 수레바퀴', 'ITM_TOMAHAWK': '토마호크 던지기', 'ST_FULLSTRIP': '풀 스트립', 'AS_KATAR': '카타르 수련',
+              'AS_GRIMTOOTH': '그림투스', 'SA_DRAGONOLOGY': '드래고놀로지'}
 # 장비 Script는 같은 이름을 대소문자 다르게 적은 곳이 있다(원작은 구분하지 않는다)
 GEAR_ITEMS = {'1765': '오리데오콘 화살', '1753': '강철의 화살', '608': '이그드라실의 씨앗', '622': '무지개색 당근', '530': '막대사탕',
               '510': '파란허브', '605': '안티 페인멘트', '617': '오래된 보라색 상자', '579': '맛좋은 물고기', '12018': '폭죽', '501': '빨간포션',
@@ -80,7 +81,7 @@ JOB_NOW = {'Job_Swordman': ['검사', '소드맨'], 'Job_Merchant': ['상인'], 
            'Job_Acolyte': ['복사'], 'Job_Whitesmith': ['화이트스미스'], 'Job_Creator': ['크리에이터'], 'Job_Lord_Knight': ['로드나이트']}
 NO_JOB = {'Job_Taekwon', 'Job_Ninja', 'Job_Gunslinger', 'Job_Soul_Linker'}   # 게임에 없는 직업
 # PA_SACRIFICE는 게임의 「희생」(사망 1회 방지)과 이름만 같은 다른 스킬이라 잇지 않는다
-SKILL_KO = {'NPC_WIDECONFUSE': '와이드 컨퓨즈', 'NPC_WIDESILENCE': '와이드 사일런스', 'PA_SACRIFICE': '세크리파이스', 'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
+SKILL_KO = {'NJ_HUUMA': '풍마수리검 던지기', 'KN_SPEARSTAB': '스피어 스탭', 'GS_TRACKING': '트래킹', 'NPC_WIDECONFUSE': '와이드 컨퓨즈', 'NPC_WIDESILENCE': '와이드 사일런스', 'PA_SACRIFICE': '세크리파이스', 'NPC_SLOWCAST': '슬로우 캐스트', 'NPC_WIDEBLEEDING': '와이드 블리딩',
             'WZ_FIREPILLAR': '파이어 필라', 'AL_HOLYLIGHT': '홀리 라이트', 'NPC_EARTHQUAKE': '어스퀘이크', 'LK_BERSERK': '버서크',
             'AL_PNEUMA': '뉴마', 'HP_ASSUMPTIO': '아숨프티오',
             'NPC_CRITICALWOUND': '치명적인 상처', 'NPC_ANTIMAGIC': '안티 매직', 'NPC_MAGICMIRROR': '매직 미러', 'NPC_STONESKIN': '스톤 스킨',
@@ -356,6 +357,7 @@ def _gear(f, kind, b, a, no):
     elif b == 'bAtkRate': pass   # 원작 pre-re는 지원하지 않는다(pc.cpp SP_ATK_RATE: "not supported in Pre-Renewal mode")
     elif b == 'bCastrate' and len(a) == 1 and n is None and a[0] != 'getrefine()*-1':   # 값은 감소 %(엔진이 100으로 나눈다)
         return calc('castReduction', (re.fullmatch(r'-([\w()]+/\d+)', a[0]) or [0, f'-({a[0]})'])[1])
+    elif b == 'bDelayRate' and n is None: return calc('delayReduction', (re.fullmatch(r'-\((.+)\)', a[0]) or [0, f'-({a[0]})'])[1])   # 값은 감소 %
     elif b == 'bCastrate' and len(a) == 2 and a[0] == 'AL_HOLYLIGHT': no('홀리 라이트 캐스팅 시간 감소')
     elif b == 'bAddDefMonster' and a[0] == '2048': no('게임에 없는 몬스터에게 받는 피해 증가')
     elif b == 'bAddMonsterIdDropItem': f.setdefault('killDrop', []).append({'item': GEAR_ITEMS[a[0]], 'rate': n / 100, 'mob': GEAR_MOB[a[1]]})
@@ -409,6 +411,7 @@ def _gear(f, kind, b, a, no):
         e = {'item': GEAR_ITEMS[a[0]], 'rate': n / 100}
         if len(a) == 3: e['race'] = RACE[race(a[1])]
         f.setdefault('killDrop', []).append(e)
+    elif b == 'bAutoSpellOnSkill' and a[0] == 'CH_PALMSTRIKE': no('맹호경파산 사용 시 침투경 자동 시전(맹호경파산이 게임에 없음)')
     elif b == 'bAutoSpellOnSkill' and skill(a[0]) and skill(a[1]) and a[2].startswith('max(getskilllv('):
         f.setdefault('skillSpell', []).append({'on': skill(a[0]), 'skill': skill(a[1]), 'lv': 1, 'known': True, 'rate': int(a[3]) / 1000})
     elif b == 'bAutoSpellWhenHit' and skill(a[0]) and _num(a[1]) and 'getrefine()' in a[2]:
@@ -478,7 +481,7 @@ def _card(f, b, a, no):
     elif b == 'bRestartFullRecover': f['fullRevive'] = True
     elif b == 'bSkillAtk' and (a[0] in SKILL_ID or a[0] == 'MG_FIREWALL'): _add(f, 'skillDmg', SKILL[SKILL_ID.get(a[0], a[0])], n)
     elif b == 'bCastrate' and a[0] == 'HW_MAGICPOWER': no('마법력 증폭 캐스팅 시간 감소(이 게임은 캐스팅 없이 바로 쓴다)')
-    elif b == 'bCastrate' and len(a) == 2: _add(f, 'skillCast', SKILL[a[0]], n)
+    elif b == 'bCastrate' and len(a) == 2: _add(f, 'skillCast', SKILL.get(a[0]) or GEAR_SKILL[a[0]], n)
     elif b == 'bAutoSpellWhenHit' and a[0] in CARD_SPELL:
         e = {'skill': CARD_SPELL[a[0]], 'lv': int(a[1]), 'rate': int(a[2]) / 1000}
         if len(a) > 3 and 'BF_MAGIC' in a[3]: e['by'] = 'all'
@@ -506,6 +509,9 @@ def convert(script, items=None, gear=False, card=False):
                 return
         conds.append(dict({'if': w}, **sub))
     if gear:
+        script = re.sub(r'GetSkillLv\(', 'getskilllv(', script or '')
+        # 크리슈나: 배웠으면 그 레벨, 아니면 1레벨 = max(습득 레벨, 1)
+        script = re.sub(r'if \(getskilllv\("(\w+)"\)\)\s*\{\s*bonus3 bAutoSpell,"\1",getskilllv\("\1"\),(\d+);\s*\}\s*else\s*\{\s*bonus3 bAutoSpell,"\1",1,\2;\s*\}', r'bonus3 bAutoSpell,"\1",max(getskilllv("\1"),1),\2;', script)
         for m in re.finditer(r'(\.@\w+)\s*=\s*([^;]+);', script or ''): script = script.replace(m[0], '').replace(m[1], m[2].strip())
     for st in _split(script or ''):
         if st[0] == 'if':
@@ -709,6 +715,7 @@ def _calc_ko(k, e):
     if sub: return {'raceAtk': f'{_rn(sub)} 몬스터에게 주는 물리 피해 +({v})%', 'raceDmgReduce': f'{_rn(sub)}에게 받는 피해 -({v})%',
                     'sizeDmgReduce': f'{sub}에게 받는 피해 -({v})%', 'skillDmg': f'{sub} 피해 +({v})%', 'mdefIgnorePct': f'{sub} 몬스터의 마법 방어 ({v})% 무시'}[k]
     if k == 'castReduction': return f'변동 캐스팅 -({v})%'
+    if k == 'delayReduction': return f'스킬 후딜레이 -({v})%'
     if k == 'meleeReflectPct': return f'근접 물리 피해의 ({v})% 반사'
     if isinstance(e, list) and e[0] == '-' and e[1] == 0: return f'{STAT_KO[k]} {v}'
     return f'{STAT_KO[k]} +({v})' if k in STAT_KO else f'{PCT_KO[k]} +({v})%'

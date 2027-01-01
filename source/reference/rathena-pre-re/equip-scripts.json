@@ -5205,6 +5205,206 @@
       "id": 13303,
       "aegis": "Huuma_Blaze",
       "script": "bonus bUnbreakableWeapon; bonus bAtkEle,Ele_Fire; bonus bDex,-2; bonus3 bAutoSpell,\"MG_FIREBALL\",5,30;"
+    },
+    "에르데": {
+      "id": 16000,
+      "aegis": "Erde",
+      "script": "bonus2 bSkillAtk,\"AM_ACIDTERROR\",20; bonus2 bSkillAtk,\"AM_DEMONSTRATION\",20; bonus bMaxSP,50; bonus bHealPower,10;"
+    },
+    "신사의 지팡이": {
+      "id": 1629,
+      "aegis": "Walking_Stick",
+      "script": "bonus bMatkRate,15; bonus bDex,1;"
+    },
+    "브랜치": {
+      "id": 13150,
+      "aegis": "Branch",
+      "script": ""
+    },
+    "제퓨로스": {
+      "id": 1468,
+      "aegis": "Zephyrus",
+      "script": "bonus bAtkEle,Ele_Wind; bonus2 bAddEff,Eff_Silence,200; bonus3 bAutoSpell,\"MG_THUNDERSTORM\",3,100;"
+    },
+    "아조스": {
+      "id": 1235,
+      "aegis": "Azoth",
+      "script": "bonus bClassChange,300;"
+    },
+    "요괴의 창": {
+      "id": 1477,
+      "aegis": "Spectral_Spear",
+      "script": "bonus2 bAddEle,Ele_Dark,20; bonus2 bAddRace,RC_Demon,20; bonus2 bAddRace,RC_Undead,20; bonus2 bSubEle,Ele_Dark,10; bonus2 bSubRace,RC_Demon,10; bonus2 bSubRace,RC_Undead,10; bonus2 bAddEff2,Eff_Confusion,1000; bonus bHPGainValue,50;"
+    },
+    "롱 메이스": {
+      "id": 1525,
+      "aegis": "Long_Mace",
+      "script": "bonus bLongAtkDef,10;"
+    },
+    "스태프 오브 오르도": {
+      "id": 1648,
+      "aegis": "Staff_Of_Bordeaux",
+      "script": "bonus bMatkRate,15; bonus bInt,2; bonus bDex,1; if (getskilllv(\"SA_DRAGONOLOGY\") == 5) { bonus bUseSPrate,-15; bonus bInt,3; }"
+    },
+    "연검": {
+      "id": 13405,
+      "aegis": "Curved_Sword",
+      "script": "bonus bAspdRate,10; bonus2 bAddEff,Eff_Curse,300;"
+    },
+    "액서사이즈": {
+      "id": 1233,
+      "aegis": "Exercise",
+      "script": "bonus bIgnoreDefRace,RC_Demon; bonus2 bSubRace,RC_Demon,5; bonus2 bSubRace,RC_DemiHuman,-10; bonus2 bSubRace,RC_Player_Human,-10;"
+    },
+    "별운검": {
+      "id": 1140,
+      "aegis": "Byeorrun_Gum",
+      "script": "bonus2 bSubClass,Class_Normal,-10; bonus2 bAddClass,Class_Boss,50; bonus bAllStats,2;"
+    },
+    "새버스": {
+      "id": 1365,
+      "aegis": "Sabbath",
+      "script": "bonus bAtkEle,Ele_Dark; bonus2 bComaRace,RC_Demon,50; bonus2 bCriticalAddRace,RC_Undead,50;"
+    },
+    "크리슈나": {
+      "id": 1284,
+      "aegis": "Krishna",
+      "script": "bonus2 bSkillAtk,\"AS_GRIMTOOTH\",10; if (getskilllv(\"AS_SONICBLOW\")) { bonus3 bAutoSpell,\"AS_SONICBLOW\",getskilllv(\"AS_SONICBLOW\"),5; } else { bonus3 bAutoSpell,\"AS_SONICBLOW\",1,5; }"
+    },
+    "라크리마 스틱": {
+      "id": 1646,
+      "aegis": "La'cryma_Stick",
+      "script": "bonus bInt,4; bonus bMatkRate,15; .@r = getrefine(); bonus bMdef,.@r; bonus2 bSkillAtk,\"WZ_STORMGUST\",.@r; if (.@r>9) bonus2 bCastrate,\"WZ_STORMGUST\",-8;"
+    },
+    "카르도": {
+      "id": 1484,
+      "aegis": "Cardo",
+      "script": "bonus bAspdRate,-10; bonus bDef,getrefine()/2;"
+    },
+    "풍마수리검 명정": {
+      "id": 13304,
+      "aegis": "Huuma_Calm_Mind",
+      "script": "bonus bUnbreakableWeapon; bonus2 bSkillAtk,\"NJ_HUUMA\",30; bonus bNoCastCancel;"
+    },
+    "고독한 솔로의 기타": {
+      "id": 1915,
+      "aegis": "Guitar_Of_Blue_Solo",
+      "script": "bonus bAtkEle,Ele_Water;"
+    },
+    "짓테": {
+      "id": 13008,
+      "aegis": "Jitte_",
+      "script": "bonus bBreakWeaponRate,200;"
+    },
+    "가에볼그": {
+      "id": 1474,
+      "aegis": "Gae_Bolg",
+      "script": "bonus bIgnoreDefRace,RC_Dragon; bonus2 bAddClass,Class_Boss,10;"
+    },
+    "더블바운드": {
+      "id": 1736,
+      "aegis": "Double_Bound",
+      "script": "bonus3 bAutoSpell,\"AC_DOUBLE\",GetSkillLv(\"AC_DOUBLE\"),10;"
+    },
+    "식스 슈터": {
+      "id": 13101,
+      "aegis": "Six_Shooter_",
+      "script": "bonus bHit,-10;"
+    },
+    "더 개리슨": {
+      "id": 13104,
+      "aegis": "The_Garrison",
+      "script": "bonus bHit,-10;"
+    },
+    "혼 오브 힐스리온": {
+      "id": 1825,
+      "aegis": "Horn_Of_Hilthrion",
+      "script": "bonus3 bAutoSpell,\"NPC_CRITICALWOUND\",1,100; bonus4 bAutoSpellOnSkill,\"CH_PALMSTRIKE\",\"MO_INVESTIGATE\",1,100; bonus3 bAutoSpell,\"MO_CALLSPIRITS\",5,100;"
+    },
+    "가름의 발톱": {
+      "id": 1815,
+      "aegis": "Claw_Of_Garm",
+      "script": "bonus bAtkEle,Ele_Dark; bonus bMaxHPrate,-2; bonus2 bAddEff,Eff_Bleeding,200;"
+    },
+    "어둠의 가시나무 지팡이": {
+      "id": 1636,
+      "aegis": "Thorn_Staff",
+      "script": "bonus bInt,3; bonus bDex,3; bonus bMatkRate,20; .@r = getrefine(); bonus2 bIgnoreMdefClassRate,Class_Normal,.@r; bonus2 bIgnoreMdefClassRate,Class_Boss,.@r; bonus bDelayRate,-(.@r*3/2);"
+    },
+    "홀리스틱": {
+      "id": 1631,
+      "aegis": "Holy_Stick",
+      "script": "bonus bAtkEle,Ele_Holy; bonus bMatkRate,15; bonus2 bCastrate,\"AL_HOLYLIGHT\",-25; bonus2 bCastrate,\"PR_TURNUNDEAD\",-25; bonus2 bCastrate,\"PR_MAGNUS\",-25;"
+    },
+    "커틀러스": {
+      "id": 1135,
+      "aegis": "Cutlas",
+      "script": "skill \"SM_BASH\",5; bonus bStr,2; bonus bDef,1;"
+    },
+    "크라스나야": {
+      "id": 1189,
+      "aegis": "Krasnaya",
+      "script": "if (readparam(bStr)>=95) { bonus bBaseAtk,20; }"
+    },
+    "모래폭풍": {
+      "id": 13035,
+      "aegis": "Sandstorm",
+      "script": ""
+    },
+    "풍마수리검 편익": {
+      "id": 13300,
+      "aegis": "Huuma_Bird_Wing",
+      "script": "bonus bUnbreakableWeapon; bonus bAtkEle,Ele_Wind; bonus bDex,-2; bonus bAgi,-1;"
+    },
+    "붓쳐": {
+      "id": 13159,
+      "aegis": "Butcher_",
+      "script": "bonus2 bCriticalAddRace,RC_Brute,10; bonus2 bCriticalAddRace,RC_Player_Doram,10;"
+    },
+    "전기줄": {
+      "id": 1971,
+      "aegis": "Electric_Wire",
+      "script": "bonus bAtkEle,Ele_Wind;"
+    },
+    "네메시스": {
+      "id": 1541,
+      "aegis": "Nemesis",
+      "script": "bonus bAtkEle,Ele_Holy; bonus2 bAddRace,RC_Undead,10; bonus2 bAddRace,RC_Demon,10; bonus3 bAutoSpell,\"AL_CRUCIS\",1+getrefine(),100; autobonus \"{ bonus bBaseAtk,50; }\",10,20000,BF_WEAPON,\"{ specialeffect2 EF_BLOODDRAIN; }\";"
+    },
+    "아이보리 랜스": {
+      "id": 1483,
+      "aegis": "Ivory_Lance",
+      "script": "bonus bAgi,2; bonus bAspdRate,3; bonus2 bAddEff,Eff_Bleeding,300; bonus3 bAutoSpell,\"NPC_CRITICALWOUND\",1,30; skill \"KN_SPEARSTAB\",5;"
+    },
+    "아이보리 나이프": {
+      "id": 13039,
+      "aegis": "Ivory_Knife",
+      "script": "bonus bAgi,2; bonus bAspdRate,3; bonus2 bAddEff,Eff_Bleeding,300; bonus3 bAutoSpell,\"NPC_CRITICALWOUND\",1,30;"
+    },
+    "카마이타치": {
+      "id": 13009,
+      "aegis": "Kamaitachi",
+      "script": "bonus bAtkEle,Ele_Wind; bonus bCritical,3; bonus bAspdRate,3;"
+    },
+    "드리프터": {
+      "id": 13157,
+      "aegis": "Drifter",
+      "script": ""
+    },
+    "롱 바렐": {
+      "id": 13164,
+      "aegis": "Long_Barrel_",
+      "script": "bonus bHit,10; bonus bCritical,20; bonus bAspdRate,-3; bonus3 bAutoSpell,\"GS_TRACKING\",5,20;"
+    },
+    "더스크": {
+      "id": 13153,
+      "aegis": "Dusk",
+      "script": "bonus bHit,10; bonus bCritical,10;"
+    },
+    "THUNDER-P": {
+      "id": 13169,
+      "aegis": "Thunder_P_",
+      "script": "bonus bSplashRange,1; bonus bHit,-5; bonus bAspdRate,20;"
     }
  }
 }

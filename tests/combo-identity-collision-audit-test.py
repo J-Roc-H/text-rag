@@ -120,10 +120,10 @@ def main():
     for c in real_combos['combos']:
         counts[c['status']] = counts.get(c['status'], 0) + 1
     check('D: 전체 variant 수 156(불변)', sum(counts.values()) == 156)
-    check('D: verified 122건(125 - 같은 재료로 합쳐진 3쌍, 2026-12-31)', counts.get('verified') == 122)
+    check('D: verified 127건(원작 드롭을 채우며 5건 더 켜짐, 2027-01-01)', counts.get('verified') == 127)
     check('D: runtime-blocked 11건(identity collision duplicate 10건 + 게임에 없는 서바이버로드 판본 1건)', counts.get('runtime-blocked') == 11)
     check('D: unsupported 2건(이동 속도 · 호박 파이 드롭)', counts.get('unsupported') == 2)
-    check('D: source-needed 21건(재료 이름 연결로 32건 해소)', counts.get('source-needed') == 21)
+    check('D: source-needed 16건', counts.get('source-needed') == 16)
     check('D: meta.statusCounts가 재계산 값과 일치', real_combos['meta']['statusCounts'] == counts)
     check('D: meta.identityCollisionKeys가 8종 전부 포함', set(real_combos['meta']['identityCollisionKeys']) == expected_keys)
     check('D: meta.identityCollisionGroupCount == 9(case 2 묶음 8건: 9/13/34/35/36/57×2/2 + case 3 cross-entry pair 1건: 12+14)',

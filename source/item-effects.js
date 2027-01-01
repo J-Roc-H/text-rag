@@ -399,7 +399,7 @@ function collectItemEffects(p, DB, parseItem, sets) {
       _ITEM_EFF_SIMPLE_STAT_KEYS.forEach(function (k) { vars[k] = Number(p[k]) || 1; });
       Object.keys(card.calc).forEach(function (path) {
         var n = evalGearExpr(card.calc[path], vars), at = path.split('.'), one = {};
-        if (at.length === 1) { addScaled(path, path === 'castReduction' ? n / 100 : n); return; }
+        if (at.length === 1) { addScaled(path, path === 'castReduction' || path === 'delayReduction' ? n / 100 : n); return; }
         if (!n) return;
         one[at[0]] = {}; one[at[0]][at[1]] = n;
         collectSimpleFields(one, source, kind);

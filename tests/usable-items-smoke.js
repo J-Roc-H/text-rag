@@ -29,7 +29,7 @@ assert.deepStrictEqual([use('독약병').ok, use('독약병', { job: '어쌔신'
 
 // 3. 스크롤: 힐은 언제나, 공격은 사냥 중 다음 행동으로만. 배우지 않아도 되고 SP를 쓰지 않는다
 { const { left, p } = use('힐 5레벨'); assert(left === 1 && p.sp === 0); assert.deepStrictEqual(calls, [['힐', 5, null]]); }
-const atk = Object.entries(items).filter(([, v]) => v.useOnEnemy); assert.strictEqual(atk.length, 11);
+const atk = Object.entries(items).filter(([, v]) => v.useOnEnemy); assert.strictEqual(atk.length, 12);
 for (const [k, v] of atk) {
   ctx.G.battles = []; ctx.G._processingManualItem = false; assert.strictEqual(use(k).left, 2, k);
   ctx.G.battles = [{ name: '포링', currentHp: 50 }]; assert.strictEqual(use(k).left, 2, '행동 순서 밖 ' + k);

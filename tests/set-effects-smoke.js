@@ -25,7 +25,7 @@ const mine = (s, id) => s.itemEffects.ledger.filter(e => e.sourceId === id);
 
 // 1. 작동하는 세트 122개: 다 갖추면 켜지고, 하나라도 빠지면 꺼진다
 const on = combos.filter(c => c.status === 'verified'), made = on.filter(c => c.fields);
-assert.strictEqual(on.length, 122); assert(made.length > 70);
+assert.strictEqual(on.length, 127); assert(made.length > 70);
 const keys = new Set(['cond', 'if', 'calc', 'autoBuff', 'hitStatus', 'hurtStatus', 'hitSpell', 'hurtSpell', 'killGain', 'killDrop', 'comaRace']);
 for (const c of on) {
   const over = { job: '로그', dex: 99, skills: { '스트립 아머': 5 } }, s = stats(dress(c, over, -1, { 무기: 10, 걸칠것: 10, 방패: 1, 투구_상단: 1 }));

@@ -874,7 +874,7 @@ def audit_prt_pilot(pilot, maps, monsters, mvp):
 PET_TIERS = ("low", "mid", "high", "rare")
 
 
-PET_TAMABLE_COUNT = 26   # 펫 2단계: 대상과 재료 드롭 몬스터가 모두 게임에 있는 펫
+PET_TAMABLE_COUNT = 27   # 펫 2단계: 대상과 재료 드롭 몬스터가 모두 게임에 있는 펫
 
 
 def audit_pets(pets, monsters, items, talk):

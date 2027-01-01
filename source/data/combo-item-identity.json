@@ -2,9 +2,9 @@
  "sourceCommit": "e985006171d2eb320ee512a653f4c83aea3d81b6",
  "totalItems": 278,
  "statusCounts": {
-  "verified": 257,
-  "unresolved-existing": 19,
-  "missing": 2
+  "verified": 265,
+  "unresolved-existing": 12,
+  "missing": 1
  },
  "items": [
   {
@@ -3717,56 +3717,14 @@
    "rathenaItemId": 1474,
    "rathenaName": "Gae Bolg",
    "rathenaType": "Weapon",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "가에볼그",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 1474 == 게임 「가에볼그」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "슈바이체르샤벨",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "카츠발게르",
-     "signals": [
-      "buy",
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "드래곤슬레이어",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "월광검",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "그랜드 크로스",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Garm_Baby_Card",
@@ -4192,54 +4150,14 @@
    "rathenaItemId": 1631,
    "rathenaName": "Holy Stick",
    "rathenaType": "Weapon",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "홀리스틱",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 1631 == 게임 「홀리스틱」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "월광검",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "헌팅스피어",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "허리케인 퓨리",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "배틀훅",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "크로체 스태프",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Hunting_Spear",
@@ -7206,54 +7124,14 @@
    "rathenaItemId": 2700,
    "rathenaName": "Red Silk Seal",
    "rathenaType": "Armor",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "봉인의 붉은비단",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 2700 == 게임 「봉인의 붉은비단」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "세린의 금반지",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "3주년 기념반지",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "스피리츄얼 링",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "링 오브 플레임로드",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "링 오브 레조넌스",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Rider_Insignia",
@@ -7601,22 +7479,14 @@
    "rathenaItemId": 13035,
    "rathenaName": "Sandstorm",
    "rathenaType": "Weapon",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "모래폭풍",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 13035 == 게임 「모래폭풍」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "배틀포크",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Shadow_Guard",
@@ -8079,57 +7949,14 @@
    "rathenaItemId": 1477,
    "rathenaName": "Spectral Spear",
    "rathenaType": "Weapon",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "요괴의 창",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 1477 == 게임 「요괴의 창」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "미스틸테인",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "블러드액스",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "카츠발게르",
-     "signals": [
-      "buy",
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "드래곤슬레이어",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "월광검",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Spectral_Spear_",
@@ -8814,11 +8641,12 @@
    "rathenaItemId": 4172,
    "rathenaName": "The Paper Card",
    "rathenaType": "Card",
-   "textragKey": null,
-   "status": "missing",
-   "evidenceCase": null,
+   "textragKey": "더 페이퍼 카드",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "드롭 원작 몬스터 ID [1375] 전부 MONSTER_AI_AUDIT.md에 확정된 원작 ID로 등재돼 있지 않음(몬스터 identity 감사가 이 ID들까지 아직 안 갔음 — 이번 아이템 identity 작업의 범위 밖)"
+    "rAthena Id 4172 == 게임 「더 페이퍼 카드」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
    "candidates": []
   },
@@ -8827,59 +8655,14 @@
    "rathenaItemId": 1636,
    "rathenaName": "Thorn Staff of Darkness",
    "rathenaType": "Weapon",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "어둠의 가시나무 지팡이",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 1636 == 게임 「어둠의 가시나무 지팡이」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "월광검",
-     "signals": [
-      "buy",
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "엣지",
-     "signals": [
-      "buy",
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "슈메티",
-     "signals": [
-      "buy",
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "스파이크",
-     "signals": [
-      "buy",
-      "weight",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "스태프 오브 윙",
-     "signals": [
-      "buy",
-      "atk-exact",
-      "slots",
-      "weaponLv"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Thorny_Buckler",
@@ -9560,54 +9343,14 @@
    "rathenaItemId": 1629,
    "rathenaName": "Gentleman's Staff",
    "rathenaType": "Weapon",
-   "textragKey": null,
-   "status": "unresolved-existing",
-   "evidenceCase": null,
+   "textragKey": "신사의 지팡이",
+   "status": "verified",
+   "evidenceCase": "D",
    "evidence": [
-    "_aegis exact match 없음, rAthena 자체 데이터(mob_db 드롭 등) 기반 확정 경로 없음 — 구조적 신호만으로 candidate 생성됨(자동 확정 아님)"
+    "rAthena Id 1629 == 게임 「신사의 지팡이」(shop-canon.json·card-scripts.json 기준표)",
+    "원작 드롭을 채우며 같은 번호의 물건을 게임에 넣음(2027-01-01)"
    ],
-   "candidates": [
-    {
-     "textragKey": "헌팅스피어",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "허리케인 퓨리",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "배틀훅",
-     "signals": [
-      "buy",
-      "slots",
-      "weaponLv"
-     ]
-    },
-    {
-     "textragKey": "크로체 스태프",
-     "signals": [
-      "buy",
-      "weight",
-      "slots"
-     ]
-    },
-    {
-     "textragKey": "네이건",
-     "signals": [
-      "buy",
-      "weight",
-      "weaponLv"
-     ]
-    }
-   ]
+   "candidates": []
   },
   {
    "aegisName": "Wander_Man_Card",
