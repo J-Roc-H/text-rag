@@ -36,6 +36,7 @@ DATA_DIR = os.path.join(BASE, "source", "data")
 WORLD_MAP_SCRIPT_PATH = os.path.join(BASE, "source", "world-map.js")
 AIRSHIP_SCRIPT_PATH = os.path.join(BASE, "source", "airship.js")
 COMPANION_SCRIPT_PATH = os.path.join(BASE, "source", "companion.js")
+HOMUNCULUS_SCRIPT_PATH = os.path.join(BASE, "source", "homunculus.js")
 SERVICE_SCRIPT_PATH = os.path.join(BASE, "source", "services.js")
 UI_HOTFIX_SCRIPT_PATH = os.path.join(BASE, "source", "ui-hotfix.js")
 QUEST_GUIDE_SCRIPT_PATH = os.path.join(BASE, "source", "quest-guide.js")
@@ -77,6 +78,7 @@ BLOCKS = {
     "DB_PRT_PILOT": "db-prt-pilot.json",
     "DB_PETS": "db-pets.json",
     "DB_PET_TALK": "db-pet-talk.json",
+    "DB_HOMUNCULUS": "db-homunculus.json",
     "DB_GATHERING": "db-gathering.json",
     "DB_ARROW_CRAFT": "db-arrow-craft.json",
     "DB_FORGE": "db-forge.json",
@@ -187,7 +189,7 @@ def audit_npcs(npcs, maps, items, shops):
 def audit_production(production, items):
     """제조·파머시 레시피 감사.
 
-    deferred 레시피(예: 호문클루스 엠브리오)는 이번 구현 범위 밖이라
+    deferred 레시피(아직 열지 않은 것)는 구현 범위 밖이라
     재료/결과물 미등록이어도 빌드를 막지 않는다 — UI·실행에 노출되지 않기 때문.
     """
     errors = []
@@ -1002,6 +1004,12 @@ def main():
     if pet_errors:
         raise ValueError("펫 데이터 오류:\n  - " + "\n  - ".join(pet_errors))
     print("OK - pet db audit")
+    homun = parsed["DB_HOMUNCULUS"]
+    lost = {k["food"] for k in homun["kinds"].values()} | {s["item"] for s in homun["skills"].values() if "item" in s}
+    lost -= set(parsed["DB_ITEMS"])
+    if lost:
+        raise ValueError("호문쿨루스 데이터 오류: db-items에 없는 아이템 " + ", ".join(sorted(lost)))
+    print("OK - homunculus db audit")
     pilot_errors = audit_prt_pilot(parsed["DB_PRT_PILOT"], parsed["DB_MAPS"], parsed["DB_MONSTERS"], parsed["DB_MVP_RESPAWN"])
     if pilot_errors:
         raise ValueError("프론테라 시범 맵 데이터 오류:\n  - " + "\n  - ".join(pilot_errors))
@@ -1153,6 +1161,7 @@ def main():
     refine_reveal_script = open(REFINE_REVEAL_SCRIPT_PATH, encoding="utf-8", newline=None).read().rstrip()
     airship_script = open(AIRSHIP_SCRIPT_PATH, encoding="utf-8", newline=None).read().rstrip()
     companion_script = open(COMPANION_SCRIPT_PATH, encoding="utf-8", newline=None).read().rstrip()
+    homunculus_script = open(HOMUNCULUS_SCRIPT_PATH, encoding="utf-8", newline=None).read().rstrip()
     body_close = "</body>"
     count = template.count(body_close)
     assert count == 1, f"{body_close} matched {count} times (expected 1)"
@@ -1173,6 +1182,7 @@ def main():
         f'<script id="refine-reveal-v1">\n{refine_reveal_script}\n</script>\n'
         f'<script id="airship-v1">\n{airship_script}\n</script>\n'
         f'<script id="companion-v1">\n{companion_script}\n</script>\n'
+        f'<script id="homunculus-v1">\n{homunculus_script}\n</script>\n'
         f'{body_close}'
     )
     template = template.replace(body_close, injected, 1)

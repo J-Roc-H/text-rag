@@ -1526,6 +1526,7 @@ const SECOND_CASTS={
   '스피어 마인':{cast:()=>2000,delay:500},
   '바이오 캐니벌라이즈':{cast:()=>2000,delay:500},
   '디스펠':{cast:()=>2000,delay:0},
+  '리저렉션 호문클루스':{cast:()=>2000,delay:0},
   '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
   '턴 언데드':{cast:()=>1000,delay:3000},
   '블리츠 비트':{cast:()=>1500,delay:1000},
@@ -1592,6 +1593,8 @@ function counterattackCount(mobs){
     return ai.canCounterattack&&monsterAlert(m,ai);
   }).length;
 }
+// 호문쿨루스를 노리는 적은 주인을 에워싸지 않는다
+function mobsOnPlayer(p,mobs){ return typeof homunLooksAt==='function'?mobs.filter(m=>!homunLooksAt(p,m)):mobs; }
 // 사거리까지 이동한 시간을 빼고 남은 시간만 공격 시계에 넘긴다.
 function monsterAttackTime(m,ai,elapsed){
   if(monsterInRange(m)) return elapsed;
@@ -1709,7 +1712,7 @@ function combatSkillBlock(name,skill,p,s,t){
   const bow=bowSkillBlock(skill,s);
   if(bow) return bow;
   if(skill.weaponOnly&&p.weaponType!==skill.weaponOnly) return skill.weaponOnly+' 전용 스킬입니다. 무기를 바꿔 주세요.';
-  if(!t&&(skill.weaponOnly||skill.bowShot||SECOND_CASTS[name]||name==='해머폴')) return '전투 중에만 사용할 수 있습니다.';
+  if(!t&&(skill.weaponOnly||skill.bowShot||(SECOND_CASTS[name]&&name!=='리저렉션 호문클루스')||name==='해머폴')) return '전투 중에만 사용할 수 있습니다.';
   if(name==='턴 언데드'&&mobElem(t)!=='불사속성') return '불사속성 적에게만 사용할 수 있습니다.';
   if(name==='블리츠 비트'&&!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
   if(name==='해머폴'&&!itemTargets(t,2,t).some(m=>!isBossType(m)&&!_mobHas(m,'stun'))) return '주변에 스턴을 걸 수 있는 적이 없습니다.';
@@ -2380,6 +2383,8 @@ const CP_SLOTS={cpHelm:['투구_상단','상단 투구'],cpShield:['방패','방
 // 쓸 수 없거나 재료만 버리게 되는 때
 function alchemyBlock(name,skill,p,s,t){
   const cp=CP_SLOTS[skill.buffKey], se=p.statusEffects||{};
+  const homun=typeof homunSkillBlock==='function'&&homunSkillBlock(name,p);
+  if(homun) return homun;
   if(cp) return p.equip?.[cp[0]]?'':cp[1]+josa(cp[1],'을를')+' 착용하세요.';
   if(name==='바이오 캐니벌라이즈'&&se.bioCannon){
     const {lv,units}=se.bioCannon, now=se.bioCannon.map===G.currentMap&&PLANTS[lv]?units.length:0;

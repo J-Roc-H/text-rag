@@ -1201,6 +1201,7 @@ body.work-mode p {
 <script id="db-airships" type="application/json">{{__DATA_DB_AIRSHIPS__}}</script>
 <script id="db-pets" type="application/json">{{__DATA_DB_PETS__}}</script>
 <script id="db-pet-talk" type="application/json">{{__DATA_DB_PET_TALK__}}</script>
+<script id="db-homunculus" type="application/json">{{__DATA_DB_HOMUNCULUS__}}</script>
 <script id="db-gathering" type="application/json">{{__DATA_DB_GATHERING__}}</script>
 <script id="db-maps"       type="application/json">{{__DATA_DB_MAPS__}}</script>
 <script id="db-map-spawns" type="application/json">{{__DATA_DB_MAP_SPAWNS__}}</script>
@@ -1412,6 +1413,7 @@ body.work-mode p {
 <button class="menu-btn" id="ctx-skill" style="display:none" onclick="showSkillModal()">✨ 스킬<i class="tab-badge" id="skill-badge" style="display:none"></i></button>
 <button class="menu-btn" id="quest-btn" style="display:none" onclick="showQuestModal()">📋 퀘스트<i class="tab-badge" id="quest-badge" style="display:none"></i></button>
 <button class="menu-btn" id="ctx-pet" style="display:none" onclick="showCompanionModal()">🐾 펫</button>
+<button class="menu-btn" id="ctx-homun" style="display:none" onclick="showHomunModal()">🧬 호문쿨루스</button>
 <button class="menu-btn pc-only" onclick="showInvModal()">🎒 가방</button>
 <button class="menu-btn pc-only" onclick="showMoreMenu()">☰ 메뉴</button>
 </div>
@@ -1956,6 +1958,7 @@ function loadDB(){
   DB.airships     = j('db-airships');
   DB.pets         = j('db-pets');
   DB.petTalk      = j('db-pet-talk');
+  DB.homunculus   = j('db-homunculus');
   DB.gathering    = j('db-gathering');
   DB.maps         = j('db-maps');
   DB.mapSpawns    = j('db-map-spawns');
@@ -3440,21 +3443,10 @@ const DB_SKILLS = {
   p.statusEffects.cpWeapon={turns:slv*120};
   return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴 방지! (${slv*120}초)`, type:'level-up'};
 }}
-,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", deferred:"homunculus", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스 시스템 해금.", effect:null }
-,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:50, cooldown:3000, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 잠재운다. HP 80% 이상일 때 사용 가능.", effect(p,s,t,slv){
-  return {msg:`😴 <b>[안식]</b> 호문쿨루스를 잠재웠습니다.`, type:'system'};
-}}
-,"콜 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:10, cooldown:5000, req:{"안식":1}, emoji:"🤖", desc:"호문쿨루스를 소환 또는 창조 (Embryo 필요).", effect(p,s,t,slv){
-  if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.homunculus={turns:999, atk:Math.floor(s.int*0.5)};
-  return {msg:`🤖 <b>[콜 호문클루스]</b> 호문쿨루스 소환!`, type:'level-up'};
-}}
-,"리저렉션 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:5, spCost:(l)=>80-6*l, cooldown:10000, req:{"콜 호문클루스":1}, emoji:"💫", desc:"전투불능 호문쿨루스 부활. HP 20~100% 회복.", effect(p,s,t,slv){
-  if(p.statusEffects&&p.statusEffects.homunculus){
-    return {msg:`💫 <b>[리저렉션 호문클루스 Lv.${slv}]</b> 호문쿨루스 부활! HP ${slv*20}%!`, type:'heal'};
-  }
-  return {msg:`💫 <b>[리저렉션 호문클루스]</b> 호문쿨루스가 없습니다.`, type:'miss'};
-}}
+,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스를 다루는 데 필요한 지식입니다. 안식을 배울 수 있습니다.", effect:null }
+,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:1, spCost:50, cooldown:0, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 쉬게 합니다. 호문쿨루스의 HP가 80% 이상일 때만 쓸 수 있고, 쉬는 동안 배고픔이 멈춥니다.", effect(p){ return homunRest(p); }}
+,"콜 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:1, spCost:10, cooldown:0, req:{"안식":1}, emoji:"🤖", desc:"엠브리오 1개로 호문쿨루스를 태어나게 하거나, 쉬고 있는 호문쿨루스를 다시 부릅니다. 리프·아미스트르·필리르·바닐미르 가운데 하나가 무작위로 태어납니다.", effect(p){ return homunCall(p,Date.now()); }}
+,"리저렉션 호문클루스":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>80-6*l, cooldown:0, req:{"콜 호문클루스":1}, emoji:"💫", desc:"쓰러진 호문쿨루스를 일으킵니다. 레벨당 최대 HP의 20%로 일어납니다.", effect(p,s,t,slv){ return homunRevive(p,slv,Date.now()); }}
 
 };
 
@@ -5369,6 +5361,7 @@ function normalizeSave(p){
   migrateBossRecords(p.discoveries);
   // [동반자] 펫·호문쿨루스 상태 보강 (source/companion.js, P3-10)
   if(typeof companionNormalize==='function') companionNormalize(p);
+  if(typeof homunNormalize==='function') homunNormalize(p);
 
   // [데이터 마이그레이션] 인벤의 유령 키 제거.
   // 드롭명이 아이템DB에 없던 시절에 쌓인 것들이라 팔 수도 쓸 수도 없는 죽은 데이터다.
@@ -6329,6 +6322,7 @@ function calcStats(playerOverride){
 
   // ── [ 2-a. 아이템/카드 효과 집계 (P0-B 정본 진입점) ] ──
   let fx = collectItemEffects(p, DB, parseItem);
+  if(typeof homunOwnerBonus==='function') homunOwnerBonus(p, fx);
   // P2-B1: 콤보 매칭·적용은 collectItemEffects 직후, merge 이전에 같은 fx를 확장한다 --
   // 새 세트엔진이나 별도 계산경로를 만들지 않는다(source/combo-engine.js). p는
   // playerOverride(장비비교 candidate clone)일 수 있으므로 항상 이 p를 그대로 넘긴다 --
@@ -7333,10 +7327,10 @@ function getUiState(){
 // 로그가 지나가거나 적 목록을 접어도 위험과 선택지는 주행동 바로 위에 유지한다.
 function combatDanger(p,s){
   if(!p||p.hp<=0||!p.maxHp||!G.battles.some(m=>m.currentHp>0))return '';
-  const count=counterattackCount(G.battles);
+  const foes=mobsOnPlayer(p,G.battles),count=counterattackCount(foes); // 호문쿨루스가 맡은 적은 뺀다
   const low=p.hp<=p.maxHp*0.3;
   let worst=null,damage=0;
-  for(const m of G.battles){
+  for(const m of foes){
     if(!(m.currentHp>0)||!evaluateMonsterAi(m).canCounterattack||mobHeldBy(m)||m.statusEffects?.stoneWait>0)continue;
     const hit=estimatedMonsterBasicDamage(p,s,m);
     if(hit>damage){damage=hit;worst=m;}
@@ -8979,7 +8973,7 @@ function huntTick(){
       let _min=Math.max(0,(_o.respawnMin!=null?_o.respawnMin:0))*1000;
       let _max=Math.max(0,(_o.respawnMax!=null?_o.respawnMax:2))*1000;
       if(_max<_min)_max=_min;
-      let _rd=_min+Math.floor(Math.random()*(_max-_min+1));
+      let _rd=Math.round((_min+Math.floor(Math.random()*(_max-_min+1)))*homunSearchMul(p)); // 긴급 회피: 걸음이 빨라진다
       G.lastRespawnDelay=_rd;
       G.nextSpawnAt=Date.now()+_rd;
       if(_rd>=1000) log(`💤 주변이 조용해졌다... (다음 몬스터 리젠까지 ${Math.round(_rd/1000)}초)`,'system');
@@ -9098,7 +9092,7 @@ const BUFF_DEFS = {
   cpShield:      { emoji:'🛡️', name:'CP 쉴드',        cat:'positive', desc:'방패가 부서지지 않음' },
   cpArmor:       { emoji:'🛡️', name:'CP 아머',        cat:'positive', desc:'갑옷이 부서지지 않음' },
   cpWeapon:      { emoji:'⚔️', name:'CP 웨폰',        cat:'positive', desc:'무기가 부서지지 않음' },
-  homunculus:    { emoji:'🧬', name:'호문클루스',       cat:'positive', desc:'마법 생명체 소환 중' },
+  homunculus:    { emoji:'🧬', name:'호문쿨루스',       cat:'positive', desc:'곁에서 함께 싸웁니다' },
   bioCannon:     { emoji:'🌿', name:'바이오 캐니벌',    cat:'positive', desc:'식물 자동 공격 중' },
   spiritSphere:  { emoji:'🔵', name:'기 구체',          cat:'positive', desc:'기 구체 보유 중' },
   // ─── 중립 ───
@@ -9125,9 +9119,10 @@ function renderStatusHUD(){
   let hud = document.getElementById('buff-hud');
   if(!hud) return;
   let p = G.player;
-  if(!p || !p.statusEffects){ hud.innerHTML=''; return; }
+  if(!p){ hud.innerHTML=''; return; }
 
-  let se = p.statusEffects;
+  const homun=homunHud(p);
+  let se = {...p.statusEffects,...(homun?{homunculus:homun}:{})};
   let keys = Object.keys(se);
   if(!keys.length){ hud.innerHTML=''; delete hud.dataset.open; return; }
 
@@ -9139,8 +9134,8 @@ function renderStatusHUD(){
     const emoji=def.emoji||'✦', name=def.name||k;
     const seconds=val.turns, count=val.count;
     const sphere=k==='spiritSphere';
-    const short=sphere?'×'+val:count!=null?count+'회':seconds!=null?seconds+'초':'∞';
-    const details=sphere?val+'개':[
+    const short=val.short?val.short:sphere?'×'+val:count!=null?count+'회':seconds!=null?seconds+'초':'∞';
+    const details=val.details?val.details:sphere?val+'개':[
       count!=null?count+'회':'',seconds!=null?seconds+'초':''
     ].filter(Boolean).join(' · ');
     const warning=seconds!=null&&seconds<=5?' expiring':'';
@@ -9149,7 +9144,7 @@ function renderStatusHUD(){
       '" data-effect="'+k+'" aria-expanded="'+active+'" aria-label="'+name+' '+details+'">'+
       '<span class="buff-emoji">'+emoji+'</span><span class="buff-turns">'+short+'</span>'+
       '<span class="buff-label"><b>'+emoji+' '+name+'</b><br>'+(def.desc||'')+
-      (details?'<br>'+details+(sphere?'':' 남음'):'')+'</span></button>';
+      (details?'<br>'+details+(sphere||val.details?'':' 남음'):'')+'</span></button>';
   });
   if(!se[hud.dataset.open]) delete hud.dataset.open;
   hud.onclick=e=>{
@@ -9389,7 +9384,8 @@ function awardKillReward(p, mon, set, stats, deferLevel=false){
     noteBossDefeat(mon);
     logMvpDefeat(mon);
   }
-  const {exp,jexp}=monsterExp(p,mon,set,stats);
+  const full=monsterExp(p,mon,set,stats);
+  const {exp,jexp}=typeof homunShareExp==='function'?homunShareExp(p,mon,full.exp,full.jexp):full; // 호문쿨루스 몫
   p.records.totalExp+=exp;
   log(`✨ EXP +${exp} JEXP +${jexp}`, 'system lg-detail');
   const [low,high]=mon.zeny||[0,0];
@@ -9664,6 +9660,7 @@ function processTurn(){
         if(report&&reason) explain(name,reason);
         return !reason;
       }
+      if(effSkills['리저렉션 호문클루스']&&homunWantsRevive(p)&&affordable('리저렉션 호문클루스')) return '리저렉션 호문클루스';
       const threshold=p.options.healHpPct??60;
       if(threshold>0 && p.hp<p.maxHp*threshold/100){
         for(const name of ['힐','응급치료']){
@@ -9969,6 +9966,9 @@ function processTurn(){
     }
   }
 
+  // ── 호문쿨루스 차례: 쓰러뜨린 적은 바로 아래 공용 처리가 보상한다 ──
+  if(!bledOut&&typeof homunTurn==='function') homunTurn(p,s.aspdDelay);
+
   // ── [ 몬스터 처치 및 보상 획득 로직 ] ──
   // 스킬로 잡은 대상은 위에서 보상을 받고 이미 목록에서 빠졌다
   if(t.currentHp<=0&&G.battles.includes(t)){
@@ -9991,7 +9991,7 @@ function processTurn(){
 
   // 몬스터별 공격 간격과 이번 교전에서 남은 시간을 사용한다.
   function runMonsterTurn(p, s){
-  const fl=combatFlee(s,counterattackCount(G.battles)); let dd=false;
+  const fl=combatFlee(s,counterattackCount(mobsOnPlayer(p,G.battles))); let dd=false;
   for(let i=0;i<G.battles.length;i++){
     let m=G.battles[i];
     if(m.currentHp<=0) continue; // 사망 몬스터 공격 차단
@@ -10028,7 +10028,8 @@ function processTurn(){
     }
     // ── [ 원거리 시스템: 거리 좁히기 ] ──
     let mobSk=null, attackTime=s.aspdDelay;
-    if(!monsterInRange(m)){
+    const onHomun=typeof homunFaces==='function'&&homunFaces(p,m);
+    if(!monsterInRange(m)&&!(onHomun&&homunNear(m))){
       mobSk=rollMobInflict(m,true);
       if(!mobSk){
         attackTime=monsterAttackTime(m,aiDecision,s.aspdDelay);
@@ -10048,6 +10049,7 @@ function processTurn(){
     const field=combatWorld.gravity;
     if(field&&!isBossType(m)&&Math.abs((m.distance||1)-field.center)<=2) attackTime*=1-field.level*0.05;
     const attackCount=mobSk?1:monsterSwings(m,m,attackTime);
+    if(onHomun){ homunTake(p,m,attackCount,mobSk); continue; }
     // Perfect Dodge: LUK/10 % 확률로 해당 몬스터의 모든 공격 회피
     if(attackCount > 0 && !mobSk && s.pd > 0 && Math.random()*100 < s.pd){
       if(efficiency) efficiency.perfect+=attackCount;
@@ -10324,6 +10326,7 @@ function loadArrow(n){
 }
 function useItem(n,auto=false){
   if(DB.items[n]&&DB.items[n].ammo) return auto?false:loadArrow(n);
+  if(n==='현자의 돌'){ if(!auto) setTimeout(showHomunModal,0); return false; } // 진화는 호문쿨루스 창에서 고른다
   { let _pi=DB.items[n], _pp=G.player; // [펫 2단계] 개수를 줄이기 전에 처리 — 대상이 없으면 재료가 줄지 않는다
     if(_pi&&_pp&&(_pp.inventory[n]||0)>0&&(_pi.effect==='tame'||_pi.effect==='incubator')){
       if(auto) return false;
@@ -16137,6 +16140,7 @@ function awaySummaryLines(summary, full){
   if(summary.deaths) ev.push(`💀 ${summary.deaths}회 쓰러짐 · 경험치 손실 ${(summary.expLoss||0).toLocaleString()} EXP`);
   if(summary.deathStop) ev.push('🛑 같은 사냥터에서 처치 없이 두 번 쓰러져 자동사냥을 멈췄습니다.');
   if(summary.companion) ev.push(summary.companion);
+  if(summary.homun) ev.push(summary.homun);
   if(m.potOut) ev.push('🧪 자동 회복약이 떨어졌다 — 보충 필요');
   if(ev.length){ L.push('<b>주요 사건</b>'); ev.forEach(x=>L.push('&nbsp;&nbsp;' + x)); }
   let keys = Object.keys(summary.items||{});
@@ -16167,6 +16171,7 @@ function showAwaySummaryModal(summary){
 function processOfflineTicks(elapsedMs, resume = true) {
   // [동반자] 헤드리스 표본이 시계를 과거로 돌리기 전에, 실제 시각으로 펫 시간을 한 번만 진행 (P3-10)
   let companionRes = (G.player && typeof companionAdvance==='function') ? companionAdvance(G.player, Date.now()) : null;
+  const homunStart = G.player ? homunAwayStart(G.player, Date.now()) : null;
   if(!G.autoHunt || !G.player || G.huntRest) return;
   if((getMap(G.currentMap)||{}).bossRoom){ log('🔮 보스 방에서는 자리를 비운 동안의 사냥이 진행되지 않습니다.','system'); return; }
   let huntMap = G.currentMap; // 오프라인 처리 전 사냥 맵 저장
@@ -16192,6 +16197,7 @@ function processOfflineTicks(elapsedMs, resume = true) {
   summary.used = offlineUsage(inv0, p.inventory, summary.items);
   const restMs = effMs - sampleMs;
   if(restMs >= tickMs) extrapolateOffline(p, summary, kc0, restMs, sampleMs, huntMap);
+  summary.homun = homunAwayLine(p, homunStart, summary, sampleMs);
   let ns = calcStats(); p.maxHp = ns.maxHp; p.maxSp = ns.maxSp;
   p.hp = Math.min(p.hp, p.maxHp); p.sp = Math.min(p.sp, p.maxSp);
 
@@ -20218,7 +20224,7 @@ const HOTBAR_KEYS = ['q','w','e','r','a','s','d','f','z','x','c','v'];
 const MANUAL_SKILLS=new Set(['죽은척하기','몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
         '파머시','화살 제조','단검 제작','검 제작','양손검 제작','도끼 제작','너클 제작','메이스 제작','창 제작',
         '철 제조','속성석 제조','강철 제조','노점 개설',
-        '포션 피쳐']);
+        '포션 피쳐','콜 호문클루스','안식','리저렉션 호문클루스']);
 function canAutoSkill(name){
   const sk=DB.skills[name];
   return sk&&['액티브','버프'].includes(sk.type)&&typeof sk.effect==='function'&&!MANUAL_SKILLS.has(name);

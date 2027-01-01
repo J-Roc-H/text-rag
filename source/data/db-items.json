@@ -169,7 +169,7 @@
   "현자의 돌": {
     "type": "소모품",
     "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re).",
+    "desc": "호문쿨루스를 진화시키는 돌. 친밀도가 911 이상일 때 호문쿨루스 창에서 쓴다.",
     "_aegis": "Stone_Of_Intelligence_",
     "buy": 100000,
     "sell": 50000,
@@ -38740,6 +38740,16 @@
     "weightSrc": "estimate"
   },
 
+  "엠브리오": {
+    "type": "잡템",
+    "emoji": "🥚",
+    "desc": "생명의 씨앗으로 빚은 인공 생명의 배아. 콜 호문클루스로 호문쿨루스가 태어난다.",
+    "buy": 10,
+    "sell": 5,
+    "weight": 10,
+    "weightSrc": "official",
+    "_aegis": "Germination_Breed"
+  },
   "유리관": {
     "type": "잡템",
     "emoji": "🧪",

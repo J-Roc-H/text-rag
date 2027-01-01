@@ -1052,6 +1052,14 @@ function svcCraftBlock(p,r,o){
   return (p.sp||0)<svcCraftSp(p,r)?'SP 부족':'';
 }
 function svcCraftOutText(r,n){ return Object.entries(r.out).map(([k,v])=>`${k} ${(v*n).toLocaleString()}개`).join(', '); }
+// 호문쿨루스 조언: 지금 재료로 만들 수 있는 약과, 재료를 그냥 팔 때보다 하나에 얼마나 남는지
+window.homunCraftChoices=function(p,s){
+  const none={stone:'',star:0}, worth=list=>Object.entries(list).reduce((sum,[k,n])=>sum+((DB.items[k]||{}).sell||0)*n,0);
+  return svcCraftRecipes('파머시').filter(r=>!svcCraftBlock(p,r,none)).map(r=>{
+    const rate=svcCraftRate(svcCraftOdds(p,s,r,none));
+    return {name:r.name,rate,count:svcCraftMax(p,r,none),gain:worth(r.out)*rate/100-worth(svcCraftCost(p,r,none))};
+  });
+};
 // 파는 사람이나 주는 퀘스트를 데이터에서 찾는다
 function svcCraftSource(item){
   let sold=Object.keys(DB.npcs||{}).filter(k=>{

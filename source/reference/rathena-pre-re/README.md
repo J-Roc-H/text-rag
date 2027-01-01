@@ -113,3 +113,13 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | 내용 | 장비·소모품의 원작 번호·구매가·판매가·요구 레벨(`base`), 도시별 원작 판매품(`shops`), 원작에 없지만 남긴 판매품(`keep`) |
 | 쓰는 곳 | `tests/shop-canon-smoke.js`가 `db-items.json`·`db-npcs.json`과 대조한다 |
 | 무기 직업 제한 | `weaponJobs` 224종(원작 `Jobs`·`Gender`), `ownWeaponJobs` 9종(원작에 없는 게임 고유 무기라 예전 조건 그대로) |
+
+## homunculus_db.yml · exp_homun.yml · homunculus_skills.yml (2027-01-01 추가, 호문쿨루스)
+
+| 항목 | 값 |
+|---|---|
+| source | https://github.com/rathena/rathena `db/pre-re/homunculus_db.yml`, `db/pre-re/exp_homun.yml`, `db/pre-re/skill_db.yml` |
+| commit | `e5950dab6c281c64e8008e32d05d69f531c243ae` |
+| 내용 | 앞의 둘은 원문 그대로. `homunculus_skills.yml`은 `skill_db.yml`에서 호문쿨루스 스킬 16종과 주인 스킬 4종만 옮긴 부분 |
+| 쓰는 곳 | `tools/build_homunculus_db.py` -> `source/data/db-homunculus.json`, `tests/homunculus-canon-test.py`가 대조한다 |
+| 함께 읽은 소스(복제 안 함) | `src/map/homunculus.cpp`·`status.cpp`·`battle.cpp`·`mob.cpp`·`skill.cpp`, `src/map/skills/homunculus/`, `conf/battle/homunc.conf` |

@@ -1,6 +1,5 @@
 'use strict';
-// 호문쿨루스 차수 전까지 미룬 알케미스트 스킬 4종 (2026-12-11 결정).
-// 껍데기 스킬(효과 없음)을 배우지 못하게 막고, 이미 배운 세이브는 쓴 포인트를 돌려준다.
+// 아직 열지 않은 스킬(deferred)은 배우지 못하고, 이미 배운 세이브는 쓴 포인트를 돌려받는다.
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -20,11 +19,8 @@ function env() {
   return { ctx, logs };
 }
 
-// template_marks_exactly_four: 4종만 deferred, 다른 스킬은 아님
-{
-  const marked = [...html.matchAll(/,"([^"]+)":\{ rank:\d+, job:"[A-Z_]+", type:"[^"]+", deferred:"homunculus"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(marked.sort(), DEFERRED.slice().sort());
-}
+// 호문쿨루스가 열려 미룬 스킬은 없다. 환불 경로는 앞으로 미룰 스킬을 위해 남아 있다
+assert(!/ deferred:"/.test(html), '미룬 스킬이 남아 있음');
 
 // wiring: 학습·스킬 창·에디터 MAX 모두 deferred를 건너뛴다
 {

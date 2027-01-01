@@ -69,7 +69,7 @@ function companionShowRefundNotice(p) {
   const n = p && p.companions && p.companions.refundNotice;
   if (!n) return;
   delete p.companions.refundNotice;
-  if (typeof log === 'function') log(`🧬 호문쿨루스 스킬(${n.names.join('·')})은 호문쿨루스가 구현될 때까지 닫아 둡니다. 쓴 스킬 포인트 <b>${n.points}점</b>을 돌려드렸습니다.`, 'system');
+  if (typeof log === 'function') log(`🧬 닫아 두었던 스킬(${n.names.join('·')})에 쓴 포인트 <b>${n.points}점</b>을 돌려드렸습니다. 호문쿨루스 스킬은 지금 배울 수 있습니다.`, 'system');
   if (typeof notify === 'function') notify(`스킬 포인트 ${n.points} 환불`, 'gold');
 }
 
@@ -946,14 +946,14 @@ function companionTameSectionHtml(p) {
         <button class="m-btn${on[n] ? ' ok' : ''}" onclick="companionUi('autoTame','${key}')">만나면 던지기 ${on[n] ? '켬' : '끔'}</button></div>`;
     }).join('');
 }
+var COMPANION_CSS = '<style>.cmp-sub{font-size:11px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
 function showCompanionModal() {
   const p = typeof G !== 'undefined' && G.player;
   if (!p || typeof openModal !== 'function') return;
   companionNormalize(p);
   companionTickOnline(p, Date.now(), false);
   const pet = p.companions.pet, on = p.companions.advice.on;
-  const css = '<style>.cmp-sub{font-size:11px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
-  const body = `${css}<div style="font-size:12px;line-height:1.7;text-align:left">${companionPetSectionHtml(p)}${companionEggSectionHtml(p)}${companionTameSectionHtml(p)}</div>`;
+  const body = `${COMPANION_CSS}<div style="font-size:12px;line-height:1.7;text-align:left">${companionPetSectionHtml(p)}${companionEggSectionHtml(p)}${companionTameSectionHtml(p)}</div>`;
   openModal('🐾 펫', body, (pet ? [
     { label: '🐾 어디서 사냥할까?', action: () => { if (typeof showHuntPicks==='function') showHuntPicks(); else if (typeof calcStats === 'function') companionPetAdvice(p, calcStats(), 'ask'); } },
     { label: on ? '🔕 조언 끄기' : '🔔 조언 켜기', action: () => { p.companions.advice.on = !on; if (typeof saveLocal === 'function') saveLocal(); } },
@@ -963,12 +963,18 @@ function showCompanionModal() {
 // 사냥 밖(마을 등)에서도 펫 시간이 흐르도록 1분마다 진행 + 준비물 조언 + 가끔 혼잣말.
 // 접속 인사는 게임 화면에 처음 들어왔을 때 한 번. 헤드리스·테스트(vm)에는 타이머가 없다.
 if (typeof setInterval === 'function' && typeof window !== 'undefined') {
-  let lastMinute = 0, greetedFor = null;
+  let lastMinute = 0, lastHomun = Date.now(), greetedFor = null;   // 들어온 직후에는 펫이 먼저 말한다
   setInterval(function () {
     if (typeof G === 'undefined' || !G.player || companionIsReplay()) { companionSyncButton(); return; }
     const p = G.player, now = Date.now();
     companionSyncButton();
     companionShowRefundNotice(p);
+    homunSyncButton();
+    if (now - lastHomun >= 60000) {
+      lastHomun = now;
+      homunTickOnline(p, now);
+      if (typeof calcStats === 'function') homunAdvice(p, calcStats());
+    }
     if (!p.companions || !p.companions.pet) return;
     if (greetedFor !== p) { greetedFor = p; companionPetTalk(p, 'connect', now, { urgent: true }); }
     if (now - lastMinute < 60000) return;
