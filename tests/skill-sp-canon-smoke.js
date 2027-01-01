@@ -20,5 +20,5 @@ for (let m; (m = row.exec(html));) {
   assert(ref.skills[name], `기준표에 없는 스킬 ${name}`); assert.deepStrictEqual(got, ref.skills[name][1], name);
 }
 assert.deepStrictEqual([...seen].sort(), Object.keys(ref.skills).concat(Object.keys(ref.own).filter(n=>n!=='육합권'),Object.keys(advanced)).sort());
-assert(seen.size === 229 && Object.keys(ref.own).length === 4);
+assert(seen.size === 230 && Object.keys(ref.own).length === 4);
 console.log('OK - 스킬 SP', Object.keys(ref.skills).length, '종 원작과 일치');

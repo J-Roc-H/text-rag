@@ -1455,6 +1455,14 @@ function knockBack(m,cells){
   m.walkElapsed=0;
   return cells;
 }
+// 리플렉트 쉴드: 방패를 들고 근거리 물리 피해(평타·스킬)를 받으면 10+3×레벨 %를 되돌린다. 마법과 원거리는 제외
+function reflectShieldBack(p,m,damage,log,ranged){
+  const rs=p.statusEffects?.reflectShield;
+  if(!rs||!p.equip?.['방패']||!(damage>0)||ranged||(m.range||1)>3) return 0;
+  const back=Math.max(1,Math.floor(damage*(rs.rate||0)));
+  m.currentHp-=back; log('🔄 <b>[리플렉트 쉴드]</b> '+back+' 반사!','dmg-dealt');
+  return back;
+}
 // 오토 가드 레벨별 방어 확률(%). 원작 status.cpp: 레벨마다 5·5·4·4·3·3·2·2·1·1씩 쌓인다
 const AUTO_GUARD_PCT=[5,10,14,18,21,24,26,28,29,30];
 // 오토 가드로 막았는가(평타와 물리 스킬. 마법은 못 막는다). 슈링크 중이면 막을 때 5×오토 가드 레벨 % 확률로 2칸 밀쳐낸다

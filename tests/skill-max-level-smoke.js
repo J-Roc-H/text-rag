@@ -7,7 +7,7 @@ for (const m of html.matchAll(/^ *,?\s*"([^"\n]+)":\s*\{ rank:\d, ?job:"\w+", ?t
   const r = m[2].match(/req:(\{[^}]*\})/); if (r) for (const [n, lv] of Object.entries(JSON.parse(r[1]))) reqs.push([m[1], n, lv]);
 }
 for (const [n, [, lv]] of Object.entries(ref)) assert.strictEqual(max[n], lv, n);
-assert.strictEqual(Object.keys(ref).length, 217);
+assert.strictEqual(Object.keys(ref).length, 218);
 for (const [who, n, lv] of reqs) assert(max[n] >= lv, `${who}의 선행 ${n} Lv.${lv}를 채울 수 없다`);
 const fn = new Function(extractBetween(html, 'function refundOverMaxSkills', '// 버전과 무관하게') + '\nreturn refundOverMaxSkills;')();
 const S = Object.fromEntries(Object.entries(max).map(([n, m]) => [n, { maxLv: m }]));
