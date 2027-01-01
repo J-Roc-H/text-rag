@@ -41,14 +41,15 @@ const assert=require('node:assert/strict');
    const cases=weapons?[[true,30,{}],[true,30,{무기:upgrade}]]:
      growth?[[true,30,{}],[true,30,armor],[true,40,{}],[true,40,armor]]:[[false,30,{}],[true,30,{}]];
    for(const [auto,baseLv,gear] of cases){
-    const row={job,auto,baseLv,armored:gear===armor,byMob:{},kills:0,deaths:0,timeout:0,ms:0,killMs:0,sp:0,casts:0,failed:0,zeny:0,arrows:0};
+    const row={job,auto,baseLv,armored:gear===armor,byMob:{},kills:0,deaths:0,timeout:0,ms:0,killMs:0,sp:0,casts:0,failed:0,missed:0,zeny:0,arrows:0};
     const effect=DB.skills[active].effect;
     DB.skills[active].effect=function(p,s,t,lv){
      const before=p.zeny;
      const result=effect.call(this,p,s,t,lv);
      row.casts++;row.sp+=getSkillSpCost(typeof this.spCost==='function'?this.spCost(lv):this.spCost,s);
      row.zeny+=before-p.zeny;
-     if(result?.type==='miss') row.failed++;
+     // 빗나감은 정상 판정이고, 그 밖의 실패(제니 부족 등)와 따로 센다
+     if(result?.type==='miss') row[/빗나/.test(result.msg)?'missed':'failed']++;
      return result;
     };
     for(let trial=0;trial<5;trial++){
@@ -112,7 +113,8 @@ const assert=require('node:assert/strict');
   }
   assert.ok(r.casts>0,r.job);
   if(r.job==='상인'){
-   assert.equal(r.failed,0);
+   assert.equal(r.failed,0); // 제니가 모자라 실패한 적은 없다. 빗나가도 제니는 쓴다
+   assert.ok(r.missed<r.casts/2);
    assert.equal(r.zeny,5*2000);
    assert.equal(r.casts,10);
   }
