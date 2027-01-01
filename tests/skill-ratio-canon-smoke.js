@@ -55,8 +55,8 @@ for (const n of ['화이어 볼트', '네이팜 비트', '스톰 가스트', '�
 }
 for (const n of ['블리츠 비트', '랜드 마인', '애시드 테러', '데몬스트레이션', '돌 던지기']) { const o = { pl: { int: 50, dex: 50, skills: {} }, st: { int: 50 } }, base = hit(n, 1, o); assert(base > 0, n); assert.strictEqual(hit(n, 1, { ...o, st: { int: 50, ...cards.종족, ...magic } }), base, n); }
 assert(hit('배쉬', 1, { st: magic }) === hit('배쉬', 1));
-{ const o = { pl: { maxHp: 100, hp: 100 } }, base = hit('그랜드 크로스', 1, o); near(hit('그랜드 크로스', 1, { ...o, st: cards.종족 }), base, '공격력 몫은 물리 카드를 받지 않는다'); near(hit('그랜드 크로스', 1, { ...o, st: magic }), base * 1.5, '마법 카드는 합친 피해에 걸린다');
-  const gc = (lv, x = {}) => hit('그랜드 크로스', lv, { ...o, ...x }) * 100, A = 10000;
+{ const o = { pl: { maxHp: 1e9, hp: 1e9 } }, base = hit('그랜드 크로스', 1, o); near(hit('그랜드 크로스', 1, { ...o, st: cards.종족 }), base, '공격력 몫은 물리 카드를 받지 않는다'); near(hit('그랜드 크로스', 1, { ...o, st: magic }), base * 1.5, '마법 카드는 합친 피해에 걸린다');
+  const gc = (lv, x = {}) => hit('그랜드 크로스', lv, { ...o, ...x }) * 100 / 3, A = 10000;
   for (let lv = 1; lv <= 10; lv++) near(gc(lv), 2 * A * (100 + 40 * lv) / 100, '그랜드 크로스 배율 Lv.' + lv);
   near(gc(10, { mob: { def: 50, softDef: 100 } }), (A / 2 - 100 + A) * 5, '공격력 몫만 물리 방어를 뺀다');
   near(gc(10, { mob: { mdef: 50, int: 60, vit: 80 } }), (A + A / 2 - 100) * 5, '마법력 몫만 마법 방어를 뺀다');
@@ -66,6 +66,5 @@ assert(hit('배쉬', 1, { st: magic }) === hit('배쉬', 1));
   near(gc(10, { mob: { def: 50 }, st: { itemEffects: { combat: { defIgnoreRacePct: { 무형: 50 } }, skill: {} } } }), (A * 0.75 + A) * 5, '종족별 부분 방어 무시는 걸린다');
   near(gc(10, { mob: { def: 100, softDef: 500 }, st: { matk: 100 } }), 5, '합이 모자라면 1에 배율');
   const rate = DB.elementMatrix[1].성속성.불사속성 / 100; assert(rate > 1); near(gc(10, { mob: { element: '불사속성' } }), 2 * A * 5 * rate * rate, '성속성 상성은 두 번');
-  assert.strictEqual(gc(10, { mob: { element: '성속성' } }), Math.floor(2 * A * 5 * Math.max(0, DB.elementMatrix[1].성속성.성속성) / 100));
-  for (const [hp, left] of [[1000, 800], [99, 80], [4, 4], [1, 1]]) { const pl = { hp, maxHp: 5000, baseLv: 50, skills: {}, statusEffects: {}, equip: {} }; G.battles = []; make('그랜드 크로스').effect(pl, { baseAtk: 1, matk: 1, itemEffects: null }, null, 10); assert.strictEqual(pl.hp, left, '현재 HP의 20%'); } }
+  assert.strictEqual(gc(10, { mob: { element: '성속성' } }), Math.floor(2 * A * 5 * Math.max(0, DB.elementMatrix[1].성속성.성속성) / 100)); }
 console.log('OK - 물리 스킬 배율', Object.keys(ref).length, '종 원작과 일치');

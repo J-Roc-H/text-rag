@@ -2178,15 +2178,11 @@ const DB_SKILLS = {
   if(d>0) applyMobStatus(t,'blind',{chance:3*slv/100,srcLv:p.baseLv,log});
   return {msg:`✝️ <b>[홀리 크로스 Lv.${slv}]</b> 성십자 2연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
-"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>30+7*l, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"현재 HP의 20%를 써서 주변 십자 범위에 (ATK+MATK) 140~500% 성속성 피해. 속성 상성이 두 번 걸린다. 불사속성·악마형은 암흑.", effect(p,s,t,slv){
-  let selfDmg=Math.floor(p.hp*0.2);
-  p.hp-=selfDmg;
-  G.battles.forEach(m=>{
-    let d=grandCrossDamage(p,s,m,slv,skillElem(DB,"성속성",m),DB);
-    m.currentHp-=d;
-    if(d>0&&(mobElem(m)==='불사속성'||m.race==='악마')) applyMobStatus(m,'blind',{srcLv:p.baseLv,log});
-  });
-  return {msg:`✝️ <b>[그랜드 크로스 Lv.${slv}]</b> 신의 심판! (자신 HP -${selfDmg}) 적 전체 성속성 대피해!`, type:'crit'};
+"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", needsTarget:true, usesMatk:true, maxLv:10, spCost:(l)=>30+7*l, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"현재 HP의 20%를 써서 주변 십자 범위에 (ATK+MATK) 140~500% 성속성 피해를 3번 준다. 나도 매번 그 절반을 입으며, 쓰러질 수도 있다. 적에게는 속성 상성이 두 번 걸린다. 불사속성·악마형은 암흑.", effect(p,s,t,slv){
+  const cost=Math.floor(p.hp*0.2);
+  p.hp-=cost;
+  const r=grandCross(p,s,G.battles,slv,DB,log);
+  return {msg:`✝️ <b>[그랜드 크로스 Lv.${slv}]</b> 신의 심판! 적 전체에 ${r.hits}회, 합계 <span class="hl-dmg">${r.dealt}</span> 피해! (HP 소모 ${cost}, 내가 입은 피해 ${r.hurt})`, type:'crit'};
 }},
 "헌신":{ rank:2, job:"JOB_CRU", type:"버프", buffKey:"devotion", maxLv:5, spCost:(l)=>25, cooldown:10000, req:{"그랜드 크로스":4,"리플렉트 쉴드":5}, emoji:"🫂", desc:"자신이 받는 피해 감소. Lv1:6% / Lv2:12% / Lv3:18% / Lv4:24% / Lv5:30%.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -8767,6 +8763,7 @@ function processTurn(){
           if(sn==='화이어 월'&&se.fireWall) continue;
           if(sn==='스틸'&&!stealChance(s,t,slv)) continue;
           if(sn==='인베넘'&&!elemRate(DB.elementMatrix,'독속성',mobElem(t),mobElemLv(t))) continue;
+          if(sn==='그랜드 크로스'&&grandCrossRisky(p,s,slv,DB)) continue;
           if(bossResistsSkill(sn,t)||debuffIsIdle(sn,t,G.battles)||materialSkillIdle(sn,p,t,G.battles)) continue;
           if(!autoMagicEffective(sn,t)) continue;
           const element=BOLT_ELEMENTS[sn];
@@ -8855,6 +8852,7 @@ function processTurn(){
         let _battleHpBefore=G.battles.map(_m=>[_m,_m.currentHp]);
         t._elemZero=false;
         let res = skObj.effect(p, s, selfHeal?null:t, slv);
+        const fell=p.hp<=0; // 처치 회복·레벨업으로 HP가 차도 이미 쓰러진 것이다
         refundSkillItemCost(p, skObj, slv, res, usedMats);
         paySkillBody(p, bodyCost);
         advanceMonkChain(combatWorld,t,pick,_battleHpBefore.some(([mob,hp])=>mob===t&&hp>mob.currentHp));
@@ -8885,7 +8883,7 @@ function processTurn(){
           {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(true); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat lg-detail');
           applyCardKillGain(p, t, s, log, skObj.damageType==='physical'?'':'magic');
           awardKillReward(p, t, set, s);
-          if(_endTurnIfBattlesEmpty()) return;
+          if(!fell&&_endTurnIfBattlesEmpty()) return;
         }
         // ── AOE 사망 처리: t 외 광역기에 사망한 몬스터 보상 처리 및 배열 정리 ──
         for(let _ai=G.battles.length-1;_ai>=0;_ai--){
@@ -8908,6 +8906,7 @@ function processTurn(){
         // AOE 사망 후 레벨업/잡레벨 체크
         gainBaseExp(p);
         gainJobExp(p);
+        if(fell){ updateUI(); playerDown(p,s); return; }
         if(_endTurnIfBattlesEmpty()) return;
       }
 
@@ -9222,58 +9221,60 @@ function processTurn(){
   checkVending();
 
   // ── [ 플레이어 사망 처리 ] ──
-  if(dd){
-    clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 쓰러지면 상태이상이 모두 풀린다
-    if(p.statusEffects) delete p.statusEffects.berserk;
-    let fullRevive=!!(s.itemEffects&&s.itemEffects.combat.fullRevive); // 오시리스 카드
-    // 희생: 사망 직전 HP 1 생존
-    if(p.statusEffects&&p.statusEffects.redemptio){
-      delete p.statusEffects.redemptio;
-      p.hp=1; dd=false;
-      log('✨ <b>[희생]</b> 기적적으로 HP 1로 생존했습니다!','level-up');
+  if(dd) playerDown(p,s);
+  else if(G.autoHunt) scheduleTickAspd();
+}
+function playerDown(p,s){
+  clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 쓰러지면 상태이상이 모두 풀린다
+  if(p.statusEffects) delete p.statusEffects.berserk;
+  let fullRevive=!!(s.itemEffects&&s.itemEffects.combat.fullRevive); // 오시리스 카드
+  // 희생: 사망 직전 HP 1 생존
+  if(p.statusEffects&&p.statusEffects.redemptio){
+    delete p.statusEffects.redemptio;
+    p.hp=1;
+    log('✨ <b>[희생]</b> 기적적으로 HP 1로 생존했습니다!','level-up');
+  }
+  // 리저렉션: 현재 위치에서 자동 부활
+  else if(p.statusEffects&&p.statusEffects.resurrectBuff){
+    let revHp=p.statusEffects.resurrectBuff.hp;
+    delete p.statusEffects.resurrectBuff;
+    G.battles=[]; finishCombatRecord('resurrect'); p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
+    if(fullRevive){ revHp=1; p.hp=p.maxHp; p.sp=p.maxSp; }
+    log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.round(revHp*100)}%로 부활했습니다!`,'level-up');
+    updateUI(); if(G.autoHunt) scheduleTickAspd(600);
+  }
+  else {
+    logCombatDeath(p);
+    G.battles=[]; finishCombatRecord('death'); p.hp=0;
+    pbReact('death');
+    if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats());
+    // 경험치 손실 (Pre-Renewal: 현재 레벨 필요 EXP의 1%. Lv1·Lv99 제외. 레벨 다운 없음)
+    if(p.baseLv > 1 && p.baseLv < 99){
+      const expLoss=Math.min(p.baseExp,Math.floor(baseExpNeed(p)*0.01));
+      if(expLoss > 0){ p.baseExp -= expLoss; log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error combat'); }
     }
-    // 리저렉션: 현재 위치에서 자동 부활
-    else if(p.statusEffects&&p.statusEffects.resurrectBuff){
-      let revHp=p.statusEffects.resurrectBuff.hp;
-      delete p.statusEffects.resurrectBuff;
-      G.battles=[]; finishCombatRecord('resurrect'); p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
-      if(fullRevive){ revHp=1; p.hp=p.maxHp; p.sp=p.maxSp; }
-      log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.round(revHp*100)}%로 부활했습니다!`,'level-up');
-      updateUI(); if(G.autoHunt) scheduleTickAspd(600);
-    }
-    else {
-      logCombatDeath(p);
-      G.battles=[]; finishCombatRecord('death'); p.hp=0;
-      pbReact('death');
-      if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats());
-      // 경험치 손실 (Pre-Renewal: 현재 레벨 필요 EXP의 1%. Lv1·Lv99 제외. 레벨 다운 없음)
-      if(p.baseLv > 1 && p.baseLv < 99){
-        const expLoss=Math.min(p.baseExp,Math.floor(baseExpNeed(p)*0.01));
-        if(expLoss > 0){ p.baseExp -= expLoss; log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error combat'); }
-      }
-      let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라';
-      if((getMap(huntMap)||{}).bossRoom && G.autoHunt && !G.silentMode) toggleHunt(); // 보스 방으로는 저절로 되돌아가지 않는다
-      // [P0-02④] 무음 모드: 실시간 타이머를 쓸 수 없으므로 신호만 올린다.
-      // EXP 손실은 위에서 온라인과 같은 규칙으로 이미 적용됐고, 휴식(2초)·사냥터 귀환은 러너가 처리.
-      if (G.silentMode) { G.silentDead = true; }
-      else if(G.autoHunt){
-        log('🏥 2초 후 사냥터에 복귀합니다. 마을에 남으려면 아래 복귀 취소를 누르세요.','system combat');
-        G.reviving=p;
-        setTimeout(()=>{
-          if(G.reviving===p) G.reviving=null;
-          if(G.player!==p||p.hp>0) return;
-          p.hp=p.maxHp; p.sp=p.maxSp;
-          if(G.autoHunt){
-            G.currentMap=huntMap;
-            log('🏃 <b>'+huntMap+'</b> 복귀 완료.','location');
-            scheduleTickAspd(600);
-          }
-          updateUI();
-        },2000);
-      } else { p.hp = fullRevive ? p.maxHp : 1; if(fullRevive) p.sp = p.maxSp; }
-      updateUI();
-    }
-  } else { if (G.autoHunt) scheduleTickAspd(); }
+    let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라';
+    if((getMap(huntMap)||{}).bossRoom && G.autoHunt && !G.silentMode) toggleHunt(); // 보스 방으로는 저절로 되돌아가지 않는다
+    // [P0-02④] 무음 모드: 실시간 타이머를 쓸 수 없으므로 신호만 올린다.
+    // EXP 손실은 위에서 온라인과 같은 규칙으로 이미 적용됐고, 휴식(2초)·사냥터 귀환은 러너가 처리.
+    if (G.silentMode) { G.silentDead = true; }
+    else if(G.autoHunt){
+      log('🏥 2초 후 사냥터에 복귀합니다. 마을에 남으려면 아래 복귀 취소를 누르세요.','system combat');
+      G.reviving=p;
+      setTimeout(()=>{
+        if(G.reviving===p) G.reviving=null;
+        if(G.player!==p||p.hp>0) return;
+        p.hp=p.maxHp; p.sp=p.maxSp;
+        if(G.autoHunt){
+          G.currentMap=huntMap;
+          log('🏃 <b>'+huntMap+'</b> 복귀 완료.','location');
+          scheduleTickAspd(600);
+        }
+        updateUI();
+      },2000);
+    } else { p.hp = fullRevive ? p.maxHp : 1; if(fullRevive) p.sp = p.maxSp; }
+    updateUI();
+  }
 }
 
 // ── 노점 시뮬레이션: 랜덤 구매자 이름 ──
@@ -11645,6 +11646,7 @@ function useSkill(name){
   const bodyCost=skillBodyCost(p, sk, slv), usedMats=commitSkillItemCost(p, sk, s);
   let cardHpBefore=G.battles.map(m=>[m,m.currentHp]);
   let result = sk.effect(p, s, t, slv);
+  const fell=p.hp<=0;
   refundSkillItemCost(p, sk, slv, result, usedMats);
   paySkillBody(p, bodyCost);
   advanceMonkChain(G.combatWorld,t,name,cardHpBefore.some(([mob,hp])=>mob===t&&hp>mob.currentHp));
@@ -11686,6 +11688,7 @@ function useSkill(name){
     log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail');
     awardKillReward(p,dead,p.settings||{expRate:1,dropRate:1,cardRate:1},s);
   }
+  if(fell) playerDown(p,s);
   updateUI(); if(!sk.opensModal) closeModal();
 }
 

@@ -109,7 +109,7 @@ Object.values(items).forEach(v => { if (v.hitEffect && F.MOB_STATUS_DEF[v.hitEff
   const M = Object.create(Math, { random: { value: () => rnd } }); ['floor', 'max', 'min', 'round', 'trunc'].forEach(k => { M[k] = Math[k]; });
   const { api, skills } = run({ now: () => now }, M, G, DB, () => {});
   const s = { matk: 500, baseAtk: 300, weaponAtk: 200, luk: 0, itemEffects: null }, p = { lv: 50, hp: 1000, maxHp: 1000, skills: {}, statusEffects: {} };
-  const cast = (name, m, lv, r) => { rnd = r === undefined ? 0 : r; G.battles = [].concat(m); return skills[name].effect(p, s, G.battles[0], lv); };
+  const cast = (name, m, lv, r) => { rnd = r === undefined ? 0 : r; p.hp = 1e6; G.battles = [].concat(m); return skills[name].effect(p, s, G.battles[0], lv); };
 
   // 얼음벽: 4+4×Lv초, 거리가 있는 일반 몬스터만
   const far = mob({ distance: 5 }), near = mob({ distance: 1 }), boss = mob({ distance: 5, bossType: '보스형' });

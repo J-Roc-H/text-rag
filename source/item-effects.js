@@ -1341,14 +1341,53 @@ function magicDamage(raw,m,s,elementRate){
 }
 // 그랜드 크로스(pre-re): (공격력 - 물리 방어 + 제련) + (마법력 - 마법 방어)에 배율 → 성속성 → 마법 카드 → 성속성 한 번 더.
 // 물리 방어를 통째로 무시하거나 방어에 비례하는 장비 효과는 이 스킬에 걸리지 않고, 종족별 부분 무시만 걸린다.
+function grandCrossPower(p,s,m,lv,def,mdef,DB){
+  const refine=s.refineBonus||0;
+  const cut=(raw,d)=>Math.floor(raw*(100-Math.min(100,d.hard||0))/100)-(d.soft||0);
+  const attack=cut(skillAttack(p,s,m,DB)-refine*getOutgoingAtkPctMul(s),def)+refine;
+  return Math.floor(Math.max(1,attack+cut(s.matk,mdef))*(100+40*lv)/100);
+}
 function grandCrossDamage(p,s,m,lv,elementRate,DB){
   if(elementRate<=0) return 0;
-  const refine=s.refineBonus||0, keep=1-Math.min(100,s.itemEffects?.combat?.defIgnoreRacePct?.[m.race]||0)/100;
-  const cut=(raw,hard,soft)=>Math.floor(raw*(100-Math.min(100,hard))/100)-soft;
-  const attack=cut(skillAttack(p,s,m,DB)-refine*getOutgoingAtkPctMul(s),Math.floor(mobHardDef(m,m.def||0)*keep),Math.floor(mobSoftDef(m,m.softDef||0)*keep))+refine;
-  const md=mobMagicDef(m,s), magic=cut(s.matk,md.hard,md.soft);
-  const base=Math.floor(Math.max(1,attack+magic)*(100+40*lv)/100);
+  const keep=1-Math.min(100,s.itemEffects?.combat?.defIgnoreRacePct?.[m.race]||0)/100;
+  const def={hard:Math.floor(mobHardDef(m,m.def||0)*keep),soft:Math.floor(mobSoftDef(m,m.softDef||0)*keep)};
+  const base=grandCrossPower(p,s,m,lv,def,mobMagicDef(m,s),DB);
   return Math.max(1,Math.floor(Math.floor(Math.floor(base*elementRate)*magicCardMul(m,s))*elementRate));
+}
+// 쓴 사람이 입는 피해: 내 방어·마법 방어 → 갑옷 속성과 받는 피해 감소 → 절반. 몬스터 마법과 같은 보호 효과를 받는다.
+function grandCrossSelfDamage(p,s,lv,DB){
+  if(s.cardMagicImmune) return 0;
+  const self={race:'인간형',size:'중형'}, se=p.statusEffects||{};
+  const base=grandCrossPower(p,s,self,lv,{hard:s.hardDef,soft:s.softDef},{hard:s.hardMDef,soft:s.softMDef},DB)*magicCardMul(self,s);
+  let d=Math.floor(incomingDamage(base,{attackerRace:self.race,attackerSize:self.size,boss:false,element:'성속성',elementMatrix:DB.elementMatrix,kind:'magic'},s)/2);
+  if(se.devotion) d=Math.floor(d*(1-se.devotion.dmgReduce));
+  if(se.siegfried) d=Math.floor(d*(1-(se.siegfried.eleRes||0)));
+  d=armorChangeDamage(p,d,true);
+  return se.assumptio?Math.floor(d/2):d;
+}
+// 0.95초 동안 0.3초마다 한 번, 모두 세 번. 그때마다 나도 맞고, 내가 쓰러지면 거기서 끝난다.
+const GRAND_CROSS_HITS=3;
+function grandCross(p,s,mobs,lv,DB,log){
+  const out={dealt:0,hurt:0,hits:0};
+  while(out.hits<GRAND_CROSS_HITS&&p.hp>0){
+    out.hits++;
+    for(const m of mobs){
+      if(m.currentHp<=0) continue;
+      const d=grandCrossDamage(p,s,m,lv,skillElem(DB,'성속성',m),DB);
+      m.currentHp-=d; out.dealt+=d;
+      if(d>0&&(mobElem(m)==='불사속성'||m.race==='악마')) applyMobStatus(m,'blind',{srcLv:p.baseLv,log});
+    }
+    const d=grandCrossSelfDamage(p,s,lv,DB);
+    p.hp-=d; out.hurt+=d;
+    if(d>0&&typeof recordCombatEvent==='function') recordCombatEvent('damage_taken',{skill:'그랜드 크로스',amount:d,action:'skill',magic:true});
+  }
+  p.hp=Math.max(0,p.hp);
+  return out;
+}
+// 자동 사냥: 세 번 모두 가장 세게 맞고도 HP가 최대치의 20% 넘게 남을 때만 쓴다
+function grandCrossRisky(p,s,lv,DB){
+  const worst=grandCrossSelfDamage(p,{...s,weaponMin:s.weaponPower},lv,DB)*GRAND_CROSS_HITS;
+  return p.hp-Math.floor(p.hp*0.2)-worst<=p.maxHp*0.2;
 }
 // 평타 방어 계산. 두 단계 사이의 횟수제 보호막은 실제 전투에서만 소모한다.
 function monsterBasicDamage(p,s,m,raw){
