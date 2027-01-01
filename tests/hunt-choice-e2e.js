@@ -90,7 +90,8 @@ const assert=require('node:assert/strict');
   });
   assert.equal(await die(),0,'쓰러진 동안에는 회복하지 않는다');
   await page.waitForFunction(()=>G.player.hp===G.player.maxHp&&G.currentMap===window.__field&&G.autoHunt); // 저절로 사냥터로 돌아간다
-  await page.evaluate(()=>{clearTimeout(G.huntTimer);G.battles=[window.__mob];});
+  await page.evaluate(()=>{clearTimeout(G.huntTimer);G.player.totalKills=(G.player.totalKills||0)+1;G.battles=[window.__mob]; // 처치 없이 두 번 사망하면 자동 중지되므로 한 마리 처치 후 복귀 취소를 시험한다.
+  });
   assert.equal(await die(),0);
   await page.getByRole('button',{name:/복귀 취소/}).click();
   await page.waitForFunction(()=>G.player.hp===G.player.maxHp&&mapKey(G.currentMap)===mapKey('프론테라'));
