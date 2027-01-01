@@ -1348,9 +1348,9 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
   if(ignoresDef(target,stats)) softDef=hardDef=0; // 물리 스킬도 방어 무시를 받는다
-  else if(c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){
+  else if(allowRatio===2 || c.defRatioAttack && allowRatio!==false && !stats.cardDefIgnore){ // 2: 침투경은 방어 비례 피해가 두 배
     // 침투(방어 비례 피해)는 종족별 부분 방어 무시와 겹치지 않는다
-    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))/100));
+    return Math.max(1,Math.floor(boosted*(Math.min(100,mobHardDef(target,target.def||0))+mobSoftDef(target,target.softDef||0))*(allowRatio===2?2:1)/100));
   }
   var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
   if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
