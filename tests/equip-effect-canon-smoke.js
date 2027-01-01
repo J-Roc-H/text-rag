@@ -107,7 +107,7 @@ const M = Object.assign(Object.create(Math), { random: () => 0.9999 }); ['floor'
 const cast = (name, lv, power) => { const t = mob({ element: '불사속성', elementLv: lv }), p = { baseLv: 0, vit: 0, luk: 0, hp: 10, maxHp: 9999, statusEffects: {} };
   new Function('DB', 'log', 'Math', src + '\nreturn ' + skill(name) + ';')(DB, log, M).effect(p, { matk: 1000, int: 0, itemEffects: { combat: { healPower: power || 0 } } }, t, 2); return { d: 1e6 - t.currentHp, hp: p.hp }; };
 [1, 2, 3, 4].forEach(lv => { const r = DB.elementMatrix[lv]['성속성']['불사속성'] / 100;
-  assert.strictEqual(cast('힐', lv).d, Math.floor(10 * r), '힐 불사 ' + lv + '레벨'); assert.strictEqual(cast('턴 언데드', lv).d, Math.floor(700 * r), '턴 언데드 ' + lv); });
+  assert.strictEqual(cast('힐', lv).d, Math.floor(10 * r), '힐 불사 ' + lv + '레벨'); assert.strictEqual(cast('턴 언데드', lv).d, Math.floor(20 * r), '턴 언데드 ' + lv); });
 assert.ok(DB.elementMatrix[4]['성속성']['불사속성'] > DB.elementMatrix[1]['성속성']['불사속성']);
 assert.strictEqual(cast('힐', 1, 20).d, Math.floor(12 * DB.elementMatrix[1]['성속성']['불사속성'] / 100));
 console.log('OK - 힐·턴 언데드 성속성 배율', [1, 2, 3, 4].map(l => DB.elementMatrix[l]['성속성']['불사속성'] + '%').join('/'));

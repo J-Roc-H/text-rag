@@ -1387,14 +1387,20 @@ function startSkillWait(name,skill,s){
   if(!(skill.cooldown>0)) return;
   let delay=skill.cooldown;
   if(isMagicJobCode(skill.job)) delay=Math.floor(delay*(1-skillCastReduction(s,name)*0.5));
-  if(s.bragiDelayReduce) delay=Math.floor(delay*(1-s.bragiDelayReduce));
+  if(s.bragiDelayReduce&&name!=='소닉 블로우') delay=Math.floor(delay*(1-s.bragiDelayReduce));
   if(delay>0) G.cooldowns[name]=Date.now()+delay;
 }
-function boltTiming(name,lv,s){
-  if(!BOLT_ELEMENTS[name]) return null;
+const SECOND_CASTS={
+  '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
+  '턴 언데드':{cast:()=>1000,delay:3000},
+  '블리츠 비트':{cast:()=>1500,delay:1000}
+};
+function skillTiming(name,lv,s){
+  const spell=SECOND_CASTS[name];
+  if(!spell&&!BOLT_ELEMENTS[name]) return null;
   return {
-    cast:Math.round(700*lv*(1-skillCastReduction(s,name))),
-    delay:Math.max(0,Math.round((800+200*lv)*(1-(s.bragiDelayReduce||0))))
+    cast:Math.round((spell?spell.cast(lv):700*lv)*(1-skillCastReduction(s,name))),
+    delay:Math.max(0,Math.round((spell?spell.delay:800+200*lv)*(1-(s.bragiDelayReduce||0))))
   };
 }
 function physicalHitRate(hit,flee) {
@@ -1462,6 +1468,16 @@ function bowSkillBlock(skill,s){
   if(!skill.freeShot&&!s.arrowName) return '화살이 없습니다. 도구점에서 구입하세요.';
   return '';
 }
+function combatSkillBlock(name,skill,p,s,t){
+  const bow=bowSkillBlock(skill,s);
+  if(bow) return bow;
+  if(skill.weaponOnly&&p.weaponType!==skill.weaponOnly) return skill.weaponOnly+' 전용 스킬입니다. 무기를 바꿔 주세요.';
+  if(!t&&(skill.weaponOnly||skill.bowShot||SECOND_CASTS[name]||name==='해머폴')) return '전투 중에만 사용할 수 있습니다.';
+  if(name==='턴 언데드'&&mobElem(t)!=='불사속성') return '불사속성 적에게만 사용할 수 있습니다.';
+  if(name==='블리츠 비트'&&!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
+  if(name==='해머폴'&&!itemTargets(t,2,t).some(m=>!isBossType(m)&&!_mobHas(m,'stun'))) return '주변에 스턴을 걸 수 있는 적이 없습니다.';
+  return '';
+}
 function arrowOnHit(p,s,t,DB,log){
   const effect=DB.items[s.arrowName]?.hitEffect;
   if(effect&&t?.currentHp>0) applyMobStatus(t,effect.se,{chance:effect.chance||0,srcLv:p.baseLv,srcLuk:s.luk,log});
@@ -1482,6 +1498,26 @@ function rolledAttack(s,se,szP,isC,random,freeShot){
   const weapon=isC||se.maximizePower?power:attackRoll(s.weaponMin??power,power,random);
   const arrow=freeShot?0:isC?ammo:attackRoll(0,ammo,random);
   return s.baseAtk+(s.weaponAtk-power-ammo)+Math.floor((weapon+arrow)*szP);
+}
+function meleeSkillHits(s,t,bonus=0){
+  t.provoked=true;
+  if(mobHeldBy(t)) return true;
+  const rate=Math.max(5,Math.min(100,Math.floor((80+s.hit-mobFlee(t))*(1+bonus/100))));
+  const perfect=s.itemEffects?.combat?.perfectHitPct||0;
+  return Math.random()*100<rate+(100-rate)*perfect/100;
+}
+function falconAttack(p,s,t,lv,passive,DB){
+  const hits=passive?Math.min(lv,1+Math.floor((p.jobLv||1)/10)):lv;
+  const targets=itemTargets(t,1,t);
+  const power=80+6*(p.skills?.['스틸 크로우']||0)+2*Math.floor(s.int/2)+2*Math.floor(s.dex/10);
+  let sum=0;
+  for(const mob of targets){
+    const damage=elemDmg(DB,'무속성',mob,Math.floor(power*hits/(passive?targets.length:1)));
+    mob.currentHp-=damage;
+    sum+=damage;
+    if(passive&&damage>0) recordCombatEvent('damage_dealt',{target:mob.name,amount:damage,action:'falcon',skill:'블리츠 비트'});
+  }
+  return {msg:'🦅 <b>['+(passive?'자동 ':'')+'블리츠 비트]</b> '+hits+'연타 · '+targets.length+'마리 · 총 '+sum+' 피해',type:'combat'};
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};

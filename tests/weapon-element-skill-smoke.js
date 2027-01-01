@@ -9,18 +9,20 @@ function skillSrc(name) { // "이름":{ ... } 를 문자열·템플릿을 건너
     if (c === '"' || c === "'" || c === '`') { q = c; continue; }
     if (c === '{') d++; if (c === '}' && --d === 0) return html.slice(i, k + 1); } }
 const G = { battles: [] };
-const mk = name => new Function('G', 'DB', 'log', 'parseItem', 'Math', src + '\nreturn ' + skillSrc(name) + ';')(G, DB, () => {}, () => null, Object.assign(Object.create(Math), Object.fromEntries(['floor', 'max', 'min', 'round', 'trunc'].map(k => [k, Math[k]])), { random: () => 0 }));
+const ai = html.slice(html.indexOf('const MONSTER_AI_SCHEMA_VERSION='),html.indexOf('function registerLegacyAutoPickup('));
+const mk = name => new Function('G', 'DB', 'log', 'parseItem', 'Math', src + '\n' + ai + '\nreturn ' + skillSrc(name) + ';')(G, DB, () => {}, () => null, Object.assign(Object.create(Math), Object.fromEntries(['floor', 'max', 'min', 'round', 'trunc'].map(k => [k, Math[k]])), { random: () => 0 }));
 const mob = (element, elementLv) => ({ name: '허수아비', element, elementLv, race: '무형', size: '중형', def: 0, softDef: 0, vit: 0, luk: 0, lv: 1, hp: 1e7, currentHp: 1e7, statusEffects: {} });
 function dmg(name, weapon, element, lv) {
   const m = mob(element, lv); G.battles = [m];
   const p = { lv: 50, dex: 50, int: 50, sp: 100, maxHp: 1000, hp: 1000, zeny: 1e6, weaponElement: weapon, equip: {}, inventory: { 돌: 5 }, skills: { 급소치기: 1 }, statusEffects: { spiritSphere: 5 } };
-  mk(name).effect(p, { baseAtk: 300, weaponAtk: 300, matk: 300, dex: 50, int: 50, itemEffects: null }, m, name === '카트 레볼루션' || name === '매직 크래셔' ? 1 : 5);
+  mk(name).effect(p, { hit:100, baseAtk: 300, weaponAtk: 300, matk: 300, dex: 50, int: 50, itemEffects: null }, m, name === '카트 레볼루션' || name === '매직 크래셔' ? 1 : 5);
   return { d: 1e7 - m.currentHp, m };
 }
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) <= Math.max(12, b * 0.01), `${msg}: ${a} ≠ ${b}`);
 
 const WEAPON = '볼링 배쉬,오토 카운터,소닉 블로우,육합권,배쉬,더블 스트레이핑,애로우 샤워,애로우 리펠,화살 감아 던지기,연환전신장,맹룡과강,그림투스,백 스탭,기습,인티미데이트,매머나이트,피어스,스피어 스텝,창 부메랑,브랜디쉬 스피어,차지 어택,탄지신통,진검백파도,발경,차지 애로우,팬타즈믹 애로우,뮤지컬 스트라이크,베넘 스플래셔'.split(',');
-const NEUTRAL = '아수라 패황권,쉴드 부메랑,쉴드 차지,침투경,베넘 나이프,블리츠 비트,애시드 테러,돌 던지기,해머폴'.split(',');
+const NEUTRAL = '아수라 패황권,쉴드 부메랑,쉴드 차지,침투경,베넘 나이프,블리츠 비트,애시드 테러,돌 던지기'.split(',');
+assert.equal(dmg('해머폴','화속성','지속성',4).d,0,'해머폴은 직접 피해가 없다');
 WEAPON.forEach(n => {
   const base = dmg(n, '무속성', '무속성', 1).d; assert.ok(base > 0, n);
   assert.strictEqual(dmg(n, '무속성', '유령속성', 3).d, 0, n + ': 무속성 무기는 유령 3레벨에 0');

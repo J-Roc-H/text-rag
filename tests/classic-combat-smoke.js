@@ -28,7 +28,7 @@ assert.equal(attack(0.999).dmg,1);
 console.log('OK - 평타 명중·포위·크리티컬');
 
 // 같은 6초 동안 공격 기회는 플레이어 속도와 무관하다.
-const {monsterSwings,boltTiming}=new Function(src+'\nreturn {monsterSwings,boltTiming}')();
+const {monsterSwings,skillTiming}=new Function(src+'\nreturn {monsterSwings,skillTiming}')();
 for(const ms of [200,500,1000,1500]){
   const clock={};
   let n=0;
@@ -39,10 +39,10 @@ for(const ms of [200,500,1000,1500]){
 assert.equal(monsterSwings({atkDelay:24}, {}, 2000),5);
 assert.equal(monsterSwings({lv:50}, {}, 1100),1);
 for(const name of ['화이어 볼트','콜드 볼트','라이트닝 볼트']){
-  assert.deepEqual(boltTiming(name,10,{castReduction:0.5}),{cast:3500,delay:2800});
-  assert.deepEqual(boltTiming(name,1,{castReduction:1,bragiDelayReduce:0.5}),{cast:0,delay:500});
+  assert.deepEqual(skillTiming(name,10,{castReduction:0.5}),{cast:3500,delay:2800});
+  assert.deepEqual(skillTiming(name,1,{castReduction:1,bragiDelayReduce:0.5}),{cast:0,delay:500});
 }
-assert.equal(boltTiming('배쉬',1,{}),null);
+assert.equal(skillTiming('배쉬',1,{}),null);
 console.log('OK - 몬스터별 공격 간격·볼트 시전과 후딜레이');
 
 const damageApi=new Function(src+'\nreturn {normalWeaponDamage,magicDamage}')();
