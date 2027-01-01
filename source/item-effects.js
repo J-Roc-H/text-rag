@@ -1528,8 +1528,15 @@ const SECOND_CASTS={
   '디스펠':{cast:()=>2000,delay:0},
   '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
   '턴 언데드':{cast:()=>1000,delay:3000},
-  '블리츠 비트':{cast:()=>1500,delay:1000}
+  '블리츠 비트':{cast:()=>1500,delay:1000},
+  // self: 자신에게 쓰는 스킬이라 노리던 적이 쓰러져도 이어진다. defCut: 시전하는 동안 장비 방어력 감소율
+  '그랜드 크로스':{cast:()=>3000,delay:1500,self:true,defCut:33},
+  '베넘 스플래셔':{cast:()=>1000,delay:0,wait:lv=>7000+500*lv}
 };
+function castingStats(s,cast){
+  const cut=cast&&SECOND_CASTS[cast.name]?.defCut;
+  return cut?{...s,hardDef:s.hardDef-Math.trunc(s.hardDef*cut/100)}:s;
+}
 function skillTiming(name,lv,s){
   const spell=SECOND_CASTS[name];
   if(!spell&&!BOLT_ELEMENTS[name]) return null;
@@ -1537,7 +1544,8 @@ function skillTiming(name,lv,s){
   const delay=spell?(typeof spell.delay==='function'?spell.delay(lv):spell.delay):800+200*lv;
   return {
     cast:spell?.fixed?cast:Math.round(cast*(1-skillCastReduction(s,name))),
-    delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0))))
+    delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0)))),
+    ...(spell?.wait&&{wait:spell.wait(lv)})
   };
 }
 // pct: 기본 명중률에 곱하는 보너스(스킬·무기 연구). 원작처럼 상한을 적용하기 전에 얹는다

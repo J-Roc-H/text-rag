@@ -73843,7 +73843,7 @@ const DB_SKILLS = {
   if(d>0) applyMobStatus(t,'blind',{chance:3*slv/100,srcLv:p.baseLv,log});
   return {msg:`✝️ <b>[홀리 크로스 Lv.${slv}]</b> 성십자 2연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
-"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", needsTarget:true, usesMatk:true, maxLv:10, spCost:(l)=>30+7*l, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"현재 HP의 20%를 써서 주변 십자 범위에 (ATK+MATK) 140~500% 성속성 피해를 3번 준다. 나도 매번 그 절반을 입으며, 쓰러질 수도 있다. 적에게는 속성 상성이 두 번 걸린다. 불사속성·악마형은 암흑.", effect(p,s,t,slv){
+"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", needsTarget:true, usesMatk:true, maxLv:10, spCost:(l)=>30+7*l, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"현재 HP의 20%를 써서 주변 십자 범위에 (ATK+MATK) 140~500% 성속성 피해를 3번 준다. 나도 매번 그 절반을 입으며, 쓰러질 수도 있다. 적에게는 속성 상성이 두 번 걸린다. 불사속성·악마형은 암흑. 3초 시전, 시전 중 방어력 33% 감소.", effect(p,s,t,slv){
   const cost=Math.floor(p.hp*0.2);
   p.hp-=cost;
   const r=grandCross(p,s,G.battles,slv,DB,log);
@@ -74897,7 +74897,7 @@ const DB_SKILLS = {
   G.battles.forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
   return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성!`, type:'system'};
 }}
-,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, cooldown:8000, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄을 달아 11~2초 뒤 터뜨림. 주변 2칸의 적도 같은 피해와 독을 받음. 터지기 전에 쓰러지면 폭발하지 않음. 보스형에게는 설치 불가. ATK 550~1000% + 포이즌 리액트 레벨당 20%p.", effect(p,s,t,slv){
+,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄을 달아 11~2초 뒤 터뜨림. 주변 2칸의 적도 같은 피해와 독을 받음. 터지기 전에 쓰러지면 폭발하지 않음. 보스형에게는 설치 불가. ATK 550~1000% + 포이즌 리액트 레벨당 20%p. 1초 시전, 재사용 대기 7.5~12초.", effect(p,s,t,slv){
   const secs=12-slv;
   setMobTimer(t,'splasher',secs); t._splashLv=slv;
   return {msg:`💣 <b>[베넘 스플래셔 Lv.${slv}]</b> ${t.emoji||''}${t.name}에게 독 폭탄을 달았습니다! (${secs}초 뒤 폭발)`, type:'system'};
@@ -81041,7 +81041,7 @@ function processTurn(){
   combatWorld.delayMs=Math.max(0,(combatWorld.delayMs||0)-s.aspdDelay);
   const casting=combatWorld.cast;
   if(casting){
-    const target=G.battles.find(m=>m.entityId===casting.id&&m.currentHp>0);
+    const target=G.battles.find(m=>m.entityId===casting.id&&m.currentHp>0)||(SECOND_CASTS[casting.name]?.self&&t.currentHp>0?t:null);
     if(!target||manualOverride||sk||se.silence||se.berserk){
       combatWorld.cast=null;
       log(`[${casting.name}] 시전이 취소되었습니다.`,'system');
@@ -81106,6 +81106,8 @@ function processTurn(){
           const elem=BOLT_ELEMENTS[pending.name]||spell.castElement;
           if(!canUseSkillItemCost(p,spell)||combatSkillBlock(pending.name,spell,p,s,t)||(elem&&!elemRate(DB.elementMatrix,elem,mobElem(t),mobElemLv(t)))){
             log('시전 조건이 달라져 '+pending.name+' 시전을 취소했습니다. SP는 소모하지 않았습니다.','system');
+          }else if(pending.auto&&pending.name==='그랜드 크로스'&&grandCrossRisky(p,s,pending.lv,DB)){
+            log('시전하는 동안 HP가 줄어 그랜드 크로스를 취소했습니다. SP는 소모하지 않았습니다.','system');
           }else if(effSkills[pending.name]>=pending.lv&&p.sp>=skillSpCost(spell,pending.lv,s)){
             pick=pending.name;
             chosenLv=pending.lv;
@@ -81115,7 +81117,7 @@ function processTurn(){
       }else if(pick){
         const timing=skillTiming(pick,chosenLv||effSkills[pick],s);
         if(timing?.cast){
-          combatWorld.cast={name:pick,id:t.entityId,lv:chosenLv||effSkills[pick],left:timing.cast};
+          combatWorld.cast={name:pick,id:t.entityId,lv:chosenLv||effSkills[pick],left:timing.cast,auto:!manualOverride};
           sUsed=true; pick=null;
         }
       }
@@ -81336,6 +81338,7 @@ function processTurn(){
         const timing=skillTiming(pick,slv,s);
         if(timing){
           combatWorld.delayMs=timing.delay;
+          if(timing.wait) G.cooldowns[pick]=Date.now()+timing.wait;
         }else startSkillWait(pick,skObj,s);
 
         const bodyCost=skillBodyCost(p, skObj, slv), usedMats=commitSkillItemCost(p, skObj, s); // [제조·파머시 통합 v0.2]
@@ -81527,7 +81530,7 @@ function processTurn(){
   }
   if(_endTurnIfBattlesEmpty()) return;
   // ── 몬스터 턴 (runMonsterTurn — 슬라이스2 추출, 동작 불변) ──
-  let dd = bledOut || runMonsterTurn(p, s);
+  let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));
 
   // 몬스터별 공격 간격과 이번 교전에서 남은 시간을 사용한다.
   function runMonsterTurn(p, s){
@@ -93937,8 +93940,15 @@ const SECOND_CASTS={
   '디스펠':{cast:()=>2000,delay:0},
   '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
   '턴 언데드':{cast:()=>1000,delay:3000},
-  '블리츠 비트':{cast:()=>1500,delay:1000}
+  '블리츠 비트':{cast:()=>1500,delay:1000},
+  // self: 자신에게 쓰는 스킬이라 노리던 적이 쓰러져도 이어진다. defCut: 시전하는 동안 장비 방어력 감소율
+  '그랜드 크로스':{cast:()=>3000,delay:1500,self:true,defCut:33},
+  '베넘 스플래셔':{cast:()=>1000,delay:0,wait:lv=>7000+500*lv}
 };
+function castingStats(s,cast){
+  const cut=cast&&SECOND_CASTS[cast.name]?.defCut;
+  return cut?{...s,hardDef:s.hardDef-Math.trunc(s.hardDef*cut/100)}:s;
+}
 function skillTiming(name,lv,s){
   const spell=SECOND_CASTS[name];
   if(!spell&&!BOLT_ELEMENTS[name]) return null;
@@ -93946,7 +93956,8 @@ function skillTiming(name,lv,s){
   const delay=spell?(typeof spell.delay==='function'?spell.delay(lv):spell.delay):800+200*lv;
   return {
     cast:spell?.fixed?cast:Math.round(cast*(1-skillCastReduction(s,name))),
-    delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0))))
+    delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0)))),
+    ...(spell?.wait&&{wait:spell.wait(lv)})
   };
 }
 // pct: 기본 명중률에 곱하는 보너스(스킬·무기 연구). 원작처럼 상한을 적용하기 전에 얹는다

@@ -128,7 +128,7 @@ assert.strictEqual(put('freeze', 100, 12, { itemEffects: { combat: { armorElemen
 // 7. 연결: 침묵·행동 불능·치료
 assert.ok(html.includes("if(!bledOut&&!manualOverride&&!playerHeldBy(p)&&autoPotion(s))"));
 assert.match(html,/if\(se\.silence\|\|se\.berserk\)\{[^}]*return null;/);
-assert.ok(html.includes("let dd = bledOut || runMonsterTurn(p, s);") && html.includes('clearPlayerBad(p);'));
+assert.ok(html.includes("let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));") && html.includes('clearPlayerBad(p);'));
 assert.ok(!html.includes('"confusion"]') && !fs.readFileSync(path.join(root, 'source/data/db-items.json'), 'utf8').includes('"blind", "confusion"'));
 F.PLAYER_BAD_KEYS.forEach(k => assert.ok(statusEffects[k] && new RegExp('\\n  ' + k + ': +\\{ emoji').test(html), k));
 console.log('OK - 몬스터가 거는 상태이상');
