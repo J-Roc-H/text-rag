@@ -784,7 +784,7 @@ function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
     of(c.groupAtk, target.group),
     (c.physicalDamagePct || 0) + (isBossType(target) && stats.cardBossAtk || 0), // bAddClass: Class_All과 Class_Boss는 한 묶음
     of(c.mobAtk, target.name),
-    stats.isRangedWeapon && c.rangedAtkPct || 0
+    (stats.longRange === undefined ? stats.usesArrow : stats.longRange) && c.rangedAtkPct || 0
   ].reduce(function (m, pct) { return m * (100 + pct) / 100; }, mul);
 }
 
@@ -1361,7 +1361,11 @@ function incomingDamage(raw,context,s){
   return reduced>0?Math.max(1,Math.floor(reduced)):0;
 }
 // 물리 스킬: 종족·속성·크기·보스 추가 피해(히드라 카드 등)까지 얹은 피해
+// 원거리 피해 %(bLongAtkRate): 스킬은 무기가 아니라 스킬 사거리로 가른다(원작 battle_range_type: 4칸 이상이면 원거리).
+// 사거리가 긴 스킬만 farShot(s)을 넘기고, 나머지 스킬은 활을 들었어도 근거리다. 평타는 화살을 쏘는지로 가른다.
+function farShot(stats,far=true){ return {...stats,longRange:far}; }
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
+  if(stats&&stats.longRange===undefined) stats=farShot(stats,false);
   return plainPhysicalDamage(raw*applyOutgoingRaceElemSizeBossAtk(1,target,stats),target,stats,softDef,hardDef,allowRatio);
 }
 // 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경)
@@ -1677,7 +1681,7 @@ function instrumentAttack(p,s,t,DB,lv,pct=60+40*Math.min(5,lv)){
   const endowed=s.itemEffects?.combat?.weaponElement||se.aspersio||se.flameLauncher||se.frostWeapon||se.lightningLoader||se.seismicWeapon||se.enchantArms;
   const elem=endowed?p.weaponElement:arrow?.element||p.weaponElement;
   const raw=skillAttack(p,s,t,DB)+(arrow?.atk||0);
-  return elemDmg(DB,elem,t,physicalCardDamage(raw*pct/100,t,s,t.softDef,t.def,true));
+  return elemDmg(DB,elem,t,physicalCardDamage(raw*pct/100,t,farShot(s),t.softDef,t.def,true));
 }
 // 브랜디쉬 스피어(pre-re): 앞 두 칸은 4·7·10레벨마다 1/2·1/4·1/8씩 더 얹고, 한 칸 멀어질 때마다 한 단계씩 줄어든다
 function brandishRatio(lv,distance){
@@ -1728,10 +1732,10 @@ function cardSpellLevel(evt,p){
   if(evt.known) return Math.max(evt.lv,(p.skills&&p.skills[evt.skill])||0);
   return evt.masterLv && ((p.skills&&p.skills[evt.skill])||0)>=evt.masterLv ? evt.masterLv : evt.lv;
 }
-// 종족별 크리티컬(bCriticalAddRace)·원거리 크리티컬(bCriticalLong)
+// 종족별 크리티컬(bCriticalAddRace)·원거리 크리티컬(bCriticalLong: 화살을 쏘는 평타만)
 function getCardCritBonus(target,stats){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return 0;
-  return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.isRangedWeapon&&c.rangedCrit)||0);
+  return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.usesArrow&&c.rangedCrit)||0);
 }
 // 스킬 피해(bSkillAtk): 스킬이 실제로 깎은 HP를 기준으로 덧붙인다
 function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target){
@@ -1807,11 +1811,11 @@ var CARD_SPELLS = {
     return {msg:'🌋 <b>[어스퀘이크 Lv.'+lv+']</b> 땅이 갈라집니다! 적 '+hit.length+'마리에게 모두 <span class="hl-dmg">'+sum+'</span> 피해!'};
   },
   // ── 장비 원작 대조(109종)로 더한 것 ──
-  '치명적인 상처': function(p,s,m,lv,DB){ return itemHitMsg('🩸','치명적인 상처',lv,itemWeaponHit(p,s,m,DB,100)); }, // 회복량 감소는 회복하는 몬스터가 없어 뜻이 없다
+  '치명적인 상처': function(p,s,m,lv,DB){ return itemHitMsg('🩸','치명적인 상처',lv,itemWeaponHit(p,farShot(s),m,DB,100)); }, // 회복량 감소는 회복하는 몬스터가 없어 뜻이 없다
   // (50+10×Lv)%. 목이 부러지면 이 스킬의 피해가 2배이고 다른 부위는 더 부러지지 않는다. 확률 5×(Lv+1)% - 적 STR 100당 27%
   '조인트 비트': function(p,s,m,lv,DB,random){
     var old=mobJoint(m), part=old&JOINT.neck?JOINT.neck:1<<Math.floor((random||Math.random)()*6);
-    var r=itemHitMsg('🦴','조인트 비트',lv,itemWeaponHit(p,s,m,DB,(50+10*lv)*(part===JOINT.neck?2:1)));
+    var r=itemHitMsg('🦴','조인트 비트',lv,itemWeaponHit(p,farShot(s),m,DB,(50+10*lv)*(part===JOINT.neck?2:1)));
     if(!r.sum||old&JOINT.neck||m.currentHp<=0) return r;
     var left=old&&m.statusEffects.jointBeat, secs;
     if(old) delete m.statusEffects.jointBeat; // 부위는 겹쳐 쌓인다
@@ -1832,13 +1836,13 @@ var CARD_SPELLS = {
     var hit=itemTargets(m,3*lv-1).filter(function(x){ return applyMobStatus(x,'curse',{srcLv:p.baseLv,quiet:true,random:random}); });
     return {msg:'💀 <b>[와이드 커스 Lv.'+lv+']</b> 적 '+hit.length+'마리가 저주에 걸립니다!'};
   },
-  '스프레드 어택': function(p,s,m,lv,DB){ return itemAreaHit('🔫','스프레드 어택',p,s,m,lv,DB,80+20*lv,1+Math.floor((lv-1)/3),m); },
+  '스프레드 어택': function(p,s,m,lv,DB){ return itemAreaHit('🔫','스프레드 어택',p,farShot(s),m,lv,DB,80+20*lv,1+Math.floor((lv-1)/3),m); },
   '뱀파이어 기프트': function(p,s,m,lv,DB){
     var r=itemAreaHit('🧛','뱀파이어 기프트',p,s,m,lv,DB,100+100*((lv-1)%5+1),3+2*Math.min(5,lv),null,'무속성');
     if(r&&!isBerserk(p)){ var h=Math.min(r.sum,p.maxHp-p.hp); if(h>0){ p.hp+=h; r.msg+=' HP +'+h; } }
     return r;
   },
-  '애로우 발칸': function(p,s,m,lv,DB){ return itemHitMsg('🏹','애로우 발칸',lv,itemWeaponHit(p,s,m,DB,200+100*lv)); }, // 9번으로 나눠 맞을 뿐 합은 같다
+  '애로우 발칸': function(p,s,m,lv,DB){ return itemHitMsg('🏹','애로우 발칸',lv,itemWeaponHit(p,farShot(s),m,DB,200+100*lv)); }, // 9번으로 나눠 맞을 뿐 합은 같다
   '프레셔': function(p,s,m,lv){ var d=500+300*lv; m.currentHp-=d; return itemHitMsg('✝️','프레셔',lv,d); }, // 속성·방어를 따지지 않는 고정 피해
   '정신구 한꺼번에 모으기': function(p){ (p.statusEffects=p.statusEffects||{}).spiritSphere=5; return {msg:'🔵 <b>[정신구 한꺼번에 모으기]</b> 기 구체 5개!'}; },
   '와이드 블리딩': function(p,s,m,lv,DB,random){

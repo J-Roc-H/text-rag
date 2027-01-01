@@ -38,7 +38,7 @@ assert.ok(Math.abs(mulOf('묘괴 카드', { element: '유령속성' }) - 1.2) < 
 assert.strictEqual(mulOf('묘괴 카드', { element: '화속성' }), 1);
 assert.ok(Math.abs(mulOf('마이너 우로스 카드', { size: '대형' }) - 1.15) < 1e-9);
 // 종류가 다르면 곱하고, 같은 종류(보스형 + 모든 몬스터)는 더한다
-{ const s = { cardRaceAtk: { 인간형: 20 }, cardElemAtk: { 화속성: 20 }, cardSizeAtk: { 중형: 15 }, cardBossAtk: 25, isRangedWeapon: true, itemEffects: { combat: { groupAtk: { 오크: 30 }, mobAtk: { 오크로드: 30 }, physicalDamagePct: 5, rangedAtkPct: 10 } } };
+{ const s = { cardRaceAtk: { 인간형: 20 }, cardElemAtk: { 화속성: 20 }, cardSizeAtk: { 중형: 15 }, cardBossAtk: 25, usesArrow: true, itemEffects: { combat: { groupAtk: { 오크: 30 }, mobAtk: { 오크로드: 30 }, physicalDamagePct: 5, rangedAtkPct: 10 } } };
   const f = m => api.applyOutgoingRaceElemSizeBossAtk(1, mob({ race: '무형', size: '소형', element: '수속성', ...m }), s), eq = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, a + ' ≠ ' + b);
   eq(f({}), 1.05 * 1.1); eq(f({ race: '인간형', size: '중형' }), 1.2 * 1.15 * 1.05 * 1.1); eq(f({ bossType: '보스형' }), 1.3 * 1.1);
   eq(f({ race: '인간형', size: '중형', element: '화속성', bossType: '보스형', group: '오크', name: '오크로드' }), 1.2 * 1.2 * 1.15 * 1.3 * 1.3 * 1.3 * 1.1); }

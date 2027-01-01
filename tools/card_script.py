@@ -673,9 +673,9 @@ def convert(script, items=None, gear=False, card=False):
 # ── 설명 문구 ──────────────────────────────────────────────
 STAT_KO = {'str': 'STR', 'agi': 'AGI', 'vit': 'VIT', 'int': 'INT', 'dex': 'DEX', 'luk': 'LUK', 'atk': 'ATK', 'def': 'DEF',
            'mdef': 'MDEF', 'matk': 'MATK', 'hit': '명중률', 'flee': '회피율', 'perfectFlee': '완전회피', 'crit': '크리티컬', 'maxHp': 'Max HP',
-           'maxSp': 'Max SP', 'aspd': '공격속도', 'rangedCrit': '원거리 무기 크리티컬'}
+           'maxSp': 'Max SP', 'aspd': '공격속도', 'rangedCrit': '화살 평타 크리티컬'}
 PCT_KO = {'maxHpPct': 'Max HP', 'maxSpPct': 'Max SP', 'hpRegenPct': 'HP 자연 회복력', 'spRegenPct': 'SP 자연 회복력', 'matkPct': 'MATK',
-          'spCostRatePct': '스킬 SP 소모', 'aspdRatePct': '공격속도', 'rangedAtkPct': '원거리 무기 공격 피해', 'critDmgPct': '크리티컬 피해',
+          'spCostRatePct': '스킬 SP 소모', 'aspdRatePct': '공격속도', 'rangedAtkPct': '원거리 물리 공격 피해', 'critDmgPct': '크리티컬 피해',
           'physicalDamagePct': '물리 피해', 'bossAtk': '보스형 몬스터에게 주는 피해'}
 MOB_KO = {se: STATUS_KO[k] for k, (se, _) in MOB_STATUS.items()}
 IMM_KO = {v: STATUS_KO[k] for k, v in STATUS.items()}

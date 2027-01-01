@@ -67,7 +67,7 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 }
 // 5. 풀 스트립: 공격 -25%, 방어 -15%, VIT 방어 -40%, 보스 면역 / 토마호크
 {
-  const skill = n => new Function('itemHitMsg', 'itemWeaponHit', 'applyMobStatus', 'DB', 'log', 'return {' + html.slice(html.indexOf(`,"${n}":{`) + 1).split('\n}}\n')[0] + '\n}}}')((e, n2, l, d) => ({ sum: d }), (p, s, t, d, pct) => pct, F.applyMobStatus, DB, log)[n];
+  const skill = n => new Function('itemHitMsg', 'itemWeaponHit', 'applyMobStatus', 'DB', 'log', 'farShot', 'return {' + html.slice(html.indexOf(`,"${n}":{`) + 1).split('\n}}\n')[0] + '\n}}}')((e, n2, l, d) => ({ sum: d }), (p, s, t, d, pct) => pct, F.applyMobStatus, DB, log, s => s)[n];
   const st = skill('풀 스트립'), cast = (m, dex) => { const r = Math.random; Math.random = () => 0.0699; try { return st.effect({ baseLv: 50 }, { dex }, m, 1); } finally { Math.random = r; } };
   const m = mob({ dex: 50 }); cast(m, 50); assert.strictEqual(m.statusEffects.fullStrip, 90); close(F.mobAtk(m), 150); assert.strictEqual(F.mobHardDef(m, 40), 34); assert.strictEqual(F.mobSoftDef(m, 100), 60);
   const q = mob(); cast(q, 60); assert.strictEqual(q.statusEffects.fullStrip, 120, 'DEX 차이 1당 0.5초'); const boss = mob({ bossType: '보스형' }); cast(boss, 99); assert.ok(!boss.statusEffects.fullStrip);

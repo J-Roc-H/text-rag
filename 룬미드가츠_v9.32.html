@@ -30852,7 +30852,7 @@ body.work-mode p {
   "선장님의 모자": {
     "type": "투구_상단",
     "emoji": "⚓",
-    "desc": "함선 선장의 모자. DEX +1 / Max HP +100 / 원거리 무기 공격 피해 +7%",
+    "desc": "함선 선장의 모자. DEX +1 / Max HP +100 / 원거리 물리 공격 피해 +7%",
     "dex": 1,
     "rangedAtkPct": 7,
     "maxHp": 100,
@@ -40243,7 +40243,7 @@ body.work-mode p {
   "활골무": {
     "type": "Accessory",
     "emoji": "🏹",
-    "desc": "활시위로부터 손가락을 보호하는 골무. 원거리 무기 공격 피해 +3%",
+    "desc": "활시위로부터 손가락을 보호하는 골무. 원거리 물리 공격 피해 +3%",
     "rangedAtkPct": 3,
     "def": 0,
     "slots": 1,
@@ -43996,7 +43996,7 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "그레인",
-    "desc": "원거리 무기 크리티컬 +15",
+    "desc": "화살 평타 크리티컬 +15",
     "rangedCrit": 15,
     "buy": 0,
     "sell": 10,
@@ -45388,7 +45388,7 @@ body.work-mode p {
     "emoji": "🃏",
     "target": "무기",
     "prefix": "킹버드",
-    "desc": "원거리 무기 공격 피해 +10%",
+    "desc": "원거리 물리 공격 피해 +10%",
     "rangedAtkPct": 10,
     "buy": 0,
     "sell": 10,
@@ -73579,7 +73579,7 @@ const DB_SKILLS = {
     return {msg:'💥 네이팜 발칸 · '+targets.length+'마리 · 총 '+sum+' 피해',type:'combat'};
   }},
   "소울 드레인":{ rank:3, job:"JOB_HWZ", type:"패시브", maxLv:10, spCost:0, req:{"소울 스트라이크":7,"SP 회복력 향상":5}, emoji:"💎", desc:"최대 SP가 레벨당 2% 증가합니다. 단일 대상 마법으로 처치하면 적 레벨에 따라 SP를 회복합니다.", effect:null },
-  "매직 크래셔":{ rank:3, job:"JOB_HWZ", type:"액티브", damageType:"physical", usesMatk:true, maxLv:1, spCost:8, req:{"SP 회복력 향상":1}, emoji:"🎇", desc:"마법력을 물리 타격으로 바꾼다.", effect(p,s,t,slv){ if(!skillHits('매직 크래셔',s,t,slv)) return missed('매직 크래셔'); let d=elemDmg(DB,"무속성",t,elemDmg(DB,p.weaponElement,t,physicalCardDamage(s.matk,t,s,t.softDef,t.def,true))); t.currentHp-=d; return {msg:`🎇 <b>[매직 크래셔]</b> 마법 구체가 물리적 타격을 입힙니다! <span class="hl-dmg">${d}</span> 피해!`, type:'combat'}; }},
+  "매직 크래셔":{ rank:3, job:"JOB_HWZ", type:"액티브", damageType:"physical", usesMatk:true, maxLv:1, spCost:8, req:{"SP 회복력 향상":1}, emoji:"🎇", desc:"마법력을 물리 타격으로 바꾼다.", effect(p,s,t,slv){ if(!skillHits('매직 크래셔',s,t,slv)) return missed('매직 크래셔'); let d=elemDmg(DB,"무속성",t,elemDmg(DB,p.weaponElement,t,physicalCardDamage(s.matk,t,farShot(s),t.softDef,t.def,true))); t.currentHp-=d; return {msg:`🎇 <b>[매직 크래셔]</b> 마법 구체가 물리적 타격을 입힙니다! <span class="hl-dmg">${d}</span> 피해!`, type:'combat'}; }},
   "마법력 증폭":{ rank:3, job:"JOB_HWZ", type:"버프", buffKey:"ampMagic", maxLv:10, spCost:(l)=>10+4*l, emoji:"✨", desc:"30초 이내 다음 공격 마법 1회 MATK 최대 50% 증폭.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.ampMagic={turns:30, count:1, matkBonus:slv*0.05}; return {msg:`✨ <b>[마법력 증폭 Lv.${slv}]</b> 다음 마법 MATK +${slv*5}% 증폭!`, type:'level-up'}; }},
   "간반테인":{ rank:3, job:"JOB_HWZ", type:"액티브", gemAlways:true, maxLv:1, spCost:40, req:{"몬스터 정보":1,"아이스 월":1}, itemCost:{"옐로우 젬스톤":1,"블루 젬스톤":1}, emoji:"🪄", desc:"수동 전용. 블루·옐로우 젬스톤 각 1개로 화이어 월·세이프티 월·생츄어리·뉴마를 80% 확률로 해제합니다.", effect(p){
     if(Math.random()>=0.8) return {msg:'간반테인 · 해제 실패',type:'miss'};
@@ -73692,7 +73692,7 @@ const DB_SKILLS = {
 "쉴드 부메랑":{ rank:2, job:"JOB_CRU", type:"액티브", shieldOnly:true, needsTarget:true, damageType:"physical", maxLv:5, spCost:(l)=>12, cooldown:700, req:{"쉴드 차지":3}, emoji:"🛡️", desc:"방패 전용. 무게와 제련치에 따라 무속성 원거리 피해 130~250%.", effect(p,s,t,slv){
   if(!skillHits('쉴드 부메랑',s,t,slv)) return missed('쉴드 부메랑');
   let shield=0; if(p.equip&&p.equip["방패"]){ let __pr=parseItem(p.equip["방패"]); let __it=__pr?__pr.base:DB.items[p.equip["방패"]]; shield=Math.floor((__it&&__it.weight)||0)+4*((__pr&&__pr.refine)||0); }
-  let d=elemDmg(DB,"무속성",t,physicalCardDamage(s.baseAtk*getOutgoingAtkPctMul(s)+shield,t,s,t.softDef,t.def,false)*(100+slv*30)/100);
+  let d=elemDmg(DB,"무속성",t,physicalCardDamage(s.baseAtk*getOutgoingAtkPctMul(s)+shield,t,farShot(s,slv>1),t.softDef,t.def,false)*(100+slv*30)/100);
   t.currentHp-=d;
   return {msg:'🛡️ <b>[쉴드 부메랑]</b> '+d+' 피해',type:'crit'};
 }},
@@ -73763,7 +73763,7 @@ const DB_SKILLS = {
 "독수리의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, req:{"올빼미의 눈":3}, emoji:"🦅", desc:"활 공격 사거리·데미지 증가.", effect:null },
 "더블 스트레이핑":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:10, spCost:(l)=>12, cooldown:'ASPD', emoji:"🏹", desc:"공격 간격마다 사용 가능. 활과 화살 1개로 두 번 타격합니다. 한 타당 ATK 100~190%.", effect(p,s,t,slv){
   if(!skillHits('더블 스트레이핑',s,t,slv)) return missed('더블 스트레이핑');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(90+slv*10)/100,t,s,t.softDef,t.def,true))*2;
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(90+slv*10)/100,t,farShot(s),t.softDef,t.def,true))*2;
   t.currentHp-=d;
   return {msg:`🏹 <b>[더블 스트레이핑 Lv.${slv}]</b> 2연사! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
@@ -73771,7 +73771,7 @@ const DB_SKILLS = {
   const hit=landed('애로우 샤워',s,G.battles,slv);
   if(!hit.length) return missed('애로우 샤워');
   hit.forEach(m=>{
-    let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(75+slv*5)/100,m,s,m.softDef,m.def,true));
+    let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(75+slv*5)/100,m,farShot(s),m.softDef,m.def,true));
     m.currentHp-=d;
   });
   return {msg:`🌧️ <b>[애로우 샤워 Lv.${slv}]</b> 화살 비! 적 전체 피해!${missTail(hit)}`, type:'crit'};
@@ -73796,7 +73796,7 @@ const DB_SKILLS = {
 }},
 "애로우 리펠":{ rank:2, job:"JOB_HNT", type:"액티브", bowShot:true, damageType:"physical", maxLv:5, spCost:(l)=>15, cooldown:4000, emoji:"💨", desc:"강력한 단발 사격으로 적을 밀어냄.", effect(p,s,t,slv){
   if(!skillHits('애로우 리펠',s,t,slv)) return missed('애로우 리펠');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.5+slv*0.2),t,s,t.softDef,t.def,true));
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1.5+slv*0.2),t,farShot(s),t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`💨 <b>[애로우 리펠 Lv.${slv}]</b> 강제 넉백! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
@@ -73988,7 +73988,7 @@ const DB_SKILLS = {
   if(!hit.length) return missed('그림투스');
   let sum=0;
   for(const m of hit){
-    const d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*20)/100,m,s,m.softDef,m.def,true));
+    const d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*20)/100,m,farShot(s,slv>1),m.softDef,m.def,true));
     m.currentHp-=d;
     sum+=d;
   }
@@ -74121,7 +74121,7 @@ const DB_SKILLS = {
   const refine=shield?.refine||0;
   const atk=s.baseAtk+(shield?.base?.weight||0)+4*refine;
   const hit=meleeSkillHits({...s,hit:s.hit+20},t);
-  const damage=elemDmg(DB,'무속성',t,hit?physicalCardDamage(atk*(100+30*lv)/100,t,s,t.softDef,t.def,false):refine)*5;
+  const damage=elemDmg(DB,'무속성',t,hit?physicalCardDamage(atk*(100+30*lv)/100,t,farShot(s),t.softDef,t.def,false):refine)*5;
   t.currentHp-=damage;
   return {msg:'🛡️ 쉴드 체인 · '+(hit?'5연타':'빗나감')+' · '+damage+' 피해',type:hit?'combat':'miss'};
 }}
@@ -74135,7 +74135,7 @@ const DB_SKILLS = {
     const crit=Math.random()*100<s.crit+20-Math.floor((m.luk||0)/5);
     if(!crit&&!meleeSkillHits(s,m)) continue;
     const raw=skillAttack(p,s,m,DB)*(200+50*lv)/100;
-    const damage=elemDmg(DB,p.weaponElement,m,crit?raw:physicalCardDamage(raw,m,s,m.softDef,m.def,true));
+    const damage=elemDmg(DB,p.weaponElement,m,crit?raw*applyOutgoingRaceElemSizeBossAtk(1,m,farShot(s)):physicalCardDamage(raw,m,farShot(s),m.softDef,m.def,true));
     m.currentHp-=damage;
     total+=damage;
     if(damage) count++;
@@ -74180,7 +74180,7 @@ const DB_SKILLS = {
   return {msg:`💢 <b>[버서크]</b> 이성을 잃고 광기에 휩싸입니다! HP 완전 회복, SP 0`, type:'level-up'};
 }}
 ,"토마호크 던지기":{ rank:1, job:"JOB_SWD", type:"액티브", damageType:"physical", cardOnly:true, maxLv:1, spCost:1, cooldown:1000, emoji:"🪓", desc:"도끼를 던져 100% 무기 피해. (토마호크 장비)", effect(p,s,t,slv){
-  const r=itemHitMsg('🪓','토마호크 던지기',slv,itemWeaponHit(p,s,t,DB,100));
+  const r=itemHitMsg('🪓','토마호크 던지기',slv,itemWeaponHit(p,farShot(s),t,DB,100));
   return Object.assign(r,{type:r.sum?'combat':'miss'});
 }}
 ,"풀 스트립":{ rank:3, job:"JOB_STK", type:"액티브", needsTarget:true, req:{"스트립 웨폰":5}, maxLv:5, spCost:(l)=>20+l*2, cooldown:1000, emoji:"🧤", desc:"적의 무기·방패·갑옷·투구를 한꺼번에 벗긴다: 공격력 -25%, 방어력 -15%, VIT·INT -40%. 보스에게는 통하지 않는다.", effect(p,s,t,slv){
@@ -74204,13 +74204,13 @@ const DB_SKILLS = {
 }}
 ,"스피어 스텝":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:9, cooldown:2000, req:{"피어스":5}, emoji:"🔱", desc:"일직선 관통 공격. ATK 120~300%, 적 6셀 넉백.", effect(p,s,t,slv){
   if(!skillHits('스피어 스텝',s,t,slv)) return missed('스피어 스텝');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+slv*20)/100,t,s,t.softDef,t.def,true));
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+slv*20)/100,t,farShot(s),t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🔱 <b>[스피어 스텝 Lv.${slv}]</b> 창 일직선 관통! <span class="hl-dmg">${d}</span> 피해! 넉백!`, type:'crit'};
 }}
 ,"창 부메랑":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:5, spCost:10, cooldown:2500, req:{"피어스":3}, emoji:"🔱", desc:"원거리 단일 창 투척. ATK 150~350%.", effect(p,s,t,slv){
   if(!skillHits('창 부메랑',s,t,slv)) return missed('창 부메랑');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+slv*50)/100,t,s,t.softDef,t.def,true));
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+slv*50)/100,t,farShot(s,slv>1),t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🔱 <b>[창 부메랑 Lv.${slv}]</b> 창 투척! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }}
@@ -74226,7 +74226,7 @@ const DB_SKILLS = {
 ,"기병 수련":{ rank:2, job:"JOB_KNT", type:"패시브", maxLv:5, spCost:0, req:{"페코페코 기수":1}, emoji:"🦤", desc:"탑승 ASPD 패널티 감소 (Lv5: 패널티 없음).", effect:null }
 ,"차지 어택":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:1, spCost:40, cooldown:5000, emoji:"⚡", desc:"원거리 돌진. ATK 100%, 거리 3셀마다 100%p 증가(최대 500%).", effect(p,s,t,slv){
   if(!skillHits('차지 어택',s,t,slv)) return missed('차지 어택');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+100*Math.min(4,Math.max(0,Math.floor(((t.distance||1)-1)/3))))/100,t,s,t.softDef,t.def,true));
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+100*Math.min(4,Math.max(0,Math.floor(((t.distance||1)-1)/3))))/100,t,farShot(s),t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`⚡ <b>[차지 어택]</b> 돌진 강타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }}
@@ -74467,7 +74467,7 @@ const DB_SKILLS = {
   let orbs=Math.min(slv,p.statusEffects&&p.statusEffects.spiritSphere||0);
   if(orbs<=0)return {msg:`⚡ <b>[탄지신통]</b> 정신구가 없습니다!`, type:'miss'};
   if(!skillHits('탄지신통',s,t,slv)) return missed('탄지신통');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1+slv*0.5),t,s,t.softDef,t.def,true))*orbs;
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(1+slv*0.5),t,farShot(s),t.softDef,t.def,true))*orbs;
   t.currentHp-=d;
   return {msg:`⚡ <b>[탄지신통 Lv.${slv}]</b> 정신구 ${orbs}개 발사! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }}
@@ -74518,7 +74518,7 @@ const DB_SKILLS = {
 }
 ,"차지 애로우":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:1, spCost:15, cooldown:4000, emoji:"🏹", desc:"단일 ATK 150% + 4셀 넉백.", effect(p,s,t,slv){
   if(!skillHits('차지 애로우',s,t,slv)) return missed('차지 애로우');
-  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*1.5,t,s,t.softDef,t.def,true));
+  let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*1.5,t,farShot(s),t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🏹 <b>[차지 애로우]</b> <span class="hl-dmg">${d}</span> 피해! 넉백!`, type:'crit'};
 }}
@@ -74590,7 +74590,7 @@ const DB_SKILLS = {
 ,"스틸 크로우":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:10, spCost:0, req:{"블리츠 비트":5}, emoji:"🦅", desc:"팔콘 타격당 피해가 레벨마다 6 증가합니다.", effect:null }
 ,"팬타즈믹 애로우":{ rank:2, job:"JOB_HNT", type:"액티브", bowShot:true, freeShot:true, damageType:"physical", maxLv:1, spCost:10, cooldown:4000, emoji:"✨", desc:"화살 소모 없는 마법 화살. 3셀 넉백.", effect(p,s,t,slv){
   if(!skillHits('팬타즈믹 애로우',s,t,slv)) return missed('팬타즈믹 애로우');
-  let d=elemDmg(DB,s.weaponElementOnly||p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB,true)*1.5,t,s,t.softDef,t.def,true));
+  let d=elemDmg(DB,s.weaponElementOnly||p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB,true)*1.5,t,farShot(s),t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`✨ <b>[팬타즈믹 애로우]</b> 마법 화살! <span class="hl-dmg">${d}</span> 피해! 넉백!`, type:'crit'};
 }}
@@ -78240,8 +78240,8 @@ var EFFECT_LEDGER_FORMATTERS = {
   magicRaceAtk:  { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 마법 피해 '+_fxPct(v[k]); }); } },
   skillDmg:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 피해 '+_fxPct(v[k]); }); } },
   critRace:      { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 크리티컬 '+(v[k]>0?'+':'')+v[k]; }); } },
-  rangedAtkPct:  { group:'공격', fmt:function(v){ return ['원거리 무기 공격 피해 '+_fxPct(v)]; } },
-  rangedCrit:    { group:'공격', fmt:function(v){ return ['원거리 무기 크리티컬 '+(v>0?'+':'')+v]; } },
+  rangedAtkPct:  { group:'공격', fmt:function(v){ return ['원거리 물리 공격 피해 '+_fxPct(v)]; } },
+  rangedCrit:    { group:'공격', fmt:function(v){ return ['화살 평타 크리티컬 '+(v>0?'+':'')+v]; } },
   critDmgPct:    { group:'공격', fmt:function(v){ return ['크리티컬 피해 '+_fxPct(v)]; } },
   sizeDmgReduce: { group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+'에게 받는 피해 '+_fxLess(v[k]); }); } },
   classDmgReduce:{ group:'방어', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 몬스터에게 받는 피해 '+_fxLess(v[k]); }); } },
@@ -92163,7 +92163,7 @@ function applyOutgoingRaceElemSizeBossAtk(mul, target, stats) {
     of(c.groupAtk, target.group),
     (c.physicalDamagePct || 0) + (isBossType(target) && stats.cardBossAtk || 0), // bAddClass: Class_All과 Class_Boss는 한 묶음
     of(c.mobAtk, target.name),
-    stats.isRangedWeapon && c.rangedAtkPct || 0
+    (stats.longRange === undefined ? stats.usesArrow : stats.longRange) && c.rangedAtkPct || 0
   ].reduce(function (m, pct) { return m * (100 + pct) / 100; }, mul);
 }
 
@@ -92740,7 +92740,11 @@ function incomingDamage(raw,context,s){
   return reduced>0?Math.max(1,Math.floor(reduced)):0;
 }
 // 물리 스킬: 종족·속성·크기·보스 추가 피해(히드라 카드 등)까지 얹은 피해
+// 원거리 피해 %(bLongAtkRate): 스킬은 무기가 아니라 스킬 사거리로 가른다(원작 battle_range_type: 4칸 이상이면 원거리).
+// 사거리가 긴 스킬만 farShot(s)을 넘기고, 나머지 스킬은 활을 들었어도 근거리다. 평타는 화살을 쏘는지로 가른다.
+function farShot(stats,far=true){ return {...stats,longRange:far}; }
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
+  if(stats&&stats.longRange===undefined) stats=farShot(stats,false);
   return plainPhysicalDamage(raw*applyOutgoingRaceElemSizeBossAtk(1,target,stats),target,stats,softDef,hardDef,allowRatio);
 }
 // 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경)
@@ -93056,7 +93060,7 @@ function instrumentAttack(p,s,t,DB,lv,pct=60+40*Math.min(5,lv)){
   const endowed=s.itemEffects?.combat?.weaponElement||se.aspersio||se.flameLauncher||se.frostWeapon||se.lightningLoader||se.seismicWeapon||se.enchantArms;
   const elem=endowed?p.weaponElement:arrow?.element||p.weaponElement;
   const raw=skillAttack(p,s,t,DB)+(arrow?.atk||0);
-  return elemDmg(DB,elem,t,physicalCardDamage(raw*pct/100,t,s,t.softDef,t.def,true));
+  return elemDmg(DB,elem,t,physicalCardDamage(raw*pct/100,t,farShot(s),t.softDef,t.def,true));
 }
 // 브랜디쉬 스피어(pre-re): 앞 두 칸은 4·7·10레벨마다 1/2·1/4·1/8씩 더 얹고, 한 칸 멀어질 때마다 한 단계씩 줄어든다
 function brandishRatio(lv,distance){
@@ -93107,10 +93111,10 @@ function cardSpellLevel(evt,p){
   if(evt.known) return Math.max(evt.lv,(p.skills&&p.skills[evt.skill])||0);
   return evt.masterLv && ((p.skills&&p.skills[evt.skill])||0)>=evt.masterLv ? evt.masterLv : evt.lv;
 }
-// 종족별 크리티컬(bCriticalAddRace)·원거리 크리티컬(bCriticalLong)
+// 종족별 크리티컬(bCriticalAddRace)·원거리 크리티컬(bCriticalLong: 화살을 쏘는 평타만)
 function getCardCritBonus(target,stats){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return 0;
-  return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.isRangedWeapon&&c.rangedCrit)||0);
+  return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.usesArrow&&c.rangedCrit)||0);
 }
 // 스킬 피해(bSkillAtk): 스킬이 실제로 깎은 HP를 기준으로 덧붙인다
 function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target){
@@ -93186,11 +93190,11 @@ var CARD_SPELLS = {
     return {msg:'🌋 <b>[어스퀘이크 Lv.'+lv+']</b> 땅이 갈라집니다! 적 '+hit.length+'마리에게 모두 <span class="hl-dmg">'+sum+'</span> 피해!'};
   },
   // ── 장비 원작 대조(109종)로 더한 것 ──
-  '치명적인 상처': function(p,s,m,lv,DB){ return itemHitMsg('🩸','치명적인 상처',lv,itemWeaponHit(p,s,m,DB,100)); }, // 회복량 감소는 회복하는 몬스터가 없어 뜻이 없다
+  '치명적인 상처': function(p,s,m,lv,DB){ return itemHitMsg('🩸','치명적인 상처',lv,itemWeaponHit(p,farShot(s),m,DB,100)); }, // 회복량 감소는 회복하는 몬스터가 없어 뜻이 없다
   // (50+10×Lv)%. 목이 부러지면 이 스킬의 피해가 2배이고 다른 부위는 더 부러지지 않는다. 확률 5×(Lv+1)% - 적 STR 100당 27%
   '조인트 비트': function(p,s,m,lv,DB,random){
     var old=mobJoint(m), part=old&JOINT.neck?JOINT.neck:1<<Math.floor((random||Math.random)()*6);
-    var r=itemHitMsg('🦴','조인트 비트',lv,itemWeaponHit(p,s,m,DB,(50+10*lv)*(part===JOINT.neck?2:1)));
+    var r=itemHitMsg('🦴','조인트 비트',lv,itemWeaponHit(p,farShot(s),m,DB,(50+10*lv)*(part===JOINT.neck?2:1)));
     if(!r.sum||old&JOINT.neck||m.currentHp<=0) return r;
     var left=old&&m.statusEffects.jointBeat, secs;
     if(old) delete m.statusEffects.jointBeat; // 부위는 겹쳐 쌓인다
@@ -93211,13 +93215,13 @@ var CARD_SPELLS = {
     var hit=itemTargets(m,3*lv-1).filter(function(x){ return applyMobStatus(x,'curse',{srcLv:p.baseLv,quiet:true,random:random}); });
     return {msg:'💀 <b>[와이드 커스 Lv.'+lv+']</b> 적 '+hit.length+'마리가 저주에 걸립니다!'};
   },
-  '스프레드 어택': function(p,s,m,lv,DB){ return itemAreaHit('🔫','스프레드 어택',p,s,m,lv,DB,80+20*lv,1+Math.floor((lv-1)/3),m); },
+  '스프레드 어택': function(p,s,m,lv,DB){ return itemAreaHit('🔫','스프레드 어택',p,farShot(s),m,lv,DB,80+20*lv,1+Math.floor((lv-1)/3),m); },
   '뱀파이어 기프트': function(p,s,m,lv,DB){
     var r=itemAreaHit('🧛','뱀파이어 기프트',p,s,m,lv,DB,100+100*((lv-1)%5+1),3+2*Math.min(5,lv),null,'무속성');
     if(r&&!isBerserk(p)){ var h=Math.min(r.sum,p.maxHp-p.hp); if(h>0){ p.hp+=h; r.msg+=' HP +'+h; } }
     return r;
   },
-  '애로우 발칸': function(p,s,m,lv,DB){ return itemHitMsg('🏹','애로우 발칸',lv,itemWeaponHit(p,s,m,DB,200+100*lv)); }, // 9번으로 나눠 맞을 뿐 합은 같다
+  '애로우 발칸': function(p,s,m,lv,DB){ return itemHitMsg('🏹','애로우 발칸',lv,itemWeaponHit(p,farShot(s),m,DB,200+100*lv)); }, // 9번으로 나눠 맞을 뿐 합은 같다
   '프레셔': function(p,s,m,lv){ var d=500+300*lv; m.currentHp-=d; return itemHitMsg('✝️','프레셔',lv,d); }, // 속성·방어를 따지지 않는 고정 피해
   '정신구 한꺼번에 모으기': function(p){ (p.statusEffects=p.statusEffects||{}).spiritSphere=5; return {msg:'🔵 <b>[정신구 한꺼번에 모으기]</b> 기 구체 5개!'}; },
   '와이드 블리딩': function(p,s,m,lv,DB,random){
