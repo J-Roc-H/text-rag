@@ -3577,6 +3577,9 @@ const thiefFit={sheet:thiefSheet,mirror:true,drawWidth:264,top:-2,shoulder:150,w
 const acolyteSheet=new Image();
 acolyteSheet.src='data:image/png;base64,__ACOLYTE_SHEET__';
 const acolyteFit={sheet:acolyteSheet,shoulder:150,width:28,collar:150};
+const merchantSheet=new Image();
+merchantSheet.src='data:image/png;base64,__MERCHANT_SHEET__';
+const merchantFit={sheet:merchantSheet,shoulder:150,width:28,collar:150};
 const outfits=new Map([
  ['소드맨',{css:'swordman-body',
    m:{sheet:swordmanSheet,top:0,height:480,shoulder:161,width:33},
@@ -3587,7 +3590,10 @@ const outfits=new Map([
  ['도둑',{css:'thief-body',m:{...thiefFit,height:482},f:{...thiefFit,height:495}}],
  ['복사',{css:'acolyte-body',
    m:{...acolyteFit,drawWidth:306,top:-3,height:489},
-   f:{...acolyteFit,drawWidth:288,top:0,height:481}}]
+   f:{...acolyteFit,drawWidth:288,top:0,height:481}}],
+ ['상인',{css:'merchant-body',
+   m:{...merchantFit,drawWidth:252,left:-2,top:13,height:485},
+   f:{...merchantFit,drawWidth:256,left:-5,top:19,height:471}}]
 ]);
 function jobBody(fit,sex){
  if(fit.body) return fit.body;
@@ -3598,7 +3604,7 @@ function jobBody(fit,sex){
  const layer=body.getContext('2d');
  layer.imageSmoothingQuality='high';
  if(mirror){layer.translate(240,0);layer.scale(-1,1);}
- layer.drawImage(armor,armor.width/3,female?armor.height/2:0,armor.width/3,armor.height/2,(240-drawWidth)/2,top,drawWidth,height);
+ layer.drawImage(armor,armor.width/3,female?armor.height/2:0,armor.width/3,armor.height/2,fit.left??(240-drawWidth)/2,top,drawWidth,height);
  if(mirror) layer.resetTransform();
  const pixels=layer.getImageData(0,0,240,480);
  for(let y=0;y<480;y++)for(let x=0;x<240;x++){
@@ -3642,7 +3648,7 @@ function drawNovices(root){
     }
   }
 }
-acolyteSheet.onload=thiefSheet.onload=mageMaleSheet.onload=mageFemaleSheet.onload=swordmanSheet.onload=skinSheet.onload=noviceAtlas.onload=()=>drawNovices(document);
+merchantSheet.onload=acolyteSheet.onload=thiefSheet.onload=mageMaleSheet.onload=mageFemaleSheet.onload=swordmanSheet.onload=skinSheet.onload=noviceAtlas.onload=()=>drawNovices(document);
 function noviceSprite(sex,look={},job='노비스'){
   const female=sex==='f';
   const style=Number.isInteger(look.style)&&noviceStyles[sex][look.style]?look.style:0;

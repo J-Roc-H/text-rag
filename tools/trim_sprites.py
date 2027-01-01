@@ -27,6 +27,7 @@ USED = {
     "mage-female-fit.png": [FEMALE],
     "thief-idle.png": [MALE, FEMALE],
     "acolyte-pixel.png": [MALE, FEMALE],
+    "merchant-idle.png": [MALE, FEMALE],
 }
 
 

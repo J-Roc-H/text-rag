@@ -33,7 +33,7 @@ async function checkJob(job,npc,answer,bodyClass,shots){
       await page.reload();
       await page.waitForSelector('.char-slot .'+bodyClass);
       await page.locator('.char-slot:not(.empty)').last().click();
-      await page.evaluate(()=>Promise.all([skinSheet.decode(),noviceAtlas.decode(),swordmanSheet.decode(),mageMaleSheet.decode(),mageFemaleSheet.decode(),thiefSheet.decode(),acolyteSheet.decode()]));
+      await page.evaluate(([job,sex])=>Promise.all([skinSheet.decode(),noviceAtlas.decode(),outfits.get(job)[sex].sheet.decode()]),[job,sex]);
       assert.equal(await page.locator('#stage-doll .novice-'+sex).count(),1);
       assert.equal(await page.locator('#stage-doll .'+bodyClass).count(),1);
       assert.deepEqual(await page.evaluate(()=>slots[lobbyIndex].look),look);
@@ -51,4 +51,5 @@ async function checkJob(job,npc,answer,bodyClass,shots){
   await checkJob('마법사','마법사 길드장','마법사가 되겠습니다!','mage-body',process.env.MAGE_SHOTS);
   await checkJob('도둑','도둑 길드원','도둑 길드에 가입하겠습니다!','thief-body',process.env.THIEF_SHOTS);
   await checkJob('복사','성직자','복사가 되겠습니다!','acolyte-body',process.env.ACOLYTE_SHOTS);
+  await checkJob('상인','상인 조합장','상인이 되겠습니다!','merchant-body',process.env.MERCHANT_SHOTS);
 })();
