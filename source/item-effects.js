@@ -1516,6 +1516,17 @@ function advanceMonkChain(world,t,name,landed){
 function acidTargetVit(t){
   return Math.max(0,Math.floor((t.vit||0)*(_mobHas(t,'fullStrip')?0.6:1)));
 }
+// 숨은 채 쓰는 공격. 핫바에 있고 지금 쓸 수 있는 것을 고른다(reserve: 하이딩에 먼저 들 SP)
+const HIDDEN_STRIKES=['기습','그림투스'];
+function hiddenStrike(p,s,t,reserve){
+  const eff=getEffectiveSkills(p,s), bar=Object.values(p.hotbar||{});
+  return HIDDEN_STRIKES.find(n=>{
+    const lv=eff[n], sk=DB.skills[n];
+    return lv&&p.skillToggles?.[n]!==false&&bar.some(slot=>slot?.type==='skill'&&slot.name===n)&&!skillWait(n)
+      &&(!sk.weaponOnly||p.weaponType===sk.weaponOnly)&&p.sp>=reserve+skillSpCost(sk,lv,s)
+      &&(n==='기습'?itemTargets(t,1).length>0:(t.distance||1)<=lv+2);
+  })||'';
+}
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
@@ -1535,6 +1546,16 @@ function combatSkillBlock(name,skill,p,s,t){
     if(!se.hiding) return '하이딩을 먼저 사용하세요.';
     if(!itemTargets(t,1).length) return '적이 1칸 안으로 접근해야 합니다.';
   }
+  if(name==='그림투스'){
+    if(!se.hiding||se.cloaking) return '하이딩을 먼저 사용하세요.';
+    const range=(getEffectiveSkills(p,s)[name]||1)+2;
+    if((t.distance||1)>range) return '적이 '+range+'칸 안으로 접근해야 합니다.';
+  }
+  if(name==='베넘 스플래셔'){
+    if(isBossType(t)) return '보스형에게는 통하지 않습니다.';
+    if(t.currentHp>t.maxHp*3/4) return '적의 HP가 3/4 이하일 때만 사용할 수 있습니다.';
+  }
+  if(name==='브랜디쉬 스피어'&&!s.pecoRider) return '페코페코에 타야 합니다. 페코페코 기수를 먼저 배우세요.';
   if(name==='하이딩'&&se.hiding) return '이미 숨어 있습니다.';
   if(name==='축기'&&spheres>=Math.min(5,getEffectiveSkills(p,s)[name]||1)) return '기 구체를 더 모을 수 없습니다.';
   if(name==='연환전신장'&&monkFollowUp(G.combatWorld,t)!==name) return '육합권이 발동한 직후 같은 적에게 사용하세요.';
