@@ -9036,8 +9036,9 @@ function processTurn(){
   }
 
   // ── [ 몬스터 처치 및 보상 획득 로직 ] ──
-  if(t.currentHp<=0){
-    {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`,'combat lg-detail');
+  // 스킬로 잡은 대상은 위에서 보상을 받고 이미 목록에서 빠졌다
+  if(t.currentHp<=0&&G.battles.includes(t)){
+    G.battles.splice(G.battles.indexOf(t),1); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`,'combat lg-detail');
     awardKillReward(p, t, set, s);
     if(_endTurnIfBattlesEmpty()) return;
   }
@@ -9233,6 +9234,7 @@ function playerDown(p,s){
     delete p.statusEffects.redemptio;
     p.hp=1;
     log('✨ <b>[희생]</b> 기적적으로 HP 1로 생존했습니다!','level-up');
+    if(G.autoHunt) scheduleTickAspd();
   }
   // 리저렉션: 현재 위치에서 자동 부활
   else if(p.statusEffects&&p.statusEffects.resurrectBuff){
