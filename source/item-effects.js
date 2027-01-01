@@ -1309,6 +1309,8 @@ function mobHardDef(m, v) {
 function defendedDamage(raw,hard,soft){
   return Math.max(1,Math.floor(raw*(100-Math.min(100,hard||0))/100)-(soft||0));
 }
+// 마법 종족 피해(bMagicAddRace). 물리용 종족 카드는 마법에 걸리지 않고, 함정·매 같은 기타 공격에는 둘 다 걸리지 않는다
+function magicCardMul(m,s){ return 1+((s&&s.itemEffects?.combat?.magicRaceAtk?.[m.race])||0)/100; }
 function magicDamage(raw,m,s,elementRate){
   if(elementRate<=0) return 0;
   const cut=s.itemEffects?.combat?.mdefIgnorePct;
@@ -1318,7 +1320,7 @@ function magicDamage(raw,m,s,elementRate){
   hard-=Math.floor(hard*ignore/100);
   const vit=Math.floor((m.vit||0)*(_mobHas(m,'fullStrip')?0.6:1));
   const soft=mobInt(m)+Math.floor(vit/2);
-  return Math.max(1,Math.floor(defendedDamage(raw,hard,soft)*elementRate));
+  return Math.max(1,Math.floor(defendedDamage(raw,hard,soft)*elementRate*magicCardMul(m,s)));
 }
 // 평타 방어 계산. 두 단계 사이의 횟수제 보호막은 실제 전투에서만 소모한다.
 function monsterBasicDamage(p,s,m,raw){
@@ -1344,7 +1346,12 @@ function incomingDamage(raw,context,s){
   const reduced=applyIncomingItemReduction(raw,context,s);
   return reduced>0?Math.max(1,Math.floor(reduced)):0;
 }
+// 물리 스킬: 종족·속성·크기·보스 추가 피해(히드라 카드 등)까지 얹은 피해
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
+  return plainPhysicalDamage(raw*applyOutgoingRaceElemSizeBossAtk(1,target,stats),target,stats,softDef,hardDef,allowRatio);
+}
+// 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경)
+function plainPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio){
   softDef=mobSoftDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
   var boosted=raw*(1+(c.physicalDamagePct||0)/100);
@@ -1465,7 +1472,7 @@ function brandishRatio(lv,distance){
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};
-  return rolledAttack(s,se,se.weaponPerfect?1:weaponSize(p,s,t,DB),false,Math.random,freeShot);
+  return rolledAttack(s,se,se.weaponPerfect?1:weaponSize(p,s,t,DB),false,Math.random,freeShot)*getOutgoingAtkPctMul(s);
 }
 function normalWeaponDamage(p,s,t,se,DB,isC,random){
   const size=weaponSize(p,s,t,DB);
@@ -1494,7 +1501,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC,random){
   let effHardDef = _defIgnore.hardDef;
   let rawAtk = Math.floor(attack * (se.berserk ? 2 : 1) * raceMul * cardAtkMul);
   if(isC) effSoftDef=effHardDef=0;
-  let tot = physicalCardDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
+  let tot = plainPhysicalDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
   tot = elM > 0 ? Math.max(1, Math.floor(tot * elM)) : 0;
@@ -1512,15 +1519,14 @@ function getCardCritBonus(target,stats){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return 0;
   return ((c.critRace&&target&&c.critRace[target.race])||0)+((stats.isRangedWeapon&&c.rangedCrit)||0);
 }
-// 스킬 피해(bSkillAtk)·마법 종족 피해(bMagicAddRace): 스킬이 실제로 깎은 HP를 기준으로 덧붙인다
+// 스킬 피해(bSkillAtk): 스킬이 실제로 깎은 HP를 기준으로 덧붙인다
 function applyCardSkillBonus(name,skill,hpBefore,stats,log){
   var fx=stats&&stats.itemEffects; if(!fx) return;
   var sd=(fx.skill.skillDmg&&fx.skill.skillDmg[name])||0;
-  var mr=skill&&skill.damageType!=='physical'&&fx.combat.magicRaceAtk;
-  if(!sd&&!mr) return;
+  if(!sd) return;
   hpBefore.forEach(function(e){
     var m=e[0], dealt=e[1]-m.currentHp; if(dealt<=0) return;
-    var extra=Math.floor(dealt*(sd+((mr&&mr[m.race])||0))/100); if(!extra) return;
+    var extra=Math.floor(dealt*sd/100); if(!extra) return;
     var held=!(m._holdHp>m.currentHp);
     m.currentHp-=extra;
     if(held) m._holdHp=m.currentHp; // 같은 공격의 덧붙은 피해라 방금 건 동빙 등을 풀지 않는다

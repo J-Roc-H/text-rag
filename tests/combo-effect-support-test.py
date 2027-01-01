@@ -207,11 +207,8 @@ def main():
           and cc.parse_statement("bonus bUseSPrate,-20")[1]["key"] == "spCostRatePct")
 
     # ══════════════════════════════════════════════
-    # N(신규) -- bAddClass normal-vs-skill scope mismatch: TextRAG의 cardAtkPct/
-    # cardBossAtk 소비처가 평타 전용 함수(getOutgoingAtkPctMul/
-    # applyOutgoingRaceElemSizeBossAtk)에만 존재하고, 스킬 데미지 계산 함수에는 그
-    # 소비처를 호출하는 코드가 없음을 정적으로 확인한다(원작 battle_calc_cardfix는
-    # 평타+물리 스킬 양쪽에 적용되므로 scope가 좁다는 근거).
+    # N -- 원작 battle_calc_cardfix처럼 공격력 %와 종족·속성·크기·보스 추가 피해가
+    # 평타와 물리 스킬 양쪽에 걸린다(2027-01-01. 그전에는 평타에만 걸렸다).
     # ══════════════════════════════════════════════
     index_html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     import re
@@ -219,8 +216,10 @@ def main():
     check('N: getOutgoingAtkPctMul 함수 실존', atk_pct_fn is not None)
     boss_atk_fn = re.search(r'function applyOutgoingRaceElemSizeBossAtk\([^)]*\)\s*\{.*?\n\}', index_html, re.S)
     check('N: applyOutgoingRaceElemSizeBossAtk 함수 실존', boss_atk_fn is not None)
-    call_sites = [m.start() for m in re.finditer(r'getOutgoingAtkPctMul\(', index_html)]
-    check('N: getOutgoingAtkPctMul 호출부가 정의부 포함 2곳(정의 1 + 평타 블록 호출 1)뿐 -- 스킬 데미지 경로에서 호출되지 않음', len(call_sites) == 2)
+    for caller, callee in (('normalWeaponDamage', 'getOutgoingAtkPctMul('), ('skillAttack', 'getOutgoingAtkPctMul('),
+                           ('normalWeaponDamage', 'applyOutgoingRaceElemSizeBossAtk('), ('physicalCardDamage', 'applyOutgoingRaceElemSizeBossAtk(')):
+        body = re.search(r'function ' + caller + r'\(.*?\n\}', index_html, re.S).group(0)
+        check('N: ' + caller + ' -> ' + callee, callee in body)
 
     # ══════════════════════════════════════════════
     # O(신규) -- RC_All + specific race stacking mismatch: 원작(합산 후 단 한 번

@@ -36,4 +36,20 @@ assert.strictEqual(hit('쉴드 부메랑', 5, { st: { baseAtk: 100 }, pl: { equi
 assert.strictEqual(hit('해머폴', 5), 0);
 const idle = new Function(src + '\nreturn debuffIsIdle;')();
 assert.strictEqual(idle('해머폴', { statusEffects: { stun: 3 } }, []), true); assert.strictEqual(idle('해머폴', { statusEffects: {} }, []), false);
+// 히드라 카드 같은 추가 피해는 물리 스킬에도 걸린다. 원작 IgnoreAtkCard 스킬만 빠진다
+const NO_CARD = ['모래 뿌리기', '베넘 스플래셔', '베넘 나이프', '발경'], near = (a, b, m) => assert(Math.abs(a - b) < 0.05, `${m}: ${a} ≠ ${b}`);
+const cards = { 종족: { cardRaceAtk: { 무형: 20 } }, 속성: { cardElemAtk: { 무속성: 20 } }, 크기: { cardSizeAtk: { 중형: 20 } } }, orbs = { pl: { sp: 100, statusEffects: { spiritSphere: 5 } } };
+for (const n of all.filter(n => n !== '해머폴')) for (const [k, st] of Object.entries(cards)) {
+  if (n === '인베넘') { near(hit(n, 1, { st }), 120.15, n); continue; } // 추가 고정 피해 15는 그대로
+  near(hit(n, 1, { ...orbs, st }), hit(n, 1, orbs) * (NO_CARD.includes(n) ? 1 : 1.2), `${n} ${k} 추가 피해`);
+}
+near(hit('배쉬', 10, { st: { cardAtkPct: 10 } }), 440, '공격력 %');
+// 마법에는 마법용(magicRaceAtk)만, 함정·매에는 아무것도 걸리지 않는다
+const magic = { itemEffects: { combat: { magicRaceAtk: { 무형: 50 } }, skill: {} } };
+for (const n of ['화이어 볼트', '네이팜 비트', '스톰 가스트', '유피텔 썬더', '메테오 스톰']) {
+  const base = hit(n, 1); assert(base > 0, n); near(hit(n, 1, { st: cards.종족 }), base, n + ' 물리 카드'); near(hit(n, 1, { st: magic }), base * 1.5, n + ' 마법 카드');
+}
+for (const n of ['블리츠 비트', '랜드 마인', '애시드 테러', '데몬스트레이션', '돌 던지기']) { const o = { pl: { int: 50, dex: 50, skills: {} }, st: { int: 50 } }, base = hit(n, 1, o); assert(base > 0, n); assert.strictEqual(hit(n, 1, { ...o, st: { int: 50, ...cards.종족, ...magic } }), base, n); }
+assert(hit('배쉬', 1, { st: magic }) === hit('배쉬', 1));
+{ const o = { pl: { maxHp: 100, hp: 100 } }, base = hit('그랜드 크로스', 1, o); near(hit('그랜드 크로스', 1, { ...o, st: cards.종족 }), base * 1.1, '물리 절반'); near(hit('그랜드 크로스', 1, { ...o, st: magic }), base * 1.25, '마법 절반'); }
 console.log('OK - 물리 스킬 배율', Object.keys(ref).length, '종 원작과 일치');
