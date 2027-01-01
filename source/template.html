@@ -3574,6 +3574,9 @@ mageFemaleSheet.src='data:image/png;base64,__MAGE_FEMALE__';
 const thiefSheet=new Image();
 thiefSheet.src='data:image/png;base64,__THIEF_SHEET__';
 const thiefFit={sheet:thiefSheet,mirror:true,drawWidth:264,top:-2,shoulder:150,width:28,collar:150};
+const acolyteSheet=new Image();
+acolyteSheet.src='data:image/png;base64,__ACOLYTE_SHEET__';
+const acolyteFit={sheet:acolyteSheet,shoulder:150,width:28,collar:150};
 const outfits=new Map([
  ['소드맨',{css:'swordman-body',
    m:{sheet:swordmanSheet,top:0,height:480,shoulder:161,width:33},
@@ -3581,7 +3584,10 @@ const outfits=new Map([
  ['마법사',{css:'mage-body',
    m:{sheet:mageMaleSheet,top:-7,height:503,shoulder:161,width:42,collar:150},
    f:{sheet:mageFemaleSheet,top:-1,height:496,shoulder:151,width:26}}],
- ['도둑',{css:'thief-body',m:{...thiefFit,height:482},f:{...thiefFit,height:495}}]
+ ['도둑',{css:'thief-body',m:{...thiefFit,height:482},f:{...thiefFit,height:495}}],
+ ['복사',{css:'acolyte-body',
+   m:{...acolyteFit,drawWidth:306,top:-3,height:489},
+   f:{...acolyteFit,drawWidth:288,top:0,height:481}}]
 ]);
 function jobBody(fit,sex){
  if(fit.body) return fit.body;
@@ -3636,7 +3642,7 @@ function drawNovices(root){
     }
   }
 }
-thiefSheet.onload=mageMaleSheet.onload=mageFemaleSheet.onload=swordmanSheet.onload=skinSheet.onload=noviceAtlas.onload=()=>drawNovices(document);
+acolyteSheet.onload=thiefSheet.onload=mageMaleSheet.onload=mageFemaleSheet.onload=swordmanSheet.onload=skinSheet.onload=noviceAtlas.onload=()=>drawNovices(document);
 function noviceSprite(sex,look={},job='노비스'){
   const female=sex==='f';
   const style=Number.isInteger(look.style)&&noviceStyles[sex][look.style]?look.style:0;

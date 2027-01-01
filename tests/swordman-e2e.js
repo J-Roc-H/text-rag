@@ -33,7 +33,7 @@ async function checkJob(job,npc,answer,bodyClass,shots){
       await page.reload();
       await page.waitForSelector('.char-slot .'+bodyClass);
       await page.locator('.char-slot:not(.empty)').last().click();
-      await page.evaluate(()=>Promise.all([skinSheet.decode(),noviceAtlas.decode(),swordmanSheet.decode(),mageMaleSheet.decode(),mageFemaleSheet.decode(),thiefSheet.decode()]));
+      await page.evaluate(()=>Promise.all([skinSheet.decode(),noviceAtlas.decode(),swordmanSheet.decode(),mageMaleSheet.decode(),mageFemaleSheet.decode(),thiefSheet.decode(),acolyteSheet.decode()]));
       assert.equal(await page.locator('#stage-doll .novice-'+sex).count(),1);
       assert.equal(await page.locator('#stage-doll .'+bodyClass).count(),1);
       assert.deepEqual(await page.evaluate(()=>slots[lobbyIndex].look),look);
@@ -50,4 +50,5 @@ async function checkJob(job,npc,answer,bodyClass,shots){
   await checkJob('소드맨','모병관 브레이든','소드맨이 되겠습니다!','swordman-body',process.env.SWORD_SHOTS);
   await checkJob('마법사','마법사 길드장','마법사가 되겠습니다!','mage-body',process.env.MAGE_SHOTS);
   await checkJob('도둑','도둑 길드원','도둑 길드에 가입하겠습니다!','thief-body',process.env.THIEF_SHOTS);
+  await checkJob('복사','성직자','복사가 되겠습니다!','acolyte-body',process.env.ACOLYTE_SHOTS);
 })();
