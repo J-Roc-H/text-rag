@@ -1589,10 +1589,8 @@
   "다마스커스": {
     "type": "무기",
     "emoji": "🗡️",
-    "desc": "특수 강철로 제조된 단검. ※ 아직 작동 안 함: 무기 파괴 방지",
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "desc": "특수 강철로 제조된 단검. 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "buy": 49000,
     "sell": 24500,
     "atk": 118,
@@ -1602,7 +1600,24 @@
     "weight": 80,
     "weightSrc": "csv",
     "reqLv": 24,
-    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_MG",
+      "JOB_WIZ",
+      "JOB_SGE",
+      "JOB_ARC",
+      "JOB_HNT",
+      "JOB_BRD",
+      "JOB_DNC",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
   },
   "송곳": {
     "type": "무기",
@@ -1850,11 +1865,9 @@
   "브로드소드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "넓은 날을 가진 양손검. DEF +5 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "넓은 날을 가진 양손검. DEF +5 / 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "bonusDef": 5,
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
     "buy": 65000,
     "sell": 32500,
     "atk": 140,
@@ -1864,7 +1877,11 @@
     "weight": 200,
     "weightSrc": "official",
     "reqLv": 33,
-    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU"
+    ]
   },
   "크레이모어": {
     "type": "무기",
@@ -1884,11 +1901,9 @@
   "발뭉": {
     "type": "무기",
     "emoji": "✨",
-    "desc": "빛의 속성을 지닌 신성한 전설의 검. 무기 속성: 성속성 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "빛의 속성을 지닌 신성한 전설의 검. 무기 속성: 성속성 / 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "element": "성속성",
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
     "buy": 20,
     "sell": 10,
     "atk": 250,
@@ -2317,13 +2332,11 @@
   "골든 메이스": {
     "type": "무기",
     "emoji": "✨",
-    "desc": "황금으로 만든 성스러운 메이스. 언데드형 몬스터에게 주는 물리 피해 +10% ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "황금으로 만든 성스러운 메이스. 무기가 부서지지 않음 / 언데드형 몬스터에게 주는 물리 피해 +10%",
     "raceAtk": {
       "언데드": 10
     },
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 110,
@@ -2333,7 +2346,11 @@
     "weight": 80,
     "weightSrc": "official",
     "reqLv": 40,
-    "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
+    "jobs": [
+      "JOB_ACO",
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
   },
   "바그낙": {
     "type": "무기",
@@ -4152,11 +4169,9 @@
   "안전모": {
     "type": "투구_상단",
     "emoji": "⛑️",
-    "desc": "공사장 안전모. MDEF +3 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "공사장 안전모. MDEF +3 / 투구가 부서지지 않음",
     "mdef": 3,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 3,
     "slots": 0,
     "buy": 20,
@@ -5655,11 +5670,9 @@
   "폴짝이는 포링": {
     "type": "투구_상단",
     "emoji": "💧",
-    "desc": "머리 위에서 폴짝이는 포링. LUK +1 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "머리 위에서 폴짝이는 포링. LUK +1 / 투구가 부서지지 않음",
     "luk": 1,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 2,
     "slots": 0,
     "buy": 0,
@@ -7193,13 +7206,11 @@
   "백무상 모자": {
     "type": "투구_상단",
     "emoji": "🦊",
-    "desc": "하얀 무상 모자. STR +2 / VIT +2 / LUK +1 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "하얀 무상 모자. STR +2 / VIT +2 / LUK +1 / 투구가 부서지지 않음",
     "str": 2,
     "vit": 2,
     "luk": 1,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 3,
     "slots": 1,
     "buy": 40,
@@ -7210,13 +7221,11 @@
   "흑무상 모자": {
     "type": "투구_상단",
     "emoji": "🦊",
-    "desc": "검은 무상 모자. AGI +1 / INT +2 / DEX +2 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "검은 무상 모자. AGI +1 / INT +2 / DEX +2 / 투구가 부서지지 않음",
     "int": 2,
     "dex": 2,
     "agi": 1,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 3,
     "slots": 1,
     "buy": 40,
@@ -8784,7 +8793,7 @@
   "문어 모자": {
     "type": "투구_상단",
     "emoji": "🐙",
-    "desc": "문어 모자. 일반 공격 시 1% 확률로 프로보크 Lv.5 자동 시전 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "문어 모자. 투구가 부서지지 않음 / 일반 공격 시 1% 확률로 프로보크 Lv.5 자동 시전",
     "hitSpell": [
       {
         "skill": "프로보크",
@@ -8792,9 +8801,7 @@
         "rate": 0.01
       }
     ],
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 3,
     "slots": 0,
     "buy": 20,
@@ -9118,7 +9125,8 @@
   "바닐미르스 모자": {
     "type": "투구_상단",
     "emoji": "🧪",
-    "desc": "바닐미르스 모자. MDEF +5 / 일반 공격 시 1% 확률로 화이어 볼트 Lv.1 자동 시전 / 일반 공격 시 1% 확률로 콜드 볼트 Lv.1 자동 시전 / 일반 공격 시 1% 확률로 라이트닝 볼트 Lv.1 자동 시전 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "바닐미르스 모자. MDEF +5 / 투구가 부서지지 않음 / 일반 공격 시 1% 확률로 화이어 볼트 Lv.1 자동 시전 / 일반 공격 시 1% 확률로 콜드 볼트 Lv.1 자동 시전 / 일반 공격 시 1% 확률로 라이트닝 볼트 Lv.1 자동 시전",
+    "unbreakHelm": true,
     "hitSpell": [
       {
         "skill": "화이어 볼트",
@@ -9137,9 +9145,6 @@
       }
     ],
     "mdef": 5,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -9460,10 +9465,8 @@
   "골든 헤드기어": {
     "type": "투구_상단",
     "emoji": "⚙️",
-    "desc": "황금 톱니 헤드기어. ※ 아직 작동 안 함: 투구 파괴 방지",
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "desc": "황금 톱니 헤드기어. 투구가 부서지지 않음",
+    "unbreakHelm": true,
     "def": 5,
     "slots": 1,
     "buy": 20,
@@ -11095,12 +11098,10 @@
   "미스트레스의 왕관": {
     "type": "투구_상단",
     "emoji": "🐝",
-    "desc": "미스트레스의 왕관. INT +2 / Max SP +100 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "미스트레스의 왕관. INT +2 / Max SP +100 / 투구가 부서지지 않음",
     "maxSp": 100,
     "int": 2,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -11616,13 +11617,11 @@
   "스쿠버 마스크": {
     "type": "투구_중단",
     "emoji": "🤿",
-    "desc": "스쿠버 마스크. 수속성 공격에 받는 피해 -10% ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "스쿠버 마스크. 투구가 부서지지 않음 / 수속성 공격에 받는 피해 -10%",
     "elemReduce": {
       "수속성": 10
     },
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -11902,12 +11901,10 @@
   "페코페코의 날개귀": {
     "type": "투구_중단",
     "emoji": "🐤",
-    "desc": "페코페코의 날개귀. AGI +1 / MDEF +2 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "페코페코의 날개귀. AGI +1 / MDEF +2 / 투구가 부서지지 않음",
     "agi": 1,
     "mdef": 2,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -11919,12 +11916,10 @@
   "검은 뿔테안경": {
     "type": "투구_중단",
     "emoji": "👓",
-    "desc": "검은 뿔테안경. INT +1 / MDEF +2 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "검은 뿔테안경. INT +1 / MDEF +2 / 투구가 부서지지 않음",
     "int": 1,
     "mdef": 2,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -11936,11 +11931,9 @@
   "장난꾸러기 요정": {
     "type": "투구_중단",
     "emoji": "🧚",
-    "desc": "장난꾸러기 요정. 완전회피 +3 ※ 아직 작동 안 함: 투구 파괴 방지",
+    "desc": "장난꾸러기 요정. 완전회피 +3 / 투구가 부서지지 않음",
+    "unbreakHelm": true,
     "perfectFlee": 3,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
     "def": 1,
     "slots": 0,
     "buy": 10,
@@ -12365,10 +12358,8 @@
   "달콤한 사탕": {
     "type": "투구_하단",
     "emoji": "🍭",
-    "desc": "달콤한 막대사탕. ※ 아직 작동 안 함: 투구 파괴 방지",
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "desc": "달콤한 막대사탕. 투구가 부서지지 않음",
+    "unbreakHelm": true,
     "def": 1,
     "slots": 0,
     "buy": 20,
@@ -13150,11 +13141,9 @@
   "승리의 날개": {
     "type": "투구_상단",
     "emoji": "🪽",
-    "desc": "승리의 날개. MDEF +10 ※ 아직 작동 안 함: 투구 파괴 방지 (상·중단 겸용)",
+    "desc": "승리의 날개. MDEF +10 / 투구가 부서지지 않음 (상·중단 겸용)",
     "mdef": 10,
-    "notWorking": [
-      "투구 파괴 방지"
-    ],
+    "unbreakHelm": true,
     "def": 10,
     "slots": 0,
     "buy": 20,
@@ -14315,13 +14304,11 @@
   "프레이야의 외투": {
     "type": "갑옷",
     "emoji": "🧥",
-    "desc": "여신 프레이야의 외투. 인간형에게 받는 피해 -10% ※ 아직 작동 안 함: 갑옷 파괴 방지",
+    "desc": "여신 프레이야의 외투. 갑옷이 부서지지 않음 / 인간형에게 받는 피해 -10%",
+    "unbreakArmor": true,
     "raceDmgReduce": {
       "인간형": 10
     },
-    "notWorking": [
-      "갑옷 파괴 방지"
-    ],
     "def": 12,
     "slots": 0,
     "buy": 0,
@@ -14487,13 +14474,14 @@
   "발키리의 갑옷": {
     "type": "갑옷",
     "emoji": "⚔️",
-    "desc": "발키리의 갑옷. 모든 능력치 +1 / 마법사·궁수·복사계열: 침묵 내성 +50% / 검사·상인·도둑계열: 스턴 내성 +50% ※ 아직 작동 안 함: 갑옷 파괴 방지",
+    "desc": "발키리의 갑옷. 모든 능력치 +1 / 갑옷이 부서지지 않음 / 마법사·궁수·복사계열: 침묵 내성 +50% / 검사·상인·도둑계열: 스턴 내성 +50%",
     "str": 1,
     "agi": 1,
     "vit": 1,
     "int": 1,
     "dex": 1,
     "luk": 1,
+    "unbreakArmor": true,
     "cond": [
       {
         "if": {
@@ -14520,9 +14508,6 @@
         }
       }
     ],
-    "notWorking": [
-      "갑옷 파괴 방지"
-    ],
     "def": 6,
     "slots": 1,
     "buy": 0,
@@ -14530,7 +14515,27 @@
     "reqLv": 1,
     "weight": 280,
     "weightSrc": "csv",
-    "upperJobs": ["JOB_HSWD", "JOB_HMG", "JOB_HARC", "JOB_HACO", "JOB_HTHF", "JOB_HMER", "JOB_LKN", "JOB_PAL", "JOB_HWZ", "JOB_PRF", "JOB_SNP", "JOB_MIN", "JOB_GYP", "JOB_HPR", "JOB_CHP", "JOB_SIN", "JOB_STK", "JOB_WHS", "JOB_CRT"]
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HMG",
+      "JOB_HARC",
+      "JOB_HACO",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_HWZ",
+      "JOB_PRF",
+      "JOB_SNP",
+      "JOB_MIN",
+      "JOB_GYP",
+      "JOB_HPR",
+      "JOB_CHP",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
   },
   "천사의 예복": {
     "type": "갑옷",
@@ -15306,7 +15311,7 @@
   "브륀힐트": {
     "type": "갑옷",
     "emoji": "⚜️",
-    "desc": "신계의 갑옷 브륀힐트. MDEF +10 / Max HP +(20×레벨) / Max SP +(5×레벨) / MATK +10% / 물리 피해 +10% ※ 아직 작동 안 함: 갑옷 파괴 방지, 넉백 없음",
+    "desc": "신계의 갑옷 브륀힐트. MDEF +10 / Max HP +(20×레벨) / Max SP +(5×레벨) / MATK +10% / 물리 피해 +10% / 갑옷이 부서지지 않음 ※ 아직 작동 안 함: 넉백 없음",
     "mdef": 10,
     "calc": {
       "maxHp": [
@@ -15322,8 +15327,8 @@
     },
     "physicalDamagePct": 10,
     "matkPct": 10,
+    "unbreakArmor": true,
     "notWorking": [
-      "갑옷 파괴 방지",
       "넉백 없음"
     ],
     "def": 10,
@@ -15494,7 +15499,7 @@
   "아후라 마즈다": {
     "type": "방패",
     "emoji": "☀️",
-    "desc": "신화 속 최강의 방패. 모든 능력치 +50 / MDEF +99 / Max HP +200% / 인간형에게 받는 피해 -95% / 근접 물리 피해의 100% 반사 / 몬스터 정보 Lv.1 사용 가능 / 풀 스트립 Lv.5 사용 가능 / 마법력 증폭 Lv.10 사용 가능 / 스킬에 젬스톤을 쓰지 않음 ※ 아직 작동 안 함: 방패 파괴 방지, 풀 케미컬 프로텍션 스킬 사용, 이동 속도 증가, 피격 경직 없음",
+    "desc": "신화 속 최강의 방패. 모든 능력치 +50 / MDEF +99 / Max HP +200% / 스킬에 젬스톤을 쓰지 않음 / 방패가 부서지지 않음 / 인간형에게 받는 피해 -95% / 근접 물리 피해의 100% 반사 / 몬스터 정보 Lv.1 사용 가능 / 풀 스트립 Lv.5 사용 가능 / 마법력 증폭 Lv.10 사용 가능 ※ 아직 작동 안 함: 풀 케미컬 프로텍션 스킬 사용, 이동 속도 증가, 피격 경직 없음",
     "str": 50,
     "agi": 50,
     "vit": 50,
@@ -15502,6 +15507,7 @@
     "dex": 50,
     "luk": 50,
     "mdef": 99,
+    "unbreakShield": true,
     "meleeReflectPct": 100,
     "raceDmgReduce": {
       "인간형": 95
@@ -15514,7 +15520,6 @@
     "maxHpPct": 200,
     "noGemstone": true,
     "notWorking": [
-      "방패 파괴 방지",
       "풀 케미컬 프로텍션 스킬 사용",
       "이동 속도 증가",
       "피격 경직 없음"
@@ -15888,13 +15893,11 @@
   "신의 사자": {
     "type": "방패",
     "emoji": "🕊️",
-    "desc": "신의 사자에게 주어지는 크루세이더 전용 방패. VIT +3 / INT +2 / MDEF +3 ※ 아직 작동 안 함: 방패 파괴 방지",
+    "desc": "신의 사자에게 주어지는 크루세이더 전용 방패. VIT +3 / INT +2 / MDEF +3 / 방패가 부서지지 않음",
     "vit": 3,
     "int": 2,
     "mdef": 3,
-    "notWorking": [
-      "방패 파괴 방지"
-    ],
+    "unbreakShield": true,
     "def": 5,
     "slots": 1,
     "buy": 128000,
@@ -15902,7 +15905,9 @@
     "reqLv": 83,
     "weight": 160,
     "weightSrc": "csv",
-    "jobs": ["JOB_CRU"]
+    "jobs": [
+      "JOB_CRU"
+    ]
   },
   "발키리아쉴드_C": {
     "type": "방패",
@@ -15975,11 +15980,9 @@
   "누더기 망토": {
     "type": "걸칠것",
     "emoji": "🧣",
-    "desc": "누더기처럼 보이지만 마력이 깃든 망토. MDEF +10 ※ 아직 작동 안 함: 걸칠것 파괴 방지",
+    "desc": "누더기처럼 보이지만 마력이 깃든 망토. MDEF +10 / 걸칠것이 부서지지 않음",
+    "unbreakGarment": true,
     "mdef": 10,
-    "notWorking": [
-      "걸칠것 파괴 방지"
-    ],
     "def": 1,
     "slots": 0,
     "buy": 56000,
@@ -16176,7 +16179,8 @@
   "발키리의 망토": {
     "type": "걸칠것",
     "emoji": "⚔️",
-    "desc": "발키리의 망토. 마법사·궁수·복사계열: 완전회피 +(5+제련도×2) / 검사·상인·도둑계열: 근접 물리 피해의 (5+제련도×2)% 반사 ※ 아직 작동 안 함: 걸칠것 파괴 방지",
+    "desc": "발키리의 망토. 걸칠것이 부서지지 않음 / 마법사·궁수·복사계열: 완전회피 +(5+제련도×2) / 검사·상인·도둑계열: 근접 물리 피해의 (5+제련도×2)% 반사",
+    "unbreakGarment": true,
     "cond": [
       {
         "if": {
@@ -16219,9 +16223,6 @@
         }
       }
     ],
-    "notWorking": [
-      "걸칠것 파괴 방지"
-    ],
     "def": 3,
     "slots": 1,
     "buy": 0,
@@ -16229,7 +16230,27 @@
     "reqLv": 1,
     "weight": 50,
     "weightSrc": "csv",
-    "upperJobs": ["JOB_HSWD", "JOB_HMG", "JOB_HARC", "JOB_HACO", "JOB_HTHF", "JOB_HMER", "JOB_LKN", "JOB_PAL", "JOB_HWZ", "JOB_PRF", "JOB_SNP", "JOB_MIN", "JOB_GYP", "JOB_HPR", "JOB_CHP", "JOB_SIN", "JOB_STK", "JOB_WHS", "JOB_CRT"]
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HMG",
+      "JOB_HARC",
+      "JOB_HACO",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_HWZ",
+      "JOB_PRF",
+      "JOB_SNP",
+      "JOB_MIN",
+      "JOB_GYP",
+      "JOB_HPR",
+      "JOB_CHP",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
   },
   "천사의 온기": {
     "type": "걸칠것",
@@ -16737,16 +16758,14 @@
   "아스프리카": {
     "type": "걸칠것",
     "emoji": "⚜️",
-    "desc": "신계의 망토 아스프리카. MDEF +5 / 회피율 +30 / 받는 물리 피해 -30% / 텔레포트 Lv.1 사용 가능 ※ 아직 작동 안 함: 걸칠것 파괴 방지",
+    "desc": "신계의 망토 아스프리카. MDEF +5 / 회피율 +30 / 걸칠것이 부서지지 않음 / 받는 물리 피해 -30% / 텔레포트 Lv.1 사용 가능",
     "mdef": 5,
     "physDmgReduce": 30,
     "flee": 30,
     "grantSkill": {
       "텔레포트": 1
     },
-    "notWorking": [
-      "걸칠것 파괴 방지"
-    ],
+    "unbreakGarment": true,
     "def": 5,
     "slots": 0,
     "buy": 20,
@@ -17061,7 +17080,8 @@
   "발키리의 슈즈": {
     "type": "신발",
     "emoji": "⚔️",
-    "desc": "발키리의 슈즈. 마법사·궁수·복사계열: Max HP +(레벨×5) / 검사·상인·도둑계열: Max SP +(Job 레벨×2) ※ 아직 작동 안 함: 신발 파괴 방지",
+    "desc": "발키리의 슈즈. 신발이 부서지지 않음 / 마법사·궁수·복사계열: Max HP +(레벨×5) / 검사·상인·도둑계열: Max SP +(Job 레벨×2)",
+    "unbreakShoes": true,
     "cond": [
       {
         "if": {
@@ -17096,9 +17116,6 @@
         }
       }
     ],
-    "notWorking": [
-      "신발 파괴 방지"
-    ],
     "def": 4,
     "slots": 1,
     "buy": 0,
@@ -17106,7 +17123,27 @@
     "reqLv": 1,
     "weight": 50,
     "weightSrc": "csv",
-    "upperJobs": ["JOB_HSWD", "JOB_HMG", "JOB_HARC", "JOB_HACO", "JOB_HTHF", "JOB_HMER", "JOB_LKN", "JOB_PAL", "JOB_HWZ", "JOB_PRF", "JOB_SNP", "JOB_MIN", "JOB_GYP", "JOB_HPR", "JOB_CHP", "JOB_SIN", "JOB_STK", "JOB_WHS", "JOB_CRT"]
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HMG",
+      "JOB_HARC",
+      "JOB_HACO",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_HWZ",
+      "JOB_PRF",
+      "JOB_SNP",
+      "JOB_MIN",
+      "JOB_GYP",
+      "JOB_HPR",
+      "JOB_CHP",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
   },
   "천사의 재래": {
     "type": "신발",
@@ -23247,11 +23284,9 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "솔리드",
-    "desc": "ATK +5 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "ATK +5 / 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "atk": 5,
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -23791,7 +23826,8 @@
     "emoji": "🃏",
     "target": "무기",
     "suffix": "오브 엘리미네이션",
-    "desc": "물리 피해 +10% / 일반 공격 시 5% 확률로 디스펠 Lv.1 자동 시전 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "물리 피해 +10% / 무기가 부서지지 않음 / 일반 공격 시 5% 확률로 디스펠 Lv.1 자동 시전",
+    "unbreakWeapon": true,
     "physicalDamagePct": 10,
     "hitSpell": [
       {
@@ -23799,9 +23835,6 @@
         "lv": 1,
         "rate": 0.05
       }
-    ],
-    "notWorking": [
-      "무기 파괴 방지"
     ],
     "buy": 0,
     "sell": 10,
@@ -24307,11 +24340,18 @@
     "emoji": "🃏",
     "target": "무기",
     "prefix": "하드 워킹",
-    "desc": "ATK +30 / 공격 명중 시 SP -1 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "ATK +30 / 공격 명중 시 SP -1 / 상인계열: 무기가 부서지지 않음",
     "atk": 30,
     "attackSpCost": 1,
-    "notWorking": [
-      "무기 파괴 방지"
+    "cond": [
+      {
+        "if": {
+          "jobLine": [
+            "상인"
+          ]
+        },
+        "unbreakWeapon": true
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -27265,11 +27305,9 @@
   "커너투스 카드": {
     "type": "카드",
     "emoji": "🃏",
-    "desc": "DEF +1 ※ 아직 작동 안 함: 갑옷 파괴 방지",
+    "desc": "DEF +1 / 갑옷이 부서지지 않음",
+    "unbreakArmor": true,
     "def": 1,
-    "notWorking": [
-      "갑옷 파괴 방지"
-    ],
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -29490,10 +29528,10 @@
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "맘모스",
-    "desc": "VIT +3 ※ 아직 작동 안 함: 갑옷 파괴 방지, 넉백 없음",
+    "desc": "VIT +3 / 갑옷이 부서지지 않음 ※ 아직 작동 안 함: 넉백 없음",
     "vit": 3,
+    "unbreakArmor": true,
     "notWorking": [
-      "갑옷 파괴 방지",
       "넉백 없음"
     ],
     "buy": 0,
@@ -30535,10 +30573,17 @@
     "emoji": "🃏",
     "target": "갑옷",
     "prefix": "쁘띠 럭",
-    "desc": "LUK +3 ※ 아직 작동 안 함: 갑옷 파괴 방지",
+    "desc": "LUK +3 / 상인계열: 갑옷이 부서지지 않음",
     "luk": 3,
-    "notWorking": [
-      "갑옷 파괴 방지"
+    "cond": [
+      {
+        "if": {
+          "jobLine": [
+            "상인"
+          ]
+        },
+        "unbreakArmor": true
+      }
     ],
     "buy": 0,
     "sell": 10,
@@ -31732,14 +31777,12 @@
   "수크사마드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "수크사마드. 지속성·풍속성 몬스터에게 주는 물리 피해 +10% ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "수크사마드. 무기가 부서지지 않음 / 지속성·풍속성 몬스터에게 주는 물리 피해 +10%",
     "elemAtk": {
       "지속성": 10,
       "풍속성": 10
     },
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 140,
@@ -31750,7 +31793,24 @@
     "weight": 80,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_MG",
+      "JOB_WIZ",
+      "JOB_SGE",
+      "JOB_ARC",
+      "JOB_HNT",
+      "JOB_BRD",
+      "JOB_DNC",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
   },
   "하쿠진": {
     "type": "무기",
@@ -32280,10 +32340,8 @@
   "즈바이핸더": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "즈바이핸더. ※ 아직 작동 안 함: 무기 파괴 방지",
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "desc": "즈바이핸더. 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 200,
@@ -32294,7 +32352,11 @@
     "weight": 220,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU"
+    ]
   },
   "카츠발게르": {
     "type": "무기",
@@ -33209,7 +33271,7 @@
   "언홀리터치": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "언홀리터치. 무기 속성: 암속성 / 크리티컬 -1 / 물리 공격 시 2% 확률로 적에게 저주 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "언홀리터치. 무기 속성: 암속성 / 크리티컬 -1 / 무기가 부서지지 않음 / 물리 공격 시 2% 확률로 적에게 저주",
     "element": "암속성",
     "hitStatus": [
       {
@@ -33219,9 +33281,7 @@
       }
     ],
     "crit": -1,
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 151,
@@ -33232,7 +33292,9 @@
     "weight": 125,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "jobs": ["JOB_ASN"]
+    "jobs": [
+      "JOB_ASN"
+    ]
   },
   "태양검": {
     "type": "무기",
@@ -33274,10 +33336,8 @@
   "오키쉬 소드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "오키쉬 소드. ※ 아직 작동 안 함: 무기 파괴 방지",
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "desc": "오키쉬 소드. 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 90,
@@ -33288,7 +33348,18 @@
     "weight": 80,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "jobs": ["JOB_NOV", "JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
+    "jobs": [
+      "JOB_NOV",
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
   },
   "환두태도": {
     "type": "무기",
@@ -33341,12 +33412,12 @@
   "무형검": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "무형검. 무기 속성: 염속성 / 공격 명중 시 SP -1 ※ 아직 작동 안 함: 적 SP 감소, 무기 파괴 방지",
+    "desc": "무형검. 무기 속성: 염속성 / 무기가 부서지지 않음 / 공격 명중 시 SP -1 ※ 아직 작동 안 함: 적 SP 감소",
     "element": "염속성",
     "attackSpCost": 1,
+    "unbreakWeapon": true,
     "notWorking": [
-      "적 SP 감소",
-      "무기 파괴 방지"
+      "적 SP 감소"
     ],
     "buy": 20,
     "sell": 10,
@@ -33358,12 +33429,22 @@
     "weight": 90,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_THF",
+      "JOB_ASN",
+      "JOB_ROG",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
   },
   "스타더스트 블레이드": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "스타더스트 블레이드. 물리 공격 시 5% 확률로 적에게 스턴 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "스타더스트 블레이드. 무기가 부서지지 않음 / 물리 공격 시 5% 확률로 적에게 스턴",
     "hitStatus": [
       {
         "se": "stun",
@@ -33371,9 +33452,7 @@
         "turns": 5
       }
     ],
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 140,
@@ -33384,7 +33463,9 @@
     "weight": 100,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "jobs": ["JOB_NOV"]
+    "jobs": [
+      "JOB_NOV"
+    ]
   },
   "루베르": {
     "type": "무기",
@@ -33640,7 +33721,7 @@
   "롱혼": {
     "type": "무기",
     "emoji": "⚔️",
-    "desc": "롱혼. 무기 속성: 성속성 / 물리 공격 시 5% 확률로 적에게 출혈 / 해독 Lv.1 사용 가능 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "롱혼. 무기 속성: 성속성 / 무기가 부서지지 않음 / 물리 공격 시 5% 확률로 적에게 출혈 / 해독 Lv.1 사용 가능",
     "element": "성속성",
     "hitStatus": [
       {
@@ -33652,9 +33733,7 @@
     "grantSkill": {
       "해독": 1
     },
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
+    "unbreakWeapon": true,
     "buy": 20,
     "sell": 10,
     "atk": 150,
@@ -33666,7 +33745,11 @@
     "weight": 100,
     "weightSrc": "csv",
     "_src": "equipcsv",
-    "upperJobs": ["JOB_HSWD", "JOB_LKN", "JOB_PAL"]
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_LKN",
+      "JOB_PAL"
+    ]
   },
   "루나보우": {
     "type": "무기",
@@ -38136,7 +38219,8 @@
   "풍마수리검 열화": {
     "type": "무기",
     "emoji": "✴️",
-    "desc": "불의 기운이 서린 풍마수리검. 무기 속성: 화속성 / DEX -2 / 일반 공격 시 3% 확률로 화이어 볼 Lv.5 자동 시전 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "불의 기운이 서린 풍마수리검. 무기 속성: 화속성 / DEX -2 / 무기가 부서지지 않음 / 일반 공격 시 3% 확률로 화이어 볼 Lv.5 자동 시전",
+    "unbreakWeapon": true,
     "element": "화속성",
     "dex": -2,
     "hitSpell": [
@@ -38145,9 +38229,6 @@
         "lv": 5,
         "rate": 0.03
       }
-    ],
-    "notWorking": [
-      "무기 파괴 방지"
     ],
     "buy": 78000,
     "sell": 39000,
@@ -38163,16 +38244,14 @@
   "풍마수리검 대차륜": {
     "type": "무기",
     "emoji": "✴️",
-    "desc": "닌자가 쓰는 커다란 풍마수리검. 물리 공격 시 1% 확률로 적에게 출혈 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "닌자가 쓰는 커다란 풍마수리검. 무기가 부서지지 않음 / 물리 공격 시 1% 확률로 적에게 출혈",
+    "unbreakWeapon": true,
     "hitStatus": [
       {
         "se": "bleeding",
         "chance": 0.01,
         "turns": 120
       }
-    ],
-    "notWorking": [
-      "무기 파괴 방지"
     ],
     "buy": 40000,
     "sell": 20000,
@@ -38528,7 +38607,8 @@
   "레지스트 파이어포션": {
     "type": "소모품",
     "emoji": "🔴",
-    "desc": "일시적으로 화속성 내성을 부여하는 포션.",
+    "desc": "20분 동안 화속성 공격에 받는 피해 -20%, 수속성 공격에 받는 피해 +15%.",
+    "buff": [{"key": "resistFire", "secs": 1200, "v": 20}],
     "buy": 0,
     "sell": 1,
     "weight": 1,
@@ -38538,7 +38618,8 @@
   "레지스트 콜드포션": {
     "type": "소모품",
     "emoji": "🔵",
-    "desc": "일시적으로 수속성 내성을 부여하는 포션.",
+    "desc": "20분 동안 수속성 공격에 받는 피해 -20%, 풍속성 공격에 받는 피해 +15%.",
+    "buff": [{"key": "resistWater", "secs": 1200, "v": 20}],
     "buy": 0,
     "sell": 1,
     "weight": 1,
@@ -38548,7 +38629,8 @@
   "레지스트 썬더포션": {
     "type": "소모품",
     "emoji": "🟡",
-    "desc": "일시적으로 풍속성 내성을 부여하는 포션.",
+    "desc": "20분 동안 풍속성 공격에 받는 피해 -20%, 지속성 공격에 받는 피해 +15%.",
+    "buff": [{"key": "resistWind", "secs": 1200, "v": 20}],
     "buy": 0,
     "sell": 1,
     "weight": 1,
@@ -38558,7 +38640,8 @@
   "레지스트 어스포션": {
     "type": "소모품",
     "emoji": "🟤",
-    "desc": "일시적으로 지속성 내성을 부여하는 포션.",
+    "desc": "20분 동안 지속성 공격에 받는 피해 -20%, 화속성 공격에 받는 피해 +15%.",
+    "buff": [{"key": "resistEarth", "secs": 1200, "v": 20}],
     "buy": 0,
     "sell": 1,
     "weight": 1,
@@ -40810,9 +40893,9 @@
   "풍마수리검 명정": {
     "type": "무기",
     "emoji": "✴️",
-    "desc": "고요한 마음으로 던지는 풍마수리검. ※ 아직 작동 안 함: 무기 파괴 방지, 풍마수리검 던지기 피해 증가, 캐스팅 중단 없음",
+    "desc": "고요한 마음으로 던지는 풍마수리검. 무기가 부서지지 않음 ※ 아직 작동 안 함: 풍마수리검 던지기 피해 증가, 캐스팅 중단 없음",
+    "unbreakWeapon": true,
     "notWorking": [
-      "무기 파괴 방지",
       "풍마수리검 던지기 피해 증가",
       "캐스팅 중단 없음"
     ],
@@ -41147,13 +41230,11 @@
   "풍마수리검 편익": {
     "type": "무기",
     "emoji": "✴️",
-    "desc": "새의 날개처럼 펼쳐지는 풍마수리검. 무기 속성: 풍속성 / AGI -1 / DEX -2 ※ 아직 작동 안 함: 무기 파괴 방지",
+    "desc": "새의 날개처럼 펼쳐지는 풍마수리검. 무기 속성: 풍속성 / AGI -1 / DEX -2 / 무기가 부서지지 않음",
+    "unbreakWeapon": true,
     "element": "풍속성",
     "dex": -2,
     "agi": -1,
-    "notWorking": [
-      "무기 파괴 방지"
-    ],
     "buy": 90000,
     "sell": 45000,
     "atk": 150,

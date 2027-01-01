@@ -126,19 +126,20 @@ SIMPLE = {'bStr': 'str', 'bAgi': 'agi', 'bVit': 'vit', 'bInt': 'int', 'bDex': 'd
           'bAspdRate': 'aspdRatePct', 'bAspd': 'aspd', 'bLongAtkRate': 'rangedAtkPct', 'bCritAtkRate': 'critDmgPct', 'bCriticalLong': 'rangedCrit',
           'bMatk': 'matk', 'bLongAtkDef': 'rangedDmgReduce', 'bShortWeaponDamageReturn': 'meleeReflectPct',
           'bMagicDamageReturn': 'magicReflectPct'}
-BOOL = {'bNoSizeFix': 'noSizePenalty', 'bNoGemStone': 'noGemstone'}
+BOOL = {'bNoSizeFix': 'noSizePenalty', 'bNoGemStone': 'noGemstone', 'bUnbreakableWeapon': 'unbreakWeapon', 'bUnbreakableArmor': 'unbreakArmor',
+        'bUnbreakableHelm': 'unbreakHelm', 'bUnbreakableShield': 'unbreakShield', 'bUnbreakableGarment': 'unbreakGarment', 'bUnbreakableShoes': 'unbreakShoes'}
+UNBREAK_KO = {'unbreakWeapon': '무기가', 'unbreakArmor': '갑옷이', 'unbreakHelm': '투구가', 'unbreakShield': '방패가', 'unbreakGarment': '걸칠것이', 'unbreakShoes': '신발이'}
 NOT_KO = {
  'bSpeedRate': '이동 속도 증가', 'bNoWalkDelay': '피격 경직 없음', 'bNoCastCancel': '캐스팅 중단 없음',
- 'bUnbreakableWeapon': '무기 파괴 방지', 'bUnbreakableArmor': '갑옷 파괴 방지', 'bIntravision': '숨은 몬스터 감지', 'bBreakWeaponRate': '무기 파괴',
+ 'bIntravision': '숨은 몬스터 감지', 'bBreakWeaponRate': '무기 파괴',
  'bBreakArmorRate': '방어구 파괴', 'bSPVanishRate': '적 SP 감소', 'bClassChange': '몬스터 변환', 'bComaClass': '즉사(코마)', 'bHealPower': '힐 효율 증가',
  'bGetZenyNum': '처치 시 제니 획득', 'bIgnoreMdefClassRate': 'MDEF 무시', 'bAddItemGroupHealRate': '음식 회복량 증가', 'bAddItemHealRate': '음식 회복량 증가',
  'bAddMonsterDropItemGroup': '처치 시 무작위 아이템 획득', 'bAddDamageClass': '특정 몬스터 추가 피해', 'bAddDefMonster': '특정 몬스터 피해 변화',
  'bAddSkillBlow': '넉백', 'bHPRegenRate': '주기적 HP 회복', 'bSPRegenRate': '주기적 SP 회복', 'bSPRegenRate': '주기적 SP 회복', 'bRestartFullRecover': '부활 시 완전 회복',
- 'bUnbreakableHelm': '투구 파괴 방지', 'bSplashRange': '스플래시', 'bWeaponComaRace': '즉사(코마)', 'bPerfectHitRate': '필중', 'bNoKnockback': '넉백 없음', 'bAddEff2': '자신에게 상태이상',
- 'bUnbreakableShield': '방패 파괴 방지', 'bUnbreakableGarment': '걸칠것 파괴 방지', 'bUnbreakableShoes': '신발 파괴 방지',
+ 'bSplashRange': '스플래시', 'bWeaponComaRace': '즉사(코마)', 'bPerfectHitRate': '필중', 'bNoKnockback': '넉백 없음', 'bAddEff2': '자신에게 상태이상',
  'bSpeedAddRate': '이동 속도 증가', 'bAddMonsterIdDropItem': '특정 몬스터 추가 획득',
 }
-CANON = {k.lower(): k for k in list(SIMPLE) + list(NOT_KO) + ['bAllStats', 'bCastrate', 'bAutoSpell', 'bAutoSpellWhenHit', 'bHitRate',
+CANON = {k.lower(): k for k in list(SIMPLE) + list(BOOL) + list(NOT_KO) + ['bAllStats', 'bCastrate', 'bAutoSpell', 'bAutoSpellWhenHit', 'bHitRate',
          'bHealPower2', 'bMaxHPrate', 'bMaxSPrate', 'bSubClass', 'bAddClass', 'bDelayRate']}
 
 
@@ -768,6 +769,7 @@ def describe(f):
     if 'delayReduction' in f: o.append(f"스킬 후딜레이 {_sg(round(-f['delayReduction'] * 100, 2))}%")
     if f.get('noSizePenalty'): o.append('몬스터 크기에 상관없이 무기 피해 100%')
     if f.get('noGemstone'): o.append('스킬에 젬스톤을 쓰지 않음')
+    o += [f'{v} 부서지지 않음' for k, v in UNBREAK_KO.items() if f.get(k)]
     if f.get('defIgnore'): o.append('모든 몬스터의 방어력 무시' if f['defIgnore'] is True else '일반 몬스터의 방어력 무시')
     if f.get('defIgnoreRace'): o.append(f"{_rn('·'.join(f['defIgnoreRace']))} 몬스터의 방어력 무시")
     if 'healPower' in f: o.append(f"힐 회복량 {_sg(f['healPower'])}%")

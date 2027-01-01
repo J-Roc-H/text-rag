@@ -288,6 +288,11 @@ function collectItemEffects(p, DB, parseItem, sets) {
       fx.combat.noGemstone = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'noGemstone', value: true, active: true });
     }
+    ['unbreakWeapon', 'unbreakArmor', 'unbreakHelm', 'unbreakShield', 'unbreakGarment', 'unbreakShoes'].forEach(function (key) { // rAthena bUnbreakable*
+      if (!it[key]) return;
+      fx.combat[key] = true;
+      ledger({ source: source, sourceType: sourceType, type: 'combat', key: key, value: true, active: true });
+    });
     if (it.magicImmune) {
       fx.combat.magicImmune = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'magicImmune', value: true, active: true });
@@ -460,10 +465,8 @@ function collectItemEffects(p, DB, parseItem, sets) {
       });
     }
     if (type === 'special' && eff.weaponUnbreakable) {
-      // 카드 원작 근거는 있으나(P0-A 교정에서 카드DB로 확인) 엔진에 무기파괴 메커닉 자체가
-      // 없어 소비처가 전혀 없다 -- 엔진미지원.
-      fx.unsupported.push({ source: source, sourceType: 'card', label: '무기 파괴 방지' });
-      ledger({ source: source, sourceType: 'card', type: 'unsupported', label: '무기 파괴 방지', active: false });
+      fx.combat.unbreakWeapon = true;
+      ledger({ source: source, sourceType: 'card', type: 'combat', key: 'unbreakWeapon', value: true, active: true });
     }
     if (type === 'raceBonus' && eff.race && eff.dmgMult) {
       onHitEvent(source, 'card', 'raceBonus', { race: eff.race, dmgMult: eff.dmgMult });
@@ -1196,6 +1199,9 @@ function castMobInflict(p, s, m, e, DB, log, random) {
   random = random || Math.random;
   var se = p.statusEffects || (p.statusEffects = {});
   if (e.sp) p.sp = Math.max(0, p.sp - e.sp);
+  if (e.breaker) { m._weaponBreaker = { until: Date.now() + e.secs * 1000, chance: e.chance }; log('🔨 ' + m.name + '의 공격이 ' + e.secs + '초 동안 무기를 부술 수 있습니다!', 'warning'); return 0; }
+  if (e.break) breakGear(p, s, e.break, e.breakChance, log, random);
+  if (!e.se && !e.oneOf) return 0;
   if (e.toggle && se[e.se]) { delete se[e.se]; log('✨ ' + playerBad(DB, e.se).name + ' 상태가 풀렸습니다.', 'system'); return 0; }
   var list = e.oneOf || [e], from = e.oneOf ? Math.floor(random() * list.length) : 0;
   for (var i = 0; i < list.length; i++) {
@@ -1494,6 +1500,9 @@ const SECOND_CASTS={
   '뮤지컬 스트라이크':{cast:()=>1500,delay:0},
   '화살 감아 던지기':{cast:()=>1500,delay:0},
   '애시드 테러':{cast:()=>1000,delay:0},
+  '데몬스트레이션':{cast:()=>1000,delay:0},
+  '스피어 마인':{cast:()=>2000,delay:500},
+  '바이오 캐니벌라이즈':{cast:()=>2000,delay:500},
   '디스펠':{cast:()=>2000,delay:0},
   '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
   '턴 언데드':{cast:()=>1000,delay:3000},
@@ -1665,6 +1674,8 @@ function combatSkillBlock(name,skill,p,s,t){
   if(need&&spheres<need) return '기 구체가 '+need+'개 필요합니다. 현재 '+spheres+'개입니다.';
   if(name==='비명지르기'&&!G.battles.some(m=>m.currentHp>0&&!isBossType(m)&&!_mobHas(m,'stun'))) return '스턴을 걸 수 있는 적이 없습니다.';
 
+  const alchemy=alchemyBlock(name,skill,p,s,t);
+  if(alchemy) return alchemy;
   const bow=bowSkillBlock(skill,s);
   if(bow) return bow;
   if(skill.weaponOnly&&p.weaponType!==skill.weaponOnly) return skill.weaponOnly+' 전용 스킬입니다. 무기를 바꿔 주세요.';
@@ -2171,4 +2182,159 @@ function healPowerMul(stats,skill,received){
 function itemHealMul(stats,name){
   var m=stats&&stats.itemEffects&&stats.itemEffects.combat.itemHeal;
   return m?1+((m['*']||0)+(m[name]||0))/100:1;
+}
+
+// ══ 장비 파괴와 수리 (원작 skill_break_equip) ══
+// 부위: [착용 칸, 막아 주는 케미컬 프로텍션, 파괴 방지 장비·카드 효과]
+const GEAR_BREAK={'무기':['무기','cpWeapon','unbreakWeapon'],'갑옷':['갑옷','cpArmor','unbreakArmor'],
+  '방패':['방패','cpShield','unbreakShield'],'투구':['투구_상단','cpHelm','unbreakHelm']};
+const HARDY_WEAPONS=['도끼','둔기','지팡이','책','풍마수리검','맨손']; // 원작에서 부서지지 않는 무기
+const GEAR_REPAIR_ZENY=5000;
+function gearName(key){ const it=parseItem(key); return it?getItemDisplayName(it):key; }
+// 부서진 장비는 벗겨져 p.brokenGear에 남는다. 부서졌으면 그 장비를 돌려준다
+function breakGear(p,s,part,chance,log,random){
+  const [slot,guard,flag]=GEAR_BREAK[part], key=p.equip?.[slot];
+  if(!key||s.itemEffects?.combat?.[flag]||(part==='무기'&&HARDY_WEAPONS.includes(p.weaponType))) return '';
+  if((random||Math.random)()*100>=chance) return '';
+  if(p.statusEffects?.[guard]){ log('🛡️ <b>[케미컬 프로텍션]</b> 부서질 뻔한 '+part+josa(part,'을를')+' 지켰습니다.','system'); return ''; }
+  delete p.equip[slot];
+  (p.brokenGear=p.brokenGear||[]).push({slot,key});
+  log('💥 <b>['+part+' 파괴]</b> '+gearName(key)+josa(gearName(key),'이가')+' 부서져 벗겨졌습니다! 수리하기 전에는 찰 수 없습니다.','error');
+  return key;
+}
+function repairMaterial(key){
+  const it=parseItem(key)?.base;
+  return it?.type==='무기'?['철광석','철','강철','오리데오콘 원석'][(it.weaponLv||1)-1]:'강철';
+}
+// 고친 장비는 자리가 비어 있으면 다시 차고, 아니면 가방에 넣는다
+function restoreGear(p,index){
+  const [{slot,key}]=p.brokenGear.splice(index,1), it=parseItem(key).base;
+  const clash=slot==='방패'?p.equip['무기']&&isTwoHandedWeapon(parseItem(p.equip['무기']).base):slot==='무기'&&isTwoHandedWeapon(it)&&p.equip['방패'];
+  if(!p.equip[slot]&&!clash&&!isBerserk(p)&&!resolveEquipSlot(p,it,slot).blocked){ p.equip[slot]=key; return gearName(key)+' · 다시 착용'; }
+  returnGearToBag(p,key);
+  return gearName(key)+' · 가방에 넣음';
+}
+function repairBySkill(p){
+  const index=(p.brokenGear||[]).findIndex(g=>p.inventory[repairMaterial(g.key)]>0);
+  if(index<0) return '';
+  const mat=repairMaterial(p.brokenGear[index].key);
+  consumeMats(p,{[mat]:1});
+  return restoreGear(p,index)+' ('+mat+' 1개 사용)';
+}
+function repairByZeny(p,index){
+  if(!p.brokenGear?.[index]||(p.zeny||0)<GEAR_REPAIR_ZENY) return '';
+  p.zeny-=GEAR_REPAIR_ZENY;
+  return restoreGear(p,index)+' (-'+GEAR_REPAIR_ZENY.toLocaleString()+'z)';
+}
+// 사냥은 멈추지 않는다. 다음 몬스터를 만나기 전에 무기 수리 스킬, 없으면 제니로 고쳐 다시 찬다
+function autoRepairGear(p,log){
+  if(!p.brokenGear?.length||isBerserk(p)) return;
+  const s=calcStats(), skill=DB.skills['무기 수리'], known=getEffectiveSkills(p,s)['무기 수리'];
+  while(p.brokenGear.length){
+    const sp=skillSpCost(skill,1,s);
+    let done=known&&p.sp>=sp?repairBySkill(p):'';
+    if(done) p.sp-=sp; else done=repairByZeny(p,0);
+    if(!done){
+      const now=Date.now();
+      if(!(now-G._repairWarnAt<60000)){ G._repairWarnAt=now; log('🔧 부서진 장비 '+p.brokenGear.length+'개를 고치지 못했습니다. 수리비는 하나에 '+GEAR_REPAIR_ZENY.toLocaleString()+'z입니다.','warning'); }
+      return;
+    }
+    log('🔧 <b>[수리]</b> '+done,'system');
+  }
+}
+
+// ══ 알케미스트 ══
+// 바이오 캐니벌라이즈 식물(원작 mob_db). 레벨이 오를수록 강한 식물을 더 적게, 더 짧게 부른다
+const PLANTS=[null,
+  {name:'만드라고라',emoji:'🌱',atk:[26,35],delay:1768,hit:48,range:4,secs:300},
+  {name:'히드라',emoji:'🦑',atk:[22,28],delay:800,hit:54,range:7,secs:240},
+  {name:'플로라',emoji:'🌺',atk:[242,273],delay:1432,hit:69,range:3,secs:180},
+  {name:'파라사이트',emoji:'🌿',atk:[215,430],delay:864,hit:139,range:8,secs:120},
+  {name:'지오그래퍼',emoji:'🌻',atk:[467,621],delay:1308,hit:124,range:3,secs:60}];
+function plantMax(lv){ return 6-lv; }
+function summonPlant(p,lv){
+  const se=p.statusEffects||(p.statusEffects={}), secs=PLANTS[lv].secs;
+  const units=se.bioCannon?.lv===lv?se.bioCannon.units:[];
+  units.push({left:secs,wait:0});
+  se.bioCannon={turns:secs,lv,units,map:G.currentMap};
+  return units.length;
+}
+// 전투 중 1초마다: 사거리 안의 적을 자기 공격 속도로 때린다
+function tickPlants(p,DB,log,random=Math.random){
+  const se=p.statusEffects, field=se?.bioCannon;
+  if(!field) return;
+  const plant=PLANTS[field.lv];
+  if(!plant||field.map!==G.currentMap){ delete se.bioCannon; return; } // 식물은 심은 곳에 남는다
+  let sum=0, hits=0;
+  for(const unit of field.units){
+    unit.wait+=1000;
+    while(unit.wait>=plant.delay){
+      unit.wait-=plant.delay;
+      const near=G.battles.filter(m=>m.currentHp>0&&(m.distance||1)<=plant.range);
+      if(!near.length) continue;
+      const m=near.reduce((a,b)=>b.currentHp<a.currentHp?b:a);
+      m.provoked=true;
+      if(!mobHeldBy(m)&&random()*100>=physicalHitRate(plant.hit,mobFlee(m))) continue;
+      const raw=plant.atk[0]+Math.floor(random()*(plant.atk[1]-plant.atk[0]+1));
+      const damage=elemDmg(DB,'무속성',m,defendedDamage(raw,mobHardDef(m,m.def||0),mobSoftDef(m,m.softDef||0)));
+      m.currentHp-=damage; sum+=damage; hits++;
+      recordCombatEvent('damage_dealt',{target:m.name,amount:damage,action:'summon',skill:'바이오 캐니벌라이즈'});
+    }
+    unit.left--;
+  }
+  if(hits) log(plant.emoji+' <b>['+plant.name+']</b> '+hits+'회 공격 · <span class="hl-dmg">'+sum+'</span> 피해','dmg-dealt');
+  field.units=field.units.filter(u=>u.left>0);
+  field.turns=Math.max(0,...field.units.map(u=>u.left))+1; // 바로 뒤의 공통 처리에서 1초 줄어든다
+}
+// 데몬스트레이션: 3×3칸 불길. 무기 공격력의 화속성 피해이며 공격용 카드는 걸리지 않는다
+function demonstrationHit(p,s,lv,center,DB){
+  const hit=landed('데몬스트레이션',s,G.battles.filter(m=>Math.abs((m.distance||1)-center)<=1),lv);
+  let sum=0;
+  for(const m of hit){
+    const damage=elemDmg(DB,'화속성',m,plainPhysicalDamage(skillAttack(p,s,m,DB)*(100+20*lv)/100,m,farShot(s),m.softDef,m.def));
+    m.currentHp-=damage; sum+=damage;
+  }
+  hit.sum=sum;
+  return hit;
+}
+function tickDemonstration(world,p,now,DB,log){
+  const field=world?.demonstration;
+  if(!field||field.next>now) return;
+  const s=calcStats();
+  while(field.left>0&&field.next<=now){
+    const before=G.battles.map(m=>[m,m.currentHp]), hit=demonstrationHit(p,s,field.level,field.center,DB);
+    before.forEach(([m,hp])=>{ if(hp>m.currentHp) recordCombatEvent('damage_dealt',{target:m.name,amount:hp-m.currentHp,action:'skill',skill:'데몬스트레이션'}); });
+    if(hit.sum) log('🔥 불길 피해 · '+hit.sum,'dmg-dealt');
+    field.left--; field.next+=1000;
+  }
+  if(field.left<=0) delete world.demonstration;
+}
+const MINE_REACH=6; // 한 칸 앞에 놓고 주위 5칸이 터진다
+function potionPitcherHeal(p,s,lv){
+  const it=DB.items[POTION_PITCHER_TIERS.find(t=>t.lv===lv).item], sk=p.skills||{}, sp=it.spMin!=null, [lo,hi]=sp?[it.spMin,it.spMax]:[it.healMin,it.healMax];
+  const base=lo+Math.floor(Math.random()*(hi-lo+1));
+  const skill=100+(sk['포션 피쳐']||0)*10+(sk['러닝 포션']||0)*5;
+  const body=sp?100+(s.int||0)*2:100+(s.vit||0)*2, regen=100+(sk[sp?'SP 회복력 향상':'HP 회복력 향상']||0)*10;
+  return {sp,amount:Math.floor(base*skill/100*body/100*regen/100*healPowerMul(s,'포션 피쳐',true))};
+}
+const CP_SLOTS={cpHelm:['투구_상단','상단 투구'],cpShield:['방패','방패'],cpArmor:['갑옷','갑옷'],cpWeapon:['무기','무기']};
+// 쓸 수 없거나 재료만 버리게 되는 때
+function alchemyBlock(name,skill,p,s,t){
+  const cp=CP_SLOTS[skill.buffKey], se=p.statusEffects||{};
+  if(cp) return p.equip?.[cp[0]]?'':cp[1]+josa(cp[1],'을를')+' 착용하세요.';
+  if(name==='바이오 캐니벌라이즈'&&se.bioCannon){
+    const {lv,units}=se.bioCannon, now=se.bioCannon.map===G.currentMap&&PLANTS[lv]?units.length:0;
+    if(now&&lv!==getEffectiveSkills(p,s)[name]) return PLANTS[lv].name+josa(PLANTS[lv].name,'이가')+' 사라진 뒤에 다른 식물을 부를 수 있습니다.';
+    if(now>=plantMax(lv)) return PLANTS[lv].name+josa(PLANTS[lv].name,'은는')+' '+plantMax(lv)+'마리까지 부를 수 있습니다.';
+  }
+  if(name==='데몬스트레이션'&&t){
+    if(G.combatWorld?.demonstration) return '불길이 아직 타고 있습니다.';
+    if((t.distance||1)>9) return '적이 9칸 안으로 접근해야 합니다.';
+  }
+  if(name==='스피어 마인'&&t&&(t.distance||1)>MINE_REACH) return '적이 '+MINE_REACH+'칸 안으로 접근해야 합니다.';
+  if(name==='무기 수리'){
+    if(!p.brokenGear?.length) return '부서진 장비가 없습니다.';
+    if(!p.brokenGear.some(g=>p.inventory[repairMaterial(g.key)]>0)) return '수리 재료가 없습니다. (필요: '+repairMaterial(p.brokenGear[0].key)+' 1개)';
+  }
+  return '';
 }

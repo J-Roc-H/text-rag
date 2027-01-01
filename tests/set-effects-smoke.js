@@ -72,7 +72,7 @@ const ctx = { console, Math }; vm.createContext(ctx); vm.runInContext(src + '\nt
 // 7. 스킬별 받는 회복량
 {
   const s = stats(dress(by('0046-01'))); assert.strictEqual(+ctx.heal(s, '포션 피쳐', true).toFixed(4), 1.21); assert.strictEqual(+ctx.heal(s, '힐', true).toFixed(4), 1.1); assert.strictEqual(ctx.heal(s, '힐'), 1);
-  assert(/healPowerMul\(s,'포션 피쳐',true\)/.test(html));
+  assert(/healPowerMul\(s,'포션 피쳐',true\)/.test(src));
 }
 // 8. 그린 페러스 카드가 재료다(원작 4381). 레드 페러스(4380)로는 켜지지 않는다
 assert(by('0083-01').requiredItems.some(r => r.textragKey === '그린 페러스 카드')); assert(!JSON.stringify(combos.map(c => c.requiredItems)).includes('"레드 페러스 카드"'));

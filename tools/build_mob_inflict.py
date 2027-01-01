@@ -8,6 +8,7 @@
 inflict 한 줄: {skill, kind, se, chance(%), secs, rate(%), delay(초)} + 있을 때만
   kind: hit=무기 공격(맞아야 걸림) / magic=마법 피해를 주며 걸림 / only=피해 없이 상태만
   elem 마법 속성, wait 석화가 굳기까지 초, sp 함께 깎는 SP, oneOf 여럿 중 하나, toggle 이미 걸렸으면 풀림,
+  break 맞으면 부서지는 장비 부위, breakChance 그 확률(%), breaker 걸면 secs초 동안 chance%로 무기를 부수는 강화,
   hp [하한,상한]% 몬스터 HP 조건, chase 거리가 있을 때 쓰는 스킬
 """
 import json, os, re, sys
@@ -37,7 +38,12 @@ SKILL = {
     'TF_THROWSTONE': ('돌 던지기', 'only', lambda lv: 5), 'TF_POISON': ('인베넘', 'hit', lambda lv: 4 * lv + 10),
     'MG_STONECURSE': ('스톤 커스', 'only', lambda lv: 4 * lv + 20), 'AS_VENOMDUST': ('베놈 더스트', 'only', full),
     'HW_NAPALMVULCAN': ('네이팜 발칸', 'magic', lambda lv: 5 * lv), 'AM_ACIDTERROR': ('애시드 테러', 'hit', lambda lv: 3 * lv),
+    'NPC_ARMORBRAKE': ('갑옷 파괴 공격', 'hit', None), 'NPC_HELMBRAKE': ('투구 파괴 공격', 'hit', None), 'NPC_SHIELDBRAKE': ('방패 파괴 공격', 'hit', None),
+    'NPC_WEAPONBRAKER': ('무기 파괴 태세', 'only', lambda lv: 2 * lv), 'AM_DEMONSTRATION': ('데몬스트레이션', 'hit', None),
 }
+# 장비 파괴(skill_break_equip 호출부): 스킬 -> (부위, 확률 %)
+BREAK = {'NPC_ARMORBRAKE': ('갑옷', lambda lv: 1.5 * lv), 'NPC_HELMBRAKE': ('투구', lambda lv: 1.5 * lv), 'NPC_SHIELDBRAKE': ('방패', lambda lv: 1.5 * lv),
+         'AM_DEMONSTRATION': ('무기', lambda lv: lv), 'AM_ACIDTERROR': ('갑옷', lambda lv: (3, 7, 10, 12, 13)[lv - 1])}
 COND = {'always', 'myhpltmaxrate', 'myhpinrate'}
 
 
@@ -61,10 +67,13 @@ def entry(row, defs):
     e = {'skill': ko, 'kind': kind}
     if name == 'NPC_DRAGONFEAR':
         e['oneOf'] = [{'se': s, 'secs': num(t / 1000)} for s, t in zip(('stun', 'silence', 'chaos', 'bleeding'), d['duration2'])]
-    else:
+    elif name == 'NPC_WEAPONBRAKER':
+        e['breaker'] = True; secs = at(d['duration1'], lv) / 1000
+    elif chance:
         e['se'] = SE[d['status']]
-    e['chance'] = chance(lv)
-    if 'se' in e: e['secs'] = num(secs)
+    if chance: e['chance'] = chance(lv)
+    if name in BREAK: e['break'] = BREAK[name][0]; e['breakChance'] = num(BREAK[name][1](lv))
+    if 'se' in e or 'breaker' in e: e['secs'] = num(secs)
     e['rate'] = num(rate / 100); e['delay'] = num(delay / 1000)
     if kind == 'magic': e['elem'] = ELEM[d['element']]
     if name == 'MG_STONECURSE': e['wait'] = num(d['duration1'] / 1000)

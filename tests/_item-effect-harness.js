@@ -212,7 +212,7 @@ function runUseSkill(DB, G, name) {
     'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk',
     'const awardKillReward = () => {};\n' + consumeMatsSrc + '\n' + skillItemCostSrc + '\n' +
       html.slice(html.indexOf('const MAGIC_JOB_CODES ='),html.indexOf('function isMagicJobCode')) + extractFunction(html,'function isMagicJobCode(') + '\n' +
-      extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' +
+      extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' + itemEffectsSrc.slice(itemEffectsSrc.indexOf('const CP_SLOTS=')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('function bowSkillBlock('),itemEffectsSrc.indexOf('function weaponSize(')) + '\n' +
       'let activeSkillMatchup=null; const lastSkillMatchup=new WeakMap(); const airshipEsc=String;' +

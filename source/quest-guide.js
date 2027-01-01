@@ -98,6 +98,9 @@
     return out;
   }
 
+  window.itemDropSources=dropSources;
+  window.nearestMap=maps=>bestDestination(maps).dest;
+
   function shopSources(item){
     if(!item || typeof DB==='undefined' || !DB.npcs) return [];
     const out=[];

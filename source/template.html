@@ -2600,16 +2600,13 @@ const DB_SKILLS = {
 "도끼 수련":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🪓", desc:"도끼 계열 무기 장착 시 물리 공격력 증가.", effect:null },
 "러닝 포션":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:10, spCost:0, emoji:"🧪", desc:"제조 성공률 +0.5%p×Lv. 자신의 포션 회복 효율 증가.", effect:null },
 "파머시":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:10, spCost:(l)=>5, cooldown:3000, req:{"러닝 포션":5}, emoji:"⚗️", desc:"제조 메뉴얼과 재료, 약사발로 물약과 병을 제조. 레벨마다 성공률 +3%p.", effect:null },
-"데몬스트레이션":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:5000, req:{"파머시":4}, itemCost:{"화염병":1}, emoji:"🔥", desc:"화염병 1개 투척. 화속성 피해.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{
-    let el=skillElem(DB,"화속성",m);
-    let d=Math.max(el>0?1:0,Math.floor(s.int*(1+slv*0.2)*el));
-    m.currentHp-=d;
-  });
-  return {msg:`🔥 <b>[데몬스트레이션 Lv.${slv}]</b> 화염병 투척! 적 전체 화속성 피해!`, type:'crit'};
+"데몬스트레이션":{ rank:2, job:"JOB_ALC", type:"액티브", castElement:"화속성", maxLv:5, spCost:(l)=>10, req:{"파머시":4}, itemCost:{"화염병":1}, emoji:"🔥", desc:"화염병 1개로 대상 주위 1칸에 불길을 40~60초 피웁니다. 불길 안의 적은 1초마다 ATK 120~200%의 화속성 피해를 받습니다. 전투가 끝나면 꺼집니다.", effect(p,s,t,slv){
+  const center=t.distance||1, hit=demonstrationHit(p,s,slv,center,DB);
+  if(G.combatWorld) G.combatWorld.demonstration={center,level:slv,left:34+5*slv,next:Date.now()+1000};
+  return {msg:`🔥 <b>[데몬스트레이션 Lv.${slv}]</b> 불길이 ${35+5*slv}초 동안 타오릅니다! <span class="hl-dmg">${hit.sum}</span> 피해!${missTail(hit)}`, type:'crit'};
 }},
-"애시드 테러":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>15, req:{"파머시":5}, itemCost:{"염산병":1}, emoji:"💚", desc:"염산병 1개 투척. ATK 140~300%. 장비 방어 무시, 출혈과 방어구 약화 확률.", effect(p,s,t,slv){
-  const d=elemDmg(DB,'무속성',t,Math.max(1,Math.floor(skillAttack(p,s,t,DB)*(100+40*slv)/100)-mobSoftDef(t,t.softDef||0)));
+"애시드 테러":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>15, req:{"파머시":5}, itemCost:{"염산병":1}, emoji:"💚", desc:"염산병 1개 투척. ATK 100~300%. 장비 방어 무시, 출혈과 방어구 약화 확률.", effect(p,s,t,slv){
+  const d=elemDmg(DB,'무속성',t,Math.max(1,Math.floor(skillAttack(p,s,t,DB)*(50+50*slv)/100)-mobSoftDef(t,t.softDef||0)));
   if(d>0) applyMobStatus(t,'bleeding',{chance:0.03*slv,srcLv:p.baseLv,log});
   t.currentHp-=d;
   if(!isBossType(t) && Math.random()<[0,.03,.07,.10,.12,.13][slv]){ // 보스형은 방어구가 부서지지 않는다
@@ -2618,17 +2615,15 @@ const DB_SKILLS = {
   }
   return {msg:`💚 <b>[애시드 테러 Lv.${slv}]</b> 방어 무시 <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }},
-"스피어 마인":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:5000, req:{"파머시":2}, itemCost:{"기뢰병":1}, emoji:"🌊", desc:"기뢰병 1개를 바닥에 지뢰로 소환.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{
-    let d=Math.max(1,Math.floor(s.int*(1.5+slv*0.3)));
-    m.currentHp-=d;
-  });
-  return {msg:`🌊 <b>[스피어 마인 Lv.${slv}]</b> 지뢰 폭발! 적 전체 피해!`, type:'crit'};
+"스피어 마인":{ rank:2, job:"JOB_ALC", type:"액티브", castElement:"화속성", maxLv:5, spCost:(l)=>10, req:{"파머시":2}, itemCost:{"기뢰병":1}, emoji:"🌊", desc:"기뢰병 1개로 마린스피어를 불러 터뜨립니다. 6칸 안의 모든 적에게 방어와 회피를 무시하는 화속성 피해 2400~4000을 주고 3칸 밀어냅니다.", effect(p,s,t,slv){
+  let sum=0;
+  const mobs=G.battles.filter(m=>m.currentHp>0&&(m.distance||1)<=MINE_REACH);
+  mobs.forEach(m=>{ const d=elemDmg(DB,'화속성',m,2000+400*slv); m.currentHp-=d; sum+=d; if(d>0) knockBack(m,3); });
+  return {msg:`🌊 <b>[스피어 마인 Lv.${slv}]</b> 마린스피어 폭발! 적 ${mobs.length}마리에게 <span class="hl-dmg">${sum}</span> 피해!`, type:'crit'};
 }},
-"바이오 캐니벌라이즈":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>20, cooldown:8000, req:{"파머시":6}, itemCost:{"식인식물병":1}, emoji:"🌿", desc:"식인식물병 1개로 식물형 몬스터를 소환하여 자동 전투 보조.", effect(p,s,t,slv){
-  if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.bioCannon={turns:10+slv*5, matk:Math.floor(s.int*(0.5+slv*0.1))};
-  return {msg:`🌿 <b>[바이오 캐니벌라이즈 Lv.${slv}]</b> 식물 소환! ${10+slv*5}초간 자동 공격!`, type:'level-up'};
+"바이오 캐니벌라이즈":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>20, req:{"파머시":6}, itemCost:{"식인식물병":1}, emoji:"🌿", desc:"식인식물병 1개로 식물 1마리를 불러 함께 싸웁니다. Lv1 만드라고라 5마리·300초, Lv2 히드라 4마리·240초, Lv3 플로라 3마리·180초, Lv4 파라사이트 2마리·120초, Lv5 지오그래퍼 1마리·60초까지. 다른 맵으로 가면 사라집니다.", effect(p,s,t,slv){
+  const n=summonPlant(p,slv), plant=PLANTS[slv];
+  return {msg:`🌿 <b>[바이오 캐니벌라이즈 Lv.${slv}]</b> ${plant.emoji}${plant.name} 소환! (${n}/${plantMax(slv)}마리 · ${plant.secs}초)`, type:'level-up'};
 }}
 
 // ══════════════════════════════════════════════
@@ -3381,10 +3376,10 @@ const DB_SKILLS = {
 ,"속성석 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:3000, req:{"철 제조":1}, emoji:"💎", desc:"속성 원석 10개와 휴대용 용광로로 속성석 제조, 별의 가루 10개로 별의 조각 제조. 레벨마다 속성석 성공률 +5%p.", effect:null }
 ,"오리데오콘 연구":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:5, spCost:0, req:{"속성석 제조":1}, emoji:"🔬", desc:"무기 레벨 3 무기의 제작 성공률 +1%p×Lv.", effect:null }
 ,"강철 제조":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:5, spCost:0, cooldown:4000, req:{"철 제조":1}, emoji:"⚙️", desc:"철 5개, 석탄 1개와 휴대용 용광로로 강철 제조. 레벨마다 성공률 +5%p.", effect:null }
-,"힐트 바인딩":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:1, spCost:0, emoji:"🔗", desc:"무기 파괴 방지. STR +1, ATK +4. 버프 지속 +10%.", effect:null }
+,"힐트 바인딩":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:1, spCost:0, emoji:"🔗", desc:"STR +1, ATK +4. 버프 지속 +10%.", effect:null }
 ,"광석 발견":{ rank:2, job:"JOB_BSM", type:"패시브", maxLv:1, spCost:0, req:{"힐트 바인딩":1,"강철 제조":1}, emoji:"⛏️", desc:"몬스터에서 광석 드랍 확률 증가.", effect:null }
-,"무기 수리":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:1, spCost:30, cooldown:5000, req:{"무기 연구":1}, emoji:"🔧", desc:"파손 무기 수리.", effect(p,s,t,slv){
-  return {msg:`🔧 <b>[무기 수리]</b> 무기 수리 완료!`, type:'system'};
+,"무기 수리":{ rank:2, job:"JOB_BSM", type:"액티브", maxLv:1, spCost:30, cooldown:5000, req:{"무기 연구":1}, emoji:"🔧", desc:"부서진 장비 하나를 고칩니다. 무기 레벨 1은 철광석, 2는 철, 3은 강철, 4는 오리데오콘 원석, 방어구는 강철 1개를 씁니다. 사냥 중에는 전투가 끝나면 저절로 씁니다.", effect(p,s,t,slv){
+  return {msg:`🔧 <b>[무기 수리]</b> ${repairBySkill(p)}`, type:'system'};
 }}
 ,"해머폴":{ rank:2, job:"JOB_BSM", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>10, cooldown:"ASPD", emoji:"🔨", desc:"대상 주변 2칸 이내에 피해 없이 스턴을 겁니다. 기본 확률 30~70%.", effect(p,s,t,slv){
   let count=0;
@@ -3412,32 +3407,32 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 알케미스트 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"포션 피쳐":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>1, cooldown:2000, req:{"파머시":3}, emoji:"🧪", desc:"시전 레벨을 선택해 대응 포션 1개를 자신에게 즉시 투여한다. (Lv1 빨간포션 ~ Lv5 파란포션)", effect(p,s,t,slv){
+,"포션 피쳐":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:5, spCost:(l)=>1, cooldown:500, req:{"파머시":3}, emoji:"🧪", desc:"고른 레벨의 포션 1개를 자신에게 던집니다. Lv1 빨간·Lv2 주홍·Lv3 노란·Lv4 하얀포션은 HP, Lv5 파란포션은 SP. 스킬과 러닝 포션 레벨, VIT(SP는 INT)이 높을수록 많이 회복합니다.", effect(p,s,t,slv){
   // [제조·파머시 통합 v0.2] itemCost가 시전 레벨마다 달라 castPotionPitcher()가 소모를 미리 처리한다.
-  let tier=POTION_PITCHER_TIERS.find(x=>x.lv===slv)||POTION_PITCHER_TIERS[0];
-  let heal=Math.floor(p.maxHp*(0.1+slv*0.05)*healPowerMul(s,'포션 피쳐',true));
-  p.hp=Math.min(p.maxHp,p.hp+heal);
-  return {msg:`🧪 <b>[포션 피쳐 Lv.${slv}]</b> ${tier.item} 투척! HP +${heal}!`, type:'heal'};
+  const {sp,amount}=potionPitcherHeal(p,s,slv), item=POTION_PITCHER_TIERS.find(x=>x.lv===slv).item;
+  const gain=Math.max(0,Math.min(amount,sp?p.maxSp-p.sp:p.maxHp-p.hp));
+  if(sp) p.sp+=gain; else p.hp+=gain;
+  return {msg:`🧪 <b>[포션 피쳐 Lv.${slv}]</b> ${item} 투척! ${sp?'SP':'HP'} +${gain}!`, type:'heal'};
 }}
-,"케미컬 프로텍션 헬름":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpHelm", maxLv:5, spCost:25, cooldown:5000, req:{"파머시":2}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 투구 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 헬름":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpHelm", maxLv:5, spCost:25, cooldown:2000, req:{"파머시":2}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 상단 투구를 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.cpHelm={turns:slv*50};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 헬름 Lv.${slv}]</b> 투구 파괴 방지! (${slv*50}턴)`, type:'level-up'};
+  p.statusEffects.cpHelm={turns:slv*120};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 헬름 Lv.${slv}]</b> 상단 투구 파괴 방지! (${slv*120}초)`, type:'level-up'};
 }}
-,"케미컬 프로텍션 쉴드":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpShield", maxLv:5, spCost:25, cooldown:5000, req:{"케미컬 프로텍션 헬름":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 방패 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 쉴드":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpShield", maxLv:5, spCost:25, cooldown:2000, req:{"케미컬 프로텍션 헬름":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 방패를 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.cpShield={turns:slv*50};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 쉴드 Lv.${slv}]</b> 방패 파괴 방지!`, type:'level-up'};
+  p.statusEffects.cpShield={turns:slv*120};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 쉴드 Lv.${slv}]</b> 방패 파괴 방지! (${slv*120}초)`, type:'level-up'};
 }}
-,"케미컬 프로텍션 아머":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpArmor", maxLv:5, spCost:25, cooldown:5000, req:{"케미컬 프로텍션 쉴드":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 갑옷 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 아머":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpArmor", maxLv:5, spCost:25, cooldown:2000, req:{"케미컬 프로텍션 쉴드":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 갑옷을 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.cpArmor={turns:slv*50};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 아머 Lv.${slv}]</b> 갑옷 파괴 방지!`, type:'level-up'};
+  p.statusEffects.cpArmor={turns:slv*120};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 아머 Lv.${slv}]</b> 갑옷 파괴 방지! (${slv*120}초)`, type:'level-up'};
 }}
-,"케미컬 프로텍션 웨폰":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpWeapon", maxLv:5, spCost:30, cooldown:5000, req:{"케미컬 프로텍션 아머":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개 소모. 무기 파괴 방지.", effect(p,s,t,slv){
+,"케미컬 프로텍션 웨폰":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpWeapon", maxLv:5, spCost:30, cooldown:2000, req:{"케미컬 프로텍션 아머":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 무기를 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.cpWeapon={turns:slv*50};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴 방지!`, type:'level-up'};
+  p.statusEffects.cpWeapon={turns:slv*120};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴 방지! (${slv*120}초)`, type:'level-up'};
 }}
 ,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", deferred:"homunculus", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스 시스템 해금.", effect:null }
 ,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", deferred:"homunculus", maxLv:1, spCost:50, cooldown:3000, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 잠재운다. HP 80% 이상일 때 사용 가능.", effect(p,s,t,slv){
@@ -3702,10 +3697,11 @@ const POTION_PITCHER_TIERS = Object.freeze([
 function openPotionPitcherModal(){
   let p = G.player;
   let slv = (p.skills && p.skills["포션 피쳐"]) || 0;
+  const s=calcStats(), gain=lv=>{ const h=potionPitcherHeal(p,s,lv); return (h.sp?'SP':'HP')+' 약 +'+h.amount; };
   let rows = POTION_PITCHER_TIERS.filter(t=>t.lv<=slv).map(t=>{
     let have = (p.inventory && p.inventory[t.item]) || 0;
     return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 3px;border-bottom:1px dashed var(--border);">
-      <span style="font-size:11px;">Lv.${t.lv} · ${t.item} <span style="color:var(--text-dim);">(보유 ${have})</span></span>
+      <span style="font-size:11px;">Lv.${t.lv} · ${t.item} · ${gain(t.lv)} <span style="color:var(--text-dim);">(보유 ${have})</span></span>
       <button class="m-btn ${have>0?'ok':''}" ${have>0?'':'disabled'} onclick="castPotionPitcher(${t.lv})">투척</button>
     </div>`;
   }).join('');
@@ -5336,6 +5332,8 @@ function normalizeSave(p){
   if(p.equip) Object.keys(p.equip).forEach(slot=>{ p.equip[slot]=migrateItemKey(p.equip[slot]); });
   Object.values(p.hotbar).forEach(slot=>{ if(slot && slot.type==='item') slot.name=migrateItemKey(slot.name); });
   if(p.arrow) p.arrow=migrateItemKey(p.arrow);
+  // 부서진 장비: {slot, key}. 수리하면 다시 찬다
+  p.brokenGear=(Array.isArray(p.brokenGear)?p.brokenGear:[]).filter(g=>g&&g.slot&&typeof g.key==='string').map(g=>({slot:g.slot,key:migrateItemKey(g.key)})).filter(g=>parseItem(g.key)?.base);
   // 착용 부위를 원작대로 고친 장비(Greaves: 갑옷→신발 등)를 옛 칸에 끼고 있으면 가방으로 돌려준다. 멱등.
   if(p.equip) Object.keys(p.equip).forEach(slot=>{
     let it=(typeof parseItem==='function' && p.equip[slot]) ? parseItem(p.equip[slot]) : null;
@@ -6359,6 +6357,9 @@ function calcStats(playerOverride){
   if(se.food_atk)      { bonus.atk=(bonus.atk||0)+(se.food_atk.v||0); }
   if(se.food_matk)     { bonus.matk=(bonus.matk||0)+(se.food_matk.v||0); }
   if(se.noelCake)      { ['maxHpPct','maxSpPct','hitPct'].forEach(k=>{ bonus[k]=(bonus[k]||0)+se.noelCake.v; }); bonus.crit+=7; } // 부쉬 드 노엘
+  for(const [key,up,down] of [['resistFire','화속성','수속성'],['resistWater','수속성','풍속성'],['resistWind','풍속성','지속성'],['resistEarth','지속성','화속성']]) if(se[key]){ // 레지스트 물약
+    bonus.elemReduce=Object.assign({},bonus.elemReduce); bonus.elemReduce[up]=(bonus.elemReduce[up]||0)+se[key].v; bonus.elemReduce[down]=(bonus.elemReduce[down]||0)-15;
+  }
   if(se.armorResist)   { bonus.elemReduce=Object.assign({},bonus.elemReduce); ['수속성','지속성','화속성','풍속성'].forEach(k=>{ bonus.elemReduce[k]=(bonus.elemReduce[k]||0)+se.armorResist.v; }); } // 불사속성 스크롤
   if(se.berserk)       { bonus.maxHpPct=(bonus.maxHpPct||0)+200; }
   let skillFlee=se.whistle?.flee||0;
@@ -6935,6 +6936,12 @@ var EFFECT_LEDGER_FORMATTERS = {
   hitSp:         { group:'발동', fmt:function(v){ return [v.race+' 물리 공격 시 SP +'+v.sp]; } },
   selfStatus:    { group:'발동', fmt:function(v){ var d=DB.statusEffects&&DB.statusEffects[v.se]; return ['공격 시 자신에게 '+(d?d.name:v.se)+' '+_fxProb(v.chance)]; } },
   autoBuff:      { group:'발동', fmt:function(v){ return [(v.on?v.on+' 사용':(v.by?'마법 ':'물리 ')+(v.hurt?'피격':'공격'))+' 시 '+_fxProb(v.rate)+' 확률로 '+v.turns+'초 강화']; } },
+  unbreakWeapon: { group:'방어', fmt:function(){ return ['무기가 부서지지 않음']; } },
+  unbreakArmor:  { group:'방어', fmt:function(){ return ['갑옷이 부서지지 않음']; } },
+  unbreakHelm:   { group:'방어', fmt:function(){ return ['투구가 부서지지 않음']; } },
+  unbreakShield: { group:'방어', fmt:function(){ return ['방패가 부서지지 않음']; } },
+  unbreakGarment:{ group:'방어', fmt:function(){ return ['걸칠것이 부서지지 않음']; } },
+  unbreakShoes:  { group:'방어', fmt:function(){ return ['신발이 부서지지 않음']; } },
   noGemstone: { group:'자원', fmt:function(){ return ['스킬에 젬스톤을 쓰지 않음']; } },
   noSizePenalty: { group:'공격', fmt:function(){ return ['몬스터 크기에 상관없이 무기 피해 100%']; } },
   dmgReduceAll:  { group:'방어', fmt:function(v){ return ['모든 피해 '+_fxLess(v)]; } },
@@ -7263,7 +7270,7 @@ function updateUI(){
 	  el.appendChild(sockets);
 	}
 	el.className='eq-slot-item has';}
-    else {el.textContent='—'; el.className='eq-slot-item';}
+    else {el.textContent=(p.brokenGear||[]).some(g=>g.slot===sl)?'💥 부서짐':'—'; el.className='eq-slot-item';}
   });
   renderInvPanel(); renderMonsters(); renderChar(); renderStatusHUD(); renderHotbar(s); updateUnlocks(); updateActionStatus(); updateContextActions(); renderSituation();
 }
@@ -8992,6 +8999,10 @@ const BUFF_DEFS = {
   food_matk:     { emoji:'🌈', name:'무지개떡(MATK)',   cat:'positive', desc:'MATK 증가' },
   noelCake:      { emoji:'🎂', name:'부쉬 드 노엘',     cat:'positive', desc:'최대 HP·최대 SP·명중률 +3% · 크리티컬 +7' },
   armorResist:   { emoji:'📜', name:'불사속성 스크롤',  cat:'positive', desc:'수·지·화·풍속성 피해 20% 감소' },
+  resistFire:    { emoji:'🔴', name:'레지스트 파이어',  cat:'positive', desc:'화속성 피해 20% 감소 · 수속성 피해 15% 증가' },
+  resistWater:   { emoji:'🔵', name:'레지스트 콜드',    cat:'positive', desc:'수속성 피해 20% 감소 · 풍속성 피해 15% 증가' },
+  resistWind:    { emoji:'🟡', name:'레지스트 썬더',    cat:'positive', desc:'풍속성 피해 20% 감소 · 지속성 피해 15% 증가' },
+  resistEarth:   { emoji:'🟤', name:'레지스트 어스',    cat:'positive', desc:'지속성 피해 20% 감소 · 화속성 피해 15% 증가' },
   holyArmor:     { emoji:'📜', name:'성속성 스크롤',    cat:'positive', desc:'갑옷이 성속성으로 바뀜' },
   magicMirror:   { emoji:'🪞', name:'매직 미러',        cat:'positive', desc:'마법을 확률로 되돌림' },
   armorChange:   { emoji:'🗿', name:'스톤 스킨·안티 매직', cat:'positive', desc:'한쪽 피해가 줄고 다른 쪽 피해가 늘어남' },
@@ -9008,10 +9019,10 @@ const BUFF_DEFS = {
   volcano:       { emoji:'🌋', name:'불카노',           cat:'positive', desc:'화속성 공격력 강화 지형' },
   deluge:        { emoji:'🌊', name:'델루지',           cat:'positive', desc:'수속성 공격력 강화 지형' },
   violentGale:   { emoji:'🌪️', name:'바이올런트 게일', cat:'positive', desc:'풍속성 공격력 강화 지형' },
-  cpHelm:        { emoji:'⛑️', name:'CP 헬름',         cat:'positive', desc:'머리 방어구 강화' },
-  cpShield:      { emoji:'🛡️', name:'CP 쉴드',        cat:'positive', desc:'방패 강화' },
-  cpArmor:       { emoji:'🛡️', name:'CP 아머',        cat:'positive', desc:'갑옷 강화' },
-  cpWeapon:      { emoji:'⚔️', name:'CP 웨폰',        cat:'positive', desc:'무기 강화' },
+  cpHelm:        { emoji:'⛑️', name:'CP 헬름',         cat:'positive', desc:'상단 투구가 부서지지 않음' },
+  cpShield:      { emoji:'🛡️', name:'CP 쉴드',        cat:'positive', desc:'방패가 부서지지 않음' },
+  cpArmor:       { emoji:'🛡️', name:'CP 아머',        cat:'positive', desc:'갑옷이 부서지지 않음' },
+  cpWeapon:      { emoji:'⚔️', name:'CP 웨폰',        cat:'positive', desc:'무기가 부서지지 않음' },
   homunculus:    { emoji:'🧬', name:'호문클루스',       cat:'positive', desc:'마법 생명체 소환 중' },
   bioCannon:     { emoji:'🌿', name:'바이오 캐니벌',    cat:'positive', desc:'식물 자동 공격 중' },
   spiritSphere:  { emoji:'🔵', name:'기 구체',          cat:'positive', desc:'기 구체 보유 중' },
@@ -9246,6 +9257,7 @@ function procPlayerStatusTick(p){
     G._drainSec=((G._drainSec||0)+1)%10;
     applySelfDrain(p,calcStats(),G._drainSec,log);
     if(se.fireWall) tickFireWall();
+    tickPlants(p,DB,log);
     if(se.sanctuary&&!se.berserk){
       const heal=Math.min(se.sanctuary.healPerTurn||0,p.maxHp-p.hp);
       if(heal>0){p.hp+=heal;log('💚 생츄어리로 HP '+heal+' 회복.','heal');}
@@ -9402,7 +9414,7 @@ function processTurn(){
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
   const p=G.player;
   const bledOut=procPlayerStatusTick(p);
-  if(!bledOut) tickGravity(combatWorld,Date.now());
+  if(!bledOut){ tickGravity(combatWorld,Date.now()); tickDemonstration(combatWorld,p,Date.now(),DB,log); }
   let s=calcStats(), t=combatTarget();
   if(!bledOut) procNaturalRegen(p,s);
   if(!bledOut&&!manualOverride&&!playerHeldBy(p)&&autoPotion(s)) s=calcStats();
@@ -9965,7 +9977,7 @@ function processTurn(){
     
     for(let ac=0; ac<attackCount; ac++){
       if(m.currentHp<=0) break; // 반사·피격 발동으로 쓰러진 몬스터는 이어 때리지 않는다
-      let inf=mobSk||rollMobInflict(m,false), took=0;
+      let inf=mobSk||rollMobInflict(m,false), took=0, byMagic=false;
       if(inf) log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,'warning');
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
       const canDodge=inf?.kind!=='magic'&&!playerHeldBy(p);
@@ -10000,6 +10012,7 @@ function processTurn(){
             // 보스 스킬: 마법 계열이면 MDEF 적용, 물리면 DEF 적용
           let isSkillMagic = !!inf || ['화속성','수속성','풍속성','지속성','성속성','암속성'].includes(m.element) && mul >= 1.5;
           if(!isSkillMagic&&autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
+          byMagic=isSkillMagic;
           const raw=(isSkillMagic?m.atk*mobMagicMul(m):mobAtk(m))*mul;
           const defense=incomingTrace(p,s,raw);
           let mdg=isSkillMagic?defendedDamage(raw,s.hardMDef,s.softMDef):defendedDamage(raw,s.hardDef,s.softDef);
@@ -10063,7 +10076,9 @@ function processTurn(){
           let atkTag = attackCount>1?` <span style="font-size:11px;color:var(--gold)">[${ac+1}/${attackCount}타]</span>`:'';
           log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv',false,{target:m,amount:mdg,incoming:true});
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
-        if(took>0){ wakePlayer(p,DB,log); if(inf&&p.hp>0) castMobInflict(p,s,m,inf,DB,log); }
+        if(took>0){ wakePlayer(p,DB,log);
+          if(!byMagic&&m._weaponBreaker?.until>Date.now()) breakGear(p,s,'무기',m._weaponBreaker.chance,log);
+          if(inf&&p.hp>0) castMobInflict(p,s,m,inf,DB,log); }
         if(p.hp<=0){dd=true;break;} 
       }
       if(dd) break;
@@ -10110,6 +10125,7 @@ function playerDown(p,s){
     }
     else {
       logCombatDeath(p,applyDeathLoss(p,G.silentSummary));
+      if(p.statusEffects) delete p.statusEffects.bioCannon;
       G.battles=[]; finishCombatRecord('death'); p.hp=0;
       pbReact('death');
       if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats());
@@ -13309,6 +13325,7 @@ function openEquipModal(sl){
   let h=c ? `<div class="eq-choice"><button class="eq-info" id="eq-worn">착용 중 · <b>${bagText(getItemDisplayName(current))}</b> ›<small>${stat} ${base}</small></button>
     <button class="m-btn danger" id="eq-remove" ${isBerserk(p)?"disabled":""}>해제</button></div>` : '<div>착용 중인 장비가 없습니다.</div>';
   if(isBerserk(p)) h+='<div>버서크 중에는 장비를 바꿀 수 없습니다.</div>';
+  for(const g of (p.brokenGear||[]).filter(g=>g.slot===sl)) h+=`<div class="rf-warn">💥 ${bagText(gearName(g.key))} 부서짐 · 제련소에서 ${GEAR_REPAIR_ZENY.toLocaleString()}z로 수리하거나, 사냥을 이어 가면 저절로 수리합니다.</div>`;
   h+=socketRows(current);
   const hasItems=available.length+locked.length>0;
   if(hasItems){
@@ -14832,6 +14849,7 @@ function huntSpawnPool(md){
 function spawnMonsters(){
   let md=getMap(G.currentMap); if(!md||md.safe){ log('몬스터가 없습니다.','system'); if(G.autoHunt)toggleHunt(); return; }
   let p = G.player;
+  autoRepairGear(p,log);
   // 구버전은 여기서 { spawnRate:1 } 로만 덮어써 dropRate/cardRate 가 사라졌고,
   // 그러면 드롭 확률이 undefined+0 = NaN 이 되어 그 틱의 드롭이 통째로 사라졌다 (결함 K)
   ensureSettings(p);

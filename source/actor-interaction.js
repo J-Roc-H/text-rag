@@ -146,7 +146,7 @@ function aiFacilityLabel(name,n){
 function aiSceneRow(name,n,p,idx,facility){
   let badge=aiSceneBadge(name,p), label=facility?aiFacilityLabel(name,n):aiBaseName(name);
   let target=aiInteractTargetQuest(name,p);
-  let summary=target ? `${target.q.title} · 지금 상호작용할 대상` : facility ? (n.service==='kafra'?'저장 · 창고 · 워프':n.service==='shop'?'물품을 사고판다.':'장비를 제련한다.') : aiSceneSummary(name,n,p);
+  let summary=target ? `${target.q.title} · 지금 상호작용할 대상` : facility ? (n.service==='kafra'?'저장 · 창고 · 워프':n.service==='shop'?'물품을 사고판다.':'장비를 제련하고 수리한다.') : aiSceneSummary(name,n,p);
   return `<button type="button" class="ai-scene-row" onclick="actorOpenFromScene(${idx})">
     <span class="ai-scene-icon">${aiEsc(n.emoji||'💬')}</span>
     <span class="ai-scene-main"><span class="ai-scene-name">${aiEsc(label)}</span>${summary?`<span class="ai-scene-summary">${aiEsc(summary)}</span>`:''}</span>
@@ -412,7 +412,7 @@ function aiRenderActor(name,extraNotice){
     if(n.service==='shop') aiAddAction('🛒 물건을 본다','service',()=>{ if(typeof showShopModal==='function') showShopModal(name,n); });
     if(n.service==='airship') aiAddAction('🛫 비공정 노선·탑승 안내','service',()=>showAirshipModal());
     if(n.service==='barber' && n.map===G.currentMap) aiAddAction('✂️ 머리 모양과 색을 바꾼다','service',openBarber);
-    if(n.service==='refine') aiAddAction('🔨 장비를 제련한다','service',()=>{ if(typeof showRefineModal==='function') showRefineModal(); });
+    if(n.service==='refine') aiAddAction('🔨 장비를 제련하거나 수리한다','service',()=>{ if(typeof showRefineModal==='function') showRefineModal(); });
     if(n.service==='dungeon_access'){
       let st=aiDungeonState(n,p); special+=aiDungeonHtml(st);
       if(!st.already) aiAddAction(st.cost?`🗺️ ${aiNum(st.cost)}z 지불하고 입장 허가받기`:'🗺️ 입장 허가받기','service',()=>{ if(typeof serviceDungeonUnlock==='function') serviceDungeonUnlock(name); else if(AI_LEGACY_TALK) AI_LEGACY_TALK(name); },{disabled:!st.canEnter,hint:!st.canEnter?st.reasons.join(' · '):''});

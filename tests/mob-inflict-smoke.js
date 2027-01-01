@@ -19,7 +19,9 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   assert.strictEqual(r.status, 0, 'db-monsters의 inflict가 원작 기준 자료와 다름: ' + r.stdout + r.stderr);
   const list = Object.values(monsters).filter(m => m.inflict); assert.strictEqual(list.length, 259);
   list.forEach(m => m.inflict.forEach(e => {
-    assert.ok(e.skill && ['hit', 'magic', 'only'].includes(e.kind) && e.rate > 0 && e.chance > 0 && e.delay >= 0, m.name);
+    assert.ok(e.skill && ['hit', 'magic', 'only'].includes(e.kind) && e.rate > 0 && (e.chance > 0 || e.break) && e.delay >= 0, m.name);
+    if (e.break) { assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name); if (!e.se) return; }
+    if (e.breaker) return;
     (e.oneOf || [e]).forEach(x => assert.ok(F.PLAYER_BAD_KEYS.includes(x.se) && x.secs > 0, m.name + ' ' + x.se));
   }));
   const snake = Object.values(monsters).find(m => m.name === '스네이크').inflict;

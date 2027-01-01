@@ -105,13 +105,22 @@ function svcRefineList(){
       if(svcRefineBlock(m)){ blocked += row; blockedCount++; } else ready += row;
     });
   const empty = t => `<div class="rf-empty">${t}</div>`;
+  let broken = (p.brokenGear || []).map((g,i)=>`<button type="button" class="rf-row${p.zeny < GEAR_REPAIR_ZENY ? ' off' : ''}" onclick="svcRepairGear(${i})"${p.zeny < GEAR_REPAIR_ZENY ? ' disabled' : ''}>
+    <span class="rf-name">💥 ${svcHtml(gearName(g.key))} <small>${g.slot.replace('_',' ')}</small></span><span class="rf-state risk">수리 · ${GEAR_REPAIR_ZENY.toLocaleString()}z</span></button>`).join('');
   let have = [`${p.zeny.toLocaleString()}z`, ...[...ores].map(o=>`${svcHtml(o)} ${p.inventory[o]||0}개`)].join(' · ');
   let body = `<div class="rf-have">보유 ${have}</div>
+  ${broken ? `<div class="eq-section">부서진 장비 · 누르면 수리</div>${broken}` : ''}
   <div class="eq-section">착용 장비</div>${equipRows || empty('제련할 수 있는 착용 장비가 없습니다.')}
   <div class="eq-section">가방 장비</div>${ready || (blocked ? '' : empty('제련할 수 있는 가방 장비가 없습니다.'))}
   ${blocked ? `<details class="rf-blocked"${ready ? '' : ' open'}><summary>지금 제련할 수 없는 장비 ${blockedCount}종</summary>${blocked}</details>` : ''}`;
   openModal('🔨 제련', body, [{label:'닫기',action:()=>{}}]);
 }
+window.svcRepairGear = function(index){
+  let done = repairByZeny(G.player, index);
+  if(!done) return;
+  log('🔧 <b>[수리]</b> ' + svcHtml(done), 'system');
+  svcSave(); updateUI(); svcRefineList();
+};
 // 장비 하나를 제련하는 화면. 결과를 본 뒤에도 같은 장비로 돌아온다.
 function svcRefineDetail(target, said){
   let p = G.player, m = svcRefineMeta(target.key);
@@ -1051,7 +1060,10 @@ function svcCraftSource(item){
   }).slice(0,2).map(k=>`${DB.npcs[k].map} ${k}`);
   if(sold.length) return `파는 곳 · ${sold.join(', ')}`;
   let q=Object.values(TUTORIAL_QUESTS).find(x=>x.reward&&x.reward.items&&x.reward.items[item]);
-  return q?`얻는 곳 · ${(DB.npcs[q.npc]||{}).map||''} ${q.npc}의 의뢰 「${q.title}」`:'';
+  if(q) return `얻는 곳 · ${(DB.npcs[q.npc]||{}).map||''} ${q.npc}의 의뢰 「${q.title}」`;
+  // 사냥으로 얻는 재료: 잘 떨어뜨리는 순서로 두 마리와, 현재 위치에서 가까운 맵
+  let drops=(window.itemDropSources?.(item)||[]).filter(d=>d.maps.length).slice(0,2);
+  return drops.length?`사냥 · ${drops.map(d=>`${d.monster} ${d.rate}% (${mapLabel(window.nearestMap(d.maps))})`).join(', ')}`:'';
 }
 
 let svcCraft={skill:'',id:'',stone:'',star:0,last:null};
