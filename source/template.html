@@ -3708,7 +3708,8 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "하이프리스트 마가레타(일반) 카드": "하이프리스트 마가레타 카드",
   "화이트스미스 하워드(일반) 카드": "하워드알트아이젠 카드",
   "스나이퍼 세실(일반) 카드": "셰실디먼 카드",
-  "타나토스의 사념체 카드": "타나토스의기억 카드",
+  "타나토스의 사념체 카드": "타나토스의 기억 카드", "타나토스의기억 카드": "타나토스의 기억 카드",
+  "Fragment of Agony": "고뇌의 파편", "Fragment of Despair": "절망의 파편", "Fragment of Hatred": "증오의 파편",
   "커너투스 카드": "코르누투스 카드",
   "떠돌이늑대 카드": "방랑하는 늑대 카드",
   "먼지 카드": "더스티네스 카드",
@@ -4168,7 +4169,7 @@ const MONSTER_NAME_ALIASES = Object.freeze({ "로타르 자이로": "로터자�
   "드라이어드": "드리어드", "와일드로즈": "와일드 로즈", "엑스큐서너": "엑서큐서너", "오거투스": "오우거투스",
   "인면도화": "묘괴", "카호": "카하오", "호드렘림": "호드렘린", "스노우어": "설인",
   "잎사귀 캣": "리프캣", "무스시펠라": "머스키퓰라", "플레임스컬": "플레임 스컬", "페러스": "레드 페러스",
-  "언그라이언트": "운골리안트", "데임 오브 센티넬": "감시하는 자", "타나토스의절망": "타나토스의 절망", "타나토스의 사념체": "타나토스의기억",
+  "언그라이언트": "운골리안트", "데임 오브 센티넬": "감시하는 자", "타나토스의절망": "타나토스의 절망", "타나토스의 사념체": "타나토스의 기억", "타나토스의기억": "타나토스의 기억",
   "보스이그니젬": "이그니젬 세니아(일반)", "어쌔신크로스": "어쌔신크로스 에레메스(일반)", "셰실디먼": "스나이퍼 세실(일반)", "하이프리스트(일반)": "하이프리스트 마가레타(일반)",
   "하워드알트아이젠": "화이트스미스 하워드(일반)", "타타초": "따따초", "스팀 고블린": "고블린스팀라이더", "방황하는 자": "배회하는자",
   "인챈트 피치 트리": "생도목", "테디베어": "곰인형", "폐수 난로": "고철난로", "쌍둥이-S58": "제미니-S58",
@@ -4412,7 +4413,7 @@ function loadCharacter(i){
     activeSlot = -1;
     return;
   }
-  G.player = p; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
+  G.player = p; G.bossRoomIn = null; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
   const airshipRestored=typeof airshipRestore==='function' && airshipRestore();
   G.vendingSlots = []; G.lastVendingCheck = 0; // [P1-16] 이전 캐릭터의 노점이 새 캐릭터로 새지 않게(재고는 위 로드에서 환급됨)
   { let _vb=document.getElementById('vending-badge'); if(_vb) _vb.style.display='none'; }
@@ -6034,7 +6035,7 @@ function applyMapTint(){
 
 function updateUI(){
   if(typeof airshipSync==='function' && airshipSync(Date.now(),{render:false})) renderMonsters();
-  let p=G.player; if(!p)return; let s=calcStats(); p.maxHp=s.maxHp; p.maxSp=s.maxSp; p.hp=Math.min(p.hp,p.maxHp); p.sp=Math.min(p.sp,p.maxSp);
+  let p=G.player; if(!p)return; if(typeof syncBossRoom==='function') syncBossRoom(p); let s=calcStats(); p.maxHp=s.maxHp; p.maxSp=s.maxSp; p.hp=Math.min(p.hp,p.maxHp); p.sp=Math.min(p.sp,p.maxSp);
   if(G.silentMode) return; // [P0-02③] 무음 모드: 위 클램프는 계산 부작용이라 유지, DOM 갱신만 생략
   
   if($('char-name')) $('char-name').textContent=p.name; 
@@ -7431,7 +7432,7 @@ function procAggressiveSpawn(p){
     // 20% / 틱 확률로 몬스터 1마리 추가 합류. 상한 5마리.
     if (p.options.huntStyle === 'aggressive' && G.battles.length > 0 && G.battles.length < 5) {
       let _amd = getMap(G.currentMap);
-      if (_amd && !_amd.safe && _amd.monsters && _amd.monsters.length && Math.random() < 0.20) {
+      if (_amd && !_amd.safe && !_amd.bossRoom && _amd.monsters && _amd.monsters.length && Math.random() < 0.20) {
         let _aid = pickSpawnMonster(_amd, _amd.monsters);
         let _am = DB.monsters[_aid];
         if (_am) {
@@ -7449,9 +7450,16 @@ function procResummonSlaves(p){
       if(_mvp&&_mvp.slaves&&_mvp.slaves.length){
         let _maxSl=_mvp.slaves.reduce((s,e)=>s+e[1],0);
         let _curSl=G.battles.filter(m=>!m.isMvp).length;
+        // 부하가 강한 보스(타나토스의 기억)는 원작처럼 부하가 모두 쓰러지고 일정 시간이 지나야 한꺼번에 다시 부른다
+        if(_mvp.slaveWaveMs){
+          if(_curSl>0) _mvp._slaveWaveAt=null;
+          else if(!_mvp._slaveWaveAt) _mvp._slaveWaveAt=Date.now()+_mvp.slaveWaveMs;
+          else if(Date.now()>=_mvp._slaveWaveAt){ _mvp._slaveWaveAt=null; spawnMvpSlaves(_mvp,getInitialDistance(p)); renderMonsters(); }
+          return;
+        }
         if(_curSl<_maxSl&&Math.random()<0.15){
           let _se=_mvp.slaves[Math.floor(Math.random()*_mvp.slaves.length)];
-          let _sm=DB.monsters[String(_se[0])];
+          let _sm=summonedForm(DB.monsters[String(_se[0])]);
           if(_sm){
             G.battles.push(createCombatMonster(_se[0],_sm,{currentHp:_sm.hp,maxHp:_sm.hp,statusEffects:{},distance:getInitialDistance(p),isSlave:true}));
             recordCombatEvent('monster_join',{monster:_sm.name,source:'legacy_mvp_slave'});
@@ -7528,6 +7536,7 @@ function awardKillReward(p, mon, set, stats){
   if(!p.killCount) p.killCount = {};
   p.killCount[mon.name] = (p.killCount[mon.name]||0) + 1;
   addZoneKill();
+  noteBossRoomKill(mon);
   if(mon.isMvp){ logMvpDefeat(mon); noteBossDefeat(mon); } // [세계경험 개편 3단계] 사건 블록 → 그 아래 기존 EXP/제니/드롭 로그가 그대로 이어진다
   let _rm = returnerMult(p) * getCardExpMul(mon, stats);
   let getExp = Math.floor((mon.exp||0) * (set.expRate||1) * _rm);
@@ -7849,7 +7858,7 @@ function processTurn(){
           log(`✅ ${_am.emoji}${_am.name} 처치! (광역)`,'combat');
           p.totalKills=(p.totalKills||0)+1;
           if(!p.killCount)p.killCount={};p.killCount[_am.name]=(p.killCount[_am.name]||0)+1;
-          noteBossDefeat(_am); // [보스 기척]
+          noteBossRoomKill(_am); noteBossDefeat(_am); // [보스 기척]
           addZoneKill(); // [2-9]
           let _rm=returnerMult(p)*getCardExpMul(_am,s), _ae=Math.floor((_am.exp||0)*(set.expRate||1)*_rm),_aj=Math.floor((_am.jexp||0)*(set.expRate||1)*_rm);
           p.baseExp+=_ae;p.jobExp+=_aj;p.records.totalExp+=_ae;
@@ -8221,7 +8230,9 @@ function processTurn(){
         let expLoss = Math.floor((DB.expTable[p.baseLv]||0) * 0.01);
         if(expLoss > 0){ p.baseExp = Math.max(0, p.baseExp - expLoss); log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error'); }
       }
-      let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라'; updateUI();
+      let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라';
+      if((getMap(huntMap)||{}).bossRoom && G.autoHunt && !G.silentMode) toggleHunt(); // 보스 방으로는 저절로 되돌아가지 않는다
+      updateUI();
       // [P0-02④] 무음 모드: 실시간 타이머를 쓸 수 없으므로 신호만 올린다.
       // EXP 손실은 위에서 온라인과 같은 규칙으로 이미 적용됐고, 휴식(2초)·사냥터 귀환은 러너가 처리.
       if (G.silentMode) { G.silentDead = true; }
@@ -8801,6 +8812,7 @@ const DUNGEON_LOCKS = {
 function mapEntryLock(fromRef, toRef, player){
   const c = getMap(fromRef), t = getMap(toRef);
   if(!t) return null;
+  if(t.bossRoom) return bossRoomLock(mapKey(toRef), player);
   const groupLock = t.groupLabel && DUNGEON_LOCKS[t.groupLabel] && !(c && c.groupLabel===t.groupLabel);
   const lockKey = groupLock ? mapKey(t.groupLabel) : mapKey(toRef),
         lock = groupLock ? DUNGEON_LOCKS[t.groupLabel] : (DUNGEON_LOCKS[lockKey] || DUNGEON_LOCKS[mapLabel(toRef)]);
@@ -8830,6 +8842,7 @@ window.tryMove = function(nm){
     log(lock.msg, 'warning');
     return;
   }
+  if(t.bossRoom) openBossRoom(mapKey(nm), G.player);
 
   if(G.battles.length > 0){
 
@@ -10584,7 +10597,7 @@ function useSkill(name){
     applyCardKillGain(p, t, s, log, sk.damageType==='physical'?'':'magic');
     p.totalKills = (p.totalKills||0) + 1;
     if(!p.killCount) p.killCount = {}; p.killCount[t.name] = (p.killCount[t.name] || 0) + 1; // ⚔️ 스킬 처치 기록!
-    noteBossDefeat(t); // [보스 기척]
+    noteBossRoomKill(t); noteBossDefeat(t); // [보스 기척]
     addZoneKill(); // [2-9]
 
     let set = p.settings || {expRate:1, dropRate:1, cardRate:1}; let _rm = returnerMult(p) * getCardExpMul(t, s); let getExp = Math.floor(t.exp * set.expRate * _rm); let getJexp = Math.floor(t.jexp * set.expRate * _rm);
@@ -11223,7 +11236,7 @@ function showCodexModal(tab = 'all'){
       let sortedKeys = Object.keys(DB.monsters).sort((a,b) => parseInt(a) - parseInt(b));
       sortedKeys.forEach(k => {
         let m = DB.monsters[k];
-        let isBoss = m.hp >= 40000 || m.name.includes("MVP");
+        let isBoss = isBossType(m);
         if(tab === 'normal' && isBoss) return;
         if(tab === 'boss' && !isBoss) return;
 
@@ -11232,7 +11245,8 @@ function showCodexModal(tab = 'all'){
 
         let appearMaps = [];
         Object.keys(DB.maps).forEach(mk => {
-          if(getMap(mk).monsters && getMap(mk).monsters.includes(parseInt(k))) appearMaps.push(mk);
+          let am = getMap(mk);
+          if((am.monsters||[]).includes(parseInt(k)) || (am.mvpPool||[am.hasMvp]).map(String).includes(k)) appearMaps.push(mapLabel(mk));
         });
         let mapStr = appearMaps.length > 0 ? appearMaps.join(', ') : '알려지지 않음';
 
@@ -11273,7 +11287,7 @@ function showCodexModal(tab = 'all'){
               <div style="flex:1; line-height:1.4; overflow:hidden;">
                 <div style="font-size:12px; font-weight:bold; color:${nameColor}; border-bottom:1px dashed var(--border); padding-bottom:3px; margin-bottom:3px; display:flex; justify-content:space-between;">
                   <span>${m.name} <span style="font-size:11px;color:var(--text-dim);font-weight:normal;">(처치: ${p.killCount[m.name]})</span></span>
-                  ${isBoss ? '<span style="color:#fff; background:#e74c3c; font-size:11px; padding:1px 4px; border-radius:2px;">BOSS</span>' : ''}
+                  ${isBoss ? `<span style="color:#fff; background:#e74c3c; font-size:11px; padding:1px 4px; border-radius:2px;">${m.bossType}</span>` : ''}
                 </div>
                 <div style="font-size:10px; color:var(--text-dim); margin-bottom:2px;">
                   <b style="color:var(--gold-light);">Lv.${m.lv}</b> | ${m.element} | ${m.size}
@@ -12490,11 +12504,13 @@ function getInitialDistance(player) {
   return 1;
 }
 
+// 원작의 소환판: 부하로 불려 나오면 경험치가 적고 카드·파편을 떨어뜨리지 않는다(타나토스의 고뇌·슬픔·절망·증오)
+function summonedForm(m){ return m && m.summoned ? Object.assign({}, m, m.summoned) : m; }
 function spawnMvpSlaves(mvpMon, initDist){
   if(!mvpMon.slaves || !mvpMon.slaves.length) return;
   let slaveNames = [];
   mvpMon.slaves.forEach(([sid,cnt])=>{
-    let sm = DB.monsters[String(sid)]; if(!sm) return;
+    let sm = summonedForm(DB.monsters[String(sid)]); if(!sm) return;
     for(let i=0;i<cnt;i++){
       G.battles.push(createCombatMonster(sid,sm,{currentHp:sm.hp,maxHp:sm.hp,statusEffects:{},distance:initDist,isSlave:true}));
       slaveNames.push(sm.emoji+sm.name);
@@ -12715,6 +12731,58 @@ function noteBossDefeat(mon){
   r.defeats++; r.lastDefeatAt = now; r.respawnAt = now + mvpRespawnMs(mon.sourceId); r.priorityPending = true;
   rotatePoolMvp(p, mon.sourceId, r.respawnAt);
 }
+// ── [보스 방] 타나토스 타워 13층 (2027-01-01) ─────────────────────────────
+// 원작(npc/quests/thana_quest.txt): 중보스 넷의 파편으로 봉인을 열고, 되살아난 넷을 모두 쓰러뜨리면 보스가 나온다.
+// 열쇠·마력석 퍼즐과 파티 조건은 뺐다(사용자 확정). 열어 둔 봉인(p.bossRoomRun)은 보스를 잡거나, 13층을 떠나거나, 쓰러지면 닫힌다.
+// 새로고침으로 밀려난 것은 떠난 것으로 치지 않는다(G.bossRoomIn은 저장하지 않는다) — 파편 없이 이어서 들어갈 수 있다.
+const BOSS_ROOMS = Object.freeze({
+  thana_boss: { gate:'tha_t12', boss:323, guards:[320,319,321,322], keys:['고뇌의 파편','슬픔의 파편','절망의 파편','증오의 파편'] }
+});
+function bossRoomRun(p, mapId){ let r=p&&p.bossRoomRun; return r&&r.map===mapId&&Array.isArray(r.left) ? r : null; }
+// 봉인이 닫혀 있어 들어갈 수 없으면 {msg}, 아니면 null
+function bossRoomLock(mapId, p){
+  let room=BOSS_ROOMS[mapId]; if(!room||bossRoomRun(p,mapId)) return null;
+  let boss=DB.monsters[room.boss], r=getBossRecord(p,String(room.boss));
+  if(!isBossAlive(p,String(room.boss),Date.now())) return { msg:`⚠️ 봉인이 아직 잠들어 있습니다. <b>${boss.name}</b>${josa(boss.name,'은는')} 약 ${Math.max(1,Math.ceil((r.respawnAt-Date.now())/60000))}분 뒤에 다시 깨울 수 있습니다.` };
+  let lack=room.keys.filter(k=>!(p&&p.inventory&&p.inventory[k]>0));
+  return lack.length ? { msg:`⚠️ 네 개의 봉인이 길을 막고 있습니다. 모자란 파편: <b>${lack.join(', ')}</b> (5~11층의 타나토스 중보스가 떨어뜨립니다)` } : null;
+}
+function openBossRoom(mapId, p){
+  let room=BOSS_ROOMS[mapId]; if(!room||bossRoomRun(p,mapId)) return;
+  room.keys.forEach(k=>{ p.inventory[k]--; if(p.inventory[k]<=0) delete p.inventory[k]; });
+  p.bossRoomRun={ map:mapId, left:room.guards.slice() };
+  log(`🔮 <b>${room.keys.join(' · ')}</b>을 봉인에 끼웠습니다. 13층으로 가는 문이 열립니다.`,'location');
+}
+// 화면을 고칠 때마다 불린다 — 걷기·날개·사망 등 어떤 길로 나가도 여기 한 곳에서 봉인을 닫는다
+function syncBossRoom(p){
+  let here=mapKey(G.currentMap);
+  if(BOSS_ROOMS[here]){ G.bossRoomIn=here; return; }
+  if(!G.bossRoomIn) return;
+  let run=bossRoomRun(p,G.bossRoomIn); G.bossRoomIn=null;
+  if(!run) return;
+  delete p.bossRoomRun; log('🔮 봉인이 다시 닫혔습니다. 도전하려면 파편을 새로 모아야 합니다.','warning');
+}
+function spawnBossRoom(p, mapId, initDist){
+  let room=BOSS_ROOMS[mapId], run=bossRoomRun(p,mapId);
+  if(!run){ // 봉인이 닫혔다(보스를 잡은 뒤) → 원작처럼 앞 층으로
+    if(G.autoHunt) toggleHunt();
+    G.currentMap=mapKey(room.gate); log(`🌀 봉인이 닫히며 <b>${mapLabel(room.gate)}</b>으로 밀려났습니다.`,'location'); updateUI(); return;
+  }
+  if(!run.left.length){ spawnBossEncounter(String(room.boss), initDist); return; }
+  let id=run.left[0], m=summonedForm(DB.monsters[id]);
+  G.battles.push(createCombatMonster(id,m,{currentHp:m.hp,maxHp:m.hp,statusEffects:{},distance:initDist,roomGuard:true}));
+  if(!p.seenCount) p.seenCount={}; p.seenCount[m.name]=(p.seenCount[m.name]||0)+1;
+  logSep(); log(`🔮 봉인에서 <b>${m.emoji}${m.name}</b>${josa(m.name,'이가')} 깨어났다! (남은 봉인 ${run.left.length})`,'warning');
+  ensureCombatRecord(); renderMonsters();
+}
+function noteBossRoomKill(mon){
+  let p=G.player, run=p&&p.bossRoomRun; if(!run||!mon) return;
+  let room=BOSS_ROOMS[run.map]; if(!room) return;
+  if(mon.roomGuard){
+    run.left=run.left.filter(id=>String(id)!==String(mon.sourceId));
+    if(!run.left.length) log('🗡️ <b>모든 봉인이 풀렸다.</b> 탑 꼭대기가 울리며 무언가 깨어난다...','warning');
+  } else if(mon.isMvp && String(mon.sourceId)===String(room.boss)) delete p.bossRoomRun;
+}
 function spawnBossEncounter(gid, initDist){
   let p = G.player, mvpMon = DB.monsters[String(gid)]; if(!mvpMon) return false;
   G.battles.push(createCombatMonster(gid,mvpMon,{currentHp:mvpMon.hp,maxHp:mvpMon.hp,statusEffects:{},distance:initDist,isMvp:true}));
@@ -12768,6 +12836,7 @@ function spawnMonsters(){
 
   let bossMode = normalizeBossMode(p.options && p.options.bossMode);
   const initDist = getInitialDistance(p);
+  if(md.bossRoom){ spawnBossRoom(p, mapKey(G.currentMap), initDist); return; }
   let nm = [];
   let bossGid = md.hasMvp ? String(md.hasMvp) : null;
 
@@ -12917,6 +12986,12 @@ setInterval(() => {
   checkVending(); // 마을 대기 중에도 노점 판매 처리
 }, 1000);
 
+// 보스형 구분은 원작 표시(db-monsters의 bossType: '보스형' | 'MVP')를 따른다. HP로 짐작하지 않는다 (2027-01-01)
+function isBossType(m){ return !!(m && m.bossType); }
+function killedBossKinds(p, mvpOnly){
+  let k=p.killCount||{};
+  return new Set(Object.values(DB.monsters).filter(m=>isBossType(m) && (!mvpOnly || m.bossType==='MVP') && k[m.name]>0).map(m=>m.name)).size;
+}
 // 업적 리스트 
 const ACHIEVEMENTS = [
   { id: "k100", title: "초보 사냥꾼", desc: "몬스터 100마리 처치", req: (p) => (p.totalKills||0) >= 100 },
@@ -12925,14 +13000,14 @@ const ACHIEVEMENTS = [
   { id: "z1m", title: "백만장자", desc: "누적 1,000,000 제니 획득", req: (p) => (p.records.totalZeny||0) >= 1000000 },
   { id: "t1h", title: "시간 여행자", desc: "플레이 타임 1시간 달성", req: (p) => (p.records.playTime||0) >= 3600 },
   { id: "lv50", title: "베테랑 모험가", desc: "Base Lv.50 달성", req: (p) => p.baseLv >= 50 },
-  { id: "boss1", title: "영웅의 자질", desc: "보스/MVP 몬스터 첫 처치", req: (p) => Object.keys(p.killCount||{}).some(name => Object.values(DB.monsters).some(m => m.name === name && m.hp >= 40000)) },
+  { id: "boss1", title: "영웅의 자질", desc: "보스형 몬스터 첫 처치", req: (p) => killedBossKinds(p) >= 1 },
   // [P2-05] 업적 확충 (2026-09-20) — 카드도감·전직·MVP·강화·노점
   { id: "card10", title: "카드 수집가", desc: "카드도감 10종 등록", req: (p) => Object.keys(p.cardCodex||{}).length >= 10 },
   { id: "card50", title: "카드 마니아", desc: "카드도감 50종 등록", req: (p) => Object.keys(p.cardCodex||{}).length >= 50 },
   { id: "job1", title: "첫 발걸음", desc: "1차 전직 완료", req: (p) => !!p.job && p.job !== '노비스' },
   { id: "job2", title: "숙련된 모험가", desc: "2차 전직 완료", req: (p) => { let jc = JOB_NAME2CODE ? JOB_NAME2CODE[normalizeJob(p.job||'')] : null; return jc !== null && jc !== undefined && JOB_TIER[jc] === undefined; } },
   { id: "rebirth1", title: "다시 태어난 자", desc: "전승 완료", req: (p) => !!p.rebirth },
-  { id: "mvp5", title: "보스 사냥꾼", desc: "서로 다른 MVP 5종 처치", req: (p) => Object.keys(p.killCount||{}).filter(name => Object.values(DB.monsters).some(m => m.name === name && m.hp >= 40000)).length >= 5 },
+  { id: "mvp5", title: "보스 사냥꾼", desc: "서로 다른 MVP 5종 처치", req: (p) => killedBossKinds(p, true) >= 5 },
   { id: "refine7", title: "장인의 손길", desc: "장비 +7 강화 달성", req: (p) => (p._maxRefineEver||0) >= 7 },
   { id: "refine10", title: "전설의 대장장이", desc: "장비 +10 강화 달성", req: (p) => (p._maxRefineEver||0) >= 10 },
   { id: "vend100k", title: "노점왕", desc: "노점 누적판매 100,000z", req: (p) => (p.records.totalVendingZeny||0) >= 100000 }
@@ -13955,6 +14030,7 @@ function processOfflineTicks(elapsedMs, resume = true) {
   // [동반자] 헤드리스 표본이 시계를 과거로 돌리기 전에, 실제 시각으로 펫 시간을 한 번만 진행 (P3-10)
   let companionRes = (G.player && typeof companionAdvance==='function') ? companionAdvance(G.player, Date.now()) : null;
   if(!G.autoHunt || !G.player) return;
+  if((getMap(G.currentMap)||{}).bossRoom){ log('🔮 보스 방에서는 자리를 비운 동안의 사냥이 진행되지 않습니다.','system'); return; }
   let huntMap = G.currentMap; // 오프라인 처리 전 사냥 맵 저장
   let s = calcStats();
   let tickMs = Math.max(200, s.aspdDelay);
@@ -18407,7 +18483,7 @@ async function runValidationGate(){
 
   // ── ② 의미 검사 ────────────────────────────
   (function gate2(){
-    const MVP_HP_MIN = 40000; // 업적 boss1 기준과 동일(단일 소유는 여전히 업적 쪽 — 여기선 상수 복제 대신 재확인만)
+    const MVP_HP_MIN = 40000; // 맵 보스 자료가 비었는지 보는 하한일 뿐 보스형 판정이 아니다(보스형은 isBossType)
     let badMvp = [];
     Object.keys(DB.maps).forEach(mapName=>{
       let md = DB.maps[mapName];

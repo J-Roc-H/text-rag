@@ -88,6 +88,7 @@
   "이름없는 섬": {"level": "85~99", "type": "던전", "emoji": "🪰", "desc": "저주받은 수도원.", "connected": ["베인스 필드"], "monsters": [251, 252, 253, 254, 427, 256], "safe": false, "hasMvp": 283},
   "로컬라이징 투어": {"level": "0", "type": "마을", "emoji": "🚢", "desc": "이국적인 도시들로 통하는 항구.", "connected": ["알베르타", "아마쯔", "쿤룬(곤륜)", "모스코비아", "용지성", "포트말라야"], "monsters": [], "safe": true},
   "아마쯔": {"level": "60~85", "type": "던전", "emoji": "🌸", "desc": "동방의 벚꽃 마을 지하.", "connected": ["로컬라이징 투어"], "monsters": [183, 305, 120, 366, 184, 86], "safe": false, "hasMvp": 186},
+  "thana_boss": {"mapId": "thana_boss", "displayName": "타나토스 타워 13층", "groupLabel": "타나토스 타워", "kind": "map", "level": "83~99", "type": "던전", "emoji": "🗡️", "desc": "마검사의 기억이 봉인된 탑의 꼭대기.", "entryDesc": "무너진 꼭대기에 네 개의 봉인이 희미하게 빛난다.", "connected": [], "monsters": [319, 320, 321, 322], "spawnWeights": {"319": 1, "320": 1, "321": 1, "322": 1}, "safe": false, "hasMvp": 323, "bossRoom": true},
   "쿤룬(곤륜)": {"level": "65~80", "type": "던전", "emoji": "☁", "desc": "구름 위 신선들의 산.", "connected": ["로컬라이징 투어"], "monsters": [307, 308, 309, 310, 317], "safe": false, "hasMvp": 396},
   "용지성": {"level": "70~85", "type": "던전", "emoji": "🐉", "desc": "거대한 용의 무덤.", "connected": ["로컬라이징 투어"], "monsters": [252, 367, 210, 253, 254], "safe": false, "hasMvp": 256},
   "포트말라야": {"level": "85~95", "type": "던전", "emoji": "🦇", "desc": "요괴들이 숨어있는 섬.", "connected": ["로컬라이징 투어"], "monsters": [354, 355, 404, 357, 358, 360, 361, 362, 363, 364, 365, 254, 288, 204], "safe": false},

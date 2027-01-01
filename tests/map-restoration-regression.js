@@ -63,7 +63,10 @@ const physicalMaps = Object.values(runtime.DB.maps).filter(map => map && map.kin
 assert.strictEqual(runtime.SAVE_SCHEMA_VERSION, 2, 'P4 schema version');
 assert.strictEqual(groups.length, 0, 'no compressed UI group left (모두 원작 맵으로)');
 const pilotCount = Object.keys(prtPilot.maps).length;
-assert.strictEqual(physicalMaps.length, pilotCount, 'every physical map is an original pilot map');
+// 원작 출현표에 없는 보스 방(타나토스 타워 13층, 스크립트 소환)만 따로 있다
+const bossRooms = physicalMaps.filter(map => map.bossRoom).map(map => map.mapId);
+assert.deepStrictEqual(bossRooms, ['thana_boss']);
+assert.strictEqual(physicalMaps.length, pilotCount + 1, 'every other physical map is an original pilot map');
 assert(physicalMaps.every(map => map.mapId && map.displayName), 'physical map schema');
 
 const mapIds = physicalMaps.map(map => map.mapId);

@@ -367,7 +367,7 @@ function companionMapName(ref) {
 function companionMapMonsters(name) {
   // 옛 지명 별칭(P9)도 따르도록 getMap 우선
   const md = (typeof getMap === 'function' ? getMap(name) : (typeof DB !== 'undefined' && DB.maps && DB.maps[name])) || null;
-  if (!md || md.safe) return [];
+  if (!md || md.safe || md.bossRoom) return []; // 보스 방은 사냥터로 권하지 않는다
   return (md.monsters || []).map((id) => DB.monsters && DB.monsters[id]).filter(Boolean);
 }
 // 지금 있는 곳에서 걸어서 갈 수 있는 지역 → 칸 수. 던전 잠금·열쇠 조건은 실제 이동(tryMove)과 같은 함수로 본다.

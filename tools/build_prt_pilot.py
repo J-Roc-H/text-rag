@@ -287,7 +287,8 @@ PASSTHROUGH = {"moc_prydb1", "in_orcs01", "in_rogue", "um_in", "lhz_in01", "than
 SAME_MAP = {"moc_fild22b": "moc_fild22"}
 # 변환하지 않는 원작 맵
 # 게펜 지하 던전 4층(gef_dun03)은 원작 자료에 「Geffenia (Event Map)」로 표시된 이벤트 맵
-# 생체연구소 큐브(lhz_cube, 퀘스트 퍼즐 방)·타나토스의 사념체 방(thana_boss, 스크립트 소환 MVP 방)은 출현 파일에 없어 잇지 않는다
+# 생체연구소 큐브(lhz_cube, 퀘스트 퍼즐 방)·타나토스 타워 13층(thana_boss, 스크립트 소환 보스 방)은 출현 파일에 없어 여기서 잇지 않는다
+# (13층은 db-maps.json·db-map-connections.json이 소유하고 진행은 template.html의 BOSS_ROOMS가 맡는다)
 # 휘겔 퀘스트 맵(que_hugel, 오딘 신전 북쪽의 퀘스트 이동)도 잇지 않는다
 # 라헬 퀘스트 맵 — 얼음 동굴 4층(ice_dun04, 퀘스트로만 가는 방, 원작 pre-re 출현 없음)·성역 이미르 방(que_san04)
 EXCLUDE = {"mosk_que", "mosk_in", "manuk", "gef_dun03", "lhz_cube", "thana_boss", "que_hugel",

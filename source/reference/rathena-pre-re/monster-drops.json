@@ -288,7 +288,7 @@
   "320": [1707, "THA_DOLOR", "타나토스의 고뇌"],
   "321": [1705, "THA_DESPERO", "타나토스의 절망"],
   "322": [1704, "THA_ODIUM", "타나토스의 증오"],
-  "323": [1708, "THANATOS", "타나토스의기억"],
+  "323": [1708, "THANATOS", "타나토스의 기억"],
   "324": [1365, "APOCALIPS", "아포칼립스"],
   "326": [1658, "B_YGNIZEM", "이그니젬 세니아(일반)"],
   "327": [1654, "ARMAIA", "아르마이아 딘제(일반)"],
@@ -3177,6 +3177,7 @@
    "브리건": ["Brigan", 10.0],
    "다이아몬드 2캐럿": ["Crystal_Jewel_", 5.0],
    "다이아몬드 3캐럿": ["Crystal_Jewel__", 1.0],
+   "슬픔의 파편": ["Piece_Of_Memory_Purple", 100],
    "낡은 카드첩": ["Old_Card_Album", 0.1],
    "게브네이의 갑옷": ["Goibne's_Armor", 10.0],
    "타나토스의 슬픔 카드": ["Tha_Maero_Card", 0.01]
@@ -3185,7 +3186,7 @@
    "브리건": ["Brigan", 10.0],
    "다이아몬드 2캐럿": ["Crystal_Jewel_", 5.0],
    "다이아몬드 3캐럿": ["Crystal_Jewel__", 1.0],
-   "Fragment of Agony": ["Piece_Of_Memory_Green", 100],
+   "고뇌의 파편": ["Piece_Of_Memory_Green", 100],
    "낡은 카드첩": ["Old_Card_Album", 0.1],
    "게브네이의 투구": ["Goibne's_Helmet", 10.0],
    "타나토스의 고뇌 카드": ["Tha_Dolor_Card", 0.01]
@@ -3194,7 +3195,7 @@
    "브리건": ["Brigan", 10.0],
    "다이아몬드 2캐럿": ["Crystal_Jewel_", 5.0],
    "다이아몬드 3캐럿": ["Crystal_Jewel__", 1.0],
-   "Fragment of Despair": ["Piece_Of_Memory_Red", 100],
+   "절망의 파편": ["Piece_Of_Memory_Red", 100],
    "낡은 카드첩": ["Old_Card_Album", 0.1],
    "게브네이의 군화": ["Goibne's_Combat_Boots", 10.0],
    "타나토스의 절망 카드": ["Tha_Despero_Card", 0.01]
@@ -3203,7 +3204,7 @@
    "브리건": ["Brigan", 10.0],
    "다이아몬드 2캐럿": ["Crystal_Jewel_", 5.0],
    "다이아몬드 3캐럿": ["Crystal_Jewel__", 1.0],
-   "Fragment of Hatred": ["Piece_Of_Memory_Blue", 100],
+   "증오의 파편": ["Piece_Of_Memory_Blue", 100],
    "낡은 카드첩": ["Old_Card_Album", 0.1],
    "게브네이의 어깨장식": ["Goibne's_Shoulder_Arms", 10.0],
    "타나토스의 증오 카드": ["Tha_Odium_Card", 0.01]
@@ -3216,7 +3217,7 @@
    "그리브": ["Grave_", 50.0],
    "윙 오브 이글": ["Wing_Of_Eagle", 10.0],
    "피묻은 철구": ["Bloody_Iron_Ball", 5.0],
-   "타나토스의기억 카드": ["Thanatos_Card", 0.01],
+   "타나토스의 기억 카드": ["Thanatos_Card", 0.01],
    "오래된 보라색 상자": ["Old_Violet_Box", 55.0],
    "오래된 파란 상자": ["Old_Blue_Box", 50.0],
    "다이아몬드 3캐럿": ["Crystal_Jewel__", 20.0]
@@ -5068,9 +5069,6 @@
   },
   "297": {
    "Dragonball_Blue": 9.0
-  },
-  "319": {
-   "Piece_Of_Memory_Purple": 100
   },
   "329": {
    "Krishna": 0.01
