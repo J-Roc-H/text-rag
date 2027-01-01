@@ -373,14 +373,16 @@ function companionMapMonsters(name) {
 }
 // 지금 있는 곳에서 걸어서 갈 수 있는 지역 → 칸 수. 던전 잠금·열쇠 조건은 실제 이동(tryMove)과 같은 함수로 본다.
 // 비공정 객실처럼 걸어 나갈 길이 없는 곳에서는 귀환 지점부터 센다. 지도 함수가 없으면 null(거르지 않음).
-function companionReachable(p) {
+function companionReachable(p, parents) {
   if (typeof mapConnections !== 'function' || typeof G === 'undefined' || !G.currentMap) return null;
   const walk = (start) => {
     const dist = { [start]: 0 }, q = [start];
+    if(parents)parents[start]=null;
     for (let i = 0; i < q.length; i++) {
       mapConnections(q[i]).forEach((n) => {
         if (dist[n] != null || !getMap(n)) return;
         if (mapEntryLock(q[i], n, p) || unmetMapMoveRequirement(q[i], n, p)) return;
+        if(parents)parents[n]=q[i];
         dist[n] = dist[q[i]] + 1; q.push(n);
       });
     }
@@ -396,18 +398,28 @@ function companionJudgeMap(s, map) {
   if (!list.length) return null;
   const md = (typeof getMap === 'function' ? getMap(map) : DB.maps[map]) || {}, w = md.spawnWeights;
   const js = (md.monsters || []).filter((id) => DB.monsters[id])
-    .map((id) => Object.assign({ map, w: w ? Number(w[id]) || 0 : 1 }, companionJudge(s, DB.monsters[id])));
+    .map((id) => Object.assign({ map, sourceId:id, w: w ? Number(w[id]) || 0 : 1 }, companionJudge(s, DB.monsters[id])));
   const sum = js.reduce((a, j) => a + j.w, 0);
   if (!sum) return null;
   const good = js.filter((j) => !j.hitShort && !j.fleeShort);
   return { map, js, good, ok: good.reduce((a, j) => a + j.w, 0) / sum, lv: js.reduce((a, j) => a + j.w * (j.m.lv || 0), 0) / sum };
 }
-// best = 걸어갈 수 있고 출현 대부분이 부족 없는 곳 중 평균 레벨이 가장 높은 곳(같으면 가까운 곳).
+// 이동 화면과 같은 평타 평가를 사용한다. 독립 모듈에서는 명중·회피로만 판정한다.
 // 한 종(알 등)만 잡을 만한 곳은 권하지 않는다. next = 다음 목표, best가 없으면 가장 만만한 곳.
 function companionBestHunt(s, p) {
-  const dist = companionReachable(p), far = (m) => (dist ? dist[m] : 0);
+  const parents=Object.create(null), dist = companionReachable(p,parents), far = (m) => (dist ? dist[m] : 0);
   const maps = Object.keys((typeof DB !== 'undefined' && DB.maps) || {})
     .filter((m) => !dist || dist[m] != null).map((m) => companionJudgeMap(s, m)).filter(Boolean);
+  if(typeof huntPicks==='function'){
+    const picks=huntPicks(maps,s,p,dist);
+    for(const pick of Object.values(picks)){
+      if(!pick)continue;
+      pick.route=[];
+      for(let key=pick.map;key;key=parents[key])pick.route.unshift(key);
+    }
+    const best=picks.stable?.report.js.filter(j=>j.w>0).sort((a,b)=>b.w-a.w)[0]||null;
+    return {...picks,best,next:null};
+  }
   const top = maps.filter((a) => a.ok >= COMPANION_HUNT_OK_SHARE).sort((a, b) => b.lv - a.lv || far(a.map) - far(b.map))[0];
   if (!top) {
     const easy = maps.sort((a, b) => a.lv - b.lv || far(a.map) - far(b.map))[0];
@@ -472,7 +484,7 @@ function companionPetAdvice(p, s, event, opt) {
     else if (!best) text = '음… 아직은 마을 근처가 좋겠어.';
     else if (lv === 'hint') text = '음… 저쪽이 좋을 것 같은데…';
     else if (lv === 'kind') text = `${bn} 쪽이 괜찮을 것 같아.`;
-    else text = `${bn}의 ${best.m.name}(Lv ${best.m.lv})까진 문제없어.${next ? ` 다음은 ${nn}의 ${next.m.name} — ${shortText(next)}.` : ''}`;
+    else text = `${bn}의 ${best.m.name}(Lv ${best.m.lv}) 상대로 연습해 보자.${next ? ` 다음은 ${nn}의 ${next.m.name} — ${shortText(next)}.` : ''}`;
     say('ask', text, { urgent: true, everyMs: 0 });
   }
 }
@@ -943,7 +955,7 @@ function showCompanionModal() {
   const css = '<style>.cmp-sub{font-size:11px;color:var(--text-dim)}.cmp-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:3px 0}.cmp-row>span{min-width:0}.cmp-row .m-btn{flex:none;white-space:nowrap}.cmp-head{font-weight:600;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}</style>';
   const body = `${css}<div style="font-size:12px;line-height:1.7;text-align:left">${companionPetSectionHtml(p)}${companionEggSectionHtml(p)}${companionTameSectionHtml(p)}</div>`;
   openModal('🐾 펫', body, (pet ? [
-    { label: '🐾 어디서 사냥할까?', action: () => { if (typeof calcStats === 'function') companionPetAdvice(p, calcStats(), 'ask'); } },
+    { label: '🐾 어디서 사냥할까?', action: () => { if (typeof showHuntPicks==='function') showHuntPicks(); else if (typeof calcStats === 'function') companionPetAdvice(p, calcStats(), 'ask'); } },
     { label: on ? '🔕 조언 끄기' : '🔔 조언 켜기', action: () => { p.companions.advice.on = !on; if (typeof saveLocal === 'function') saveLocal(); } },
   ] : []).concat([{ label: '닫기', action: () => {} }]));
 }

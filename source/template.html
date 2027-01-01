@@ -515,6 +515,10 @@ button{touch-action:manipulation;}
 .hunt-compare .hunt-stats td{overflow-wrap:anywhere;}
 .hunt-stats thead{background:var(--bg-deep);}
 .hunt-stats small{display:block;font-weight:normal;color:var(--text-dim);font-size:11px;}
+#combat-danger{border-left:3px solid var(--red);padding:3px 0 2px 8px;}
+#danger-reason{white-space:pre-line;word-break:keep-all;font-size:13px;font-weight:700;line-height:1.45;color:var(--text);}
+.danger-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px;}
+.danger-actions .primary-action{font-size:13px;min-height:44px;height:auto;padding:5px 3px;}
 .action-status{font-size:13px;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:18px;}
 .as-sep{color:var(--text-dim);margin:0 2px;}
 .as-sep:has(+ .as-alert){display:none;} /* 단추가 다음 줄로 넘어갈 때 가운뎃점만 남지 않게 */
@@ -1390,7 +1394,13 @@ body.work-mode p {
 </div>
 <div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">📜 요약</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">⚔ 전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">🎁 보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">📋 시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">💬 채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
 <!-- [P1-13] 현재 행동 상태 + 주행동 (자동사냥은 여기로 이동, id 유지) -->
-<div id="action-bar"><div class="action-status" id="action-status">대기 중</div><button class="primary-action" id="hunt-btn" onclick="primaryAction()">▶ 사냥 시작</button></div></div>
+<div id="action-bar"><div id="combat-danger" hidden>
+  <div id="danger-reason" role="status"></div>
+  <div class="danger-actions">
+    <button class="primary-action" id="danger-pot" onclick="useRescuePotion()"></button>
+    <button class="primary-action" id="danger-flee" onclick="actionFlee(true)"></button>
+  </div>
+</div><div class="action-status" id="action-status">대기 중</div><button class="primary-action" id="hunt-btn" onclick="primaryAction()">▶ 사냥 시작</button></div></div>
 <div id="right-panel"><div id="hotbar-panel"><div class="panel-hdr" title="＋ 등록 · 짧게 눌러 사용 · 길게 눌러 변경 · 키보드 QWERASDFZXCV">핫바 <span class="hb-hint" style="font-size:11px;font-weight:normal;color:var(--text-dim)">⌨ QWER…</span></div><div class="hotbar-grid" id="hotbar-grid"></div></div><div id="situation"></div><div class="panel-hdr" id="enc-hdr">교전 중</div><div id="mon-list"><div class="no-target">현재 전투 없음</div></div></div>
 <div id="bottom-menu">
 <!-- [P1-13 2차] 상황별 보조행동: NPC는 그 맵에 있을 때만, 귀환은 던전+날개 보유 시. 도감은 ⋯ 메뉴 -->
@@ -7096,7 +7106,7 @@ function updateUI(){
   }
   if($('char-lv')) $('char-lv').textContent=`Base.${p.baseLv} / Job.${p.jobLv}`;
   if($('title-map')) $('title-map').textContent=mapLabel(G.currentMap); 
-  if($('map-info-disp')){ let md=getMap(G.currentMap)||{}; $('map-info-disp').textContent=(md.level&&md.level!=='0'?`Lv.${md.level} | `:'')+(md.type||''); }
+  if($('map-info-disp')){ let md=getMap(G.currentMap)||{}; $('map-info-disp').textContent=(huntLevelLabel(md)?huntLevelLabel(md)+' | ':'')+(md.type||''); }
   if($('map-name-disp')) $('map-name-disp').textContent='🗺 '+((typeof mapLabel==='function')?mapLabel(G.currentMap):G.currentMap)+((typeof getZoneSuffix==='function')?getZoneSuffix():''); // [2-9] 구역 표시
   applyMapTint(); // [스타일] 맵 분위기 틴트
   if($('char-emoji')) $('char-emoji').textContent=DB.jobEmoji[JOB_NAME2CODE[normalizeJob(p.job)]]||'⚔️'; 
@@ -7268,7 +7278,7 @@ function updateUI(){
 	el.className='eq-slot-item has';}
     else {el.textContent=(p.brokenGear||[]).some(g=>g.slot===sl)?'💥 부서짐':'—'; el.className='eq-slot-item';}
   });
-  renderInvPanel(); renderMonsters(); renderChar(); renderStatusHUD(); renderHotbar(s); updateUnlocks(); updateActionStatus(); updateContextActions(); renderSituation();
+  renderInvPanel(); renderMonsters(); renderChar(); renderStatusHUD(); renderHotbar(s); updateUnlocks(); updateActionStatus(s); updateContextActions(); renderSituation();
 }
 // [P1-13] 소지 무게 요약 — 색 구간은 실제 패널티 구간([P2-02]: 50 자연회복정지 / 70 자동스킬금지 / 90 ASPD)
 function weightInfo(s){
@@ -7320,7 +7330,66 @@ function getUiState(){
 }
 // [P1-13] 현재 행동 상태줄 — "지금 무엇을 하고 있는가"(로그와 분리). 자동포션 잔량·과적 경고·알림을 함께 둔다
 // [P1-13 2차] 주행동 버튼(#hunt-btn)의 문구·동작도 상태에 따라 여기서 정한다 (0.5초 HUD 타이머와 함께 갱신)
-function updateActionStatus(){
+// 로그가 지나가거나 적 목록을 접어도 위험과 선택지는 주행동 바로 위에 유지한다.
+function combatDanger(p,s){
+  if(!p||p.hp<=0||!p.maxHp||!G.battles.some(m=>m.currentHp>0))return '';
+  const count=counterattackCount(G.battles);
+  const low=p.hp<=p.maxHp*0.3;
+  let worst=null,damage=0;
+  for(const m of G.battles){
+    if(!(m.currentHp>0)||!evaluateMonsterAi(m).canCounterattack||mobHeldBy(m)||m.statusEffects?.stoneWait>0)continue;
+    const hit=estimatedMonsterBasicDamage(p,s,m);
+    if(hit>damage){damage=hit;worst=m;}
+  }
+  const heavy=damage>=p.hp||damage>=p.maxHp*0.25;
+  if(!low&&!heavy&&count<3)return '';
+  const parts=[];
+  if(low||damage>=p.hp)parts.push('HP '+p.hp.toLocaleString()+' 남음');
+  if(heavy)parts.push(worst.name+' 평타 약 '+damage.toLocaleString()+' 피해');
+  if(count>=3){
+    const crowd=count+'마리 포위 · 회피 '+s.flee+' → '+combatFlee(s,count);
+    if(parts.length)return '⚠ '+parts.join(' · ')+'\n'+crowd;
+    parts.push(crowd);
+  }
+  return '⚠ '+parts.join(' · ');
+}
+function rescuePotion(p){
+  if(G.pendingManualOverride)return {label:G.pendingManualOverride.name+' 예약됨'};
+  if(p.hp>=p.maxHp)return {label:'HP 가득 참'};
+  if(playerHeldBy(p)||p.statusEffects?.stoneWait||G.combatWorld?.gravity)return {label:'지금은 사용 불가'};
+  if(isBerserk(p))return {label:'버서크 중 사용 불가'};
+  const held=AUTO_HP_POTS.filter(n=>p.inventory?.[n]>0);
+  if(!held.length)return {label:'HP 포션 없음'};
+  const name=held.findLast(n=>!(G.itemCooldowns[n]>Date.now()));
+  if(!name)return {label:'HP 포션 대기 중'};
+  const when=G.autoHunt?(G.combatWorld?.cast?'시전 취소 후 ':'다음 행동 '):'';
+  return {name,label:when+name+' '+p.inventory[name]+'개'};
+}
+function updateDanger(s){
+  const box=$('combat-danger'),p=G.player;
+  if(!box||G.silentMode)return;
+  const text=p&&G.battles.length&&p.hp>0?combatDanger(p,s||calcStats()):'';
+  box.hidden=!text;
+  if(!text)return;
+  const line=$('danger-reason'),pot=$('danger-pot'),flee=$('danger-flee');
+  if(line.textContent!==text)line.textContent=text;
+  const choice=rescuePotion(p);
+  pot.textContent=choice.label;
+  pot.disabled=!choice.name;
+  pot.dataset.item=choice.name||'';
+  const wait=G.cooldowns.__flee||0;
+  flee.disabled=wait>0;
+  flee.textContent=wait?'도망 대기 '+wait+'턴':G.autoHunt?'도망 후 사냥 중지':'전투에서 도망';
+}
+function useRescuePotion(){
+  const p=G.player;
+  if(!p||!G.battles.length||p.hp<=0)return;
+  const choice=rescuePotion(p);
+  if(choice.name&&choice.name===$('danger-pot').dataset.item)useItem(choice.name);
+  updateActionStatus();
+}
+function updateActionStatus(stats){
+  updateDanger(stats);
   let el=document.getElementById('action-status'); let p=G.player; if(!el||!p) return;
   let st=getUiState(), parts=[], spot=companionGatherSpot(G.currentMap);
   const target=G.battles.length?combatTarget():null;
@@ -7475,7 +7544,7 @@ function renderSituation(){
       mons=ids.map(id=>DB.monsters[id]).filter(Boolean);
     }
     h=`<div class="panel-hdr">지역 정보</div><div class="sit-body"><div class="sit-big">${md.emoji||'🗺'} ${mapLabel(G.currentMap)}</div>`+
-      `<div class="sit-sub">${md.type||''}${md.level&&md.level!=='0'?` · 권장 Lv.${md.level}`:''}</div>`+
+      `<div class="sit-sub">${md.type||''}${huntLevelLabel(md)?` · ${huntLevelLabel(md)}`:''}</div>`+
       (md.desc?`<div class="sit-desc">${md.desc}</div>`:'')+
       (mons.length?`<div class="sit-lbl">출현 몬스터</div>`+mons.slice(0,8).map(m=>`<div class="sit-mon">${m.emoji||'?'} ${m.name} <span>Lv.${m.lv||'?'}</span></div>`).join('')+(mons.length>8?`<div class="sit-sub">외 ${mons.length-8}종</div>`:''):
         `<div class="sit-sub">${md.safe?'안전 지역 — 몬스터가 출현하지 않습니다':companionGatherSpot(G.currentMap)?'몬스터가 살지 않는 길':'출현 몬스터 정보 없음'}</div>`)+(typeof companionGatherHtml==='function'?companionGatherHtml(G.player,G.currentMap):'')+`</div>`;
@@ -8031,7 +8100,7 @@ function renderMonsters(){
   if(G.silentMode) return; // [P0-02③] 무음 모드
   let ml=$('mon-list'); if(!ml)return;
   if(!G.battles.length){ml.innerHTML='<div class="no-target">현재 전투 없음</div>';return;}
-  const stats=calcStats(), count=counterattackCount(G.battles);
+  const stats=calcStats();
   const target=combatTarget();
   const {chance}=weaponRates(stats,target);
   const aim=stats.usesArrow&&!stats.arrowName?'화살 없음':'평타 명중 '+chance+'%';
@@ -8039,7 +8108,6 @@ function renderMonsters(){
   h+=matchupLine(G.player,stats,target);
   const last=lastSkillMatchup.get(target);
   if(last) h+='<div class="matchup">직전 스킬 · '+airshipEsc(last)+'</div>';
-  if(count>=3) h+=`<div class="multi-warn">${count}마리 포위 · 회피 수치 ${stats.flee} → ${combatFlee(stats,count)}</div>`;
   const boss=G.battles.find(m=>m.isMvp&&m.currentHp>0&&m.slaves?.length);
   if(boss){
     const count=bossFollowers(boss).length;
@@ -12196,27 +12264,98 @@ function reviewShopSale(single){
 
 <script id="block-ui-modal">
 // 변동폭 중앙값 기준. 출현 가중치와 한 번 공격받을 때의 기대 손실로 대표 적을 고른다.
-function huntMapHint(report,s){
-  const p=G.player, ids=getMap(report.map).monsters;
-  let risk=null;
+function huntLevelLabel(md){
+  return md&&!md.safe&&!md.bossRoom&&md.monsters?.length&&md.level&&md.level!=='0'
+    ? '주요 몬스터 Lv.'+md.level : '';
+}
+
+// 전투 분석과 같은 평타 기대 피해. 적이 사거리 안에 있다고 보고 스킬·회복은 제외한다.
+function expectedSwingDamage(rates,normal,critical){
+  const {double,doubleHit,crit,hit}=rates;
+  return double*doubleHit/100*2*normal+(1-double)*(crit/100*critical+(1-crit/100)*hit/100*normal);
+}
+function huntAssessment(report,s,p,cache=new Map()){
+  let risk=null, weight=0, exp=0, seconds=0, pressure=0, blocked=false, peak=0;
   for(const j of report.js){
     if(!(j.w>0)) continue;
-    const m=j.m, sourceId=ids.find(id=>DB.monsters[id]===m);
-    if(!evaluateMonsterAi({sourceId}).canCounterattack) continue;
-    const damage=estimatedMonsterBasicDamage(p,s,m);
-    const loss=damage/s.maxHp;
-    const hr=weaponRates(s,m).chance;
-    const mhr=j.mhr*(1-Math.min(100,s.pd||0)/100);
-    const score=j.w*mhr*loss;
-    const warn=loss>=COMPANION_HEAVY_HIT||hr<COMPANION_HIT_MIN;
-    if(!risk || (warn&&!risk.warn) || (warn===risk.warn&&score>risk.score))
-      risk={name:m.name,hr,mhr,loss,score,warn};
+    const m=j.m;
+    let foe=cache.get(m);
+    if(!foe){
+      const preview=basicPreview(p,s,m);
+      const damage=expectedSwingDamage(weaponRates(s,m),preview.damage,preview.critical);
+      const time=damage>0?Math.ceil(m.hp/damage)*s.aspdDelay/1000:Infinity;
+      const counter=evaluateMonsterAi({sourceId:j.sourceId}).canCounterattack;
+      const loss=counter?preview.taken/s.maxHp:0;
+      const mhr=j.mhr*(1-Math.min(100,s.pd||0)/100);
+      const burden=loss?loss*mhr/100*time*1000/(m.atkDelay||1000):0;
+      const warn=!damage||preview.chance<COMPANION_HIT_MIN||loss>=COMPANION_HEAVY_HIT||burden>=0.5;
+      foe={name:m.name,hr:preview.chance,loss,mhr,burden,warn,counter,time,
+        exp:monsterExp(p,m,p.settings,s).exp};
+      cache.set(m,foe);
+    }
+    weight+=j.w; exp+=j.w*foe.exp; seconds+=j.w*foe.time;
+    pressure+=foe.burden*j.w; peak=Math.max(peak,foe.burden);
+    if(!Number.isFinite(foe.time)) blocked=true;
+    if(!foe.counter&&!foe.warn) continue;
+    const score=j.w*(foe.burden+foe.loss+(100-foe.hr)/100);
+    if(!risk||(foe.warn&&!risk.warn)||(foe.warn===risk.warn&&score>risk.score))risk={...foe,score};
   }
-  if(!risk) return '반격하는 적 없음';
-  const pct=risk.loss>0&&risk.loss<0.01?'&lt;1':Math.round(risk.loss*100);
-  const parts=[(risk.warn?'⚠ ':'')+risk.name,'한 대 '+pct+'%','피격 '+Math.round(risk.mhr)+'%'];
-  if(risk.hr<COMPANION_HIT_MIN) parts.push('내 명중 '+risk.hr+'%');
+  const opt=p.options||{},min=opt.respawnMin??0,max=Math.max(min,opt.respawnMax??2);
+  const wait=(min+max)/2+s.aspdDelay/1000;
+  return {risk,blocked,peak,pressure:pressure/weight,rate:Math.floor(60*exp/(seconds+weight*wait))};
+}
+function huntMapHint(report,s,assessment=huntAssessment(report,s,G.player)){
+  const r=assessment.risk;
+  if(!r)return '안정 · 반격하는 적 없음';
+  const pct=r.loss>0&&r.loss<0.01?'&lt;1':Math.round(r.loss*100);
+  const parts=[(r.warn?'⚠ 위험 · ':'안정 · ')+r.name];
+  if(r.counter)parts.push('한 대 '+pct+'%','피격 '+Math.round(r.mhr)+'%');
+  if(!Number.isFinite(r.time))parts.push('평타 피해 없음');
+  else if(r.hr<COMPANION_HIT_MIN)parts.push('내 명중 '+r.hr+'%');
+  else if(r.burden>=0.5&&r.loss<COMPANION_HEAVY_HIT)parts.push('장기전 주의');
   return parts.map(t=>'<span style="display:inline-block">'+t+'</span>').join(' · ');
+}
+
+function huntPicks(maps,s,p,dist){
+  const cache=new Map(),recent=new Set();
+  for(const r of (p.combatRecords||[]).slice(-5))if(r.endReason==='death')recent.add(mapKey(r.map));
+  const choices=[];
+  for(const report of maps){
+    const map=report.map;
+    if(companionGatherSpot(map)||recent.has(mapKey(map)))continue;
+    const a=huntAssessment(report,s,p,cache);
+    if(a.blocked||!a.rate||a.peak>=1||a.pressure>=0.5)continue;
+    choices.push({map,report,a,steps:dist?.[map]||0});
+  }
+  const rank=(x,y)=>y.a.rate-x.a.rate||x.steps-y.steps;
+  const safe=choices.filter(x=>!x.a.risk?.warn).sort(rank);
+  // 안정은 회복 부담이 작은 곳을 먼저 찾고, 성장은 나머지 중 예상 경험치를 우선한다.
+  const stable=safe.find(x=>x.a.pressure<0.05)||safe[0];
+  const growth=choices.filter(x=>x!==stable&&x.a.pressure<0.15&&x.a.peak<0.5).sort(rank)[0];
+  const challenge=choices.filter(x=>x!==growth&&x.a.risk?.warn).sort(rank)[0];
+  return {stable,growth,challenge};
+}
+function showHuntPicks(){
+  const p=G.player,s=calcStats(),picks=companionBestHunt(s,p);
+  const section=(title,x,empty)=>{
+    if(!x)return '<div class="hunt-pick"><b>'+title+'</b> · '+empty+'</div>';
+    const key=mapKey(x.map),hint=huntMapHint(x.report,s,x.a);
+    const home=mapKey(x.route[0])!==mapKey(G.currentMap);
+    const path=x.route.map(id=>airshipEsc(mapLabel(id))).join(' → ');
+    const route=x.steps||home?`<details><summary style="cursor:pointer;padding:5px 0">${home?'귀환 후 ':''}이동 경로 · ${x.steps}구역</summary>${path}</details>`:'현재 위치';
+    return `<div class="hunt-pick"><b>${title} · ${mapLabel(key)}</b>
+      <div>${huntLevelLabel(getMap(key))}</div>
+      <div style="color:var(--text)">평타 예상 · 분당 ${x.a.rate.toLocaleString()} EXP</div>
+      <div style="color:var(--${x.a.risk?.warn?'red':'text'})">${hint}</div>
+      ${huntHistoryLine(key)}${route}</div>`;
+  };
+  let h='<style>.hunt-pick{padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;line-height:1.65;color:var(--text-dim)}.hunt-pick b{font-size:14px;color:var(--text)}</style>';
+  if(s.usesArrow&&!s.arrowName)h+='화살을 준비하면 사냥터를 비교할 수 있어요.';
+  else h+=section('안정 사냥',picks.stable,'위험 경고 없는 후보가 없어요.')
+    +section('성장 사냥',picks.growth,'추가로 추천할 만한 곳이 없어요.')
+    +section('도전 사냥',picks.challenge,'감당할 만한 위험 지역이 없어요.')
+    +'<div style="margin-top:10px;font-size:12px;color:var(--text-dim)">현재 장비로 한 마리씩 싸울 때의 예상치예요. 스킬·회복·몰이는 제외하며, 최근 5전에서 쓰러진 곳은 추천하지 않아요.</div>';
+  openModal('🐾 어디서 사냥할까?',h,[{label:'이동 지도',action:showMapModal},{label:'펫',action:showCompanionModal},{label:'닫기',action:()=>{}}]);
 }
 function huntPerMinute(row,field){
   return Math.floor(row[field]*60/row.seconds);
@@ -12242,6 +12381,8 @@ function moveAndHunt(dest){
 }
 function showMapModal(){
   let c=getMap(G.currentMap);
+  const stats=calcStats(),here=companionGatherSpot(G.currentMap)?null:companionJudgeMap(stats,G.currentMap);
+  const hereHint=here?huntMapHint(here,stats):'';
 
   // ── [2-9] 현재 맵 구역(zone) 카드 — 클릭으로 직접 이동 ──
   let zh='';
@@ -12268,14 +12409,14 @@ function showMapModal(){
     <div style="display:inline-block; padding:8px 25px; background:#fff; border:2px solid var(--gold); border-radius:20px; font-weight:bold; font-size:15px; color:var(--gold-light); box-shadow:0 4px 6px rgba(0,0,0,0.1);">
       ${c?c.emoji:'📍'} ${mapLabel(G.currentMap)}
     </div>
-    <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">${c?c.type:'미상'} | 권장 Lv.${c?c.level:'?'}</div>
+    <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">${c?c.type:'미상'} ${huntLevelLabel(c)}</div>
+    <div style="font-size:12px;margin-top:4px;color:var(--${hereHint.includes('⚠')?'red':'text'})">${hereHint}</div>
     ${c&&!c.safe?huntHistoryLine(G.currentMap):''}
     ${zh}
   </div>`;
   
-  const stats=calcStats();
   h+=`<div style="font-size:12px;margin-bottom:6px"><b>연결된 지역</b> · 지역명을 누르면 이동합니다.</div>
-    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px">평타 예상치 · 한 대에 최대 HP의 ${Math.round(COMPANION_HEAVY_HIT*100)}% 이상을 잃거나 내 명중률이 ${COMPANION_HIT_MIN}% 미만이면 ⚠로 표시합니다.</div>`;
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px">현재 장비의 평타 기준 · 큰 피해, 낮은 명중률, 장기전 위험을 ⚠로 표시해요.</div>`;
   for(const n of mapConnections(G.currentMap)){
     const m=getMap(n);
     if(!m) continue;
@@ -12294,7 +12435,7 @@ function showMapModal(){
     const canStart=report && !G.autoHunt && !G.battles.length && G.player.hp>0;
     h+=`<div style="${row};display:flex;align-items:center;gap:6px;flex-wrap:wrap">
       <button type="button" onclick="tryMove('${n}')" style="flex:1;min-width:0;text-align:left;background:transparent;border:0;color:var(--text);font:inherit;cursor:pointer;padding:0;min-height:44px">
-        <strong style="font-size:13px">${label}</strong> <span style="font-size:11px">Lv.${m.level}</span>
+        <strong style="font-size:13px">${label}</strong> <span style="display:block;font-size:11px">${huntLevelLabel(m)}</span>
       </button>
       ${canStart?`<button class="m-btn ok" style="min-height:44px;padding:0 9px" aria-label="${mapLabel(n)} 이동 후 사냥" onclick="moveAndHunt('${n}')">이동 후 사냥</button>`:''}
         <span style="flex-basis:${report?'100%':'auto'};font-size:12px;color:${hint.includes('⚠')?'var(--red)':'var(--text-dim)'}">${hint}</span>
@@ -14933,6 +15074,7 @@ function spawnMonsters(){
     log(`⚠ 야생의 <b>${nm.join(', ')}</b> 출현!`,'warning lg-detail');
   }
   renderMonsters();
+  if(!G.silentMode)updateActionStatus();
 }
 
 // 2. 평타 전투 처리 (처치 및 카드 획득 기록)
@@ -15720,7 +15862,7 @@ function showCombatSim() {
       const {tot:effDmg,szP,elM}=normalWeaponDamage(p,s,m,p.statusEffects||{},DB,false);
       const crtDmg=normalWeaponDamage(p,s,m,p.statusEffects||{},DB,true).tot;
       const {hit,crit,chance:hr,double,doubleHit}=weaponRates(s,m);
-      const avgDph=double*doubleHit/100*2*effDmg+(1-double)*(crit/100*crtDmg+(1-crit/100)*hit/100*effDmg);
+      const avgDph=expectedSwingDamage({hit,crit,double,doubleHit},effDmg,crtDmg);
       const estKill  = avgDph > 0 ? Math.ceil(m.hp / avgDph) : 999;
 
       // 내가 몬스터 평타에 버티는 타수
@@ -20120,12 +20262,15 @@ const HOTBAR_ACTIONS = {
   '구역 후퇴': { emoji:'⏪', desc:'이전 구역으로 이동 (전투 중 불가)' }  // [2-9]
 };
 
-function actionFlee(){
+function actionFlee(stopHunt=false){
   if(!G.battles.length){ log(`🏃 전투 중이 아닙니다.`,'warning'); return; }
   if((G.cooldowns['__flee']||0)>0){ log(`⏳ 도망 쿨타임 중 (${G.cooldowns['__flee']}턴)`,'warning'); return; }
+  if(stopHunt&&G.autoHunt)toggleHunt();
+  G.pendingManualOverride=null;
+  if(G.huntSess)delete G.huntSess.pausedTarget;
   G.battles=[]; G.cooldowns['__flee']=30; finishCombatRecord('flee');
   log(`🏃 <b>[도망]</b> 전투에서 이탈했다!`,'system');
-  renderMonsters(); renderHotbar();
+  renderMonsters(); renderHotbar(); updateActionStatus();
 }
 
 function executeHotbar(key){
