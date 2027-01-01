@@ -1390,7 +1390,21 @@ function startSkillWait(name,skill,s){
   if(s.bragiDelayReduce&&name!=='소닉 블로우') delay=Math.floor(delay*(1-s.bragiDelayReduce));
   if(delay>0) G.cooldowns[name]=Date.now()+delay;
 }
+const CANCEL_GROUNDS=['fireWall','safetyWall','sanctuary','pneuma'];
 const SECOND_CASTS={
+  '네이팜 발칸':{cast:()=>700,delay:0},
+  '매직 크래셔':{cast:()=>300,delay:300},
+  '쉴드 체인':{cast:()=>1000,delay:1000},
+  '마법력 증폭':{cast:()=>750,delay:0},
+  '더블 캐스팅':{cast:()=>2000,delay:0,fixed:true},
+  '샤프 슈팅':{cast:()=>2000,delay:1500},
+  '애로우 발칸':{cast:lv=>1800+lv*200,delay:lv=>lv<=5?800:1000},
+  '아숨프티오':{cast:lv=>500+500*lv,delay:lv=>1000+lv*100},
+  '정신구 한꺼번에 모으기':{cast:()=>2000,delay:0},
+  '소울 브레이커':{cast:()=>500,delay:lv=>800+200*lv},
+  '애시드 데몬스트레이션':{cast:()=>1000,delay:1000},
+  '간반테인':{cast:()=>1000,delay:5000},
+  '그라비테이션 필드':{cast:()=>5000,delay:2000},
   '뮤지컬 스트라이크':{cast:()=>1500,delay:0},
   '화살 감아 던지기':{cast:()=>1500,delay:0},
   '애시드 테러':{cast:()=>1000,delay:0},
@@ -1402,9 +1416,11 @@ const SECOND_CASTS={
 function skillTiming(name,lv,s){
   const spell=SECOND_CASTS[name];
   if(!spell&&!BOLT_ELEMENTS[name]) return null;
+  const cast=spell?spell.cast(lv):700*lv;
+  const delay=spell?(typeof spell.delay==='function'?spell.delay(lv):spell.delay):800+200*lv;
   return {
-    cast:Math.round((spell?spell.cast(lv):700*lv)*(1-skillCastReduction(s,name))),
-    delay:Math.max(0,Math.round((spell?spell.delay:800+200*lv)*(1-(s.bragiDelayReduce||0))))
+    cast:spell?.fixed?cast:Math.round(cast*(1-skillCastReduction(s,name))),
+    delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0))))
   };
 }
 function physicalHitRate(hit,flee) {
@@ -1484,9 +1500,18 @@ function advanceMonkChain(world,t,name,landed){
   const next={'육합권':'연환전신장','연환전신장':'맹룡과강','맹룡과강':'아수라 패황권'}[name];
   world.chain=next&&landed&&t?.currentHp>0?{next,id:t.entityId,until:world.tick+1}:null;
 }
+function acidTargetVit(t){
+  return Math.max(0,Math.floor((t.vit||0)*(_mobHas(t,'fullStrip')?0.6:1)));
+}
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
+  if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
+  if(name==='정신구 한꺼번에 모으기'&&spheres>=5) return '기 구체가 이미 5개입니다.';
+  if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';
+  if(name==='풀 스트립'&&t&&(isBossType(t)||_mobHas(t,'fullStrip'))) return '이미 장비가 해제됐거나 면역인 적입니다.';
+  if(name==='애시드 데몬스트레이션'&&t&&(!acidTargetVit(t)||!elemRate(DB.elementMatrix,'무속성',mobElem(t),mobElemLv(t)))) return '이 적에게는 피해가 없어 병을 사용하지 않습니다.';
+  if(skill.instrumentShot&&!['악기','채찍'].includes(p.weaponType)) return '악기나 채찍을 장착하세요.';
   if(skill.instrumentShot&&!currentArrow(p,DB)) return '화살이 1개 필요합니다.';
   if(skill.needsTarget&&!t) return '전투 중에만 사용할 수 있습니다.';
   if(name==='디스펠'){
@@ -1562,13 +1587,13 @@ function falconAttack(p,s,t,lv,passive,DB){
   }
   return {msg:'🦅 <b>['+(passive?'자동 ':'')+'블리츠 비트]</b> '+hits+'연타 · '+targets.length+'마리 · 총 '+sum+' 피해',type:'combat'};
 }
-function instrumentAttack(p,s,t,DB,lv){
+function instrumentAttack(p,s,t,DB,lv,pct=60+40*Math.min(5,lv)){
   const arrow=DB.items[currentArrow(p,DB)];
   const se=p.statusEffects||{};
   const endowed=s.itemEffects?.combat?.weaponElement||se.aspersio||se.flameLauncher||se.frostWeapon||se.lightningLoader||se.seismicWeapon||se.enchantArms;
   const elem=endowed?p.weaponElement:arrow?.element||p.weaponElement;
   const raw=skillAttack(p,s,t,DB)+(arrow?.atk||0);
-  return elemDmg(DB,elem,t,physicalCardDamage(raw*(60+40*Math.min(5,lv))/100,t,s,t.softDef,t.def,true));
+  return elemDmg(DB,elem,t,physicalCardDamage(raw*pct/100,t,s,t.softDef,t.def,true));
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};
@@ -1632,6 +1657,12 @@ function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target){
       delete se.lexAeterna;
       log('📖 렉스 에테르나로 '+m.name+'에게 추가 피해 '+extra+'.','combat');
     }
+  }
+  const drain=p?.skills?.['소울 드레인'];
+  if(drain&&target?.currentHp<=0&&hpBefore.some(([m,hp])=>m===target&&hp>0)&&
+      ['화이어 볼트','콜드 볼트','라이트닝 볼트','소울 스트라이크','어스 스파이크','워터 볼','유피텔 썬더','프로스트 다이버'].includes(name)){
+    const amount=Math.min(p.maxSp-p.sp,Math.floor((target.lv||1)*(95+15*drain)/100));
+    if(amount>0){ p.sp+=amount; log('💎 소울 드레인 · SP +'+amount,'heal'); }
   }
   var fx=stats&&stats.itemEffects; if(!fx) return;
   var sd=(fx.skill.skillDmg&&fx.skill.skillDmg[name])||0;

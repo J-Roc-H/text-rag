@@ -29,9 +29,13 @@ function env() {
 // wiring: 학습·스킬 창·에디터 MAX 모두 deferred를 건너뛴다
 {
   const up = extractFunction(html, 'function upgradeSkill(name){');
-  assert(/if \(sk\.deferred\) return;/.test(up), 'upgradeSkill이 포인트를 받지 않는다');
-  assert(/if\(sk\.deferred\) return false;[^\n]*\n\s*return tabJobSet\.has\(sk\.job\);/.test(html), '스킬 창 목록에서 뺀다');
-  assert(/if \(sk\.deferred\) return;[^\n]*\n\s*if \(!chain\.has\(sk\.job\)\) return;/.test(html), '에디터 전부 MAX에서 뺀다');
+  const allowed = new Function(extractFunction(html,'function skillInJobs(')+';return skillInJobs;')();
+  const jobs = new Set(['JOB_ALC']);
+  assert(!allowed({job:'JOB_ALC',deferred:true},jobs));
+  assert(allowed({job:'JOB_ALC'},jobs));
+  assert(up.includes('if(!skillInJobs(sk,jobs)) return;'));
+  assert(html.includes('filter(sn=>skillInJobs(DB.skills[sn],tabJobSet))'));
+  assert(extractFunction(html,'function editorMaxSkills(').includes('if (sk.deferred) return;'));
 }
 
 // refund_once: 쓴 포인트 환불, 토글·핫바·상태 아이콘 정리, 두 번 불러도 한 번만
