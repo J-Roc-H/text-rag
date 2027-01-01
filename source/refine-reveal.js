@@ -116,6 +116,7 @@ function rrResolvePending(){
   let success=Math.random()*100<m.rate, newName='', newRefine=m.cur+1;
   if(success){
     let newKey=buildEquipKey(m.parsed.baseName,m.parsed.slots,m.parsed.cards,newRefine);
+    if(typeof carryBagFlags==='function') carryBagFlags(p,live.key,newKey);
     if(pending.target.source==='equip') p.equip[pending.target.slot]=newKey;
     else p.inventory[newKey]=(p.inventory[newKey]||0)+1;
     p._maxRefineEver=Math.max(p._maxRefineEver||0,newRefine);
@@ -171,6 +172,7 @@ function rrAutoRun(target,goal){
     let newRefine=m.cur+1;
     if(Math.random()*100<m.rate){
       let newKey=buildEquipKey(m.parsed.baseName,m.parsed.slots,m.parsed.cards,newRefine);
+      if(typeof carryBagFlags==='function') carryBagFlags(p,live.key,newKey);
       if(t.source==='equip') p.equip[t.slot]=newKey;
       else{ p.inventory[newKey]=(p.inventory[newKey]||0)+1; t.key=newKey; }
       p._maxRefineEver=Math.max(p._maxRefineEver||0,newRefine);

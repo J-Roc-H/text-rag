@@ -377,6 +377,33 @@ button{touch-action:manipulation;}
 #char-detail .eq-slot{min-height:48px;padding:4px 6px;}
 #char-detail .eq-slot-lbl{font-size:11px;}
 #char-detail .eq-slot-item{font-size:12px;white-space:normal;overflow-wrap:anywhere;}
+.eq-sockets{display:block;font-size:11px;font-weight:500;color:var(--blue-light);}
+.eq-choice{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:5px 0;}
+.eq-choice .eq-info{flex:1;min-width:0;background:transparent;border:none;color:var(--text);font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer;padding:6px 0;min-height:40px;}
+.eq-choice .m-btn{flex:none;}
+.eq-choice small{display:block;font-size:12px;color:var(--text-dim);font-variant-numeric:tabular-nums;margin-top:3px;}
+.eq-choice .eq-up{color:var(--green);}
+.eq-choice .eq-down{color:var(--red);}
+.eq-choice-search{width:100%;box-sizing:border-box;min-height:38px;padding:6px 9px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--text);font:inherit;}
+.eq-choice-list summary{cursor:pointer;padding:12px 0;color:var(--text-dim);}
+.eq-choice-list .eq-more{width:100%;margin:6px 0;}
+.eq-section{margin:12px 0 4px;color:var(--text-dim);font-size:12px;}
+.bag-row,.bag-info,.gear-choices{display:flex;align-items:center;gap:8px}
+.bag-row{padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-panel)}
+.bag-row.worn{border-color:var(--border-gold)}
+.bag-info{flex:1;min-width:0;border:0;text-align:left;color:inherit;background:none;font:inherit;cursor:pointer;padding:2px;overflow-wrap:anywhere}
+.bag-info>span:first-child{font-size:20px}
+.bag-info b,.gear-summary b{font-size:14px}
+.bag-info small,.gear-summary small{display:block;font-size:12px;line-height:1.5;color:var(--text-dim)}
+.bag-row .m-btn{flex:0 0 auto;min-height:38px}
+.gear-summary{display:grid;gap:8px;line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
+.gear-summary strong{color:var(--red-light)}
+.gear-choices{margin:10px 0}
+.gear-choices .m-btn{flex:1;white-space:normal}
+.gear-choices [aria-pressed="true"]{outline:2px solid var(--border-gold);font-weight:bold}
+#socket-options button{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.eq-socket-btn{display:block;width:100%;min-height:38px;margin:5px 0;text-align:left;white-space:normal;overflow-wrap:anywhere;}
+.eq-socket-btn.empty{border-style:dashed;color:var(--blue-light);}
 #char-detail .eq-slot[data-slot=hm],#char-detail .eq-slot[data-slot=ga],#char-detail .eq-slot[data-slot=sh],#char-detail .eq-slot[data-slot=bo],#char-detail .eq-slot[data-slot=a2]{text-align:right;}
 #char-detail .eq-slot[data-slot=hu]{grid-area:hu;} #char-detail .eq-slot[data-slot=hm]{grid-area:hm;}
 #char-detail .eq-slot[data-slot=hl]{grid-area:hl;} #char-detail .eq-slot[data-slot=ga]{grid-area:ga;}
@@ -392,6 +419,42 @@ button{touch-action:manipulation;}
   .shop-grid{flex-direction:column;}
   .shop-detail-pane{width:auto;border-left:none;border-top:1px solid var(--border);padding-left:0;padding-top:10px;margin-top:4px;}
 }
+.trade-tools,.trade-summary,.trade-filters:not([hidden]),.sell-tools,.shop-tabs,.trade-row,.trade-select{display:flex;gap:5px;align-items:center}
+.trade-tools input,.trade-summary span,.trade-select,.trade-select>span:first-child{flex:1;min-width:0}
+.trade-tools>*,.trade-summary button,.trade-filters>*,.sell-tools button,.shop-tabs button,.trade-lock{border:1px solid var(--border);color:var(--text);background:transparent;border-radius:5px;padding:5px 6px;font:inherit;font-size:12px;min-height:34px;cursor:pointer}
+.trade-tools input{cursor:text}
+.trade-tools option,.trade-filters option{background:var(--bg-panel);color:var(--text)}
+.trade-tools select{max-width:34%}
+.trade-summary,.trade-filters,.sell-tools,.shop-tabs{flex-wrap:wrap;margin:5px 0;font-size:12px}
+.trade-summary span{color:var(--text-dim)}
+.trade-filters label{display:flex;align-items:center;gap:4px}
+.trade-summary button[aria-expanded=true],.shop-tabs button[aria-pressed=true]{border-color:var(--blue-light);color:var(--blue-light);font-weight:bold}
+.trade-list{overflow:auto;max-height:40vh;overflow-anchor:none;overscroll-behavior:contain}
+.trade-compact .trade-extra,.trade-compact .svc-wh-row .trade-extra{display:none}
+.trade-row{border-bottom:1px solid var(--border);padding:4px 0;font-size:12px}
+.trade-row:has(input:checked),.trade-row.chosen{background:var(--bg-panel)}
+.trade-select{border:none;background:transparent;text-align:left;cursor:pointer;min-height:38px;color:inherit;font:inherit;overflow-wrap:anywhere;padding:4px}
+.trade-select small{display:block;font-size:11px;color:var(--text-dim);margin-top:3px}
+.trade-select>span:last-child{text-align:right;flex-shrink:0}
+.trade-row input{width:18px;height:18px;flex:none}
+.trade-row .trade-lock{min-width:30px}
+.trade-compact .trade-row{padding:0}
+.trade-more{width:100%;margin:5px 0}
+.shop-tabs button{padding:5px 16px}
+.shop-tabs strong{margin-left:auto}
+.shop-detail-pane:empty{display:none}
+.shop-list-pane,.shop-detail-pane{box-sizing:border-box}
+.shop-detail-pane input[type=number]{max-width:100%;min-width:0}
+.sell-footer{font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:7px}
+.sell-review{max-height:48vh;overflow:auto;margin:8px 0}
+.sell-review>div{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--border);font-size:12px}
+.sell-review b{white-space:nowrap}
+@media(max-width:700px){
+  .shop-grid{flex-direction:column;align-items:stretch}
+  .shop-grid .shop-detail-pane{width:100%;border:0;padding:0}
+  .shop-grid:has(.shop-detail-pane:not(:empty)) .shop-list-pane{display:none}
+  .trade-tools>*{padding:4px 3px}
+}
 /* 중앙: 현재 행동 상태 + 주행동 */
 #action-bar{border-top:1px solid var(--border-gold);background:var(--bg-panel);padding:6px 10px;display:flex;flex-direction:column;gap:6px;}
 .action-status{font-size:13px;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:18px;}
@@ -405,6 +468,30 @@ button{touch-action:manipulation;}
 .menu-list{display:flex;flex-direction:column;gap:6px;}
 .menu-list-btn{min-height:44px;text-align:left;padding:0 14px;background:#fff;border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:14px;cursor:pointer;font-family:inherit;}
 .menu-list-btn:hover{border-color:var(--blue-light);background:#f2f7fa;}
+.bag-head,.bag-tools,#bag-filters:not([hidden]){display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bag-head{justify-content:space-between;margin-bottom:6px;font-size:12px}
+.bag-head button,.bag-tools>*,#bag-filters>*{box-sizing:border-box;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:5px;padding:5px 7px;font:inherit;font-size:12px;min-height:34px;cursor:pointer}
+.bag-tools select option,#bag-filters option{background:var(--bg-panel);color:var(--text)}
+.bag-tools #bag-search{min-width:70px;flex:1;cursor:text}
+.bag-tools #bag-filter[aria-expanded=true],.bag-tools #bag-filter.active{color:var(--blue-light);border-color:currentColor}
+#bag-filters:not([hidden]){padding-top:6px}
+#bag-filters label{display:flex;align-items:center;gap:3px}
+#bag-count,.bag-empty{font-size:11px;color:var(--text-dim);padding:7px 1px}
+#bag-list{display:flex;flex-direction:column;gap:5px;max-height:48vh;overflow:auto;overflow-anchor:none}
+#bag-list>*{flex-shrink:0}
+#bag-list .bag-row{padding:6px;gap:4px}
+.bag-star{background:transparent;border:0;color:var(--text-dim);font-size:19px;padding:0;min-width:28px;min-height:38px;cursor:pointer}
+.bag-star[aria-pressed=true]{color:var(--gold-light)}
+.bag-info em{font-style:normal;color:var(--red-light)}
+.bag-info em.gain{color:var(--blue-light)}
+.bag-qty{font-size:11px;color:var(--text-dim)}
+#bag-list.compact{gap:2px}
+#bag-list.compact .bag-row{padding:1px 5px}
+#bag-list.compact small,#bag-list.compact .bag-info>span:first-child{display:none}
+#bag-list.compact .m-btn{min-height:32px;padding:3px 7px}
+#bag-list.compact b{font-size:12px}
+#modal-body .bag-tab{padding:2px;white-space:nowrap;font-size:12px}
+#modal-body .bag-tab:last-child{flex:1.35}
 /* 가방 헤더 */
 .bag-weight{font-size:13px;padding:4px 6px 8px;color:var(--text);}
 .bag-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:10px;background:#f2f7fa;}
@@ -3711,6 +3798,9 @@ const archerMaleSheet=new Image(), archerFemaleSheet=new Image();
 archerMaleSheet.src='data:image/png;base64,__ARCHER_MALE__';
 archerFemaleSheet.src='data:image/png;base64,__ARCHER_FEMALE__';
 const archerFit={shoulder:150,width:28,collar:150};
+const knightSheet=new Image();
+knightSheet.src='data:image/png;base64,__KNIGHT_SHEET__';
+const knightFit={sheet:knightSheet,collar:150,shoulder:150,width:28,top:0};
 const outfits=new Map([
  ['소드맨',{css:'swordman-body',
    m:{sheet:swordmanSheet,top:0,height:480,shoulder:161,width:33},
@@ -3727,7 +3817,10 @@ const outfits=new Map([
    f:{...merchantFit,drawWidth:256,left:-5,top:19,height:471}}],
  ['궁수',{css:'archer-body',
    m:{...archerFit,sheet:archerMaleSheet,drawWidth:290,left:-19,top:10,height:491},
-   f:{...archerFit,sheet:archerFemaleSheet,top:0,height:480,smooth:false}}]
+   f:{...archerFit,sheet:archerFemaleSheet,top:0,height:480,smooth:false}}],
+ ['기사',{css:'knight-body',
+   m:{...knightFit,drawWidth:248,height:496},
+   f:{...knightFit,drawWidth:246,height:488}}]
 ]);
 function jobBody(fit,sex){
  if(fit.body) return fit.body;
@@ -5042,6 +5135,7 @@ function loadCharacter(i){
     return;
   }
   G.cooldowns={}; G.buffTick=0; G.skillTiers=null;
+  watchBag(p); G.bagViews={}; G.bagScroll={}; G.invTab="all";
   G.player = p; G.bossRoomIn = null; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
   const airshipRestored=typeof airshipRestore==='function' && airshipRestore();
   G.vendingSlots = []; G.lastVendingCheck = 0; // [P1-16] 이전 캐릭터의 노점이 새 캐릭터로 새지 않게(재고는 위 로드에서 환급됨)
@@ -6839,7 +6933,13 @@ function updateUI(){
     let it=p.equip&&p.equip[sl];
     if(it){
 	let parsedEq=parseItem(it); let displayIt=parsedEq?getItemDisplayName(parsedEq):it;
-	el.innerHTML=displayIt;
+	el.textContent=displayIt;
+	if(parsedEq?.slots){
+	  const sockets=document.createElement('span');
+	  sockets.className='eq-sockets';
+	  sockets.textContent='카드 '+parsedEq.cards.length+'/'+parsedEq.slots;
+	  el.appendChild(sockets);
+	}
 	el.className='eq-slot-item has';}
     else {el.textContent='—'; el.className='eq-slot-item';}
   });
@@ -6854,7 +6954,7 @@ function weightInfo(s){
   return {wc, wm, pct, color, tip};
 }
 function weightHtml(w){
-  return `<span title="무게 패널티: ${w.tip}"><span style="color:${w.color}">${w.wc}</span><span style="color:var(--text-dim)">/${w.wm}</span>${w.pct>50?`<span style="color:${w.color}"> ⚠${w.pct}%</span>`:''}</span>`;
+  return `<span title="무게 패널티: ${w.tip}"><span style="color:${w.color}">${Math.round(w.wc*100)/100}</span><span style="color:var(--text-dim)">/${Math.round(w.wm*100)/100}</span>${w.pct>50?`<span style="color:${w.color}"> ⚠${w.pct}%</span>`:''}</span>`;
 }
 // [P1-13 3차] 점진적 공개 — 진행도에서 매번 판정하고, 한 번 공개된 기능은 다시 숨기지 않는다.
 // 판정이 진행도 기반이라 기존 세이브는 로드 즉시 소급 공개된다(uiUnlock 없는 세이브 = 조용히 초기화, 알림 없음).
@@ -9365,7 +9465,7 @@ function equipJobRule(p, i){
   }
   return { ok: set.includes(mine), label };
 }
-function resolveEquipSlot(p, i){
+function resolveEquipSlot(p, i, preferred){
   if(!i) return { slot: null, blocked: false, reason: null };
   const jobRule = equipJobRule(p, i);
   if(jobRule && !jobRule.ok)
@@ -9374,11 +9474,10 @@ function resolveEquipSlot(p, i){
     return { slot: i.type, blocked: true, reason: `요구 레벨 <b>${i.reqLv}</b> — 지금은 Lv.${p.baseLv||1}이라 장착할 수 없습니다.` };
 
   let targetSlot = i.type;
-  // 장신구 자동 슬롯 배정 로직 (DB type은 'Accessory' 대문자) — 악세1이 비어 있으면
-  // 악세1, 아니면(이미 채워져 있으면) 악세2. 사용자가 고르는 구조가 아니므로 비교 UI도
-  // 이 결정과 다른 슬롯을 임의로 제시하지 않는다.
+  // 부위를 직접 선택하지 않은 호출(상점 비교 등)만 기존 자동 배정 유지.
   if(i.type === 'Accessory' || i.type === 'accessory') {
-    targetSlot = p.equip && p.equip['악세1'] ? '악세2' : '악세1';
+    targetSlot = ['악세1','악세2'].includes(preferred) ? preferred :
+      (p.equip && p.equip['악세1'] ? '악세2' : '악세1');
   }
 
   if(!EQUIP_SLOT_TYPES.includes(targetSlot)) return { slot: null, blocked: false, reason: null };
@@ -9422,7 +9521,13 @@ function equipReqHtml(it){
   return a.map(([s,ok,no])=>`<span style="font-size:11px;color:${ok?'var(--text-dim)':'var(--red)'};">${s}${ok?'':` (${no})`}</span>`).join(' · ');
 }
 
-function equipItem(k){
+let returningGear=false;
+function returnGearToBag(p,key){
+  returningGear=true;
+  try{ p.inventory[key]=(p.inventory[key]||0)+1; }
+  finally{ returningGear=false; }
+}
+function equipItem(k, preferred, fromEquip=!!preferred){
   let p=G.player;
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
   let parsed = parseItem(k);
@@ -9430,7 +9535,7 @@ function equipItem(k){
   if(!i) return;
   if(!p.equip) p.equip={};
 
-  let resolved = resolveEquipSlot(p, i);
+  let resolved = resolveEquipSlot(p, i, preferred);
   if(resolved.blocked){ log(`⛔ ${resolved.reason}`, 'error'); return; }
   let targetSlot = resolved.slot;
   if(!targetSlot) return;
@@ -9441,30 +9546,30 @@ function equipItem(k){
     if(!confirmBlockedOff(Object.keys(p.equip).filter(s=>p.equip[s]!==next[s]).map(s=>p.equip[s]))) return; }
 
   let { prevAtSlot, shieldRemoved, weaponRemoved } = applyCandidateEquip(p.equip, targetSlot, k, i);
-  if(prevAtSlot) p.inventory[prevAtSlot]=(p.inventory[prevAtSlot]||0)+1;
+  if(prevAtSlot) returnGearToBag(p,prevAtSlot);
   p.inventory[k]--;
   if(p.inventory[k]<=0) delete p.inventory[k];
   if(shieldRemoved){
-    p.inventory[shieldRemoved] = (p.inventory[shieldRemoved]||0)+1;
+    returnGearToBag(p,shieldRemoved);
     if(p.inventory[shieldRemoved]<=0) delete p.inventory[shieldRemoved];
     log(`🛡️ 양손 무기 장착으로 방패가 해제되었습니다.`, 'system');
   }
   if(weaponRemoved){
-    p.inventory[weaponRemoved] = (p.inventory[weaponRemoved]||0)+1;
+    returnGearToBag(p,weaponRemoved);
     log(`⚔️ 방패 장착으로 양손 무기가 해제되었습니다.`, 'system');
   }
-  updateUI(); showInvModal();
+  updateUI(); fromEquip ? openEquipModal(preferred) : showInvModal();
 }
 
-function unequipItem(type){
+function unequipItem(type, fromEquip=false){
   let p=G.player; 
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
   if(p.equip && p.equip[type]){
     let k = p.equip[type];
     if(!confirmBlockedOff([k])) return;
-    p.inventory[k]=(p.inventory[k]||0)+1;
+    returnGearToBag(p,k);
     delete p.equip[type];
-    updateUI(); showInvModal();
+    updateUI(); fromEquip ? openEquipModal(type) : showInvModal();
   }
 }
 // ── 퀘스트 kill/gather 카운트 체크
@@ -9522,135 +9627,301 @@ function rememberBagView(){
     G.bagScroll[list.dataset.tab]=list.scrollTop;
   }
 }
-function filterBagItems(query){
-  G.bagQuery=query;
-  document.querySelectorAll('#bag-list .bag-row').forEach(row=>{
-    row.hidden=!row.dataset.search.includes(query.trim().toLocaleLowerCase());
-    row.style.display=row.hidden?'none':'flex';
-  });
-}
-function showInvModal(tab = G.invTab || 'all'){
-  rememberBagView();
-  G.invTab = tab; let p = G.player;
-  // 1. 상단 탭 UI (전체/소모품/장비/카드/기타)
-  // [P1-13] 가방 헤더 = 소지 무게 (좌측 능력치 목록에서 이동). 탭은 button
-  let _w = G._weight || weightInfo(calcStats());
-  let h = `<div class="bag-weight">🎒 무게 ${weightHtml(_w)}</div><div class="bag-tabs">
-    ${[['all','전체'],['cons','소모품'],['equip','장비'],['card','카드'],['etc','기타']].map(([v, n]) =>
-      `<button class="bag-tab${G.invTab===v?' active':''}" onclick="showInvModal('${v}')">${n}</button>`
-    ).join('')}
-  </div><input id="bag-search" type="search" aria-label="소지품 검색" placeholder="이름으로 검색" oninput="filterBagItems(this.value)" style="box-sizing:border-box;width:100%;margin:6px 0;padding:8px;">
-  <div id="bag-list" data-tab="${tab}" style="display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow-y:auto; overflow-x:hidden; overflow-anchor:none; padding:5px;">`;
-
-  // 2. displayItems: 인벤토리 + 장착 중인 아이템 합산
-  let displayItems = {};
-  Object.keys(p.inventory).forEach(k => {
-    if((p.inventory[k]||0) > 0) displayItems[k] = { count: p.inventory[k], equipped: false, equippedSlot: null };
-  });
-  Object.keys(p.equip||{}).forEach(sl => {
-    let eqName = p.equip[sl]; if(!eqName) return;
-    if(!displayItems[eqName]) displayItems[eqName] = { count: 0, equipped: true, equippedSlot: sl };
-    else { displayItems[eqName].equipped = true; displayItems[eqName].equippedSlot = sl; }
-  });
-
-  // 3. 아이템 리스트 생성 및 필터링
-  Object.keys(displayItems).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})).forEach(k => {
-    let data = displayItems[k];
-    let count = data.count;
-    let parsed = parseItem(k); let i = parsed ? parsed.base : DB.items[k]; if(!i) return;
-
-    // 탭별 필터링 로직
-    if(G.invTab !== 'all'){
-      const isEquip = ['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(i.type);
-      if(G.invTab === 'cons' && i.type !== '소모품') return;
-      if(G.invTab === 'card' && i.type !== '카드') return;
-      if(G.invTab === 'equip' && !isEquip) return;
-      if(G.invTab === 'etc' && (i.type === '소모품' || i.type === '카드' || isEquip)) return;
-    }
-
-    let isEq = data.equipped;
-    let btn = '';
-    let safeK = k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-    // 퀘스트아이템은 사용/판매 불가 표시
-    if(i.type === '퀘스트아이템') {
-      btn = `<span style="font-size:11px; color:var(--text-dim); padding:4px 6px;">📜 퀘스트</span>`;
-    } else if(i.type === '소모품') {
-      btn = `<button onclick="event.stopPropagation();useItem('${safeK}');showInvModal()" class="m-btn ok">${!i.ammo?'사용':currentArrow(p,DB)===k?'✔ 장전됨':'장전'}</button>`;
-    } else if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(i.type)) {
-      let slotType = data.equippedSlot || (i.type === 'Accessory' ? '악세1' : i.type);
-      btn = `<button onclick="event.stopPropagation();${isEq ? `unequipItem('${slotType}')` : `equipItem('${safeK}')`}" class="m-btn" style="background:${isEq?'var(--red-light)':'var(--green)'}; color:#fff; border:none; padding:4px 8px; border-radius:3px;">${isEq?'해제':'장착'}</button>`;
-    }
-
-    let equipLabel = isEq ? ' <span style="color:var(--blue-light);font-size:11px;font-weight:700;">(장착됨)</span>' : '';
-    let countLabel = count > 0 ? `보유: ${count}` : '장착 중';
-
-    // 행 전체 클릭 시 아이템 상세(능력치·설명) 표시 — 카드 등 액션 버튼이 없는
-    // 아이템도 이걸로 정보를 볼 수 있어야 한다(버튼 클릭은 stopPropagation으로 분리)
-    h += `<div class="bag-row" data-search="${safeK.toLocaleLowerCase().replace(/"/g,'&quot;')}" onclick="showItemDetail('${safeK}')" style="cursor:pointer;border:1px solid ${isEq?'var(--border-gold)':'var(--border)'}; padding:8px; border-radius:4px; display:flex; justify-content:space-between; align-items:center; background:${isEq?'#fdfaf0':'#fff'};">
-      <div style="display:flex; align-items:center; gap:8px;"><span style="font-size:20px;">${i.emoji||'📦'}</span>
-      <div style="line-height:1.2;"><b style="font-size:12px;">${parsed?getItemDisplayName(parsed):k}</b>${equipLabel}<br><span style="font-size:11px; color:var(--text-dim);">${countLabel}</span></div></div>
-      <div>${btn}</div></div>`;
-  });
-
-  openModal('🎒 가방', h + '</div>', [{label:'닫기', action:()=>{}}]);
-  document.getElementById('bag-search').value=G.bagQuery||'';
-  filterBagItems(G.bagQuery||'');
-  document.getElementById('bag-list').scrollTop=(G.bagScroll||{})[tab]||0;
-}
-// ── [ 카드 장착 모달 및 합성 로직 ] ──
-function openCardSlotModal(equipName) {
-  let p = G.player;
-  let parsed = parseItem(equipName);
-  if(!parsed || parsed.slots <= parsed.cards.length) return;
-
-  let h = `<div style="margin-bottom:15px; font-size:12px; color:var(--text);"><b>${equipName}</b> 에 장착할 카드를 선택하세요.<br><span style="color:var(--blue-light);">(남은 슬롯: ${parsed.slots - parsed.cards.length})</span></div>`;
-  let hasCard = false;
-  
-  Object.keys(p.inventory).forEach(k => {
-    let count = p.inventory[k];
-    if(count > 0 && k.includes('카드')) {
-      let cardData = DB.items[k];
-      // 카드의 타겟 부위와 현재 장비 부위가 일치하는지 소드맨
-      if(cardData && cardData.target === parsed.base.type) {
-        hasCard = true;
-        h += `<div style="border:1px solid var(--border); padding:8px; margin-bottom:5px; border-radius:4px; display:flex; justify-content:space-between; align-items:center; background:#f8fbfd;">
-          <div><b>${k}</b> <span style="font-size:11px;color:var(--text-dim); display:block; margin-top:2px;">${cardData.desc}</span></div>
-          <button onclick="compoundCard('${equipName}', '${k}')" style="background:var(--gold);color:#fff;border:none;padding:4px 10px;border-radius:3px;cursor:pointer;font-weight:bold;">장착</button>
-        </div>`;
+// 획득 시각이 없는 옛 저장은 동순위. 같은 종류를 다시 얻으면 순서를 갱신한다.
+const watchedBags=new WeakSet();
+function watchBag(p){
+  if(!p.inventory || watchedBags.has(p.inventory)) return;
+  p.inventory=new Proxy(p.inventory,{
+    set(inv,k,n){
+      if(n>(inv[k]||0) && !returningGear){
+        p.bagOrder=p.bagOrder||{};
+        p.bagSerial=(p.bagSerial||0)+1;
+        p.bagOrder[k]=p.bagSerial;
       }
+      inv[k]=n;
+      return true;
     }
   });
-  if(!hasCard) h += `<div style="color:var(--red); font-size:11px; text-align:center; padding:10px;">장착 가능한 카드가 인벤토리에 없습니다.<br>(카드 아이템의 부위 설명을 확인하세요)</div>`;
-  openModal('🃏 카드 합성', h, [{label:'취소', action:()=>{showInvModal();}}]);
+  watchedBags.add(p.inventory);
 }
 
-function compoundCard(equipName, cardName) {
-  let p = G.player;
-  if(!p.inventory[cardName] || p.inventory[cardName] <= 0) return;
-
-  let parsed = parseItem(equipName);
-  let cardBaseName = cardName.replace(' 카드', '');
-  let newCards = [...parsed.cards, cardBaseName];
-  let newEquipName = buildEquipKey(parsed.baseName, parsed.slots, newCards, parsed.refine);
-
-  // 장착 중인 장비인지 확인
-  let equippedSlot = Object.keys(p.equip || {}).find(sl => p.equip[sl] === equipName);
-
-  if (equippedSlot) {
-    // 장착 중: equip 슬롯의 이름만 교체
-    p.equip[equippedSlot] = newEquipName;
-  } else {
-    // 인벤토리에 있는 경우
-    if(!p.inventory[equipName] || p.inventory[equipName] <= 0) return;
-    p.inventory[equipName]--;
-    p.inventory[newEquipName] = (p.inventory[newEquipName] || 0) + 1;
+function carryBagFlags(p,oldKey,newKey){
+  for(const map of [p.bagStars,p.sellLocked]){
+    if(map?.[oldKey]) map[newKey]=true;
   }
-
-  p.inventory[cardName]--;
-  let logDisplayName = getItemDisplayName(parseItem(newEquipName));
-  log(`✨ <b>[카드 합성 성공]</b> 장비에 카드를 박아넣어 <b style="color:var(--gold-light);">${logDisplayName}</b>(이)가 완성되었습니다!`, 'gold');
-  showInvModal(G.invTab);
+  if(p.bagPolicy?.[oldKey]==='keep') p.bagPolicy[newKey]='keep';
+}
+function gearScore(key){
+  const pr=parseItem(key), it=pr?.base;
+  if(!it) return 0;
+  return it.type==='무기'?(it.atk||0)+pr.refine*([0,2,3,5,7][it.weaponLv||1]||2):(it.def||0)+pr.refine;
+}
+const bagEffects={
+  '공격':/공격|ATK|MATK|피해|데미지|대미지|크리티컬|명중|HIT|ASPD|CRI/i,
+  '방어':/방어|DEF|회피|FLEE|저항|내성|받는|감소|무효/i,
+  '속성':/속성|화속|수속|풍속|지속성/,
+  '능력치':/STR|AGI|VIT|DEX|INT|LUK|스탯|MaxHP|MaxSP/i,
+  '상태이상':/상태이상|상태 이상|중독|독 |침묵|빙결|동빙|스턴|기절|저주|암흑|석화|수면|혼란|출혈|발화/,
+  '회복':/회복|흡수|재생/
+};
+function bagUseType(it){
+  if(it.heal||it.healMin||it.spHeal||it.spHealMin||['hp','sp','cure','full','half','antidote'].includes(it.effect)||/회복|치료/.test(it.desc)) return '회복';
+  if(it.buff||it.effect==='aspd'||/증가|향상|상승|버프|강화|초간|분간/.test(it.desc)) return '버프';
+  return '기타';
+}
+function bagPart(it){
+  const type=it.type==='카드'?it.target:it.type;
+  return type?.startsWith('투구')?'투구':type==='Accessory'?'장신구':type||'공용';
+}
+function bagRows(p,tab,catalog){
+  const locations=gearLocations(p);
+  const targets=new Set();
+  for(const {key} of locations){
+    const pr=parseItem(key);
+    if(pr?.base&&pr.slots>pr.cards.length&&bagCategory(pr.base)==='equip') targets.add(pr.base.type);
+  }
+  const rows=[];
+  for(const loc of catalog||locations){
+    const {key,worn}=loc;
+    if(worn!==(tab==='worn')) continue;
+    const pr=parseItem(key), it=pr?.base||DB.items[key]||(catalog?{type:'기타'}:null);
+    if(!it) continue;
+    const kind=bagCategory(it);
+    if(tab!=='all'&&tab!=='worn'&&kind!==tab) continue;
+    const name=pr?getItemDisplayName(pr):key;
+    const row={loc,it,pr,kind,name,star:!!p.bagStars?.[key],part:bagPart(it),score:0,
+      text:[key,name,it.desc,bagPart(it),...(pr?.cards||[]).map(c=>DB.items[c+' 카드']?.desc)].join(' ').toLowerCase()};
+    if(kind==='equip'&&!worn){
+      const check=resolveEquipSlot(p,it);
+      row.ready=!check.blocked&&!!check.slot;
+      row.delta=gearScore(key)-gearScore(p.equip?.[check.slot]);
+      row.score=row.ready?row.delta>0?3:1:-1;
+    }else if(kind==='card'){
+      row.ready=it.target?targets.has(it.target):targets.size>0;
+      row.score=row.ready?2:0;
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+const bagSorts={best:'추천순',recent:'최근 획득순',name:'이름순',price:'판매가순',refine:'제련순'};
+const bagCollator=new Intl.Collator('ko',{numeric:true});
+function bagCompare(p,sort){
+  return (a,b)=>{
+    const diff=sort==='best'?a.star!==b.star?Number(b.star)-Number(a.star):b.score-a.score:
+      sort==='recent'?(p.bagOrder?.[b.loc.key]||0)-(p.bagOrder?.[a.loc.key]||0):
+      sort==='price'?(b.it.sell||0)-(a.it.sell||0):
+      sort==='refine'?(b.pr?.refine||0)-(a.pr?.refine||0):0;
+    return diff||bagCollator.compare(a.name,b.name);
+  };
+}
+function bagMatches(r,f){
+  if(f.star&&!r.star || f.ready&&!r.ready || f.up&&!(r.ready&&r.delta>0)) return false;
+  if(f.part&&r.part!==f.part || f.use&&bagUseType(r.it)!==f.use) return false;
+  if(f.socket==='빈 소켓'&&!(r.pr.slots>r.pr.cards.length) || f.socket==='카드 장착됨'&&!r.pr.cards.length) return false;
+  if(f.effect){
+    const matches=Object.entries(bagEffects).filter(([,pattern])=>pattern.test(r.it.desc||'')).map(([label])=>label);
+    if(f.effect==='기타'?matches.length:!matches.includes(f.effect)) return false;
+  }
+  return true;
+}
+function bagFilters(tab,f){
+  const select=(key,label,values)=>`<select aria-label="${label}" data-filter="${key}"><option value="">${label}</option>${values.map(v=>`<option ${f[key]===v?'selected':''}>${v}</option>`).join('')}</select>`;
+  const check=(key,label)=>`<label><input type="checkbox" data-filter="${key}" ${f[key]?'checked':''}>${label}</label>`;
+  let h=check('star','즐겨찾기');
+  if(['equip','worn','card'].includes(tab)) h+=select('part','전체 부위',['무기','방패','투구','갑옷','걸칠것','신발','장신구',...(tab==='card'?['공용']:[])]);
+  if(tab==='equip'||tab==='worn') h+=select('socket','전체 소켓',['빈 소켓','카드 장착됨']);
+  if(tab==='equip') h+=check('ready','장착 가능')+check('up','ATK·DEF 상승');
+  if(tab==='card') h+=select('effect','전체 효과',[...Object.keys(bagEffects),'기타'])+check('ready','지금 끼울 수 있음');
+  if(tab==='cons') h+=select('use','전체 용도',['회복','버프','기타']);
+  return h+'<button id="bag-clear">초기화</button>';
+}
+// 가방과 같은 검색·분류·비교 규칙. 목록을 다시 그려도 선택은 각 거래 화면이 소유한다.
+function mountTradeList(root,keys,options){
+  const {state,qty,row,bind,changed,rare,price,buy}=options;
+  const p=G.player;
+  const rows=bagRows(p,'all',keys.map(key=>({key,worn:false})));
+  const categories={all:'전체',cons:'소모품',equip:'장비',card:'카드',etc:'기타'};
+  if(rare) categories.rare='희귀';
+  const sorts={best:'추천순',name:'이름순',price:buy?'구매가순':'판매가순',weight:'무게순',count:'수량순',refine:'제련순'};
+  if(!buy&&options.listId!=='svc-wh-box') sorts.recent='최근 획득순';
+  state.category??='all';
+  state.filters??={};
+  state.sort??='best';
+  state.limit??=60;
+  const opts=(values,value)=>Object.entries(values).map(([k,v])=>`<option value="${k}" ${k===value?'selected':''}>${v}</option>`).join('');
+  root.innerHTML=`<div class="trade-tools">
+    <input type="search" aria-label="이름·효과 검색" placeholder="이름·효과 검색" value="${bagText(state.query)}">
+    <select aria-label="분류">${opts(categories,state.category)}</select>
+    <select aria-label="정렬">${opts(sorts,state.sort)}</select>
+    </div><div class="trade-summary"><span></span><button type="button" class="trade-filter"></button><button type="button" class="trade-density"></button></div>
+    <div class="trade-filters" ${state.open?'':'hidden'}></div>
+    <div class="trade-list" ${options.listId?'id="'+options.listId+'"':''}></div>`;
+  const find=q=>root.querySelector(q);
+  const list=find('.trade-list'), panel=find('.trade-filters'), filter=find('.trade-filter');
+  const [query,category,sort]=find('.trade-tools').children;
+  let filtered=[];
+  function controls(){
+    const tab=state.category, f=state.filters;
+    panel.innerHTML=bagFilters(tab,f).replace('id="bag-clear"','class="trade-clear"')+
+      (buy?`<label><input type="checkbox" data-filter="afford" ${f.afford?'checked':''}>구매 가능</label>`:'');
+    panel.querySelector('.trade-clear').onclick=()=>{
+      state.filters={};state.query=query.value='';state.category=category.value='all';
+      controls();draw(true);
+    };
+  }
+  function draw(reset=false){
+    if(reset){state.limit=60;state.scroll=0;}
+    const f=state.filters, terms=(state.query||'').toLowerCase().trim().split(/\s+/);
+    const matches=rows.filter(r=>{
+      const key=r.loc.key;
+      if(state.category==='rare'?!rare?.(key):state.category!=='all'&&r.kind!==state.category) return false;
+      if(f.afford&&!(price(key)>0&&price(key)<=p.zeny)) return false;
+      return bagMatches(r,f)&&terms.every(t=>r.text.includes(t));
+    });
+    const metric=state.sort==='weight'?r=>qty(r.loc.key)*(r.it.weight||0):
+      state.sort==='count'?r=>qty(r.loc.key):
+      state.sort==='price'&&price?r=>price(r.loc.key):null;
+    matches.sort(metric?(a,b)=>metric(b)-metric(a)||bagCollator.compare(a.name,b.name):bagCompare(p,state.sort));
+    filtered=matches.map(r=>r.loc.key);
+    const visible=filtered.slice(0,state.limit);
+    const active=Object.values(f).filter(Boolean).length;
+    filter.textContent=active?'필터 '+active:'필터';
+    filter.setAttribute('aria-expanded',!!state.open);
+    find('.trade-density').textContent=state.compact?'일반 보기':'간략 보기';
+    find('.trade-summary span').textContent=filtered.length+' / '+keys.length+'종';
+    root.classList.toggle('trade-compact',!!state.compact);
+    list.innerHTML=visible.map((key,i)=>row(key,i,matches[i])).join('')||
+      `<div class="bag-empty">${keys.length?'조건에 맞는 물품이 없습니다.':'물품이 없습니다.'}</div>`;
+    if(visible.length<filtered.length){
+      list.insertAdjacentHTML('beforeend',`<button class="m-btn trade-more">더 보기 · ${visible.length} / ${filtered.length}</button>`);
+      list.lastElementChild.onclick=()=>{state.limit+=60;draw()};
+    }
+    bind?.(list,visible,filtered);
+    list.scrollTop=state.scroll||0;
+    changed?.(filtered);
+  }
+  list.onscroll=()=>{state.scroll=list.scrollTop};
+  query.oninput=()=>{state.query=query.value;draw(true)};
+  category.onchange=()=>{state.category=category.value;state.filters={};controls();draw(true)};
+  sort.onchange=()=>{state.sort=sort.value;draw(true)};
+  filter.onclick=()=>{state.open=!state.open;panel.hidden=!state.open;filter.setAttribute('aria-expanded',state.open)};
+  panel.onchange=({target:t})=>{state.filters[t.dataset.filter]=t.type==='checkbox'?t.checked:t.value;draw(true)};
+  find('.trade-density').onclick=()=>{state.compact=!state.compact;draw()};
+  controls();draw();
+  return {refresh:()=>draw(),filtered:()=>filtered};
+}
+function bagRowHtml(r,index,p){
+  const {loc:{key,worn,slot},pr,it,name,star,delta}=r;
+  const count=worn?1:p.inventory[key];
+  const action=worn?'해제':bagAction(it,key);
+  const bonus=it.type==='Accessory'?bagHint(null,it):'';
+  const diff=delta?`<em class="${delta>0?'gain':''}">${delta>0?'↑':'↓'}${Math.abs(delta)}</em>`:'';
+  const hint=r.kind==='equip'&&!worn?
+    `${it.type==='무기'?'ATK':'DEF'} ${gearScore(key)} ${diff}${bonus?' · '+bagText(bonus):''}${pr.slots?' · 빈 소켓 '+(pr.slots-pr.cards.length)+'/'+pr.slots:''}${r.ready?'':' · 장착 불가'}`:bagText(bagHint(pr,it));
+  return `<div class="bag-row${worn?' worn':''}" data-row="${index}">
+    <button class="bag-star" aria-label="${bagText(name)} 즐겨찾기" aria-pressed="${star}">${star?'★':'☆'}</button>
+    <button class="bag-info"><span>${it.emoji||'📦'}</span><span>
+      <b>${bagText(name)}</b> <span class="bag-qty">${worn?slot:'×'+count}</span>
+      <small>${hint}</small><small class="bag-meta">${it.weight!=null?'무게 '+Math.round(it.weight*count*100)/100:''}${star?' · 일괄 보호':p.sellLocked?.[key]?' · 판매 보호':''}</small>
+    </span></button>
+    ${action?`<button class="m-btn ${worn?'danger':'ok'}" ${r.kind==='equip'&&!worn&&!r.ready?'disabled':''}>${action}</button>`:''}</div>`;
+}
+function showInvModal(tab=G.invTab||'all'){
+  rememberBagView();
+  const p=G.player;
+  watchBag(p);
+  G.invTab=tab;
+  const views=G.bagViews||(G.bagViews={});
+  const view=views[tab]||(views[tab]={query:'',filters:{},sort:'best',limit:60});
+  const rows=bagRows(p,tab);
+  const worn=Object.values(p.equip||{}).filter(Boolean).length;
+  const tabs=[['all','전체'],['cons','소모품'],['equip','장비'],['card','카드'],['etc','기타'],['worn','착용 '+worn]];
+  const h=`<div class="bag-head"><span>무게 ${weightHtml(G._weight||weightInfo(calcStats()))}</span>
+    <button id="bag-density">${p.bagCompact?'일반 보기':'간략 보기'}</button></div>
+    <div class="bag-tabs">${tabs.map(([key,label])=>`<button data-bag-tab="${key}" class="bag-tab${key===tab?' active':''}">${label}</button>`).join('')}</div>
+    <div class="bag-tools"><input id="bag-search" type="search" aria-label="소지품 검색" placeholder="이름·효과 검색" value="${bagText(view.query)}">
+    <select id="bag-sort" aria-label="정렬">${Object.entries(bagSorts).map(([key,label])=>`<option value="${key}" ${view.sort===key?'selected':''}>${label}</option>`).join('')}</select>
+    <button id="bag-filter">필터</button></div>
+    <div id="bag-filters" ${view.open?'':'hidden'}>${bagFilters(tab,view.filters)}</div>
+    <div id="bag-count"></div><div id="bag-list" data-tab="${tab}" class="${p.bagCompact?'compact':''}"></div>`;
+  openModal('🎒 가방',h,[{label:'닫기',action:()=>{}}]);
+  const list=$('bag-list');
+  let matches=[];
+  function draw(reset=true){
+    if(reset) view.limit=60;
+    const terms=view.query.toLowerCase().trim().split(/\s+/);
+    matches=rows.filter(r=>bagMatches(r,view.filters)&&terms.every(q=>r.text.includes(q)));
+    matches.sort(bagCompare(p,view.sort));
+    const n=Object.values(view.filters).filter(Boolean).length;
+    $('bag-filter').classList.toggle('active',n>0);
+    $('bag-filter').textContent='필터'+(n?' '+n:'');
+    $('bag-filter').setAttribute('aria-expanded',!!view.open);
+    $('bag-count').textContent=(tab==='worn'?'착용 중 ':'보유 ')+matches.length+' / '+rows.length+(tab==='worn'?'칸':'종')+
+      (view.sort==='recent'?' · 기록 없는 항목은 이름순':' · ★ 일괄 판매·보관 제외');
+    list.innerHTML=matches.slice(0,view.limit).map((r,i)=>bagRowHtml(r,i,p)).join('')||
+      '<div class="bag-empty">표시할 아이템이 없습니다.</div>';
+    if(matches.length>view.limit) list.insertAdjacentHTML('beforeend',`<button id="bag-more" class="m-btn">더 보기 · ${view.limit} / ${matches.length}</button>`);
+    if(reset) list.scrollTop=0;
+  }
+  $('modal-body').querySelectorAll('[data-bag-tab]').forEach(b=>b.onclick=()=>showInvModal(b.dataset.bagTab));
+  $('bag-search').oninput=e=>{view.query=e.target.value;draw()};
+  $('bag-sort').onchange=e=>{view.sort=e.target.value;draw()};
+  $('bag-filter').onclick=()=>{view.open=!view.open;$('bag-filters').hidden=!view.open;$('bag-filter').setAttribute('aria-expanded',view.open)};
+  $('bag-filters').onchange=({target:t})=>{view.filters[t.dataset.filter]=t.type==='checkbox'?t.checked:t.value;draw()};
+  $('bag-clear').onclick=()=>{view.filters={};view.query='';list.scrollTop=0;showInvModal(tab)};
+  $('bag-density').onclick=()=>{p.bagCompact=!p.bagCompact;list.classList.toggle('compact',p.bagCompact);$('bag-density').textContent=p.bagCompact?'일반 보기':'간략 보기'};
+  list.onclick=e=>{
+    if(e.target.id==='bag-more'){view.limit+=60;draw(false);return}
+    const row=e.target.closest('[data-row]');
+    if(!row) return;
+    const r=matches[row.dataset.row], {loc}=r;
+    if(e.target.closest('.bag-star')){
+      p.bagStars=p.bagStars||{};
+      if(r.star) delete p.bagStars[loc.key]; else p.bagStars[loc.key]=true;
+      rows.forEach(other=>{if(other.loc.key===loc.key)other.star=!!p.bagStars[loc.key]});
+      draw(false);
+    }else if(e.target.closest('.m-btn')) runBagAction(loc);
+    else showItemDetail(loc.key,loc);
+  };
+  draw(false);
+  list.scrollTop=G.bagScroll?.[tab]||0;
+}
+function bagText(value){
+  return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}
+function gearLocations(p){
+  return Object.entries(p.equip||{}).filter(([,key])=>key).map(([slot,key])=>({key,slot,worn:true}))
+    .concat(Object.keys(p.inventory).filter(k=>p.inventory[k]>0).map(key=>({key,worn:false})));
+}
+function bagCategory(it){
+  if(it.type==='소모품') return 'cons';
+  if(it.type==='카드') return 'card';
+  return it.type==='Accessory'||EQUIP_SLOT_TYPES.includes(it.type)?'equip':'etc';
+}
+function bagAction(it,key){
+  if(it.ammo) return currentArrow(G.player,DB)===key?'✔ 장전됨':'장전';
+  return {cons:'사용',card:'끼우기',equip:'장착'}[bagCategory(it)];
+}
+function bagHint(pr,it){
+  const description=String(it.desc||'').replace(/<[^>]*>/g,'').trim();
+  const effect=description.length>42?description.slice(0,41)+'…':description;
+  const hints=[];
+  if(it.type==='카드') hints.push(it.target==='Accessory'?'장신구':it.target?.replace('_',' ')||'공용');
+  if(it.atk && pr && it.type!=='카드') hints.push('ATK '+it.atk);
+  if(it.def && pr && it.type!=='카드') hints.push('DEF '+it.def);
+  if(pr?.slots) hints.push('빈 소켓 '+(pr.slots-pr.cards.length)+'/'+pr.slots);
+  if(it.healMin) hints.push('HP '+it.healMin+'~'+it.healMax+' 회복');
+  else if(effect && (hints.length<2 || it.type==='카드')) hints.push(effect);
+  return hints.join(' · ');
+}
+function runBagAction(loc){
+  const {key,slot,worn,source}=loc, it=parseItem(key)?.base||DB.items[key];
+  if(worn) return unequipItem(slot,source==='equip');
+  if(it.type==='소모품'){ useItem(key); showInvModal(); return; }
+  if(it.type==='카드') return showCardCompoundModal(key);
+  if(it.type==='Accessory'&&!slot) return showItemDetail(key,{...loc,slot:G.player.equip?.악세1?'악세2':'악세1'});
+  equipItem(key,slot,source==='equip');
 }
 // ── 던전 접근 잠금 설정 ─────────────────────────────────────────────
 const DUNGEON_LOCKS = {
@@ -10465,9 +10736,9 @@ const EQUIP_COMPARE_STAT_FIELDS = [
   ['HIT','hit'], ['FLEE','flee'], ['CRIT','crit'], ['PD','pd'],
   ['MaxHP','maxHp'], ['MaxSP','maxSp'], ['HP 자연회복','hpRegen'], ['SP 자연회복','spRegen'],
 ];
-function getEquipmentComparison(candidateKey, it){
+function getEquipmentComparison(candidateKey, it, preferred){
   let p = G.player;
-  let resolved = resolveEquipSlot(p, it);
+  let resolved = resolveEquipSlot(p, it, preferred);
   if(resolved.blocked) return { blocked: true, reason: resolved.reason, slot: resolved.slot };
   let slot = resolved.slot;
   if(!slot) return { blocked: false, slot: null };
@@ -10517,9 +10788,9 @@ function _eqCmpDiffSpan(diff, goodWhenPositive){
   let sign = diff>0?'+':'';
   return `<b style="color:${color}">${sign}${diff}</b>`;
 }
-function renderEquipmentCompareHtml(candidateKey, it){
+function renderEquipmentCompareHtml(candidateKey, it, preferred){
   let cmp;
-  try{ cmp = getEquipmentComparison(candidateKey, it); }catch(e){ return ''; }
+  try{ cmp = getEquipmentComparison(candidateKey, it, preferred); }catch(e){ return ''; }
   if(!cmp) return '';
   if(cmp.blocked){
     return `<div class="eqcmp-box"><div class="eqcmp-blocked">⛔ 장착 불가 — ${cmp.reason}</div></div>`;
@@ -10604,18 +10875,11 @@ function toggleEqCmpBody(hdrEl){
 // 제거했다 — 계산 로직이 인벤토리/상점 어디서든 정확히 하나(getEquipmentComparison)다.
 
 /** 목록용 저비용 미리보기(핵심 스탯 1개, 카드·버프 미반영) — 정확한 전체 비교는 상세영역의 renderEquipmentCompareHtml() */
-function shopEquipQuickHint(it){
+function shopEquipQuickHint(it,key){
   if(!SHOP_EQUIP_TYPES.includes(it.type)) return '';
-  let p=G.player; let cur=(p.equip||{})[it.type];
-  if(!cur) return '';
-  let curIt=(parseItem(cur)||{}).base;
-  if(!curIt) return '';
-  let label=null, d=0;
-  if(it.type==='무기'){ d=(it.atk||0)-(curIt.atk||0); label='ATK'; }
-  else if(it.def!=null || curIt.def!=null){ d=(it.def||0)-(curIt.def||0); label='DEF'; }
-  if(label===null || d===0) return '';
-  let cl=d>0?'#2e7d32':'#c62828';
-  return `<div style="font-size:11px;color:${cl};">현재 장비 대비 ${label} ${d>0?'+':''}${d}</div>`;
+  const slot=resolveEquipSlot(G.player,it).slot;
+  const score=gearScore(key),delta=score-gearScore(G.player.equip?.[slot]);
+  return (it.type==='무기'?'ATK ':'DEF ')+score+(delta?' ('+(delta>0?'+':'')+delta+')':'');
 }
 
 /** 아이템 한 종류를 N개 판매 — 판매 로직 공통 처리 (인벤토리 차감 + 제니 지급) */
@@ -10631,246 +10895,168 @@ function sellItemUnits(itemName, unitPrice, units){
   return gain;
 }
 
-function shopBuyPriceOf(itemName){
-  let it=DB.items[itemName]; if(!it) return 0;
-  let dcLv=getEffectiveSkills(G.player, calcStats())["디스카운트"]||0; // 파이어럿 스켈 카드 포함
-  return dcLv>0?Math.floor((it.buy||0)*(1-dcLv*0.024)):(it.buy||0);
+function shopSkills(){
+  return getEffectiveSkills(G.player,calcStats());
 }
-function shopSellPriceOf(itemName, it){
-  let ocLv=getEffectiveSkills(G.player, calcStats())["오버챠지"]||0; // 상인 입문서 포함
-  return ocLv>0?Math.floor((it.sell||0)*(1+ocLv*0.024)):(it.sell||0);
+function shopBuyPriceOf(key,skills=shopSkills()){
+  return Math.floor((DB.items[key]?.buy||0)*(1-(skills['디스카운트']||0)*0.024));
+}
+function shopSellPriceOf(key,it,skills=shopSkills()){
+  return Math.floor((it.sell||0)*(1+(skills['오버챠지']||0)*0.024));
 }
 function shopMaxBuyQty(price){
-  let p=G.player;
-  if(!(price>0)) return 999; // 가격 미정/무료 방어값
-  return Math.max(0, Math.floor(p.zeny/price));
+  return price>0?Math.floor(G.player.zeny/price):0;
 }
-
-// ── 상점 상태 (탭·선택 아이템·거래 수량·판매 다중선택·필터) 단일 객체 ──
-let shopState = { npc:null, npcData:null, tab:'buy', selected:null, qty:0, sel:{}, sellFilter:'all', _lastNpc:undefined };
-
-function showShopModal(npcName, npcData){
-  let p=G.player;
-  shopState.npc=npcName; shopState.npcData=npcData;
-  // NPC가 바뀌면 이전 선택·수량·다중선택 상태 초기화 (탭은 유지)
-  if(shopState._lastNpc!==npcName){ shopState._lastNpc=npcName; shopState.selected=null; shopState.qty=0; shopState.sel={}; shopState.sellFilter='all'; }
-  let tab=shopState.tab;
-
-  // 목록 리렌더로 스크롤이 맨 위로 튕기지 않도록 위치 보존
-  let prevListEl=document.getElementById('shop-list');
-  let savedScroll=prevListEl?prevListEl.scrollTop:0;
-
-  let h=npcData.dialog?`<div style="text-align:center;margin-bottom:8px;font-size:11px;color:var(--text-dim);font-style:italic;">"${npcData.dialog}"</div>`:'';
-
-  h+=`<div style="display:flex;border-bottom:1px solid var(--border);margin-bottom:8px;">
-    <div onclick="shopSetTab('buy')" style="flex:1;text-align:center;padding:6px;cursor:pointer;border-bottom:2px solid ${tab==='buy'?'var(--blue-light)':'transparent'};color:${tab==='buy'?'var(--blue-light)':'var(--text-dim)'};font-weight:bold;font-size:11px;">🛒 구매</div>
-    <div onclick="shopSetTab('sell')" style="flex:1;text-align:center;padding:6px;cursor:pointer;border-bottom:2px solid ${tab==='sell'?'var(--gold)':'transparent'};color:${tab==='sell'?'var(--gold)':'var(--text-dim)'};font-weight:bold;font-size:11px;">💰 판매</div>
-  </div>`;
-
-  h+=`<div style="font-size:11px;margin-bottom:8px;text-align:right;">보유 제니: <b style="color:var(--gold-light)">${p.zeny.toLocaleString()} z</b></div>`;
-
-  h+=`<div class="shop-grid">
-    <div class="shop-list-pane">${tab==='buy'?renderShopBuyList():renderShopSellList()}</div>
-    <div class="shop-detail-pane" id="shop-detail">${renderShopDetail()}</div>
-  </div>`;
-
-  openModal(`${npcData.emoji||''} ${npcName}`, h, [{label:'닫기',action:()=>{ shopState.tab='buy'; }}]);
-
-  let newListEl=document.getElementById('shop-list');
-  if(newListEl) newListEl.scrollTop=savedScroll;
+function shopStock(npc){
+  return npc?.sells||DB.shops?.[npc?.shopId]||[];
 }
-
-function shopSetTab(t){
-  shopState.tab=t; shopState.selected=null;
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
+function shopProtected(p,key){
+  const pr=parseItem(key);
+  return !!(p.bagStars?.[key]||p.sellLocked?.[key]||pr?.refine||pr?.cards.length);
 }
-
-/** 아이템 선택 — 구매는 기본 수량 1(제니 부족 시 0), 판매는 기본 전량(MAX) */
-function shopSelectItem(itemName){
-  shopState.selected=itemName;
-  if(shopState.tab==='buy'){
-    shopState.qty=Math.min(1, shopMaxBuyQty(shopBuyPriceOf(itemName)));
-  } else {
-    shopState.qty=G.player.inventory[itemName]||0;
-  }
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
+let shopState={};
+function showShopModal(npc,npcData){
+  shopState={npc,npcData,tab:'buy',views:{buy:{},sell:{}},sel:{}};
+  drawShop();
 }
-
-/** 수량 조작(입력/스테퍼/MAX) — 상세 영역만 갱신, 목록·스크롤에 영향 없음 */
+function shopSetTab(tab){
+  shopState.tab=tab;
+  shopState.selected=null;
+  shopState.qty=0;
+  shopState.sel={};
+  drawShop();
+}
+function drawShop(){
+  const p=G.player,s=shopState,buy=s.tab==='buy',skills=shopSkills();
+  const keys=buy?shopStock(s.npcData):getSellableItems(p);
+  const prices=new Map(keys.map(k=>[k,buy?shopBuyPriceOf(k,skills):shopSellPriceOf(k,parseItem(k)?.base||DB.items[k],skills)]));
+  s.prices=prices;
+  const html=`<div class="shop-tabs">
+    <button aria-pressed="${buy}" onclick="shopSetTab('buy')">구매</button>
+    <button aria-pressed="${!buy}" onclick="shopSetTab('sell')">판매</button>
+    <strong>${p.zeny.toLocaleString()} z</strong></div>
+    ${s.npcData.dialog?`<small class="trade-greeting">${bagText(s.npcData.dialog)}</small>`:''}
+    <div class="shop-grid"><div class="shop-list-pane">
+      <div id="shop-catalog"></div>
+      ${buy?'':`<div class="sell-tools">
+        <button onclick="shopSelectVisible()">분류 전체 선택</button>
+        <button onclick="shopSelectJunk()">잡동사니</button>
+        <button onclick="shopSelectByPolicy()">방침대로 선택</button>
+        <button onclick="shopClearSelection()">선택 해제</button></div>
+        <small>검색 결과 안에서 선택 · ★·잠금·제련·카드 장착품 제외</small>
+        <div class="sell-footer"><span id="shop-sel-summary"></span>
+        <button id="shop-sell-selected-btn" class="m-btn ok" onclick="shopSellSelected()">선택 목록 확인</button></div>`}
+    </div><div class="shop-detail-pane" id="shop-detail"></div></div>`;
+  openModal((s.npcData.emoji||'')+' '+s.npc,html,[{label:'닫기',action:()=>{s.selected=null;s.sel={}}}]);
+  s.list=mountTradeList($('shop-catalog'),keys,{
+    listId:'shop-list',state:s.views[s.tab],buy,price:k=>prices.get(k),qty:k=>p.inventory[k]||0,
+    row:(key,i,r)=>{
+      const price=prices.get(key),n=p.inventory[key]||0,protectedItem=!buy&&shopProtected(p,key);
+      const eq=equippedCountOf(p,key);
+      const check=buy?'':protectedItem?(p.sellLocked?.[key]&&!r.star&&!r.pr.refine&&!r.pr.cards.length?'':'🔒'):`<input type="checkbox" aria-label="${bagText(r.name)} 판매 선택" ${s.sel[key]?'checked':''}>`;
+      const lock=!buy&&['equip','card'].includes(r.kind)&&!p.bagStars?.[key]&&!r.pr.refine&&!r.pr.cards.length?
+        `<button class="trade-lock" aria-label="판매 보호 전환">${p.sellLocked?.[key]?'🔒':'🔓'}</button>`:'';
+      const hint=r.kind==='equip'?shopEquipQuickHint(r.it,key):bagText(bagHint(r.pr,r.it));
+      return `<div class="trade-row" data-index="${i}">${check}
+        <button class="trade-select"><span><b>${r.star?'★ ':''}${bagText(r.name)}</b>
+        <small class="trade-extra">${hint} ${equipReqHtml(r.it)}</small>
+        ${eq?`<small>착용 ${eq}개 별도</small>`:''}</span>
+        <span>${price.toLocaleString()} z<small>${buy?'보유 ': '×'}${n}</small>
+        ${buy&&r.it.buy>price?`<small class="trade-extra"><s>${r.it.buy.toLocaleString()} z</s></small>`:''}</span></button>${lock}</div>`;
+    },
+    bind:(list,visible)=>{
+      s.visible=visible;
+      list.onclick=e=>{
+        const el=e.target.closest('.trade-row');
+        if(!el) return;
+        const k=visible[el.dataset.index];
+        if(e.target.matches('input')){
+          if(e.target.checked) s.sel[k]=true;else delete s.sel[k];
+          shopUpdateSellFooter();
+        }else if(e.target.closest('.trade-lock')) shopToggleLock(k);
+        else shopSelectItem(k);
+      };
+    },
+    changed:filtered=>{
+      s.filtered=new Set(filtered);
+      for(const k of Object.keys(s.sel)) if(!s.filtered.has(k)||shopProtected(p,k)) delete s.sel[k];
+      if(!s.filtered.has(s.selected)) s.selected=null;
+      shopRefreshDetail();
+      if(!buy) shopUpdateSellFooter();
+    }
+  });
+}
+function shopSelectItem(key){
+  if(!shopState.filtered.has(key)) return;
+  shopState.selected=key;
+  shopState.qty=shopState.tab==='buy'?Math.min(1,shopCurrentMaxQty()):shopCurrentMaxQty();
+  shopRefreshDetail();
+  if(matchMedia('(max-width:700px)').matches) $('modal-body').scrollTop=0;
+}
 function shopRefreshDetail(){
-  let el=document.getElementById('shop-detail');
-  if(el) el.innerHTML=renderShopDetail();
+  const s=shopState, el=$('shop-detail');
+  if(!el) return;
+  el.innerHTML=s.selected?`<button class="m-btn" onclick="shopState.selected=null;shopRefreshDetail()">‹ 목록으로</button>`+renderShopDetail():'';
+  document.querySelectorAll('#shop-list .trade-row').forEach(r=>r.classList.toggle('chosen',s.selected===s.visible[r.dataset.index]));
 }
 function shopCurrentMaxQty(){
-  let itemName=shopState.selected; if(!itemName) return 0;
-  return shopState.tab==='buy' ? shopMaxBuyQty(shopBuyPriceOf(itemName)) : (G.player.inventory[itemName]||0);
+  const s=shopState;
+  return s.tab==='buy'?shopMaxBuyQty(s.prices.get(s.selected)):G.player.inventory[s.selected]||0;
 }
 function shopSetTradeQty(val){
-  if(!shopState.selected) return;
-  let maxQty=shopCurrentMaxQty();
-  let q=parseInt(val); if(isNaN(q)) q=0;
-  shopState.qty=Math.max(0,Math.min(maxQty,q));
-  shopRefreshDetail();
+  const s=shopState;
+  if(!s.selected) return;
+  const max=shopCurrentMaxQty();
+  s.qty=Math.max(0,Math.min(max,Math.trunc(Number(val))||0));
+  const root=$('shop-detail'), input=root.querySelector('input[type=number]');
+  if(val!==''||input!==document.activeElement) input.value=s.qty;
+  root.querySelector('[onclick="shopStepQty(-1)"]').disabled=s.qty===0;
+  root.querySelector('[onclick="shopStepQty(1)"]').disabled=s.qty>=max;
+  const total=s.prices.get(s.selected)*s.qty, buy=s.tab==='buy';
+  root.querySelector('.trade-total').textContent=total.toLocaleString()+' z';
+  if(buy) root.querySelector('.trade-balance').textContent=G.player.zeny.toLocaleString()+' → '+(G.player.zeny-total).toLocaleString()+' z';
+  const btn=root.querySelector('.trade-submit');
+  btn.disabled=!s.qty||(!buy&&!!G.player.bagStars?.[s.selected]);
+  btn.textContent=s.qty+'개 '+(buy?'구매':'판매 확인');
 }
-function shopStepQty(delta){
-  if(!shopState.selected) return;
-  let maxQty=shopCurrentMaxQty();
-  shopState.qty=Math.max(0,Math.min(maxQty,(shopState.qty||0)+delta));
-  shopRefreshDetail();
+function shopStepQty(delta){shopSetTradeQty(shopState.qty+delta)}
+function shopMaxTradeQty(){shopSetTradeQty(shopCurrentMaxQty())}
+function shopClearSelection(){
+  shopState.sel={};
+  shopState.list.refresh();
 }
-function shopMaxTradeQty(){
-  if(!shopState.selected) return;
-  shopState.qty=shopCurrentMaxQty();
-  shopRefreshDetail();
-}
-
-// ── 좌측: 구매 목록 ──
-function renderShopBuyList(){
-  // [길드·상점 분리 v0.1] 인라인 sells가 없으면 shopId로 db-shops.json 목록을 참조한다
-  // (예: 크리스토퍼/폴 스패너가 blacksmith_supply를 공유).
-  let p=G.player; let sells=(shopState.npcData&&shopState.npcData.sells)||(shopState.npcData&&shopState.npcData.shopId&&DB.shops&&DB.shops[shopState.npcData.shopId])||[];
-  let h=`<div id="shop-list" style="display:flex;flex-direction:column;gap:5px;max-height:50vh;overflow-y:auto;">`;
-  if(!sells.length) h+=`<div style="color:var(--text-dim);text-align:center;padding:20px;font-size:11px;">판매 중인 상품이 없습니다.</div>`;
-  sells.forEach(itemName=>{
-    let it=DB.items[itemName]; if(!it) return;
-    let dcLv=getEffectiveSkills(p, calcStats())["디스카운트"]||0;
-    let price=shopBuyPriceOf(itemName);
-    let owned=p.inventory[itemName]||0;
-    let sel=shopState.selected===itemName;
-    h+=`<div onclick="shopSelectItem('${itemName}')" style="display:flex;align-items:center;gap:8px;padding:7px 8px;background:#fff;border:1px solid ${sel?'var(--blue-light)':'var(--border)'};border-radius:4px;cursor:pointer;">
-      <span style="font-size:18px;">${it.emoji||'📦'}</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:12px;font-weight:bold;">${itemName}</div>
-        <div style="font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.desc||''}</div>
-        ${equipReqHtml(it)}${shopEquipQuickHint(it)}
-      </div>
-      <div style="text-align:right;flex-shrink:0;">
-        ${dcLv>0?`<div style="font-size:11px;color:var(--text-dim);text-decoration:line-through;">${(it.buy||0).toLocaleString()}z</div>`:''}
-        <div style="font-size:12px;color:var(--gold);font-weight:bold;">${price.toLocaleString()} z</div>
-        <div style="font-size:11px;color:var(--text-dim);">보유 ${owned}</div>
-      </div>
-    </div>`;
-  });
-  h+=`</div>`;
-  return h;
-}
-
-// ── 좌측: 판매 목록 (필터 + 다중선택 체크박스 + 잠금) ──
-function renderShopSellList(){
-  let p=G.player;
-  let sellable=getSellableItems(p);
-  let filter=shopState.sellFilter||'all';
-  let filtered=sellable.filter(k=>{
-    let pr=parseItem(k); let it=pr?pr.base:DB.items[k]; if(!it) return false;
-    if(filter==='junk') return isJunkType(it.type);
-    if(filter==='equip') return SHOP_EQUIP_TYPES.includes(it.type);
-    if(filter==='consume') return it.type==='소모품';
-    if(filter==='card') return it.type==='카드';
-    return true;
-  });
-
-  let h=`<div style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap;align-items:center;">`;
-  [['all','전체'],['junk','잡동사니'],['equip','장비'],['consume','소모품'],['card','카드']].forEach(([key,label])=>{
-    h+=`<button onclick="shopSetSellFilter('${key}')" style="padding:3px 8px;font-size:11px;border-radius:10px;border:1px solid ${filter===key?'var(--gold)':'var(--border)'};background:${filter===key?'var(--gold)':'#fff'};color:${filter===key?'#fff':'var(--text-dim)'};cursor:pointer;">${label}</button>`;
-  });
-  h+=`<button onclick="shopSelectJunk()" style="margin-left:auto;padding:3px 8px;font-size:11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-dim);cursor:pointer;white-space:nowrap;">잡동사니 모두 선택</button><button onclick="shopSelectByPolicy()" title="카프라 창고의 🧹 가방 정리에서 「판매」로 정한 아이템을 한 번에 선택합니다" style="padding:3px 8px;font-size:11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text-dim);cursor:pointer;white-space:nowrap;">📋 방침대로 선택</button></div>`;
-
-  if(!sellable.length){
-    h+=`<div style="color:var(--text-dim);text-align:center;padding:20px;font-size:11px;">판매 가능한 아이템이 없습니다.</div>`;
-    return h;
+function shopSelectVisible(predicate=()=>true){
+  const s=shopState;
+  s.sel={};
+  for(const k of s.filtered){
+    if(!shopProtected(G.player,k)&&predicate(k)) s.sel[k]=true;
   }
-  if(!filtered.length) h+=`<div style="color:var(--text-dim);text-align:center;padding:16px;font-size:11px;">해당 분류의 아이템이 없습니다.</div>`;
-
-  h+=`<div id="shop-list" style="display:flex;flex-direction:column;gap:5px;max-height:40vh;overflow-y:auto;">`;
-  filtered.forEach(itemName=>{
-    let pr=parseItem(itemName); let it=pr?pr.base:DB.items[itemName]; let qty=p.inventory[itemName]||0;
-    let sellPrice=shopSellPriceOf(itemName,it);
-    let displayName=pr?getItemDisplayName(pr):itemName;
-    let locked=!!(p.sellLocked&&p.sellLocked[itemName]);
-    let lockable=SHOP_EQUIP_TYPES.includes(it.type)||it.type==='카드';
-    let checked=!!shopState.sel[itemName];
-    let sel=shopState.selected===itemName;
-    let eqCount=equippedCountOf(p,itemName);
-    let eqBadge=eqCount>0?`<span style="font-size:11px;color:var(--blue-light);border:1px solid var(--blue-light);border-radius:8px;padding:1px 5px;margin-left:5px;white-space:nowrap;" title="장착 중인 동일 아이템은 판매 목록에 포함되지 않습니다">⚔️ 장착중 ${eqCount}개 별도</span>`:'';
-    h+=`<div onclick="shopSelectItem('${itemName}')" style="display:flex;align-items:center;gap:8px;padding:7px 8px;background:#fff;border:1px solid ${sel?'var(--gold)':'var(--border)'};border-radius:4px;cursor:pointer;">
-      ${locked
-        ?`<span style="width:15px;text-align:center;flex-shrink:0;" title="판매 보호 중">🔒</span>`
-        :`<input type="checkbox" ${checked?'checked':''} onclick="event.stopPropagation();shopToggleSel('${itemName}',this.checked)" style="width:15px;height:15px;flex-shrink:0;cursor:pointer;">`}
-      <span style="font-size:18px;">${it.emoji||'📦'}</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${displayName} <span style="color:var(--text-dim);font-weight:normal;">×${qty}</span>${eqBadge}</div>
-        <div style="font-size:11px;color:var(--text-dim);">${sellPrice.toLocaleString()} z/개 · 합계 ${(sellPrice*qty).toLocaleString()} z</div>
-      </div>
-      ${lockable?`<span onclick="event.stopPropagation();shopToggleLock('${itemName}')" style="font-size:14px;cursor:pointer;flex-shrink:0;" title="${locked?'판매 보호 해제':'판매 보호'}">${locked?'🔒':'🔓'}</span>`:''}
-    </div>`;
-  });
-  h+=`</div>`;
-
-  let selKeys=Object.keys(shopState.sel).filter(k=>shopState.sel[k] && (p.inventory[k]||0)>0);
-  let selTotal=selKeys.reduce((sum,k)=>{
-    let pr=parseItem(k); let it=pr?pr.base:DB.items[k];
-    return sum + shopSellPriceOf(k,it)*(p.inventory[k]||0);
-  },0);
-  h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;">
-    <span id="shop-sel-summary">${selKeys.length}종 선택 · <b style="color:var(--gold);">${selTotal.toLocaleString()} z</b></span>
-    <button id="shop-sell-selected-btn" onclick="shopSellSelected()" ${selKeys.length?'':'disabled'} class="m-btn ok" style="padding:5px 12px;">선택품 판매</button>
-  </div>`;
-  return h;
+  s.list.refresh();
 }
-
-function shopSetSellFilter(key){
-  shopState.sellFilter=key;
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
+function shopSelectJunk(){
+  shopSelectVisible(k=>isJunkType(parseItem(k)?.base?.type));
 }
-
-/** 체크박스 토글 — 전체 재렌더 없이 하단 요약(종수·합계)만 갱신해 스크롤/포커스 유지 */
-function shopToggleSel(itemName, checked){
-  shopState.sel[itemName]=checked;
-  shopUpdateSellFooter();
+function shopSelectByPolicy(){
+  shopSelectVisible(k=>svcBagPolicyOf(G.player,k)==='sell');
 }
 function shopUpdateSellFooter(){
-  let p=G.player;
-  let selKeys=Object.keys(shopState.sel).filter(k=>shopState.sel[k] && (p.inventory[k]||0)>0);
-  let selTotal=selKeys.reduce((sum,k)=>{
-    let pr=parseItem(k); let it=pr?pr.base:DB.items[k];
-    return sum + shopSellPriceOf(k,it)*(p.inventory[k]||0);
-  },0);
-  let sumEl=document.getElementById('shop-sel-summary');
-  if(sumEl) sumEl.innerHTML=`${selKeys.length}종 선택 · <b style="color:var(--gold);">${selTotal.toLocaleString()} z</b>`;
-  let btn=document.getElementById('shop-sell-selected-btn');
-  if(btn) btn.disabled=!selKeys.length;
+  let total=0,count=0,kinds=0;
+  for(const k of Object.keys(shopState.sel)){
+    const n=G.player.inventory[k]||0;
+    if(!n) continue;
+    total+=shopState.prices.get(k)*n; count+=n;kinds++;
+  }
+  $('shop-sel-summary').textContent=kinds+'종 '+count+'개 · '+total.toLocaleString()+' z';
+  $('shop-sell-selected-btn').disabled=!kinds;
 }
-
-/** 잡동사니(잡템·재료) 전부 선택 — 판매 보호된 항목은 제외 */
-function shopSelectJunk(){
-  let p=G.player;
-  getSellableItems(p).forEach(k=>{
-    let pr=parseItem(k); let it=pr?pr.base:DB.items[k];
-    if(it && isJunkType(it.type) && !(p.sellLocked&&p.sellLocked[k])) shopState.sel[k]=true;
-  });
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
+function shopToggleLock(key){
+  const p=G.player;
+  if(p.bagStars?.[key]) return;
+  p.sellLocked??={};
+  if(p.sellLocked[key]) delete p.sellLocked[key];
+  else{p.sellLocked[key]=true;delete shopState.sel[key]}
+  shopState.list.refresh();
 }
-
-/** 가방 정리 방침이 「판매」인 아이템 전부 선택 — 판매 보호 아이템은 제외. 방침 편집은 카프라 창고의 🧹 가방 정리(services.js) */
-function shopSelectByPolicy(){
-  let p=G.player, n=0;
-  getSellableItems(p).forEach(k=>{
-    if(typeof svcBagPolicyOf==='function' && svcBagPolicyOf(p,k)==='sell' && !(p.sellLocked&&p.sellLocked[k])){ shopState.sel[k]=true; n++; }
-  });
-  if(!n) notify('방침이 「판매」인 아이템이 없습니다. 카프라 창고의 🧹 가방 정리에서 정할 수 있습니다.','red');
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
-}
-
-/** 판매 보호 토글 — 잠그면 다중선택(체크박스·잡동사니 일괄)에서 제외. 개별 판매는 계속 가능. */
-function shopToggleLock(itemName){
-  let p=G.player;
-  if(!p.sellLocked) p.sellLocked={};
-  if(p.sellLocked[itemName]) delete p.sellLocked[itemName];
-  else { p.sellLocked[itemName]=true; delete shopState.sel[itemName]; }
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
-}
-
-// ── 우측: 상세+거래 ──
 function renderShopDetail(){
   if(!shopState.selected) return `<div style="color:var(--text-dim);text-align:center;padding:30px 10px;font-size:11px;">${shopState.tab==='buy'?'상품을 선택하세요.':'판매할 아이템을 선택하세요.'}</div>`;
   return shopState.tab==='buy' ? renderShopBuyDetail(shopState.selected) : renderShopSellDetail(shopState.selected);
@@ -10879,7 +11065,7 @@ function renderShopDetail(){
 function renderShopBuyDetail(itemName){
   let p=G.player;
   let it=DB.items[itemName];
-  if(!it){ shopState.selected=null; return renderShopDetail(); }
+  if(!it||!shopStock(shopState.npcData).includes(itemName)){ shopState.selected=null; return renderShopDetail(); }
   let base=it.buy||0;
   let dcLv=getEffectiveSkills(p, calcStats())["디스카운트"]||0;
   let price=shopBuyPriceOf(itemName);
@@ -10916,10 +11102,10 @@ function renderShopBuyDetail(itemName){
     </div>
   </div>
   <div style="margin-top:10px;font-size:11px;">
-    <div style="display:flex;justify-content:space-between;"><span>총액</span><b style="font-size:16px;color:var(--gold);">${total.toLocaleString()} z</b></div>
-    <div style="display:flex;justify-content:space-between;color:var(--text-dim);"><span>잔액</span><span>${p.zeny.toLocaleString()} → ${balanceAfter.toLocaleString()} z</span></div>
+    <div style="display:flex;justify-content:space-between;"><span>총액</span><b class="trade-total" style="font-size:16px;color:var(--gold);">${total.toLocaleString()} z</b></div>
+    <div style="display:flex;justify-content:space-between;color:var(--text-dim);"><span>잔액</span><span class="trade-balance">${p.zeny.toLocaleString()} → ${balanceAfter.toLocaleString()} z</span></div>
   </div>
-  <button onclick="shopBuyQty()" ${qty<=0?'disabled':''} class="m-btn ok" style="width:100%;margin-top:10px;padding:8px;font-size:12px;font-weight:bold;">${qty>0?`${qty}개 구매`:'구매 불가'}</button>`;
+  <button onclick="shopBuyQty()" ${qty<=0?'disabled':''} class="m-btn ok trade-submit" style="width:100%;margin-top:10px;padding:8px;font-size:12px;font-weight:bold;">${qty>0?`${qty}개 구매`:'구매 불가'}</button>`;
 }
 
 function renderShopSellDetail(itemName){
@@ -10930,8 +11116,8 @@ function renderShopSellDetail(itemName){
   let ocLv=getEffectiveSkills(p, calcStats())["오버챠지"]||0;
   let unitPrice=shopSellPriceOf(itemName,it);
   let displayName=pr?getItemDisplayName(pr):itemName;
-  let locked=!!(p.sellLocked&&p.sellLocked[itemName]);
-  let lockable=SHOP_EQUIP_TYPES.includes(it.type)||it.type==='카드';
+  let locked=!!(p.sellLocked?.[itemName]||p.bagStars?.[itemName]);
+  let lockable=!p.bagStars?.[itemName]&&(SHOP_EQUIP_TYPES.includes(it.type)||it.type==='카드');
   let qty=Math.max(0,Math.min(have, shopState.qty||0));
   let total=unitPrice*qty;
   let eqCount=equippedCountOf(p,itemName);
@@ -10947,7 +11133,7 @@ function renderShopSellDetail(itemName){
     ${ocLv>0?`<div style="text-align:right;color:#4caf50;font-size:11px;">오버챠지 Lv.${ocLv} · +${Math.round(ocLv*2.4)}%</div>`:''}
   </div>
   ${lockable?`<label style="display:flex;align-items:center;gap:6px;font-size:11px;margin-top:6px;cursor:pointer;">
-    <input type="checkbox" ${locked?'checked':''} onchange="shopToggleLock('${itemName}')" style="width:14px;height:14px;">
+    <input type="checkbox" ${locked?'checked':''} onchange="shopToggleLock(shopState.selected)" style="width:14px;height:14px;">
     🔒 판매 보호 (선택·잡동사니 일괄판매에서 제외)
   </label>`:''}
   <div style="margin-top:10px;">
@@ -10960,67 +11146,61 @@ function renderShopSellDetail(itemName){
     </div>
   </div>
   <div style="margin-top:10px;font-size:11px;">
-    <div style="display:flex;justify-content:space-between;"><span>예상 수익</span><b style="font-size:16px;color:var(--gold);">${total.toLocaleString()} z</b></div>
+    <div style="display:flex;justify-content:space-between;"><span>예상 수익</span><b class="trade-total" style="font-size:16px;color:var(--gold);">${total.toLocaleString()} z</b></div>
   </div>
-  <button onclick="shopSellQty()" ${qty<=0?'disabled':''} class="m-btn ok" style="width:100%;margin-top:10px;padding:8px;font-size:12px;font-weight:bold;">${qty>0?`${qty}개 판매`:'판매 불가'}</button>`;
+  ${p.bagStars?.[itemName]?'<div>★ 즐겨찾기 보호 중 · 가방에서 해제하세요.</div>':''}
+  <button onclick="shopSellQty()" ${qty<=0||p.bagStars?.[itemName]?'disabled':''} class="m-btn ok trade-submit" style="width:100%;margin-top:10px;padding:8px;font-size:12px;font-weight:bold;">${qty>0?`${qty}개 판매 확인`:'판매 불가'}</button>`;
 }
 
 /** 상점 구매: 상세영역에서 정한 수량만큼 구매 */
 function shopBuyQty(){
-  let p=G.player; let itemName=shopState.selected; if(!itemName) return;
-  let it=DB.items[itemName]; if(!it) return;
-  let price=shopBuyPriceOf(itemName);
-  let maxQty=shopMaxBuyQty(price);
-  let qty=Math.max(0,Math.min(maxQty, shopState.qty||0));
-  if(qty<=0){ notify('제니가 부족합니다.','red'); return; }
-  let cost=price*qty;
-  p.zeny-=cost;
-  p.inventory[itemName]=(p.inventory[itemName]||0)+qty;
-  log(`🛒 <b>${itemName}</b> ${qty}개 구매! (-${cost.toLocaleString()}z)`,'loot');
-  notify(`✓ ${itemName} ×${qty} 구매 · -${cost.toLocaleString()} z`,'gold');
-  shopState.qty=Math.min(shopState.qty, shopMaxBuyQty(shopBuyPriceOf(itemName)));
-  updateUI();
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
+  const s=shopState,p=G.player,key=s.selected;
+  if(s.tab!=='buy'||!s.filtered.has(key)||!shopStock(DB.npcs[s.npc]||s.npcData).includes(key)) return;
+  const price=shopBuyPriceOf(key), q=s.qty;
+  if(!Number.isSafeInteger(q)||q<1||q>shopMaxBuyQty(price)||price!==s.prices.get(key)){
+    notify('구매 조건이 변경되었습니다. 가격과 수량을 확인하세요.','red');
+    shopSetTab('buy');return;
+  }
+  p.zeny-=price*q;
+  p.inventory[key]=(p.inventory[key]||0)+q;
+  log(`🛒 <b>${bagText(key)}</b> ${q}개 구매! (-${(price*q).toLocaleString()}z)`,'loot');
+  notify('✓ '+key+' ×'+q+' 구매','gold');
+  s.selected=null;updateUI();drawShop();
 }
-
-/** 상점 판매: 상세영역에서 정한 수량만큼 판매(전량 판매는 MAX 버튼으로 흡수) */
-function shopSellQty(){
-  let p=G.player; let itemName=shopState.selected; if(!itemName) return;
-  let pr=parseItem(itemName); let it=pr?pr.base:DB.items[itemName]; if(!it) return;
-  let have=p.inventory[itemName]||0;
-  let qty=Math.max(0,Math.min(have, shopState.qty||0));
-  if(qty<=0) return;
-  let unitPrice=shopSellPriceOf(itemName,it);
-  let gain=sellItemUnits(itemName, unitPrice, qty);
-  log(`💰 <b>${itemName}</b> ${qty}개 판매! (+${gain.toLocaleString()}z)`,'loot');
-  notify(`✓ ${itemName} ×${qty} 판매 · +${gain.toLocaleString()} z`,'gold');
-  if(!p.inventory[itemName]) shopState.selected=null;
-  updateUI();
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
-}
-
-/** 상점 판매: 체크박스로 선택한 아이템들을 각 보유 전량만큼 한 번에 판매 (부분 수량은 개별 판매 상세에서) */
-function shopSellSelected(){
-  let p=G.player;
-  let sel=shopState.sel||{};
-  let targets=Object.keys(sel).filter(k=>sel[k] && (p.inventory[k]||0)>0 && !(p.sellLocked&&p.sellLocked[k]));
-  if(!targets.length){ notify('선택된 아이템이 없습니다.','red'); return; }
-  let totalGain=0, totalCount=0, soldKinds=0;
-  targets.forEach(itemName=>{
-    let pr=parseItem(itemName); let it=pr?pr.base:DB.items[itemName];
-    if(!it || it.type==='퀘스트아이템' || !((it.sell||0)>0)) return;
-    let have=p.inventory[itemName]||0;
-    let unitPrice=shopSellPriceOf(itemName,it);
-    let gain=sellItemUnits(itemName, unitPrice, have);
-    if(gain>0){ totalGain+=gain; totalCount+=have; soldKinds++; }
-    delete sel[itemName];
-  });
-  if(soldKinds<=0){ notify('판매할 수 있는 아이템이 없습니다.','red'); return; }
-  log(`💰 아이템 ${soldKinds}종 총 ${totalCount}개 판매! (+${totalGain.toLocaleString()}z)`,'loot');
-  notify(`✓ ${soldKinds}종 판매 · +${totalGain.toLocaleString()} z`,'gold');
-  if(shopState.selected && !p.inventory[shopState.selected]) shopState.selected=null;
-  updateUI();
-  showShopModal(shopState.npc, DB.npcs[shopState.npc]);
+function shopSellQty(){reviewShopSale(true)}
+function shopSellSelected(){reviewShopSale(false)}
+function reviewShopSale(single){
+  const s=shopState,p=G.player;
+  if(s.tab!=='sell') return;
+  const keys=single?[s.selected]:Object.keys(s.sel);
+  function quote(){
+    const skills=shopSkills(),lines=[];
+    for(const key of keys){
+      if(!s.filtered.has(key)||p.bagStars?.[key]||(!single&&shopProtected(p,key))) continue;
+      const it=parseItem(key)?.base||DB.items[key];
+      const n=single?s.qty:p.inventory[key];
+      if(!it||it.type==='퀘스트아이템'||!Number.isSafeInteger(n)||n<1||n>(p.inventory[key]||0)) continue;
+      const price=shopSellPriceOf(key,it,skills);
+      if(price>0) lines.push({key,n,price});
+    }
+    return lines;
+  }
+  const lines=quote();
+  if(!lines.length){notify('판매할 물품이 없습니다.','red');return}
+  const count=lines.reduce((a,l)=>a+l.n,0), total=lines.reduce((a,l)=>a+l.n*l.price,0);
+  const warning=single&&shopProtected(p,s.selected)?'<strong style="color:var(--red-light)">일괄 판매 보호 물품입니다. 개별 판매하면 사라집니다.</strong>':'';
+  const body=warning+`<div class="sell-review">${lines.map(({key,n,price})=>
+    `<div><span>${bagText(key)} ×${n}</span><b>${(n*price).toLocaleString()} z</b></div>`).join('')}</div>
+    <b>${lines.length}종 ${count}개 · +${total.toLocaleString()} z</b><p>판매 후에는 되돌릴 수 없습니다.</p>`;
+  openModal('판매 목록 확인',body,[{label:'취소',action:drawShop},{label:'판매 확정',cls:'danger',action:()=>{
+    if(G.player!==p||shopState!==s||s.tab!=='sell'||JSON.stringify(quote())!==JSON.stringify(lines)){
+      notify('물품 또는 가격이 변경되어 판매를 취소했습니다.','red');shopSetTab('sell');return;
+    }
+    for(const {key,n,price} of lines) sellItemUnits(key,price,n);
+    log(`💰 ${lines.length}종 ${count}개 판매 · +${total.toLocaleString()} z`,'loot');
+    notify('✓ 판매 완료 · +'+total.toLocaleString()+' z','gold');
+    s.selected=null;s.sel={};updateUI();drawShop();
+  }}]);
 }
 </script>
 
@@ -11150,246 +11330,115 @@ function showWorldMapModal() {
 </div>`;
   openModal('🗺️ 룬 미드가츠 전체 월드맵 (네비게이션)', h, [{label:'돌아가기', action:()=>{showMapModal();}}]);
 }
-function showItemDetail(n){
-  // compound 아이템("발키리의투구 [1] <가이아스>")도 parseItem으로 처리
-  let parsed = parseItem(n);
-  let it = (parsed && parsed.base) || DB.items[n];
+function showItemDetail(n,loc={key:n}){
+  const pr=parseItem(n), it=pr?.base||DB.items[n], p=G.player;
   if(!it) return;
-  let q=G.player.inventory[n]||0; let p=G.player;
-  const TARGET_LABEL = {'무기':'무기','갑옷':'갑옷','방패':'방패','걸칠것':'걸칠것','신발':'신발','투구_상단':'투구 상단','투구_중단':'투구 중단','투구_하단':'투구 하단','Accessory':'악세서리'};
-  let targetLine = (it.type==='카드' && it.target) ? `<div style="margin-top:6px;font-size:11px;color:var(--blue-light);">📌 장착 부위: <b>${TARGET_LABEL[it.target]||it.target}</b></div>` : (it.type==='카드' && !it.target) ? `<div style="margin-top:6px;font-size:11px;color:var(--text-dim);">📌 장착 부위: <b>모든 장비</b></div>` : '';
-
-  // 소켓 현황 표시 (compound 아이템 전용)
-  let slotHtml = '';
-  if(parsed && parsed.slots > 0){
-    slotHtml = '<div style="margin-top:10px; font-size:11px;">';
-    slotHtml += `<div style="color:var(--gold-light); margin-bottom:5px; font-weight:700;">소켓 (${parsed.cards.length}/${parsed.slots})</div>`;
-    for(let i=0; i<parsed.slots; i++){
-      if(i < parsed.cards.length){
-        let cn = parsed.cards[i];
-        let cd = DB.items[cn+' 카드'] || DB.items[cn];
-        let cdDesc = cd ? (cd.desc||'') : '';
-        slotHtml += `<div style="border:1px solid var(--border-gold);background:#fdfaf0;border-radius:3px;padding:4px 8px;margin-bottom:3px;font-size:11px;color:var(--gold-light);">🃏 ${cn} 카드${cdDesc?' — '+cdDesc:''}</div>`;
-      } else {
-        slotHtml += `<div style="border:1px dashed var(--border);background:#f9f9f9;border-radius:3px;padding:4px 8px;margin-bottom:3px;font-size:11px;color:var(--text-dim);">[ 빈 소켓 ]</div>`;
-      }
-    }
-    slotHtml += '</div>';
+  const fromEquip=loc.source==='equip', q=p.inventory[n]||0;
+  const back=()=>fromEquip?openEquipModal(loc.slot):showInvModal();
+  const gear=bagCategory(it)==='equip';
+  const choose=it.type==='Accessory'&&!loc.worn&&!fromEquip;
+  if(choose&&!loc.slot) loc={...loc,slot:p.equip?.악세1?'악세2':'악세1'};
+  let h=`<div class="gear-summary"><b>${it.emoji||'📦'} ${bagText(getItemDisplayName(pr))}</b>
+    <small>${loc.worn?'착용 중 · '+loc.slot:'가방 · '+q+'개'}${it.weight!=null?' · 무게 '+it.weight+(!loc.worn&&q>1?' (총 '+(q*it.weight)+')':''):''}</small>
+    ${equipReqHtml(it)}${it.type==='카드'?'적용 부위 · '+(it.target==='Accessory'?'악세서리':it.target||'공용'):''}
+    <div>${it.desc||''}</div></div>`;
+  if(choose){
+    h+='<div class="gear-choices">'+['악세1','악세2'].map(sl=>
+      `<button class="m-btn" data-choice="${sl}" aria-pressed="${loc.slot===sl}">${sl} · ${p.equip[sl]?bagText(getItemDisplayName(parseItem(p.equip[sl]))):'빈 칸'}</button>`
+    ).join('')+'</div>';
   }
-
-  let displayName = parsed ? getItemDisplayName(parsed) : n;
-
-  // ── [P1-C] 장비 비교: 현재 장착품 대비 실제 calcStats() diff(+특수효과 gained/lost) ──
-  // 상점 구매 상세(showShopModal → renderShopBuyDetail)도 SHOP비교 단계에서 같은
-  // getEquipmentComparison/renderEquipmentCompareHtml을 재사용하도록 바뀌었다.
-  let isEq = Object.values(p.equip||{}).includes(n);
-  let cmpHtml='';
-  if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type) && !isEq && q>0){
-    cmpHtml=renderEquipmentCompareHtml(n, it);
-  }
-
-  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:11px;color:var(--text-dim)">보유: ${q}</div>${equipReqHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
-  let a=[{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
-  if(it.type==='소모품'&&q>0)a.unshift({label:!it.ammo?'사용':currentArrow(p,DB)===n?'✔ 장전됨':'장전',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
-  if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type)){
-    if(isEq){ let sl=Object.keys(p.equip).find(k=>p.equip[k]===n); a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl);}}); }
-    else if(q>0) a.unshift({label:'장착',cls:'ok',action:()=>{equipItem(n);}});
-  }
-  if(it.type==='카드'&&q>0) a.unshift({label:'🃏 합성',cls:'ok',close:false,action:()=>{showCardCompoundModal(n);}});
-  openModal('아이템 정보',s,a);
+  if(gear) h+=socketRows(pr);
+  if(gear&&!loc.worn&&q) h+=renderEquipmentCompareHtml(n,it,loc.slot);
+  const actions=[{label:fromEquip?'장비로':'가방으로',action:back}];
+  const label=loc.worn?'해제':q&&bagAction(it,n);
+  if(label) actions.unshift({label:choose?loc.slot+' 장착':label,cls:loc.worn?'danger':'ok',close:false,action:()=>runBagAction(loc)});
+  openModal('아이템 상세',h,actions);
+  $('modal-body').querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>showItemDetail(n,{...loc,slot:b.dataset.choice}));
+  if(gear) bindSockets(loc,()=>showItemDetail(n,loc));
 }
-// ── 카드 소켓 합성 모달 ────────────────────────────────────────────────────────
-// 호출 위치: 인벤토리에서 카드 아이템 더블클릭 시
-// 카드를 고정으로 받아 해당 카드의 target 타입에 맞는 장비만 필터링하여 보여줌
-function showCardCompoundModal(preSelectedCard) {
 
-  let p = G.player;
-  if (!p) return;
-
-  // ── [ 1. 카드 데이터 확인 ] ──
-  let cardData = DB.items[preSelectedCard];
-  if (!cardData) { log('🃏 [합성] 카드 정보를 찾을 수 없습니다.', 'error'); return; }
-  let cardTarget = cardData.target || null; // null = 범용 카드
-
-  const TARGET_LABEL = {'무기':'무기','갑옷':'갑옷','방패':'방패','걸칠것':'걸칠것','신발':'신발','투구_상단':'투구 상단','투구_중단':'투구 중단','투구_하단':'투구 하단','Accessory':'악세서리'};
-
-  // ── [ 2. 인벤토리 + 장착 중인 장비에서 소켓 있는 아이템 목록 수집 ] ──
-  let equippedNames = new Set(Object.values(p.equip || {}));
-
-  let socketItems = Object.keys(p.inventory).filter(k => {
-    if ((p.inventory[k] || 0) <= 0) return false;
-    let pr = parseItem(k);
-    return pr && pr.slots > 0 && pr.slots > pr.cards.length;
+// 카드 배열 순서가 저장 순서다. 같은 역할의 빈 소켓은 한 버튼으로 묶는다.
+function socketRows(pr){
+  if(!pr?.slots) return '';
+  let h=`<div class="eq-section">카드 소켓 ${pr.cards.length}/${pr.slots}</div>`;
+  pr.cards.forEach((name,i)=>{
+    h+=`<button class="m-btn eq-socket-btn" data-socket="${i}">${i+1} · ${bagText(name)} 카드 ›</button>`;
   });
-  equippedNames.forEach(k => {
-    if (!k) return;
-    let pr = parseItem(k);
-    if (pr && pr.slots > 0 && pr.slots > pr.cards.length) {
-      if (!socketItems.includes(k)) socketItems.push(k);
-    }
+  const free=pr.slots-pr.cards.length;
+  if(free>0) h+=`<button class="m-btn eq-socket-btn empty" data-socket="empty">빈 소켓 ${free}개 ＋ 카드 끼우기</button>`;
+  return h;
+}
+function bindSockets(loc,back){
+  $('modal-body').querySelectorAll('[data-socket]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.socket==='empty') return showSocketCards(loc,back);
+    const name=parseItem(loc.key).cards[b.dataset.socket];
+    showSocketInfo(DB.items[name+' 카드']?name+' 카드':name,back);
   });
+}
 
-  // ── [ 3. 카드 target에 맞는 장비만 필터링 ] ──
-  if (cardTarget) {
-    socketItems = socketItems.filter(k => {
-      let pr = parseItem(k);
-      let it = pr && pr.base;
-      if (!it) return true; // DB 정보 없으면 허용
-      return it.type === cardTarget;
-    });
+function showSocketInfo(card,back){
+  openModal(card,DB.items[card]?.desc||'효과 정보가 없습니다.',[{label:'돌아가기',action:back}]);
+}
+function hasSocket(loc,card){
+  const pr=parseItem(loc.key), it=DB.items[card];
+  return it?.type==='카드' && pr?.base && bagCategory(pr.base)==='equip' &&
+    pr.slots>pr.cards.length && (!it.target||it.target===pr.base.type);
+}
+function socketTarget(loc){
+  return (loc.worn?'착용 중 · '+loc.slot:'가방')+' — '+getItemDisplayName(parseItem(loc.key));
+}
+function socketMenu(title,caption,labels,select,back){
+  const buttons=labels.map(label=>`<button class="m-btn eq-socket-btn">${bagText(label)}</button>`).join('');
+  openModal(title,`<div class="gear-summary">${bagText(caption)}</div><div id="socket-options">${buttons}</div>`,[{label:'돌아가기',action:back}]);
+  document.querySelectorAll('#socket-options button').forEach((b,i)=>b.onclick=()=>select(i));
+}
+function showCardCompoundModal(card){
+  const options=gearLocations(G.player).filter(loc=>hasSocket(loc,card));
+  socketMenu('카드 끼우기 · 장비 선택',card+(options.length?'':'에 맞는 빈 소켓이 없습니다.'),
+    options.map(loc=>{const pr=parseItem(loc.key);return socketTarget(loc)+' · 빈 소켓 '+(pr.slots-pr.cards.length);}),
+    i=>confirmSocket(options[i],card,()=>showCardCompoundModal(card)),()=>showInvModal());
+}
+function showSocketCards(loc,back){
+  const inv=G.player.inventory;
+  const cards=Object.keys(inv).filter(k=>inv[k]>0&&DB.items[k]?.type==='카드'&&hasSocket(loc,k));
+  socketMenu('카드 끼우기 · 카드 선택',socketTarget(loc)+(cards.length?'':'에 맞는 카드가 가방에 없습니다.'),
+    cards.map(k=>k+' ×'+inv[k]+' · '+bagHint(null,DB.items[k])),
+    i=>confirmSocket(loc,cards[i],()=>showSocketCards(loc,back)),back);
+}
+function confirmSocket(loc,card,back){
+  const p=G.player, pr=parseItem(loc.key);
+  const key=buildEquipKey(pr.baseName,pr.slots,[...pr.cards,card.replace(/ 카드$/,'')],pr.refine);
+  const free=pr.slots-pr.cards.length;
+  let diff='가방에 보관됩니다. 장착하면 효과가 적용됩니다.';
+  if(loc.worn){
+    const clone=_cloneLoadoutForComparison(p);
+    clone.equip[loc.slot]=key;
+    const before=calcStats(), after=calcStats(clone);
+    diff=EQUIP_COMPARE_STAT_FIELDS.filter(([,k])=>before[k]!==after[k])
+      .map(([label,k])=>`<div>${label}　${before[k]} → ${after[k]}</div>`).join('')||'기본 능력치 변화 없음';
   }
-
-  // 합성 가능한 장비가 없으면 안내 후 종료
-  if (!socketItems.length) {
-    let typeLabel = cardTarget ? (TARGET_LABEL[cardTarget] || cardTarget) : '모든 장비';
-    openModal('🃏 카드 합성',
-      `<div style="text-align:center; padding:20px; color:var(--text-dim); font-size:12px;">
-        이 카드를 합성할 수 있는 <b>${typeLabel}</b> 장비가 없습니다.<br>
-        <span style="font-size:11px;">소켓이 있는 ${typeLabel} 장비를 먼저 획득하세요.</span>
-      </div>`,
-      [{ label: '닫기', action: () => {} }]
-    );
-    return;
-  }
-
-  // ── [ 4. 장비 드롭다운 옵션 HTML 생성 (키에 <> 포함될 수 있으므로 이스케이프) ] ──
-  let equipOptions = socketItems.map(k => {
-    let pr = parseItem(k);
-    let displayName = (typeof getItemDisplayName === 'function') ? getItemDisplayName(pr) : k;
-    let isEq = equippedNames.has(k) ? ' [장착중]' : '';
-    let safeVal = k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    return `<option value="${safeVal}">${displayName}${isEq}</option>`;
-  }).join('');
-
-  // ── [ 5. 카드 정보 (고정 표시용) ] ──
-  let cardEmoji = cardData.emoji || '🃏';
-  let cardDesc  = cardData.desc  || '효과 설명 없음';
-  let targetLabel = cardTarget ? (TARGET_LABEL[cardTarget] || cardTarget) : '모든 장비';
-
-  // ── [ 6. 모달 본문 HTML 구성 ] ──
-  let bodyHtml = `
-  <div style="display:flex; flex-direction:column; gap:12px; font-size:12px;">
-
-    <!-- 카드 정보 (고정) -->
-    <div style="background:#fdfaf0; border:1px solid var(--border-gold); border-radius:4px; padding:10px;">
-      <div style="font-size:11px; font-weight:700; color:var(--gold-light); margin-bottom:6px;">🃏 장착할 카드</div>
-      <div style="display:flex; align-items:flex-start; gap:8px;">
-        <span style="font-size:24px;">${cardEmoji}</span>
-        <div style="line-height:1.5;">
-          <b style="font-size:12px; color:var(--gold-light);">${preSelectedCard}</b><br>
-          <span style="font-size:11px; color:var(--text);">${cardDesc}</span><br>
-          <span style="font-size:11px; color:var(--blue-light);">📌 장착 부위: <b>${targetLabel}</b></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 장비 선택 -->
-    <div>
-      <div style="font-size:11px; font-weight:700; color:var(--gold-light); margin-bottom:5px;">
-        ⚔️ 소켓 장비 선택
-      </div>
-      <select id="cmp-equip-sel"
-        style="width:100%; padding:6px 8px; border:1px solid var(--border-gold);
-               background:#fff; color:var(--text); border-radius:3px;
-               font-size:11px; font-family:inherit;">
-        <option value="">-- 장비를 선택하세요 --</option>
-        ${equipOptions}
-      </select>
-    </div>
-
-    <!-- 소켓 시각화 패널 -->
-    <div id="cmp-socket-panel"
-      style="min-height:44px; border:1px dashed var(--border);
-             border-radius:3px; background:#f2f7fa;
-             padding:8px 10px; display:flex; flex-wrap:wrap;
-             gap:6px; align-items:center;">
-      <span style="color:var(--text-dim); font-size:11px;">
-        장비를 선택하면 소켓 현황이 표시됩니다.
-      </span>
-    </div>
-
-    <!-- 경고/안내 메세지 -->
-    <div id="cmp-warning"
-      style="font-size:11px; color:var(--red-light); min-height:14px;">
-    </div>
-
-  </div>`;
-
-  // ── [ 7. 모달 열기 ] ──
-  openModal('🃏 카드 소켓 합성', bodyHtml, [
-    {
-      label: '장착하기',
-      cls: 'ok',
-      close: false,
-      action: () => {
-        let equipKey = document.getElementById('cmp-equip-sel')?.value;
-        let warn     = document.getElementById('cmp-warning');
-
-        if (!equipKey) {
-          if (warn) warn.textContent = '⚠ 장비를 선택해 주세요.';
-          return;
-        }
-
-        let pr = parseItem(equipKey);
-        let usedSlots  = pr ? pr.cards.length : 0;
-        let totalSlots = pr ? pr.slots : 0;
-        if (usedSlots >= totalSlots) {
-          if (warn) warn.textContent = '⚠ 이 장비에는 빈 소켓이 없습니다.';
-          return;
-        }
-
-        compoundCard(equipKey, preSelectedCard);
-        closeModal();
-        updateUI();
-      }
-    },
-    { label: '닫기', action: () => {} }
-  ]);
-
-  // ── [ 8. 장비 선택 change 이벤트: 소켓 패널 갱신 ] ──
-  setTimeout(() => {
-    let equipSel  = document.getElementById('cmp-equip-sel');
-    let sockPanel = document.getElementById('cmp-socket-panel');
-    let warnEl    = document.getElementById('cmp-warning');
-
-    if (!equipSel || !sockPanel) return;
-
-    function renderSocketPanel(equipKey) {
-      if (!equipKey) {
-        sockPanel.innerHTML = '<span style="color:var(--text-dim);font-size:11px;">장비를 선택하면 소켓 현황이 표시됩니다.</span>';
-        return;
-      }
-      let pr = parseItem(equipKey);
-      if (!pr) return;
-      let html = '';
-      let totalSlots = pr.slots;
-      let usedCards  = pr.cards;
-      for (let i = 0; i < totalSlots; i++) {
-        if (i < usedCards.length) {
-          let cn = usedCards[i];
-          let cd = DB.items[cn + " 카드"] || DB.items[cn] || null;
-          let label = cd ? (cd.prefix || cd.suffix || cn) : cn;
-          html += `<div style="padding:4px 10px; border:1px solid var(--border-gold); background:#fdfaf0; border-radius:3px; font-size:11px; color:var(--gold-light); font-weight:700; white-space:nowrap;">🃏 ${label}</div>`;
-        } else {
-          html += `<div style="padding:4px 10px; border:1px dashed var(--border); background:#fff; border-radius:3px; font-size:11px; color:var(--text-dim);">[ 빈 소켓 ]</div>`;
-        }
-      }
-      sockPanel.innerHTML = html || '<span style="font-size:11px;color:var(--text-dim);">슬롯 정보 없음</span>';
+  const body=`<div class="gear-summary"><b>${bagText(card)}</b>${DB.items[card].desc||''}
+    <b>${bagText(socketTarget(loc))}</b><div>빈 소켓　${free} → ${free-1}</div>
+    <div>${diff}</div><strong>카드 1장이 소모되며 끼운 카드는 분리할 수 없습니다.</strong></div>`;
+  openModal('카드 끼우기 확인',body,[{label:'취소',action:back},{label:'끼우기',cls:'ok',action:()=>{
+    const inv=p.inventory;
+    if(p!==G.player || !(inv[card]>0) || !hasSocket(loc,card) ||
+       (loc.worn?p.equip[loc.slot]!==loc.key:!(inv[loc.key]>0))){
+      openModal('끼우기 취소','소지품이나 장비가 변경되었습니다.',[{label:'가방으로',action:()=>showInvModal()}]);
+      return;
     }
-
-    equipSel.addEventListener('change', () => {
-      renderSocketPanel(equipSel.value);
-      if (warnEl) warnEl.textContent = '';
-    });
-
-    // 장비가 하나뿐이면 자동 선택
-    if (socketItems.length === 1) {
-      equipSel.value = socketItems[0];
-      equipSel.dispatchEvent(new Event('change'));
+    if(loc.worn) p.equip[loc.slot]=key;
+    else {
+      if(--inv[loc.key]===0) delete inv[loc.key];
+      inv[key]=(inv[key]||0)+1;
     }
-
-  }, 0);
-
+    carryBagFlags(p,loc.key,key);
+    if(--inv[card]===0) delete inv[card];
+    log('🃏 '+bagText(socketTarget(loc))+'에 '+bagText(card)+' 1장을 끼웠습니다.','gold');
+    updateUI();
+    if(loc.source==='equip') openEquipModal(loc.slot);
+    else showInvModal();
+  }}]);
 }
 // ──────────────────────────────────────────
 // 스킬 시스템 (노비스 / 마법사)
@@ -12276,35 +12325,80 @@ function showNpcModal(){
   openModal('💬 NPC 대화', h || 'NPC 없음', [{label:'닫기',action:()=>{}}]);
 }
 function openEquipModal(sl){
-  let p=G.player; let c=p.equip&&p.equip[sl];
-  let cDisplay = c ? getItemDisplayName(parseItem(c)) : '없음';
-  let h=`<div style="margin-bottom:10px">현재: <b style="color:var(--gold-light)">${cDisplay}</b></div>`;
+  const p=G.player, c=p.equip?.[sl], current=parseItem(c);
+  const worn={key:c,slot:sl,source:'equip',worn:true};
+  const stat=sl==='무기'?'ATK':'DEF', base=c?gearScore(c):0;
+  const available=[], locked=[];
+  const accessory=sl==='악세1'||sl==='악세2';
+  for(const [key,count] of Object.entries(p.inventory)){
+    if(!(count>0)) continue;
+    const parsed=parseItem(key), item=parsed?.base||DB.items[key];
+    if(!item || !(item.type===sl || (accessory && ['Accessory','accessory'].includes(item.type)))) continue;
+    const name=parsed?getItemDisplayName(parsed):key;
+    const {blocked,reason}=resolveEquipSlot(p,item,sl);
+    (blocked?locked:available).push({key,name,score:gearScore(key),reason,search:(name+' '+key).toLowerCase()});
+  }
+  const rank=(a,b)=>b.score-a.score||bagCollator.compare(a.name,b.name);
+  available.sort(rank);
+  locked.sort(rank);
+  let h=c ? `<div class="eq-choice"><button class="eq-info" id="eq-worn">착용 중 · <b>${bagText(getItemDisplayName(current))}</b> ›<small>${stat} ${base}</small></button>
+    <button class="m-btn danger" id="eq-remove">해제</button></div>` : '<div>착용 중인 장비가 없습니다.</div>';
+  h+=socketRows(current);
+  const hasItems=available.length+locked.length>0;
+  if(hasItems){
+    h+=`<div class="eq-section">${c?'교체할 장비':'장착할 장비'} · 제련 포함 ${stat}순 · 이름을 눌러 상세 비교</div>
+      <input id="eq-search" class="eq-choice-search" type="search" placeholder="장비 이름으로 검색" aria-label="장비 이름으로 검색">
+      <div class="eq-choice-list" id="eq-results"></div>`;
+  }else h+='<div class="eq-section">가방에 이 부위의 장비가 없습니다.</div>';
+  openModal('장비 관리 · '+sl.replace('_',' '),h,[{label:'닫기',action:()=>{}}]);
+  if(c){
+    $('eq-worn').onclick=()=>showItemDetail(c,worn);
+    $('eq-remove').onclick=()=>unequipItem(sl,true);
+    bindSockets(worn,()=>openEquipModal(sl));
+  }
+  if(!hasItems) return;
 
-  Object.keys(p.inventory).forEach(k=>{
-    let parsed = parseItem(k);
-    let itm = parsed ? parsed.base : DB.items[k];
-    // 슬롯이 일치하거나, 장신구 슬롯(악세1, 악세2)이면서 아이템 타입이 accessory인 경우 노출
-    if(p.inventory[k]>0 && itm && (itm.type===sl || ((sl==='악세1'||sl==='악세2') && (itm.type==='Accessory'||itm.type==='accessory')))) {
-      let safeK = k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      let dispName = parsed ? getItemDisplayName(parsed) : k;
-      // 목록에서 바로 비교할 수 있도록 핵심 스탯(무기=ATK, 방어구류=DEF)을 미리 계산해 표시.
-      // 카드·기타 부가효과까지 포함한 정확한 전후 비교는 행 클릭 시 상세 모달(showItemDetail)에서.
-      let statHint='';
-      if(itm.type==='무기'){
-        let wlv=itm.weaponLv||1; const refineBonusTable={1:2,2:3,3:5,4:7};
-        let atk=(itm.atk||0)+(parsed.refine>0?parsed.refine*(refineBonusTable[wlv]||2):0);
-        statHint=`ATK ${atk}`;
-      } else if(itm.def!=null){
-        let def=(itm.def||0)+(parsed.refine>0?parsed.refine:0);
-        statHint=`DEF ${def}`;
-      }
-      h+=`<div onclick="showItemDetail('${safeK}')" style="padding:8px;border-bottom:1px solid #3d3020;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="color:var(--gold)">${dispName}${statHint?` <span style="color:var(--text-dim);font-size:11px;">(${statHint})</span>`:''} ${equipReqHtml(itm)}</span>
-        <button onclick="event.stopPropagation();equipItem('${safeK}')" class="m-btn ok" style="padding:3px 10px;font-size:11px;flex-shrink:0;">장착</button>
-      </div>`;
+  function addRows(container,rows,offset=0){
+    const next=offset+30;
+    for(const {key,name,score,reason} of rows.slice(offset,next)){
+      const row=document.createElement('div');
+      row.className='eq-choice';
+      const diff=score-base;
+      const change=diff>0?'eq-up':diff<0?'eq-down':'';
+      row.innerHTML=`<button class="eq-info">${bagText(name)}
+        <small>${stat} ${base} → ${score} <b class="${change}">(${diff>0?'+':''}${diff})</b></small>
+        ${reason?`<small class="eq-down">${reason}</small>`:''}</button>
+        ${reason?'':`<button class="m-btn ok">${c?'교체':'장착'}</button>`}`;
+      row.querySelector('.eq-info').onclick=()=>showItemDetail(key,{key,slot:sl,source:'equip',worn:false});
+      if(!reason) row.querySelector('.ok').onclick=()=>equipItem(key,sl);
+      container.appendChild(row);
     }
-  });
-  let a=[{label:'닫기',action:()=>{}}]; if(c)a.unshift({label:'해제',cls:'danger',action:()=>{unequipItem(sl);}}); openModal('장비 관리',h,a);
+    if(next<rows.length){
+      const more=document.createElement('button');
+      more.className='m-btn eq-more';
+      more.textContent=`더 보기 (${next}/${rows.length})`;
+      more.onclick=()=>{more.remove(); addRows(container,rows,next);};
+      container.appendChild(more);
+    }
+  }
+  function filterChoices(){
+    const query=$('eq-search').value.trim().toLowerCase();
+    const match=row=>row.search.includes(query);
+    const ready=available.filter(match), blocked=locked.filter(match);
+    const results=$('eq-results');
+    results.innerHTML=`<div class="eq-section">${ready.length||blocked.length?'장착 가능 '+ready.length+'종':'검색 결과가 없습니다.'}</div>`;
+    addRows(results,ready);
+    if(blocked.length){
+      const details=document.createElement('details');
+      details.innerHTML=`<summary>장착 불가 ${blocked.length}종 · 사유 보기</summary>`;
+      details.ontoggle=()=>{
+        if(details.open && !details.querySelector('.eq-choice')) addRows(details,blocked);
+      };
+      results.appendChild(details);
+    }
+  }
+  $('eq-search').oninput=filterChoices;
+  filterChoices();
 }
 /** 에디터용 버프 일괄 적용 */
 function editorApplyAllBuffs() {
@@ -19239,7 +19333,11 @@ function openModal(t,b,a){
   });
   $('modal-overlay').classList.add('open');
 }
-function closeModal(){ rememberBagView(); $('modal-overlay').classList.remove('open'); }
+function closeModal(){
+  rememberBagView();
+  window.endWarehouseSession?.();
+  $('modal-overlay').classList.remove('open');
+}
 
 // ── [ v9.10: 능력치 상세 분석 Tooltip ] ──
 let currentTooltip = null;

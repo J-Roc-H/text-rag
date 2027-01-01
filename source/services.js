@@ -283,10 +283,11 @@ function svcBagDefaultPolicy(k){
   }
   return 'keep';
 }
-function svcBagPinned(p, k){ return !!(p.bagPolicy && p.bagPolicy[k] === 'keep'); }
+function svcBagPinned(p, k){ return !!p.bagStars?.[k] || p.bagPolicy?.[k]==='keep'; }
 function svcBagPolicyOf(p, k){
   let it = svcItemOf(k);
   if(!it || it.type === '퀘스트아이템') return 'keep';
+  if(p.bagStars?.[k]) return 'keep';
   let ex = p.bagPolicy && p.bagPolicy[k];
   if(p.sellLocked && p.sellLocked[k]) return ex === 'store' ? 'store' : 'keep';
   if(ex === 'sell' && !((Number(it.sell)||0) > 0)) return 'keep';
@@ -352,10 +353,10 @@ function svcWarehouseMove(direction, moves){
   }
   return { kinds:done.length, count:done.reduce((s, d)=>s + d.n, 0), done:done };
 }
-function svcWarehouseBulk(moves, label){
+function svcWarehouseBulk(moves, label, direction='deposit'){
   if(!moves.length){ notify('옮길 아이템이 없습니다.','red'); return null; }
   let before = svcCarried();
-  let r = svcWarehouseMove('deposit', moves);
+  let r = svcWarehouseMove(direction, moves);
   if(!r) return null;
   if(!r.count){ notify('옮길 아이템이 없습니다.','red'); return null; }
   svcSave(); updateUI();
@@ -364,72 +365,221 @@ function svcWarehouseBulk(moves, label){
   return r;
 }
 
-function svcWarehouseButtons(idx, direction, qty){
-  let n10 = Math.min(10, qty);
-  return `<span style="display:flex;gap:2px;flex-shrink:0;">
-    <button class="m-btn" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',1)">1</button>
-    <button class="m-btn" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}',${n10})">${n10}</button>
-    <button class="m-btn ok" style="padding:2px 5px;font-size:11px;" onclick="serviceWarehouseTransfer(${idx},'${direction}','all')">전부</button>
-  </span>`;
+// 창고 상태는 캐릭터와 이동 방향별로 유지한다. 검색 결과 밖의 선택도 확인 목록에 포함한다.
+let svcWhSession;
+window.endWarehouseSession=()=>{ svcWhSession=null; };
+function svcWhState(){
+  if(svcWhSession?.player!==G.player){
+    const pane=()=>({list:{}, selected:new Map()});
+    svcWhSession={player:G.player, tab:'deposit', deposit:pane(), withdraw:pane()};
+  }
+  return svcWhSession;
+}
+function svcWhProtected(p,k){ return svcBagPinned(p,k)||svcIsQuestItem(k); }
+function svcWhName(k){
+  const parsed=parseItem(k);
+  if(!parsed?.base) return k;
+  return getItemDisplayName(parsed)+(parsed.cards.length?' · '+parsed.cards.join(', '):'');
+}
+function svcWhSummary(direction,moves,stats){
+  let count=0, weight=0;
+  for(const {k,qty} of moves){ count+=qty; weight+=svcUnitWeight(k)*qty; }
+  const before=svcR(stats.carriedWeight), after=svcR(before+(direction==='deposit'?-weight:weight));
+  return {count,before,after,max:stats.maxWeight||0};
+}
+function svcWhPreview(direction,moves,stats){
+  const {count,before,after,max}=svcWhSummary(direction,moves,stats);
+  return `${moves.length}종 ${count}개 · 무게 ${before} → ${after} / ${max}${max&&after>max?' · 무게 초과':''}`;
+}
+function svcWhMoves(pane){
+  return Array.from(pane.selected,([k,qty])=>({k,qty}));
+}
+function svcWhReview(direction,moves,single=false){
+  if(!moves.length){ notify('옮길 아이템을 선택하세요.','red'); return; }
+  const session=svcWhState(), deposit=direction==='deposit', label=deposit?'맡기기':'찾기';
+  const back=()=>window.kafraWarehouse();
+  const items=moves.map(({k,qty})=>`<li>${svcHtml(svcWhName(k))} × ${qty}</li>`).join('');
+  const body=`<b>${deposit?'내 가방 → 공유 창고':'공유 창고 → 내 가방'}</b>
+    <div>${svcWhPreview(direction,moves,calcStats())}</div>
+    <ul style="padding-left:20px;max-height:42vh;overflow:auto;overflow-wrap:anywhere">${items}</ul>`;
+  openModal('창고 · '+label+' 확인',body,[
+    {label:'취소',close:false,action:back},
+    {label:label+' 확정',cls:'ok',close:false,action:()=>{
+      const source=deposit?G.player.inventory:svcReadWarehouse();
+      if(session!==svcWhState() || moves.some(({k,qty})=>!Number.isSafeInteger(qty)||qty<1||(source[k]||0)<qty||(!single&&svcWhProtected(G.player,k)))){
+        notify('수량이나 보호 상태가 바뀌었습니다. 다시 확인하세요.','red');
+        back(); return;
+      }
+      const result=svcWarehouseBulk(moves,deposit?'맡김':'찾음',direction);
+      if(result) for(const {k} of result.done) session[direction].selected.delete(k);
+      back();
+    }}
+  ]);
+}
+function svcWhDetail(direction,k,source){
+  const pane=svcWhState()[direction], label=direction==='deposit'?'맡기기':'찾기';
+  const item=svcItemOf(k), have=source[k], stats=calcStats(), pinned=svcWhProtected(G.player,k);
+  const equipment=SVC_BAG_EQUIP_TYPES.includes(item?.type);
+  const comparison=equipment?renderEquipmentCompareHtml(k,item):'';
+  const body=`<b>${svcHtml(svcWhName(k))}</b> × ${have} · 개당 무게 ${svcUnitWeight(k)}
+    <div>${svcHtml(item?.desc||'')}</div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0">
+      <label>이동 수량 <input id="svc-wh-qty" type="number" min="1" max="${have}" step="1" inputmode="numeric" value="${pane.selected.get(k)||1}" style="width:84px;padding:8px"></label>
+      ${have>10?'<button class="m-btn" data-wh-qty="10">10</button>':''}
+      ${have>1?`<button class="m-btn" data-wh-qty="${have}">전부</button>`:''}
+    </div><div id="svc-wh-preview" aria-live="polite"></div>
+    ${pinned?'<small>일괄 이동에서 보호 중입니다. 이 항목만 직접 이동할 수 있습니다.</small>':''}
+    ${comparison}`;
+  const back=()=>window.kafraWarehouse();
+  const actions=[{label:'목록으로',action:back,close:false}];
+  if(!pinned) actions.push({label:'선택에 반영',close:false,action:()=>{
+    if(valid()){ pane.selected.set(k,input.valueAsNumber); back(); }
+  }});
+  actions.push({label,cls:'ok',close:false,action:()=>{
+    if(valid()) svcWhReview(direction,[{k,qty:input.valueAsNumber}],true);
+  }});
+  openModal('창고 · '+label,body,actions);
+  const input=document.getElementById('svc-wh-qty');
+  function valid(){
+    const qty=input.valueAsNumber, ok=Number.isSafeInteger(qty)&&qty>=1&&qty<=have;
+    document.getElementById('svc-wh-preview').textContent=ok?svcWhPreview(direction,[{k,qty}],stats):`1~${have} 사이의 정수를 입력하세요.`;
+    return ok;
+  }
+  input.oninput=valid;
+  document.querySelectorAll('[data-wh-qty]').forEach(btn=>btn.onclick=()=>{input.value=btn.dataset.whQty;valid();});
+  valid();
+}
+
+const svcWhStyle=`<style>
+.modal-box:has(.svc-wh){width:1040px}
+.svc-wh{font-size:12px;line-height:1.5}
+.svc-wh .m-btn{padding:5px 9px;font-size:12px;min-width:0}
+.svc-wh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.svc-wh-pane{min-width:0}
+.svc-wh-tabs{display:none}
+.svc-wh-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:5px 0}
+.svc-wh-bar .ok{margin-left:auto}
+.svc-wh-row{display:flex;align-items:center;gap:7px;padding:6px 3px;border-bottom:1px solid var(--border)}
+.svc-wh-row:has(:checked){background:color-mix(in srgb,var(--blue-light) 10%,transparent)}
+.svc-wh-row input{width:18px;height:18px;flex:none;cursor:pointer}
+.svc-wh-row .wh-name{flex:1;min-width:0;font:inherit;color:var(--text);background:none;border:0;cursor:pointer;text-align:left;overflow-wrap:anywhere;min-height:36px;padding:0}
+.svc-wh-row small{display:block;color:var(--text-dim);font-size:11px}
+.svc-wh-summary{color:var(--blue-light);margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:760px){
+.svc-wh-grid{display:block}
+.svc-wh-tabs{display:flex;gap:5px;margin:5px 0}
+.svc-wh-tabs button{flex:1}
+.svc-wh-pane:not(.active){display:none}
+.svc-wh .m-btn{padding:5px 7px}
+}
+</style>`;
+
+function svcWhMount(direction,source,stats){
+  const pane=svcWhState()[direction], deposit=direction==='deposit', label=deposit?'맡기기':'찾기';
+  const root=document.getElementById('svc-wh-'+direction), selected=pane.selected;
+  const keys=Object.keys(source).filter(k=>source[k]>0);
+  const protectedItem=k=>svcWhProtected(G.player,k);
+  for(const [k,n] of selected) if(!(source[k]>=n)||protectedItem(k)) selected.delete(k);
+  const summary=root.querySelector('.svc-wh-summary'), submit=root.querySelector('[data-wh-submit]');
+  const select=root.querySelector('[data-wh-select]'), clear=root.querySelector('[data-wh-clear]');
+  let matching=new Set();
+  function update(){
+    const moves=svcWhMoves(pane), hidden=moves.filter(m=>!matching.has(m.k)).length;
+    summary.textContent=moves.length?svcWhPreview(direction,moves,stats)+(hidden?' · 검색 밖 '+hidden+'종 포함':''):'수량을 정하려면 이름을 누르세요.';
+    submit.disabled=clear.disabled=!moves.length;
+  }
+  pane.api=mountTradeList(root.querySelector('[data-wh-list]'),keys,{
+    listId:deposit?'svc-wh-inv':'svc-wh-box',state:pane.list,qty:k=>source[k],rare:svcIsRare,
+    row(k,i){
+      const name=svcHtml(svcWhName(k)), qty=source[k], pinned=protectedItem(k);
+      const policy=pinned?' · 일괄 이동 보호':deposit&&G.player.bagPolicy?.[k]?
+        ' · '+(SVC_BAG_POLICIES.find(([v])=>v===svcBagPolicyOf(G.player,k))?.[1]||'미지정'):'';
+      const check=pinned?'<span title="일괄 이동 보호">🔒</span>':
+        `<input type="checkbox" aria-label="${name} ${label}" data-${direction}="${i}" ${selected.has(k)?'checked':''}>`;
+      return `<div class="svc-wh-row" data-wh-index="${i}">${check}
+        <button class="wh-name"><b>${name}</b> × ${qty}
+          <small class="trade-extra">무게 ${svcR(svcUnitWeight(k)*qty)}${policy}</small></button>
+        <button class="m-btn" data-wh-detail>${selected.has(k)?selected.get(k)+'개':label}</button>
+      </div>`;
+    },
+    bind(element,visibleKeys,filteredKeys){
+      matching=new Set(filteredKeys);
+      element.querySelectorAll('[data-wh-index]').forEach(row=>{
+        const k=visibleKeys[row.dataset.whIndex];
+        const detail=()=>svcWhDetail(direction,k,source);
+        const button=row.querySelector('[data-wh-detail]');
+        row.querySelector('.wh-name').onclick=button.onclick=detail;
+        const box=row.querySelector('input');
+        if(box) box.onchange=()=>{
+          if(box.checked) selected.set(k,source[k]); else selected.delete(k);
+          button.textContent=box.checked?source[k]+'개':label;
+          update();
+        };
+      });
+      select.disabled=!filteredKeys.some(k=>!protectedItem(k));
+      update();
+    }
+  });
+  select.onclick=()=>{
+    for(const k of pane.api.filtered()) if(!protectedItem(k)&&!selected.has(k)) selected.set(k,source[k]);
+    pane.api.refresh();
+  };
+  clear.onclick=()=>{selected.clear();pane.api.refresh();};
+  submit.onclick=()=>svcWhReview(direction,svcWhMoves(pane));
 }
 window.kafraWarehouse = function(){
-  let p = G.player, wh = svcReadWarehouse();
-  let invKeys = svcBagKeys(p).filter(k=>svcBagMatch(svcBagFilter, k)).sort(svcBagSort(p));
-  let whKeys = Object.keys(wh).filter(k=>(wh[k]||0) > 0 && svcBagMatch(svcBagFilter, k)).sort();
-  window.__svcWarehouseTargets = [];
-  const polTag = {sell:'판', store:'창', keep:'유'};
-
-  let invRows = invKeys.map(k=>{
-    let idx = window.__svcWarehouseTargets.push(k)-1;
-    let pr = parseItem(k), it = pr ? pr.base : DB.items[k], qty = p.inventory[k];
-    let nm = pr ? getItemDisplayName(pr) : k;
-    let pol = svcBagPolicyOf(p, k), tw = svcR(svcUnitWeight(k)*qty);
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
-      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="정리 방침: ${polTag[pol]}">${it?it.emoji:'📦'} ${svcHtml(nm)} <span style="color:var(--text-dim);">x${qty} · ${tw}</span> <span style="color:var(--text-dim);border:1px solid var(--border);border-radius:6px;padding:0 3px;">${polTag[pol]}</span></span>
-      ${svcWarehouseButtons(idx,'deposit',qty)}
-    </div>`;
-  }).join('');
-
-  let whRows = whKeys.map(k=>{
-    let idx = window.__svcWarehouseTargets.push(k)-1;
-    let pr = parseItem(k), it = pr ? pr.base : DB.items[k], qty = wh[k];
-    let nm = pr ? getItemDisplayName(pr) : k;
-    return `<div style="display:flex;justify-content:space-between;gap:5px;align-items:center;padding:4px 3px;border-bottom:1px dashed var(--border);font-size:11px;">
-      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it?it.emoji:'📦'} ${svcHtml(nm)} <span style="color:var(--text-dim);">x${qty}</span></span>
-      ${svcWarehouseButtons(idx,'withdraw',qty)}
-    </div>`;
-  }).join('');
-
-  let body = `${svcWeightLine()}
-  <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">${svcFilterChips('svcWarehouseSetFilter')}</div>
-  <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">
-    <button class="m-btn ok" style="padding:3px 9px;font-size:11px;" onclick="svcWarehouseDepositVisible()">보이는 것 모두 맡기기</button>
-    <button class="m-btn" style="padding:3px 9px;font-size:11px;" onclick="svcRebirthPrep()">🎓 전승 준비</button>
-    <button class="m-btn" style="padding:3px 9px;font-size:11px;" onclick="svcBagOrganize()">🧹 가방 정리</button>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;height:46vh;">
-    <div style="display:flex;flex-direction:column;overflow:hidden;">
-      <div style="font-weight:700;font-size:11px;color:var(--blue-light);padding:5px;">🎒 내 인벤토리 (${invKeys.length}종)</div>
-      <div id="svc-wh-inv" style="flex:1;overflow:auto;border:1px solid var(--border);padding:3px;">${invRows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">아이템 없음</div>'}</div>
+  const session=svcWhState(), inv=G.player.inventory, wh=svcReadWarehouse(), stats=calcStats();
+  const directions=['deposit','withdraw'];
+  const pane=(d,title,label)=>`<section class="svc-wh-pane ${session.tab===d?'active':''}" id="svc-wh-${d}">
+    <b>${title} · ${label}</b><div data-wh-list></div>
+    <div class="svc-wh-summary" aria-live="polite"></div>
+    <div class="svc-wh-bar">
+      <button class="m-btn" data-wh-select>결과 전체 선택</button>
+      <button class="m-btn" data-wh-clear>전체 해제</button>
+      <button class="m-btn ok" data-wh-submit>선택 ${label}</button>
     </div>
-    <div style="display:flex;flex-direction:column;overflow:hidden;">
-      <div style="font-weight:700;font-size:11px;color:var(--gold-light);padding:5px;">📦 공유 창고 (${whKeys.length}종)</div>
-      <div id="svc-wh-box" style="flex:1;overflow:auto;border:1px solid var(--border-gold);padding:3px;">${whRows||'<div style="padding:10px;color:var(--text-dim);font-size:11px;">창고 비어있음</div>'}</div>
-    </div>
-  </div>
-  <div style="font-size:11px;color:var(--text-dim);margin-top:6px;">각 아이템을 1개 · 10개 · 전부 단위로 옮깁니다. 「유지」로 정한 항목과 퀘스트 아이템은 일괄 이동에서 빠집니다. 창고는 전 캐릭터 공용이며 이 기기의 브라우저에 저장됩니다.</div>`;
-  openModal('📦 카프라 창고', body, [{label:'닫기',action:()=>{}}]);
+  </section>`;
+  const body=svcWhStyle+`<div class="svc-wh">
+    ${svcWeightLine()}
+    <div class="svc-wh-tabs"><button class="m-btn" data-wh-tab="deposit">맡기기</button><button class="m-btn" data-wh-tab="withdraw">찾기</button></div>
+    <div class="svc-wh-grid">${pane('deposit','내 가방','맡기기')}${pane('withdraw','공유 창고','찾기')}</div>
+    <div class="svc-wh-bar"><button class="m-btn" onclick="svcRebirthPrep()">🎓 전승 준비</button>
+      <button class="m-btn" onclick="svcBagOrganize()">🧹 가방 정리</button></div>
+    <small>이 기기의 모든 캐릭터가 공유합니다. 즐겨찾기·직접 유지 지정·퀘스트 아이템은 일괄 이동에서 제외합니다.</small>
+  </div>`;
+  openModal('📦 카프라 창고',body,[{label:'닫기',action:()=>{svcWhSession=null;}}]);
+  window.__svcWarehouseTargets=[...Object.keys(inv),...Object.keys(wh)];
+  const tabs=document.querySelectorAll('[data-wh-tab]');
+  function setTab(d){
+    session.tab=d;
+    for(const tab of tabs){
+      const active=tab.dataset.whTab===d;
+      tab.classList.toggle('ok',active);
+      tab.setAttribute('aria-pressed',String(active));
+    }
+    for(const key of directions) document.getElementById('svc-wh-'+key).classList.toggle('active',key===d);
+  }
+  tabs.forEach(tab=>tab.onclick=()=>{
+    setTab(tab.dataset.whTab);
+    session[session.tab].api.refresh();
+  });
+  setTab(session.tab);
+  svcWhMount('deposit',inv,stats);
+  svcWhMount('withdraw',wh,stats);
 };
 window.svcWarehouseSetFilter = function(f){
-  svcBagFilter = f;
-  kafraWarehouse();
+  const session=svcWhState();
+  session[session.tab].list.category=({junk:'etc',consume:'cons'})[f]||f;
+  window.kafraWarehouse();
+};
+window.svcWarehouseDepositChecked = function(){
+  svcWhReview('deposit',svcWhMoves(svcWhState().deposit));
 };
 window.svcWarehouseDepositVisible = function(){
-  let p = G.player;
-  let moves = svcBagKeys(p)
-    .filter(k=>svcBagMatch(svcBagFilter, k) && !svcBagPinned(p, k) && !svcIsQuestItem(k))
-    .map(k=>({ k:k, qty:'all' }));
-  if(svcWarehouseBulk(moves, '맡김')) svcKeepScroll(['svc-wh-inv','svc-wh-box'], kafraWarehouse);
+  const p=G.player;
+  const keys=svcWhState().deposit.api?.filtered()||svcBagKeys(p).filter(k=>svcBagMatch(svcBagFilter,k));
+  const moves=keys.filter(k=>!svcWhProtected(p,k)).map(k=>({k,qty:'all'}));
+  if(svcWarehouseBulk(moves,'맡김')) window.kafraWarehouse();
 };
 window.serviceWarehouseTransfer = function(idx, direction, requested){
   let item = (window.__svcWarehouseTargets||[])[idx];
@@ -503,13 +653,14 @@ window.svcRebirthRun = function(){
 
 // ── 🧹 가방 정리: 아이템별 방침 지정 + 창고 방침 일괄 실행 (판매 방침은 상점 [방침대로 선택]) ──
 function svcBagSummary(p){
+  const skills=typeof shopSkills==='function'?shopSkills():undefined;
   let s = { sell:{kinds:0, zeny:0, w:0}, store:{kinds:0, w:0}, keep:{kinds:0, w:0} };
   svcBagKeys(p).forEach(k=>{
     if(svcIsQuestItem(k)) return;
     let it = svcItemOf(k), q = p.inventory[k], pol = svcBagPolicyOf(p, k), w = svcUnitWeight(k)*q;
     s[pol].kinds++; s[pol].w += w;
     if(pol === 'sell'){
-      let unit = (typeof shopSellPriceOf === 'function') ? shopSellPriceOf(svcBaseName(k), it) : (Number(it.sell)||0);
+      let unit = (typeof shopSellPriceOf === 'function') ? shopSellPriceOf(svcBaseName(k), it, skills) : (Number(it.sell)||0);
       s.sell.zeny += unit*q;
     }
   });

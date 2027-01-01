@@ -978,6 +978,7 @@ def main():
         ("__MERCHANT_SHEET__", "merchant-idle.png"),
         ("__ARCHER_MALE__", "archer-idle.png"),
         ("__ARCHER_FEMALE__", "archer-gear.png"),
+        ("__KNIGHT_SHEET__", "knight-mail.png"),
     ):
         with open(os.path.join(BASE, "source", filename), "rb") as sheet:
             template = template.replace(marker, base64.b64encode(sheet.read()).decode("ascii"), 1)

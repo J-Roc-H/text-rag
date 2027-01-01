@@ -30,6 +30,7 @@ USED = {
     "merchant-idle.png": [MALE, FEMALE],
     "archer-idle.png": [MALE],
     "archer-gear.png": [FEMALE],
+    "knight-mail.png": [MALE, FEMALE],
 }
 
 

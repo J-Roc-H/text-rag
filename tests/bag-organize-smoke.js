@@ -16,7 +16,8 @@ const blockSrc = extractBetween(
   '// ══════════════════════════════════════════════\n// 1차-3. 던전 입장'
 );
 const parseItemSrc = extractFunction(html, 'function parseItem(name) {');
-const shopSelectSrc = extractFunction(html, 'function shopSelectByPolicy(){');
+const shopSelectSrc = ['shopProtected','shopSelectVisible','shopSelectByPolicy']
+  .map(name=>extractFunction(html, 'function '+name+'(')).join('\n');
 const svcHtmlSrc = extractFunction(servicesSrc, 'function svcHtml(v){');
 
 function makeEnv(opts) {
@@ -48,7 +49,7 @@ function makeEnv(opts) {
   };
   const document = { getElementById: () => null };
   const win = {};
-  const shopState = { sel: {}, npc: 'x' };
+  const shopState = { sel: {}, npc: 'x', filtered: [], list: {refresh(){}} };
   let saved = 0;
   const factory = new Function(
     'window', 'G', 'DB', 'localStorage', 'WarehouseStore', 'calcStats', 'document', 'log', 'notify', 'updateUI', 'openModal',
@@ -58,7 +59,7 @@ function makeEnv(opts) {
     'function shopSellPriceOf(n,it){ return it.sell||0; }\n' +
     parseItemSrc + '\n' + blockSrc + '\n' + shopSelectSrc + '\n' +
     'return { svcWarehouseMove, svcWarehouseBulk, svcBagPolicyOf, svcBagDefaultPolicy, svcIsRare, svcBagMatch, svcRebirthPlan, ' +
-    'svcBagSummary, shopSelectByPolicy, setFilter(f){ svcBagFilter = f; } };'
+    'svcWhState, svcWhSummary, svcWhReview, svcWhMoves, svcWhProtected, svcBagSummary, shopSelectByPolicy, setFilter(f){ svcBagFilter = f; } };'
   );
   const e = factory(
     win, G, DB, localStorage, WarehouseStore, calcStats, document,
@@ -229,6 +230,7 @@ function makeEnv(opts) {
   const e = makeEnv(); const p = e.G.player;
   p.inventory = { '젤로피': 5, '끈적끈적한 액체': 3, '초록색 염료': 1, '빨간포션': 4 };
   p.sellLocked['끈적끈적한 액체'] = true;
+  e.shopState.filtered=Object.keys(p.inventory);
   e.shopSelectByPolicy();
   assert.deepStrictEqual(Object.keys(e.shopState.sel).sort(), ['젤로피'], '판매 방침 + 보호 아님만 선택');
   console.log('OK - 상점: 방침대로 선택은 판매 방침·보호 해제 항목만');
@@ -248,4 +250,46 @@ function makeEnv(opts) {
   console.log('OK - 요약: 판매 예상 제니·종수 집계');
 }
 
+// 같은 창고에서 방향별 선택, 보호, 미리보기, 확인 시점의 재검사를 함께 검증한다.
+{
+  const e=makeEnv(), p=e.G.player;
+  p.inventory={'젤로피':8,'포링 카드':1};
+  p.bagStars={'포링 카드':true};
+  p.bagPolicy={'나이프':'keep'};
+  const session=e.svcWhState();
+  session.deposit.selected.set('젤로피',3);
+  session.withdraw.selected.set('오리데오콘',2);
+  session.deposit.list.category='card';
+  assert.strictEqual(session.withdraw.list.category,undefined);
+  const moves=e.svcWhMoves(session.deposit);
+  assert.deepStrictEqual(moves,[{k:'젤로피',qty:3}]);
+  assert.strictEqual(e.svcWhSummary('deposit',moves,{carriedWeight:80}).after,50);
+  assert.strictEqual(e.svcWhSummary('withdraw',e.svcWhMoves(session.withdraw),{carriedWeight:80}).after,100);
+  for(const k of ['포링 카드','나이프','시험용 퀘스트품']) assert(e.svcWhProtected(p,k));
+  e.win.kafraWarehouse=()=>{};
+  e.svcWhReview('deposit',moves);
+  assert.equal(e.store.writes,0);
+  e.modals.at(-1).btns[0].action();
+  assert.equal(e.store.writes,0);
+  e.svcWhReview('deposit',moves);
+  e.modals.at(-1).btns[1].action();
+  assert.equal(e.store.writes,1);
+  assert.equal(p.inventory.젤로피,5);
+  assert.equal(session.deposit.selected.size,0);
+  assert.equal(session.withdraw.selected.size,1);
+  e.svcWhReview('withdraw',moves);
+  p.bagStars.젤로피=true;
+  e.modals.at(-1).btns[1].action();
+  assert.equal(e.store.writes,1,'확인창을 열고 나서 즐겨찾기가 되면 찾기 중단');
+  delete p.bagStars.젤로피;
+  e.svcWhReview('withdraw',[{k:'젤로피',qty:4}]);
+  e.modals.at(-1).btns[1].action();
+  assert.equal(e.store.writes,1,'부족한 수량으로 임의 변경하지 않는다');
+  e.svcWhReview('withdraw',moves);
+  e.modals.at(-1).btns[1].action();
+  assert.equal(p.inventory.젤로피,8);
+  assert.equal(e.store.writes,2);
+  assert.deepStrictEqual(JSON.parse(e.store.map.rmc_warehouse),{});
+  console.log('OK - 창고 양방향 선택·부분 수량·무게 미리보기·취소·보호 재검사·찾기');
+}
 console.log('\nbag-organize-smoke: 전부 통과');

@@ -1,4 +1,4 @@
-// TextRAG UX hotfix: classic weight limit + hotbar item counts + item weight metadata.
+// TextRAG UX hotfix: classic weight limit + hotbar item counts.
 // Scope: 2026-09-25 user-reported issues 1-3. Combat difficulty/movement remains a separate unimplemented task.
 (function(){
   'use strict';
@@ -61,8 +61,6 @@
       .hb-item-count{position:absolute;right:3px;bottom:1px;min-width:18px;padding:0 3px;border-radius:7px;background:rgba(255,255,255,.92);border:1px solid var(--border);font-size:11px;line-height:14px;text-align:center;font-weight:700;color:var(--text);pointer-events:none;}
       .hotbar-slot.item-empty .hb-icon,.hotbar-slot.item-empty .hb-name{opacity:.38;}
       .hotbar-slot.item-empty .hb-item-count{color:var(--red-light);border-color:var(--red-light);}
-      .inv-weight-meta{font-size:11px;color:var(--text-dim);white-space:nowrap;}
-      .item-weight-detail{margin:0 0 8px;padding:6px 8px;border:1px solid var(--border);border-radius:3px;background:rgba(0,0,0,.025);font-size:11px;color:var(--text-dim);}
     `;
     document.head.appendChild(style);
   }
@@ -107,70 +105,4 @@
     };
   }
 
-  function decodeHtmlText(text){
-    const box = document.createElement('textarea');
-    box.innerHTML = text;
-    return box.value;
-  }
-
-  function itemFromKey(key){
-    const parsed = typeof parseItem==='function' ? parseItem(key) : null;
-    return {parsed, item:(parsed && parsed.base) || (typeof DB!=='undefined' && DB.items ? DB.items[key] : null)};
-  }
-
-  function decorateInventoryWeights(){
-    ensureUxHotfixStyle();
-    const body = document.getElementById('modal-body');
-    if(!body) return;
-
-    body.querySelectorAll('[onclick^="showItemDetail("]').forEach(row=>{
-      const handler = row.getAttribute('onclick') || '';
-      const match = handler.match(/^showItemDetail\('(.+)'\)$/);
-      if(!match) return;
-      const key = decodeHtmlText(match[1]);
-      const found = itemFromKey(key);
-      if(!found.item || found.item.weight==null) return;
-
-      const infoBox = row.querySelector('b') && row.querySelector('b').parentElement;
-      if(!infoBox || infoBox.querySelector('.inv-weight-meta')) return;
-
-      const count = itemCountFor(key);
-      const each = Number(found.item.weight) || 0;
-      const total = each * count;
-      const meta = document.createElement('span');
-      meta.className = 'inv-weight-meta';
-      meta.innerHTML = `<br>⚖ 무게 ${each}${count>1?` · 합계 ${total}`:''}`;
-      infoBox.appendChild(meta);
-    });
-  }
-
-  if(typeof showInvModal==='function'){
-    const originalShowInvModal = showInvModal;
-    showInvModal = function(){
-      const result = originalShowInvModal.apply(this, arguments);
-      decorateInventoryWeights();
-      return result;
-    };
-  }
-
-  if(typeof showItemDetail==='function'){
-    const originalShowItemDetail = showItemDetail;
-    showItemDetail = function(name){
-      const result = originalShowItemDetail.apply(this, arguments);
-      ensureUxHotfixStyle();
-      const found = itemFromKey(name);
-      if(!found.item || found.item.weight==null) return result;
-      const body = document.getElementById('modal-body');
-      if(!body || body.querySelector('.item-weight-detail')) return result;
-
-      const count = itemCountFor(name);
-      const each = Number(found.item.weight) || 0;
-      const total = each * count;
-      const line = document.createElement('div');
-      line.className = 'item-weight-detail';
-      line.textContent = `⚖ 무게 ${each}${count>1?` · 보유 ${count}개 총 ${total}`:''}`;
-      body.insertBefore(line, body.firstChild);
-      return result;
-    };
-  }
 })();
