@@ -19,11 +19,12 @@ const assert=require('node:assert/strict');
   Object.assign(p,{job:'JOB_CRU',baseLv:80,jobLv:50}); p.skills={...p.skills,'그랜드 크로스':10,'배쉬':10}; p.skillToggles={}; p.hotbar={};
   for(const o of [p,p.stats||{}]) for(const k of ['str','vit','int','dex']) if(k in o) o[k]=60;
   const mk=(hp,x)=>({...JSON.parse(JSON.stringify(src)),emoji:'',entityId:'e'+Math.random(),distance:1,element:'무속성',elementLv:1,race:'무형',size:'중형',def:0,softDef:0,flee:1,hp,currentHp:hp,statusEffects:{},exp:100,jexp:0,zeny:[10,11],drops:{},atk:[1,1],isMvp:false,...x});
+  // 시전이 있는 스킬은 시전이 끝나 터질 때까지 진행한다(그랜드 크로스 3초)
   const run=(hps,skill,auto=true)=>{
    G.autoHunt=auto; G.currentMap='prt_fild08'; G.battles=hps.map(h=>mk(h)); G.combatWorld=null; G.combatRecord=null; G.cooldowns={}; G.pendingManualOverride=null;
    p.statusEffects={}; p.hp=p.maxHp=1e6; p.sp=500; p.totalKills=0; p.killCount={};
    const exp=p.records?.totalExp??0, zeny=p.records?.totalZeny??0, real=Math.random; Math.random=()=>0.3;
-   try{ if(!auto) useSkill(skill); else { if(skill) G.pendingManualOverride={type:'skill',name:skill}; processTurn(); } } finally { Math.random=real; }
+   try{ if(!auto) useSkill(skill); else { if(skill) G.pendingManualOverride={type:'skill',name:skill}; let n=0; do processTurn(); while(G.combatWorld?.cast&&++n<50); } } finally { Math.random=real; }
    return [p.totalKills,p.killCount['포링']||0,p.records.totalExp-exp,p.records.totalZeny-zeny,G.battles.length];
   };
   const r={
