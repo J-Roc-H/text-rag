@@ -2178,12 +2178,11 @@ const DB_SKILLS = {
   if(d>0) applyMobStatus(t,'blind',{chance:3*slv/100,srcLv:p.baseLv,log});
   return {msg:`✝️ <b>[홀리 크로스 Lv.${slv}]</b> 성십자 2연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
 }},
-"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>30+7*l, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"HP를 깎아 주변 십자 범위에 성속성 대피해. 불사속성·악마형은 암흑.", effect(p,s,t,slv){
-  let selfDmg=Math.floor(p.maxHp*0.2);
-  p.hp=Math.max(1,p.hp-selfDmg);
+"그랜드 크로스":{ rank:2, job:"JOB_CRU", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>30+7*l, cooldown:8000, req:{"홀리 크로스":6,"믿음":7}, emoji:"✝️", desc:"현재 HP의 20%를 써서 주변 십자 범위에 (ATK+MATK) 140~500% 성속성 피해. 속성 상성이 두 번 걸린다. 불사속성·악마형은 암흑.", effect(p,s,t,slv){
+  let selfDmg=Math.floor(p.hp*0.2);
+  p.hp-=selfDmg;
   G.battles.forEach(m=>{
-    let el=skillElem(DB,"성속성",m);
-    let d=Math.max(el>0?1:0,Math.floor((s.baseAtk*getOutgoingAtkPctMul(s)+s.matk*magicCardMul(m,s))*(1.5+slv*0.3)*el));
+    let d=grandCrossDamage(p,s,m,slv,skillElem(DB,"성속성",m),DB);
     m.currentHp-=d;
     if(d>0&&(mobElem(m)==='불사속성'||m.race==='악마')) applyMobStatus(m,'blind',{srcLv:p.baseLv,log});
   });

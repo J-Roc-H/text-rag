@@ -1325,16 +1325,30 @@ function defendedDamage(raw,hard,soft){
 }
 // 마법 종족 피해(bMagicAddRace). 물리용 종족 카드는 마법에 걸리지 않고, 함정·매 같은 기타 공격에는 둘 다 걸리지 않는다
 function magicCardMul(m,s){ return 1+((s&&s.itemEffects?.combat?.magicRaceAtk?.[m.race])||0)/100; }
-function magicDamage(raw,m,s,elementRate){
-  if(elementRate<=0) return 0;
+function mobMagicDef(m,s){
   const cut=s.itemEffects?.combat?.mdefIgnorePct;
   const ignore=Math.min(100,cut?.[isBossType(m)?'보스':'일반']||0);
   const held=_mobHas(m,'freeze')||_mobHas(m,'stoneCurse');
   let hard=Math.floor((m.mdef||0)*(held?1.25:1));
   hard-=Math.floor(hard*ignore/100);
   const vit=Math.floor((m.vit||0)*(_mobHas(m,'fullStrip')?0.6:1));
-  const soft=mobInt(m)+Math.floor(vit/2);
+  return {hard,soft:mobInt(m)+Math.floor(vit/2)};
+}
+function magicDamage(raw,m,s,elementRate){
+  if(elementRate<=0) return 0;
+  const {hard,soft}=mobMagicDef(m,s);
   return Math.max(1,Math.floor(defendedDamage(raw,hard,soft)*elementRate*magicCardMul(m,s)));
+}
+// 그랜드 크로스(pre-re): (공격력 - 물리 방어 + 제련) + (마법력 - 마법 방어)에 배율 → 성속성 → 마법 카드 → 성속성 한 번 더.
+// 물리 방어를 통째로 무시하거나 방어에 비례하는 장비 효과는 이 스킬에 걸리지 않고, 종족별 부분 무시만 걸린다.
+function grandCrossDamage(p,s,m,lv,elementRate,DB){
+  if(elementRate<=0) return 0;
+  const refine=s.refineBonus||0, keep=1-Math.min(100,s.itemEffects?.combat?.defIgnoreRacePct?.[m.race]||0)/100;
+  const cut=(raw,hard,soft)=>Math.floor(raw*(100-Math.min(100,hard))/100)-soft;
+  const attack=cut(skillAttack(p,s,m,DB)-refine*getOutgoingAtkPctMul(s),Math.floor(mobHardDef(m,m.def||0)*keep),Math.floor(mobSoftDef(m,m.softDef||0)*keep))+refine;
+  const md=mobMagicDef(m,s), magic=cut(s.matk,md.hard,md.soft);
+  const base=Math.floor(Math.max(1,attack+magic)*(100+40*lv)/100);
+  return Math.max(1,Math.floor(Math.floor(Math.floor(base*elementRate)*magicCardMul(m,s))*elementRate));
 }
 // 평타 방어 계산. 두 단계 사이의 횟수제 보호막은 실제 전투에서만 소모한다.
 function monsterBasicDamage(p,s,m,raw){

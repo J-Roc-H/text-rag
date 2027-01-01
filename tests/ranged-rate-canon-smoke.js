@@ -24,7 +24,7 @@ for (const [name, r] of Object.entries(RANGE)) {
 for (const [, name] of html.matchAll(/"([^"\n]+)":\{ rank/g))
   if (/physicalCardDamage\(|itemWeaponHit\(|instrumentAttack\(/.test(body(name))) assert(name in RANGE || OWN.includes(name), `${name}: 사거리 미확인`);
 for (const name of IGNORES_CARDS) assert(!/physicalCardDamage\(|applyOutgoingRaceElemSizeBossAtk|itemWeaponHit\(/.test(body(name)), `${name}: 카드를 받으면 안 된다`);
-assert(body('그랜드 크로스').includes('s.matk*magicCardMul(m,s)'), '그랜드 크로스의 마법력 몫은 마법 카드를 받는다');
+assert(body('그랜드 크로스').includes('grandCrossDamage('), '그랜드 크로스는 전용 계산을 쓴다');
 
 const F = new Function(src + '\nreturn { physicalCardDamage, farShot, applyOutgoingRaceElemSizeBossAtk, getCardCritBonus };')();
 const m = { race: '무형', size: '중형', element: '무속성', def: 0, softDef: 0 };
