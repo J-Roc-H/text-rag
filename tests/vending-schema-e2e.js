@@ -34,7 +34,6 @@ async function main() {
     await page.locator('.char-slot.empty').first().click();
     await page.locator('#nn').fill('노점 E2E');
     await page.getByRole('button', { name: '생성', exact: true }).click();
-    await page.locator('.char-slot:not(.empty)').first().click();
     await page.waitForFunction(() => typeof G !== 'undefined' && G.player);
 
     const r = await page.evaluate(() => {

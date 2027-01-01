@@ -103,7 +103,7 @@ function aiInteractTargetQuest(name,p){
 }
 function aiScenePriority(name,n,p){
   let q=aiTopQuest(name,p);
-  if(q) return aiQuestRank(q.state);
+  if(q) return aiQuestRank(q.state)-(q.id.startsWith('tut_')?0.6:0); // 첫걸음 안내를 같은 급의 퀘스트보다 먼저
   if(aiInteractTargetQuest(name,p)) return 0.5;
   if(n.service==='job_change') return 3;
   if(!AI_FACILITY_SERVICES.has(n.service||'')) return 4;

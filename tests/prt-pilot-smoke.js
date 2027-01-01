@@ -312,7 +312,7 @@ while (q.length) { const c = q.shift(); api.mapConnections(c).forEach((n) => { i
   vm.runInContext([
     "var STAT_KEYS=['str','agi','vit','int','dex','luk']; function totalStatPointsAt(){ return 0; } var SAVE_SCHEMA_VERSION=2;",  // 스탯 이관부는 이 시험 밖
     extractFunction(html, 'function resolveLegacyMapRef(ref){'),
-    extractFunction(html, 'function migrateSave(p){'), extractFunction(html, 'function giveQuestReward(q) {'),
+    'function migrateExpTable(){}', extractFunction(html, 'function migrateSave(p){'), extractFunction(html, 'function giveQuestReward(q) {'),
     'this.mig={migrateSave,giveQuestReward};',
   ].join('\n'), c3);
   // legacy_keys_migrate: 옛 지명 세이브 -> 원작 맵 키, 두 번 돌려도 같다

@@ -15,7 +15,7 @@ const statsBlockSrc =
 function makeApi(G, DB, logs) {
   const fn = new Function(
     'G', 'DB', 'log', 'notify', 'pbReact', 'updateUI', 'calcStats',
-    statsBlockSrc + '\nreturn {statCost, levelStatPoints, statCostTo, totalStatPointsAt, ' +
+    extractFunction(html, 'function baseExpNeed(p){') + '\n' + statsBlockSrc + '\nreturn {statCost, levelStatPoints, statCostTo, totalStatPointsAt, ' +
       'gainBaseExp, addStat, getMaxAffordableStatUps, canSpendStatPoint, addStatMax, STAT_CAP, STAT_KEYS};'
   );
   return fn(

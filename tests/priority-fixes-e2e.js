@@ -15,7 +15,6 @@ const {chromium}=require('playwright');
     await page.locator('.char-slot.empty').first().click();
     await page.locator('#nn').fill('개선 검증');
     await page.getByRole('button',{name:'생성',exact:true}).click();
-    await page.locator('.char-slot:not(.empty)').first().click();
     await page.evaluate(()=>{
       closeModal();
       const p=G.player;

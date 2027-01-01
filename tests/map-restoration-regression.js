@@ -38,6 +38,7 @@ const migration = section('const SAVE_SCHEMA_VERSION =', '\n// 버전과 무관�
 const runtime = new Function(`
   const STAT_KEYS=[];
   function totalStatPointsAt(){ return 0; }
+  function baseExpNeed(){ return 1; } function jobExpNeed(){ return 1; } function getJobLvCap(){ return 50; } function normalizeJob(j){ return j; }
   ${resolver}
   ${migration}
   return { DB, installMapSpawns, installMapConnections, installPilotMaps, rebuildMapIndex, getMap, mapKey, mapLabel, mapConnections, getMapMoveRule, unmetMapMoveRequirement, validateMapRestorationLedger, resolveLegacyMapRef, migrateSave, SAVE_SCHEMA_VERSION };

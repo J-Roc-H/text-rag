@@ -62,7 +62,6 @@ async function main() {
     await page.locator('.char-slot.empty').first().click();
     await page.locator('#nn').fill('파머시 E2E');
     await page.getByRole('button', { name: '생성', exact: true }).click();
-    await page.locator('.char-slot:not(.empty)').first().click();
 
     // 반복 가능한 알케미스트/재료 상태는 게임 내 개발자 UI로 준비한다.
     await page.getByRole('button', { name: '☰ 메뉴', exact: true }).click();

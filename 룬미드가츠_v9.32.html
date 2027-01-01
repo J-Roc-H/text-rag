@@ -40,6 +40,11 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 .char-slot{background:var(--bg-dark);border:1px solid var(--border-gold);padding:14px 10px;text-align:center;cursor:pointer;transition:.2s;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,0.05);}
 .char-slot:hover{border-color:var(--blue-light);box-shadow:0 0 10px rgba(52,152,219,0.2);}
 .char-slot.empty{border:1px dashed var(--gold-dim);background:rgba(255,255,255,0.5);color:var(--text-dim);}
+@media (max-width:560px){
+  .slot-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;max-height:66vh;overflow-y:auto;}
+  .char-slot{min-height:0;}
+  .lobby-title{font-size:22px;letter-spacing:2px;}
+}
 .slot-emoji{font-size:28px;margin-bottom:6px;}
 .slot-name{font-size:12px;color:var(--gold-light);font-weight:700;}
 .slot-info{font-size:10px;color:var(--text-dim);margin-top:2px;}
@@ -209,6 +214,15 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 #game-log.lf-sys .le:not(.system):not(.quest):not(.npc):not(.location):not(.narrate):not(.summary):not(.sep){display:none;}
 /* [채팅 탭] 지나가는 유저 줄은 시스템·보상 필터에서 빼고 채팅 탭으로 모은다 */
 #game-log.lf-sys .le.chat,#game-log.lf-loot .le.chat{display:none;}
+/* [요약 탭] 한 대 한 대의 공방은 전투 탭에서 본다. 요약 탭에는 처치 한 줄과 사건만 남긴다 */
+#game-log:not(.lf-battle):not(.lf-loot):not(.lf-sys) .le.lg-detail{display:none;}
+#game-log.lf-battle .le.kill-sum,#game-log.lf-loot .le.kill-sum,#game-log.lf-sys .le.kill-sum{display:none;}
+.le.kill-sum{color:var(--text);}
+.le.kill-sum .ks-num{color:var(--text-dim);font-size:11px;}
+.le.kill-sum .ks-item{color:#77683d;font-weight:600;}
+html[data-theme="dark"] .le.kill-sum .ks-item{color:#a89a6e;}
+.le.level-up,.le.rare-loot{border-left:3px solid var(--job-color);background:rgba(155,89,182,.08);padding:3px 8px;margin:2px 0;border-radius:2px;}
+.le.rare-loot{border-left-color:var(--exp-color);background:rgba(243,156,18,.10);}
 #chat-log{flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:3px;background:var(--bg-dark);}
 #chat-log .le{font-style:normal;}
 #chat-log .le.chat-say{color:var(--text);font-size:13px;}
@@ -19537,7 +19551,9 @@ body.work-mode p {
 "풍마수리검":{"소형":100,"중형":75,"대형":50},
 "총기":{"소형":100,"중형":100,"대형":100}}</script>
 <script id="db-status"     type="application/json">{"poison":{"name":"독","emoji":"☠","duration":10,"cssClass":"status-poison","desc":"HP가 25%까지 매초 감소, 자연회복 정지, VIT 방어력 25% 감소"},"stun":{"name":"스턴","emoji":"💫","duration":5,"cssClass":"status-stun","desc":"공격·스킬·아이템·회피 불가"},"freeze":{"name":"빙결","emoji":"🥶","duration":10,"cssClass":"status-freeze","desc":"행동 불능(맞으면 풀림), 몸이 수속성 1레벨, 방어력 절반, 마법방어력 25% 증가"},"stone":{"name":"석화","emoji":"🗿","duration":10,"cssClass":"status-stone","desc":"행동 불능(맞으면 풀림), 5초마다 HP 1% 감소, 몸이 지속성 1레벨, 방어력 절반, 마법방어력 25% 증가"},"stoneWait":{"name":"석화 진행","emoji":"🗿","duration":5,"cssClass":"status-stone","desc":"공격·스킬 불가, 시간이 끝나면 석화"},"curse":{"name":"저주","emoji":"👻","duration":10,"cssClass":"status-curse","desc":"물리 공격력 25% 감소, LUK 0"},"blind":{"name":"암흑","emoji":"🕶️","duration":10,"cssClass":"status-blind","desc":"명중률·회피율 25% 감소"},"silence":{"name":"침묵","emoji":"🤐","duration":10,"cssClass":"status-silence","desc":"스킬 사용 불가(평타만)"},"sleep":{"name":"수면","emoji":"💤","duration":10,"cssClass":"status-sleep","desc":"행동 불능(맞으면 풀림)"},"bleeding":{"name":"출혈","emoji":"🩸","duration":10,"cssClass":"status-bleeding","desc":"자연회복 정지, 10초마다 HP 200~799 감소(쓰러질 수 있음)"},"chaos":{"name":"혼란","emoji":"🌀","duration":10,"cssClass":"status-chaos","desc":"방향 감각 상실(자동 전투에는 영향 없음)"}}</script>
-<script id="db-exp"        type="application/json">[0,10,16,24,34,47,64,86,115,153,203,268,352,460,597,771,989,1262,1602,2024,2546,3189,3978,4944,6124,7563,9314,11440,14014,17122,20864,25364,30764,37229,44949,54149,65094,78094,93514,111774,133354,158804,188744,223874,265004,313044,369044,434144,509644,597044,698044,814544,948644,1102644,1279244,1481344,1712144,1975144,2274144,2613144,2996644,3430144,3919644,4471644,5093644,5793644,6580644,7464144,8454144,9561644,10798644,12178644,13716644,15428644,17332644,19448644,21798644,24408644,27308644,30529644,34109644,38089644,42509644,47419644,52869644,58921644,65641644,73101644,81381644,90571644,100771644,112091644,124651644,138591644,154071644,171271644,190391644,211651644,234000000,0]</script>
+<script id="db-exp"        type="application/json">[0,9,16,25,36,77,112,153,200,253,320,385,490,585,700,830,970,1120,1260,1420,1620,1860,1990,2240,2504,2950,3426,3934,4474,6889,7995,9174,10425,11748,13967,15775,17678,19677,21773,30543,34212,38065,42102,46323,53026,58419,64041,69892,75973,102468,115254,128692,142784,157528,178184,196300,215198,234879,255341,330188,365914,403224,442116,482590,536948,585191,635278,687211,740988,925400,1473746,1594058,1718928,1848355,1982340,2230113,2386162,2547417,2713878,3206160,3681024,4022472,4377024,4744680,5125440,5767272,6204000,6655464,7121664,7602600,9738720,11649960,13643520,18339300,23836800,35658000,48687000,58135000,99999998,99999999]</script>
+<script id="db-exp-high"   type="application/json">[0,10,18,28,40,85,123,168,220,278,400,481,613,731,875,1038,1213,1400,1575,1775,2268,2604,2786,3136,3506,4130,4796,5508,6264,9645,12392,14220,16159,18209,21649,24451,27401,30499,33748,47342,58160,64711,71573,78749,90144,99312,108870,118816,129154,174196,213220,238080,264150,291427,329640,363155,398116,434526,472381,610848,731828,806448,884232,965180,1073896,1170382,1270556,1374422,1481976,1850800,3389616,3666333,3953534,4251217,4559382,5129260,5488173,5859059,6241919,7374168,9570662,10458427,11380262,12336168,13326144,14994907,16130400,17304206,18516326,19766760,29216160,34949880,40930560,55017900,71510400,106974000,146061000,174405000,343210000,99999999]</script>
+<script id="db-job-exp"    type="application/json">{"nov":[0,10,18,28,40,91,151,205,268,340,999999999],"job1":[0,30,43,58,76,116,180,220,272,336,520,604,699,802,948,1125,1668,1937,2226,3040,3988,5564,6272,7021,9114,11473,15290,16891,18570,23229,28359,36478,39716,43088,52417,62495,78160,84175,90404,107611,125915,153941,191781,204351,248352,286212,386371,409795,482092,509596,999999999],"job2":[0,144,184,284,348,603,887,1096,1598,2540,3676,4290,4946,6679,9492,12770,14344,16005,20642,27434,35108,38577,42206,52708,66971,82688,89544,96669,117821,144921,174201,186677,199584,238617,286366,337147,358435,380376,447685,526989,610246,644736,793535,921810,1106758,1260955,1487304,1557657,1990632,2083386,999999999],"hnov":[0,11,20,31,44,100,166,226,295,374,999999999],"hjob1":[0,60,86,116,152,232,360,440,544,672,1040,1208,1398,1604,1896,2250,3336,3874,4452,6080,7976,11128,12544,14042,18228,28683,38225,42228,46425,58073,70898,91195,99290,107720,131043,156238,195400,210438,226010,269028,314788,384853,479453,510878,620880,715530,965928,1024488,1205230,1273990,999999999],"trans":[0,288,368,568,696,1206,1774,2192,3196,5080,7352,8580,9892,13358,18984,31925,35860,40013,51605,68585,87770,96443,105515,131770,167428,206720,223860,241673,294553,362303,479053,513362,548856,656197,787507,927154,985696,1046034,1231134,1449220,1678177,1773024,2182221,2534978,3043585,3782865,4461912,4672971,5971896,6250158,6875174,7562691,8318960,9150856,10065942,11877812,14015818,16538665,19515624,23028437,28094693,34275525,41816141,51015692,62239144,79666104,101972614,130524946,167071930,213852071,999999999]}</script>
 <script id="db-refine"     type="application/json">{"무기1":{"name":"1레벨 무기","safeLimit":7,"ore":"프라콘","cost":50,"rates":[100,100,100,100,100,100,100,60,40,20]},"무기2":{"name":"2레벨 무기","safeLimit":6,"ore":"엠베르타콘","cost":200,"rates":[100,100,100,100,100,100,60,40,20,20]},"무기3":{"name":"3레벨 무기","safeLimit":5,"ore":"오리데오콘","cost":5000,"rates":[100,100,100,100,100,60,50,20,20,20]},"무기4":{"name":"4레벨 무기","safeLimit":4,"ore":"오리데오콘","cost":20000,"rates":[100,100,100,100,60,40,40,20,20,10]},"방어구":{"name":"일반 방어구","safeLimit":4,"ore":"에르늄","cost":2000,"rates":[100,100,100,100,60,40,40,20,20,10]}}</script>
 <script id="db-cjb"        type="application/json">{"JOB_NOV":{"str":0,"agi":0,"vit":0,"int":0,"dex":0,"luk":0},"JOB_SWD":{"str":7,"agi":2,"vit":4,"int":0,"dex":3,"luk":2},"JOB_MG":{"str":0,"agi":2,"vit":2,"int":10,"dex":5,"luk":1},"JOB_ARC":{"str":2,"agi":6,"vit":2,"int":2,"dex":9,"luk":2},"JOB_ACO":{"str":3,"agi":3,"vit":3,"int":6,"dex":4,"luk":2},"JOB_THF":{"str":4,"agi":8,"vit":2,"int":0,"dex":4,"luk":3},"JOB_MER":{"str":6,"agi":2,"vit":3,"int":0,"dex":4,"luk":2},"JOB_KNT":{"str":11,"agi":4,"vit":10,"int":0,"dex":6,"luk":2},"JOB_CRU":{"str":8,"agi":3,"vit":10,"int":5,"dex":6,"luk":3},"JOB_WIZ":{"str":2,"agi":4,"vit":4,"int":14,"dex":10,"luk":2},"JOB_SGE":{"str":3,"agi":5,"vit":4,"int":12,"dex":9,"luk":3},"JOB_HNT":{"str":4,"agi":10,"vit":2,"int":4,"dex":14,"luk":4},"JOB_BRD":{"str":4,"agi":11,"vit":3,"int":5,"dex":11,"luk":3},"JOB_DNC":{"str":4,"agi":12,"vit":3,"int":3,"dex":12,"luk":2},"JOB_PRI":{"str":5,"agi":4,"vit":5,"int":11,"dex":8,"luk":7},"JOB_MNK":{"str":8,"agi":7,"vit":6,"int":7,"dex":6,"luk":3},"JOB_ASN":{"str":6,"agi":12,"vit":3,"int":0,"dex":8,"luk":4},"JOB_ROG":{"str":6,"agi":11,"vit":5,"int":0,"dex":9,"luk":5},"JOB_BSM":{"str":10,"agi":4,"vit":6,"int":2,"dex":12,"luk":2},"JOB_ALC":{"str":7,"agi":4,"vit":4,"int":7,"dex":10,"luk":4},"JOB_LKN":{"str":15,"agi":8,"vit":13,"int":0,"dex":9,"luk":3},"JOB_PAL":{"str":11,"agi":6,"vit":14,"int":10,"dex":9,"luk":4},"JOB_HWZ":{"str":3,"agi":6,"vit":5,"int":21,"dex":13,"luk":3},"JOB_PRF":{"str":5,"agi":7,"vit":6,"int":17,"dex":13,"luk":4},"JOB_SNP":{"str":5,"agi":14,"vit":3,"int":5,"dex":18,"luk":5},"JOB_MIN":{"str":5,"agi":15,"vit":4,"int":7,"dex":15,"luk":4},"JOB_GYP":{"str":5,"agi":16,"vit":4,"int":5,"dex":16,"luk":3},"JOB_HPR":{"str":7,"agi":6,"vit":7,"int":15,"dex":11,"luk":9},"JOB_CHP":{"str":11,"agi":10,"vit":9,"int":10,"dex":9,"luk":4},"JOB_SIN":{"str":9,"agi":17,"vit":4,"int":0,"dex":12,"luk":5},"JOB_STK":{"str":8,"agi":15,"vit":7,"int":0,"dex":13,"luk":6},"JOB_WHS":{"str":14,"agi":6,"vit":9,"int":3,"dex":15,"luk":3},"JOB_CRT":{"str":10,"agi":6,"vit":6,"int":11,"dex":14,"luk":5}}</script>
 <script id="db-job-code"   type="application/json">
@@ -69132,7 +69148,7 @@ body.work-mode p {
   </div><div class="char-name" id="char-name">모험가</div><div class="char-job" id="char-job">노비스</div><div class="char-lv" id="char-lv">Base.1</div></div><div class="bars-sec"><div class="bar-row"><div class="bar-lbl"><span>HP</span><span id="hp-text">50/50</span></div><div class="bar-track"><div class="bar-fill hp-bar" id="hp-bar" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>SP</span><span id="sp-text">50/50</span></div><div class="bar-track"><div class="bar-fill sp-bar" id="sp-bar" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>EXP</span><span id="exp-text">0%</span></div><div class="bar-track"><div class="bar-fill exp-bar" id="exp-bar" style="width:0%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>JEXP</span><span id="jexp-text">0%</span></div><div class="bar-track"><div class="bar-fill job-bar" id="jexp-bar" style="width:0%"></div></div></div></div><div class="zeny-row"><span class="label">💰 제니</span><span class="zeny-val" id="zeny-disp">500 z</span></div><div id="vending-badge" onclick="showVendingStatus()" style="display:none;padding:3px 8px;border-bottom:1px solid var(--border);font-size:11px;color:var(--gold-light);font-weight:bold;cursor:pointer;background:#fff7e6;"></div><div class="status-row" id="status-row"></div>
 <div class="char-detail-btns"><button class="cd-open-btn" onclick="openCharDetail('stats')">📊 능력치<span class="pts-badge" id="pts-badge" style="display:none"></span></button><button class="cd-open-btn" onclick="openCharDetail('equip')">🛡 장비</button></div>
 </div>
-<div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">전체</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">⚔ 전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">🎁 보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">📋 시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">💬 채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
+<div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">📜 요약</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">⚔ 전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">🎁 보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">📋 시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">💬 채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
 <!-- [P1-13] 현재 행동 상태 + 주행동 (자동사냥은 여기로 이동, id 유지) -->
 <div id="action-bar"><div class="action-status" id="action-status">대기 중</div><button class="primary-action" id="hunt-btn" onclick="primaryAction()">▶ 사냥 시작</button></div></div>
 <div id="right-panel"><div id="hotbar-panel"><div class="panel-hdr" title="슬롯 클릭으로 등록 / 키보드 QWERASDFZXCV">HOTBAR <span class="hb-hint" style="font-size:11px;font-weight:normal;color:var(--text-dim)">⌨ QWER…</span></div><div class="hotbar-grid" id="hotbar-grid"></div></div><div id="situation"></div><div class="panel-hdr" id="enc-hdr">ENCOUNTER</div><div id="mon-list"><div class="no-target">현재 전투 없음</div></div></div>
@@ -69675,7 +69691,9 @@ function loadDB(){
   DB.elementMatrix= j('db-element');
   DB.sizeMatrix   = j('db-size');
   DB.statusEffects= j('db-status');
-  DB.expTable     = j('db-exp');
+  DB.expTable     = j('db-exp');        // 원작(프리 리뉴얼) Base 경험치표
+  DB.expTableHigh = j('db-exp-high');   // 원작 전승 캐릭터 Base 경험치표
+  DB.jobExpTable  = j('db-job-exp');    // 원작 Job 경험치표 6종
   DB.refine       = j('db-refine');
   DB.classJobBonus= j('db-cjb');
   // 코드 테이블
@@ -71533,7 +71551,7 @@ $('modal-overlay').classList.add('open');
   openModal('캐릭터 생성',
     `<div class="form-row" style="margin-bottom:10px;"><span class="form-lbl" style="font-size:11px;font-weight:700;">캐릭터 이름</span><input class="form-input" id="nn" value="모험가" style="margin-left:8px;padding:4px 8px;border:1px solid var(--border);border-radius:3px;font-size:12px;"></div>
     <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:6px;">⭐ 시작 특성 선택 <span style="color:var(--text-dim);font-weight:400;">(초기 스탯 배분이 달라집니다)</span></div>
-    <div style="max-height:260px;overflow-y:auto;">${buildJobSelectHTML()}</div>
+    <div style="max-height:min(50vh,360px);overflow-y:auto;">${buildJobSelectHTML()}</div>
     <div style="font-size:10px;color:var(--text-dim);margin-top:8px;background:#f0f5f9;padding:6px;border-radius:4px;">💡 모든 캐릭터는 <b>노비스</b>로 시작하며, <b>스탯 포인트 48개</b>를 받습니다. 특성에 따라 초기 스탯 배분이 다릅니다.</div>`,
     [{label:'생성',
   cls:'ok',
@@ -71555,7 +71573,7 @@ $('modal-overlay').classList.add('open');
       name, job:"노비스", baseLv:1, jobLv:1, baseExp:0, jobExp:0,
       hp:baseHp, maxHp:baseHp, sp:baseSp, maxSp:baseSp,
       str:st.str, agi:st.agi, vit:st.vit, int:st.int, dex:st.dex, luk:st.luk,
-      statPoints:initPoints, statSystemV2:true, zeny:500, savedMap:"프론테라",
+      statPoints:initPoints, statSystemV2:true, expCanon:true, zeny:500, savedMap:"프론테라",
       equip: Object.assign({}, jp.equip),
       weaponType:jp.wType,
       inventory: Object.assign({}, jp.inv),
@@ -71565,6 +71583,7 @@ $('modal-overlay').classList.add('open');
     saveSlots();
     closeModal();
     initLobby();
+    loadCharacter(i); // 만들면 바로 시작
   }
 }]
   );
@@ -72435,6 +72454,16 @@ function validateSave(data){
 
 // 예전 형태를 지금 형태로 바꾸는 변환만 담당(버전 종속). loadCharacter 안에 있던
 // 코드를 그대로 옮겼다 — 동작 불변.
+// [데이터 마이그레이션] 경험치표 원작화(v9.32) 이전의 Base 필요량. 옛 세이브의 막대 비율을 옮길 때만 쓴다
+const LEGACY_BASE_EXP = [0,10,16,24,34,47,64,86,115,153,203,268,352,460,597,771,989,1262,1602,2024,2546,3189,3978,4944,6124,7563,9314,11440,14014,17122,20864,25364,30764,37229,44949,54149,65094,78094,93514,111774,133354,158804,188744,223874,265004,313044,369044,434144,509644,597044,698044,814544,948644,1102644,1279244,1481344,1712144,1975144,2274144,2613144,2996644,3430144,3919644,4471644,5093644,5793644,6580644,7464144,8454144,9561644,10798644,12178644,13716644,15428644,17332644,19448644,21798644,24408644,27308644,30529644,34109644,38089644,42509644,47419644,52869644,58921644,65641644,73101644,81381644,90571644,100771644,112091644,124651644,138591644,154071644,171271644,190391644,211651644,234000000,0];
+function migrateExpTable(p){
+  if(p.expCanon) return;
+  let frac = (have, need) => need > 0 ? Math.min(0.999, Math.max(0, (Number(have)||0) / need)) : 0;
+  let lv = p.baseLv || 1, jl = p.jobLv || 1;
+  if(lv < 99) p.baseExp = Math.floor(frac(p.baseExp, LEGACY_BASE_EXP[lv]) * baseExpNeed({baseLv:lv, rebirth:p.rebirth}));
+  if(jl < getJobLvCap(normalizeJob(p.job))) p.jobExp = Math.floor(frac(p.jobExp, jl*50) * jobExpNeed(p.job, jl));
+  p.expCanon = true;
+}
 function migrateSave(p){
   // [데이터 마이그레이션 3-13] 월드맵 분할 - 구 맵명을 신 맵명으로 변환
   if (p.savedMap && MAP_LEGACY_ALIASES[p.savedMap]) {
@@ -72490,6 +72519,8 @@ function migrateSave(p){
     p.statSystemV2 = true;
     p._statResetNotice = p.statPoints;   // 로드 완료 후 안내 모달용
   }
+
+  migrateExpTable(p); // 레벨은 그대로, 경험치 막대는 비율로 옮긴다 (캐릭터당 1회)
 
   p.saveVersion = SAVE_SCHEMA_VERSION;
   return p;
@@ -72655,7 +72686,7 @@ function loadCharacter(i){
         log(`📌 모로크 피라미드 지하의 <b>도둑 길드원</b>에게서 도둑으로 <b>전직</b>할 수 있습니다. (Job Lv.10 필요)`,'system');
         log(`📌 남은 <b>스탯 포인트 ${p.statPoints}점</b>을 AGI와 LUK에 집중 투자하세요!`,'level-up');
       } else {
-        log(`📌 좌측 패널에서 <b>스탯 포인트 ${p.statPoints}점</b>을 투자해 캐릭터를 키워보세요.`,'system');
+        log(`📌 <b>캐릭터</b> 창에서 <b>스탯 포인트 ${p.statPoints}점</b>을 투자해 캐릭터를 키워보세요.`,'system');
         log(`📌 <b>전직</b>은 Job Lv.10 달성 후 각 마을의 전직 NPC를 찾아가면 됩니다.`,'system');
       }
   } else {
@@ -72677,6 +72708,8 @@ function loadCharacter(i){
       log(`📜 <b>상태 안내:</b> "${advice}"`,'quest');
   }
   logSep();
+  if(p.quests&&p.quests.tut_01&&p.quests.tut_01.state==='available'&&(p.totalKills||0)===0&&tutorialStep(p))
+    log('👴 <b>친절한 노인</b>이 당신에게 손을 흔든다. 아래 <b>「친절한 노인과 대화」</b>를 누르면 첫걸음을 알려 준다.','quest');
   enterMap(G.currentMap); // [세계경험 개편 2단계] 접속 시 현재 위치 장소 묘사
 
   if(p._stallRefund){
@@ -73194,7 +73227,10 @@ function rollDrops(p, mon, opts, stats){
       // [세계경험 개편 3단계] 카드는 일반 드롭과 구분되는 사건 블록으로 먼저 알린다 —
       // 그 아래 기존 "획득!" 로그는 그대로 유지(수치·인벤 반영 로그는 감산하지 않는다, §9)
       if(isCard) logEvent('loot', [`쓰러진 <b>${mon.name}</b> 아래에 작은 카드 한 장이 남아 있다.`, `[${k}]`]);
-      log(`🎁 ${name} 획득!`,'loot');
+      // got = 처치 보상에서 부른 경우. 흔한 전리품은 처치 요약 한 줄에 합치고, 희귀·카드는 따로 돋보이게 둔다
+      let rare = !!opts.got && (isCard || baseRate <= AWAY_RARE_DROP_PCT);
+      if(opts.got) opts.got.push({name, rare});
+      log(`${rare&&!isCard?'💎':'🎁'} ${name} 획득!`, !opts.got ? 'loot' : rare ? 'loot rare-loot' : 'loot lg-detail');
       if(isCard) pbReact('card', k);
     }
   });
@@ -74250,10 +74286,10 @@ function updateUI(){
   // MaxHP/SP 장비/카드 보너스는 괄호로 표기 (예: 1520/1520 (+800))
   let _hpB = s.bonusMaxHp||0, _spB = s.bonusMaxSp||0;
   updateBar('hp',p.hp,p.maxHp,`${p.hp}/${p.maxHp}${_hpB?` (+${_hpB})`:''}`); updateBar('sp',p.sp,p.maxSp,`${p.sp}/${p.maxSp}${_spB?` (+${_spB})`:''}`);
-  let eN=DB.expTable[p.baseLv]||1; updateBar('exp',p.baseExp,eN,Math.floor(p.baseExp/eN*100)+'%');
+  let eN=baseExpNeed(p)||1; updateBar('exp',p.baseExp,eN,Math.floor(p.baseExp/eN*100)+'%');
   // 잡 상한은 getJobLvCap 하나로 판정 (노비스·노비스 하이 10 / 전승 2차 70 / 나머지 50)
   let _jCap=(typeof getJobLvCap==='function')?getJobLvCap(p.job):50;
-  let jN=p.jobLv>=_jCap?1:p.jobLv*50; updateBar('jexp',jN===1?1:p.jobExp,jN,jN===1?'MAX':Math.floor(p.jobExp/jN*100)+'%');
+  let jN=p.jobLv>=_jCap?1:jobExpNeed(p.job,p.jobLv); updateBar('jexp',jN===1?1:p.jobExp,jN,jN===1?'MAX':Math.floor(p.jobExp/jN*100)+'%');
   
   // 스탯 포인트 기반 스탯 표시 (앞스탯+뒷스탯)
   let seB = getSeStatBonus(p);
@@ -74467,6 +74503,8 @@ function updateActionStatus(){
   parts.push(`<span class="as-pot${hpN?'':' empty'}" title="자동 HP 포션 잔량">🧪${hpN}</span>`+(spN?`<span class="as-pot" title="자동 SP 포션 잔량">💧${spN}</span>`:''));
   let w=G._weight; if(w&&w.pct>50) parts.push(`<span style="color:${w.color}" title="무게 패널티: ${w.tip}">⚠무게 ${w.pct}%</span>`);
   if(canJobAdvanceNow()) parts.push(`<button class="as-alert" onclick="showJobTreeModal()" title="전직 조건 충족 — 전직 안내 열기">🌟 전직 가능</button>`);
+  let tut=tutorialStep(p);
+  if(tut) parts.push(`<button class="as-alert" onclick="talkNPC('${tut.npc}')" title="${tut.title}">${tut.done?'✅':'❗'} ${tut.npc}${tut.done?'에게 보고':'과 대화'}</button>`);
   let html=parts.join('<span class="as-sep">·</span>');
   if(el._h!==html){ el.innerHTML=html; el._h=html; }
   // 주행동
@@ -74480,6 +74518,16 @@ function updateActionStatus(){
   else lab=spot?'🌿 약초 캐기':'▶ 사냥 시작';
   if(btn.textContent!==lab) btn.textContent=lab;
   btn.classList.toggle('hunt-on',on); btn.disabled=dis;
+}
+// 첫걸음 안내 — 같은 마을에 있는 튜토리얼 인물에게 받을 일·보고할 일이 있으면 알려 준다
+function tutorialStep(p){
+  if(typeof TUTORIAL_QUESTS==='undefined'||!p.quests) return null;
+  for(let id in TUTORIAL_QUESTS){
+    if(!id.startsWith('tut_')) continue;
+    let st=(p.quests[id]||{}).state, q=TUTORIAL_QUESTS[id], n=DB.npcs&&DB.npcs[q.npc];
+    if((st==='available'||st==='completable')&&n&&mapKey(n.map)===mapKey(G.currentMap)) return {npc:q.npc,title:q.title,done:st==='completable'};
+  }
+  return null;
 }
 // [P1-13 2차] 주행동 — 마을에선 사냥이 성립하지 않으므로 이동 화면을 연다
 function primaryAction(){
@@ -74699,7 +74747,7 @@ function gainBaseExp(p, amount, silent){
   if(amount) p.baseExp += amount;
   let lvUp = false;
   while(p.baseLv < 99){
-    let need = DB.expTable[p.baseLv];
+    let need = baseExpNeed(p);
     if(!need || need <= 0) break;
     if(p.baseExp < need) break;
     p.baseExp -= need;
@@ -74884,17 +74932,32 @@ function toggleLogExpand(){
   $('log-expand-btn').classList.toggle('expanded',on);
 }
 
+// 자동사냥 중의 공방 기록. 요약 탭에서는 숨기고 전투 탭에서 본다. MVP전은 요약 탭에서도 전부 보여 준다
+const LOG_DETAIL_CLASSES=['combat','dmg-dealt','dmg-recv','crit','miss','heal','sep'];
+const LOG_MAX=200; // 공방 기록과 그 밖의 기록을 따로 센다 — 공방이 요약을 밀어내지 않게
+function isBattleDetail(c){
+  return LOG_DETAIL_CLASSES.includes(c) && (G.autoHunt||(G.battles||[]).length>0) && !(G.battles||[]).some(m=>m.isMvp);
+}
+function logKillSummary(mon, exp, jexp, z, got){
+  if(G.silentMode) return;
+  let cnt={}; (got||[]).filter(x=>!x.rare).forEach(x=>{ cnt[x.name]=(cnt[x.name]||0)+1; });
+  let items=Object.keys(cnt).map(k=>k+(cnt[k]>1?` ×${cnt[k]}`:'')).join(', ');
+  log(`⚔ <b>${mon.emoji||''}${mon.name}</b> 처치 <span class="ks-num">EXP +${exp.toLocaleString()} · JEXP +${jexp.toLocaleString()} · ${z.toLocaleString()}z</span>${items?` <span class="ks-item">🎁 ${items}</span>`:''}`,'kill-sum');
+}
 function log(t,c='narrate',important){
   if(G.silentMode) return; /* [P0-02③] 무음 모드 */
   if(c.indexOf('chat')>=0) chatAppend(t,c); /* [채팅 탭] */
+  if(isBattleDetail(c)) c+=' lg-detail';
+  let detail=c.includes('lg-detail');
   let el=document.createElement('div'); el.className='le '+c; el.innerHTML=t;
   let gl=$('game-log');
   let wasFollowing=logState.following;
   let isImportant=important===true||LOG_IMPORTANT_CLASSES.includes(c);
   gl.appendChild(el);
-  while(gl.children.length>200){
+  let peers=gl.querySelectorAll(detail?'.le.lg-detail':'.le:not(.lg-detail)');
+  for(let i=0;i<peers.length-LOG_MAX;i++){
     let beforeH=gl.scrollHeight;
-    gl.removeChild(gl.firstChild);
+    gl.removeChild(peers[i]);
     if(!wasFollowing) logSetScrollTop(gl,gl.scrollTop-(beforeH-gl.scrollHeight)); // 읽는 중엔 옛 로그 정리로 화면이 밀리지 않게 보정
   }
   if(wasFollowing){
@@ -74906,14 +74969,14 @@ function log(t,c='narrate',important){
       if(logState.holdTimer) clearTimeout(logState.holdTimer);
       logState.holdTimer=setTimeout(()=>{ logState.holdTimer=null; if(Date.now()>=logState.holdUntil-50) logJumpToBottom(); },2500);
     }
-  } else {
+  } else if(el.offsetHeight!==0){ // 지금 탭에 안 보이는 줄은 「새 로그」로 세지 않는다
     logState.newCount++;
     if(isImportant) logState.newImportant++;
     logUpdateJumpBtn();
   }
-  if(G.stealthOn&&c!=='sep'&&typeof stealthSetLog==='function')stealthSetLog(t); /* [3-10] 위장 상태바 로그 */
+  if(G.stealthOn&&!c.startsWith('sep')&&typeof stealthSetLog==='function')stealthSetLog(t); /* [3-10] 위장 상태바 로그 */
 }
-function logSep(){log('──────────────','sep');}
+function logSep(detail){log('──────────────',detail?'sep lg-detail':'sep');}
 
 /** [세계경험 개편 3단계] 여러 줄을 하나의 "사건 블록"으로 묶어 출력 — 지역 진입·MVP·
  *  카드 등 잠시 멈춰 읽어야 하는 사건 공용. cls는 기존 로그 필터/색 클래스(location·
@@ -75571,6 +75634,36 @@ function getJobLvCap(job){
   return 50;
 }
 
+// 레벨업에 필요한 경험치 — 단일 진실 소스. 원작 프리 리뉴얼 표(rAthena db/pre-re/job_exp.yml)
+const JOB1_CODES = new Set(['JOB_SWD','JOB_MG','JOB_ARC','JOB_ACO','JOB_THF','JOB_MER']);
+const HJOB1_CODES = new Set(['JOB_HSWD','JOB_HMG','JOB_HARC','JOB_HACO','JOB_HTHF','JOB_HMER']);
+function baseExpNeed(p){
+  let t = (p.rebirth && DB.expTableHigh) || DB.expTable;
+  return t[p.baseLv] || 0;
+}
+function jobExpNeed(job, jobLv){
+  job = normalizeJob(job);
+  let code = JOB_NAME2CODE[job], cap = getJobLvCap(job);
+  let key = job==='노비스' ? 'nov' : job==='노비스 하이' ? 'hnov' : JOB1_CODES.has(code) ? 'job1'
+          : HJOB1_CODES.has(code) ? 'hjob1' : cap===70 ? 'trans' : 'job2';
+  return DB.jobExpTable[key][jobLv] || Infinity;
+}
+// 경험치 획득 + 잡 레벨업 공용 함수. amount 생략 = 이미 더한 jobExp로 레벨업 판정만, silent = 로그 없음
+function gainJobExp(p, amount, silent){
+  if(amount) p.jobExp = (p.jobExp||0) + amount;
+  let cap = getJobLvCap(p.job), need;
+  while(p.jobLv < cap && p.jobExp >= (need = jobExpNeed(p.job, p.jobLv))){
+    p.jobExp -= need; p.jobLv++; p.skillPoints = (p.skillPoints||0) + 1;
+    if(!silent) log(`🌟 Job Lv.${p.jobLv} 달성! <span style="color:var(--job-color)">(스킬 포인트 +1)</span>`,'level-up');
+  }
+}
+// 레벨업에 소비된 Job 경험치를 되돌려 실제 획득량을 구한다 (방치 정산용)
+function jobExpGained(p, lv0, exp0){
+  let x = (p.jobExp||0) - exp0;
+  for(let l = lv0; l < (p.jobLv||1); l++) x += jobExpNeed(p.job, l);
+  return Math.max(0, x);
+}
+
 // 마법 계열 job 코드 — 단일 진실 소스 (DEVREF-E P0-01). 사용자 확정: 세이지·프로페서 포함
 const MAGIC_JOB_CODES = new Set(['JOB_MG','JOB_WIZ','JOB_HWZ','JOB_SGE','JOB_PRF']);
 function isMagicJobCode(code){ return !!code && MAGIC_JOB_CODES.has(code); }
@@ -75619,7 +75712,7 @@ function procNaturalRegen(p, s){
     }
     if(actHp > 0 || actSp > 0){
       let magStr = p.statusEffects?.magnificat ? ` <span style="font-size:10px;color:#f1c40f;">(💫 마니피캇)</span>` : '';
-      log(`🌿 <b>[자연회복]</b> HP <span style="color:#27ae60">+${actHp}</span> / SP <span style="color:#3498db">+${actSp}</span>${magStr}`, 'system');
+      log(`🌿 <b>[자연회복]</b> HP <span style="color:#27ae60">+${actHp}</span> / SP <span style="color:#3498db">+${actSp}</span>${magStr}`, 'system lg-detail');
     }
 }
 function procAggressiveSpawn(p){
@@ -75735,17 +75828,16 @@ function awardKillReward(p, mon, set, stats){
   let _rm = returnerMult(p) * getCardExpMul(mon, stats);
   let getExp = Math.floor((mon.exp||0) * (set.expRate||1) * _rm);
   let getJexp = Math.floor((mon.jexp||0) * (set.expRate||1) * _rm);
-  p.jobExp += getJexp; p.records.totalExp += getExp;
-  log(`✨ EXP +${getExp} JEXP +${getJexp}`, 'system');
-  gainBaseExp(p, getExp);
-  let mJ = getJobLvCap(p.job);
-  while(p.jobLv < mJ && p.jobExp >= p.jobLv * 50){ p.jobExp -= p.jobLv * 50; p.jobLv++; p.skillPoints = (p.skillPoints||0) + 1; log(`🌟 Job Lv.${p.jobLv} 달성!`,'level-up'); }
+  p.records.totalExp += getExp;
+  log(`✨ EXP +${getExp} JEXP +${getJexp}`, 'system lg-detail');
   let z = mon.zeny[0] + Math.floor(Math.random()*(mon.zeny[1]-mon.zeny[0]));
   recordCombatEvent('reward',{monster:mon.name,exp:getExp,jexp:getJexp,zeny:z});
   p.zeny += z; p.records.totalZeny += z;
-  log(`💰 +${z}z`, 'system');
+  log(`💰 +${z}z`, 'system lg-detail');
   idleTrack(getExp, z);
-  rollDrops(p, mon, null, stats);
+  let got = []; rollDrops(p, mon, {got}, stats);
+  logKillSummary(mon, getExp, getJexp, z, got);
+  gainBaseExp(p, getExp); gainJobExp(p, getJexp);
   checkQuestKill(mon.name);
   checkJobQuestKill(mon.name);
 }
@@ -76041,7 +76133,7 @@ function processTurn(){
         }
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
-          {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat');
+          {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(true); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat lg-detail');
           applyCardKillGain(p, t, s, log, skObj.damageType==='physical'?'':'magic');
           awardKillReward(p, t, set, s);
           if(_endTurnIfBattlesEmpty()) return;
@@ -76049,24 +76141,24 @@ function processTurn(){
         // ── AOE 사망 처리: t 외 광역기에 사망한 몬스터 보상 처리 및 배열 정리 ──
         for(let _ai=G.battles.length-1;_ai>=0;_ai--){
           let _am=G.battles[_ai]; if(_am===t||_am.currentHp>0) continue;
-          G.battles.splice(_ai,1); recordCombatEvent('kill',{monster:_am.name,action:'aoe'}); logSep();
-          log(`✅ ${_am.emoji}${_am.name} 처치! (광역)`,'combat');
+          G.battles.splice(_ai,1); recordCombatEvent('kill',{monster:_am.name,action:'aoe'}); logSep(true);
+          log(`✅ ${_am.emoji}${_am.name} 처치! (광역)`,'combat lg-detail');
           p.totalKills=(p.totalKills||0)+1;
           if(!p.killCount)p.killCount={};p.killCount[_am.name]=(p.killCount[_am.name]||0)+1;
           noteBossRoomKill(_am); noteBossDefeat(_am); // [보스 기척]
           addZoneKill(); // [2-9]
           let _rm=returnerMult(p)*getCardExpMul(_am,s), _ae=Math.floor((_am.exp||0)*(set.expRate||1)*_rm),_aj=Math.floor((_am.jexp||0)*(set.expRate||1)*_rm);
           p.baseExp+=_ae;p.jobExp+=_aj;p.records.totalExp+=_ae;
-          log(`✨ EXP +${_ae} JEXP +${_aj}`,'system');
+          log(`✨ EXP +${_ae} JEXP +${_aj}`,'system lg-detail');
           let _az=_am.zeny[0]+Math.floor(Math.random()*(_am.zeny[1]-_am.zeny[0]));
           recordCombatEvent('reward',{monster:_am.name,exp:_ae,jexp:_aj,zeny:_az});
-          p.zeny+=_az;p.records.totalZeny+=_az;log(`💰 +${_az}z`,'system'); idleTrack(_ae,_az); // [UI-①]
-          rollDrops(p, _am, null, s);
+          p.zeny+=_az;p.records.totalZeny+=_az;log(`💰 +${_az}z`,'system lg-detail'); idleTrack(_ae,_az); // [UI-①]
+          let _got=[]; rollDrops(p, _am, {got:_got}, s); logKillSummary(_am,_ae,_aj,_az,_got);
           checkQuestKill(_am.name);checkJobQuestKill(_am.name);
         }
         // AOE 사망 후 레벨업/잡레벨 체크
         gainBaseExp(p);
-        {let _jm=getJobLvCap(p.job);while(p.jobLv<_jm&&p.jobExp>=p.jobLv*50){p.jobExp-=p.jobLv*50;p.jobLv++;p.skillPoints=(p.skillPoints||0)+1;log(`🌟 Job Lv.${p.jobLv} 달성!`,'level-up');}}
+        gainJobExp(p);
         if(_endTurnIfBattlesEmpty()) return;
       }
 
@@ -76180,7 +76272,7 @@ function processTurn(){
 
   // ── [ 몬스터 처치 및 보상 획득 로직 ] ──
   if(t.currentHp<=0){
-    {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(); log(`✅ ${t.emoji}${t.name} 처치!`,'combat');
+    {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`,'combat lg-detail');
     awardKillReward(p, t, set, s);
     if(_endTurnIfBattlesEmpty()) return;
   }
@@ -76190,7 +76282,7 @@ function processTurn(){
   for(let dead of G.battles.slice()){
     if(dead.currentHp>0) continue;
     G.battles.splice(G.battles.indexOf(dead),1);
-    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat');
+    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail');
     awardKillReward(p,dead,set,s);
   }
   if(_endTurnIfBattlesEmpty()) return;
@@ -76390,7 +76482,7 @@ function processTurn(){
   if(p._cardWarp){
     delete p._cardWarp;
     if(!dd){
-      for(let dead of G.battles.slice()) if(dead.currentHp<=0){ log(`✅ ${dead.emoji||''}${dead.name} 처치!`,'combat'); awardKillReward(p,dead,set,s); }
+      for(let dead of G.battles.slice()) if(dead.currentHp<=0){ log(`✅ ${dead.emoji||''}${dead.name} 처치!`,'combat lg-detail'); awardKillReward(p,dead,set,s); }
       G.battles=[]; finishCombatRecord('teleport'); log('✨ <b>[텔레포트]</b> 다른 곳으로 순간이동했습니다!','system');
       updateUI(); if(G.autoHunt) scheduleTickAspd(600); return;
     }
@@ -76422,7 +76514,7 @@ function processTurn(){
       recordCombatEvent('death',{player:p.name}); G.battles=[]; finishCombatRecord('death'); p.hp=0; log('💀 <b>쓰러졌습니다...</b> 마을 귀환','error'); pbReact('death'); if(typeof companionOnOwnerDeath==='function') companionOnOwnerDeath(p,(p.combatRecords||[]).slice(-1)[0],calcStats()); /* [동반자] 쓰러진 원인 한 줄·펫 대사 */
       // 경험치 손실 (Pre-Renewal: 현재 레벨 필요 EXP의 1%. Lv1·Lv99 제외. 레벨 다운 없음)
       if(p.baseLv > 1 && p.baseLv < 99){
-        let expLoss = Math.floor((DB.expTable[p.baseLv]||0) * 0.01);
+        let expLoss = Math.floor(baseExpNeed(p) * 0.01);
         if(expLoss > 0){ p.baseExp = Math.max(0, p.baseExp - expLoss); log(`📉 경험치 손실 -${expLoss.toLocaleString()} EXP`, 'error'); }
       }
       let huntMap = G.currentMap; G.currentMap = p.savedMap || '프론테라';
@@ -78785,7 +78877,7 @@ function useSkill(name){
 
   // 몬스터 처치 판정 (전투 후처리)
   if(t && t.currentHp <= 0){
-    G.battles.shift(); logSep(); log(`✅ ${t.emoji}${t.name} 처치!`, 'combat');
+    G.battles.shift(); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`, 'combat lg-detail');
     // P0-C4: soulgain 직접 재파싱(카드 DB 재조회) 제거 -- s.itemEffects.events.onKill만 소비.
     // 기존 동작 그대로 useSkill()의 수동 처치 경로에만 적용(범위 확대 없음, patch notes 참조).
     triggerItemEffects('onKill', { player:p, target:t, stats:s, log:log }, (s.itemEffects&&s.itemEffects.events.onKill)||[]);
@@ -78796,20 +78888,18 @@ function useSkill(name){
     addZoneKill(); // [2-9]
 
     let set = p.settings || {expRate:1, dropRate:1, cardRate:1}; let _rm = returnerMult(p) * getCardExpMul(t, s); let getExp = Math.floor(t.exp * set.expRate * _rm); let getJexp = Math.floor(t.jexp * set.expRate * _rm);
-    p.jobExp += getJexp;
     if(!p.records) p.records={playTime:0,totalExp:0,totalZeny:0,mapTime:{}};
     p.records.totalExp += getExp;
-    log(`✨ EXP +${getExp} JEXP +${getJexp}`, 'system');
-    gainBaseExp(p, getExp);
-    let mJ=getJobLvCap(p.job); while(p.jobLv<mJ&&p.jobExp>=p.jobLv*50){p.jobExp-=p.jobLv*50;p.jobLv++;p.skillPoints=(p.skillPoints||0)+1;log(`🌟 Job Lv.${p.jobLv} 달성! <span style="color:var(--job-color)">(스킬 포인트 +1)</span>`,'level-up');}
-    let z=t.zeny[0]+Math.floor(Math.random()*(t.zeny[1]-t.zeny[0])); p.zeny+=z; p.records.totalZeny+=z; log(`💰 +${z}z`,'system'); idleTrack(getExp,z); // [UI-①]
-    rollDrops(p, t, null, s);
+    log(`✨ EXP +${getExp} JEXP +${getJexp}`, 'system lg-detail');
+    let z=t.zeny[0]+Math.floor(Math.random()*(t.zeny[1]-t.zeny[0])); p.zeny+=z; p.records.totalZeny+=z; log(`💰 +${z}z`,'system lg-detail'); idleTrack(getExp,z); // [UI-①]
+    let got=[]; rollDrops(p, t, {got}, s); logKillSummary(t, getExp, getJexp, z, got);
+    gainBaseExp(p, getExp); gainJobExp(p, getJexp);
     checkQuestKill(t.name); checkJobQuestKill(t.name);
   }
   for(let dead of G.battles.slice()){
     if(dead.currentHp>0) continue;
     G.battles.splice(G.battles.indexOf(dead),1);
-    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat');
+    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail');
     awardKillReward(p,dead,p.settings||{expRate:1,dropRate:1,cardRate:1},s);
   }
   updateUI(); if(!sk.opensModal) closeModal();
@@ -81094,9 +81184,9 @@ function spawnMonsters(){
     if(others.length) log(`⚠ 함께 나타난 <b>${others.join(', ')}</b>`,'warning');
     pbReact('mvp', mvpB.name);
   } else if(initDist > 1){
-    log(`⚠ 야생의 <b>${nm.join(', ')}</b> 출현! <span style="color:var(--blue-light)">[거리 ${initDist}]</span>`,'warning');
+    log(`⚠ 야생의 <b>${nm.join(', ')}</b> 출현! <span style="color:var(--blue-light)">[거리 ${initDist}]</span>`,'warning lg-detail');
   } else {
-    log(`⚠ 야생의 <b>${nm.join(', ')}</b> 출현!`,'warning');
+    log(`⚠ 야생의 <b>${nm.join(', ')}</b> 출현!`,'warning lg-detail');
   }
   renderMonsters();
 }
@@ -82325,7 +82415,7 @@ function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
       if(Math.random() < deathRate){
         summary.deaths++;
         if(p.baseLv > 1 && p.baseLv < 99){
-          let expLoss = Math.floor((DB.expTable[p.baseLv]||0) * 0.01);
+          let expLoss = Math.floor(baseExpNeed(p) * 0.01);
           if(expLoss > 0) p.baseExp = Math.max(0, p.baseExp - expLoss);
         }
       }
@@ -82342,9 +82432,7 @@ function extrapolateOffline(p, summary, kc0, inv0, restMs, sampleMs, huntMap){
   summary.kills += (p.totalKills||0) - k0;
   summary.exp   += (p.records.totalExp||0) - e0;
   summary.zeny  += (p.records.totalZeny||0) - z0;
-  let jx = (p.jobExp||0) - jx0;
-  for(let l = jl0; l < (p.jobLv||1); l++) jx += l * 50;
-  summary.jexp += Math.max(0, jx);
+  summary.jexp += jobExpGained(p, jl0, jx0);
 }
 
 // ══ [P0-02③④] 오프라인 사냥 러너 — 온라인 엔진을 그대로 N틱 돌린다 ══════════
@@ -82407,19 +82495,12 @@ function runHeadlessTicks(nTicks, tickMs, summary, huntMap){
 
   // 잔여 레벨업 정산 (광역 처치 경로가 baseExp 를 직접 더해두는 경우 대비)
   gainBaseExp(p, 0, true);
-  let mJ = getJobLvCap(p.job);
-  while(p.jobLv < mJ && p.jobExp >= p.jobLv * 50){
-    p.jobExp -= p.jobLv * 50; p.jobLv++;
-    p.skillPoints = (p.skillPoints||0) + 1;
-  }
+  gainJobExp(p, 0, true);
 
   summary.kills += (p.totalKills||0) - k0;
   summary.exp   += (p.records.totalExp||0) - e0;
   summary.zeny  += (p.records.totalZeny||0) - z0;
-  // jobExp 는 레벨업에서 lv*50 씩 소비되므로 단순 차분이 안 된다 — 소비분을 되돌려 더한다
-  let jx = (p.jobExp||0) - jx0;
-  for(let l = jl0; l < (p.jobLv||1); l++) jx += l * 50;
-  summary.jexp += Math.max(0, jx);
+  summary.jexp += jobExpGained(p, jl0, jx0);
 }
 
 // Page Visibility API: 탭/창 전환 감지
@@ -83202,11 +83283,8 @@ function giveQuestReward(q) {
     gainBaseExp(p, q.reward.exp);
   }
   if (q.reward.jexp)  {
-    p.jobExp = (p.jobExp || 0) + q.reward.jexp;
     log(`✨ 퀘스트 보상: JOB EXP +${q.reward.jexp.toLocaleString()}`, 'level-up');
-    // [FIX 1-5] 잡레벨업 루프
-    let mJ=getJobLvCap(p.job);
-    while(p.jobLv<mJ&&p.jobExp>=p.jobLv*50){p.jobExp-=p.jobLv*50;p.jobLv++;p.skillPoints=(p.skillPoints||0)+1;log(`🌟 Job Lv.${p.jobLv} 달성!`,'level-up');}
+    gainJobExp(p, q.reward.jexp);
   }
   if (q.reward.items) {
     Object.keys(q.reward.items).forEach(item => {
@@ -86412,7 +86490,7 @@ function updateStealth(){
   set('st-hp-b',f(p.maxHp)); set('st-hp-u',f(p.maxHp-p.hp)); set('st-hp-r',f(p.hp)); set('st-hp-p',(p.hp/p.maxHp*100).toFixed(1)+'%');
   set('st-sp-b',f(p.maxSp)); set('st-sp-u',f(p.maxSp-p.sp)); set('st-sp-r',f(p.sp)); set('st-sp-p',(p.sp/p.maxSp*100).toFixed(1)+'%');
   set('st-zeny',f(p.zeny));
-  let eN=DB.expTable[p.baseLv]||1;
+  let eN=baseExpNeed(p)||1;
   set('st-exp',(p.baseExp/eN*100).toFixed(1)+'%');
   set('st-sum','합계: '+f(p.zeny)+'  개수: '+(p.totalKills||0));
 }
@@ -91171,7 +91249,7 @@ function aiInteractTargetQuest(name,p){
 }
 function aiScenePriority(name,n,p){
   let q=aiTopQuest(name,p);
-  if(q) return aiQuestRank(q.state);
+  if(q) return aiQuestRank(q.state)-(q.id.startsWith('tut_')?0.6:0); // 첫걸음 안내를 같은 급의 퀘스트보다 먼저
   if(aiInteractTargetQuest(name,p)) return 0.5;
   if(n.service==='job_change') return 3;
   if(!AI_FACILITY_SERVICES.has(n.service||'')) return 4;

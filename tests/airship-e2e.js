@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
   try{
     await page.goto(`http://127.0.0.1:${server.address().port}`,{waitUntil:'networkidle'});
     await page.locator('.char-slot.empty').first().click();await page.locator('#nn').fill('비공정 검증');
-    await page.getByRole('button',{name:'생성',exact:true}).click();await page.locator('.char-slot:not(.empty)').first().click();
+    await page.getByRole('button',{name:'생성',exact:true}).click();
     await page.evaluate(()=>{closeModal();G.player.zeny=5000;G.currentMap=mapKey('이즈루드');G.player.savedMap=mapKey('이즈루드');updateUI();});
     await setTime(1000);
     // Real surrounding actor -> service -> confirmation -> boarding.

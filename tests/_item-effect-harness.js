@@ -210,7 +210,7 @@ function runUseSkill(DB, G, name) {
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
     'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk', 'castWithMdefIgnore',
-    'const noteBossRoomKill = () => {};\n' + consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
+    'const noteBossRoomKill = () => {}, gainJobExp = () => {}, logKillSummary = () => {};\n' + consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
       useSkillSrc + '\nreturn useSkill;'
   );
   const useSkillFn = fn(
