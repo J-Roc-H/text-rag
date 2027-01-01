@@ -13673,28 +13673,6 @@
     "weight": 1,
     "weightSrc": "stub"
   },
-  "오크 히어로의 투구": {
-    "type": "투구_상단",
-    "emoji": "🧌",
-    "desc": "오크 히어로의 투구.",
-    "def": 20,
-    "slots": 0,
-    "buy": 0,
-    "sell": 80000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "악마의 헤어밴드": {
-    "type": "투구_상단",
-    "emoji": "😈",
-    "desc": "악마의 헤어밴드.",
-    "def": 3,
-    "slots": 0,
-    "buy": 0,
-    "sell": 80000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
   "성스러운왕관": {
     "type": "투구_상단",
     "emoji": "✨",
@@ -13704,17 +13682,6 @@
     "slots": 0,
     "buy": 0,
     "sell": 100000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "천사의 헤어밴드": {
-    "type": "투구_상단",
-    "emoji": "😇",
-    "desc": "천사의 헤어밴드.",
-    "def": 3,
-    "slots": 0,
-    "buy": 0,
-    "sell": 80000,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -14863,15 +14830,13 @@
     "weightSrc": "csv"
   },
   "앨리스의 앞치마": {
-    "type": "갑옷",
+    "type": "잡템",
     "emoji": "👗",
-    "desc": "앨리스의 앞치마.",
-    "def": 5,
-    "slots": 1,
+    "desc": "앨리스가 두르고 있던 앞치마.",
     "buy": 0,
-    "sell": 30000,
+    "sell": 1212,
     "weight": 1,
-    "weightSrc": "stub"
+    "weightSrc": "official"
   },
   "오크 로드의 갑옷": {
     "type": "갑옷",
@@ -14881,18 +14846,6 @@
     "slots": 0,
     "buy": 0,
     "sell": 100000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "비단가운": {
-    "type": "갑옷",
-    "emoji": "👘",
-    "desc": "비단으로 만든 고급 가운.",
-    "def": 8,
-    "mdef": 8,
-    "slots": 1,
-    "buy": 0,
-    "sell": 25000,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -30874,19 +30827,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "다거": {
-    "type": "무기",
-    "emoji": "🗡️",
-    "desc": "한손에 쥐기 좋은 단검.",
-    "atk": 35,
-    "wType": "단검",
-    "weaponLv": 2,
-    "slots": 3,
-    "buy": 5000,
-    "sell": 2500,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
   "크리핀 클로": {
     "type": "무기",
     "emoji": "🗡️",
@@ -30897,19 +30837,6 @@
     "slots": 0,
     "buy": 0,
     "sell": 90000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "그레이트소드": {
-    "type": "무기",
-    "emoji": "⚔️",
-    "desc": "중급 양손검. 강력한 파괴력.",
-    "atk": 65,
-    "wType": "양손검",
-    "weaponLv": 2,
-    "slots": 2,
-    "buy": 35000,
-    "sell": 17500,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -30937,19 +30864,6 @@
     "slots": 1,
     "buy": 0,
     "sell": 90000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "핸드액스": {
-    "type": "무기",
-    "emoji": "🪓",
-    "desc": "기본 도끼. 상인계 직업이 사용한다.",
-    "atk": 30,
-    "wType": "도끼",
-    "weaponLv": 1,
-    "slots": 3,
-    "buy": 500,
-    "sell": 250,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -30993,19 +30907,6 @@
     "weight": 1,
     "weightSrc": "stub"
   },
-  "솔리드 너클": {
-    "type": "무기",
-    "emoji": "👊",
-    "desc": "강화된 너클. 타격감이 좋다.",
-    "atk": 65,
-    "wType": "너클",
-    "weaponLv": 2,
-    "slots": 2,
-    "buy": 40000,
-    "sell": 20000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
   "타이거 마이트": {
     "type": "무기",
     "emoji": "🐯",
@@ -31016,32 +30917,6 @@
     "slots": 1,
     "buy": 0,
     "sell": 85000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "스펠북": {
-    "type": "무기",
-    "emoji": "📖",
-    "desc": "기본 마법서. 세이지가 사용한다.",
-    "atk": 30,
-    "wType": "책",
-    "weaponLv": 1,
-    "slots": 3,
-    "buy": 1000,
-    "sell": 500,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "월드 오브 미스테리": {
-    "type": "무기",
-    "emoji": "📚",
-    "desc": "신비한 지식이 담긴 마법서.",
-    "atk": 65,
-    "wType": "책",
-    "weaponLv": 2,
-    "slots": 2,
-    "buy": 45000,
-    "sell": 22500,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -31058,19 +30933,6 @@
     "weight": 1,
     "weightSrc": "stub"
   },
-  "6스트링 기타": {
-    "type": "무기",
-    "emoji": "🎸",
-    "desc": "6줄 기타. 아름다운 소리가 난다.",
-    "atk": 65,
-    "wType": "악기",
-    "weaponLv": 2,
-    "slots": 2,
-    "buy": 40000,
-    "sell": 20000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
   "워리어스 기타": {
     "type": "무기",
     "emoji": "🎸",
@@ -31081,32 +30943,6 @@
     "slots": 1,
     "buy": 0,
     "sell": 85000,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "레더 윕": {
-    "type": "무기",
-    "emoji": "🎀",
-    "desc": "기본 채찍. 댄서가 사용한다.",
-    "atk": 30,
-    "wType": "채찍",
-    "weaponLv": 1,
-    "slots": 3,
-    "buy": 800,
-    "sell": 400,
-    "weight": 1,
-    "weightSrc": "stub"
-  },
-  "슬링샷": {
-    "type": "무기",
-    "emoji": "🎀",
-    "desc": "강화된 채찍. 사거리가 길다.",
-    "atk": 65,
-    "wType": "채찍",
-    "weaponLv": 2,
-    "slots": 2,
-    "buy": 40000,
-    "sell": 20000,
     "weight": 1,
     "weightSrc": "stub"
   },
@@ -35857,16 +35693,6 @@
     "weight": 10,
     "weightSrc": "official",
     "_aegis": "Aloebera"
-  },
-  "알리체의앞치마": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
   },
   "암녹색 염료": {
     "type": "잡템",

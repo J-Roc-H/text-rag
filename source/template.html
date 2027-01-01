@@ -3843,7 +3843,7 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "재규어모자": "재규어 모자", "용접마스크": "용접 마스크", 
   "암흑의투구": "암흑의 투구", "하키마스크": "하키 마스크", "스핑크스모자": "스핑크스 모자", "5주년기념면사포": "RO 5주년 기념 면사포",
   "마왕의뼈투구": "마왕의 뼈 투구", "배회하는자의삿갓": "배회하는 자의 삿갓", "라이온마스크": "라이온 마스크", "사기의왕관": "사기의 왕관",
-  "붉은머리띠": "붉은 머리띠", "오크히어로의투구": "오크 히어로의 투구", "악마의헤어밴드": "악마의 헤어밴드", "천사의헤어밴드": "천사의 헤어밴드",
+  "붉은머리띠": "붉은 머리띠", "오크히어로의투구": "오크 히어로 투구", "악마의헤어밴드": "악마의 머리띠", "천사의헤어밴드": "천사의 머리띠",
   "발키리의갑옷": "발키리의 갑옷", "천사의예복": "천사의 예복", "앨리스의앞치마": "앨리스의 앞치마", "오크로드의갑옷": "오크 로드의 갑옷",
   "텐드릴리온의가죽": "텐드릴리온의 가죽", "발키리의망토": "발키리의 망토", "보안관의망토": "보안관의 망토", "드라큘라의망토": "드라큘라의 망토",
   "발키리의슈즈": "발키리의 슈즈", "세린의금반지": "세린의 금반지", "녹슨기념주화": "녹슨 기념주화", "노비스피규어": "노비스 피규어",
@@ -4104,6 +4104,11 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "구울의 다리": "날카롭게 깎은 구울의 다리뼈", "영혼의 지팡이": "스태프 오브 소울", "위저드리 스태프": "위자드리 스태프", "축복받은 완드": "신관의 지팡이",
   "익시온 윙": "익시온의 날개", "광대한 대지의 기타": "광활한 대지의 기타", "붉은 화염의 채찍": "홍염의 채찍", "후우마 자이언트 휠": "풍마수리검 대차륜",
   "후우마 블레이즈": "풍마수리검 열화",
+  // 원작에 없던 장비 13종을 원작 장비로 합치고, 앨리스의 앞치마는 원작대로 잡템 하나로 (2027-01-01, 사용자 확정)
+  "핸드액스": "액스", "레더 윕": "로프", "스펠북": "북", "다거": "대거",
+  "그레이트소드": "슬레이어", "솔리드 너클": "호라", "월드 오브 미스테리": "북", "6스트링 기타": "만돌린",
+  "슬링샷": "라인", "오크 히어로의 투구": "오크 히어로 투구", "천사의 헤어밴드": "천사의 머리띠", "악마의 헤어밴드": "악마의 머리띠",
+  "비단가운": "실크 로브", "알리체의앞치마": "앨리스의 앞치마",
 });
 function canonicalItemName(baseName){
   const mapped = ITEM_KEY_ALIASES[baseName];
@@ -4124,6 +4129,19 @@ function migrateItemKey(key){
   if(baseName===original && !cardsChanged) return key;
   if(!m[1] && !m[3] && !m[4]) return baseName;
   return buildEquipKey(baseName, m[3] ? parseInt(m[3]) : (DB.items[baseName]?.slots||0), cards, m[1] ? parseInt(m[1]) : 0);
+}
+// 장비에서 잡템이 된 물건(앨리스의 앞치마): 끼고 있으면 가방으로, 박힌 카드는 빼서 돌려준다. 제련도는 사라진다. 멱등.
+function releaseEtcGear(p){
+  const base = k=>{ const m=typeof k==='string' && k.match(/^(?:\+\d+\s?)?([^\[\<]+?)(?:\s?\[\d+\])?(?:\s?\<([^\>]+)\>)?$/);
+    const n=m && canonicalItemName(m[1].trim()); return n && DB.items[n]?.type==='잡템' ? { n, cards:m[2]?m[2].split(',').map(s=>s.trim()):[] } : null; };
+  if(!p.inventory) p.inventory={};
+  const inv=p.inventory, add=(k,c)=>{ inv[k]=(Number(inv[k])||0)+c; };
+  Object.keys(p.equip||{}).forEach(s=>{ if(base(p.equip[s])){ add(p.equip[s],1); delete p.equip[s]; } });
+  Object.keys(inv).forEach(k=>{
+    const b=base(k), c=Number(inv[k])||0; if(!b || b.n===k || !/[+\[<]/.test(k)) return;
+    delete inv[k]; add(b.n,c);
+    b.cards.forEach(x=>add(migrateItemKey(DB.items[x]?x:x+' 카드'),c));
+  });
 }
 function migrateItemLedger(ledger, mergeCount=true){
   if(!ledger || typeof ledger !== 'object' || Array.isArray(ledger)) return false;
@@ -4290,6 +4308,7 @@ function normalizeSave(p){
   }
   if(p.combatRecords.length>COMBAT_RECORD_LIMIT) p.combatRecords=p.combatRecords.slice(-COMBAT_RECORD_LIMIT);
 
+  releaseEtcGear(p);
   migrateItemLedger(p.inventory);
   migrateItemLedger(p.cardCodex, false);
   migrateMonsterLedger(p.killCount); migrateMonsterLedger(p.seenCount);

@@ -38,4 +38,10 @@ for (const [o, d] of [['+7 팔치온 [4] <드레이크>', '+7 폴쳔 [4] <드레
   ['바이킹헬름', '오크족 헬름'], ['오크족헬름 [1] <드롭스>', '오크족 헬름 [1] <드롭스>'], ['스카풀라 [1]', '스캐퓰러 [1]'], ['미스터 스마일', '스마일'], ['족쇠', '족쇄']]) { assert.strictEqual(mig(o), d); assert.strictEqual(mig(d), d); }
 like('폴쳔', { atk: 39, slots: 4, reqLv: 2 }); like('환두태도', { atk: 100, slots: 3 }); like('쟈벨린', { atk: 28, slots: 4, wType: '창', hands: 1 }); like('귀삼', { atk: 84, slots: 3, wType: '창', hands: 2 }); like('천상의 날개', { def: 3, slots: 1, reqLv: 80 });
 like('오크족 헬름', { def: 5, slots: 0 }); like('스캐퓰러', { def: 4, slots: 1 }); like('스마일', { def: 1, type: '투구_중단' }); like('족쇄', { type: '신발', def: 3, weight: 300 });
+// 8. 원작에 없던 장비 13종은 원작 장비로, 앨리스의 앞치마는 잡템으로. 원작에 없는 드롭 2건은 뺐고 장비는 남아 있다
+for (const [o, d] of Object.entries({ 핸드액스: '액스', '레더 윕': '로프', 스펠북: '북', 다거: '대거', 그레이트소드: '슬레이어', '솔리드 너클': '호라', '월드 오브 미스테리': '북', '6스트링 기타': '만돌린', 슬링샷: '라인',
+  '오크 히어로의 투구': '오크 히어로 투구', 오크히어로의투구: '오크 히어로 투구', '천사의 헤어밴드': '천사의 머리띠', '악마의 헤어밴드': '악마의 머리띠', 비단가운: '실크 로브', 알리체의앞치마: '앨리스의 앞치마' })) { assert(!items[o] && items[d], o); assert.strictEqual(mig(o), d); assert.strictEqual(mig(d), d); }
+assert.strictEqual(mig('+5 그레이트소드 [2] <드레이크>'), '+5 슬레이어 [2] <드레이크>'); assert.strictEqual(items['앨리스의 앞치마'].type, '잡템');
+for (const k of ['오크 로드의 갑옷', '붉은 머리띠']) assert(items[k] && !mons.some(m => k in m.drops), k);
+for (const n of Object.values(data('data/db-npcs.json'))) if (n.sells) { assert.strictEqual(new Set(n.sells).size, n.sells.length, n.map); n.sells.forEach(k => assert(items[k], '파는 물건 ' + k)); }
 console.log('OK - 아이템 이름 합치기', Object.keys(ctx.A).length, '개 이름표');

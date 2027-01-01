@@ -61,11 +61,16 @@ assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurt
   for (const k in type) assert.strictEqual(items[k].type, type[k], k);
   const load = new Function('DB', 'COMBAT_RECORD_LIMIT', 'VEND_SALES_LOG_LIMIT', 'migrateSkillKeys', 'normalizeBossMode',
     html.slice(html.indexOf('const ITEM_KEY_ALIASES'), html.indexOf('function canonicalItemName')) + 'function migrateMonsterLedger(){} function migrateBossRecords(){}\n' +
-    ['function canonicalItemName(', 'function buildEquipKey(', 'function parseItem(', 'function migrateItemKey(', 'function migrateItemLedger(', 'function normalizeSave('].map(h => extractFunction(html, h)).join('\n') + '\nreturn normalizeSave;')({ items }, 100, 100, () => {}, x => x);
+    ['function canonicalItemName(', 'function buildEquipKey(', 'function parseItem(', 'function migrateItemKey(', 'function migrateItemLedger(', 'function releaseEtcGear(', 'function normalizeSave('].map(h => extractFunction(html, h)).join('\n') + '\nreturn normalizeSave;')({ items }, 100, 100, () => {}, x => x);
   const p = load({ inventory: { 데스노트: 1, '바이슨혼': 2 }, equip: { 갑옷: '+7 Greaves', 투구_상단: '바이슨혼', 신발: '베리언트슈즈', 무기: '+5 디스트럭션로드', 악세1: '들소의 뿔', 걸칠것: '머플러' } });
   assert.deepStrictEqual(p.equip, { 신발: '배리언트 슈즈', 무기: Object.values(p.equip).find(x => /스태프 오브 디스트럭션/.test(x)), 악세1: '들소의 뿔', 걸칠것: '머플러' });
   assert.match(p.equip['무기'], /^\+5 스태프 오브 디스트럭션/); assert.strictEqual(p.inventory['+7 그리브 [1]'], 1); assert.strictEqual(p.inventory['들소의 뿔'], 3); assert.strictEqual(p.inventory['사신의 명부'], 1);
   const once = JSON.stringify(p); assert.strictEqual(JSON.stringify(load(JSON.parse(once))), once, '두 번 불러도 같다');
+  // 잡템이 된 앨리스의 앞치마: 끼던 것도 가방으로, 박힌 카드는 빠져나온다. 수량이 맞고 두 번 불러도 같다
+  const ap = load({ inventory: { '앨리스의 앞치마': 2, '앨리스의앞치마 [1]': 1, '+4 앨리스의 앞치마 [1] <페코페코>': 2, 알리체의앞치마: 3, '+7 메일 [1] <페코페코>': 1 }, equip: { 갑옷: '+9 앨리스의 앞치마 [1] <반어인>', 무기: '+7 레더 윕 [3] <드레이크>' } });
+  assert.deepStrictEqual(ap.equip, { 무기: '+7 로프 [3] <드레이크>' });
+  assert.deepStrictEqual(ap.inventory, { '앨리스의 앞치마': 9, '페코페코 카드': 2, '머맨 카드': 1, '+7 메일 [1] <페코페코>': 1 });
+  const apOnce = JSON.stringify(ap); assert.strictEqual(JSON.stringify(load(JSON.parse(apOnce))), apOnce);
   const boss = Object.values(JSON.parse(read('source/data/db-monsters.json'))).find(m => m.name === '베르제브브').drops;
   for (const [k, v] of Object.entries({ '부서진 왕관': 90, '배리언트 슈즈': 20, '사신의 명부': 20, '스태프 오브 디스트럭션': 20, '들소의 뿔': 20 })) { assert.strictEqual(boss[k], v); assert.ok(!items[k]._stub, k); }
 }
