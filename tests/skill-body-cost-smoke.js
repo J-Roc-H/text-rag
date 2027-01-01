@@ -11,7 +11,7 @@ for (const m of html.matchAll(/^ *,?\s*"([^"\n]+)":\s*\{ rank:\d, ?job:"\w+", ?t
 for (const k of ['hp', 'sphere']) assert.deepStrictEqual(got[k], Object.fromEntries(Object.keys(got[k]).map(n => [n, ref[k][n] && ref[k][n][1]]))), assert.deepStrictEqual(Object.keys(got[k]).sort(), Object.keys(ref[k]).sort());
 const i = html.indexOf('function skillBodyCost('), F = new Function(html.slice(i, html.indexOf('// 배운 스킬이 쓰는 재료는', i)) + '\nreturn { skillBodyCost, skillBodyBlock, paySkillBody };')();
 const use = (n, lv, orbs, hp = 100, se = {}) => { const p = { hp, statusEffects: { ...se, ...(orbs ? { spiritSphere: orbs } : {}) } }; if (F.skillBodyBlock(p, skills[n], lv)) return null; F.paySkillBody(p, F.skillBodyCost(p, skills[n], lv)); return [p.hp, p.statusEffects.spiritSphere || 0]; };
-assert.deepStrictEqual([use('금강불괴', 5, 4), use('금강불괴', 5, 5), use('맹룡과강', 10, 5), use('맹룡과강', 1, 0)], [null, [100, 0], [100, 4], null]);
+assert.deepStrictEqual([use('금강불괴', 5, 4), use('금강불괴', 5, 5), use('맹룡과강', 5, 5), use('맹룡과강', 1, 0)], [null, [100, 0], [100, 4], null]);
 assert.deepStrictEqual([use('탄지신통', 3, 5), use('탄지신통', 5, 2), use('탄지신통', 5, 0)], [[100, 2], [100, 0], null], '모자라면 가진 만큼만');
 assert.deepStrictEqual([use('궁신탄영', 1, 0), use('궁신탄영', 1, 0, 100, { explosion: {} }), use('궁신탄영', 1, 3, 100, { explosion: {} })], [null, [100, 0], [100, 3]], '폭기 중에는 공짜');
 assert.deepStrictEqual([use('민첩성 증가', 1, 0, 15), use('민첩성 증가', 1, 0, 16), use('매그넘 브레이크', 10, 0), use('발경', 1, 0)], [null, [1, 0], [84, 0], [90, 0]], 'HP가 소모량 이하면 못 쓴다');
