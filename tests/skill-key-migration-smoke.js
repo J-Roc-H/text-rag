@@ -51,3 +51,12 @@ const api = (new Function(src + '\nreturn { SKILL_KEY_ALIASES, migrateSkillKey, 
 }
 
 console.log('skill-key-migration-smoke: PASS');
+
+{
+  const p={skills:{연환전신장:10,맹룡과강:6,기습:4,'화살 감아 던지기':7,육합권:7},skillPoints:2};
+  assert.equal(api.migrateSkillKeys(p),true);
+  assert.deepEqual(p.skills,{연환전신장:5,맹룡과강:5,기습:4,'화살 감아 던지기':5,육합권:7});
+  assert.equal(api.migrateSkillKeys(p),false);
+  assert.equal(p.skillPoints,10);
+  assert.equal(p._skillRefund,8);
+}

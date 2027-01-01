@@ -1391,6 +1391,10 @@ function startSkillWait(name,skill,s){
   if(delay>0) G.cooldowns[name]=Date.now()+delay;
 }
 const SECOND_CASTS={
+  '뮤지컬 스트라이크':{cast:()=>1500,delay:0},
+  '화살 감아 던지기':{cast:()=>1500,delay:0},
+  '애시드 테러':{cast:()=>1000,delay:0},
+  '디스펠':{cast:()=>2000,delay:0},
   '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
   '턴 언데드':{cast:()=>1000,delay:3000},
   '블리츠 비트':{cast:()=>1500,delay:1000}
@@ -1468,7 +1472,40 @@ function bowSkillBlock(skill,s){
   if(!skill.freeShot&&!s.arrowName) return '화살이 없습니다. 도구점에서 구입하세요.';
   return '';
 }
+function removableBuffs(t){
+  return Object.keys(t?.statusEffects||{}).filter(key=>key!=='quagmire'&&key!=='stoneWait'&&!MOB_STATUS_DEF[key]);
+}
+function monkFollowUp(world,t){
+  const chain=world?.chain;
+  return chain&&chain.id===t?.entityId&&world.tick<=chain.until?chain.next:null;
+}
+function advanceMonkChain(world,t,name,landed){
+  if(!world) return;
+  const next={'육합권':'연환전신장','연환전신장':'맹룡과강','맹룡과강':'아수라 패황권'}[name];
+  world.chain=next&&landed&&t?.currentHp>0?{next,id:t.entityId,until:world.tick+1}:null;
+}
 function combatSkillBlock(name,skill,p,s,t){
+  const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
+  if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
+  if(skill.instrumentShot&&!currentArrow(p,DB)) return '화살이 1개 필요합니다.';
+  if(skill.needsTarget&&!t) return '전투 중에만 사용할 수 있습니다.';
+  if(name==='디스펠'){
+    if(!removableBuffs(t).length) return '해제할 강화 효과가 없습니다.';
+    if(!(p.inventory?.['옐로우 젬스톤']>0)) return '옐로우 젬스톤 1개가 필요합니다.';
+  }
+  if(name==='기습'){
+    if(!se.hiding) return '하이딩을 먼저 사용하세요.';
+    if(!itemTargets(t,1).length) return '적이 1칸 안으로 접근해야 합니다.';
+  }
+  if(name==='하이딩'&&se.hiding) return '이미 숨어 있습니다.';
+  if(name==='축기'&&spheres>=Math.min(5,getEffectiveSkills(p,s)[name]||1)) return '기 구체를 더 모을 수 없습니다.';
+  if(name==='연환전신장'&&monkFollowUp(G.combatWorld,t)!==name) return '육합권이 발동한 직후 같은 적에게 사용하세요.';
+  if(name==='맹룡과강'&&monkFollowUp(G.combatWorld,t)!==name) return '연환전신장 직후 같은 적에게 사용하세요.';
+  if(name==='아수라 패황권'&&!se.explosion) return '폭기를 먼저 사용하세요.';
+  const need=name==='아수라 패황권'&&monkFollowUp(G.combatWorld,t)===name?4:skill.spheres;
+  if(need&&spheres<need) return '기 구체가 '+need+'개 필요합니다. 현재 '+spheres+'개입니다.';
+  if(name==='비명지르기'&&!G.battles.some(m=>m.currentHp>0&&!isBossType(m)&&!_mobHas(m,'stun'))) return '스턴을 걸 수 있는 적이 없습니다.';
+
   const bow=bowSkillBlock(skill,s);
   if(bow) return bow;
   if(skill.weaponOnly&&p.weaponType!==skill.weaponOnly) return skill.weaponOnly+' 전용 스킬입니다. 무기를 바꿔 주세요.';
@@ -1477,6 +1514,12 @@ function combatSkillBlock(name,skill,p,s,t){
   if(name==='블리츠 비트'&&!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
   if(name==='해머폴'&&!itemTargets(t,2,t).some(m=>!isBossType(m)&&!_mobHas(m,'stun'))) return '주변에 스턴을 걸 수 있는 적이 없습니다.';
   return '';
+}
+function autoSpellChoices(p,lv){
+  const limits={'네이팜 비트':3,'화이어 볼트':lv-1,'콜드 볼트':lv-1,'라이트닝 볼트':lv-1,
+    '소울 스트라이크':lv-4,'화이어 볼':Math.min(2,lv-7),'프로스트 다이버':lv-9};
+  return Object.entries(limits).map(([name,cap])=>[name,Math.min(3,cap,p.skills?.[name]||0)])
+    .filter(([name,level])=>level>0&&DB.skills[name]?.effect);
 }
 function arrowOnHit(p,s,t,DB,log){
   const effect=DB.items[s.arrowName]?.hitEffect;
@@ -1518,6 +1561,14 @@ function falconAttack(p,s,t,lv,passive,DB){
     if(passive&&damage>0) recordCombatEvent('damage_dealt',{target:mob.name,amount:damage,action:'falcon',skill:'블리츠 비트'});
   }
   return {msg:'🦅 <b>['+(passive?'자동 ':'')+'블리츠 비트]</b> '+hits+'연타 · '+targets.length+'마리 · 총 '+sum+' 피해',type:'combat'};
+}
+function instrumentAttack(p,s,t,DB,lv){
+  const arrow=DB.items[currentArrow(p,DB)];
+  const se=p.statusEffects||{};
+  const endowed=s.itemEffects?.combat?.weaponElement||se.aspersio||se.flameLauncher||se.frostWeapon||se.lightningLoader||se.seismicWeapon||se.enchantArms;
+  const elem=endowed?p.weaponElement:arrow?.element||p.weaponElement;
+  const raw=skillAttack(p,s,t,DB)+(arrow?.atk||0);
+  return elemDmg(DB,elem,t,physicalCardDamage(raw*(60+40*Math.min(5,lv))/100,t,s,t.softDef,t.def,true));
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};
