@@ -2149,10 +2149,10 @@ const DB_SKILLS = {
   });
   return {msg:`☩ <b>[마그누스 엑소르시스무스 Lv.${slv}]</b> 악마·언데드 심판!`, type:'crit'};
 }},
-"리저렉션":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"resurrectBuff", maxLv:4, spCost:(l)=>60+l*10, cooldown:60000, req:{"리커버리":1,"SP 회복력 향상":4}, emoji:"💫", desc:"다음 사망 시 현재 위치에서 자동 부활. Lv1:25% / Lv2:50% / Lv3:75% / Lv4:100% HP.", effect(p,s,t,slv){
+"리저렉션":{ rank:2, job:"JOB_PRI", type:"버프", buffKey:"resurrectBuff", maxLv:4, spCost:(l)=>60+l*10, cooldown:60000, req:{"리커버리":1,"SP 회복력 향상":4}, emoji:"💫", desc:"다음 사망 시 현재 위치에서 자동 부활. HP 회복 Lv1:10% / Lv2:30% / Lv3:50% / Lv4:80%.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.resurrectBuff={turns:9999, hp:0.25+slv*0.25};
-  return {msg:`💫 <b>[리저렉션 Lv.${slv}]</b> 부활 준비! 다음 사망 시 HP ${Math.floor((0.25+slv*0.25)*100)}%로 현재 위치 부활.`, type:'level-up'};
+  p.statusEffects.resurrectBuff={turns:9999, hp:[0.1,0.3,0.5,0.8][slv-1]}; // 원작 ALL_RESURRECTION
+  return {msg:`💫 <b>[리저렉션 Lv.${slv}]</b> 부활 준비! 다음 사망 시 HP ${Math.round(p.statusEffects.resurrectBuff.hp*100)}%로 현재 위치 부활.`, type:'level-up'};
 }},
 
 // ══════════════════════════════════════════════
@@ -2534,7 +2534,7 @@ const DB_SKILLS = {
   }
   return {msg:`💊 <b>[큐어]</b> 침묵·암흑·혼란 해제!`, type:'heal'};
 }}
-,"민첩성 감소":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>15, cooldown:4000, req:{"민첩성 증가":1}, emoji:"🐢", desc:"적의 AGI를 2+Lv 낮추고 이동속도를 25% 늦춘다. MDEF가 높으면 저항한다. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
+,"민첩성 감소":{ rank:1, job:"JOB_ACO", type:"액티브", maxLv:10, spCost:(l)=>13+l*2, cooldown:4000, req:{"민첩성 증가":1}, emoji:"🐢", desc:"적의 AGI를 2+Lv 낮추고 이동속도를 25% 늦춘다. MDEF가 높으면 저항한다. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('🐢','민첩성 감소',slv);
   let secs=applyMobStatus(t,'decAgi',{chance:(50+slv*3+Math.floor((p.baseLv+(s.int||0))/5))/100,secs:30+slv*10,quiet:true});
   if(secs) t._decAgi=2+slv;
@@ -2883,7 +2883,7 @@ const DB_SKILLS = {
   p.statusEffects.serviceForYou={turns:20+slv*5, spBonus:slv*50, spReduce:slv*0.04};
   return {msg:`💝 <b>[당신을 위한 서비스 Lv.${slv}]</b> MaxSP +${slv*50}, SP소모 ${slv*4}% 감소! (${20+slv*5}턴)`, type:'level-up'};
 }}
-,"매혹의 윙크":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:1, spCost:30, cooldown:8000, emoji:"😉", desc:"인간형·천사·악마 적이 10초간 스킬을 쓰지 못한다. 성공률 40% + 레벨 차이. 피해를 받으면 풀린다.", effect(p,s,t,slv){
+,"매혹의 윙크":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:1, spCost:40, cooldown:8000, emoji:"😉", desc:"인간형·천사·악마 적이 10초간 스킬을 쓰지 못한다. 성공률 40% + 레벨 차이. 피해를 받으면 풀린다.", effect(p,s,t,slv){
   if(!CHARM_RACES.includes(t.race)) return {msg:`😉 <b>[매혹의 윙크]</b> 인간형·천사·악마에게만 통합니다.`, type:'miss'};
   let secs=applyMobStatus(t,'charm',{chance:(p.baseLv-(t.lv||1)+40)/100,secs:10,quiet:true});
   return {msg:`😉 <b>[매혹의 윙크]</b> ${secs?`대상 매혹! ${secs}초간 스킬 사용 불가!`:'실패했습니다.'}`, type:secs?'system':'miss'};
@@ -2962,25 +2962,25 @@ const DB_SKILLS = {
 // ── [Rank 2] 로그 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"터널 드라이브":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:5, spCost:0, req:{"하이딩":1}, emoji:"🌑", desc:"하이딩 상태에서 이동 가능.", effect:null }
-,"스트립 헬름":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스틸 코인":3}, emoji:"👑", desc:"적의 투구를 벗겨 INT를 40% 낮춘다(마법 공격이 약해지고 수면·암흑·혼란에 잘 걸린다). 성공률 5×(Lv+1)% + DEX 차이×0.2%. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
+,"스트립 헬름":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>10+l*2, cooldown:5000, req:{"스틸 코인":3}, emoji:"👑", desc:"적의 투구를 벗겨 INT를 40% 낮춘다(마법 공격이 약해지고 수면·암흑·혼란에 잘 걸린다). 성공률 5×(Lv+1)% + DEX 차이×0.2%. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('👑','스트립 헬름',slv);
   if(debuffIsIdle('스트립 헬름',t,[])) return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> 이미 벗겨져 있습니다.`, type:'miss'};
   let gap=(s.dex||0)-(t.dex||0);
   let secs=applyMobStatus(t,'stripHelm',{chance:(50*(slv+1)+2*gap)/1000,secs:75+15*slv+Math.max(0,gap/2),quiet:true});
   return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> ${secs?`적 투구를 벗겼습니다! INT 40% 감소! (${secs}초)`:'실패했습니다.'}`, type:secs?'system':'miss'};
 }}
-,"스트립 쉴드":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 헬름":5}, emoji:"🛡️", desc:"적 방패 강제 해제.", effect(p,s,t,slv){
+,"스트립 쉴드":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>10+l*2, cooldown:5000, req:{"스트립 헬름":5}, emoji:"🛡️", desc:"적 방패 강제 해제.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('🛡️','스트립 쉴드',slv);
   let shieldDef=(t.def||0)*0.3; t.def=Math.max(0,(t.def||0)-Math.floor(shieldDef));
   return {msg:`🛡️ <b>[스트립 쉴드 Lv.${slv}]</b> 적 방패 해제! DEF ${Math.floor(shieldDef)} 감소!`, type:'system'};
 }}
-,"스트립 아머":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 쉴드":5}, emoji:"🧥", desc:"적 방어구 강제 해제.", effect(p,s,t,slv){
+,"스트립 아머":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>15+l*2, cooldown:5000, req:{"스트립 쉴드":5}, emoji:"🧥", desc:"적 방어구 강제 해제.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('🧥','스트립 아머',slv);
   t.def=Math.max(0,Math.floor((t.def||0)*0.5));
   t.softDef=Math.max(0,Math.floor((t.softDef||0)*0.5));
   return {msg:`🧥 <b>[스트립 아머 Lv.${slv}]</b> 적 갑옷 해제! DEF 50% 감소!`, type:'system'};
 }}
-,"스트립 웨폰":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>50, cooldown:5000, req:{"스트립 아머":5}, emoji:"⚔️", desc:"적 무기 강제 해제. ATK 대폭 감소.", effect(p,s,t,slv){
+,"스트립 웨폰":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>15+l*2, cooldown:5000, req:{"스트립 아머":5}, emoji:"⚔️", desc:"적 무기 강제 해제. ATK 대폭 감소.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('⚔️','스트립 웨폰',slv);
   t.atk=Math.max(1,Math.floor((t.atk||t.hp*0.1)*0.3));
   return {msg:`⚔️ <b>[스트립 웨폰 Lv.${slv}]</b> 적 무기 해제! 공격력 70% 감소!`, type:'system'};
@@ -8781,7 +8781,7 @@ function processTurn(){
       delete p.statusEffects.resurrectBuff;
       G.battles=[]; finishCombatRecord('resurrect'); p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
       if(fullRevive){ revHp=1; p.hp=p.maxHp; p.sp=p.maxSp; }
-      log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.floor(revHp*100)}%로 부활했습니다!`,'level-up');
+      log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.round(revHp*100)}%로 부활했습니다!`,'level-up');
       updateUI(); if(G.autoHunt) scheduleTickAspd(600);
     }
     else {
