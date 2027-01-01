@@ -91383,13 +91383,28 @@ window.__serviceSystemsV2 = {
     return {label:`${npc}와 대화`,maps:[npcMap(npc)].filter(Boolean),source:''};
   }
 
+  function progressCount(src,qs,isJob){
+    if(isJob) return Number(qs && qs.stepData && qs.stepData.count)||0;
+    if(src.type==='gather' && typeof G!=='undefined' && G.player && G.player.inventory) return Number(G.player.inventory[src.target])||0;
+    return Number(qs && qs.count)||0;
+  }
+
+  function progressShort(src,qs,isJob){
+    if(src.type==='kill' || src.type==='gather'){
+      const total=Number(src.count)||0;
+      return total ? `${Math.min(progressCount(src,qs,isJob),total)} / ${total}` : '';
+    }
+    if(src.type==='gather_multi' && Array.isArray(src.targets)){
+      const inv=(G.player&&G.player.inventory)||{};
+      return `${src.targets.filter(t=>(Number(inv[t.item])||0)>=(Number(t.count)||0)).length} / ${src.targets.length}종`;
+    }
+    return '';
+  }
+
   function progressHtml(src,state,qs,isJob){
     if(state!=='active' || !src) return '';
     if(src.type==='kill' || src.type==='gather'){
-      let cur=0;
-      if(isJob) cur=Number(qs && qs.stepData && qs.stepData.count)||0;
-      else if(src.type==='gather' && typeof G!=='undefined' && G.player && G.player.inventory) cur=Number(G.player.inventory[src.target])||0;
-      else cur=Number(qs && qs.count)||0;
+      const cur=progressCount(src,qs,isJob);
       const total=Number(src.count)||0;
       const pct=total?Math.min(100,Math.floor(cur/total*100)):0;
       return `<div class="qg-progress"><div><span>진행</span><b>${Math.min(cur,total||cur)} / ${total}</b></div><div class="qg-bar"><i style="width:${pct}%"></i></div></div>`;
@@ -91408,7 +91423,7 @@ window.__serviceSystemsV2 = {
     if(state!=='active' || !qid || !Array.isArray(q.targets) || typeof G==='undefined' || !G.player) return '';
     const inv=G.player.inventory||{};
     return q.targets.filter(t=>t.questSource && t.questSource.map===G.currentMap && (Number(inv[t.item])||0)<Number(t.count||0)).map(t=>
-      `<button class="m-btn ok" style="margin:6px 4px 0 62px;padding:4px 8px;font-size:11px;" onclick="questGuideClaim('${qid}','${t.item}')">🔎 ${esc(t.questSource.label||'조사')}</button>`
+      `<button class="m-btn ok" style="margin:6px 4px 0 68px;padding:4px 8px;font-size:11px;" onclick="questGuideClaim('${qid}','${t.item}')">🔎 ${esc(t.questSource.label||'조사')}</button>`
     ).join('');
   }
 
@@ -91480,8 +91495,15 @@ window.__serviceSystemsV2 = {
     if(q.next && typeof TUTORIAL_QUESTS!=='undefined' && TUTORIAL_QUESTS[q.next]) extra=`<div class="qg-row"><span>연계</span><b>${esc(TUTORIAL_QUESTS[q.next].title)}</b></div>`;
     if(opt.stepLabel) extra+=`<div class="qg-row"><span>단계</span><b>${esc(opt.stepLabel)}</b></div>`;
 
-    return `<div class="qg-card ${stateMeta[1]}">
-      <div class="qg-head"><div><div class="qg-title">${esc(q.title)}</div>${req?`<div class="qg-req">${esc(req)}</div>`:''}</div><em>${stateMeta[0]}</em></div>
+    // 접힌 줄 오른쪽: 수락 전은 받을 곳, 진행 중은 진행 수, 나머지는 상태
+    const key=(isJob?'job:':'')+(opt.qid||q.title);
+    const open=!!(G.questCardOpen&&G.questCardOpen[key]);
+    const tag=state==='available' ? (best.dest ? (best.dest===here?'현재 위치':labelOf(best.dest)) : stateMeta[0])
+      : (state==='active' && progressShort(src,qs,isJob)) || stateMeta[0];
+    return `<div class="qg-card ${stateMeta[1]}${open?' open':''}">
+      <button type="button" class="qg-head" data-key="${esc(key)}" aria-expanded="${open}" onclick="questGuideToggle(this)"><span class="qg-title">${esc(q.title)}</span><em>${esc(tag)}</em><i class="qg-arrow" aria-hidden="true"></i></button>
+      <div class="qg-body">
+      ${req?`<div class="qg-req">${esc(req)}</div>`:''}
       ${narrative?`<div class="qg-story">${esc(narrative)}</div>`:''}
       <div class="qg-row qg-now"><span>지금 할 일</span><b>${esc(obj.label)}</b></div>
       ${route?`<div class="qg-row"><span>어디서</span><b>${esc(route)}${mapBtn}</b></div>`:''}
@@ -91491,27 +91513,36 @@ window.__serviceSystemsV2 = {
       ${report?`<div class="qg-row"><span>보고</span><b>${esc(report)}</b></div>`:''}
       <div class="qg-row"><span>보상</span><b>${esc(rew)}</b></div>
       ${extra}
+      </div>
     </div>`;
   }
+
+  // 다시 그리지 않고 그 카드만 여닫는다 (스크롤 위치 유지). 상태는 창을 닫았다 열어도 접속 중에는 남는다.
+  window.questGuideToggle=function(btn){
+    const open=btn.parentElement.classList.toggle('open');
+    btn.setAttribute('aria-expanded',String(open));
+    (G.questCardOpen||(G.questCardOpen={}))[btn.dataset.key]=open;
+  };
 
   function ensureStyle(){
     if(document.getElementById('quest-guide-v1-style')) return;
     const s=document.createElement('style');
     s.id='quest-guide-v1-style';
     s.textContent=`
-      .qg-wrap{display:flex;flex-direction:column;gap:8px;max-height:68vh;overflow-y:auto;padding-right:3px}
-      .qg-card{border:1px solid var(--border);border-left:4px solid var(--blue-light);border-radius:6px;background:var(--bg-dark);padding:10px 11px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+      .qg-wrap{display:flex;flex-direction:column;gap:6px;max-height:68vh;overflow-y:auto;padding-right:3px}
+      .qg-card{border:1px solid var(--border);border-left:4px solid var(--blue-light);border-radius:6px;background:var(--bg-dark);flex:0 0 auto}
       .qg-card.qg-avail{border-left-color:#e67e22}.qg-card.qg-ready{border-left-color:var(--green)}.qg-card.qg-done{border-left-color:#93a1aa;opacity:.72}
-      .qg-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;margin-bottom:6px}.qg-title{font-size:13px;font-weight:700;color:var(--gold-light)}
-      .qg-head em{font-style:normal;font-size:11px;line-height:18px;padding:0 7px;border-radius:9px;background:var(--bg-panel);white-space:nowrap}.qg-req{font-size:11px;color:var(--text-dim);margin-top:2px}
-      .qg-story{font-size:11px;line-height:1.55;color:var(--text-dim);padding:6px 7px;margin-bottom:6px;background:rgba(0,0,0,.025);border-radius:4px}
-      .qg-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;align-items:start;font-size:11px;line-height:1.5;margin-top:3px}.qg-row>span,.qg-source>span{color:var(--text-dim)}.qg-row>b{font-weight:600;color:var(--text);overflow-wrap:anywhere}.qg-now>b{color:var(--gold-light);font-size:11px}
-      .qg-source{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px;font-size:11px;line-height:1.5;margin-top:3px}.qg-source>div{color:var(--text);overflow-wrap:anywhere}
-      .qg-progress{margin:7px 0 2px 62px}.qg-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)}.qg-bar{height:5px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin-top:2px}.qg-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue-light),var(--gold))}
-      .qg-multi{margin:6px 0 2px 62px;display:flex;flex-wrap:wrap;gap:4px}.qg-multi span{font-size:11px;border:1px solid var(--border);border-radius:9px;padding:1px 6px;background:var(--bg-panel)}
-      .qg-map{margin-left:6px;font-size:11px;padding:1px 7px;border:1px solid var(--border);border-radius:9px;background:var(--bg-panel);color:var(--text);cursor:pointer;white-space:nowrap}
-      .qg-section{display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;user-select:none;font-size:11px;color:var(--text-dim);font-weight:700}.qg-empty{text-align:center;padding:28px;color:var(--text-dim);font-size:11px;line-height:1.7}
-      @media(max-width:700px){.qg-wrap{max-height:72vh}.qg-card{padding:9px}.qg-row,.qg-source{grid-template-columns:52px minmax(0,1fr)}.qg-progress,.qg-multi{margin-left:58px}}
+      .qg-head{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;padding:4px 10px;background:none;border:none;font-family:inherit;text-align:left;cursor:pointer;color:var(--text)}.qg-title{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.35;color:var(--gold-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qg-card.open .qg-title{white-space:normal}
+      .qg-arrow::before{content:'▾';font-style:normal;font-size:13px;color:var(--text-dim)}.qg-card.open .qg-arrow::before{content:'▴'}.qg-body{display:none;padding:0 11px 10px}.qg-card.open .qg-body{display:block}
+      .qg-head em{font-style:normal;font-size:11px;line-height:18px;padding:0 7px;border-radius:9px;background:var(--bg-panel);white-space:nowrap}.qg-req{font-size:12px;color:var(--text-dim);margin-bottom:4px}
+      .qg-story{font-size:12px;line-height:1.55;color:var(--text-dim);padding:6px 7px;margin-bottom:6px;background:rgba(0,0,0,.025);border-radius:4px}
+      .qg-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;align-items:start;font-size:13px;line-height:1.5;margin-top:3px}.qg-row>span,.qg-source>span{color:var(--text-dim)}.qg-row>b{font-weight:600;color:var(--text);overflow-wrap:anywhere}.qg-now>b{color:var(--gold-light)}
+      .qg-source{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;font-size:13px;line-height:1.5;margin-top:3px}.qg-source>div{color:var(--text);overflow-wrap:anywhere}
+      .qg-progress{margin:7px 0 2px 68px}.qg-progress>div:first-child{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim)}.qg-bar{height:5px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin-top:2px}.qg-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue-light),var(--gold))}
+      .qg-multi{margin:6px 0 2px 68px;display:flex;flex-wrap:wrap;gap:4px}.qg-multi span{font-size:11px;border:1px solid var(--border);border-radius:9px;padding:1px 6px;background:var(--bg-panel)}
+      .qg-map{margin-left:6px;font-size:12px;min-height:30px;padding:1px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg-panel);color:var(--text);cursor:pointer;white-space:nowrap}
+      .qg-section{display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;user-select:none;min-height:32px;font-size:12px;color:var(--text-dim);font-weight:700}.qg-empty{text-align:center;padding:28px;color:var(--text-dim);font-size:11px;line-height:1.7}
+      @media(max-width:700px){.qg-wrap{max-height:72vh}.qg-row,.qg-source{grid-template-columns:62px minmax(0,1fr)}.qg-progress,.qg-multi{margin-left:68px}}
     `;
     document.head.appendChild(s);
   }
@@ -91538,9 +91569,9 @@ window.__serviceSystemsV2 = {
         const q=TUTORIAL_QUESTS[id], qs=p.quests[id];
         if(!q||!qs) return;
         const state=qs.state;
-        if(state==='done'){ done+=card(q,state,qs); dn++; }
-        else if(state==='available'){ available+=card(q,state,qs); av++; }
-        else { active+=card(q,state,qs); ac++; }
+        if(state==='done'){ done+=card(q,state,qs,{qid:id}); dn++; }
+        else if(state==='available'){ available+=card(q,state,qs,{qid:id}); av++; }
+        else { active+=card(q,state,qs,{qid:id}); ac++; }
       });
     }
 
@@ -91551,7 +91582,7 @@ window.__serviceSystemsV2 = {
         const state=jq.state;
         const step=q.steps && q.steps[jq.step];
         const label=step ? humanStepLabel(step,jq.step||0,q.steps.length) : '';
-        const html=card(q,state,jq,{isJob:true,step,stepLabel:label});
+        const html=card(q,state,jq,{isJob:true,qid,step,stepLabel:label});
         if(state==='done'){done+=html;dn++;}
         else if(state==='available'){available+=html;av++;}
         else {active+=html;ac++;}
