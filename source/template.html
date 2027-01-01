@@ -2382,13 +2382,17 @@ const DB_SKILLS = {
 // ── [Rank 2] 댄서 스킬 ──
 // ══════════════════════════════════════════════
 "채찍 수련":{ rank:2, job:"JOB_DNC", type:"패시브", maxLv:10, spCost:0, emoji:"💃", desc:"채찍 장착 시 공격력 증가.", effect:null },
-"나를 잊지 말아요":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:10, spCost:(l)=>25+3*l, cooldown:10000, req:{"막춤":3}, emoji:"💃", desc:"춤 범위 적의 이동·공격 속도 감소.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ m.flee=Math.max(0,(m.flee||0)-slv*5); });
-  return {msg:`💃 <b>[나를 잊지 말아요 Lv.${slv}]</b> 적 전체 이동·공격속도 대폭 하락!`, type:'system'};
+"나를 잊지 말아요":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"dontForget", maxLv:10, spCost:(l)=>25+3*l, req:{"막춤":3}, emoji:"💃", desc:"180초 동안 적의 걸음이 느려짐. 감소율 5+3×Lv%에 AGI 10마다 1%, 채찍 수련 1레벨마다 1% 추가. 공격 속도는 그대로.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  const slow=5+3*slv+Math.floor((s.agi||0)/10)+(p.skills?.['채찍 수련']||0);
+  p.statusEffects.dontForget={turns:180, slow:slow/100};
+  return {msg:`💃 <b>[나를 잊지 말아요 Lv.${slv}]</b> 적의 걸음이 ${slow}% 느려집니다. (180초)`, type:'system'};
 }},
-"자장가":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:1, spCost:20, cooldown:15000, req:{"흥얼거림":10}, emoji:"💤", desc:"화면 내 모든 몬스터를 수면 상태로.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ applyMobStatus(m,'sleep',{srcLv:p.baseLv,log}); });
-  return {msg:`💤 <b>[자장가 Lv.${slv}]</b> 잔잔한 자장가가 울려 퍼집니다!`, type:'system'};
+"자장가":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"lullaby", maxLv:1, spCost:20, req:{"흥얼거림":10}, emoji:"💤", desc:"60초 동안 6초마다 적을 재움. 성공률은 10~30%에 INT 10마다 1% 추가. 보스형에게는 통하지 않음.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  const song=p.statusEffects.lullaby={turns:60, sec:0, int:s.int||0};
+  singLullaby(p,song,G.battles,log);
+  return {msg:`💤 <b>[자장가 Lv.${slv}]</b> 잔잔한 자장가가 울려 퍼집니다! (60초)`, type:'system'};
 }},
 
 // ══════════════════════════════════════════════
@@ -3132,12 +3136,11 @@ const DB_SKILLS = {
 // ── [Rank 2] 바드 추가 스킬 ──
 // ══════════════════════════════════════════════
 ,"임기응변":{ rank:2, job:"JOB_BRD", type:"패시브", maxLv:1, spCost:0, emoji:"⏹️", desc:"연주 즉시 종료.", effect:null }
-,"불협화음":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>15+3*l, cooldown:5000, req:{"임기응변":1}, emoji:"🎵", desc:"주변 적 DEF·MDEF 감소.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{
-    m.def=Math.max(0,m.def-slv*3);
-    m.softDef=Math.max(0,m.softDef-slv*5);
-  });
-  return {msg:`🎵 <b>[불협화음 Lv.${slv}]</b> 불협음으로 적 DEF ${slv*3} 감소!`, type:'system'};
+,"불협화음":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"dissonance", maxLv:5, spCost:(l)=>15+3*l, req:{"임기응변":1}, emoji:"🎵", desc:"30초 동안 3초마다 적 전체에 30+10×Lv 피해. 악기 수련 1레벨마다 Lv만큼 추가. 방어력 무시.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  const song=p.statusEffects.dissonance={turns:30, sec:0, dmg:30+10*slv+slv*(p.skills?.['악기 수련']||0)};
+  const sum=singDissonance(song,G.battles,DB);
+  return {msg:`🎵 <b>[불협화음 Lv.${slv}]</b> 30초 동안 3초마다 피해! <span class="hl-dmg">${sum}</span>`, type:'crit'};
 }}
 ,"뮤지컬 스트라이크":{ rank:2, job:"JOB_BRD", type:"액티브", damageType:"physical", weaponOnly:"악기", instrumentShot:true, maxLv:5, spCost:(l)=>-1+2*l, req:{"악기 수련":3}, emoji:"🎸", desc:"악기 전용. 화살 1개를 소모해 ATK 100~260% 피해.", effect(p,s,t,slv){
   if(!skillHits('뮤지컬 스트라이크',s,t,slv)) return missed('뮤지컬 스트라이크');
@@ -3145,8 +3148,9 @@ const DB_SKILLS = {
   t.currentHp-=d;
   return {msg:'🎸 <b>[뮤지컬 스트라이크]</b> '+d+' 피해',type:'crit'};
 }}
-,"썰렁한 농담":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:5, spCost:(l)=>10+2*l, cooldown:8000, emoji:"🥶", desc:"적 전체를 20~40% 확률로 동빙.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ applyMobStatus(m,'freeze',{chance:(15+5*slv)/100,srcLv:p.baseLv,srcLuk:s.luk,log}); });
+,"썰렁한 농담":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"joke", maxLv:5, spCost:(l)=>10+2*l, emoji:"🥶", desc:"3초 뒤 적 전체를 20~40% 확률로 동빙. 사용 뒤 4초 대기.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  p.statusEffects.joke={turns:4, sec:0, lv:slv, luk:s.luk||0};
   return {msg:`🥶 <b>[썰렁한 농담 Lv.${slv}]</b> 너무 썰렁하다!`, type:'system'};
 }}
 ,"휘파람":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"whistle", maxLv:10, spCost:(l)=>20+4*l, cooldown:10000, req:{"불협화음":3}, emoji:"🎵", desc:"자신의 회피율·완전회피 상승.", effect(p,s,t,slv){
@@ -3179,9 +3183,10 @@ const DB_SKILLS = {
   p.hp=Math.min(p.maxHp,p.hp+heal);
   return {msg:`🌌 <b>[심연속으로 Lv.${slv}]</b> 심연의 물결! 적 전체 <span class="hl-dmg">${totalDmg}</span> 피해, HP +${heal} 흡수!`, type:'crit'};
 }}
-,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:15, cooldown:15000, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)범위 내 스킬 사용 불가.", effect(p,s,t,slv){
-  G.battles.forEach(m=>applyMobStatus(m,'silence',{secs:60,srcLv:p.baseLv,log}));
-  return {msg:`🐺 <b>[울부짖는 로키]</b> (앙상블) 범위 내 스킬 사용 불가!`, type:'system'};
+,"울부짖는 로키":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"lokiWail", maxLv:1, spCost:15, req:{"석양의 어쌔신 크로스":10}, emoji:"🐺", desc:"(앙상블)60초 동안 적이 스킬을 쓰지 못함. 보스형에게는 통하지 않음.", effect(p,s,t,slv){
+  if(!p.statusEffects)p.statusEffects={};
+  p.statusEffects.lokiWail={turns:60};
+  return {msg:`🐺 <b>[울부짖는 로키]</b> (앙상블) 적이 스킬을 쓰지 못합니다! (60초)`, type:'system'};
 }}
 ,"영원의 혼돈":{ rank:2, job:"JOB_BRD", type:"버프", maxLv:1, spCost:30, cooldown:15000, req:{"울부짖는 로키":1}, emoji:"🌀", desc:"(앙상블)60초 동안 적 전체의 VIT 방어를 0으로 만듦. 장비 방어(DEF)는 그대로. 보스형에게도 통함.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'eternalChaos',{srcLv:p.baseLv,log}));
@@ -3211,12 +3216,8 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 댄서 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"막춤":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>20+3*l, cooldown:6000, req:{"임기응변":1,"채찍 수련":1}, emoji:"💃", desc:"범위 내 적에게 일정 시간마다 SP 기반 피해.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{
-    let d=Math.max(1,Math.floor(p.sp*0.05*slv));
-    m.currentHp-=d;
-  });
-  return {msg:`💃 <b>[막춤 Lv.${slv}]</b> SP 기반 범위 피해! <span class="hl-dmg">${Math.floor(p.sp*0.05*slv)}</span>!`, type:'crit'};
+,"막춤":{ rank:2, job:"JOB_DNC", type:"버프", maxLv:5, spCost:(l)=>20+3*l, req:{"임기응변":1,"채찍 수련":1}, emoji:"💃", desc:"적의 SP를 깎는 춤. 몬스터에게는 효과가 없음.", effect(p,s,t,slv){
+  return {msg:`💃 <b>[막춤 Lv.${slv}]</b> 적의 SP를 깎는 춤이라 몬스터에게는 효과가 없습니다.`, type:'system'};
 }}
 ,"비명지르기":{ rank:2, job:"JOB_DNC", type:"액티브", needsTarget:true, maxLv:5, spCost:(l)=>10+2*l, cooldown:3000, req:{"앵콜":1}, emoji:"😱", desc:"적 전체를 30~50% 확률로 스턴.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'stun',{chance:0.25+slv*0.05,srcLv:p.baseLv,log}));
@@ -9002,6 +9003,11 @@ const BUFF_DEFS = {
   gloria:        { emoji:'🍀', name:'글로리아',         cat:'positive', desc:'LUK 대폭 상승' },
   warDrum:       { emoji:'🥁', name:'전장의 북소리',    cat:'positive', desc:'DEF 증가' },
   whistle:       { emoji:'🎶', name:'휘파람',           cat:'positive', desc:'FLEE 증가' },
+  dissonance:    { emoji:'🎵', name:'불협화음',         cat:'positive', desc:'3초마다 적 전체에 피해' },
+  dontForget:    { emoji:'💃', name:'나를 잊지 말아요', cat:'positive', desc:'적의 걸음이 느려짐' },
+  lullaby:       { emoji:'💤', name:'자장가',           cat:'positive', desc:'6초마다 적을 재움' },
+  joke:          { emoji:'🥶', name:'썰렁한 농담',      cat:'positive', desc:'잠시 뒤 적을 얼림' },
+  lokiWail:      { emoji:'🐺', name:'울부짖는 로키',    cat:'positive', desc:'적의 스킬 사용 불가(보스형 제외)' },
   humming:       { emoji:'🎵', name:'흥얼거림',         cat:'positive', desc:'HIT 증가' },
   luckyKiss:     { emoji:'💋', name:'행운의 키스',      cat:'positive', desc:'CRIT 증가' },
   idunApple:     { emoji:'🍎', name:'이둔의 사과',      cat:'positive', desc:'maxHP 증가' },
@@ -9327,6 +9333,7 @@ function procPlayerStatusTick(p){
     G._drainSec=((G._drainSec||0)+1)%10;
     applySelfDrain(p,calcStats(),G._drainSec,log);
     if(se.fireWall) tickFireWall();
+    tickSongs(p,G.battles,DB,log,(m,amount)=>recordCombatEvent('damage_dealt',{target:m.name,amount,action:'skill',skill:'불협화음'}));
     tickPlants(p,DB,log);
     if(se.sanctuary&&!se.berserk){
       const heal=Math.min(se.sanctuary.healPerTurn||0,p.maxHp-p.hp);

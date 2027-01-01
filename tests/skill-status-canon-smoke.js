@@ -19,7 +19,7 @@ function cast(name, lv, r, o = {}, pl = {}) {
 for (const [name, key, rate, max, o, pl] of [
   ['홀리 크로스', 'blind', l => 3 * l, 10], ['로드 오브 버밀리온', 'blind', l => 4 * l, 10], ['프로스트 다이버', 'freeze', l => Math.min(35 + 3 * l, 60 + l), 10],
   ['스톤 커스', 'stoneWait', l => 20 + 4 * l, 10], ['배쉬', 'stun', l => l > 5 ? 5 * (l - 5) : 0, 10], ['배쉬', 'stun', l => l > 5 ? 9 * (l - 5) : 0, 10, { lv: 90 }, { baseLv: 90 }],
-  ['랜드 마인', 'stun', () => 10, 5], ['샌드맨', 'sleep', l => 40 + 10 * l, 5], ['썰렁한 농담', 'freeze', l => 15 + 5 * l, 5], ['비명지르기', 'stun', l => 25 + 5 * l, 5],
+  ['랜드 마인', 'stun', () => 10, 5], ['샌드맨', 'sleep', l => 40 + 10 * l, 5], ['비명지르기', 'stun', l => 25 + 5 * l, 5],
   ['모래 뿌리기', 'blind', () => 20, 1], ['돌 던지기', 'stun', () => 3, 1], ['소닉 블로우', 'stun', l => 10 + 2 * l, 10], ['인베넘', 'poison', l => 10 + 4 * l, 10],
   ['기습', 'stun', l => 10 + 3 * l, 5, {}, { statusEffects: { hiding: {} } }], ['쉴드 차지', 'stun', l => 15 + 5 * l, 5], ['메테오 스톰', 'stun', l => 3 * l, 10], ['애시드 테러', 'bleeding', l => 3 * l, 5]
 ]) for (let lv = 1; lv <= max; lv++) {

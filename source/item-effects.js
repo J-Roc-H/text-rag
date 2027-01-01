@@ -982,6 +982,34 @@ function setMobTimer(m, key, secs) {
   startMobClock(m);
   m.statusEffects[key] = secs;
 }
+// 적에게 거는 노래와 춤(pre-re, 2027-01-01). 효과는 부른 사람의 statusEffects에 남고, 새로 나타난 적에게도 미친다.
+// 불협화음 3초마다 피해, 자장가 6초마다 수면 판정(둘 다 시작할 때 한 번 먼저), 썰렁한 농담은 3초 뒤 한 번.
+function playerSong(key) { return typeof G !== 'undefined' && G && G.player && G.player.statusEffects && G.player.statusEffects[key] || null; }
+function singDissonance(song, mobs, DB) {
+  var sum = 0;
+  mobs.forEach(function (m) {
+    if (!(m.currentHp > 0)) return;
+    var d = elemDmg(DB, '무속성', m, song.dmg);   // 방어와 카드는 보지 않고 속성만 본다
+    m.currentHp -= d; sum += d;
+    if (d > 0 && song.record) song.record(m, d);
+  });
+  return sum;
+}
+function singLullaby(p, song, mobs, log) {
+  mobs.forEach(function (m) { applyMobStatus(m, 'sleep', { chance: (song.int + 100 + Math.floor(Math.random() * 201)) / 1000, srcLv: p.baseLv, log: log }); });
+}
+function tickSongs(p, mobs, DB, log, record) {
+  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke;
+  if (a && ++a.sec % 3 === 0 && a.sec < 30) {
+    var sum = singDissonance({ dmg: a.dmg, record: record }, mobs, DB);
+    if (sum) log('🎵 <b>[불협화음]</b> <span class="hl-dmg">' + sum + '</span> 피해', 'dmg-dealt');
+  }
+  if (b && ++b.sec % 6 === 0 && b.sec < 60) singLullaby(p, b, mobs, log);
+  if (c && ++c.sec >= 3) {
+    delete se.joke;
+    mobs.forEach(function (m) { applyMobStatus(m, 'freeze', { chance: (15 + 5 * c.lv) / 100, srcLv: p.baseLv, srcLuk: c.luk, log: log }); });
+  }
+}
 function splashVenom(p, s, t, lv, DB, log) {
   var ratio = (500 + lv * 50 + 20 * ((p.skills && p.skills['포이즌 리액트']) || 0)) / 100, sum = 0;
   var hit = itemTargets(t, 2, t);
@@ -1017,6 +1045,10 @@ function stealChance(s,t,lv){
   return Math.max(0,Math.trunc(((s.dex||0)-(t.dex||0))/2)+lv*6+4);
 }
 function debuffIsIdle(name, m, mobs) {
+  if (name === '막춤') return true;   // 몬스터에게는 효과가 없다
+  if (name === '자장가' || name === '울부짖는 로키') return mobs.every(isBossType);
+  if (name === '썰렁한 농담') return mobs.every(function (x) { return isBossType(x) || x.element === '불사속성' || mobHeldBy(x); });
+  if (name === '나를 잊지 말아요') return mobs.every(monsterInRange);
   if (name === '렉스 디비나') return _mobHas(m,'silence');
   if (name === '스톤 커스') return !!mobHeldBy(m)||_mobHas(m,'stoneWait')||mobElem(m)==='불사속성';
   if (name === '프로보크') return !(m.def>0||m.softDef>0);
@@ -1336,7 +1368,7 @@ function mobDelayMul(m) { var j = mobJoint(m); return 1 + (j & JOINT.wrist ? 0.2
 function mobHit(m) { return _mobHas(m, 'blind') ? mobCut25(m.hit || 0) : (m.hit || 0); }
 function mobFlee(m) { var v = Math.max(0, (m.flee || 0) - (m.agi || 0) + mobAgi(m)); return _mobHas(m, 'blind') ? mobCut25(v) : v; }
 // 침묵·매혹: 스킬을 쓰지 못한다
-function mobCanCast(m) { return !_mobHas(m, 'silence') && !_mobHas(m, 'charm'); }
+function mobCanCast(m) { return !_mobHas(m, 'silence') && !_mobHas(m, 'charm') && !(playerSong('lokiWail') && !isBossType(m)); }
 // 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못한다. 느려지는 것은 monsterAttackTime이 계산한다
 function mobCanApproach(m) {
   return !['iceWall', 'chaos', 'ankle', 'confine'].some(function (k) { return _mobHas(m, k); });
@@ -1531,6 +1563,7 @@ const SECOND_CASTS={
   '턴 언데드':{cast:()=>1000,delay:3000},
   '블리츠 비트':{cast:()=>1500,delay:1000},
   // self: 자신에게 쓰는 스킬이라 노리던 적이 쓰러져도 이어진다. defCut: 시전하는 동안 장비 방어력 감소율
+  '썰렁한 농담':{cast:()=>0,delay:4000},
   '그랜드 크로스':{cast:()=>3000,delay:1500,self:true,defCut:33},
   '베넘 스플래셔':{cast:()=>1000,delay:0,wait:lv=>7000+500*lv}
 };
@@ -1600,7 +1633,7 @@ function monsterAttackTime(m,ai,elapsed){
   if(monsterInRange(m)) return elapsed;
   if(!ai.canMove||!mobCanApproach(m)) return 0;
   const joint=mobJoint(m);
-  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'slowed')?0.5:_mobHas(m,'decAgi')?0.25:0); // 민첩성 감소와 그림투스 감속은 겹치지 않고 큰 것만
+  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'slowed')?0.5:_mobHas(m,'decAgi')?0.25:0,playerSong('dontForget')?.slow||0); // 민첩성 감소, 그림투스, 나를 잊지 말아요는 겹치지 않고 큰 것만
   const step=Math.round((ai.walkMs||1000)*slow);
   const total=(m.walkElapsed||0)+elapsed;
   const cells=Math.min(m.distance-Math.max(1,m.range||1),Math.floor(total/step));
