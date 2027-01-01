@@ -59,7 +59,7 @@ async function main() {
     await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'networkidle' });
 
     // 캐릭터 생성도 실제 화면 조작으로 시작한다.
-    await page.locator('.char-slot.empty').first().click();
+    await page.locator('.char-slot.empty').first().click();await page.locator('#stage-go').click();
     await page.locator('#nn').fill('파머시 E2E');
     await page.getByRole('button', { name: '생성', exact: true }).click();
 

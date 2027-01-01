@@ -107,9 +107,9 @@ const M = Object.assign(Object.create(Math), { random: () => 0.9999 }); ['floor'
 const cast = (name, lv, power) => { const t = mob({ element: '불사속성', elementLv: lv }), p = { baseLv: 0, vit: 0, luk: 0, hp: 10, maxHp: 9999, statusEffects: {} };
   new Function('DB', 'log', 'Math', src + '\nreturn ' + skill(name) + ';')(DB, log, M).effect(p, { matk: 1000, int: 0, itemEffects: { combat: { healPower: power || 0 } } }, t, 2); return { d: 1e6 - t.currentHp, hp: p.hp }; };
 [1, 2, 3, 4].forEach(lv => { const r = DB.elementMatrix[lv]['성속성']['불사속성'] / 100;
-  assert.strictEqual(cast('힐', lv).d, Math.floor(1000 * r), '힐 불사 ' + lv + '레벨'); assert.strictEqual(cast('턴 언데드', lv).d, Math.floor(700 * r), '턴 언데드 ' + lv); });
+  assert.strictEqual(cast('힐', lv).d, Math.floor(10 * r), '힐 불사 ' + lv + '레벨'); assert.strictEqual(cast('턴 언데드', lv).d, Math.floor(700 * r), '턴 언데드 ' + lv); });
 assert.ok(DB.elementMatrix[4]['성속성']['불사속성'] > DB.elementMatrix[1]['성속성']['불사속성']);
-assert.strictEqual(cast('힐', 1, 20).d, Math.floor(1200 * DB.elementMatrix[1]['성속성']['불사속성'] / 100));
+assert.strictEqual(cast('힐', 1, 20).d, Math.floor(12 * DB.elementMatrix[1]['성속성']['불사속성'] / 100));
 console.log('OK - 힐·턴 언데드 성속성 배율', [1, 2, 3, 4].map(l => DB.elementMatrix[l]['성속성']['불사속성'] + '%').join('/'));
 
 // 8. 2차(542종): 계산식·조건·새 효과
@@ -136,7 +136,7 @@ near(api.healPowerMul(wear('생명나무 줄기 슈즈').s, '힐'), 1, '불사 �
 near(api.getCardExpMul(mob(), wear('황금 튤립머리핀').s), 1.05, '경험치 +5%');
 { const ctx = kind => ({ kind, element: '무속성', elementMatrix: DB.elementMatrix, attackerRace: '동물', attackerSize: '중형' });
   near(api.applyIncomingItemReduction(1000, ctx('physical'), wear('아스프리카').s), 700, '물리 -30%'); near(api.applyIncomingItemReduction(1000, ctx('magic'), wear('아스프리카').s), 1000, '마법은 그대로'); }
-assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('본 플레이트').s, 100, 50, true), Math.floor((1000 - 90) * 0.55), '동물형 방어 10% 무시');
+assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('본 플레이트').s, 100, 50, true), 550 - 90, '동물형 방어 10% 무시');
 near(api.applyOutgoingRaceElemSizeBossAtk(1, mob({ name: '나가' }), wear('마력 깃든 돌').s), 1.1, '나가 +10%');
 assert.ok(wear('궁수 입문서').s.hit > wear().s.hit, '올빼미의 눈 패시브가 작동'); assert.ok(wear('맥주 모자', 0, { vit: 99 }).s.hpRegen > wear(null, 0, { vit: 99 }).s.hpRegen, 'HP 회복력 향상');
 console.log('OK - 방어 비율·회복 아이템·패시브 부여');

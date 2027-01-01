@@ -54,3 +54,36 @@ assert.deepStrictEqual(['무형의 화살', '녹슨 화살', '독화살', '은�
 const el = n => { const m = M.find(x => x.name === n); return m.element + m.elementLv; };
 assert.deepStrictEqual(['드레이크', '도깨비', '폭풍의 기사', '카호', '타나토스의 절망', '백소진'].map(el), ['불사속성1', '암속성1', '풍속성4', '화속성4', '유령속성4', '풍속성3']);
 console.log('ALL TESTS PASS - weapon-element-skill-smoke');
+
+// 같은 표적을 기준으로 물리·마법 방어와 타수, 속성 무효를 따로 검사한다.
+function measure(name,level,changes={},stats={}){
+  const target={...mob('무속성',1),...changes};
+  G.battles=[target];
+  const before=target.currentHp;
+  mk(name).effect({skills:{},weaponElement:'무속성',statusEffects:{}},
+    {baseAtk:100,weaponAtk:0,matk:100,...stats},target,level);
+  return before-target.currentHp;
+}
+assert.equal(measure('배쉬',1,{def:50,softDef:5,mdef:80}),60);
+assert.equal(measure('더블 스트레이핑',10),380);
+assert.equal(measure('애로우 샤워',1),80);
+assert.equal(measure('애로우 샤워',10),125);
+assert.equal(measure('인베넘',10),250);
+const merchant={zeny:1000,weaponElement:'무속성'};
+const tough=mob('무속성',1);
+Object.assign(tough,{def:50,softDef:10});
+mk('매머나이트').effect(merchant,{baseAtk:100,weaponAtk:0},tough,10);
+assert.equal(tough.hp-tough.currentHp,290);
+assert.equal(merchant.zeny,0);
+assert.equal(measure('매그넘 브레이크',5),200);
+assert.equal(measure('화이어 볼',1),80);
+assert.equal(measure('프로스트 다이버',10),200);
+assert.equal(measure('유피텔 썬더',10),1200);
+assert.equal(measure('썬더 스톰',5),400);
+const armored={def:70,softDef:99,mdef:20,int:10,vit:5};
+assert.equal(measure('화이어 볼트',3,armored),204);
+assert.equal(measure('화이어 볼트',3,{...armored,element:'지속성',elementLv:4}),408);
+assert.equal(measure('화이어 볼트',3,{...armored,element:'화속성',elementLv:4}),0);
+const incoming=new Function(src+'\nreturn incomingDamage;')();
+assert.equal(incoming(100,{element:'무속성',elementMatrix:{1:{무속성:{염속성:0}}}},{statusElement:'염속성'}),0);
+console.log('OK - 방어 종류·타수·속성 무효');

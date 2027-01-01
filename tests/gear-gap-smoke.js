@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(root, 'source/template.html'), 'utf8').re
 const src = fs.readFileSync(path.join(root, 'source/item-effects.js'), 'utf8');
 const statusEffects = JSON.parse(html.match(/id="db-status"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const elementMatrix = JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]);
-const names = 'castItemSpell,CARD_SPELLS,triggerCardHurt,triggerWeaponCardHit,triggerItemEffects,getCardKillDrops,resolveCardMagicDefense,applyIncomingItemReduction,armorChangeDamage,applyMobStatus,mobAtk,mobSoftDef,mobHardDef,mobDelayMul,mobCanApproach,mobJoint,JOINT,rollBoxPool,castWithMdefIgnore,physicalCardDamage';
+const names = 'castItemSpell,CARD_SPELLS,triggerCardHurt,triggerWeaponCardHit,triggerItemEffects,getCardKillDrops,resolveCardMagicDefense,applyIncomingItemReduction,armorChangeDamage,applyMobStatus,mobAtk,mobSoftDef,mobHardDef,mobDelayMul,monsterAttackTime,mobJoint,JOINT,rollBoxPool,physicalCardDamage';
 const G = { battles: [] }, log = () => {}, close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
 const F = new Function('Date', 'G', src + '\nreturn {' + names + '};')({ now: () => 1e6 }, G);
 const DB = Object.assign(makeDB(items), { statusEffects, elementMatrix });
@@ -33,6 +33,7 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 // 2. 무기 스킬의 피해 배율: 치명 100 / 펄스 500 / 스프레드 200 / 뱀파이어 200·300 / 발칸 100×(2+Lv)
 {
   const { p, s } = wear('드릴 카타르'), base = s.baseAtk + s.weaponAtk, t = mob(); G.battles = [t];
+  p.statusEffects={...p.statusEffects,maximizePower:{},weaponPerfect:{}}; // 배율 시험은 무기 변동과 크기 페널티를 고정한다.
   const hit = (n, lv) => lost(t, () => F.CARD_SPELLS[n](p, s, t, lv, DB, () => 0));
   for (const [n, lv, pct] of [['치명적인 상처', 1, 100], ['펄스 스트라이크', 5, 500], ['스프레드 어택', 6, 200], ['뱀파이어 기프트', 1, 200], ['뱀파이어 기프트', 2, 300], ['애로우 발칸', 7, 900]])
     assert.strictEqual(hit(n, lv), Math.floor(base * pct / 100), n + lv);
@@ -53,9 +54,11 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 // 4. 조인트 비트: 부위별 효과, 겹침, 목은 2배+출혈, 보스에게도
 {
   const { p, s } = wear('헌팅스피어'), base = s.baseAtk + s.weaponAtk, beat = (m, part) => { let i = 0; return lost(m, () => F.CARD_SPELLS['조인트 비트'](p, s, m, 3, DB, () => i++ ? 0 : part / 6 + 0.01)); };
+  p.statusEffects={...p.statusEffects,maximizePower:{},weaponPerfect:{}}; // 배율 시험은 무기 변동과 크기 페널티를 고정한다.
   const m = mob({ race: '인간형', softDef: 100, vit: 10 }); G.battles = [m]; const plain = F.physicalCardDamage(base * 0.8, m, s, 100, 0, true);
   assert.strictEqual(beat(m, 0), plain); assert.strictEqual(F.mobJoint(m), F.JOINT.ankle);
-  assert.deepStrictEqual([1, 2, 3, 4, 5, 6].map(() => F.mobCanApproach(m)), [false, true, true, false, true, true], '걸음 -50%');
+  m.distance=10;
+  assert.deepStrictEqual(Array.from({length:6},()=>{F.monsterAttackTime(m,{canMove:true,walkMs:200},200);return m.distance;}),[10,9,8,8,7,6],'발목 부상 이동 시간 +50%');
   beat(m, 1); close(F.mobDelayMul(m), 1.25); beat(m, 2); close(F.mobDelayMul(m), 1.35); beat(m, 3); assert.strictEqual(F.mobSoftDef(m, 100), 50);
   beat(m, 4); assert.strictEqual(F.mobSoftDef(m, 100), 25); close(F.mobAtk(m), 150);
   assert.ok(!m.statusEffects.bleeding); m.softDef = 0; assert.strictEqual(beat(m, 5), Math.floor(base * 1.6)); assert.ok(m.statusEffects.bleeding);

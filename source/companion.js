@@ -354,13 +354,12 @@ function companionPetTalk(p, event, nowMs, opt) {
 }
 
 // ── 펫의 조언 (싸우기 전: 장소·위험·준비물). 판정은 원작 명중 공식 그대로 ─────────────────
-function companionClampRate(v) { return Math.max(5, Math.min(95, v)); }
 function companionJudge(s, m) {
-  const hr = companionClampRate(80 + (s.hit || 0) - (m.flee || 0));
-  const mhr = companionClampRate(80 + (m.hit || 0) - (s.flee || 0));
+  const hr = physicalHitRate(s.hit,m.flee);
+  const mhr = physicalHitRate(m.hit,s.flee);
   const heavy = (m.atk || 0) >= (s.maxHp || Infinity) * COMPANION_HEAVY_HIT;
   return { m, hr, mhr, hitShort: hr < COMPANION_HIT_MIN, fleeShort: mhr > COMPANION_MOB_HIT_MAX && heavy,
-    needHit: Math.max(0, (m.flee || 0) + 15 - (s.hit || 0)), needFlee: Math.max(0, (m.hit || 0) + 20 - (s.flee || 0)) };
+    needHit: Math.max(0, (m.flee || 0) + 20 - (s.hit || 0)), needFlee: Math.max(0, (m.hit || 0) + 75 - (s.flee || 0)) };
 }
 // 말에 넣는 지역 이름: 원작 맵 ID(moc_fild01 등)가 아니라 화면 표시 이름
 function companionMapName(ref) {
@@ -431,7 +430,7 @@ function companionPetAdvice(p, s, event, opt) {
   const now = opt.now != null ? opt.now : Date.now();
   const lv = companionAdviceLevel(p), pn = `🐾 ${companionPetName(p)}`;
   const say = (key, text, o) => companionSay(p, key, `${pn}: ${text}`, Object.assign({ now }, o || {}));
-  const shortText = (j) => j.hitShort ? `명중이 ${j.needHit} 모자라(지금 ${j.hr}%)` : `회피가 ${j.needFlee} 모자라(맞을 확률 ${j.mhr}%)`;
+  const shortText = (j) => j.hitShort ? `명중 100%까지 HIT가 ${j.needHit} 모자라(지금 ${j.hr}%)` : `회피 95%까지 FLEE가 ${j.needFlee} 모자라(맞을 확률 ${j.mhr}%)`;
 
   if (event === 'enter') {
     const worst = companionMapMonsters(opt.map).map((m) => companionJudge(s, m)).filter((j) => j.hitShort || j.fleeShort)
@@ -480,18 +479,28 @@ function companionPetAdvice(p, s, event, opt) {
 
 // ── 쓰러진 원인 한 줄 (P2-15 ①). 펫이 없으면 시스템 문구, 있으면 친밀도에 맞는 펫 말투 ────────
 function companionDeathNote(p, rec, s) {
-  const dmg = {};
-  ((rec && rec.rawEvents) || []).forEach((e) => { if (e.type === 'damage_taken' && e.monster) dmg[e.monster] = (dmg[e.monster] || 0) + (Number(e.amount) || 0); });
-  const top = Object.keys(dmg).sort((a, b) => dmg[b] - dmg[a])[0];
-  if (!top || !s) return '';
-  const m = Object.values((typeof DB !== 'undefined' && DB.monsters) || {}).find((x) => x && x.name === top) || { name: top };
-  const j = companionJudge(s, m);
-  if (!p || !p.companions || !p.companions.pet) return `(쓰러진 원인: ${top} — 명중 ${j.hr}% · 피격 ${j.mhr}%)`;
+  const hits=(rec?.rawEvents||[]).filter(e=>e.type==='damage_taken'&&e.monster&&e.amount>0);
+  const last=hits[hits.length-1];
+  if(!last||!s) return '';
+  const top=last.monster;
+  const m=Object.values((typeof DB!=='undefined'&&DB.monsters)||{}).find(x=>x&&x.name===top);
+  const j=m?companionJudge(s,m):null;
+  const blow=top+(last.skill?' · '+last.skill:'')+' '+last.amount+' 피해';
+  let tip='';
+  if(last.amount>=p?.maxHp) tip='한 번에 최대 HP 이상을 잃었습니다. 더 약한 사냥터로 옮기세요.';
+  else if(last.magic) tip='마법 방어(MDEF)를 높여 보세요.';
+  else if(p?.options?.hpPotPct===0) tip='전투 설정에서 HP 포션 자동 사용이 꺼져 있습니다.';
+  else if(typeof AUTO_HP_POTS!=='undefined'&&!AUTO_HP_POTS.some(n=>p?.inventory?.[n]>0)) tip='자동으로 쓸 HP 포션이 없습니다. 마을에서 보충하세요.';
+  else if(j?.hitShort) tip='DEX를 올리면 평타가 더 잘 맞습니다.';
+  else tip='방어구를 강화하거나 더 약한 사냥터로 옮기세요.';
+  if(!p?.companions?.pet){
+    const rates=j&&!last.magic?' · 평타 기준 명중 '+j.hr+'% / 피격 '+j.mhr+'%':'';
+    return '마지막 피격 · '+blow+rates+'<br>'+tip;
+  }
   const pn = `🐾 ${companionPetName(p)}`, lv = companionAdviceLevel(p);
   if (lv === 'hint') return `${pn}: …무서웠어.`;
-  if (lv === 'kind') return `${pn}: ${top}한테 ${j.hitShort ? '공격이 잘 안 맞았어' : '너무 많이 맞았어'}.`;
-  const shortBit = j.hitShort ? ` 명중이 ${j.needHit} 모자라.` : j.fleeShort ? ` 회피가 ${j.needFlee} 모자라.` : '';
-  return `${pn}: ${top}한테 명중 ${j.hr}%, 맞을 확률 ${j.mhr}%였어.${shortBit}`;
+  if(lv==='kind') return pn+' '+top+'한테 마지막으로 맞았어. '+tip;
+  return pn+' 마지막 피격 · '+blow+'<br>'+tip;
 }
 
 // 주인이 쓰러졌을 때: 펫 대사 -> 원인 한 줄. 원작 IntimacyOwnerDie(접속 중만 — 방치 표본 사망은 무시)

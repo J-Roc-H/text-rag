@@ -30,6 +30,7 @@ assert.deepStrictEqual(ev('스태프 오브 디스트럭션', 'onDamaged', 'hurt
 // 2. 헬 저지먼트·와이드 커스·드래곤 피어, 무속성으로 때리는 두 스킬
 {
   const { p, s } = wear('나이프', 0, { weaponElement: '성속성' }), base = s.baseAtk + s.weaponAtk, ms = [1, 5, 14, 15].map(d => mob({ distance: d })); G.battles = ms;
+  p.statusEffects={...p.statusEffects,maximizePower:{},weaponPerfect:{}}; // 배율 시험은 무기 변동과 크기 페널티를 고정한다.
   F.CARD_SPELLS['헬 저지먼트'](p, s, ms[0], 5, DB, () => 0); assert.deepStrictEqual(ms.map(m => 1e6 - m.currentHp), [base * 5, base * 5, base * 5, 0].map(Math.floor));
   assert.deepStrictEqual(ms.map(m => !!m.statusEffects.curse), [true, true, true, false]);
   for (const [n, lv, pct] of [['헬 저지먼트', 5, 5], ['펄스 스트라이크', 5, 5], ['뱀파이어 기프트', 1, 2]]) {

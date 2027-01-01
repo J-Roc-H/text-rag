@@ -12,7 +12,7 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
       const mobile=w<=700,page=await browser.newPage({viewport:{width:w,height:h}}),errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-      await page.locator('.char-slot.empty').first().click({position:{x:20,y:20}});
+      await page.locator('.char-slot.empty').first().click({position:{x:20,y:20}}); await page.locator('#stage-go').click();
       await page.getByRole('button',{name:'생성',exact:true}).click();
       const at=`${w}px`;
       // 로그 탭은 한 줄

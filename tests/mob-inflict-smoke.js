@@ -110,7 +110,7 @@ assert.strictEqual(put('freeze', 100, 12, { itemEffects: { combat: { armorElemen
     return { dd, logs: logs.join('\n') };
   };
   const s = S({ flee: 100, pd: 0, softDef: 0, hardDef: 0, softMDef: 0, aspdDelay: 1000 });
-  const mob = o => Object.assign({ name: '시험', emoji: '', lv: 50, hp: 1000, currentHp: 1000, maxHp: 1000, atk: 50, hit: 200, luk: 0, range: 1, distance: 1, race: '동물', size: '중형', element: '무속성', statusEffects: {} }, o);
+  const mob = o => Object.assign({ name: '시험', emoji: '', atkDelay:1000, lv: 50, hp: 1000, currentHp: 1000, maxHp: 1000, atk: 50, hit: 200, luk: 0, range: 1, distance: 1, race: '동물', size: '중형', element: '무속성', statusEffects: {} }, o);
   const e = { skill: '스턴 어택', kind: 'hit', se: 'stun', chance: 100, secs: 5, rate: 100, delay: 5 };
   let p = P(), r = run(p, s, mob({ inflict: [e] }), 0.5); assert.ok(p.statusEffects.stun && p.hp < 10000, r.logs);
   p = P(); run(p, s, mob({ hit: -999, inflict: [e] }), 0.5); assert.ok(!p.statusEffects.stun && p.hp === 10000, '빗나가면 걸리지 않는다');

@@ -9,7 +9,7 @@ const src = fs.readFileSync(path.join(root, 'source/item-effects.js'), 'utf8');
 const monsters = JSON.parse(fs.readFileSync(path.join(root, 'source/data/db-monsters.json'), 'utf8'));
 const statusEffects = JSON.parse(html.match(/id="db-status"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const elementMatrix = JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]);
-const names = 'castWithMdefIgnore,skillCastReduction,CARD_SPELLS,pneumaBlocks,tickBerserk,isBerserk,triggerCardHurt,getCardKillDrops,rollCardKillZeny,CARD_DROP_GROUPS,triggerWeaponCardHit,transformMonster,applyIncomingItemReduction,applyOutgoingRaceElemSizeBossAtk,getCardDmgMul';
+const names = 'magicDamage,skillCastReduction,CARD_SPELLS,pneumaBlocks,tickBerserk,isBerserk,triggerCardHurt,getCardKillDrops,rollCardKillZeny,CARD_DROP_GROUPS,triggerWeaponCardHit,transformMonster,applyIncomingItemReduction,applyOutgoingRaceElemSizeBossAtk,getCardDmgMul';
 let now = 1e6;
 const load = (G, extra) => new Function('Date', 'G', src + '\n' + (extra || '') + '\nreturn {' + names.split(',').map(n => `${n}:typeof ${n}==='undefined'?undefined:${n}`) + '};')({ now: () => now }, G);
 const G = { battles: [] }, F = load(G), log = () => {};
@@ -35,13 +35,14 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
   assert.strictEqual(hit('본건 카드', '무낙'), 200); assert.strictEqual(hit('본건 카드', '포링'), 100); assert.strictEqual(hit('본건 카드', '무낙', 'magic'), 100);
   assert.strictEqual(hit('식양 카드', '소드 가디언'), 50);
 }
-// 3. 마법 방어 무시: 시전하는 동안만, 끝나면 되돌린다
+// 3. 마법 방어 무시: 일반·보스의 MDEF만 판정하고 원본 보존
 {
-  const t = mob({ softDef: 100 }), boss = mob({ softDef: 100, bossType: '보스형' }), sk = { effect: (p, s, x) => x.softDef };
-  const kat = wear('하이위자드 카드').s, ves = wear('베스퍼 카드').s;
-  assert.strictEqual(F.castWithMdefIgnore(sk, {}, kat, t, 1), 0); assert.strictEqual(F.castWithMdefIgnore(sk, {}, kat, boss, 1), 100);
-  assert.strictEqual(F.castWithMdefIgnore(sk, {}, ves, boss, 1), 70); assert.strictEqual(F.castWithMdefIgnore({ ...sk, damageType: 'physical' }, {}, kat, t, 1), 100);
-  assert.throws(() => F.castWithMdefIgnore({ effect() { throw new Error('x'); } }, {}, kat, t, 1)); assert.ok(t.softDef === 100 && boss.softDef === 100);
+  const t=mob({mdef:80,int:0,vit:0,softDef:100}), boss={...t,bossType:'보스형'};
+  const kat=wear('하이위자드 카드').s, ves=wear('베스퍼 카드').s;
+  assert.strictEqual(F.magicDamage(100,t,kat,1),100);
+  assert.strictEqual(F.magicDamage(100,boss,kat,1),20);
+  assert.strictEqual(F.magicDamage(100,boss,ves,1),44);
+  assert.ok(t.softDef===100 && boss.mdef===80);
 }
 // 4. 캐스팅 한 스킬만
 { const s = wear('임프 카드').s; assert.ok(Math.abs(F.skillCastReduction(s, '화이어 볼트') - s.castReduction - 0.25) < 1e-9); assert.strictEqual(F.skillCastReduction(s, '콜드 볼트'), s.castReduction); }
@@ -86,7 +87,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
 {
   const turn = extractFunction(html, 'function runMonsterTurn(p, s){');
   const run = (se, o) => {
-    const { p, s } = wear('__없음', { statusEffects: se, hp: 1e5, maxHp: 1e5 }); Object.assign(s, { flee: 0, pd: 0, softDef: 0, hardDef: 0 }); const m = mob(o);
+    const { p, s } = wear('__없음', { statusEffects: se, hp: 1e5, maxHp: 1e5 }); Object.assign(s, { flee: 0, pd: 0, softDef: 0, hardDef: 0 }); const m = mob({atkDelay:s.aspdDelay,...o});
     const M = Object.create(Math); ['floor', 'max', 'min', 'round', 'trunc', 'abs'].forEach(k => M[k] = Math[k]); M.random = () => 0.5;
     new Function('Date', 'Math', 'G', 'DB', 'log', 'josa', 'recordCombatEvent', 'evaluateMonsterAi', 'combatWorld', 'p', 's', src + '\n' + turn + '\nreturn runMonsterTurn(p,s);')(
       { now: () => now }, M, { battles: [m], cooldowns: {} }, DB, log, () => '가', () => {}, () => ({ canCounterattack: true, canMove: true }), { entities: {} }, p, s);

@@ -41,7 +41,8 @@ const statsFor = (equip) => {
   assert.strictEqual(flag, true);
   const dmg = (fx, size) => run({ weaponType: '단검', statusEffects: {}, skills: {} }, { baseAtk: 100, weaponAtk: 100, itemEffects: { combat: fx } }, { size, element: '무속성', def: 0, softDef: 0 }, {}, DB, false);
   assert.strictEqual(dmg({}, '대형').szP, 0.5); assert.strictEqual(dmg({ noSizePenalty: true }, '대형').szP, 1);
-  assert.strictEqual(dmg({ noSizePenalty: true }, '대형').tot, dmg({}, '대형').tot * 2);
+  assert.strictEqual(dmg({}, '대형').tot, 150); // 능력치 100 + 무기 50
+  assert.strictEqual(dmg({ noSizePenalty: true }, '대형').tot, 200);
   assert(on);
 }
 console.log('stub-card-replace-smoke OK');

@@ -11,7 +11,7 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
       const page=await browser.newPage({viewport:{width:w,height:h}}),errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-      await page.locator('.char-slot.empty').first().click({position:{x:20,y:20}});
+      await page.locator('.char-slot.empty').first().click({position:{x:20,y:20}}); await page.locator('#stage-go').click();
       await page.getByRole('button',{name:'생성',exact:true}).click();
       const ids=await page.evaluate(()=>{const P=G.player,T=TUTORIAL_QUESTS,pick=f=>Object.keys(T).find(id=>P.quests[id]&&f(T[id]));
         const kill=pick(q=>q.type==='kill');P.quests[kill].state='active';P.quests[kill].count=1;

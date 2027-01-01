@@ -16,9 +16,9 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
     await page.locator('.char-slot.empty').first().waitFor(); await shot('1-lobby');
     assert(await page.evaluate(()=>[...document.querySelectorAll('.char-slot')].every(c=>[...c.children].every(k=>k.getBoundingClientRect().bottom<=c.getBoundingClientRect().bottom))),'단추가 칸 밖으로 나오지 않는다');
     let f=await fits(); assert.equal(f.bad,0); assert(f.w<=375&&f.inner===375,JSON.stringify(f));
-    await page.locator('.char-slot.empty').first().click({position:{x:20,y:20}}); await shot('2-create');
+    await page.locator('.char-slot.empty').first().click({position:{x:20,y:20}}); await page.locator('#stage-go').click(); await shot('2-create');
     f=await fits(); assert.equal(f.bad,0);
-    assert(await page.evaluate(()=>{const c=[...document.querySelectorAll('.job-sel-card')].pop(),b=c.parentElement;return c.getBoundingClientRect().bottom<=b.getBoundingClientRect().bottom+1;}),'마지막 시작 특성까지 보인다');
+    assert(await page.evaluate(()=>{const b=document.querySelector('#modal-actions .ok').getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight;}),'생성 단추가 첫 화면에 보인다');
     await page.getByRole('button',{name:'생성',exact:true}).click();
     // 만들면 바로 시작하고, 노인 안내가 첫 화면에 있다
     assert.equal(await page.evaluate(()=>G.player&&G.player.job),'노비스');
@@ -66,10 +66,10 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
     assert(logs['lf-sys'].some(x=>/EXP \+/.test(x.t)));
     assert(!logs['lf-battle'].some(x=>x.c.includes('kill-sum')));
     // MVP전은 요약에서도 공방이 보이고, 공방이 200줄을 넘어도 요약은 밀려나지 않는다
-    const cap=await page.evaluate(()=>{document.getElementById('game-log').innerHTML='';log('남을 줄','kill-sum');G.battles=[{name:'x',isMvp:false}];for(let i=0;i<300;i++)log('때림','dmg-dealt');
-      const r={keep:!!document.querySelector('.kill-sum'),d:document.querySelectorAll('.lg-detail').length};G.battles=[{name:'x',isMvp:true}];log('보스 때림','dmg-dealt');r.mvp=document.getElementById('game-log').lastChild.offsetHeight>0;G.battles=[];G.autoHunt=false;
+    const cap=await page.evaluate(()=>{document.getElementById('game-log').innerHTML='';log('남을 줄','kill-sum');G.battles=[{name:'x',isMvp:false}];for(let i=0;i<300;i++)log('때림 '+i,'dmg-dealt');for(let i=0;i<9;i++)log('같은 판정','dmg-dealt');
+      const r={same:document.querySelector('#game-log .log-repeat')?.textContent,keep:!!document.querySelector('.kill-sum'),d:document.querySelectorAll('.lg-detail').length};G.battles=[{name:'x',isMvp:true}];log('보스 때림','dmg-dealt');r.mvp=document.getElementById('game-log').lastChild.offsetHeight>0;G.battles=[];G.autoHunt=false;
       logState.following=false;logState.newCount=0;log('숨김','system lg-detail');r.n0=logState.newCount;log('보임','system');r.n1=logState.newCount;return r;});
-    assert.deepEqual(cap,{keep:true,d:200,mvp:true,n0:0,n1:1});
+    assert.deepEqual(cap,{same:'×9',keep:true,d:200,mvp:true,n0:0,n1:1});
     assert.deepEqual(errors,[]);
     console.log('play-experience e2e passed');
   }finally{await browser.close();srv.close();}

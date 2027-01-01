@@ -24,6 +24,7 @@ calcStats()는 window.onload=doLoading 이후에만 호출되므로(스크립트
 
 사용법: python build.py
 """
+import base64
 import json
 import os
 import re
@@ -964,6 +965,18 @@ def audit_airships(spec, maps, npcs):
 
 def main():
     template = open(TEMPLATE_PATH, encoding="utf-8-sig", newline=None).read()
+    with open(os.path.join(BASE, "source", "novice-atlas.png"), "rb") as photo:
+        template = template.replace("__NOVICE_SHEET__", base64.b64encode(photo.read()).decode("ascii"), 1)
+    with open(os.path.join(BASE, "source", "novice-skin.png"), "rb") as skin:
+        template = template.replace("__NOVICE_SKIN__", base64.b64encode(skin.read()).decode("ascii"), 1)
+    for marker, filename in (
+        ("__SWORDMAN_SHEET__", "swordman-sheet.png"),
+        ("__MAGE_MALE__", "mage-front.png"),
+        ("__MAGE_FEMALE__", "mage-female-fit.png"),
+        ("__THIEF_SHEET__", "thief-idle.png"),
+    ):
+        with open(os.path.join(BASE, "source", filename), "rb") as sheet:
+            template = template.replace(marker, base64.b64encode(sheet.read()).decode("ascii"), 1)
     raw, parsed = load_data_files()
     airship_errors = audit_airships(parsed["DB_AIRSHIPS"], parsed["DB_MAPS"], parsed["DB_NPCS"])
     if airship_errors:

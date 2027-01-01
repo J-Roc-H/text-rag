@@ -209,8 +209,11 @@ function runUseSkill(DB, G, name) {
     'parseItem', 'log', 'closeModal',
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
-    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk', 'castWithMdefIgnore',
+    'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk',
     'const noteBossRoomKill = () => {}, gainJobExp = () => {}, logKillSummary = () => {};\n' + consumeMatsSrc + '\n' + canUseSkillItemCostSrc + '\n' + commitSkillItemCostSrc + '\n' +
+      extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' +
+      itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +
+      itemEffectsSrc.slice(itemEffectsSrc.indexOf('function bowSkillBlock('),itemEffectsSrc.indexOf('function weaponSize(')) + '\n' +
       useSkillSrc + '\nreturn useSkill;'
   );
   const useSkillFn = fn(
@@ -222,8 +225,7 @@ function runUseSkill(DB, G, name) {
     makeCardApi().applyCardSkillBonus, makeCardApi().applyCardKillGain, makeCardApi().getCardExpMul,
     new Function(itemEffectsSrc + '\nreturn triggerSkillCardUse;')(),
     new Function(itemEffectsSrc + '\nreturn playerHeldBy;')(),
-    new Function(itemEffectsSrc + '\nreturn isBerserk;')(),
-    new Function(itemEffectsSrc + '\nreturn castWithMdefIgnore;')()
+    new Function(itemEffectsSrc + '\nreturn isBerserk;')()
   );
   useSkillFn(name);
   return logs;

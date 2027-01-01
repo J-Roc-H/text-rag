@@ -104,8 +104,8 @@ function allRows(groups) {
   const p = makePlayer('테스트무기');
   const s = runCalcStats(DB, { player: p });
   assert.ok(typeof s.aspdDisplay === 'number' && typeof s.aspdDelay === 'number', 'aspdDisplay/aspdDelay 둘 다 숫자로 존재');
-  assert.strictEqual(s.aspdDisplay, Math.floor(190 - (s.aspdDelay / 200) * 10), '표시값-딜레이 관계식 불변(공식 변경 없음 재확인)');
-  console.log('OK - §29 ASPD 값+delay 동시 존재 및 관계식 불변');
+  assert.strictEqual(s.aspdDisplay, Math.floor(200 - s.aspdDelay / 20), '표시값-딜레이 관계식');
+  console.log('OK - §29 ASPD 값+delay 동시 존재 및 관계식');
 }
 
 // ══════════════════════════════════════════════

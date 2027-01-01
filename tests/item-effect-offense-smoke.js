@@ -13,7 +13,7 @@ const {
 // 명중/크리 굴림을 고정해 매 호출 항상 '명중, 크리 아님'이 되게 한다.
 const HIT_NO_CRIT = () => {
   let n = 0;
-  return () => (n++ === 0 ? 0.01 : 0.99); // 1st call = hit roll(낮게, 명중), 2nd = crit roll(높게, 크리 아님)
+  return () => (n++ === 0 ? 0.99 : 0.01); // 크리티컬 실패 후 일반 명중
 };
 
 function baseTarget(overrides) {
@@ -36,13 +36,14 @@ function statsWithCard(cardFields) {
 // ══════════════════════════════════════════════
 
 // ── 베이스라인: 효과 없음 ──
-// rawAtk = floor((1+10) * 0.75(단검×중형) * 1(무속성 vs 무속성) * 1 * 1 * 1) = floor(8.25) = 8
+// 카드 배율을 분리해 보기 위해 최대 무기 공격력으로 고정한다.
+const maxPower={maximizePower:true}; // 능력치 1 + 단검 중형 floor(10 × 0.75) = 8
 {
   const { s, p, DB } = statsWithCard(null);
   const t = baseTarget({});
-  const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
+  const r = runNormalAttackFormula(p, t, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(r.missed, false, '베이스라인: 명중 고정이므로 명중해야 함');
-  assert.strictEqual(r.dmg, 8, '베이스라인: floor(11*0.75)=8');
+  assert.strictEqual(r.dmg, 8, '베이스라인: floor(8)=8');
   console.log('OK - OFF 베이스라인: 효과 없음 → 8');
 }
 
@@ -50,11 +51,10 @@ function statsWithCard(cardFields) {
 {
   const { s, p, DB } = statsWithCard({ raceAtk: { '인간형': 50 } });
   const tMatch = baseTarget({ race: '인간형' });
-  const rMatch = runNormalAttackFormula(p, tMatch, s, {}, DB, HIT_NO_CRIT());
-  // rawAtk = floor(11*0.75*1.5) = floor(12.375) = 12
-  assert.strictEqual(rMatch.dmg, 12, 'raceAtk: 종족 일치 시 floor(11*0.75*1.5)=12');
+  const rMatch = runNormalAttackFormula(p, tMatch, s, maxPower, DB, HIT_NO_CRIT());
+  assert.strictEqual(rMatch.dmg, 12, 'raceAtk: 종족 일치 시 floor(8*1.5)=12');
   const tMiss = baseTarget({ race: '동물' });
-  const rMiss = runNormalAttackFormula(p, tMiss, s, {}, DB, HIT_NO_CRIT());
+  const rMiss = runNormalAttackFormula(p, tMiss, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(rMiss.dmg, 8, 'raceAtk: 종족 불일치 시 베이스라인(8)과 동일');
   console.log('OK - OFF raceAtk: 종족 일치만 적용, 불일치는 변화 없음');
 }
@@ -65,11 +65,10 @@ function statsWithCard(cardFields) {
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
   const tMatch = baseTarget({ element: '화속성' });
-  const rMatch = runNormalAttackFormula(p, tMatch, s, {}, DB, HIT_NO_CRIT());
-  // rawAtk = floor(11*0.75*1.3) = floor(10.725) = 10
-  assert.strictEqual(rMatch.dmg, 10, 'elemAtk: 속성 일치 시 floor(11*0.75*1.3)=10');
+  const rMatch = runNormalAttackFormula(p, tMatch, s, maxPower, DB, HIT_NO_CRIT());
+  assert.strictEqual(rMatch.dmg, 10, 'elemAtk: 속성 일치 시 floor(8*1.3)=10');
   const tMiss = baseTarget({ element: '수속성' });
-  const rMiss = runNormalAttackFormula(p, tMiss, s, {}, DB, HIT_NO_CRIT());
+  const rMiss = runNormalAttackFormula(p, tMiss, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(rMiss.dmg, 8, 'elemAtk: 속성 불일치 시 베이스라인(8)과 동일');
   console.log('OK - OFF elemAtk: 속성 일치만 적용, 불일치는 변화 없음');
 }
@@ -80,12 +79,10 @@ function statsWithCard(cardFields) {
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
   const tMatch = baseTarget({ size: '대형' });
-  const rMatch = runNormalAttackFormula(p, tMatch, s, {}, DB, HIT_NO_CRIT());
-  // 단검 vs 대형 szP=0.5, rawAtk = floor(11*0.5*1.2) = floor(6.6) = 6
-  assert.strictEqual(rMatch.dmg, 6, 'sizeAtk: 크기 일치 시 floor(11*0.5*1.2)=6');
+  const rMatch = runNormalAttackFormula(p, tMatch, s, maxPower, DB, HIT_NO_CRIT());
+  assert.strictEqual(rMatch.dmg, 7, 'sizeAtk: 크기 일치 시 floor((1+5)*1.2)=7');
   const tMiss = baseTarget({ size: '소형' });
-  const rMiss = runNormalAttackFormula(p, tMiss, s, {}, DB, HIT_NO_CRIT());
-  // 단검 vs 소형 szP=1.0, sizeAtk 미적용 -> rawAtk = floor(11*1.0*1)=11
+  const rMiss = runNormalAttackFormula(p, tMiss, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(rMiss.dmg, 11, 'sizeAtk: 크기 불일치 시 sizeAtk 미적용(순수 무기 크기페널티만)');
   console.log('OK - OFF sizeAtk: 크기 일치만 적용, 불일치는 미적용');
 }
@@ -96,11 +93,10 @@ function statsWithCard(cardFields) {
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
   const tBoss = baseTarget({ bossType: '보스형' });
-  const rBoss = runNormalAttackFormula(p, tBoss, s, {}, DB, HIT_NO_CRIT());
-  // rawAtk = floor(11*0.75*1.25) = floor(10.3125) = 10
-  assert.strictEqual(rBoss.dmg, 10, 'bossAtk: isMvp일 때 floor(11*0.75*1.25)=10');
+  const rBoss = runNormalAttackFormula(p, tBoss, s, maxPower, DB, HIT_NO_CRIT());
+  assert.strictEqual(rBoss.dmg, 10, 'bossAtk: 보스형일 때 floor(8*1.25)=10');
   const tNormal = baseTarget({ bossType: undefined });
-  const rNormal = runNormalAttackFormula(p, tNormal, s, {}, DB, HIT_NO_CRIT());
+  const rNormal = runNormalAttackFormula(p, tNormal, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(rNormal.dmg, 8, 'bossAtk: isMvp 아니면 베이스라인(8)과 동일');
   console.log('OK - OFF bossAtk: t.isMvp일 때만 적용');
 }
@@ -112,10 +108,9 @@ function statsWithCard(cardFields) {
   const s = runCalcStats(DB, { player: p });
   assert.strictEqual(s.cardAtkPct, 20, 'atkPct: cardAtkPct 그대로 반영');
   const t = baseTarget({});
-  const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
-  // rawAtk = floor(11*0.75*1.2) = floor(9.9) = 9
-  assert.strictEqual(r.dmg, 9, 'atkPct: floor(11*0.75*1.2)=9');
-  console.log('OK - OFF atkPct: floor(11*0.75*1.2)=9');
+  const r = runNormalAttackFormula(p, t, s, maxPower, DB, HIT_NO_CRIT());
+  assert.strictEqual(r.dmg, 9, 'atkPct: floor(8*1.2)=9');
+  console.log('OK - OFF atkPct: floor(8*1.2)=9');
 }
 
 // ── defIgnore: soft/hard DEF 전부 무시(전무/전부, 부분 아님) ──
@@ -124,14 +119,14 @@ function statsWithCard(cardFields) {
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
   const t = baseTarget({ softDef: 5, def: 50 });
-  const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
+  const r = runNormalAttackFormula(p, t, s, maxPower, DB, HIT_NO_CRIT());
   // ignore 없으면: rawAtk=8, tot=max(1,floor((8-5)*(1-0.5)))=max(1,1)=1
   // ignore 있으면: tot=max(1,floor((8-0)*(1-0)))=8
   assert.strictEqual(r.dmg, 8, 'defIgnore: soft/hard DEF 모두 0으로 무시 -> 8');
   const DB2 = makeDB({});
   const p2 = makePlayer('테스트무기');
   const s2 = runCalcStats(DB2, { player: p2 });
-  const r2 = runNormalAttackFormula(p2, t, s2, {}, DB2, HIT_NO_CRIT());
+  const r2 = runNormalAttackFormula(p2, t, s2, maxPower, DB2, HIT_NO_CRIT());
   assert.strictEqual(r2.dmg, 1, 'defIgnore 없으면: max(1,floor((8-5)*0.5))=1 (기존 DEF 감산 그대로)');
   console.log('OK - OFF defIgnore: 무시 시 8, 미적용 시 기존 DEF 감산대로 1');
 }
@@ -147,10 +142,9 @@ function statsWithCard(cardFields) {
   const p = makePlayer('테스트무기 [1] <__off>');
   const s = runCalcStats(DB, { player: p });
   const t = baseTarget({ race: '인간형', element: '화속성', size: '중형', bossType: '보스형', softDef: 100, def: 100 });
-  const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
+  const r = runNormalAttackFormula(p, t, s, maxPower, DB, HIT_NO_CRIT());
   // raceMul = 1 + 0.1+0.1+0.1+0.1 = 1.4, cardAtkMul = 1.1
-  // rawAtk = floor(11*0.75*1.4*1.1) = floor(12.705) = 12, defIgnore -> tot=12
-  assert.strictEqual(r.dmg, 12, '복합: floor(11*0.75*1.4*1.1)=12, defIgnore로 DEF 100 무시');
+  assert.strictEqual(r.dmg, 12, '복합: floor(8*1.4*1.1)=12, defIgnore로 DEF 100 무시');
   console.log('OK - OFF 복합: 6개 필드 동시 적용 정확히 합산');
 }
 
@@ -162,7 +156,7 @@ function statsWithCard(cardFields) {
   assert.strictEqual(s.cardRaceAtk, null, 'pending: cardRaceAtk 전혀 반영 안 됨');
   assert.strictEqual(s.cardAtkPct, 0, 'pending: cardAtkPct 전혀 반영 안 됨');
   const t = baseTarget({ race: '인간형' });
-  const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
+  const r = runNormalAttackFormula(p, t, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(r.dmg, 8, 'pending: 공격 효과 0 -> 베이스라인(8)과 동일');
   console.log('OK - OFF pending: 루트-pending 카드의 공격 효과 완전 비활성');
 }
@@ -189,7 +183,7 @@ function statsWithCard(cardFields) {
   assert.strictEqual(s.cardDoubleAtkCard, 999, '값은 정상 집계됨(doubleAtkCard)');
   // 하지만 평타 데미지에는 전혀 영향 없음(999라는 극단값을 넣어도 베이스라인과 동일해야 증명력 있음)
   const t = baseTarget({ race: '인간형' });
-  const r = runNormalAttackFormula(p, t, s, {}, DB, HIT_NO_CRIT());
+  const r = runNormalAttackFormula(p, t, s, maxPower, DB, HIT_NO_CRIT());
   assert.strictEqual(r.dmg, 8, '보류 필드는 극단값이어도 평타 데미지에 영향 0(베이스라인 8 그대로)');
   // 더블어택 확률 자체도 변하지 않는다(더블 어택 스킬 미보유이므로 기존처럼 0)
   assert.strictEqual(s.doubleAtkRate, 0, 'doubleAtkCard는 기존 doubleAtkRate(스킬 기반)에 전혀 합류하지 않음');

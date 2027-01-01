@@ -6,7 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const SRC = fs.readFileSync(path.join(__dirname, '..', 'source', 'companion.js'), 'utf8');
+const {extractFunction} = require('./_item-effect-harness');
+const rate = extractFunction(fs.readFileSync(path.join(__dirname, '..', 'source', 'item-effects.js'), 'utf8'), 'function physicalHitRate');
+const SRC = rate + '\n' + fs.readFileSync(path.join(__dirname, '..', 'source', 'companion.js'), 'utf8');
 const TALK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', 'data', 'db-pet-talk.json'), 'utf8'));
 const MIN = 60 * 1000;
 
@@ -22,7 +24,7 @@ function env(opt) {
       petTalk: TALK,
       monsters: {
         1: { name: '물렁이', lv: 5, hit: 10, flee: 5 },
-        2: { name: '단단이', lv: 20, hit: 5, flee: 20 },      // 명중 95% · 피격 55% -> 부족 없음
+        2: { name: '단단이', lv: 20, hit: 5, flee: 20 },      // 명중 100% · 피격 55% -> 부족 없음
         3: { name: '오크 전사', lv: 30, hit: 200, flee: 120 },
       },
       maps: {
@@ -40,7 +42,7 @@ function env(opt) {
   p.companions.pet = ctx.companionCreatePet('PORING', 0);
   return { ctx, p, logs, fakeDate };
 }
-const S = { hit: 60, flee: 30, carriedWeight: 100, maxWeight: 2000 };   // 오크 전사: 내 명중 20%, 피격 95%
+const S = { hit: 60, flee: 30, carriedWeight: 100, maxWeight: 2000 };   // 오크 전사: 내 명중 20%, 피격 100%
 
 // stage_info_level: 같은 위험 지역 진입, 친밀도 단계에 따라 정보량이 다름
 {
@@ -221,12 +223,12 @@ const REC = { rawEvents: [
   { type: 'damage_taken', monster: '오크 전사', amount: 80 },
 ] };
 
-// death_note_no_pet: 펫이 없으면 시스템 문구 한 줄 (가장 많이 때린 몬스터와 두 확률)
+// death_note_no_pet: 펫이 없으면 마지막 피격과 평타 예상치, 대응을 표시
 {
   const { ctx } = env();
   const p = { inventory: {} }; ctx.companionNormalize(p);
   const line = ctx.companionDeathNote(p, REC, S);
-  assert(line.includes('오크 전사') && line.includes('20%') && line.includes('95%'), line);
+  assert(line.includes('오크 전사') && line.includes('20%') && line.includes('100%'), line);
 }
 
 // death_note_pet_stage0: 펫이 있고 어색하면 수치 없이
@@ -265,3 +267,11 @@ const REC = { rawEvents: [
 }
 
 console.log('companion-advice-smoke: OK');
+
+{
+  const {ctx}=env();
+  const rec={rawEvents:[...REC.rawEvents,{type:'damage_taken',monster:'단단이',amount:15,magic:true,skill:'화염'}]};
+  const note=ctx.companionDeathNote({maxHp:100},rec,S);
+  assert(note.includes('단단이 · 화염 15 피해') && note.includes('MDEF') && !note.includes('오크 전사'),note);
+  assert(ctx.companionDeathNote({maxHp:100,options:{hpPotPct:0}},REC,S).includes('꺼져'));
+}

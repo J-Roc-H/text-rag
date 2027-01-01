@@ -39,11 +39,11 @@ for (const n of ['콰그마이어', '앵클 스네어', '시그넘 크루시스'
 assert(!F.canIceWallBlock(of('이클립스')) && F.canIceWallBlock(of('프루스', { isMvp: true })));
 { const b = of('이클립스', { def: 50, currentHp: 1e6 }), n = of('포링', { def: 50, currentHp: 1e6 }); cast('애시드 테러', b); cast('애시드 테러', n); assert.strictEqual(b.def, 50); assert.strictEqual(n.def, 35); }
 for (let i = 0; i < 1; i += 0.01) { const t = of('포링'); F.transformMonster(t, DB, () => {}, () => i); assert(!F.isBossType(t), '변신한 보스형 ' + t.name); }
-// 5. 자동 사냥은 보스형에게 통하지 않는 스킬을 고르지 않는다(스킬 목록과 예비 선택 두 곳)
+// 5. 자동 사냥은 보스형에게 통하지 않는 스킬을 고르지 않는다
 for (const n of NAMES.concat('스틸')) { assert(F.bossResistsSkill(n, of('이클립스')), n); assert(!F.bossResistsSkill(n, of('포링')), n); }
-assert.strictEqual(F.BOSS_RESIST_SKILLS.length, NAMES.length + 1); assert.strictEqual(html.split('bossResistsSkill(sn,t)').length - 1, 2);
+assert.strictEqual(F.BOSS_RESIST_SKILLS.length, NAMES.length + 1); assert.strictEqual(html.split('bossResistsSkill(sn,t)').length - 1, 1);
 // 6. 강한 기술과 받는 피해 감소도 같은 구분을 쓰고, 전투 계산에 HP 기준이나 isMvp가 남아 있지 않다
 assert(html.includes('if(isBossType(m)) {\n                let bossSkills'.replace(/\n/g, html.includes('\r\n') ? '\r\n' : '\n')) && html.includes('isBossType(monBase)?2.0:1.5'));
-assert(!/hp ?>= ?40000/.test(html + src)); assert.strictEqual(html.split('boss:isBossType(m)').length - 1, 2);
+assert(!/hp ?>= ?40000/.test(html + src)); assert.strictEqual((html + src).split('boss:isBossType(m)').length - 1, 2);
 assert.deepStrictEqual(src.split('\n').filter((l) => /\.isMvp/.test(l.replace(/\/\/.*/, ''))), []);
 console.log('OK - 보스형 전투 특성');

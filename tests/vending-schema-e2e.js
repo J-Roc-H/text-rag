@@ -31,7 +31,7 @@ async function main() {
   page.on('pageerror', e => errors.push(String(e)));
   try {
     await page.goto(`http://127.0.0.1:${server.address().port}/index.html`, { waitUntil: 'networkidle' });
-    await page.locator('.char-slot.empty').first().click();
+    await page.locator('.char-slot.empty').first().click();await page.locator('#stage-go').click();
     await page.locator('#nn').fill('노점 E2E');
     await page.getByRole('button', { name: '생성', exact: true }).click();
     await page.waitForFunction(() => typeof G !== 'undefined' && G.player);

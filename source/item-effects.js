@@ -984,7 +984,7 @@ function debuffIsIdle(name, m, mobs) {
   return false;
 }
 MOB_STATUS_DEF.iceWall = { name: '얼음벽', emoji: '🧊', secs: 8 };
-function canIceWallBlock(m) { return m.currentHp > 0 && !isBossType(m) && (m.distance || 1) > 1 && !_mobHas(m, 'iceWall'); }
+function canIceWallBlock(m) { return m.currentHp > 0 && !isBossType(m) && !monsterInRange(m) && !_mobHas(m, 'iceWall'); }
 function raiseIceWall(mobs, lv) {
   var hit = mobs.filter(canIceWallBlock);
   hit.forEach(function (m) {
@@ -1282,20 +1282,9 @@ function mobHit(m) { return _mobHas(m, 'blind') ? mobCut25(m.hit || 0) : (m.hit 
 function mobFlee(m) { var v = Math.max(0, (m.flee || 0) - (m.agi || 0) + mobAgi(m)); return _mobHas(m, 'blind') ? mobCut25(v) : v; }
 // 침묵·매혹: 스킬을 쓰지 못한다
 function mobCanCast(m) { return !_mobHas(m, 'silence') && !_mobHas(m, 'charm'); }
-// 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못하고, 저주면 이동 속도가 1/4이다
+// 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못한다. 느려지는 것은 monsterAttackTime이 계산한다
 function mobCanApproach(m) {
-  if (['iceWall', 'chaos', 'ankle', 'confine'].some(function (k) { return _mobHas(m, k); })) return false;
-  if (!_mobHas(m, 'curse')) {
-    var j = mobJoint(m), slow = (j & JOINT.ankle ? 50 : 0) + (j & JOINT.knee ? 30 : 0); // 관절 부상: 걸음이 그만큼 느리다
-    if (_mobHas(m, 'decAgi')) slow = Math.max(slow, 25);      // 이동속도 감소는 겹치지 않고 가장 큰 것만
-    if (!slow) return true;
-    m._stepAcc = (m._stepAcc || 0) + 100;
-    if (m._stepAcc < 100 + slow) return false;
-    m._stepAcc -= 100 + slow;
-    return true;
-  }
-  m._slowStep = (m._slowStep || 0) + 1;
-  return m._slowStep % 4 === 0;
+  return !['iceWall', 'chaos', 'ankle', 'confine'].some(function (k) { return _mobHas(m, k); });
 }
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
 // VIT 방어: 관절 부상 어깨 -50%·허리 -25%, 풀 스트립 -40%
@@ -1311,6 +1300,45 @@ function mobHardDef(m, v) {
   if (v > 0 && _mobHas(m, 'fullStrip')) v = Math.floor(v * 85 / 100);
   return mobPhysDef(m, (_mobHas(m, 'freeze') || _mobHas(m, 'stoneCurse')) && v > 0 ? Math.floor(v / 2) : v);
 }
+// 방어율 → 고정 방어 → 속성. 속성 무효는 최소 피해 1보다 우선한다.
+function defendedDamage(raw,hard,soft){
+  return Math.max(1,Math.floor(raw*(100-Math.min(100,hard||0))/100)-(soft||0));
+}
+function magicDamage(raw,m,s,elementRate){
+  if(elementRate<=0) return 0;
+  const cut=s.itemEffects?.combat?.mdefIgnorePct;
+  const ignore=Math.min(100,cut?.[isBossType(m)?'보스':'일반']||0);
+  const held=_mobHas(m,'freeze')||_mobHas(m,'stoneCurse');
+  let hard=Math.floor((m.mdef||0)*(held?1.25:1));
+  hard-=Math.floor(hard*ignore/100);
+  const vit=Math.floor((m.vit||0)*(_mobHas(m,'fullStrip')?0.6:1));
+  const soft=mobInt(m)+Math.floor(vit/2);
+  return Math.max(1,Math.floor(defendedDamage(raw,hard,soft)*elementRate));
+}
+// 평타 방어 계산. 두 단계 사이의 횟수제 보호막은 실제 전투에서만 소모한다.
+function monsterBasicDamage(p,s,m,raw){
+  let damage=defendedDamage(raw,s.hardDef,s.softDef);
+  const devotion=p.statusEffects?.devotion;
+  if(devotion) damage=Math.max(1,Math.floor(damage*(1-devotion.dmgReduce)));
+  const lv=p.skills?.['디바인 프로텍션']||0;
+  if(lv>0&&(m.element==='암속성'||m.element==='불사속성'))
+    damage=Math.max(1,Math.floor(damage*(1-lv*0.03)));
+  return damage;
+}
+function finishMonsterBasicDamage(p,s,m,mdg){
+  if(mdg>0) mdg=incomingDamage(mdg, { attackerRace:m.race, attackerName:m.name, attackerSize:m.size, boss:isBossType(m), ranged:(m.range||1)>3, element:'무속성', elementMatrix:DB.elementMatrix, kind:'physical' }, s);
+  mdg=armorChangeDamage(p,mdg,false);
+  if(mdg>0&&p.statusEffects&&p.statusEffects.assumptio) mdg=Math.max(1,Math.floor(mdg/2));
+  return mdg;
+}
+function estimatedMonsterBasicDamage(p,s,m){
+  const damage=monsterBasicDamage(p,s,m,Math.floor(mobAtk(m)));
+  return finishMonsterBasicDamage(p,s,m,damage);
+}
+function incomingDamage(raw,context,s){
+  const reduced=applyIncomingItemReduction(raw,context,s);
+  return reduced>0?Math.max(1,Math.floor(reduced)):0;
+}
 function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   softDef=mobSoftDef(target,softDef); hardDef=mobHardDef(target,hardDef||0);
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat||{};
@@ -1322,26 +1350,119 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
   }
   var part=c.defIgnoreRacePct&&c.defIgnoreRacePct[target.race]; // 그 종족의 방어를 일부만 무시(bIgnoreDefRaceRate)
   if(part){ part=Math.max(0,1-part/100); softDef=Math.floor(softDef*part); hardDef=Math.floor(hardDef*part); }
-  return Math.max(1,Math.floor((boosted-softDef)*(1-(hardDef||0)/100)));
+  return defendedDamage(boosted,hardDef,softDef);
 }
-function normalWeaponDamage(p,s,t,se,DB,isC){
-  let wElem = p.weaponElement || '무속성';
-  // 크기 페널티: 무기 종류 × 몬스터 크기
-  // 페코페코 기수: 창 크기패널티 무시
-  let effWeaponType = (s.pecoRider && p.weaponType==='창') ? '창(페코)' : (p.weaponType||'맨손');
-  let szTable = DB.sizeMatrix[p.weaponType||'맨손'] || DB.sizeMatrix['맨손'];
-  // 페코페코 기수이면 크기페널티 100%로 고정
-  if(s.pecoRider && p.weaponType==='창') szTable = {'소형':100,'중형':100,'대형':100};
-  let szP = ((szTable[t.size] ?? 100)) / 100;
-  // 웨폰 퍼펙션: 크기 패널티 무시
-  let wpNegated = false;
-  if(p.statusEffects?.weaponPerfect && szP !== 1){ szP = 1; wpNegated = true; }
-  if(s.itemEffects?.combat?.noSizePenalty) szP = 1; // 드레이크 카드
-  let elM = skillElem(DB, wElem, t);
-  // 원작 피해 공식
-  // 앞뎀(STR 기반) + 뒷뎀(무기ATK) → 크기패널티 → 저주디버프
-  // → softDef 감산 → (1 - hardDef/100) 곱산 → 크리 1.4배 → 속성배율(원작처럼 방어력 뒤)
-  let curseMul = se.curse ? 0.75 : 1;
+// DB에 공격 간격이 없는 몬스터만 기존 레벨 근사식을 쓴다.
+function monsterSwings(m,clock,elapsed){
+  const delay=(m.atkDelay>0?m.atkDelay:Math.max(400,1800-m.lv*14))*mobDelayMul(m);
+  const total=(clock.attackMs||0)+elapsed;
+  clock.attackMs=total%delay;
+  return Math.min(5,Math.floor(total/delay));
+}
+const BOLT_ELEMENTS={'화이어 볼트':'화속성','콜드 볼트':'수속성','라이트닝 볼트':'풍속성'};
+function boltTiming(name,lv,s){
+  if(!BOLT_ELEMENTS[name]) return null;
+  return {
+    cast:Math.round(700*lv*(1-skillCastReduction(s,name))),
+    delay:Math.max(0,Math.round((800+200*lv)*(1-(s.bragiDelayReduce||0))))
+  };
+}
+function physicalHitRate(hit,flee) {
+  return Math.max(5,Math.min(100,80+(hit||0)-(flee||0)));
+}
+// 세 번째 적부터 기본·장비 회피만 10%씩 감소. 직접 더하는 스킬은 보호한다.
+function monsterInRange(m){
+  return (m.distance||1)<=Math.max(1,m.range||1);
+}
+function monsterAlert(m,ai){
+  return !ai.passive || m.provoked || m.isSlave || isBossType(m) || m.currentHp<(m.maxHp||m.hp||0);
+}
+function counterattackCount(mobs){
+  return mobs.filter(m=>{
+    if(!(m.currentHp>0)||!monsterInRange(m)||mobHeldBy(m)||m.statusEffects?.stoneWait>0) return false;
+    const ai=evaluateMonsterAi(m);
+    return ai.canCounterattack&&monsterAlert(m,ai);
+  }).length;
+}
+// 사거리까지 이동한 시간을 빼고 남은 시간만 공격 시계에 넘긴다.
+function monsterAttackTime(m,ai,elapsed){
+  if(monsterInRange(m)) return elapsed;
+  if(!ai.canMove||!mobCanApproach(m)) return 0;
+  const joint=mobJoint(m);
+  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'decAgi')?0.25:0); // 민첩성 감소는 겹치지 않고 큰 것만
+  const step=Math.round((ai.walkMs||1000)*slow);
+  const total=(m.walkElapsed||0)+elapsed;
+  const cells=Math.min(m.distance-Math.max(1,m.range||1),Math.floor(total/step));
+  m.distance-=cells;
+  m.walkElapsed=total-cells*step;
+  if(!monsterInRange(m)) return 0;
+  const remaining=m.walkElapsed;
+  m.walkElapsed=0;
+  return remaining;
+}
+function combatFlee(s,count){
+  const extra=Math.max(0,count-2);
+  if(!extra) return s.flee;
+  if(extra>=10) return 0;
+  const skill=Math.min(s.flee,s.skillFlee||0);
+  return skill+Math.floor((s.flee-skill)*(10-extra)/10);
+}
+function weaponRates(s,t){
+  const held=mobHeldBy(t);
+  const crit=Math.min(100,Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor((t.luk||0)/5))*(held==='sleep'?2:1));
+  const base=physicalHitRate(s.hit,mobFlee(t));
+  const perfect=Math.min(100,s.itemEffects?.combat?.perfectHitPct||0);
+  const hit=held?100:base+(100-base)*perfect/100;
+  const double=s.daggerDoubleLv?s.doubleAtkRate/100:0;
+  const boosted=physicalHitRate(s.hit+(s.daggerDoubleLv||0),mobFlee(t));
+  const doubleHit=held?100:boosted+(100-boosted)*perfect/100;
+  const chance=Math.floor(double*doubleHit+(1-double)*(crit+(100-crit)*hit/100));
+  return {crit,hit,double,doubleHit,chance};
+}
+function rollWeaponHit(rates){
+  // 단검 더블 어택은 치명타보다 먼저 굴리고 두 타에 한 번만 명중 판정한다.
+  if(rates.double&&Math.random()<rates.double) return Math.random()*100<rates.doubleHit?'double':'miss';
+  if(Math.random()*100<rates.crit) return 'crit';
+  return Math.random()*100<rates.hit?'hit':'miss';
+}
+
+function bowSkillBlock(skill,s){
+  if(!skill.bowShot) return '';
+  if(!s.usesArrow) return '활을 장착하세요.';
+  if(!skill.freeShot&&!s.arrowName) return '화살이 없습니다. 도구점에서 구입하세요.';
+  return '';
+}
+function arrowOnHit(p,s,t,DB,log){
+  const effect=DB.items[s.arrowName]?.hitEffect;
+  if(effect&&t?.currentHp>0) applyMobStatus(t,effect.se,{chance:effect.chance||0,srcLv:p.baseLv,srcLuk:s.luk,log});
+}
+function weaponSize(p,s,t,DB){
+  if((s.pecoRider&&p.weaponType==='창')||s.itemEffects?.combat?.noSizePenalty) return 1;
+  const table=DB.sizeMatrix?.[p.weaponType]||DB.sizeMatrix?.['맨손'];
+  return (table?.[t.size]??100)/100;
+}
+// 일반 공격의 상한은 미포함. 예상치에는 중앙값을 사용한다.
+function attackRoll(min,max,random){
+  if(min>=max) return max;
+  return random?min+Math.floor(random()*(max-min)):(min+max-1)/2;
+}
+function rolledAttack(s,se,szP,isC,random,freeShot){
+  const power=s.weaponPower??s.weaponAtk;
+  const ammo=s.arrowAtk||0;
+  const weapon=isC||se.maximizePower?power:attackRoll(s.weaponMin??power,power,random);
+  const arrow=freeShot?0:isC?ammo:attackRoll(0,ammo,random);
+  return s.baseAtk+(s.weaponAtk-power-ammo)+Math.floor((weapon+arrow)*szP);
+}
+function skillAttack(p,s,t,DB,freeShot=false){
+  const se=p.statusEffects||{};
+  return rolledAttack(s,se,se.weaponPerfect?1:weaponSize(p,s,t,DB),false,Math.random,freeShot);
+}
+function normalWeaponDamage(p,s,t,se,DB,isC,random){
+  const size=weaponSize(p,s,t,DB);
+  const wpNegated=!!p.statusEffects?.weaponPerfect&&size!==1;
+  const szP=wpNegated?1:size;
+  const elM=skillElem(DB,p.weaponElement||'무속성',t);
+  const attack=rolledAttack(s,se,szP,isC,random);
   // C. 종족 특화 데미지: 데몬 베인(암/불사), 비스트 베인(지속/화속)
   let raceMul=1;
   { let dbLv=(p.skills&&p.skills["데몬 베인"])||0;
@@ -1361,9 +1482,10 @@ function normalWeaponDamage(p,s,t,se,DB,isC){
   let _defIgnore = getOutgoingDefIgnore(t, s);
   let effSoftDef = _defIgnore.softDef;
   let effHardDef = _defIgnore.hardDef;
-  let rawAtk = Math.floor((s.baseAtk + s.weaponAtk) * (se.berserk ? 2 : 1) * szP * curseMul * raceMul * cardAtkMul);
+  let rawAtk = Math.floor(attack * (se.berserk ? 2 : 1) * raceMul * cardAtkMul);
+  if(isC) effSoftDef=effHardDef=0;
   let tot = physicalCardDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
-  if(isC) tot = Math.floor(tot * 1.4 * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
+  if(isC) tot = Math.floor(tot * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
 
   tot = elM > 0 ? Math.max(1, Math.floor(tot * elM)) : 0;
   return {tot,rawAtk,effSoftDef:mobSoftDef(t,effSoftDef),effHardDef:mobHardDef(t,effHardDef),szP,elM,wpNegated};
@@ -1407,16 +1529,6 @@ function resolveCardMagicDefense(damage,monster,stats,log,random,se){
     return 0;
   }
   return damage;
-}
-// 마법 방어 무시(bIgnoreMdefClassRate). 이 게임의 마법은 몬스터의 softDef를 마법 방어로 빼므로, 시전하는 동안만 그 값을 줄인다.
-function castWithMdefIgnore(sk,p,s,t,lv){
-  var c=s&&s.itemEffects&&s.itemEffects.combat, cut=c&&c.mdefIgnorePct;
-  if(!cut||sk.damageType==='physical') return sk.effect(p,s,t,lv);
-  var mobs=(typeof G!=='undefined'&&G&&G.battles||[]).slice(); if(t&&mobs.indexOf(t)===-1) mobs.push(t);
-  var kept=mobs.map(function(m){ return m.softDef; });
-  mobs.forEach(function(m){ var n=Math.min(100,cut[isBossType(m)?'보스':'일반']||0); if(n&&m.softDef>0) m.softDef-=Math.floor(m.softDef*n/100); });
-  try { return sk.effect(p,s,t,lv); }
-  finally { mobs.forEach(function(m,i){ if(kept[i]===undefined) delete m.softDef; else m.softDef=kept[i]; }); }
 }
 // 스킬 하나만 빨라지는 캐스팅(bCastrate,스킬): 전체 캐스팅 감소에 더한다
 function skillCastReduction(stats,name){
@@ -1494,7 +1606,7 @@ var CARD_SPELLS = {
     return {msg:'🐲 <b>[드래곤 피어 Lv.'+lv+']</b> 적 '+hit.length+'마리가 겁에 질립니다!'};
   },
   '다크 스트라이크': function(p,s,m,lv,DB){ // 암속성 마법 100%씩 (Lv+1)/2번
-    var el=skillElem(DB,'암속성',m), d=Math.max(el>0?1:0,Math.floor((s.matk-(m.softDef||0))*el))*Math.floor((lv+1)/2);
+    var el=skillElem(DB,'암속성',m), d=magicDamage(s.matk,m,s,el)*Math.floor((lv+1)/2);
     m.currentHp-=d; return itemHitMsg('🌑','다크 스트라이크',lv,d);
   },
   // Lv6~10은 Lv1~5의 효과가 2초 동안만 간다
@@ -1512,7 +1624,7 @@ function comaMob(t,log){
   t.currentHp=1; log('☠️ <b>[코마]</b> '+t.name+'의 HP가 1이 되었습니다!','crit');
 }
 function itemWeaponHit(p,s,m,DB,pct,elem){ // elem을 주지 않으면 무기 속성
-  var d=elemDmg(DB,elem||p.weaponElement,m,physicalCardDamage((s.baseAtk+s.weaponAtk)*pct/100,m,s,m.softDef,0,true));
+  var d=elemDmg(DB,elem||p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*pct/100,m,s,m.softDef,m.def,true));
   m.currentHp-=d; return d;
 }
 function itemHitMsg(emoji,name,lv,d){ return {sum:d,msg:emoji+' <b>['+name+' Lv.'+lv+']</b> <span class="hl-dmg">'+d+'</span> 피해!'}; }
@@ -1540,7 +1652,7 @@ function armorChangeDamage(p,damage,isMagic){
 // 장비·카드가 스스로 쓰는 스킬 한 번: 전용 스킬(CARD_SPELLS)이 먼저, 없으면 게임의 스킬
 function castItemSpell(evt,p,s,t,DB,random){
   var own=CARD_SPELLS[evt.skill], sk=own?{effect:function(a,b,c,lv){ return own(a,b,c,lv,DB,random); }}:DB&&DB.skills&&DB.skills[evt.skill];
-  return sk&&sk.effect?castWithMdefIgnore(sk,p,s,t,cardSpellLevel(evt,p)):null;
+  return sk&&sk.effect?sk.effect(p,s,t,cardSpellLevel(evt,p)):null;
 }
 // 과자주머니: [이름, 비중] 목록에서 n번 뽑는다
 function rollBoxPool(pool,n,random){
@@ -1720,6 +1832,13 @@ function applySelfDrain(p,stats,sec,log){
 }
 // 힐·생츄어리 회복량 증가(bHealPower)
 // skill: 그 스킬에만 붙는 회복량(bSkillHeal). received: 자신이 받는 회복이면 받는 힐 증가(bHealpower2)까지
+function skillSpCost(skill,lv,s){
+  return getSkillSpCost(typeof skill.spCost==='function'?skill.spCost(lv):skill.spCost,s);
+}
+function healAmount(p,s,lv,received){
+  const base=Math.max(1,Math.floor(((p.baseLv||1)+(s.int||0))/8))*(4+8*lv);
+  return Math.floor(base*healPowerMul(s,'힐',received));
+}
 function healPowerMul(stats,skill,received){
   var c=stats&&stats.itemEffects&&stats.itemEffects.combat; if(!c) return 1;
   return (1+((c.healPower||0)+((c.skillHeal&&c.skillHeal[skill])||0))/100)*(received?1+((c.healRecvPct||0)+((c.skillHealRecv&&c.skillHealRecv[skill])||0))/100:1); // skillHealRecv: bSkillHeal2
