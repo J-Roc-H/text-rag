@@ -1770,6 +1770,35 @@ function skillAttack(p,s,t,DB,freeShot=false){
   if(activeSkillMatchup) activeSkillMatchup.set(t,{...activeSkillMatchup.get(t),size});
   return rolledAttack(s,se,size,false,Math.random,freeShot)*getOutgoingAtkPctMul(s);
 }
+// 포이즌 리액트(pre-re): 독속성 적의 평타를 한 번 막고 다음 평타에 힘을 싣는다. 막기 전후로 물리 피해를 받으면 50%로 인베넘 5레벨을 되쏜다.
+function poisonReactBlocks(p,m,log){
+  const r=p.statusEffects?.poisonReact;
+  if(!r||r.charged||mobElem(m)!=='독속성') return false;
+  r.charged=true;
+  log(`💚 <b>[포이즌 리액트]</b> ${m.emoji||''}${m.name}의 독 공격을 막았습니다! 다음 평타가 강해집니다.`,'system');
+  return true;
+}
+function poisonReactBonus(p,se){ return se?.poisonReact?.charged?0.3*(p.skills?.['포이즌 리액트']||se.poisonReact.lv||1):0; }
+// 강해진 평타가 맞으면 50%로 중독시키고 포이즌 리액트가 끝난다
+function poisonReactSpend(p,s,t,log){
+  const r=p.statusEffects?.poisonReact;
+  if(!r?.charged) return;
+  delete p.statusEffects.poisonReact;
+  if(t.currentHp>0) applyMobStatus(t,'poison',{chance:0.5,srcLv:p.baseLv,srcLuk:s.luk,log});
+}
+function poisonReactCounter(p,s,m,DB,log,damage,random){
+  const r=p.statusEffects?.poisonReact;
+  if(!r||!(damage>0)||p.hp<=0||m.currentHp<=0||(random||Math.random)()>=0.5) return;
+  if(!playerHeldBy(p)&&!p.statusEffects.silence){ // 움직일 수 없으면 반격은 못 하고 횟수만 준다
+    const before=m.currentHp, result=DB.skills['인베넘'].effect(p,s,m,5);
+    log('💚 <b>[포이즌 리액트]</b> '+result.msg,result.type);
+    if(m.currentHp<before){
+      if(typeof recordCombatEvent==='function') recordCombatEvent('damage_dealt',{target:m.name,amount:before-m.currentHp,action:'skill',skill:'인베넘'});
+      triggerWeaponCardHit(p,s,m,DB,log,true,'인베넘');
+    }
+  }
+  if(--r.count<=0) delete p.statusEffects.poisonReact;
+}
 function normalWeaponDamage(p,s,t,se,DB,isC,random){
   const size=weaponSize(p,s,t,DB);
   const wpNegated=!!p.statusEffects?.weaponPerfect&&size!==1;
@@ -1795,7 +1824,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC,random){
   let _defIgnore = getOutgoingDefIgnore(t, s);
   let effSoftDef = _defIgnore.softDef;
   let effHardDef = _defIgnore.hardDef;
-  let rawAtk = Math.floor(attack * (se.berserk ? 2 : 1) * raceMul * cardAtkMul);
+  let rawAtk = Math.floor(attack * ((se.berserk ? 2 : 1) + poisonReactBonus(p,se)) * raceMul * cardAtkMul);
   if(isC) effSoftDef=effHardDef=0;
   let tot = plainPhysicalDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));

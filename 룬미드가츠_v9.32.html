@@ -74886,10 +74886,11 @@ const DB_SKILLS = {
   p.statusEffects.enchantPoison={turns:15+slv*15, poisonChance:(5+slv)/200, poisonSecs:slv*10};
   return {msg:`☠️ <b>[인챈트 포이즌 Lv.${slv}]</b> 무기에 독속성 부여! 독 확률 ${(5+slv)/2}%!`, type:'level-up'};
 }}
-,"포이즌 리액트":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:(l)=>[25,30,35,40,45,50,55,60,45,45][Math.min(l,10)-1], cooldown:6000, req:{"인챈트 포이즌":3}, emoji:"☠️", desc:"독속성 공격 반격 또는 비독속성 최대 5회 반격.", effect(p,s,t,slv){
+,"포이즌 리액트":{ rank:2, job:"JOB_ASN", type:"버프", buffKey:"poisonReact", maxLv:10, spCost:(l)=>[25,30,35,40,45,50,55,60,45,45][Math.min(l,10)-1], cooldown:6000, req:{"인챈트 포이즌":3}, emoji:"☠️", desc:"20~60초 동안 물리 피해를 받으면 50%로 인베넘 5레벨 반격(레벨의 절반만큼, 최대 5회). 독속성 적의 평타는 한 번 막고, 다음 평타가 레벨당 30% 강해지며 50%로 중독시킨 뒤 끝난다.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.poisonReact={count:slv, dmg:Math.floor((s.baseAtk+s.weaponAtk)*0.5)};
-  return {msg:`☠️ <b>[포이즌 리액트 Lv.${slv}]</b> 독 반격 준비! ${slv}회`, type:'level-up'};
+  const turns=Math.min(60,15+slv*5), count=Math.max(1,Math.floor(slv/2));
+  p.statusEffects.poisonReact={turns, count, lv:slv};
+  return {msg:`☠️ <b>[포이즌 리액트 Lv.${slv}]</b> 인베넘 반격 준비! 최대 ${count}회 (${turns}초)`, type:'level-up'};
 }}
 ,"베넘 더스트":{ rank:2, job:"JOB_ASN", type:"액티브", itemCost:{"레드 젬스톤":1}, maxLv:10, spCost:20, cooldown:5000, req:{"인챈트 포이즌":5}, emoji:"☠️", desc:"2×2 독 장판 설치.", effect(p,s,t,slv){
   G.battles.forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
@@ -80593,7 +80594,7 @@ const BUFF_DEFS = {
   godsBless:     { emoji:'☀️', name:'신의 뜻',          cat:'positive', desc:'성속성·악마형 피해 감소' },
   energyCoat:    { emoji:'💠', name:'에너지 코트',      cat:'positive', desc:'마법 피해 감소' },
   shrink:        { emoji:'🔰', name:'슈링크',           cat:'positive', desc:'오토 가드로 막을 때 적을 2칸 밀어냄' },
-  poisonReact:   { emoji:'💚', name:'포이즌 리액트',    cat:'positive', desc:'피격 시 독 역공격' },
+  poisonReact:   { emoji:'💚', name:'포이즌 리액트',    cat:'positive', desc:'맞으면 50%로 인베넘 반격, 독속성 평타 한 번 막기' },
   slowPoison:    { emoji:'🟢', name:'슬로우 포이즌',    cat:'positive', desc:'독 피해 억제' },
   food_str:      { emoji:'🍖', name:'STR 요리',         cat:'positive', desc:'STR 증가' },
   food_agi:      { emoji:'🍜', name:'AGI 요리',         cat:'positive', desc:'AGI 증가' },
@@ -81409,6 +81410,7 @@ function processTurn(){
           if(tot>0&&se.lexAeterna){ tot*=2; delete se.lexAeterna; }
           let dmg = tot; t.currentHp -= dmg;
           if(elM===0){
+            poisonReactSpend(p,s,t,log);
             log(`🚫 <b>[속성 무효]</b> ${p.weaponElement||'무속성'} 공격은 ${t.emoji}${t.name}에게 통하지 않습니다.`,'miss');
             if(noteImmune(t)&&G.autoHunt&&!manualOverride){
               let _li=G.battles.indexOf(t); if(_li!==-1) G.battles.splice(_li,1);
@@ -81417,6 +81419,7 @@ function processTurn(){
               t=G.battles[0];
             }
           } else {
+          poisonReactSpend(p,s,t,log);
           // 카드 프록: HP흡수 / SP흡수 / 상태이상 / 오토스펠 (P0-C1: s.itemEffects.events 소비로 통합 -- 카드 DB 직접 재파싱 없음)
           { let _p=G.player;
             let _legacyEvents=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='hpDrain'||e.kind==='spDrain'||e.kind==='inflict'||e.kind==='autoSpell');
@@ -81656,10 +81659,12 @@ function processTurn(){
             if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill',skill:skName,magic:isSkillMagic});
             log(`💥 <b>[${m.name}의 ${skName}]</b> ${skDesc} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
             if(!isSkillMagic) reflectShieldBack(p,m,mdg,log,inf?.ranged);
+            if(!isSkillMagic) poisonReactCounter(p,s,m,DB,log,mdg);
             triggerCardHurt(p, s, m, DB, log, mdg, isSkillMagic?'magic':'physical');
         }
         // 일반 공격 처리 (몬스터 공격: softDef로 감소)
         if(!skillUsed){
+          if(!inf&&poisonReactBlocks(p,m,log)) continue;
           // 오토 가드: 방패 장착 시 확률로 공격 차단. 슈링크로 사거리 밖까지 밀리면 남은 타격도 끊긴다
           if(autoGuardBlocks(p,m,log)){ if(!monsterInRange(m)) break; continue; }
           const mraw=Math.floor(mobAtk(m)*(0.9+Math.random()*0.2));
@@ -81679,13 +81684,9 @@ function processTurn(){
           p.hp-=mdg; took=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'attack'});
           reflectShieldBack(p,m,mdg,log,inf?.ranged);
-          // 포이즌 리액트: 독 상태에서 피격 시 반격
-          if(p.statusEffects&&p.statusEffects.poisonReact&&p.statusEffects.poison){
-            let pr=p.statusEffects.poisonReact;
-            if(pr.count>0&&mdg>0){let _pd=elemDmg(DB,"무속성",m,pr.dmg||0);m.currentHp-=_pd;pr.count--;log(`☠️ <b>[포이즌 리액트]</b> 반격 ${_pd} 피해! (${pr.count}회 남음)`,'dmg-dealt');if(pr.count<=0)delete p.statusEffects.poisonReact;}
-          }
           let atkTag = attackCount>1?` <span style="font-size:11px;color:var(--gold)">[${ac+1}/${attackCount}타]</span>`:'';
           log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! <span class="hl-dmg">${mdg}</span> 피해.${atkTag}`,'dmg-recv',false,{target:m,amount:mdg,incoming:true});
+          poisonReactCounter(p,s,m,DB,log,mdg);
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
         if(took>0){ wakePlayer(p,DB,log);
           if(!byMagic&&m._weaponBreaker?.until>Date.now()) breakGear(p,s,'무기',m._weaponBreaker.chance,log);
@@ -85916,7 +85917,7 @@ function buildEditorSE(key, turns, val, p){
     case 'richManKim':      return {turns:t, dropBonus:v};
     case 'redemptio':       return {turns:9999};
     case 'resurrectBuff':   return {turns:9999, hp:0.5};
-    case 'poisonReact':     return {count:Math.floor(v)||5, dmg:100};
+    case 'poisonReact':     return {count:Math.floor(v)||5, turns:t, lv:10};
     case 'spiritSphere':    return Math.floor(v)||5;
     default:                return {turns:t};
   }
@@ -94171,6 +94172,35 @@ function skillAttack(p,s,t,DB,freeShot=false){
   if(activeSkillMatchup) activeSkillMatchup.set(t,{...activeSkillMatchup.get(t),size});
   return rolledAttack(s,se,size,false,Math.random,freeShot)*getOutgoingAtkPctMul(s);
 }
+// 포이즌 리액트(pre-re): 독속성 적의 평타를 한 번 막고 다음 평타에 힘을 싣는다. 막기 전후로 물리 피해를 받으면 50%로 인베넘 5레벨을 되쏜다.
+function poisonReactBlocks(p,m,log){
+  const r=p.statusEffects?.poisonReact;
+  if(!r||r.charged||mobElem(m)!=='독속성') return false;
+  r.charged=true;
+  log(`💚 <b>[포이즌 리액트]</b> ${m.emoji||''}${m.name}의 독 공격을 막았습니다! 다음 평타가 강해집니다.`,'system');
+  return true;
+}
+function poisonReactBonus(p,se){ return se?.poisonReact?.charged?0.3*(p.skills?.['포이즌 리액트']||se.poisonReact.lv||1):0; }
+// 강해진 평타가 맞으면 50%로 중독시키고 포이즌 리액트가 끝난다
+function poisonReactSpend(p,s,t,log){
+  const r=p.statusEffects?.poisonReact;
+  if(!r?.charged) return;
+  delete p.statusEffects.poisonReact;
+  if(t.currentHp>0) applyMobStatus(t,'poison',{chance:0.5,srcLv:p.baseLv,srcLuk:s.luk,log});
+}
+function poisonReactCounter(p,s,m,DB,log,damage,random){
+  const r=p.statusEffects?.poisonReact;
+  if(!r||!(damage>0)||p.hp<=0||m.currentHp<=0||(random||Math.random)()>=0.5) return;
+  if(!playerHeldBy(p)&&!p.statusEffects.silence){ // 움직일 수 없으면 반격은 못 하고 횟수만 준다
+    const before=m.currentHp, result=DB.skills['인베넘'].effect(p,s,m,5);
+    log('💚 <b>[포이즌 리액트]</b> '+result.msg,result.type);
+    if(m.currentHp<before){
+      if(typeof recordCombatEvent==='function') recordCombatEvent('damage_dealt',{target:m.name,amount:before-m.currentHp,action:'skill',skill:'인베넘'});
+      triggerWeaponCardHit(p,s,m,DB,log,true,'인베넘');
+    }
+  }
+  if(--r.count<=0) delete p.statusEffects.poisonReact;
+}
 function normalWeaponDamage(p,s,t,se,DB,isC,random){
   const size=weaponSize(p,s,t,DB);
   const wpNegated=!!p.statusEffects?.weaponPerfect&&size!==1;
@@ -94196,7 +94226,7 @@ function normalWeaponDamage(p,s,t,se,DB,isC,random){
   let _defIgnore = getOutgoingDefIgnore(t, s);
   let effSoftDef = _defIgnore.softDef;
   let effHardDef = _defIgnore.hardDef;
-  let rawAtk = Math.floor(attack * (se.berserk ? 2 : 1) * raceMul * cardAtkMul);
+  let rawAtk = Math.floor(attack * ((se.berserk ? 2 : 1) + poisonReactBonus(p,se)) * raceMul * cardAtkMul);
   if(isC) effSoftDef=effHardDef=0;
   let tot = plainPhysicalDamage(rawAtk,t,s,effSoftDef,effHardDef,!isC);
   if(isC) tot = Math.floor(tot * (1 + ((s.itemEffects?.combat?.critDmgPct)||0)/100));
