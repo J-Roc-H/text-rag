@@ -53,7 +53,7 @@ const lost = (m, f) => { const a = m.currentHp; f(); return a - m.currentHp; };
 }
 // 4. 조인트 비트: 부위별 효과, 겹침, 목은 2배+출혈, 보스에게도
 {
-  const { p, s } = wear('헌팅스피어'), base = s.baseAtk + s.weaponAtk, beat = (m, part) => { let i = 0; return lost(m, () => F.CARD_SPELLS['조인트 비트'](p, s, m, 3, DB, () => i++ ? 0 : part / 6 + 0.01)); };
+  const { p, s } = wear('헌팅스피어'), base = s.baseAtk + s.weaponAtk, sure = s.hit = 9999, beat = (m, part) => { let i = 0; return lost(m, () => F.CARD_SPELLS['조인트 비트'](p, s, m, 3, DB, () => i++ ? 0 : part / 6 + 0.01)); };
   p.statusEffects={...p.statusEffects,maximizePower:{},weaponPerfect:{}}; // 배율 시험은 무기 변동과 크기 페널티를 고정한다.
   const m = mob({ race: '인간형', softDef: 100, vit: 10 }); G.battles = [m]; const plain = F.physicalCardDamage(base * 0.8, m, s, 100, 0, true);
   assert.strictEqual(beat(m, 0), plain); assert.strictEqual(F.mobJoint(m), F.JOINT.ankle);

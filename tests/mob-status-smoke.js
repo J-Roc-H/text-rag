@@ -91,7 +91,7 @@ const direct = html.match(/\b[tm]\.statusEffects\.(poison|curse|silence|chaos|co
 assert.strictEqual(direct, null, '몬스터 상태는 applyMobStatus로만 건다: ' + direct);
 const turn = extractFunction(html, 'function runMonsterTurn(p, s){');
 ['tickMobStatus(m', 'mobHit(m)', 'mobAtk(m)', 'mobCanCast(m)', 'monsterAttackTime(m,', 'mobHeldBy(m)', 'stoneWait'].forEach(x => assert.ok(turn.includes(x), x));
-assert.ok(src.includes('physicalHitRate(s.hit,mobFlee(t))') && src.includes("held==='sleep'?2:1"));
+assert.ok(src.includes('physicalHitRate(s.hit,mobFlee(t),s.researchHitPct)') && src.includes("held==='sleep'?2:1"));
 assert.strictEqual(html.match(/elementMatrix[^\n]{0,60}\[[tm]\.element\]/), null, '피해 속성은 mobElem으로 읽는다');
 { const m = mob(); F.triggerCardHurt({ hp: 1, lv: 50 }, { itemEffects: { events: { onDamaged: [{ kind: 'hurtStatus', se: 'blind', chance: 1, turns: 30 }] }, combat: {} } }, m, {}, () => {}, 10, 'physical', () => 0); assert.ok(m.statusEffects.blind > 0); }
 Object.values(items).forEach(v => { if (v.hitEffect && F.MOB_STATUS_DEF[v.hitEffect.se]) assert.strictEqual(v.hitEffect.turns, F.MOB_STATUS_DEF[v.hitEffect.se].secs); });

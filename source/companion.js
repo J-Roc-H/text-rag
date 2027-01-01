@@ -355,7 +355,7 @@ function companionPetTalk(p, event, nowMs, opt) {
 
 // ── 펫의 조언 (싸우기 전: 장소·위험·준비물). 판정은 원작 명중 공식 그대로 ─────────────────
 function companionJudge(s, m) {
-  const hr = physicalHitRate(s.hit,m.flee);
+  const hr = physicalHitRate(s.hit,m.flee,s.researchHitPct);
   const mhr = physicalHitRate(m.hit,s.flee);
   const heavy = (m.atk || 0) >= (s.maxHp || Infinity) * COMPANION_HEAVY_HIT;
   return { m, hr, mhr, hitShort: hr < COMPANION_HIT_MIN, fleeShort: mhr > COMPANION_MOB_HIT_MAX && heavy,

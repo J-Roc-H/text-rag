@@ -1436,8 +1436,9 @@ function skillTiming(name,lv,s){
     delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0))))
   };
 }
-function physicalHitRate(hit,flee) {
-  return Math.max(5,Math.min(100,80+(hit||0)-(flee||0)));
+// pct: 기본 명중률에 곱하는 보너스(스킬·무기 연구). 원작처럼 상한을 적용하기 전에 얹는다
+function physicalHitRate(hit,flee,...pct) {
+  return Math.max(5,Math.min(100,pct.reduce((rate,v)=>rate+Math.trunc(rate*(v||0)/100),80+(hit||0)-(flee||0))));
 }
 // 세 번째 적부터 기본·장비 회피만 10%씩 감소. 직접 더하는 스킬은 보호한다.
 function monsterInRange(m){
@@ -1479,11 +1480,11 @@ function combatFlee(s,count){
 function weaponRates(s,t){
   const held=mobHeldBy(t);
   const crit=Math.min(100,Math.max(0,s.crit+getCardCritBonus(t,s)-Math.floor((t.luk||0)/5))*(held==='sleep'?2:1));
-  const base=physicalHitRate(s.hit,mobFlee(t));
+  const base=physicalHitRate(s.hit,mobFlee(t),s.researchHitPct);
   const perfect=Math.min(100,s.itemEffects?.combat?.perfectHitPct||0);
   const hit=held?100:base+(100-base)*perfect/100;
   const double=s.daggerDoubleLv?s.doubleAtkRate/100:0;
-  const boosted=physicalHitRate(s.hit+(s.daggerDoubleLv||0),mobFlee(t));
+  const boosted=physicalHitRate(s.hit+(s.daggerDoubleLv||0),mobFlee(t),s.researchHitPct);
   const doubleHit=held?100:boosted+(100-boosted)*perfect/100;
   const chance=Math.floor(double*doubleHit+(1-double)*(crit+(100-crit)*hit/100));
   return {crit,hit,double,doubleHit,chance};
@@ -1613,10 +1614,20 @@ function rolledAttack(s,se,szP,isC,random,freeShot){
 function meleeSkillHits(s,t,bonus=0){
   t.provoked=true;
   if(mobHeldBy(t)) return true;
-  const rate=Math.max(5,Math.min(100,Math.floor((80+s.hit-mobFlee(t))*(1+bonus/100))));
+  const rate=physicalHitRate(s.hit,mobFlee(t),bonus,s.researchHitPct);
   const perfect=s.itemEffects?.combat?.perfectHitPct||0;
   return Math.random()*100<rate+(100-rate)*perfect/100;
 }
+// 물리 스킬도 평타처럼 빗나간다. 침투경·아수라 패황권·백 스탭·애시드 테러·베넘 스플래셔는 원작에서 회피를 무시한다
+const SKILL_HIT_PCT={'배쉬':5,'피어스':5,'매그넘 브레이크':10};
+function skillHits(name,s,t,lv){ return meleeSkillHits(s,t,(SKILL_HIT_PCT[name]||0)*(lv||0)); }
+function landed(name,s,mobs,lv){
+  const hit=mobs.filter(m=>m.currentHp>0&&skillHits(name,s,m,lv));
+  hit.missed=mobs.filter(m=>m.currentHp>0).length-hit.length;
+  return hit;
+}
+function missTail(hit){ return hit.missed?' (빗나감 '+hit.missed+'마리)':''; }
+function missed(name){ return {msg:'💨 <b>['+name+']</b> 빗나갔습니다.',type:'miss'}; }
 function falconAttack(p,s,t,lv,passive,DB){
   const hits=passive?Math.min(lv,1+Math.floor((p.jobLv||1)/10)):lv;
   const targets=itemTargets(t,1,t);
@@ -1771,7 +1782,7 @@ var CARD_SPELLS = {
   '조인트 비트': function(p,s,m,lv,DB,random){
     var old=mobJoint(m), part=old&JOINT.neck?JOINT.neck:1<<Math.floor((random||Math.random)()*6);
     var r=itemHitMsg('🦴','조인트 비트',lv,itemWeaponHit(p,s,m,DB,(50+10*lv)*(part===JOINT.neck?2:1)));
-    if(old&JOINT.neck||m.currentHp<=0) return r;
+    if(!r.sum||old&JOINT.neck||m.currentHp<=0) return r;
     var left=old&&m.statusEffects.jointBeat, secs;
     if(old) delete m.statusEffects.jointBeat; // 부위는 겹쳐 쌓인다
     secs=applyMobStatus(m,'jointBeat',{chance:Math.max(0,50*(lv+1)-Math.floor(270*(m.str||0)/100))/1000,srcLv:p.baseLv,random:random});
@@ -1783,8 +1794,8 @@ var CARD_SPELLS = {
   },
   '펄스 스트라이크': function(p,s,m,lv,DB){ return itemAreaHit('💥','펄스 스트라이크',p,s,m,lv,DB,100*lv,7,null,'무속성'); }, // 원작 기본값: 무기 속성을 따르지 않는다
   '헬 저지먼트': function(p,s,m,lv,DB,random){ // 저주 100%는 저항으로 줄어든다
-    var hit=itemTargets(m,14), r=itemAreaHit('🔥','헬 저지먼트',p,s,m,lv,DB,100*lv,14,null,'무속성');
-    hit.forEach(function(x){ if(x.currentHp>0) applyMobStatus(x,'curse',{srcLv:p.baseLv,quiet:true,random:random}); });
+    var r=itemAreaHit('🔥','헬 저지먼트',p,s,m,lv,DB,100*lv,14,null,'무속성');
+    if(r) r.hit.forEach(function(x){ if(x.currentHp>0) applyMobStatus(x,'curse',{srcLv:p.baseLv,quiet:true,random:random}); });
     return r;
   },
   '와이드 커스': function(p,s,m,lv,DB,random){
@@ -1830,11 +1841,12 @@ function comaMob(t,log){
   if(isBossType(t)||!(t.currentHp>1)) return;
   t.currentHp=1; log('☠️ <b>[코마]</b> '+t.name+'의 HP가 1이 되었습니다!','crit');
 }
-function itemWeaponHit(p,s,m,DB,pct,elem){ // elem을 주지 않으면 무기 속성
+function itemWeaponHit(p,s,m,DB,pct,elem){ // elem을 주지 않으면 무기 속성. 빗나가면 0
+  if(!meleeSkillHits(s,m)) return 0;
   var d=elemDmg(DB,elem||p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*pct/100,m,s,m.softDef,m.def,true));
   m.currentHp-=d; return d;
 }
-function itemHitMsg(emoji,name,lv,d){ return {sum:d,msg:emoji+' <b>['+name+' Lv.'+lv+']</b> <span class="hl-dmg">'+d+'</span> 피해!'}; }
+function itemHitMsg(emoji,name,lv,d){ return !d?{sum:0,msg:emoji+' <b>['+name+' Lv.'+lv+']</b> 피해를 주지 못했습니다.'}:{sum:d,msg:emoji+' <b>['+name+' Lv.'+lv+']</b> <span class="hl-dmg">'+d+'</span> 피해!'}; }
 // 거리 area 안의 살아 있는 적. center가 없으면 플레이어 둘레, 있으면 그 적 둘레
 function itemTargets(m,area,center){
   var all=(typeof G!=='undefined'&&G&&G.battles||[]).slice(); if(m&&all.indexOf(m)===-1) all.push(m);
@@ -1842,7 +1854,9 @@ function itemTargets(m,area,center){
 }
 function itemAreaHit(emoji,name,p,s,m,lv,DB,pct,area,center,elem){
   var hit=itemTargets(m,area,center); if(!hit.length) return null;
-  var r=itemHitMsg(emoji,name,lv,hit.reduce(function(sum,x){ return sum+itemWeaponHit(p,s,x,DB,pct,elem); },0));
+  var sum=0;
+  hit=hit.filter(function(x){ var d=itemWeaponHit(p,s,x,DB,pct,elem); sum+=d; return d>0; });
+  var r=itemHitMsg(emoji,name,lv,sum); r.hit=hit;
   if(hit.length>1) r.msg+=' (적 '+hit.length+'마리)';
   return r;
 }
