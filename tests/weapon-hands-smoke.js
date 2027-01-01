@@ -13,14 +13,15 @@ const T = {
   '활': '드래곤_윙', '채찍': '빙검의_채찍' };
 const JOB = { '창': '로드나이트', '도끼': '화이트스미스', '지팡이': '하이위저드', '활': '스나이퍼', '채찍': '집시' };
 const DB = makeDB(items), codes = JSON.parse(html.match(/id="db-job-code"[^>]*>([\s\S]*?)<\/script>/)[1]);
-DB.jobName2Code = Object.fromEntries(Object.entries(codes).map(([c, n]) => [n, c]));
+DB.jobCode = codes; DB.jobName2Code = Object.fromEntries(Object.entries(codes).map(([c, n]) => [n, c]));
 const rows = Object.entries(T).flatMap(([t, s]) => s.split(' ').map(k => [k.replace(/_(?!C)/g, ' '), t]));
 function setup(job) { const p = makePlayer(); Object.assign(p, { job, baseLv: 99, equip: {}, inventory: {} }); return { p, api: makeEquipmentCompareApi(DB, { player: p }) }; }
 
 // 1. 실제 장착 함수로 찬다. 양손이면 방패가 가방으로, 한손이면 그대로. 비교 화면도 같은 판정
 let hands = 0;
 for (const [k, t] of rows) {
-  const wt = t.replace(/\d/, ''), two = t.endsWith('2') || wt === '활', v = items[k], { p, api } = setup(JOB[wt]);
+  const wt = t.replace(/\d/, ''), two = t.endsWith('2') || wt === '활', v = items[k], can = j => !setup(j).api.resolveEquipSlot(setup(j).p, v).blocked;
+  const { p, api } = setup([JOB[wt], ...(v.upperJobs || []).map(c => codes[c])].find(can)); // 전승 직업 전용이면 찰 수 있는 직업으로
   assert(v && v.wType === wt, k); if (v.hands) { hands++; assert.strictEqual(v.hands, two ? 2 : 1, k); }
   p.equip['방패'] = '가드'; p.inventory[k] = 1;
   assert.strictEqual(api.getEquipmentComparison(k, v).shieldRemoved || null, two ? '가드' : null, '비교 ' + k);

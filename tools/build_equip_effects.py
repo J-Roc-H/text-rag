@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_card_effects as bc, card_script as cs
 
 REF_PATH = os.path.join(bc.ROOT, 'reference', 'rathena-pre-re', 'equip-scripts.json')
-META = bc.META | {'atk', 'def', 'wType', 'hands', 'weaponLv', '_src', '_krPending', '_stub', 'jobs'}
+META = bc.META | {'atk', 'def', 'wType', 'hands', 'weaponLv', '_src', '_krPending', '_stub', 'upperJobs'}
 
 
 def plan():

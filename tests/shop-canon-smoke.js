@@ -29,11 +29,12 @@ for (const k of sold) {
 
 // 3. 장착 검사
 const html = read('template.html'), cut = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); assert(i > 0 && j > i, a); return html.slice(i, j); };
+const codes = JSON.parse(html.match(/id="db-job-code"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const asked = [], logs = [];
-const ctx = { DB: { items }, G: {}, josa: () => '이', log: m => logs.push(m), updateUI() {}, showInvModal() {}, isBerserk: () => false, normalizeJob: x => x, JOB_NAME2CODE: { 나이트: 'JOB_KNT' }, confirm: m => { asked.push(m); return ctx.yes; }, yes: false };
+const ctx = { DB: { items, jobCode: codes }, G: {}, josa: () => '이', log: m => logs.push(m), updateUI() {}, showInvModal() {}, isBerserk: () => false, normalizeJob: x => x, JOB_NAME2CODE: Object.fromEntries(Object.entries(codes).map(([c, n]) => [n, c])), confirm: m => { asked.push(m); return ctx.yes; }, yes: false };
 vm.createContext(ctx);
 vm.runInContext(cut('function parseItem(name)', '/** 장비 인스턴스 키') + cut('const JOB_WEAPON_ALLOW', 'const EQUIP_COMPARE_STAT_FIELDS').replace(/\/\/ \[P1-C\] 정본 비교[\s\S]*$/, '').split('// ── 퀘스트 kill/gather')[0], ctx);
-const P = (lv, inv, equip) => (ctx.G.player = { job: '나이트', baseLv: lv, inventory: inv, equip: equip || {} });
+const P = (lv, inv, equip) => (ctx.G.player = { job: '기사', baseLv: lv, inventory: inv, equip: equip || {} });
 let p = P(32, { 크레이모어: 1 }); ctx.equipItem('크레이모어'); assert(!p.equip['무기'] && p.inventory['크레이모어'] === 1 && /요구 레벨 <b>33/.test(logs.pop()));
 p = P(33, { 크레이모어: 1 }); ctx.equipItem('크레이모어'); assert.strictEqual(p.equip['무기'], '크레이모어');
 p = P(50, { '링 [1] <드롭프스>': 1 }); ctx.equipItem('링 [1] <드롭프스>'); assert(!p.equip['악세1']);
@@ -44,6 +45,18 @@ ctx.unequipItem('무기'); assert(p.equip['무기'] === '크레이모어' && ask
 ctx.equipItem('소드'); assert(p.equip['무기'] === '크레이모어' && p.inventory['소드'] === 1 && asked.length === 2);
 ctx.yes = true; ctx.equipItem('소드'); assert(p.equip['무기'] === '소드' && p.inventory['크레이모어'] === 1);
 asked.length = 0; ctx.unequipItem('무기'); assert(!asked.length && p.inventory['소드'] === 1);
+
+// 전승 직업 전용: 원작 표와 같고, 전승하지 않았거나 직업이 다르면 못 찬다. 이미 찬 것은 그대로
+assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.upperJobs).map(([k, v]) => [k, v.upperJobs])), ref.upper);
+assert(Object.keys(ref.upper).length === 127 && Object.values(ref.upper).flat().every(c => codes[c] && /하이|로드나이트|팔라딘|프로페서|스나이퍼|클로운|집시|챔피언|어쌔신크로스|스토커|화이트스미스|크리에이터/.test(codes[c])));
+const wear = (job, k, lv) => { const q = P(lv || 99, { [k]: 1 }); q.job = job; ctx.equipItem(k); return Object.values(q.equip).includes(k); };
+assert.deepStrictEqual(['로그', '스토커', '로드나이트'].map(j => wear(j, '쉐도우 가드')), [false, true, false]); assert(/전승 직업 전용\(스토커\)/.test(logs.join()));
+assert.deepStrictEqual(['기사', '로드나이트', '하이위저드', '노비스 하이'].map(j => wear(j, '발키리투구')), [false, true, true, false]);
+assert(!wear('로드나이트', '디바인 클로스', 54) && wear('로드나이트', '디바인 클로스', 55));
+assert.deepStrictEqual(['바드', '클로운', '집시'].map(j => wear(j, '첼로')), [false, true, false]); assert(wear('집시', '추 채찍'));
+// 전용 장비마다 실제로 찰 수 있는 직업이 하나는 있다(무기 종류 제한과 겹쳐 막히지 않는다)
+for (const [k, l] of Object.entries(ref.upper)) assert(l.some(c => wear(codes[c], k)), `찰 직업이 없다 ${k}`);
+ctx.yes = false; asked.length = 0; p = P(99, {}, { 방패: '쉐도우 가드' }); ctx.unequipItem('방패'); assert(p.equip['방패'] && /전승 직업 전용/.test(asked[0]));
 
 // 4. 공격 속도 물약 세 가지
 assert.deepStrictEqual(['집중의 포션', '각성의 포션', '버서크 포션'].map(k => [items[k].type, items[k].effect, items[k].aspdRate, items[k].reqLv || 0, items[k].buy]), [['소모품', 'aspd', 0.1, 0, 800], ['소모품', 'aspd', 0.15, 40, 1500], ['소모품', 'aspd', 0.2, 85, 3000]]);

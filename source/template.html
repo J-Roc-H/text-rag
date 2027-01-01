@@ -8758,6 +8758,10 @@ function isTwoHandedWeapon(i){ return i.hands ? i.hands===2 : TWO_HANDED_WEAPON_
 // (동작 변경 없음, 코드 이동). 장비 비교 UI(getEquipmentComparison)가 이 함수를 그대로
 // 재사용하므로 "비교는 장착 가능하다고 계산했는데 실제 equipItem은 거부" 하는 불일치가
 // 구조적으로 생길 수 없다. reason에는 기존 log() 문구와 동일한 <b> 태그를 그대로 남긴다.
+/** 전승 직업 전용 장비의 조건 문구. 직업이 몇 개로 좁으면 이름까지 적는다 */
+function upperJobsLabel(i){
+  return '전승 직업 전용' + (i.upperJobs.length<=6 ? `(${i.upperJobs.map(c=>DB.jobCode[c]).join('·')})` : '');
+}
 function resolveEquipSlot(p, i){
   if(!i) return { slot: null, blocked: false, reason: null };
   if(i.type === '무기'){
@@ -8777,6 +8781,8 @@ function resolveEquipSlot(p, i){
     }
   }
 
+  if(i.upperJobs && !i.upperJobs.includes(JOB_NAME2CODE[normalizeJob(p.job||'')])) // 원작 Classes: Upper + Jobs
+    return { slot: i.type, blocked: true, reason: `<b>${upperJobsLabel(i)}</b> 장비라 <b>${p.job||'현재 직업'}</b>은(는) 장착할 수 없습니다.` };
   if((i.reqLv||0) > (p.baseLv||1)) // 원작 EquipLevelMin. 이미 차고 있는 장비는 벗기지 않는다
     return { slot: i.type, blocked: true, reason: `요구 레벨 <b>${i.reqLv}</b> — 지금은 Lv.${p.baseLv||1}이라 장착할 수 없습니다.` };
 
@@ -8815,17 +8821,18 @@ function applyCandidateEquip(equip, targetSlot, itemKey, i){
   return { prevAtSlot: prevAtSlot, shieldRemoved: shieldRemoved, weaponRemoved: weaponRemoved };
 }
 
-/** 요구 레벨 검사가 생기기 전부터 차고 있던 장비는 벗으면 다시 못 찬다 — 벗기 전에 한 번 묻는다 */
-function confirmOverLevelOff(keys){
-  let p=G.player, over=keys.filter(Boolean).filter(k=>((parseItem(k)||{}).base||{}).reqLv>(p.baseLv||1));
+/** 장착 조건 검사가 생기기 전부터 차고 있던 장비는 벗으면 다시 못 찬다 — 벗기 전에 한 번 묻는다 */
+function confirmBlockedOff(keys){
+  let over=keys.filter(Boolean).map(k=>({k, r:resolveEquipSlot(G.player,(parseItem(k)||{}).base)})).filter(x=>x.r.blocked);
   if(!over.length || typeof confirm!=='function') return true;
-  return confirm(`${over.map(k=>`${k}(요구 레벨 ${parseItem(k).base.reqLv})`).join(', ')} — 지금 벗으면 그 레벨이 될 때까지 다시 장착할 수 없습니다. 벗을까요?`);
+  return confirm(`${over.map(x=>`${x.k}: ${x.r.reason.replace(/<[^>]+>/g,'')}`).join('\n')}\n\n지금 벗으면 조건이 맞을 때까지 다시 장착할 수 없습니다. 벗을까요?`);
 }
-/** 장비 요구 레벨 표시. 모자라면 빨갛게 */
-function reqLvHtml(it){
-  if(!it||!(it.reqLv>1)) return '';
-  let ok=(G.player.baseLv||1)>=it.reqLv;
-  return `<span style="font-size:11px;color:${ok?'var(--text-dim)':'var(--red)'};">요구 레벨 ${it.reqLv}${ok?'':' (부족)'}</span>`;
+/** 장비 장착 조건(요구 레벨·전승 직업 전용) 표시. 안 맞으면 빨갛게 */
+function equipReqHtml(it){
+  let p=G.player, a=[]; if(!it) return '';
+  if(it.reqLv>1) a.push([`요구 레벨 ${it.reqLv}`,(p.baseLv||1)>=it.reqLv,'부족']);
+  if(it.upperJobs) a.push([upperJobsLabel(it),it.upperJobs.includes(JOB_NAME2CODE[normalizeJob(p.job||'')]),'장착 불가']);
+  return a.map(([s,ok,no])=>`<span style="font-size:11px;color:${ok?'var(--text-dim)':'var(--red)'};">${s}${ok?'':` (${no})`}</span>`).join(' · ');
 }
 
 function equipItem(k){
@@ -8844,7 +8851,7 @@ function equipItem(k){
   // 수량 가드: 인벤에 없으면 장착 불가
   if((p.inventory[k]||0) <= 0){ log(`⚠ ${k}${josa(k,'이가')} 인벤토리에 없습니다.`, 'error'); return; }
   { let next=Object.assign({},p.equip); applyCandidateEquip(next,targetSlot,k,i); // 이번에 벗겨질 것들
-    if(!confirmOverLevelOff(Object.keys(p.equip).filter(s=>p.equip[s]!==next[s]).map(s=>p.equip[s]))) return; }
+    if(!confirmBlockedOff(Object.keys(p.equip).filter(s=>p.equip[s]!==next[s]).map(s=>p.equip[s]))) return; }
 
   let { prevAtSlot, shieldRemoved, weaponRemoved } = applyCandidateEquip(p.equip, targetSlot, k, i);
   if(prevAtSlot) p.inventory[prevAtSlot]=(p.inventory[prevAtSlot]||0)+1;
@@ -8867,7 +8874,7 @@ function unequipItem(type){
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
   if(p.equip && p.equip[type]){
     let k = p.equip[type];
-    if(!confirmOverLevelOff([k])) return;
+    if(!confirmBlockedOff([k])) return;
     p.inventory[k]=(p.inventory[k]||0)+1;
     delete p.equip[type];
     updateUI(); showInvModal();
@@ -10148,7 +10155,7 @@ function renderShopBuyList(){
       <div style="flex:1;min-width:0;">
         <div style="font-size:12px;font-weight:bold;">${itemName}</div>
         <div style="font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.desc||''}</div>
-        ${reqLvHtml(it)}${shopEquipQuickHint(it)}
+        ${equipReqHtml(it)}${shopEquipQuickHint(it)}
       </div>
       <div style="text-align:right;flex-shrink:0;">
         ${dcLv>0?`<div style="font-size:11px;color:var(--text-dim);text-decoration:line-through;">${(it.buy||0).toLocaleString()}z</div>`:''}
@@ -10303,7 +10310,7 @@ function renderShopBuyDetail(itemName){
   return `<div style="text-align:center;">
     <div style="font-size:28px;">${it.emoji||'📦'}</div>
     <div style="font-size:14px;font-weight:bold;color:var(--gold-light);margin:4px 0;">${itemName}</div>
-    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">${it.desc||''}${reqLvHtml(it)?`<br>${reqLvHtml(it)}`:''}</div>
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">${it.desc||''}${equipReqHtml(it)?`<br>${equipReqHtml(it)}`:''}</div>
   </div>
   <div style="font-size:11px;line-height:2;">
     <div style="display:flex;justify-content:space-between;"><span>보유</span><b>${owned}개</b></div>
@@ -10559,7 +10566,7 @@ function showItemDetail(n){
     cmpHtml=renderEquipmentCompareHtml(n, it);
   }
 
-  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:11px;color:var(--text-dim)">보유: ${q}</div>${reqLvHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
+  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:11px;color:var(--text-dim)">보유: ${q}</div>${equipReqHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
   let a=[{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
   if(it.type==='소모품'&&q>0)a.unshift({label:'사용',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
   if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type)){
@@ -11652,7 +11659,7 @@ function openEquipModal(sl){
         statHint=`DEF ${def}`;
       }
       h+=`<div onclick="showItemDetail('${safeK}')" style="padding:8px;border-bottom:1px solid #3d3020;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="color:var(--gold)">${dispName}${statHint?` <span style="color:var(--text-dim);font-size:11px;">(${statHint})</span>`:''} ${reqLvHtml(itm)}</span>
+        <span style="color:var(--gold)">${dispName}${statHint?` <span style="color:var(--text-dim);font-size:11px;">(${statHint})</span>`:''} ${equipReqHtml(itm)}</span>
         <button onclick="event.stopPropagation();equipItem('${safeK}')" class="m-btn ok" style="padding:3px 10px;font-size:11px;flex-shrink:0;">장착</button>
       </div>`;
     }
