@@ -47,7 +47,7 @@ ctx.yes = true; ctx.equipItem('소드'); assert(p.equip['무기'] === '소드' &
 asked.length = 0; ctx.unequipItem('무기'); assert(!asked.length && p.inventory['소드'] === 1);
 
 // 전승 직업 전용: 원작 표와 같고, 전승하지 않았거나 직업이 다르면 못 찬다. 이미 찬 것은 그대로
-assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.upperJobs).map(([k, v]) => [k, v.upperJobs])), ref.upper);
+assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.upperJobs && v.type !== '소모품').map(([k, v]) => [k, v.upperJobs])), ref.upper);
 assert(Object.keys(ref.upper).length === 127 && Object.values(ref.upper).flat().every(c => codes[c] && /하이|로드나이트|팔라딘|프로페서|스나이퍼|클로운|집시|챔피언|어쌔신크로스|스토커|화이트스미스|크리에이터/.test(codes[c])));
 const wear = (job, k, lv) => { const q = P(lv || 99, { [k]: 1 }); q.job = job; ctx.equipItem(k); return Object.values(q.equip).includes(k); };
 assert.deepStrictEqual(['로그', '스토커', '로드나이트'].map(j => wear(j, '쉐도우 가드')), [false, true, false]); assert(/전승 직업 전용\(스토커\)/.test(logs.join()));

@@ -22810,13 +22810,28 @@
     "weightSrc": "official"
   },
   "독약병": {
-    "type": "잡템",
+    "type": "소모품",
     "emoji": "☠️",
-    "desc": "치명적인 독이 든 병.",
+    "desc": "어쌔신크로스만 마실 수 있는 독. 60초 동안 공격속도 20% 증가, 대신 독에 걸린다. 다른 직업은 마시면 목숨을 잃으므로 쓸 수 없다.",
+    "effect": "aspd",
+    "aspdRate": 0.2,
+    "aspdTurns": 60,
+    "selfStatus": [
+      [
+        "poison",
+        1,
+        60
+      ]
+    ],
+    "upperJobs": [
+      "JOB_SIN"
+    ],
     "buy": 0,
     "sell": 2500,
     "weight": 10,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "noBox": true,
+    "_aegis": "Poison_Bottle"
   },
   "카카오": {
     "type": "잡템",
@@ -23050,13 +23065,17 @@
     "weightSrc": "official"
   },
   "이그드라실의 나뭇잎": {
-    "type": "잡템",
+    "type": "소모품",
     "emoji": "🍃",
-    "desc": "세계수 이그드라실의 잎사귀.",
-    "buy": 0,
+    "desc": "쓰러지면 그 자리에서 최대 HP의 10%로 한 번 되살아난다. 미리 써 둔다.",
+    "effect": "revive",
+    "reviveHp": 0.1,
+    "buy": 4000,
     "sell": 2000,
     "weight": 10,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "noBox": true,
+    "_aegis": "Leaf_Of_Yggdrasil"
   },
   "러프 윈드": {
     "type": "잡템",
@@ -33958,14 +33977,19 @@
     "weightSrc": "official"
   },
   "가시열매": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🌵",
+    "desc": "HP를 150~300, SP를 20~30 회복한다.",
+    "healMin": 150,
+    "healMax": 300,
+    "spMin": 20,
+    "spMax": 30,
     "buy": 0,
     "sell": 270,
     "weight": 6,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Prickly_Fruit"
   },
   "가렛": {
     "type": "잡템",
@@ -34566,24 +34590,36 @@
     "weightSrc": "official"
   },
   "프로스트 다이버 1레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🧊",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 프로스트 다이버 Lv.1을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "프로스트 다이버",
+      1
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Cold_Scroll_2_1"
   },
   "콜드 볼트 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "❄️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 콜드 볼트 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "콜드 볼트",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Cold_Scroll_1_5"
   },
   "너구리인형": {
     "type": "잡템",
@@ -34694,14 +34730,17 @@
     "weightSrc": "official"
   },
   "알": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🥚",
+    "desc": "HP를 33~42 회복한다.",
+    "healMin": 33,
+    "healMax": 42,
     "buy": 0,
     "sell": 10,
     "weight": 3,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Egg"
   },
   "달걀껍질 조각": {
     "type": "잡템",
@@ -34775,14 +34814,20 @@
     "_stub": true
   },
   "어스 스파이크 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "⛰️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 어스 스파이크 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "어스 스파이크",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Earth_Scroll_1_5"
   },
   "대지의 채찍": {
     "type": "무기",
@@ -35072,14 +35117,17 @@
     "weightSrc": "official"
   },
   "레몬": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🍋",
+    "desc": "SP를 10~20 회복한다.",
+    "spMin": 10,
+    "spMax": 20,
     "buy": 0,
     "sell": 30,
     "weight": 4,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Lemon"
   },
   "로제타스톤 조각": {
     "type": "잡템",
@@ -35409,24 +35457,36 @@
     "upperJobs": ["JOB_GYP"]
   },
   "라이트닝 볼트 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "⚡",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 라이트닝 볼트 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "라이트닝 볼트",
+      3
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Wind_Scroll_1_3"
   },
   "라이트닝 볼트 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "⚡",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 라이트닝 볼트 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "라이트닝 볼트",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Wind_Scroll_1_5"
   },
   "톱니바퀴": {
     "type": "잡템",
@@ -35695,23 +35755,21 @@
   },
   "반혼부": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "📜",
+    "desc": "혼을 불러들이는 부적. 원작에서도 쓰는 효과가 없다. 화살 재료로 쓸 수 있다.",
     "buy": 0,
     "sell": 50,
     "weight": 10,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "조직의단결력": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "🤝",
+    "desc": "길드 경험치를 올리는 물건. 이 게임에는 길드가 없어 파는 용도다.",
     "buy": 0,
     "sell": 1,
     "weight": 50,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "멈추지 않는 심장": {
     "type": "잡템",
@@ -35990,24 +36048,34 @@
     "weightSrc": "official"
   },
   "힐 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💚",
+    "desc": "마법이 담긴 스크롤. SP 없이 자신에게 힐 Lv.3을 시전한다.",
+    "useSkill": [
+      "힐",
+      3
+    ],
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Holy_Scroll_1_3"
   },
   "힐 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💚",
+    "desc": "마법이 담긴 스크롤. SP 없이 자신에게 힐 Lv.5을 시전한다.",
+    "useSkill": [
+      "힐",
+      5
+    ],
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Holy_Scroll_1_5"
   },
   "신관의 가면": {
     "type": "잡템",
@@ -36175,14 +36243,22 @@
     "weightSrc": "official"
   },
   "악어구이 야채찜": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🐊",
+    "desc": "20분 동안 AGI +7. 최대 HP의 8% 회복. 최대 SP의 2% 회복.",
+    "buff": {
+      "key": "food_agi",
+      "secs": 1200,
+      "v": 7
+    },
+    "hpPct": 8,
+    "spPct": 2,
     "buy": 0,
     "sell": 20000,
     "weight": 80,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Agi_Dish07"
   },
   "시계탑의 열쇠": {
     "type": "잡템",
@@ -36447,14 +36523,20 @@
     "weightSrc": "official"
   },
   "암수": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🌑",
+    "desc": "180초 동안 무기에 암속성을 부여한다.",
+    "buff": {
+      "key": "enchantArms",
+      "secs": 180,
+      "v": "암속성"
+    },
     "buy": 0,
     "sell": 1,
     "weight": 3,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Water_Of_Darkness"
   },
   "암흑의 의지": {
     "type": "잡템",
@@ -36751,14 +36833,17 @@
     "weightSrc": "official"
   },
   "새우": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🦐",
+    "desc": "HP를 117~192 회복한다.",
+    "healMin": 117,
+    "healMax": 192,
     "buy": 0,
     "sell": 250,
     "weight": 4,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Prawn"
   },
   "6레벨 요리책": {
     "type": "잡템",
@@ -36877,24 +36962,36 @@
     "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
   "소울 스트라이크 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💀",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 소울 스트라이크 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "소울 스트라이크",
+      3
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Ghost_Scroll_1_3"
   },
   "소울 스트라이크 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💀",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 소울 스트라이크 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "소울 스트라이크",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Ghost_Scroll_1_5"
   },
   "유리구슬": {
     "type": "잡템",
@@ -36993,13 +37090,12 @@
   },
   "궁중의 조리기구": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "🍳",
+    "desc": "요리를 만드는 도구. 이 게임에는 요리 제작이 없어 파는 용도다.",
     "buy": 0,
     "sell": 2500,
     "weight": 7,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "자르곤": {
     "type": "잡템",
@@ -37011,14 +37107,20 @@
     "weightSrc": "official"
   },
   "작은 물병": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "💧",
+    "desc": "90초 동안 무기에 수속성을 부여한다.",
+    "buff": {
+      "key": "frostWeapon",
+      "secs": 90,
+      "v": "수속성"
+    },
     "buy": 0,
     "sell": 400,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Tiny_Waterbottle"
   },
   "잘 구운 쿠키": {
     "type": "소모품",
@@ -37106,13 +37208,12 @@
   },
   "마패": {
     "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "emoji": "🐎",
+    "desc": "이동 속도를 올리는 증표. 이 게임에는 캐릭터의 이동 속도가 없어 파는 용도다.",
     "buy": 0,
     "sell": 725,
     "weight": 3,
-    "weightSrc": "official",
-    "_stub": true
+    "weightSrc": "official"
   },
   "쥬빌레": {
     "type": "잡템",
@@ -37738,14 +37839,17 @@
     "_aegis": "Pet_Incubator"
   },
   "포도": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🍇",
+    "desc": "SP를 10~15 회복한다.",
+    "spMin": 10,
+    "spMax": 15,
     "buy": 0,
     "sell": 100,
     "weight": 2,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Grape"
   },
   "포도 쥬스": {
     "type": "소모품",
@@ -37956,44 +38060,68 @@
     "weightSrc": "official"
   },
   "파이어 볼트 3레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🔥",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 볼트 Lv.3을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 볼트",
+      3
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 500,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_1_3"
   },
   "파이어 볼트 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🔥",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 볼트 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 볼트",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_1_5"
   },
   "파이어 볼 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "☄️",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 볼 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 볼",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_2_5"
   },
   "파이어 월 5레벨": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
+    "type": "소모품",
+    "emoji": "🌋",
+    "desc": "마법이 담긴 스크롤. 사냥 중에 쓰면 SP 없이 화이어 월 Lv.5을 시전한다. 위력은 내 MATK를 따른다.",
+    "useSkill": [
+      "화이어 월",
+      5
+    ],
+    "useOnEnemy": true,
     "buy": 0,
     "sell": 1000,
     "weight": 1,
     "weightSrc": "official",
-    "_stub": true
+    "noBox": true,
+    "_aegis": "Fire_Scroll_3_5"
   },
   "환상의 꽃": {
     "type": "잡템",

@@ -7832,7 +7832,7 @@ const BUFF_DEFS = {
   food_luk:      { emoji:'🍠', name:'LUK 요리',         cat:'positive', desc:'LUK 증가' },
   atkPotion:     { emoji:'📦', name:'원한의 상자',      cat:'positive', desc:'ATK +20' },
   matkPotion:    { emoji:'📦', name:'졸린 상자',        cat:'positive', desc:'MATK +20' },
-  enchantArms:   { emoji:'📦', name:'폭우의 상자',      cat:'positive', desc:'무기에 수속성 부여' },
+  enchantArms:   { emoji:'🗡️', name:'무기 속성 부여',   cat:'positive', desc:'무기에 아이템의 속성 부여' },
   food_hit:      { emoji:'🍪', name:'다식',             cat:'positive', desc:'명중률 증가' },
   food_flee:     { emoji:'🍯', name:'유과',             cat:'positive', desc:'회피율 증가' },
   food_atk:      { emoji:'🌈', name:'무지개떡(ATK)',    cat:'positive', desc:'ATK 증가' },
@@ -7849,7 +7849,7 @@ const BUFF_DEFS = {
   // ─── 회복/특수 버프 ───
   sanctuary:     { emoji:'💚', name:'생츄어리',         cat:'positive', desc:'매 턴 HP 회복' },
   redemptio:     { emoji:'💛', name:'리뎀프티오',       cat:'positive', desc:'부활 준비 상태' },
-  resurrectBuff: { emoji:'💛', name:'부활 무적',        cat:'positive', desc:'부활 후 일시 무적 상태' },
+  resurrectBuff: { emoji:'💛', name:'부활 준비',        cat:'positive', desc:'쓰러지면 그 자리에서 한 번 부활' },
   richManKim:    { emoji:'💰', name:'부자킴',           cat:'positive', desc:'아이템 드롭률 증가' },
   volcano:       { emoji:'🌋', name:'불카노',           cat:'positive', desc:'화속성 공격력 강화 지형' },
   deluge:        { emoji:'🌊', name:'델루지',           cat:'positive', desc:'수속성 공격력 강화 지형' },
@@ -8937,6 +8937,12 @@ function useItem(n,auto=false){
   if(playerHeldBy(p)){ if(!auto) log(`${playerBad(DB,playerHeldBy(p)).emoji} 움직일 수 없어 아이템을 쓸 수 없습니다.`,'warning'); return false; }
   if(it.type==='소모품'&&it.notWorking){ if(!auto) log(`${it.emoji||'📦'} <b>${n}</b> — 아직 효과가 준비되지 않아 쓰지 않았습니다.`,'warning'); return false; }
   if(isBerserk(p)){ if(!auto) log('💢 버서크 상태에서는 아이템을 쓸 수 없습니다.','warning'); return false; }
+  if(it.type==='소모품'){
+    let jr=equipJobRule(p,it); if(jr&&!jr.ok){ if(!auto) log(`⚠️ <b>${n}</b> — ${jr.label}`,'warning'); return false; }
+    // 공격 스크롤: 사냥 중 다음 행동으로만 쓴다(처치·보상은 processTurn이 이어서 처리)
+    if(it.useOnEnemy&&!(G._processingManualItem&&G.battles.length)){ if(!auto) log(`⚠️ <b>${n}</b> — 사냥 중 몬스터와 싸울 때만 쓸 수 있습니다.`,'warning'); return false; }
+    if(it.effect==='revive'&&p.statusEffects&&p.statusEffects.resurrectBuff){ if(!auto) log(`⚠️ <b>${n}</b> — 이미 부활이 준비되어 있습니다.`,'warning'); return false; }
+  }
   if(it.type==='소모품'&&(it.reqLv||0)>p.baseLv){ if(!auto) log(`⚠️ <b>${n}</b> — Lv.${it.reqLv} 이상만 사용 가능`,'warning'); return false; }
   if(it.type==='소모품'&&G.itemCooldowns[n]&&now<G.itemCooldowns[n]){if(!auto)log(`⏳ 쿨타임 중`,'warning');return false;}
   p.inventory[n]--; if(p.inventory[n]<=0)delete p.inventory[n];
@@ -8964,7 +8970,13 @@ function useItem(n,auto=false){
     let bd=BUFF_DEFS[b.key]; log(`${it.emoji||'🍽️'} <b>${n}</b> ${typeof b.v==='number'?'+'+b.v:b.v} (${b.secs}초) — ${bd?bd.desc:''}`,'level-up');
   });
   if(it.boxPool) rollBoxPool(it.boxPool,it.boxDraws||1).forEach(k=>{ p.inventory[k]=(p.inventory[k]||0)+1; log(`${it.emoji||'📦'} <b>${n}</b>에서 <b>${DB.items[k].emoji||''}${k}</b>${josa(k,'을를')} 얻었다!`,'loot'); });
-  if(it.useSkill){ let us=DB.skills[it.useSkill[0]], ur=us&&us.effect&&us.effect(p,calcStats(),null,it.useSkill[1]); if(ur) log(ur.msg,ur.type||'system'); }
+  if(it.useSkill){
+    let us=DB.skills[it.useSkill[0]], hp0=it.useOnEnemy?G.battles.map(m=>[m,m.currentHp]):[];
+    let ur=us&&us.effect&&us.effect(p,calcStats(),it.useOnEnemy?combatTarget():null,it.useSkill[1]); if(ur) log(ur.msg,ur.type||'system');
+    hp0.forEach(([m,h])=>{ if(m.currentHp<h) recordCombatEvent('damage_dealt',{target:m.name,amount:h-m.currentHp,action:'skill',skill:it.useSkill[0]}); });
+    if(it.useOnEnemy){ delete p.statusEffects.ampMagic; delete p.statusEffects.lexAeterna; } // 다음 마법 한 번짜리 강화
+  }
+  if(it.effect==='revive'){ p.statusEffects.resurrectBuff={turns:9999,hp:it.reviveHp}; log(`${it.emoji} <b>${n}</b> 부활 준비! 쓰러지면 그 자리에서 HP ${Math.round(it.reviveHp*100)}%로 되살아납니다.`,'level-up'); }
   if(it.effect==='full'){p.hp=p.maxHp;p.sp=p.maxSp;log(`${it.emoji||'🍎'} <b>${n}</b> 완전 회복!`,'heal');G.itemCooldowns[n]=now+10000;}
   else if(it.effect==='half'){let rh=Math.floor(p.maxHp*0.5),rs=Math.floor(p.maxSp*0.5);p.hp=Math.min(p.maxHp,p.hp+rh);p.sp=Math.min(p.maxSp,p.sp+rs);log(`${it.emoji||'🌰'} <b>${n}</b> HP <span style="color:#27ae60">+${rh}</span> / SP <span style="color:#3498db">+${rs}</span>`,'heal');G.itemCooldowns[n]=now+8000;}
   else if(it.effect==='cure'){
@@ -8992,8 +9004,8 @@ function useItem(n,auto=false){
     p.hp=Math.max(1,p.hp); renderMonsters();
   }
   else if(it.effect==='aspd'){
-    p.statusEffects.aspdBuff={rate:it.aspdRate||0.15,turns:90};
-    log(`⚡ <b>${n}</b> 공격속도 ${Math.round((it.aspdRate||0.15)*100)}% 증가 (90턴)`,'level-up');G.itemCooldowns[n]=now+5000;
+    p.statusEffects.aspdBuff={rate:it.aspdRate||0.15,turns:it.aspdTurns||90};
+    log(`⚡ <b>${n}</b> 공격속도 ${Math.round((it.aspdRate||0.15)*100)}% 증가 (${it.aspdTurns||90}턴)`,'level-up');G.itemCooldowns[n]=now+5000;
   }
   else if(it.effect==='treasure'){
     openTreasureBox(n);
