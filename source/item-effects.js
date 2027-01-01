@@ -998,8 +998,31 @@ function singDissonance(song, mobs, DB) {
 function singLullaby(p, song, mobs, log) {
   mobs.forEach(function (m) { applyMobStatus(m, 'sleep', { chance: (song.int + 100 + Math.floor(Math.random() * 201)) / 1000, srcLv: p.baseLv, log: log }); });
 }
+// 나에게 거는 노래와 춤(pre-re). lesson: 바드는 악기 수련, 댄서는 채찍 수련 레벨. 원작은 부른 사람이 효과를 받지 못하지만 혼자 하는 게임이라 받는다.
+// 이둔의 사과의 최대 HP 식은 고정한 rAthena 커밋에 없어 클래식 위키(idrowiki.org/klasik)의 표를 따랐다.
+function songBuff(key, lv, s, lesson) {
+  var by = function (stat, n) { return Math.floor((s[stat] || 0) / n); }, half = Math.floor(lesson / 2);
+  switch (key) {
+    case 'whistle': return { turns: 60, flee: lv + by('agi', 10) + half, pd: Math.floor((lv + 1) / 2) + by('luk', 30) + Math.floor(lesson / 5) };
+    case 'sunsetCross': return { turns: 120, rate: (5 + lv + by('agi', 20) + half) / 100 };
+    case 'bragi': return { turns: 180, castReduce: (3 * lv + by('dex', 10) + lesson) / 100, delayReduce: ((lv < 10 ? 3 * lv : 50) + by('int', 5) + 2 * lesson) / 100 };
+    case 'idunApple': return { turns: 180, sec: 0, hpPct: 5 + 2 * lv + by('vit', 10) + lesson, heal: 30 + 5 * lv + by('vit', 2) + 5 * lesson };
+    case 'humming': return { turns: 60, hit: 1 + 2 * lv + by('dex', 10) + lesson };
+    case 'luckyKiss': return { turns: 120, crit: 10 + lv + by('luk', 10) + lesson / 2 };
+    case 'serviceForYou': return { turns: 180, spPct: 15 + lv + by('int', 10) + half, spReduce: 20 + 3 * lv + by('int', 10) + half };
+  }
+}
+function healIdun(p, song) {
+  var heal = p.statusEffects.berserk ? 0 : Math.min(song.heal, p.maxHp - p.hp);
+  if (heal > 0) p.hp += heal;
+  return Math.max(0, heal);
+}
 function tickSongs(p, mobs, DB, log, record) {
-  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke;
+  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke, d = se.idunApple;
+  if (d && d.heal && (d.sec = (d.sec || 0) + 1) % 6 === 0 && d.sec < 180) {
+    var heal = healIdun(p, d);
+    if (heal) log('🍎 이둔의 사과로 HP ' + heal + ' 회복.', 'heal');
+  }
   if (a && ++a.sec % 3 === 0 && a.sec < 30) {
     var sum = singDissonance({ dmg: a.dmg, record: record }, mobs, DB);
     if (sum) log('🎵 <b>[불협화음]</b> <span class="hl-dmg">' + sum + '</span> 피해', 'dmg-dealt');
@@ -1705,6 +1728,7 @@ function hiddenStrike(p,s,t,reserve){
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
+  if(name==='앵콜'){ const reason=encoreBlock(p); if(reason) return reason; }
   if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
   if(name==='정신구 한꺼번에 모으기'&&spheres>=5) return '기 구체가 이미 5개입니다.';
   if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';
@@ -2414,6 +2438,18 @@ function potionPitcherHeal(p,s,lv){
 }
 const CP_SLOTS={cpHelm:['투구_상단','상단 투구'],cpShield:['방패','방패'],cpArmor:['갑옷','갑옷'],cpWeapon:['무기','무기']};
 // 쓸 수 없거나 재료만 버리게 되는 때
+// 앵콜: 마지막으로 부른 노래를 SP 절반으로 다시 부른다
+var SONGS = ['휘파람', '석양의 어쌔신 크로스', '브라기의 시', '이둔의 사과', '불협화음', '흥얼거림', '행운의 키스', '당신을 위한 서비스', '나를 잊지 말아요', '막춤',
+  '자장가', '울부짖는 로키', '영원의 혼돈', '불사신 지그프리드', '김서방 돈벌었네', '전장의 북소리', '니벨룽겐의 반지'];
+function encoreCost(p) {
+  var last = p && p.lastSong, song = last && DB.skills[last.name];
+  return song ? Math.max(1, Math.floor((typeof song.spCost === 'function' ? song.spCost(last.lv) : song.spCost) / 2)) : 1;
+}
+function encoreBlock(p) {
+  var last = p.lastSong;
+  if (!last || !DB.skills[last.name]) return '다시 부를 노래가 없습니다.';
+  return ((p.skills && p.skills[last.name]) || 0) < last.lv ? last.name + ' Lv.' + last.lv + '을 배워야 합니다.' : '';
+}
 function alchemyBlock(name,skill,p,s,t){
   const cp=CP_SLOTS[skill.buffKey], se=p.statusEffects||{};
   const homun=typeof homunSkillBlock==='function'&&homunSkillBlock(name,p);

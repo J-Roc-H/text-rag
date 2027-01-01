@@ -7,6 +7,7 @@ const advanced={'쉴드 체인':[28,31,34,37,40],'더블 캐스팅':[40,45,50,55
   '애로우 발칸':[12,14,16,18,20,22,24,26,28,30],'아숨프티오':[20,30,40,50,60],'정신구 한꺼번에 모으기':[20],
   '소울 브레이커':[20,20,20,20,20,30,30,30,30,30],'맥시멈 오버 트러스트':Array(5).fill(15),'애시드 데몬스트레이션':Array(10).fill(30)};
 assert.match(html,/"육합권":\{ rank:1, job:"JOB_MNK", type:"패시브".*?spCost:0/);
+const G = {}, encoreCost = () => 1; // 앵콜 자체는 1, 실제 값은 마지막 노래의 절반(song-buff-canon-smoke)
 const row = /^ *,?\s*"([^"\n]+)":\s*\{ rank:\d, ?job:"\w+", ?type:"([^"]+)"([^\n]*)/gm;
 for (let m; (m = row.exec(html));) {
   const [, name, type, rest] = m; if (type === '패시브') continue;

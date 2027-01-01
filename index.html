@@ -74667,8 +74667,9 @@ const DB_SKILLS = {
 // ── [Rank 2] 바드 스킬 ──
 // ══════════════════════════════════════════════
 "악기 수련":{ rank:2, job:"JOB_BRD", type:"패시브", maxLv:10, spCost:0, emoji:"🎸", desc:"악기 장착 시 공격력 증가.", effect:null },
-"앵콜":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:1, spCost:1, cooldown:1000, req:{"임기응변":1}, emoji:"🎵", desc:"직전 연주 스킬을 SP 절반으로 재시전.", effect(p,s,t,slv){
-  return {msg:`🎵 <b>[앵콜]</b> 이전 연주를 다시 시작합니다!`, type:'system'};
+"앵콜":{ rank:2, job:"JOB_BRD", type:"버프", alsoJob:"JOB_DNC", maxLv:1, spCost:()=>encoreCost(G.player), req:{"임기응변":1}, emoji:"🎵", desc:"마지막으로 부른 노래나 춘 춤을 SP 절반으로 다시 함.", effect(p,s,t,slv){
+  const last=p.lastSong, res=DB.skills[last.name].effect(p,s,t,last.lv);
+  return {...res, msg:'🎵 <b>[앵콜]</b> '+res.msg};
 }},
 "화살 감아 던지기":{ rank:2, job:"JOB_BRD", type:"액티브", alsoJob:"JOB_DNC", alternateReq:{"채찍 수련":3}, damageType:"physical", instrumentShot:true, maxLv:5, spCost:(l)=>[1,3,5,7,9][Math.min(l,5)-1], req:{"악기 수련":3}, emoji:"🎯", desc:"채찍 또는 악기 전용. 화살 1개를 소모해 ATK 100~260% 피해.", effect(p,s,t,slv){
   if(!skillHits('화살 감아 던지기',s,t,slv)) return missed('화살 감아 던지기');
@@ -74676,10 +74677,10 @@ const DB_SKILLS = {
   t.currentHp-=d;
   return {msg:'🎸 <b>[화살 감아 던지기]</b> '+d+' 피해',type:'crit'};
 }},
-"브라기의 시":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"bragi", maxLv:10, spCost:(l)=>35+5*l, cooldown:10000, req:{"불협화음":3}, emoji:"🎼", desc:"캐스팅 시간·스킬 딜레이 감소.", effect(p,s,t,slv){
+"브라기의 시":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"bragi", maxLv:10, spCost:(l)=>35+5*l, req:{"불협화음":3}, emoji:"🎼", desc:"180초 동안 시전 시간 3×Lv%, 시전 뒤 대기 3×Lv%(Lv10은 50%) 감소. DEX · INT · 악기 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.bragi={turns:20+slv*5, castReduce:slv*0.05, delayReduce:slv*0.05};
-  return {msg:`🎼 <b>[브라기의 시 Lv.${slv}]</b> 캐스팅 ${slv*5}%·딜레이 ${slv*5}% 감소! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.bragi=songBuff('bragi',slv,s,p.skills?.['악기 수련']||0);
+  return {msg:`🎼 <b>[브라기의 시 Lv.${slv}]</b> 시전 ${Math.round(b.castReduce*100)}% · 시전 뒤 대기 ${Math.round(b.delayReduce*100)}% 감소! (${b.turns}초)`, type:'level-up'};
 }},
 "타로카드 운명의 수레바퀴":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:5, spCost:(l)=>40, cooldown:6000, emoji:"🃏", desc:"랜덤 타로 카드로 즉사·스턴 등 14가지 효과.", effect(p,s,t,slv){
   const effects=[
@@ -75461,7 +75462,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 바드 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"임기응변":{ rank:2, job:"JOB_BRD", type:"패시브", maxLv:1, spCost:0, emoji:"⏹️", desc:"연주 즉시 종료.", effect:null }
+,"임기응변":{ rank:2, job:"JOB_BRD", type:"패시브", alsoJob:"JOB_DNC", maxLv:1, spCost:0, emoji:"⏹️", desc:"연주 즉시 종료.", effect:null }
 ,"불협화음":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"dissonance", maxLv:5, spCost:(l)=>15+3*l, req:{"임기응변":1}, emoji:"🎵", desc:"30초 동안 3초마다 적 전체에 30+10×Lv 피해. 악기 수련 1레벨마다 Lv만큼 추가. 방어력 무시.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   const song=p.statusEffects.dissonance={turns:30, sec:0, dmg:30+10*slv+slv*(p.skills?.['악기 수련']||0)};
@@ -75479,20 +75480,21 @@ const DB_SKILLS = {
   p.statusEffects.joke={turns:4, sec:0, lv:slv, luk:s.luk||0};
   return {msg:`🥶 <b>[썰렁한 농담 Lv.${slv}]</b> 너무 썰렁하다!`, type:'system'};
 }}
-,"휘파람":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"whistle", maxLv:10, spCost:(l)=>20+4*l, cooldown:10000, req:{"불협화음":3}, emoji:"🎵", desc:"자신의 회피율·완전회피 상승.", effect(p,s,t,slv){
+,"휘파람":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"whistle", maxLv:10, spCost:(l)=>20+4*l, req:{"불협화음":3}, emoji:"🎵", desc:"60초 동안 회피 +Lv, 완전 회피 +Lv의 절반. AGI · LUK · 악기 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.whistle={turns:20+slv*5, flee:slv*5};
-  return {msg:`🎵 <b>[휘파람 Lv.${slv}]</b> FLEE +${slv*5}! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.whistle=songBuff('whistle',slv,s,p.skills?.['악기 수련']||0);
+  return {msg:`🎵 <b>[휘파람 Lv.${slv}]</b> 회피 +${b.flee} · 완전 회피 +${b.pd}%! (${b.turns}초)`, type:'level-up'};
 }}
-,"석양의 어쌔신 크로스":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"sunsetCross", maxLv:10, spCost:(l)=>35+3*l, cooldown:10000, req:{"불협화음":3}, emoji:"🌅", desc:"자신의 ASPD 증가.", effect(p,s,t,slv){
+,"석양의 어쌔신 크로스":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"sunsetCross", maxLv:10, spCost:(l)=>35+3*l, req:{"불협화음":3}, emoji:"🌅", desc:"120초 동안 공격 속도 5+Lv% 상승. AGI · 악기 수련에 따라 추가. 활에는 효과 없음.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.sunsetCross={turns:20+slv*5, rate:slv*0.04};
-  return {msg:`🌅 <b>[석양의 어쌔신 크로스 Lv.${slv}]</b> ASPD ${slv*4}% 상승! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.sunsetCross=songBuff('sunsetCross',slv,s,p.skills?.['악기 수련']||0);
+  return {msg:`🌅 <b>[석양의 어쌔신 크로스 Lv.${slv}]</b> 공격 속도 ${Math.round(b.rate*100)}% 상승! (${b.turns}초)`, type:'level-up'};
 }}
-,"이둔의 사과":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"idunApple", maxLv:10, spCost:(l)=>35+5*l, cooldown:10000, req:{"불협화음":3}, emoji:"🍎", desc:"자신의 MaxHP 증가.", effect(p,s,t,slv){
+,"이둔의 사과":{ rank:2, job:"JOB_BRD", type:"버프", buffKey:"idunApple", maxLv:10, spCost:(l)=>35+5*l, req:{"불협화음":3}, emoji:"🍎", desc:"180초 동안 최대 HP +(5+2×Lv)%, 6초마다 HP 30+5×Lv 회복. VIT · 악기 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.idunApple={turns:20+slv*5, hpBonus:slv*100};
-  return {msg:`🍎 <b>[이둔의 사과 Lv.${slv}]</b> Max HP +${slv*100}! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.idunApple=songBuff('idunApple',slv,s,p.skills?.['악기 수련']||0);
+  healIdun(p,b);
+  return {msg:`🍎 <b>[이둔의 사과 Lv.${slv}]</b> 최대 HP +${b.hpPct}% · 6초마다 HP ${b.heal} 회복! (${b.turns}초)`, type:'level-up'};
 }}
 ,"팽 보이스":{ rank:2, job:"JOB_BRD", type:"액티브", maxLv:1, spCost:20, cooldown:5000, emoji:"📢", desc:"괴성으로 혼란 및 출혈. 보스 무효.", effect(p,s,t,slv){
   
@@ -75549,20 +75551,20 @@ const DB_SKILLS = {
   G.battles.forEach(m=>applyMobStatus(m,'stun',{chance:0.25+slv*0.05,srcLv:p.baseLv,log}));
   return {msg:`😱 <b>[비명지르기 Lv.${slv}]</b> 날카로운 비명!`, type:'system'};
 }}
-,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"humming", maxLv:10, spCost:(l)=>20+2*l, cooldown:10000, req:{"막춤":3}, emoji:"🎶", desc:"범위 내 플레이어 명중률 상승.", effect(p,s,t,slv){
+,"흥얼거림":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"humming", maxLv:10, spCost:(l)=>20+2*l, req:{"막춤":3}, emoji:"🎶", desc:"60초 동안 명중 +(1+2×Lv). DEX · 채찍 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.humming={turns:20+slv*5, hit:slv*5};
-  return {msg:`🎶 <b>[흥얼거림 Lv.${slv}]</b> HIT +${slv*5}! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.humming=songBuff('humming',slv,s,p.skills?.['채찍 수련']||0);
+  return {msg:`🎶 <b>[흥얼거림 Lv.${slv}]</b> 명중 +${b.hit}! (${b.turns}초)`, type:'level-up'};
 }}
-,"행운의 키스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"luckyKiss", maxLv:10, spCost:(l)=>40+3*l, cooldown:10000, req:{"막춤":3}, emoji:"💋", desc:"범위 내 플레이어 크리티컬 확률 상승.", effect(p,s,t,slv){
+,"행운의 키스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"luckyKiss", maxLv:10, spCost:(l)=>40+3*l, req:{"막춤":3}, emoji:"💋", desc:"120초 동안 크리티컬 +(10+Lv)%. LUK · 채찍 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.luckyKiss={turns:20+slv*5, crit:slv*3};
-  return {msg:`💋 <b>[행운의 키스 Lv.${slv}]</b> CRIT +${slv*3}! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.luckyKiss=songBuff('luckyKiss',slv,s,p.skills?.['채찍 수련']||0);
+  return {msg:`💋 <b>[행운의 키스 Lv.${slv}]</b> 크리티컬 +${b.crit}%! (${b.turns}초)`, type:'level-up'};
 }}
-,"당신을 위한 서비스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"serviceForYou", maxLv:10, spCost:(l)=>35+5*l, cooldown:10000, req:{"막춤":3}, emoji:"💝", desc:"범위 내 MaxSP 증가·스킬 SP 소모 감소.", effect(p,s,t,slv){
+,"당신을 위한 서비스":{ rank:2, job:"JOB_DNC", type:"버프", buffKey:"serviceForYou", maxLv:10, spCost:(l)=>35+5*l, req:{"막춤":3}, emoji:"💝", desc:"180초 동안 최대 SP +(15+Lv)%, 스킬 SP 소모 -(20+3×Lv)%. INT · 채찍 수련에 따라 추가.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.serviceForYou={turns:20+slv*5, spBonus:slv*50, spReduce:slv*0.04};
-  return {msg:`💝 <b>[당신을 위한 서비스 Lv.${slv}]</b> MaxSP +${slv*50}, SP소모 ${slv*4}% 감소! (${20+slv*5}턴)`, type:'level-up'};
+  const b=p.statusEffects.serviceForYou=songBuff('serviceForYou',slv,s,p.skills?.['채찍 수련']||0);
+  return {msg:`💝 <b>[당신을 위한 서비스 Lv.${slv}]</b> 최대 SP +${b.spPct}% · SP 소모 ${b.spReduce}% 감소! (${b.turns}초)`, type:'level-up'};
 }}
 ,"매혹의 윙크":{ rank:2, job:"JOB_DNC", type:"액티브", maxLv:1, spCost:40, cooldown:8000, emoji:"😉", desc:"인간형·천사·악마 적이 10초간 스킬을 쓰지 못한다. 성공률 40% + 레벨 차이. 피해를 받으면 풀린다.", effect(p,s,t,slv){
   if(!CHARM_RACES.includes(t.race)) return {msg:`😉 <b>[매혹의 윙크]</b> 인간형·천사·악마에게만 통합니다.`, type:'miss'};
@@ -78690,12 +78692,13 @@ function calcStats(playerOverride){
   if(se.armorResist)   { bonus.elemReduce=Object.assign({},bonus.elemReduce); ['수속성','지속성','화속성','풍속성'].forEach(k=>{ bonus.elemReduce[k]=(bonus.elemReduce[k]||0)+se.armorResist.v; }); } // 불사속성 스크롤
   if(se.berserk)       { bonus.maxHpPct=(bonus.maxHpPct||0)+200; }
   let skillFlee=se.whistle?.flee||0;
+  if(se.whistle?.pd)   { bonus.pd=(bonus.pd||0)+se.whistle.pd; }
   if(se.confined) skillFlee+=10; // 클로즈 컨파인
   if(se.humming)       { bonus.hit+=(se.humming.hit||0); }
   if(se.luckyKiss)     { bonus.crit+=(se.luckyKiss.crit||0); }
   if(se.explosion)     { bonus.crit+=(se.explosion.crit||0); } // 폭기
-  if(se.idunApple)     { bonus.maxHp+=(se.idunApple.hpBonus||0); }
-  if(se.serviceForYou) { bonus.maxSp+=(se.serviceForYou.spBonus||0); }
+  if(se.idunApple)     { bonus.maxHpPct=(bonus.maxHpPct||0)+(se.idunApple.hpPct||0); }
+  if(se.serviceForYou) { bonus.maxSpPct=(bonus.maxSpPct||0)+(se.serviceForYou.spPct||0); }
   if(se.godsBless)     { const cut=Math.round((se.godsBless.holyRes||0)*100); bonus.elemReduce=Object.assign({},bonus.elemReduce); bonus.elemReduce['성속성']=(bonus.elemReduce['성속성']||0)+cut; bonus.raceDmgReduce=Object.assign({},bonus.raceDmgReduce); bonus.raceDmgReduce['악마']=(bonus.raceDmgReduce['악마']||0)+cut; } // 신의 뜻
   if(fx.combat.weaponElement) p.weaponElement=fx.combat.weaponElement; // 찰랑 모자(일시 강화로 무기에 풍속성)
   // 무기 속성 버프 오버라이드 (장비 속성보다 우선)
@@ -78970,7 +78973,7 @@ function calcStats(playerOverride){
   if(se.berserk)     aspdDelay = Math.max(200, Math.floor(aspdDelay * 0.7));
   if(se.thQuicken)   aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.thQuicken.rate||0))));
   if(se.spearQuicken)aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.spearQuicken.rate||0))));
-  if(se.sunsetCross) aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.sunsetCross.rate||0))));
+  if(se.sunsetCross&&p.weaponType!=='활') aspdDelay = Math.max(200, Math.floor(aspdDelay * (1-(se.sunsetCross.rate||0))));
   // 디펜더: 공격이 25-5×레벨 % 느려진다
   if(se.defender&&p.equip?.['방패']) aspdDelay = Math.min(2000, Math.floor(aspdDelay * (1+(se.defender.slow||0))));
   if(se.diamondBody) aspdDelay = Math.min(2000, Math.floor(aspdDelay * 1.25));
@@ -79078,7 +79081,7 @@ function calcStats(playerOverride){
     // P2-A.5: bMatkRate/bUseSPrate 신규 필드. cardMatkPct는 표시/진단용(실제 MATK
     // 반영은 이미 위 matk:totalMAtk에 끝남 -- P1 "단일 calcStats 정본" 원칙 유지).
     // cardSpCostRatePct는 getSkillSpCost()가 직접 읽는 소비 경로다.
-    cardMatkPct:bonus.matkPct, cardSpCostRatePct:bonus.spCostRatePct,
+    cardMatkPct:bonus.matkPct, cardSpCostRatePct:(bonus.spCostRatePct||0)-(se.serviceForYou?.spReduce||0),
     // P0-B: 아이템/카드 효과 집계 원본(ledger/pending/unsupported/events 포함) — P0-C 이후
     // 소비처가 이 값을 재사용한다. calcStats 자신의 위 cardXxx 필드들과 별개로, 집계
     // 출처 추적이 필요한 소비처는 이쪽을 본다.
@@ -79181,8 +79184,6 @@ function getSeStatBonus(p){
   if(se.humming)       { hit+=se.humming.hit||0; }
   if(se.luckyKiss)     { crit+=se.luckyKiss.crit||0; }
   if(se.explosion)     { crit+=se.explosion.crit||0; }
-  if(se.idunApple)     { maxHp+=se.idunApple.hpBonus||0; }
-  if(se.serviceForYou) { maxSp+=se.serviceForYou.spBonus||0; }
   if(se.imposMannus)   { atk+=se.imposMannus.atkBonus||0; matk+=se.imposMannus.matkBonus||0; }
   return {str,agi,vit,int,dex,luk,def,mdef,hit,flee,crit,atk,matk,maxHp,maxSp};
 }
@@ -80095,6 +80096,8 @@ const lastSkillMatchup=new WeakMap();
 function runSkillEffect(skill,p,s,target,lv,trace){
   const prior=activeSkillMatchup;
   activeSkillMatchup=trace;
+  const song=SONGS.find(name=>DB.skills[name]===skill);
+  if(song) p.lastSong={name:song,lv};
   try{return skill.effect(p,s,target,lv);}
   finally{activeSkillMatchup=prior;}
 }
@@ -81060,13 +81063,14 @@ const PASSERBY_DATA = {
     magnificat:    { turns:45, regenMul:2 },
     gloria:        { turns:20, luk:30 },
     imposMannus:   { turns:40, atkBonus:25, matkBonus:25 },
-    whistle:       { turns:70, flee:50 },
-    idunApple:     { turns:70, hpBonus:1000 },
-    bragi:         { turns:70, castReduce:0.5, delayReduce:0.5 },
+    // 노래와 춤: Lv.10에 수련 10, 능력치 보너스는 넣지 않는다
+    get whistle(){ return songBuff('whistle',10,{},10); },
+    get idunApple(){ return songBuff('idunApple',10,{},10); },
+    get bragi(){ return songBuff('bragi',10,{},10); },
     warDrum:       { turns:45, def:25 },
-    humming:       { turns:70, hit:50 },
-    luckyKiss:     { turns:70, crit:30 },
-    serviceForYou: { turns:70, spBonus:500, spReduce:0.4 },
+    get humming(){ return songBuff('humming',10,{},10); },
+    get luckyKiss(){ return songBuff('luckyKiss',10,{},10); },
+    get serviceForYou(){ return songBuff('serviceForYou',10,{},10); },
     overThrust:    { turns:70, rate:0.25 },
     maximizePower: { turns:45, spDrainPerTurn:2 },
     weaponPerfect: { turns:70 },
@@ -81328,7 +81332,7 @@ const BUFF_DEFS = {
   concentration: { emoji:'🎯', name:'집중력 향상',      cat:'positive', desc:'AGI·DEX 증가' },
   gloria:        { emoji:'🍀', name:'글로리아',         cat:'positive', desc:'LUK 대폭 상승' },
   warDrum:       { emoji:'🥁', name:'전장의 북소리',    cat:'positive', desc:'DEF 증가' },
-  whistle:       { emoji:'🎶', name:'휘파람',           cat:'positive', desc:'FLEE 증가' },
+  whistle:       { emoji:'🎶', name:'휘파람',           cat:'positive', desc:'회피 · 완전 회피 증가' },
   dissonance:    { emoji:'🎵', name:'불협화음',         cat:'positive', desc:'3초마다 적 전체에 피해' },
   dontForget:    { emoji:'💃', name:'나를 잊지 말아요', cat:'positive', desc:'적의 걸음이 느려짐' },
   lullaby:       { emoji:'💤', name:'자장가',           cat:'positive', desc:'6초마다 적을 재움' },
@@ -81336,8 +81340,8 @@ const BUFF_DEFS = {
   lokiWail:      { emoji:'🐺', name:'울부짖는 로키',    cat:'positive', desc:'적의 스킬 사용 불가(보스형 제외)' },
   humming:       { emoji:'🎵', name:'흥얼거림',         cat:'positive', desc:'HIT 증가' },
   luckyKiss:     { emoji:'💋', name:'행운의 키스',      cat:'positive', desc:'CRIT 증가' },
-  idunApple:     { emoji:'🍎', name:'이둔의 사과',      cat:'positive', desc:'maxHP 증가' },
-  serviceForYou: { emoji:'💙', name:'당신을 위한 서비스', cat:'positive', desc:'maxSP 증가' },
+  idunApple:     { emoji:'🍎', name:'이둔의 사과',      cat:'positive', desc:'최대 HP 증가 · 6초마다 HP 회복' },
+  serviceForYou: { emoji:'💙', name:'당신을 위한 서비스', cat:'positive', desc:'최대 SP 증가 · SP 소모 감소' },
   imposMannus:   { emoji:'🙌', name:'임포시티오 마누스', cat:'positive', desc:'ATK/MATK 증가' },
   massGrace:     { emoji:'🙏', name:'매스 그레이스',    cat:'positive', desc:'SP 자연회복 증가' },
   magnificat:    { emoji:'💫', name:'마니피캇',         cat:'positive', desc:'SP 자연회복 간격 절반' },
@@ -82096,6 +82100,10 @@ function processTurn(){
             if(better&&buffCandidates.includes(better)&&affordable(better)) continue;
             const key=DB.skills[sn].buffKey;
             if(key&&se[key]&&!(sn==='블레싱'&&(se.curse||se.stone))) continue;
+            if(sn==='앵콜'){
+              const last=p.lastSong&&DB.skills[p.lastSong.name];
+              if(!last||se[last.buffKey]||debuffIsIdle(p.lastSong.name,t,G.battles)) continue;
+            }else if(p.lastSong?.name===sn&&p.lastSong.lv>=effSkills[sn]&&buffCandidates.includes('앵콜')&&affordable('앵콜')) continue; // 절반 값인 앵콜이 대신한다
             if(sn==='마법력 증폭'&&!canFollow(after(sn),false)) continue;
             if(sn==='기리에 엘레이손'&&se.assumptio) continue;
             if(sn==='오토 스펠'&&!canTrigger(effSkills[sn],after(sn),false)) continue;
@@ -86724,7 +86732,7 @@ const _BUFF_VAL_HINTS = {
   blessing:'STR/INT/DEX +수치', agility:'AGI +수치', angelus:'DEF +수치',
   concentration:'AGI·DEX +수치', gloria:'LUK +수치', warDrum:'DEF +수치',
   whistle:'FLEE +수치', humming:'HIT +수치', luckyKiss:'CRIT +수치',
-  idunApple:'MaxHP +수치', serviceForYou:'MaxSP +수치', imposMannus:'ATK/MATK +수치',
+  idunApple:'MaxHP +%', serviceForYou:'MaxSP +%', imposMannus:'ATK/MATK +수치',
   sanctuary:'턴당 HP 회복량', richManKim:'드롭률 보너스(%)',
   thQuicken:'ASPD 감소율 (0~1)', spearQuicken:'ASPD 감소율 (0~1)', sunsetCross:'ASPD 감소율 (0~1)',
   bragi:'시전·딜레이 감소율 (0~1)', suffragium:'시전 감소율 (0~1)',
@@ -86760,8 +86768,8 @@ function buildEditorSE(key, turns, val, p){
     case 'whistle':         return {turns:t, flee:v};
     case 'humming':         return {turns:t, hit:v};
     case 'luckyKiss':       return {turns:t, crit:v};
-    case 'idunApple':       return {turns:t, hpBonus:v};
-    case 'serviceForYou':   return {turns:t, spBonus:v};
+    case 'idunApple':       return {turns:t, hpPct:v};
+    case 'serviceForYou':   return {turns:t, spPct:v};
     case 'imposMannus':     return {turns:t, atkBonus:v, matkBonus:v};
     case 'magnificat':      return {turns:t, regenMul:2};
     case 'massGrace':       return {turns:t, spRegen:v};
@@ -94283,8 +94291,31 @@ function singDissonance(song, mobs, DB) {
 function singLullaby(p, song, mobs, log) {
   mobs.forEach(function (m) { applyMobStatus(m, 'sleep', { chance: (song.int + 100 + Math.floor(Math.random() * 201)) / 1000, srcLv: p.baseLv, log: log }); });
 }
+// 나에게 거는 노래와 춤(pre-re). lesson: 바드는 악기 수련, 댄서는 채찍 수련 레벨. 원작은 부른 사람이 효과를 받지 못하지만 혼자 하는 게임이라 받는다.
+// 이둔의 사과의 최대 HP 식은 고정한 rAthena 커밋에 없어 클래식 위키(idrowiki.org/klasik)의 표를 따랐다.
+function songBuff(key, lv, s, lesson) {
+  var by = function (stat, n) { return Math.floor((s[stat] || 0) / n); }, half = Math.floor(lesson / 2);
+  switch (key) {
+    case 'whistle': return { turns: 60, flee: lv + by('agi', 10) + half, pd: Math.floor((lv + 1) / 2) + by('luk', 30) + Math.floor(lesson / 5) };
+    case 'sunsetCross': return { turns: 120, rate: (5 + lv + by('agi', 20) + half) / 100 };
+    case 'bragi': return { turns: 180, castReduce: (3 * lv + by('dex', 10) + lesson) / 100, delayReduce: ((lv < 10 ? 3 * lv : 50) + by('int', 5) + 2 * lesson) / 100 };
+    case 'idunApple': return { turns: 180, sec: 0, hpPct: 5 + 2 * lv + by('vit', 10) + lesson, heal: 30 + 5 * lv + by('vit', 2) + 5 * lesson };
+    case 'humming': return { turns: 60, hit: 1 + 2 * lv + by('dex', 10) + lesson };
+    case 'luckyKiss': return { turns: 120, crit: 10 + lv + by('luk', 10) + lesson / 2 };
+    case 'serviceForYou': return { turns: 180, spPct: 15 + lv + by('int', 10) + half, spReduce: 20 + 3 * lv + by('int', 10) + half };
+  }
+}
+function healIdun(p, song) {
+  var heal = p.statusEffects.berserk ? 0 : Math.min(song.heal, p.maxHp - p.hp);
+  if (heal > 0) p.hp += heal;
+  return Math.max(0, heal);
+}
 function tickSongs(p, mobs, DB, log, record) {
-  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke;
+  var se = p.statusEffects || {}, a = se.dissonance, b = se.lullaby, c = se.joke, d = se.idunApple;
+  if (d && d.heal && (d.sec = (d.sec || 0) + 1) % 6 === 0 && d.sec < 180) {
+    var heal = healIdun(p, d);
+    if (heal) log('🍎 이둔의 사과로 HP ' + heal + ' 회복.', 'heal');
+  }
   if (a && ++a.sec % 3 === 0 && a.sec < 30) {
     var sum = singDissonance({ dmg: a.dmg, record: record }, mobs, DB);
     if (sum) log('🎵 <b>[불협화음]</b> <span class="hl-dmg">' + sum + '</span> 피해', 'dmg-dealt');
@@ -94990,6 +95021,7 @@ function hiddenStrike(p,s,t,reserve){
 function combatSkillBlock(name,skill,p,s,t){
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
+  if(name==='앵콜'){ const reason=encoreBlock(p); if(reason) return reason; }
   if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
   if(name==='정신구 한꺼번에 모으기'&&spheres>=5) return '기 구체가 이미 5개입니다.';
   if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';
@@ -95699,6 +95731,18 @@ function potionPitcherHeal(p,s,lv){
 }
 const CP_SLOTS={cpHelm:['투구_상단','상단 투구'],cpShield:['방패','방패'],cpArmor:['갑옷','갑옷'],cpWeapon:['무기','무기']};
 // 쓸 수 없거나 재료만 버리게 되는 때
+// 앵콜: 마지막으로 부른 노래를 SP 절반으로 다시 부른다
+var SONGS = ['휘파람', '석양의 어쌔신 크로스', '브라기의 시', '이둔의 사과', '불협화음', '흥얼거림', '행운의 키스', '당신을 위한 서비스', '나를 잊지 말아요', '막춤',
+  '자장가', '울부짖는 로키', '영원의 혼돈', '불사신 지그프리드', '김서방 돈벌었네', '전장의 북소리', '니벨룽겐의 반지'];
+function encoreCost(p) {
+  var last = p && p.lastSong, song = last && DB.skills[last.name];
+  return song ? Math.max(1, Math.floor((typeof song.spCost === 'function' ? song.spCost(last.lv) : song.spCost) / 2)) : 1;
+}
+function encoreBlock(p) {
+  var last = p.lastSong;
+  if (!last || !DB.skills[last.name]) return '다시 부를 노래가 없습니다.';
+  return ((p.skills && p.skills[last.name]) || 0) < last.lv ? last.name + ' Lv.' + last.lv + '을 배워야 합니다.' : '';
+}
 function alchemyBlock(name,skill,p,s,t){
   const cp=CP_SLOTS[skill.buffKey], se=p.statusEffects||{};
   const homun=typeof homunSkillBlock==='function'&&homunSkillBlock(name,p);
