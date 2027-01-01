@@ -44,4 +44,6 @@ for (const [o, d] of Object.entries({ 핸드액스: '액스', '레더 윕': '로
 assert.strictEqual(mig('+5 그레이트소드 [2] <드레이크>'), '+5 슬레이어 [2] <드레이크>'); assert.strictEqual(items['앨리스의 앞치마'].type, '잡템');
 for (const k of ['오크 로드의 갑옷', '붉은 머리띠']) assert(items[k] && !mons.some(m => k in m.drops), k);
 for (const n of Object.values(data('data/db-npcs.json'))) if (n.sells) { assert.strictEqual(new Set(n.sells).size, n.sells.length, n.map); n.sells.forEach(k => assert(items[k], '파는 물건 ' + k)); }
+// 9. 한국 서버 이름: 엠펠리움, 타나토스 타워 카드(박힌 카드도)
+for (const [o, d] of [['엠페리움', '엠펠리움'], ['지키는 자 카드', '신벌의 대행자 카드'], ['신벌의대행자 카드', '신벌의 대행자 카드'], ['안식을주는자 카드', '안식을 주는 자 카드'], ['+7 메일 [1] <안식을주는자>', '+7 메일 [1] <안식을 주는 자>'], ['클립 [1] <지키는 자>', '클립 [1] <신벌의 대행자>']]) { assert.strictEqual(mig(o), d); assert.strictEqual(mig(d), d); }
 console.log('OK - 아이템 이름 합치기', Object.keys(ctx.A).length, '개 이름표');

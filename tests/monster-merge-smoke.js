@@ -38,4 +38,15 @@ assert.strictEqual(once['boss:173'].id, '173'); assert.deepStrictEqual(Object.ke
 assert(Object.entries(pilot).some(([id, m]) => /^gl_/.test(id) && m.spawns.some(s => String(s[0]) === '296')), '글래스트 헤임 앨리스');
 assert(items['타니 아가씨 카드'] && items['타니 아가씨 인형'] && !items['타니아 가씨 카드'] && !items['타니아가씨인형']);
 assert('타니 아가씨 카드' in Object.values(monsters).find(m => m.name === '타니 아가씨').drops);
+// 타나토스 타워 몬스터는 한국 서버 이름, 원작에 없던 은총받은 자는 어디에도 나오지 않는다 (2027-01-01)
+{
+  const J = f => JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'source', 'data', f), 'utf8'));
+  const M = J('db-monsters.json'), I = J('db-items.json'), maps = J('db-maps.json'), pilot = J('db-prt-pilot.json'), t12 = (pilot.maps || pilot).tha_t12;
+  assert.deepStrictEqual(t12.spawns.map(x => M[x[0]].name).sort(), ['감시하는 자', '신벌의 대행자', '안식을 주는 자', '위로하는 자', '플라즈마(노랑)']);
+  const led = { '지키는 자': 2, '신벌의 대행자': 1, '안식을주는자': 3, '미스트리스 오브 셸터': 1, '플라즈마(유령)': 4 }; ctx.migrateMonsterLedger(led); ctx.migrateMonsterLedger(led);
+  assert.deepStrictEqual({ ...led }, { '신벌의 대행자': 3, '안식을 주는 자': 4, '플라즈마(노랑)': 4 });
+  assert(!M[318] && !Object.values(maps).some(m => (m.monsters || []).includes(318)));
+  assert(I['성스러운왕관'] && I['은총받은 자 카드'], '이미 가진 것은 쓸 수 있다');
+  for (const m of Object.values(M)) for (const k in m.drops) assert(I[k], m.name + ' ' + k);
+}
 console.log('monster-merge-smoke OK');

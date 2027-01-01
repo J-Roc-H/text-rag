@@ -213,7 +213,7 @@ assert.deepStrictEqual(['abbey02', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fi
   assert(api.getMap('moc_fild22').monsters.includes(337));
   // 옛 배치로 남은 지역에도 보스가 일반 출현하지 않는다
   Object.entries(DB.maps).forEach(([k, m]) => (m.monsters || []).forEach((x) => assert(DB.monsters[x].hp < 500000, `${k}: ${DB.monsters[x].name}`)));
-  [254, 427, 296, 318].forEach((m) => assert(home(m), `${m} 출현지 없음`));
+  [254, 427, 296].forEach((m) => assert(home(m), `${m} 출현지 없음`));
 }
 // 게페니아(2026-12-12): 게펜 분수 → 1~4층 무작위(원작 스크립트) = 게펜 ↔ 네 층 모두, 층끼리 1↔2·4, 2↔3, 3↔4
 for (const [a, b] of [['게펜', 'gefenia01'], ['게펜', 'gefenia02'], ['게펜', 'gefenia03'], ['게펜', 'gefenia04'],
@@ -273,7 +273,7 @@ for (const [a, b] of [['로컬라이징 투어', 'ayo_fild01'], ['ayo_fild01', '
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 assert.strictEqual(api.getMap('ayo_dun02').hasMvp, 541);
 assert(api.getMap('ayo_dun02').monsters.includes(369) && api.getMap('ayo_dun01').monsters.includes(427));
-[204, 254, 288, 318].forEach((m) => assert(api.getMap('포트말라야').monsters.includes(m), `${m} 임시 출현지`));
+[204, 254, 288].forEach((m) => assert(api.getMap('포트말라야').monsters.includes(m), `${m} 임시 출현지`));
 for (const [old, id] of [['슈발츠발드 국경', 'yuno_fild01'], ['유노 필드', 'yuno_fild04']]) assert.strictEqual(api.mapKey(old), id, old);
 for (const [old, id] of [['게펜 필드', 'gef_fild00'], ['오크 마을', 'gef_fild10'], ['오크 던전 1층', 'orcsdun01'], ['게펜 지하 던전 최하층', 'gef_dun02']]) assert.strictEqual(api.mapKey(old), id, old);
 
