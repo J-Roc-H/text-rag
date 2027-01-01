@@ -16,7 +16,7 @@ assert.deepStrictEqual(Object.keys(by).filter(o => by[o].length > 1), ['1920']);
 const names = Object.values(monsters).map(m => m.name); assert.strictEqual(new Set(names).size, names.length);
 
 // 2. 옮길 곳이 실제로 있고, 옛 이름·번호는 남지 않는다. 한 번에 끝난다(연쇄 없음)
-assert.strictEqual(Object.keys(ctx.I).length, 50);
+assert.strictEqual(Object.keys(ctx.I).length, 52);
 for (const [o, to] of Object.entries(ctx.I)) assert(!monsters[o] && monsters[to], `${o}->${to}`);
 for (const [o, to] of Object.entries(ctx.N)) assert(!names.includes(o) && names.includes(to) && !ctx.N[to], `${o}->${to}`);
 for (const [k, m] of [...Object.entries(maps), ...Object.entries(pilot)]) for (const id of [...(m.monsters || []), ...(m.spawns || []).map(s => s[0]), ...(m.hasMvp ? [m.hasMvp] : [])]) assert(monsters[id], `${k}: ${id}`);
@@ -29,6 +29,11 @@ assert.deepStrictEqual(k, { '리프캣': 7, '세비지': 7, '레드 페러스': 
 // 카드와 함께 한국 서버 이름으로 바꾼 몬스터 (2027-01-01)
 { const g = { '파밀리어': 2, '미라': 1, '카하오': 4, '카호': 1, '스노우어': 2, '설인': 3, '어쌔신크로스 에레메스(일반)': 1, '어쌔신크로스 에레메스': 6 }; ctx.migrateMonsterLedger(g); ctx.migrateMonsterLedger(g);
   assert.deepStrictEqual(g, { '퍼밀리어': 2, '미이라': 1, '카호': 5, '스노이어': 5, '에레메스 가일': 1, '어쌔신크로스 에레메스': 6 }); }
+
+// 지어스→가이아스, 키키모라→우자스 (2027-01-01)
+{ const g = { '지어스': 3, '가이아스': 4, '키키모라': 2 }; ctx.migrateMonsterLedger(g); ctx.migrateMonsterLedger(g); assert.deepStrictEqual(g, { '가이아스': 7, '우자스': 2 });
+  for (const n of ['개미 지옥 1층', '개미 지옥 2층']) assert(maps[n].monsters.includes(484), n);
+  for (const n of ['포트말라야', '스플렌디드 필드']) assert.strictEqual(maps[n].monsters.filter(x => x === 287).length, 1, n); }
 
 // 4. 보스 기록: 횟수 합산, 처음은 이른 쪽, 마지막·재출현은 늦은 쪽
 const d = { 'boss:158': { type: 'boss', id: '158', maps: ['가'], sightings: 2, charges: 1, defeats: 1, firstSeenAt: 10, lastSeenAt: 90, lastDefeatAt: null, respawnAt: 50, priorityPending: false },

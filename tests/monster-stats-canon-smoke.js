@@ -24,13 +24,12 @@ assert(Object.keys(ref.stats).length >= 460);
 // 기준표가 없는 것은 원작 형태를 가릴 수 없는 모로크 현신 셋뿐(천사형=1918, 모로크 인카네이션=1920)
 assert.deepStrictEqual(Object.keys(pairs).filter(id => !ref.stats[id]).sort(), ['335', '336', '337']);
 
-// 지도에 나오는 몬스터는 모두 종족이 있다(종족 추가 피해·저항이 걸리도록). 지어스=Giearth, 키키모라=Uzhas
+// 지도에 나오는 몬스터는 모두 종족이 있다(종족 추가 피해·저항이 걸리도록)
 const races = '무형 언데드 동물 식물 곤충 어류 악마 인간형 천사 드래곤'.split(' ');
 const placed = new Set(Object.values(read('source/data/db-maps.json')).flatMap(m => m.monsters || []).map(x => String(x.id || x)));
 for (const m of Object.values(pilot)) m.spawns.forEach(s => placed.add(String(s[0])));
 assert.ok(placed.size > 300); assert.deepStrictEqual([...placed].filter(id => mons[id] && !races.includes(mons[id].race)).map(id => mons[id].name), [], '종족이 없거나 낯선 몬스터');
-assert.deepStrictEqual(['132', '228', '254', '288', '325', '392'].map(id => mons[id].race), ['악마', '인간형', '동물', '인간형', '무형', '곤충']);
-for (const [a, b] of [['132', '484'], ['288', '287']]) assert.deepStrictEqual([ref.stats[a], mons[a].inflict], [ref.stats[b], mons[b].inflict]);
+assert.deepStrictEqual(['228', '254', '325', '392'].map(id => mons[id].race), ['인간형', '동물', '무형', '곤충']);
 
 // 상태이상과 능력치가 같은 원작 몬스터를 본다
 for (const [id, p] of Object.entries(inflict)) if (pairs[id]) assert.strictEqual(p[0], pairs[id][0], `${mons[id].name} 상태이상 짝`);

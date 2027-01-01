@@ -21,6 +21,7 @@ for (const [o, aegis] of Object.entries(MERGED)) {
 // 앞서 정리한 빈 카드도 박힌 채로 이관된다. 이름표의 카드 짝은 모두 카드로 끝난다
 assert.strictEqual(ctx.migrateItemKey('나이프 [3] <드롭스>'), '나이프 [3] <드롭프스>');
 for (const [o, c] of Object.entries(ctx.A)) if (o.endsWith(' 카드') && o !== '출입 카드') assert(c.endsWith(' 카드') && items[c], o);
+assert.strictEqual(ctx.migrateItemKey('+4 헬름 [1] <지어스>'), '+4 헬름 [1] <가이아스>'); assert.strictEqual(ctx.migrateItemKey('키키모라 카드'), '우자스 카드');
 // 카드가 아닌 옛 이름과 같은 글자가 박혀 있어도 건드리지 않는다
 assert.strictEqual(ctx.migrateItemKey('나이프 [3] <안경>'), '나이프 [3] <안경>');
 assert.deepStrictEqual(['조개', '하티', '고블린스팀라이더'].map(n => Object.keys(monsters.find(m => m.name === n).drops).find(k => k.endsWith(' 카드'))), ['조개 카드', '하티 카드', '고블린스팀라이더 카드']);
@@ -31,7 +32,7 @@ assert.deepStrictEqual(['조개', '하티', '고블린스팀라이더'].map(n =>
   const s = wear(ctx.migrateItemKey('나이프 [3] <쉘피쉬>')), base = wear('나이프 [3]');
   assert.strictEqual(s.itemEffects.combat.mobAtk['게'], 30); assert.strictEqual(s.itemEffects.pending.length, 0); assert(s.baseAtk + s.weaponAtk > base.baseAtk + base.weaponAtk);
   // 3. 원작 짝이 없는 카드는 효과가 없고, 설명도 그렇게 말한다. 은총받은 자만 명중 +15가 작동한다
-  const none = Object.keys(items).filter(k => items[k].type === '카드' && !ref[k]); assert.strictEqual(none.length, 35);
+  const none = Object.keys(items).filter(k => items[k].type === '카드' && !ref[k]); assert.strictEqual(none.length, 33);
   for (const k of none) {
     const hit = wear(`나이프 [3] <${k.replace(/ 카드$/, '')}>`); const diff = ['str', 'agi', 'vit', 'int', 'dex', 'luk', 'hit', 'flee', 'maxHp', 'maxSp', 'baseAtk', 'weaponAtk', 'matk', 'hardDef'].filter(f => hit[f] !== base[f]);
     if (k === '은총받은 자 카드') { assert.deepStrictEqual(diff, ['hit']); assert(items[k].desc.includes('명중 +15')); } else { assert.deepStrictEqual(diff, [], k); assert(/효과가 없/.test(items[k].desc), k); }

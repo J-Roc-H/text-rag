@@ -273,7 +273,7 @@ for (const [a, b] of [['로컬라이징 투어', 'ayo_fild01'], ['ayo_fild01', '
   assert(linked(a, b) && linked(b, a), `${a} <-> ${b}`);
 assert.strictEqual(api.getMap('ayo_dun02').hasMvp, 541);
 assert(api.getMap('ayo_dun02').monsters.includes(369) && api.getMap('ayo_dun01').monsters.includes(427));
-[204, 254, 288].forEach((m) => assert(api.getMap('포트말라야').monsters.includes(m), `${m} 임시 출현지`));
+[204, 254, 287].forEach((m) => assert(api.getMap('포트말라야').monsters.includes(m), `${m} 임시 출현지`));
 for (const [old, id] of [['슈발츠발드 국경', 'yuno_fild01'], ['유노 필드', 'yuno_fild04']]) assert.strictEqual(api.mapKey(old), id, old);
 for (const [old, id] of [['게펜 필드', 'gef_fild00'], ['오크 마을', 'gef_fild10'], ['오크 던전 1층', 'orcsdun01'], ['게펜 지하 던전 최하층', 'gef_dun02']]) assert.strictEqual(api.mapKey(old), id, old);
 
