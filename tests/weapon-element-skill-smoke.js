@@ -20,7 +20,7 @@ function dmg(name, weapon, element, lv) {
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) <= Math.max(12, b * 0.01), `${msg}: ${a} ≠ ${b}`);
 
 const WEAPON = '볼링 배쉬,오토 카운터,소닉 블로우,육합권,배쉬,더블 스트레이핑,애로우 샤워,애로우 리펠,화살 감아 던지기,연환전신장,맹룡과강,그림투스,백 스탭,기습,인티미데이트,매머나이트,피어스,스피어 스텝,창 부메랑,브랜디쉬 스피어,차지 어택,탄지신통,진검백파도,발경,차지 애로우,팬타즈믹 애로우,뮤지컬 스트라이크,베넘 스플래셔'.split(',');
-const NEUTRAL = '아수라 패황권,쉴드 부메랑,쉴드 차지,침투경,베넘 나이프,블리츠 비트,애시드 테러,돌 던지기,해머폴'.split(',');
+const NEUTRAL = '아수라 패황권,쉴드 부메랑,쉴드 차지,침투경,베넘 나이프,블리츠 비트,애시드 테러,돌 던지기'.split(',');
 WEAPON.forEach(n => {
   const base = dmg(n, '무속성', '무속성', 1).d; assert.ok(base > 0, n);
   assert.strictEqual(dmg(n, '무속성', '유령속성', 3).d, 0, n + ': 무속성 무기는 유령 3레벨에 0');

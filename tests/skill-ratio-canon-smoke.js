@@ -1,0 +1,39 @@
+'use strict';
+// 물리 스킬의 피해 배율이 레벨마다 원작과 같은지: 실제 스킬 코드를 돌려 본다 (2027-01-01)
+const assert = require('assert'), fs = require('fs'), { html } = require('./_item-effect-harness');
+const src = fs.readFileSync('source/item-effects.js', 'utf8'), ref = JSON.parse(fs.readFileSync('source/reference/rathena-pre-re/skill-ratio.json', 'utf8')).skills;
+const DB = { elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]), items: { 가드: { def: 3, weight: 30 } } }, G = { battles: [] };
+const parse = k => { const m = k.match(/^(?:\+(\d+) )?(.*)$/); return { base: DB.items[m[2]], refine: Number(m[1] || 0) }; };
+function make(name) {
+  const at = html.indexOf('"' + name + '":{ rank:'); assert(at >= 0, name);
+  for (let e = html.indexOf('}}', at); ; e = html.indexOf('}}', e + 1)) { try { const code = html.slice(html.indexOf('{', at), e + 2); return new Function('G', 'DB', 'log', 'parseItem', 'renderMonsters', src + '\nreturn ' + code + ';')(G, DB, () => {}, parse, () => {}); } catch (x) { assert(e - at < 4000, name + x); } }
+}
+function hit(name, lv, { mob = {}, pl = {}, st = {} } = {}) {
+  const m = { element: '무속성', elementLv: 1, race: '무형', size: '중형', def: 0, softDef: 0, vit: 0, luk: 0, lv: 1, hp: 1e9, currentHp: 1e9, statusEffects: {}, ...mob };
+  G.battles = [m];
+  make(name).effect({ baseLv: 50, zeny: 1e6, weaponElement: '무속성', equip: {}, skills: {}, statusEffects: {}, ...pl }, { baseAtk: 10000, weaponAtk: 0, matk: 10000, dex: 50, itemEffects: null, ...st }, m, lv);
+  return Math.round(1e9 - m.currentHp) / 100;
+}
+for (const [n, [, want]] of Object.entries(ref)) want.forEach((w, i) => assert(Math.abs(hit(n, i + 1) - w) < 0.05, `${n} Lv.${i + 1}: ${hit(n, i + 1)} ≠ ${w}`));
+// 기준표에 없는 물리 스킬은 까닭이 있어야 한다
+const own = { 육합권: '몽크', '아수라 패황권': '몽크', 연환전신장: '몽크', 맹룡과강: '몽크', 침투경: '몽크', 탄지신통: '몽크', 진검백파도: '몽크', 발경: '몽크', '애로우 리펠': '원작에 없음', '토마호크 던지기': '장비 전용', 인베넘: '고정 피해', '쉴드 부메랑': '아래', 해머폴: '아래' };
+const all = [...html.matchAll(/^ *,?\s*"([^"\n]+)":\s*\{ rank:\d[^\n]*?damageType:"physical"/gm)].map(m => m[1]);
+assert.deepStrictEqual(all.filter(n => !ref[n] && !own[n]), []); assert.strictEqual(all.length, Object.keys(ref).length + Object.keys(own).length);
+// 조건에 따라 달라지는 배율
+assert.strictEqual(hit('소닉 블로우', 10, { pl: { skills: { '소닉 가속': 1 } } }), 880);
+assert.deepStrictEqual([1, 2, 3, 4, 5, 9].map(distance => hit('브랜디쉬 스피어', 10, { mob: { distance } })), [562, 562, 525, 450, 300, 300]);
+assert.deepStrictEqual([1, 3, 4, 7, 10, 13, 20].map(distance => hit('차지 어택', 1, { mob: { distance } })), [100, 100, 200, 300, 400, 500, 500]);
+assert.deepStrictEqual([1, 2].map(distance => hit('매그넘 브레이크', 10, { mob: { distance } })), [300, 200]);
+assert.strictEqual(hit('백 스탭', 10, { pl: { weaponType: '활' } }), 400);
+assert.strictEqual(hit('베넘 스플래셔', 10, { pl: { skills: { '포이즌 리액트': 10 } } }), 1200);
+assert.deepStrictEqual(['소형', '중형', '대형'].map(size => hit('피어스', 10, { mob: { size } })), [200, 400, 600]);
+assert.strictEqual(hit('오토 카운터', 5, { mob: { def: 90, softDef: 500 } }), 100, '크리티컬이라 방어력을 무시한다');
+assert.strictEqual(hit('그림투스', 5, { pl: { statusEffects: { hiding: { turns: 5 } } } }), 200);
+// 쉴드 부메랑: (능력치 ATK + 방패 무게 + 제련×4)에서 방어력을 먼저 빼고 배율을 곱한다
+assert.strictEqual(hit('쉴드 부메랑', 5, { st: { baseAtk: 100 }, pl: { equip: { 방패: '+5 가드' } } }) * 100, 375);
+assert.strictEqual(hit('쉴드 부메랑', 5, { st: { baseAtk: 100 }, pl: { equip: { 방패: '+5 가드' } }, mob: { def: 50, softDef: 5 } }) * 100, 175);
+// 해머폴은 피해가 없고, 자동 사냥은 이미 기절했거나 기절하지 않는 적에게 쓰지 않는다
+assert.strictEqual(hit('해머폴', 5), 0);
+const idle = new Function(src + '\nreturn debuffIsIdle;')();
+assert.strictEqual(idle('해머폴', { statusEffects: { stun: 3 } }, []), true); assert.strictEqual(idle('해머폴', { statusEffects: {} }, []), false);
+console.log('OK - 물리 스킬 배율', Object.keys(ref).length, '종 원작과 일치');

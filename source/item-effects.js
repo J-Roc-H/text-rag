@@ -984,6 +984,7 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
   if (name === '민첩성 감소') return _mobHas(m, 'decAgi');
   if (name === '스트립 헬름') return _mobHas(m, 'stripHelm') || _mobHas(m, 'fullStrip');
+  if (name === '해머폴') return _mobHas(m, 'stun') || isBossType(m);
   if (name === '턴 언데드') return mobElem(m) !== '불사속성';
   return false;
 }
@@ -1456,6 +1457,11 @@ function rolledAttack(s,se,szP,isC,random,freeShot){
   const weapon=isC||se.maximizePower?power:attackRoll(s.weaponMin??power,power,random);
   const arrow=freeShot?0:isC?ammo:attackRoll(0,ammo,random);
   return s.baseAtk+(s.weaponAtk-power-ammo)+Math.floor((weapon+arrow)*szP);
+}
+// 브랜디쉬 스피어(pre-re): 앞 두 칸은 4·7·10레벨마다 1/2·1/4·1/8씩 더 얹고, 한 칸 멀어질 때마다 한 단계씩 줄어든다
+function brandishRatio(lv,distance){
+  const r=100+20*lv, steps=(lv>3)+(lv>6)+(lv>9)-Math.max(0,(distance||1)-2);
+  return r+[2,4,8].slice(0,Math.max(0,steps)).reduce((a,d)=>a+Math.floor(r/d),0);
 }
 function skillAttack(p,s,t,DB,freeShot=false){
   const se=p.statusEffects||{};
