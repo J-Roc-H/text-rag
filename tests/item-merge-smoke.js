@@ -31,8 +31,8 @@ const like = (k, o) => { for (const x in o) assert.deepStrictEqual(items[k][x], 
 like('실크 로브', { def: 3, mdef: 10, weight: 40, slots: 1 }); like('실버 로브', { def: 4, weight: 70 }); like('코이프', { def: 5, reqLv: 65 }); like('배틀액스', { atk: 80, buy: 5400, weaponLv: 1, slots: 4 });
 like('롱기누스의 창', { weight: 250, wType: '창', hands: 2 }); like('양장본', { wType: '책', str: 3, dex: 2 }); like('포츈소드', { atk: 90, perfectFlee: 20 }); like('햇', { def: 2, slots: 1, type: '투구_상단' }); like('조각 케이크', { healMin: 270, healMax: 330 });
 assert(items['커너투스 카드'].target === '갑옷' && items['루드 카드'].target === 'Accessory');
-// 6. 500z짜리를 사서 비싸게 되파는 길이 없다: 상점에는 카타나가 있고 투 핸드 소드는 팔지 않는다
-const shops = JSON.stringify([data('data/db-npcs.json'), data('data/db-shops.json')]); assert(shops.includes('"카타나"') && !shops.includes('투핸드소드') && !shops.includes('투 핸드 소드'));
+// 6. 500z짜리를 사서 비싸게 되파는 길이 없다: 옛 이름 투핸드소드(지금의 카타나)를 상점이 팔지 않는다
+const shops = JSON.stringify([data('data/db-npcs.json'), data('data/db-shops.json')]); assert(shops.includes('"카타나"') && !shops.includes('투핸드소드'));
 // 7. 두 이름이던 원작 장비 10쌍: 적힌 슬롯과 박힌 카드는 그대로 두고 이름만 합친다. 수치는 몬스터가 떨어뜨리는 원작 판
 for (const [o, d] of [['+7 팔치온 [4] <드레이크>', '+7 폴쳔 [4] <드레이크>'], ['링포밀 세이버 [3]', '환두태도 [3]'], ['자블린', '쟈벨린'], ['기사란 [3]', '귀삼 [3]'], ['+4 란스', '+4 랜스'], ['천상의로브 [1]', '천상의 날개 [1]'], ['목보호대 [1]', '천상의 날개 [1]'],
   ['바이킹헬름', '오크족 헬름'], ['오크족헬름 [1] <드롭스>', '오크족 헬름 [1] <드롭프스>'], ['스카풀라 [1]', '스캐퓰러 [1]'], ['미스터 스마일', '스마일'], ['족쇠', '족쇄']]) { assert.strictEqual(mig(o), d); assert.strictEqual(mig(d), d); }

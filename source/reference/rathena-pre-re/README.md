@@ -103,3 +103,12 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | 내용 | 게임 몬스터 269종의 원작 짝(`pairs`: 원작 ID·AegisName·짝 근거)과 그 몬스터의 상태이상 스킬 줄(`mobs`), 스킬별 사거리·지속시간(`skills`) |
 | 짝 확인 | 레벨·HP·경험치 일치(지문), 크기, 한글화 표의 확정 이름, 자기 카드. 여러 후보가 남은 몬스터는 넣지 않았다 |
 | 쓰는 곳 | `tools/build_mob_inflict.py` -> `source/data/db-monsters.json`의 `inflict`, `tests/mob-inflict-smoke.js`가 대조한다 |
+
+## shop-canon.json (2027-01-01 추가, 상점 판매품·가격·요구 레벨)
+
+| 항목 | 값 |
+|---|---|
+| source | https://github.com/rathena/rathena `npc/merchants/shops.txt`, `npc/pre-re/merchants/shops.txt`, `db/pre-re/item_db_equip.yml`, `item_db_usable.yml` |
+| commit | `e985006171d2eb320ee512a653f4c83aea3d81b6` |
+| 내용 | 장비·소모품의 원작 번호·구매가·판매가·요구 레벨(`base`), 도시별 원작 판매품(`shops`), 원작에 없지만 남긴 판매품(`keep`) |
+| 쓰는 곳 | `tests/shop-canon-smoke.js`가 `db-items.json`·`db-npcs.json`과 대조한다 |

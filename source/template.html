@@ -8559,6 +8559,7 @@ function useItem(n,auto=false){
   if(playerHeldBy(p)){ if(!auto) log(`${playerBad(DB,playerHeldBy(p)).emoji} 움직일 수 없어 아이템을 쓸 수 없습니다.`,'warning'); return false; }
   if(it.type==='소모품'&&it.notWorking){ if(!auto) log(`${it.emoji||'📦'} <b>${n}</b> — 아직 효과가 준비되지 않아 쓰지 않았습니다.`,'warning'); return false; }
   if(isBerserk(p)){ if(!auto) log('💢 버서크 상태에서는 아이템을 쓸 수 없습니다.','warning'); return false; }
+  if(it.type==='소모품'&&(it.reqLv||0)>p.baseLv){ if(!auto) log(`⚠️ <b>${n}</b> — Lv.${it.reqLv} 이상만 사용 가능`,'warning'); return false; }
   if(it.type==='소모품'&&G.itemCooldowns[n]&&now<G.itemCooldowns[n]){if(!auto)log(`⏳ 쿨타임 중`,'warning');return false;}
   p.inventory[n]--; if(p.inventory[n]<=0)delete p.inventory[n];
   if(!p.statusEffects)p.statusEffects={};
@@ -8613,7 +8614,6 @@ function useItem(n,auto=false){
     p.hp=Math.max(1,p.hp); renderMonsters();
   }
   else if(it.effect==='aspd'){
-    if(p.baseLv<40){log(`⚠️ Lv.40 이상만 사용 가능`,'warning');p.inventory[n]=(p.inventory[n]||0)+1;return false;}
     p.statusEffects.aspdBuff={rate:it.aspdRate||0.15,turns:90};
     log(`⚡ <b>${n}</b> 공격속도 ${Math.round((it.aspdRate||0.15)*100)}% 증가 (90턴)`,'level-up');G.itemCooldowns[n]=now+5000;
   }
@@ -8739,6 +8739,9 @@ function resolveEquipSlot(p, i){
     }
   }
 
+  if((i.reqLv||0) > (p.baseLv||1)) // 원작 EquipLevelMin. 이미 차고 있는 장비는 벗기지 않는다
+    return { slot: i.type, blocked: true, reason: `요구 레벨 <b>${i.reqLv}</b> — 지금은 Lv.${p.baseLv||1}이라 장착할 수 없습니다.` };
+
   let targetSlot = i.type;
   // 장신구 자동 슬롯 배정 로직 (DB type은 'Accessory' 대문자) — 악세1이 비어 있으면
   // 악세1, 아니면(이미 채워져 있으면) 악세2. 사용자가 고르는 구조가 아니므로 비교 UI도
@@ -8774,6 +8777,19 @@ function applyCandidateEquip(equip, targetSlot, itemKey, i){
   return { prevAtSlot: prevAtSlot, shieldRemoved: shieldRemoved, weaponRemoved: weaponRemoved };
 }
 
+/** 요구 레벨 검사가 생기기 전부터 차고 있던 장비는 벗으면 다시 못 찬다 — 벗기 전에 한 번 묻는다 */
+function confirmOverLevelOff(keys){
+  let p=G.player, over=keys.filter(Boolean).filter(k=>((parseItem(k)||{}).base||{}).reqLv>(p.baseLv||1));
+  if(!over.length || typeof confirm!=='function') return true;
+  return confirm(`${over.map(k=>`${k}(요구 레벨 ${parseItem(k).base.reqLv})`).join(', ')} — 지금 벗으면 그 레벨이 될 때까지 다시 장착할 수 없습니다. 벗을까요?`);
+}
+/** 장비 요구 레벨 표시. 모자라면 빨갛게 */
+function reqLvHtml(it){
+  if(!it||!(it.reqLv>1)) return '';
+  let ok=(G.player.baseLv||1)>=it.reqLv;
+  return `<span style="font-size:10px;color:${ok?'var(--text-dim)':'var(--red)'};">요구 레벨 ${it.reqLv}${ok?'':' (부족)'}</span>`;
+}
+
 function equipItem(k){
   let p=G.player;
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
@@ -8789,6 +8805,8 @@ function equipItem(k){
 
   // 수량 가드: 인벤에 없으면 장착 불가
   if((p.inventory[k]||0) <= 0){ log(`⚠ ${k}${josa(k,'이가')} 인벤토리에 없습니다.`, 'error'); return; }
+  { let next=Object.assign({},p.equip); applyCandidateEquip(next,targetSlot,k,i); // 이번에 벗겨질 것들
+    if(!confirmOverLevelOff(Object.keys(p.equip).filter(s=>p.equip[s]!==next[s]).map(s=>p.equip[s]))) return; }
 
   let { prevAtSlot, shieldRemoved, weaponRemoved } = applyCandidateEquip(p.equip, targetSlot, k, i);
   if(prevAtSlot) p.inventory[prevAtSlot]=(p.inventory[prevAtSlot]||0)+1;
@@ -8811,6 +8829,7 @@ function unequipItem(type){
   if(isBerserk(p)){ log('💢 버서크 상태에서는 장비를 바꿀 수 없습니다.','warning'); return; }
   if(p.equip && p.equip[type]){
     let k = p.equip[type];
+    if(!confirmOverLevelOff([k])) return;
     p.inventory[k]=(p.inventory[k]||0)+1;
     delete p.equip[type];
     updateUI(); showInvModal();
@@ -10091,7 +10110,7 @@ function renderShopBuyList(){
       <div style="flex:1;min-width:0;">
         <div style="font-size:12px;font-weight:bold;">${itemName}</div>
         <div style="font-size:10px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.desc||''}</div>
-        ${shopEquipQuickHint(it)}
+        ${reqLvHtml(it)}${shopEquipQuickHint(it)}
       </div>
       <div style="text-align:right;flex-shrink:0;">
         ${dcLv>0?`<div style="font-size:9px;color:var(--text-dim);text-decoration:line-through;">${(it.buy||0).toLocaleString()}z</div>`:''}
@@ -10246,7 +10265,7 @@ function renderShopBuyDetail(itemName){
   return `<div style="text-align:center;">
     <div style="font-size:28px;">${it.emoji||'📦'}</div>
     <div style="font-size:14px;font-weight:bold;color:var(--gold-light);margin:4px 0;">${itemName}</div>
-    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">${it.desc||''}</div>
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">${it.desc||''}${reqLvHtml(it)?`<br>${reqLvHtml(it)}`:''}</div>
   </div>
   <div style="font-size:11px;line-height:2;">
     <div style="display:flex;justify-content:space-between;"><span>보유</span><b>${owned}개</b></div>
@@ -10502,7 +10521,7 @@ function showItemDetail(n){
     cmpHtml=renderEquipmentCompareHtml(n, it);
   }
 
-  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:10px;color:var(--text-dim)">보유: ${q}</div><div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
+  let s=`<div style="font-size:30px;margin-bottom:10px">${it.emoji||'📦'}</div><div style="color:var(--gold-light);font-size:14px">${displayName}</div><div style="font-size:10px;color:var(--text-dim)">보유: ${q}</div>${reqLvHtml(it)}<div style="margin-top:10px">${it.desc||''}</div>${targetLine}${cmpHtml}${slotHtml}`;
   let a=[{label:'가방으로',close:false,action:()=>showInvModal()},{label:'닫기',action:()=>{}}];
   if(it.type==='소모품'&&q>0)a.unshift({label:'사용',cls:'ok',close:false,action:()=>{useItem(n);showInvModal();}});
   if(['무기','갑옷','방패','투구_상단','투구_중단','투구_하단','걸칠것','신발','Accessory'].includes(it.type)){
@@ -11595,7 +11614,7 @@ function openEquipModal(sl){
         statHint=`DEF ${def}`;
       }
       h+=`<div onclick="showItemDetail('${safeK}')" style="padding:8px;border-bottom:1px solid #3d3020;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="color:var(--gold)">${dispName}${statHint?` <span style="color:var(--text-dim);font-size:11px;">(${statHint})</span>`:''}</span>
+        <span style="color:var(--gold)">${dispName}${statHint?` <span style="color:var(--text-dim);font-size:11px;">(${statHint})</span>`:''} ${reqLvHtml(itm)}</span>
         <button onclick="event.stopPropagation();equipItem('${safeK}')" class="m-btn ok" style="padding:3px 10px;font-size:11px;flex-shrink:0;">장착</button>
       </div>`;
     }

@@ -4314,9 +4314,44 @@
    "script": "bonus bAgi,1;"
   },
   "로자리": {
-   "id": 2626,
-   "aegis": "Rosary_",
-   "script": "bonus bMdef,3; bonus bLuk,1;"
+   "id": 2608,
+   "aegis": "Rosary",
+   "script": "bonus bMdef,5; bonus bLuk,2;"
+  },
+  "해동검": {
+   "id": 1123,
+   "aegis": "Haedonggum",
+   "script": "bonus bInt,3;"
+  },
+  "스터너": {
+   "id": 1522,
+   "aegis": "Stunner",
+   "script": "bonus2 bAddEff,Eff_Stun,1000;"
+  },
+  "생존의 지팡이": {
+   "id": 1619,
+   "aegis": "Survival_Rod2",
+   "script": "bonus bInt,2; bonus bMatkRate,15; bonus bMaxHP,300;"
+  },
+  "불쏘시개의 단검": {
+   "id": 1247,
+   "aegis": "Kindling_Dagger",
+   "script": "bonus bAtkEle,Ele_Fire;"
+  },
+  "흑요석 단검": {
+   "id": 1248,
+   "aegis": "Obsidian_Dagger",
+   "script": "bonus bAtkEle,Ele_Earth;"
+  },
+  "어부의 단검": {
+   "id": 1249,
+   "aegis": "Fisherman's_Dagger",
+   "script": "bonus bAtkEle,Ele_Water;"
+  },
+  "대추나무의 단검": {
+   "id": 13000,
+   "aegis": "Jujube_Dagger",
+   "script": "bonus bAtkEle,Ele_Wind;"
   },
   "시노비의 허리띠": {
    "id": 2654,
