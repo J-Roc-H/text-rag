@@ -25,17 +25,17 @@ const assert=require('node:assert/strict');
  await row('레이피어').click();const pct=async()=>+(await body()).match(/성공률\s+(\d+)%/)[1], plain=await pct();
  await page.selectOption('#craft-star','3');assert.equal(await pct(),plain-45);
  await page.selectOption('#craft-stone','프레임 하트');assert.equal(await page.locator('#craft-star').inputValue(),'2');
- await page.selectOption('#craft-star','1');assert.match(await body(),/매우 강한 파이어 레이피어/);assert.equal(await pct(),plain-40);
+ await page.selectOption('#craft-star','1');assert.match(await body(),/무지 강한 모험가의 파이어 레이피어/);assert.equal(await pct(),plain-40);
  for(const q of ['#craft-stone','#craft-star'])assert((await page.locator(q).boundingBox()).height>=40);await wide();
 
  // 결과와 대기 시간이 창 안에 보이고, 대기가 끝나면 단추가 살아난다
  await page.evaluate(()=>{window.__r=Math.random;Math.random=()=>0;});await page.click('[data-craft="1"]');
- assert.match(await page.locator('#craft-result').innerText(),/매우 강한 파이어 레이피어 1개 완성[\s\S]*강철 20/);
+ assert.match(await page.locator('#craft-result').innerText(),/무지 강한 모험가의 파이어 레이피어 1개 완성[\s\S]*강철 20/);
  assert.match(await page.locator('#craft-wait').innerText(),/다시 만들기까지 \d/);assert(await page.locator('[data-craft="1"]').isDisabled());
- let now=await inv();assert.deepEqual([now['강철'],now['황금의 망치'],now['프레임 하트'],now['별의 조각'],now['매우 강한 파이어 레이피어']],[25,1,1,2,1]);
+ let now=await inv();assert.deepEqual([now['강철'],now['황금의 망치'],now['프레임 하트'],now['별의 조각'],now['무지 강한 모험가의 파이어 레이피어']],[25,1,1,2,1]);
  await page.evaluate(()=>{G.cooldowns['검 제작']=Date.now()+300;});await page.waitForFunction(()=>!document.querySelector('[data-craft="1"]').disabled);
  await page.evaluate(()=>{Math.random=()=>0.9999;});await page.click('[data-craft="1"]');assert.match(await page.locator('#craft-result').innerText(),/만들지 못했습니다/);
- now=await inv();assert.deepEqual([now['강철'],now['황금의 망치'],now['매우 강한 파이어 레이피어']],[5,undefined,1]);
+ now=await inv();assert.deepEqual([now['강철'],now['황금의 망치'],now['무지 강한 모험가의 파이어 레이피어']],[5,undefined,1]);
  await page.evaluate(()=>{Math.random=window.__r;});
 
  // 모자란 재료는 만들러 가거나 파는 곳을 알려 준다
@@ -44,10 +44,14 @@ const assert=require('node:assert/strict');
  await page.locator('#modal-actions').getByRole('button',{name:'목록으로'}).click();await page.selectOption('#craft-skill','검 제작');assert.match(await body(),/검 제작 Lv\.3/);
 
  // 만든 무기를 차면 속성과 공격력이 실리고, 새로 열어도 남는다
- const worn=await page.evaluate(()=>{closeModal();G.player.equip['무기']=null;const a=(G.player.equip['무기']='제조 레이피어',calcStats().weaponAtk);G.player.equip['무기']='매우 강한 파이어 레이피어';delete G.player.inventory['매우 강한 파이어 레이피어'];const b=calcStats().weaponAtk;saveGame(true);return [b-a,G.player.weaponElement];});
+ const worn=await page.evaluate(()=>{closeModal();G.player.equip['무기']=null;const a=(G.player.equip['무기']='모험가의 레이피어',calcStats().weaponAtk);G.player.equip['무기']='무지 강한 모험가의 파이어 레이피어';delete G.player.inventory['무지 강한 모험가의 파이어 레이피어'];const b=calcStats().weaponAtk;saveGame(true);return [b-a,G.player.weaponElement];});
  assert.deepEqual(worn,[5,'화속성']);
  await page.reload();await page.click('.char-slot');await page.click('#stage-go');await page.waitForSelector('#app');
- assert.deepEqual(await page.evaluate(()=>{calcStats();return [G.player.equip['무기'],G.player.weaponElement];}),['매우 강한 파이어 레이피어','화속성']);
+ assert.deepEqual(await page.evaluate(()=>{calcStats();return [G.player.equip['무기'],G.player.weaponElement];}),['무지 강한 모험가의 파이어 레이피어','화속성']);
+
+ // 창고로 옮기거나 다른 캐릭터가 들어도 만든 사람 이름은 그대로이고, 잠깐 쓰인 옛 이름은 새 이름으로 바뀐다
+ assert.deepEqual(await page.evaluate(()=>[migrateItemKey('+4 매우매우 강한 파이어 소드'),migrateItemKey('매우 단단한 껍질'),migrateItemKey('+2 무지 강한 철수의 아이스 소드')]),['+4 무지무지 강한 파이어 소드','매우 단단한 껍질','+2 무지 강한 철수의 아이스 소드']);
+ assert.deepEqual(await page.evaluate(()=>{G.player.name='[길드]<b>영희"';svcCraftOpen('소드','검 제작');return [forgedName('소드','',0,G.player.name),parseItem('+3 무지 강한 영희의 소드').base.starAtk];}),['길드b영희의 소드',5]);
 
  // 속성 포션 메뉴얼: 파머시를 배운 사람만 유노에서 의뢰를 받고, 재료를 주면 얻는다
  const quest=()=>page.evaluate(()=>(G.player.quests.Q_YUN_ELEMENT_BOOK||{}).state);

@@ -1090,7 +1090,7 @@ function svcCraftDetail(){
   if(!r){ svcShowCraftHub(svcCraft.skill); return; }
   let s=calcStats(), o=svcCraftOption(r,svcCraft), cost=svcCraftCost(p,r,o), sp=svcCraftSp(p,r);
   let max=svcCraftMax(p,r,o), block=svcCraftBlock(p,r,o), rate=svcCraftRate(svcCraftOdds(p,s,r,o)), arrow=r.skill==='화살 제조';
-  let out=r.weaponLv?forgedName(r.name,o.stone,o.star):r.name, it=DB.items[out]||{};
+  let out=r.weaponLv?forgedName(r.name,o.stone,o.star,p.name):r.name, it=DB.items[out]||{};
   let mats=Object.keys(cost).map(k=>{
     let short=svcHave(p,k)<cost[k], f=(DB.forge||{})[k];
     let make=short&&f&&svcSkillLv(p,f.skill)>0?` <button type="button" class="m-btn" data-id="${k}" data-skill="${f.skill}" onclick="svcCraftOpen(this.dataset.id,this.dataset.skill)">만들기</button>`:'';
@@ -1135,7 +1135,7 @@ window.serviceCraft=function(requested){
   let o=svcCraftOption(r,svcCraft), block=svcCraftBlock(p,r,o);
   if(block){ log(`⚠ <b>[${r.skill}]</b> ${svcHtml(block)}`,'warning'); svcCraftDetail(); return; }
   let max=svcCraftMax(p,r,o), count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
-  let s=calcStats(), odds=svcCraftOdds(p,s,r,o), sp=svcCraftSp(p,r), out=r.weaponLv?{[forgedName(r.name,o.stone,o.star)]:1}:r.out;
+  let s=calcStats(), odds=svcCraftOdds(p,s,r,o), sp=svcCraftSp(p,r), out=r.weaponLv?{[forgedName(r.name,o.stone,o.star,p.name)]:1}:r.out;
   if(Object.keys(out).some(k=>!DB.items[k])) return;
   let success=0, used=svcCraftCost(p,r,o);
   p.sp-=sp*count;

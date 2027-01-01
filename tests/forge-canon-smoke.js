@@ -30,20 +30,26 @@ const before = Object.keys(DB.items).length, logs = [];
 const a = svc.indexOf('const SVC_HAMMERS='), b = svc.indexOf('// 기존 useSkill은', a); assert(a > 0 && b > a);
 const waits = {};
 const ctx = { window: {}, DB, G: {}, TUTORIAL_QUESTS: {}, SVC_CRAFT_SKILLS: new Set(Object.keys(DB.skills)), calcStats: () => ctx.stats, stats: { dex: 50, luk: 30, int: 21 },
-  skillWait: n => waits[n] || 0, startSkillWait() {}, log: m => logs.push(m), svcSave() {}, updateUI() {}, openModal: (t, h) => { ctx.body = h; }, svcHtml: String, josa: () => '을', document: { getElementById: () => null } };
+  skillWait: n => waits[n] || 0, startSkillWait() {}, log: m => logs.push(m), svcSave() {}, updateUI() {}, openModal: (t, h) => { ctx.body = h; }, svcHtml: String, josa: () => '이', document: { getElementById: () => null } };
 vm.createContext(ctx); vm.runInContext(src + ';installForgedWeapons(DB);' + svc.slice(a, b) + ';globalThis.setCraft=v=>{svcCraft={...svcCraft,...v}};globalThis.lastCraft=()=>svcCraft.last;', ctx);
 assert.strictEqual(Object.keys(DB.items).length, before, '목록이 늘어나면 안 된다');
-const made = Object.getOwnPropertyNames(DB.items).filter(k => !Object.keys(DB.items).includes(k));
-assert.strictEqual(made.length, 52 * 16, '다른 아이템과 이름이 겹친다');
-assert.deepStrictEqual(['제조 소드', '매우 강한 파이어 소드', '매우매우매우 강한 소드'].map(k => [DB.items[k].slots, DB.items[k].element, DB.items[k].starAtk]), [[0, undefined, undefined], [0, '화속성', 5], [0, undefined, 40]]);
-assert(!DB.items['매우매우매우 강한 파이어 소드']);
+const M = '홍길동', N = ctx.forgedName;
+assert.deepStrictEqual([N('소드', '', 0, M), N('소드', '프레임 하트', 1, M), N('투 핸드 액스', '미스틱 프로즌', 2, M), N('소드', '', 3, M)], ['홍길동의 소드', '무지 강한 홍길동의 파이어 소드', '무지무지 강한 홍길동의 아이스 투 핸드 액스', '무지무지무지 강한 홍길동의 소드']);
+let made = 0;
+for (const base of Object.keys(forge).filter(k => forge[k].weaponLv)) for (const stone of ['', '프레임 하트', '미스틱 프로즌', '러프 윈드', '그레이트 네이쳐']) for (let star = 0; star <= (stone ? 2 : 3); star++) for (const maker of [M, '나의 의사', '무지 강한 이']) {
+  const it = DB.items[N(base, stone, star, maker)]; made++;
+  assert(it && it.slots === 0 && it.atk === items[base].atk && it.wType === items[base].wType, base);
+  assert.deepStrictEqual([it.element, it.starAtk], [stone ? { '프레임 하트': '화속성', '미스틱 프로즌': '수속성', '러프 윈드': '풍속성', '그레이트 네이쳐': '지속성' }[stone] : items[base].element, star ? [0, 5, 10, 40][star] : undefined], N(base, stone, star, maker));
+}
+assert.strictEqual(made, 52 * 16 * 3); assert.strictEqual(Object.keys(DB.items).length, before, '찾아본 뒤에도 목록은 그대로다');
+assert(!DB.items['무지무지무지 강한 홍길동의 파이어 소드'] && !DB.items['홍길동의 카타르'] && !DB.items['없는 물건'] && !DB.items['매우 강한 소드']);
 const wear = w => { const p = H.makePlayer(w), s = H.runCalcStats(DB, { player: p }); return [p.weaponElement, s.weaponAtk]; };
-const plain = wear('제조 소드'); assert.strictEqual(plain[1], wear('소드')[1]);
-assert.deepStrictEqual(wear('매우매우 강한 아이스 소드'), ['수속성', plain[1] + 10]);
-assert.deepStrictEqual(wear('매우매우매우 강한 소드'), [plain[0], plain[1] + 40]);
+const plain = wear('홍길동의 소드'); assert.strictEqual(plain[1], wear('소드')[1]);
+assert.deepStrictEqual(wear('무지무지 강한 홍길동의 아이스 소드'), ['수속성', plain[1] + 10]);
+assert.deepStrictEqual(wear('무지무지무지 강한 홍길동의 소드'), [plain[0], plain[1] + 40]);
 
 // 3. 성공률 공식 (직업 40, DEX 50, LUK 30, INT 21 → 기본 1600)
-const P = ctx.G.player = { jobLv: 40, sp: 100, skills: { '단검 제작': 3, '검 제작': 2, '철 제조': 5, '강철 제조': 1, '속성석 제조': 2, '무기 연구': 10, '오리데오콘 연구': 5, '파머시': 10, '러닝 포션': 10 }, inventory: {} };
+const P = ctx.G.player = { name: M, jobLv: 40, sp: 100, skills: { '단검 제작': 3, '검 제작': 2, '철 제조': 5, '강철 제조': 1, '속성석 제조': 2, '무기 연구': 10, '오리데오콘 연구': 5, '파머시': 10, '러닝 포션': 10 }, inventory: {} };
 const odds = (skill, id, o = { stone: '', star: 0 }) => ({ ...ctx.svcCraftOdds(P, ctx.stats, ctx.svcCraftRecipe(skill, id), o) });
 assert.deepStrictEqual(odds('단검 제작', '나이프'), { make: 1600 + 4000 + 1500 + 1000, rnd: 100 });
 assert.deepStrictEqual(odds('단검 제작', '더크'), { make: 1600 + 2000 + 1500 + 1000, rnd: 100 });
@@ -63,10 +69,10 @@ let hit = 0; for (let i = 0; i < 40000; i++) hit += ctx.svcCraftRoll({ make: 500
 ctx.Math = Object.create(Math, {}); const roll = v => vm.runInContext(`Math.random=()=>${v}`, ctx);
 P.inventory = { '철': 5, '젤로피': 30, '황금의 망치': 1, '강철의 망치': 1, '프레임 하트': 1, '별의 조각': 3 };
 ctx.setCraft({ skill: '단검 제작', id: '나이프', stone: '프레임 하트', star: 3 }); roll(0); ctx.window.serviceCraft('1');
-assert.deepStrictEqual({ ...P.inventory }, { '철': 4, '젤로피': 20, '황금의 망치': 1, '별의 조각': 1, '매우매우 강한 파이어 나이프': 1 });
+assert.deepStrictEqual({ ...P.inventory }, { '철': 4, '젤로피': 20, '황금의 망치': 1, '별의 조각': 1, '무지무지 강한 홍길동의 파이어 나이프': 1 });
 assert(/완성/.test(ctx.lastCraft().title) && ctx.body.includes(ctx.lastCraft().title), '결과가 창에 보여야 한다');
 ctx.setCraft({ stone: '', star: 0 }); roll(0.9999); ctx.window.serviceCraft('1');
-assert.deepStrictEqual({ ...P.inventory }, { '철': 3, '젤로피': 10, '별의 조각': 1, '매우매우 강한 파이어 나이프': 1 }); assert(/못했습니다/.test(ctx.lastCraft().title));
+assert.deepStrictEqual({ ...P.inventory }, { '철': 3, '젤로피': 10, '별의 조각': 1, '무지무지 강한 홍길동의 파이어 나이프': 1 }); assert(/못했습니다/.test(ctx.lastCraft().title));
 ctx.window.serviceCraft('1'); assert.strictEqual(P.inventory['철'], 3, '망치가 없으면 만들지 못한다'); assert(ctx.body.includes('강철의 망치') && ctx.body.includes('크리스토퍼'));
 P.inventory = { '강철': 99, '철': 99, '오리데오콘 망치': 1 }; ctx.setCraft({ skill: '검 제작', id: '츠루기' }); ctx.window.serviceCraft('1'); assert.strictEqual(P.inventory['강철'], 99, '스킬 레벨 3이 필요하다');
 P.inventory = { '철광석': 30, '휴대용 용광로': 12 }; roll(0); ctx.setCraft({ skill: '철 제조', id: '철' }); waits['철 제조'] = 900; ctx.window.serviceCraft('max'); assert.strictEqual(P.inventory['철'], undefined, '대기 중에는 만들지 않는다');
@@ -75,4 +81,4 @@ ctx.setCraft({ skill: '속성석 제조', id: '별의 조각' }); P.inventory = 
 const red = Object.keys(production).find(k => production[k].result.item === '빨간포션');
 P.inventory = { '빨간허브': 30, '빈포션병': 30, '약사발': 30 }; ctx.setCraft({ skill: '파머시', id: red }); ctx.window.serviceCraft('1'); assert.strictEqual(P.inventory['빨간허브'], 30, '메뉴얼이 있어야 한다');
 P.inventory['일반 포션 제조 메뉴얼'] = 1; roll(0); ctx.window.serviceCraft('max'); assert.deepStrictEqual([P.inventory['빨간포션'], P.inventory['빨간허브'], P.inventory['일반 포션 제조 메뉴얼'], P.sp], [20, 10, 1, 0]);
-console.log(`OK - 제작 ${canon.length}종 제작식·성공률, 만든 무기 ${made.length}가지, 파머시 성공률`);
+console.log(`OK - 제작 ${canon.length}종 제작식·성공률, 만든 무기 ${made}가지, 파머시 성공률`);

@@ -73402,25 +73402,32 @@ function validateMapRestorationLedger(){
 }
 
 // ── 직접 만든 무기 — 원작처럼 카드 소켓이 없고, 속성석 하나와 별의 조각(합쳐 셋까지)이 들어간다.
-// 장비 이름만으로 성능이 정해지도록 조합마다 아이템을 미리 등록한다. 도감·개발자 목록이 길어지지 않게 열거에서는 뺀다.
+// 「무지무지 강한 홍길동의 파이어 소드」처럼 이름에 만든 사람과 성능이 모두 적힌다. 만든 사람이 저마다 달라 미리
+// 등록할 수 없으므로, DB.items에서 없는 이름을 찾을 때 이름을 읽어 만든다. 목록(Object.keys)에는 나오지 않는다.
 const FORGE_ELEMENTS={'프레임 하트':['파이어','화속성'],'미스틱 프로즌':['아이스','수속성'],'러프 윈드':['윈드','풍속성'],'그레이트 네이쳐':['어스','지속성']};
 const FORGE_STAR_ATK=[0,5,10,40];
-function forgedName(base,stone,star){
-  return ([star?'매우'.repeat(star)+' 강한':'',stone?FORGE_ELEMENTS[stone][0]:''].filter(Boolean).join(' ')||'제조')+' '+base;
+// 아이템 이름에서 강화 · 슬롯 · 카드 표기로 쓰이는 글자와 화면을 깨는 글자, 이름만으로 공격력이 붙는 「무지 강한」은 뺀다
+function forgeMaker(name){ return String(name||'').replace(/[\[\]<>+,"'`&\\]/g,'').replace(/\s+/g,' ').trim().replace(/^(?:(?:무지)+ 강한 ?)+/,'')||'모험가'; }
+function forgedName(base,stone,star,maker){
+  return (star?'무지'.repeat(star)+' 강한 ':'')+forgeMaker(maker)+'의 '+(stone?FORGE_ELEMENTS[stone][0]+' ':'')+base;
 }
 function installForgedWeapons(DB){
-  Object.keys(DB.forge||{}).filter(k=>DB.forge[k].weaponLv&&DB.items[k]).forEach(base=>{
-    ['',...Object.keys(FORGE_ELEMENTS)].forEach(stone=>{
-      for(let star=0;star<=(stone?2:3);star++){
-        const name=forgedName(base,stone,star), item={...DB.items[base],slots:0};
-        if(DB.items[name]) continue;
-        if(stone) item.element=FORGE_ELEMENTS[stone][1];
-        if(star) item.starAtk=FORGE_STAR_ATK[star];
-        item.desc+=' 직접 만든 무기라 카드를 꽂을 수 없다.'+(star?' 별의 조각 공격력 +'+item.starAtk+'.':'')+(stone?' '+item.element+'.':'');
-        Object.defineProperty(DB.items,name,{value:item,enumerable:false,configurable:true});
-      }
-    });
-  });
+  const bases=Object.keys(DB.forge||{}).filter(k=>DB.forge[k].weaponLv&&DB.items[k]);
+  if(!bases.length) return;
+  const byName=Object.fromEntries(Object.values(FORGE_ELEMENTS));
+  const shape=new RegExp('^(?:((?:무지){1,3}) 강한 )?(?:(.+)의 |제조 )?(?:('+Object.keys(byName).join('|')+') )?('+bases.join('|')+')$');
+  Object.setPrototypeOf(DB.items,new Proxy({},{get(target,name){
+    const m=typeof name==='string'&&name.match(shape);
+    if(!m) return target[name];
+    const star=(m[1]||'').length/2, element=byName[m[3]];
+    if(star+(element?1:0)>3) return undefined;
+    const item={...DB.items[m[4]],slots:0};
+    if(element) item.element=element;
+    if(star) item.starAtk=FORGE_STAR_ATK[star];
+    item.desc+=' '+(m[2]?m[2]+josa(m[2],'이가')+' ':'')+'직접 만든 무기라 카드를 꽂을 수 없다.'+(star?' 별의 조각 공격력 +'+item.starAtk+'.':'')+(element?' '+element+'.':'');
+    Object.defineProperty(DB.items,name,{value:item,enumerable:false,configurable:true});
+    return item;
+  }}));
 }
 
 function loadDB(){
@@ -76379,6 +76386,9 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "불타는심장": "불타는 심장", "Treasure Box": "보물상자(잡템)", "Pocket Watch": "회중시계(잡템)", "빨간 머플러": "붉은색 머플러",
 });
 function canonicalItemName(baseName){
+  // 2027-01-01에 잠깐 쓰인 「매우 강한」 제작 무기 → 「무지 강한」
+  const strong=/^((?:매우){1,3}) 강한 /.exec(baseName), renamed=strong&&'무지'.repeat(strong[1].length/2)+baseName.slice(strong[1].length);
+  if(renamed&&DB.items[renamed]) return renamed;
   const mapped = ITEM_KEY_ALIASES[baseName];
   if(mapped) return mapped;
   if(baseName.endsWith('_') && DB.items[baseName.slice(0,-1)]) return baseName.slice(0,-1);
@@ -95422,7 +95432,7 @@ function svcCraftDetail(){
   if(!r){ svcShowCraftHub(svcCraft.skill); return; }
   let s=calcStats(), o=svcCraftOption(r,svcCraft), cost=svcCraftCost(p,r,o), sp=svcCraftSp(p,r);
   let max=svcCraftMax(p,r,o), block=svcCraftBlock(p,r,o), rate=svcCraftRate(svcCraftOdds(p,s,r,o)), arrow=r.skill==='화살 제조';
-  let out=r.weaponLv?forgedName(r.name,o.stone,o.star):r.name, it=DB.items[out]||{};
+  let out=r.weaponLv?forgedName(r.name,o.stone,o.star,p.name):r.name, it=DB.items[out]||{};
   let mats=Object.keys(cost).map(k=>{
     let short=svcHave(p,k)<cost[k], f=(DB.forge||{})[k];
     let make=short&&f&&svcSkillLv(p,f.skill)>0?` <button type="button" class="m-btn" data-id="${k}" data-skill="${f.skill}" onclick="svcCraftOpen(this.dataset.id,this.dataset.skill)">만들기</button>`:'';
@@ -95467,7 +95477,7 @@ window.serviceCraft=function(requested){
   let o=svcCraftOption(r,svcCraft), block=svcCraftBlock(p,r,o);
   if(block){ log(`⚠ <b>[${r.skill}]</b> ${svcHtml(block)}`,'warning'); svcCraftDetail(); return; }
   let max=svcCraftMax(p,r,o), count=requested==='max'?max:Math.min(max,Math.max(1,Number(requested)||1));
-  let s=calcStats(), odds=svcCraftOdds(p,s,r,o), sp=svcCraftSp(p,r), out=r.weaponLv?{[forgedName(r.name,o.stone,o.star)]:1}:r.out;
+  let s=calcStats(), odds=svcCraftOdds(p,s,r,o), sp=svcCraftSp(p,r), out=r.weaponLv?{[forgedName(r.name,o.stone,o.star,p.name)]:1}:r.out;
   if(Object.keys(out).some(k=>!DB.items[k])) return;
   let success=0, used=svcCraftCost(p,r,o);
   p.sp-=sp*count;
