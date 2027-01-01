@@ -87053,6 +87053,7 @@ const TUTORIAL_QUESTS = {
     type: "gather",
     target: "젤로피",
     count: 5,
+    keepItems: true, // 노인에게 돌아가지 않고 끝나며, 모은 것은 팔라고 가르친다
     reward: { zeny: 300, items: { "주홍포션": 3 } },
     next: "tut_04",
     dialog: [
@@ -87222,7 +87223,6 @@ const TUTORIAL_QUESTS = {
     title: "속성 포션 연구",
     npc: "피스루익",
     type: "gather_multi",
-    takeItems: true,
     reqSkill: "파머시",
     reqJobLv: 40,
     targets: [
@@ -87780,6 +87780,7 @@ let _dialogState = {}; // { questId, nodeIndex, branch }
 
 function showDialogModal(questId, branch) {
   let q = TUTORIAL_QUESTS[questId]; if (!q) return;
+  if (branch === 'complete' && !questReportReady(questId)) return;
   let p = G.player;
   let nodes;
 
@@ -87902,6 +87903,30 @@ function handleDialogChoice(questId, next, isCorrect) {
   renderDialogNode();
 }
 
+// ── 수집 의뢰의 재료. 완료할 때 의뢰인에게 건넨다(keepItems면 모으기만 한다)
+function questItems(q) {
+  if (q.keepItems) return [];
+  return q.type === 'gather' ? [{ item: q.target, count: q.count }] : q.type === 'gather_multi' ? q.targets : [];
+}
+function takeQuestItems(p, items) {
+  if (!items.length) return;
+  items.forEach(t => {
+    const left = (p.inventory[t.item] || 0) - t.count;
+    if (left > 0) p.inventory[t.item] = left; else delete p.inventory[t.item];
+  });
+  log(`📦 건넨 물건: ${items.map(t => `${t.item} ${t.count}개`).join(', ')}`, 'quest');
+}
+// 다 모은 뒤 팔거나 써 버렸으면 보고할 수 없다 — 다시 모으는 상태로 되돌린다
+function questReportReady(questId) {
+  const p = G.player, q = TUTORIAL_QUESTS[questId];
+  const short = questItems(q).filter(t => (p.inventory[t.item] || 0) < t.count);
+  if (!short.length) return true;
+  p.quests[questId] = { state: 'active', count: q.type === 'gather' ? p.inventory[q.target] || 0 : 0 };
+  log(`📋 [퀘스트] ${q.title}: 아직 모자랍니다 — ${short.map(t => `${t.item} ${t.count - (p.inventory[t.item] || 0)}개`).join(', ')}`, 'warning');
+  updateUI();
+  return false;
+}
+
 function handleDialogEnd(questId, branch) {
   let q = TUTORIAL_QUESTS[questId];
   let p = G.player;
@@ -87918,27 +87943,8 @@ function handleDialogEnd(questId, branch) {
   }
 
   if (branch === 'complete') {
-    // 재료를 거두는 의뢰: 보고하기 전에 써 버렸으면 다시 모아야 한다
-    if (q.takeItems) {
-      if (q.targets.some(t => (p.inventory[t.item] || 0) < t.count)) {
-        p.quests[questId] = { state: 'active', count: 0 };
-        log(`📋 [퀘스트] ${q.title}: 재료가 부족합니다.`, 'warning');
-        updateUI();
-        return;
-      }
-      q.targets.forEach(t => { p.inventory[t.item] -= t.count; if (p.inventory[t.item] <= 0) delete p.inventory[t.item]; });
-    }
-    // 반복 수집 퀘스트는 물건을 맞바꾼다 — 거두지 않으면 하나로 끝없이 교환된다
-    if (q.repeatable && q.type === 'gather') {
-      const have = p.inventory[q.target] || 0;
-      if (have < q.count) {
-        p.quests[questId] = { state: 'active', count: have };
-        log(`📋 [퀘스트] ${q.title}: ${q.target}이(가) 부족합니다.`, 'warning');
-        updateUI();
-        return;
-      }
-      if (have > q.count) p.inventory[q.target] = have - q.count; else delete p.inventory[q.target];
-    }
+    if (!questReportReady(questId)) return;
+    takeQuestItems(p, questItems(q));
     if (q.repeatable) {
       p.quests[questId] = { state: 'available', count: 0 };
     } else {
@@ -89966,7 +89972,7 @@ function processJobQuestStep(questId, q, jq, step) {
   }
 
   if (step.type === 'kill' || step.type === 'gather') {
-    let cur  = jq.stepData.count || 0;
+    let cur  = step.type === 'gather' ? p.inventory[step.target] || 0 : jq.stepData.count || 0;
     let total = step.count;
     if (cur < total) {
       // 진행 중 안내
@@ -89997,6 +90003,8 @@ function processJobQuestStep(questId, q, jq, step) {
 // ── 스텝 전진 공용 함수
 // 다음 스텝으로 넘기고, 그 스텝의 시작 대사가 있으면 띄운다.
 function goToNextJobQuestStep(questId, q, jq) {
+  const done = q.steps[jq.step];
+  if (done && done.type === 'gather') takeQuestItems(G.player, [{ item: done.target, count: done.count }]);
   jq.step++;
   jq.stepData = {};
   let nextStep = q.steps[jq.step];

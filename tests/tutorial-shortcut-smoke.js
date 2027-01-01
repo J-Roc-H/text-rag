@@ -14,6 +14,7 @@ const src = [
   extractFunction(html, 'function giveQuestReward(q) {'),
   extractBetween(html, '// ── 튜토리얼 현장 완료', '// ── 다음 퀘스트 해금'),
   extractFunction(html, 'function unlockNextQuest(q) {'),
+  extractBetween(html, '// ── 수집 의뢰의 재료', 'function handleDialogEnd('),
   extractFunction(html, 'function handleDialogEnd(questId, branch) {'),
 ].join('\n');
 
