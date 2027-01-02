@@ -24,15 +24,15 @@ const assert=require('node:assert/strict');
    G.battles=[t];
    const s=calcStats();p.hp=p.maxHp=s.maxHp;p.sp=100;
    if(mode==='manual')G.pendingManualOverride={type:'skill',name:skill};
-   if(mode==='paused')useSkill(skill);
-   else processTurn();
+   if(mode==='pressed'){G.autoHunt=true;useSkill(skill);}
+   processTurn();
    clearTimeout(G.huntTimer);
    return [100-p.sp,Object.values(p.inventory).reduce((a,b)=>a+b,0),t.currentHp<90000,!!t.statusEffects.poison];
   }
   try{
    Math.random=()=>0;
    const rows=[];
-   for(const mode of ['auto','manual','paused']){
+   for(const mode of ['auto','manual','pressed']){
     rows.push(turn(shot,{},mode),turn(shot,{화살:1,독화살:1},mode),turn(shot,{독화살:1},mode));
    }
    rows.push(turn('집중력 향상',{화살:1},'manual'),turn('팬타즈믹 애로우',{},'manual'),turn(shot,{화살:1},'manual','망고슈'));

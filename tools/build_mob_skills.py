@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""몬스터가 전투 중에 쓰는 기술(db-monsters.json의 inflict)을 원작 기준 자료로 다시 만든다.
+"""몬스터가 쓰는 기술(db-monsters.json의 inflict)과 도감에 없는 부하(db-slaves.json)를 원작 기준 자료로 다시 만든다.
 
 기준: source/reference/rathena-pre-re/mob-skills.json (rAthena pre-re mob_skill_db·skill_db @ e985006)
 배율·확률 공식은 같은 커밋의 battle.cpp·skill.cpp·skills/*.cpp·status.cpp에서 옮겼다.
@@ -15,7 +15,8 @@ inflict 한 줄: {skill, kind, rate(%), delay(초)} + 있을 때만
         break 부서지는 부위, breakChance(%), breaker 무기를 부수는 태세
   약화: mark 플레이어 약화 이름(v 값, secs, chance), dispel 강화 해제, coma HP를 1로
   강화: buff 이름(v 값, secs), heal 힐 레벨, healPct 회복 %, potion 포션 피처 레벨
-  조건: hp [하한,상한]% 몬스터 HP, ally 동료 HP가 이 % 아래, crowd 나를 노리는 상대 수, when 맞은 뒤에만('far' 원거리, 'cast' 시전 대상, 그 밖에는 스킬 이름),
+  부하: summon 부르는 몬스터 키 목록, n 마릿수, left 살아 있는 부하가 이 수 이하일 때만, free 주인 없는 몬스터로 나옴, recall 부하를 곁으로 부름
+  조건: hp [하한,상한]% 몬스터 HP, ally 동료 HP가 이 % 아래, crowd 나를 노리는 상대 수, when 맞은 뒤에만('far' 원거리, 'cast' 시전 대상, 그 밖에는 스킬 이름) 또는 만날 때 이미('spawn' 나타날 때, 'idle' 평소),
         chase 거리가 있을 때, reach 그때 닿는 칸, angry 아직 맞지 않았을 때, cast 시전 초, cut 맞으면 끊김
 """
 import collections, json, os, re, sys
@@ -24,6 +25,9 @@ REF = os.path.join(ROOT, 'source', 'reference', 'rathena-pre-re', 'mob-skills.js
 DB = os.path.join(ROOT, 'source', 'data', 'db-monsters.json')
 with open(os.path.join(os.path.dirname(REF), 'skill-sp.json'), encoding='utf-8') as f:
     SPELL_SP = dict(json.load(f)['skills'].values())
+SLAVE_REF = os.path.join(os.path.dirname(REF), 'mob-slaves.json')
+SLAVE_DB = os.path.join(ROOT, 'source', 'data', 'db-slaves.json')
+ORIG = {}                                                     # 원작 번호 -> 게임 몬스터 키(도감에 없는 부하는 's번호')
 SE = {'Stun': 'stun', 'Curse': 'curse', 'Blind': 'blind', 'Poison': 'poison', 'Silence': 'silence', 'Sleep': 'sleep',
       'StoneWait': 'stone', 'Bleeding': 'bleeding', 'Freeze': 'freeze', 'Confusion': 'chaos'}
 ELEM = {'Water': '수속성', 'Fire': '화속성', 'Wind': '풍속성', 'Earth': '지속성', 'Dark': '암속성', 'Holy': '성속성', 'Ghost': '염속성',
@@ -90,6 +94,7 @@ BUFF = {
 }
 for k, e in (('WATER', '수속성'), ('FIRE', '화속성'), ('WIND', '풍속성'), ('GROUND', '지속성'), ('HOLY', '성속성'), ('DARKNESS', '암속성'), ('TELEKINESIS', '염속성')):
     BUFF['NPC_CHANGE' + k] = ('속성 변화', 'mobElement', lambda lv, e=e: e)
+SUMMON = {'NPC_SUMMONSLAVE': '부하 소환', 'NPC_SUMMONMONSTER': '몬스터 소환'}
 # 플레이어 약화: (한글 이름, 약화 이름, 확률 공식(없으면 전투에서 계산), 값 v, 초)
 MARK = {
     'AL_DECAGI': ('민첩성 감소', 'decAgi', lambda lv: 50 + 3 * lv, lambda lv: 2 + lv, lambda lv, d: d / 2), 'WZ_QUAGMIRE': ('콰그마이어', 'quagmire', full, lambda lv: 5 * lv, None),
@@ -146,6 +151,8 @@ def effect(name, lv, d):
     if name == 'AL_HEAL': return {'skill': '힐', 'kind': 'self', 'heal': lv}
     if name == 'NPC_ALLHEAL': return {'skill': '완전 회복', 'kind': 'self', 'healPct': 100}
     if name == 'AM_POTIONPITCHER': return {'skill': '포션 피처', 'kind': 'self', 'potion': lv}
+    if name in SUMMON: return dict(skill=SUMMON[name], kind='self', n=lv)
+    if name == 'NPC_CALLSLAVE': return {'skill': '부하 부르기', 'kind': 'self', 'recall': True}
     if name == 'SA_DISPELL': return {'skill': '디스펠', 'kind': 'only', 'dispel': True, 'chance': 50 + 10 * lv}
     if name == 'NPC_DARKBLESSING': return {'skill': '다크 블레싱', 'kind': 'only', 'coma': True, 'chance': 50 + 5 * lv}
     if name == 'NPC_WIDESOULDRAIN': return {'skill': '와이드 소울 드레인', 'kind': 'only', 'spPct': pct5(lv)}
@@ -213,6 +220,12 @@ def entry(row, defs, skipped=None):
     rate = min(rate, 10000)
     if str(target).startswith('around'): return skip('대상')   # 밟아야 터지는 자리에 놓는 것
     when = {}
+    if name in SUMMON:
+        if not v1: return skip('부를 몬스터 없음')
+        e['summon'] = [ORIG[i] for i in v1]; e.update({'free': True} if name == 'NPC_SUMMONMONSTER' else {})
+        if cond == 'slavele': when['left'] = int(cv); cond = 'always'
+        if cond == 'onspawn': when['when'] = 'spawn'; cond = 'always'
+        elif state == 'idle': when['when'] = 'idle'
     if cond == 'myhpltmaxrate': when['hp'] = [0, int(cv)]
     elif cond == 'myhpinrate': when['hp'] = [int(cv), int(v1)]
     elif cond == 'friendhpltmaxrate': when['ally'] = int(cv)
@@ -244,14 +257,33 @@ def entry(row, defs, skipped=None):
 
 def expected(skipped=None):
     ref = json.load(open(REF, encoding='utf-8')); out = {}
+    slaves = json.load(open(SLAVE_REF, encoding='utf-8')); ORIG.update({int(i): 's' + i for i in slaves['slaves']})
+    for mid, p in ref['pairs'].items(): ORIG.setdefault(p[0], mid)
     for mid, (orig, _aegis, _basis) in ref['pairs'].items():
         rows = [e for e in (entry(r, ref['skills'], skipped) for r in ref['mobs'][str(orig)]) if e]
         if rows: out[mid] = rows
-    return out, ref['pairs']
+    return out, ref['pairs'], slave_db(slaves, ref, skipped)
+
+
+def slave_db(src, ref, skipped):
+    """도감에 없는 부하. 카드 드롭은 게임 공통 0.04%"""
+    out = {}
+    for i, m in src['slaves'].items():
+        r = {'name': m['name'], 'emoji': m['emoji'], **dict(zip(src['fields'], m['stats'])), 'walkMs': m['walkMs'], 'zeny': m['zeny']}
+        if m['group']: r['group'] = m['group']
+        if m['boss']: r['bossType'] = '보스형'
+        if m['copy']: r['copy'] = True                        # 소환판: 처치 기록과 의뢰에 들지 않는다
+        rows = [e for e in (entry(x, ref['skills'], skipped) for x in ref['mobs'].get(i, [])) if e]
+        if rows: r['inflict'] = rows
+        r['drops'] = {n: 0.04 if n.endswith(' 카드') else rate for n, (_a, rate) in m['drops'].items()}
+        out['s' + i] = r
+    return out
 
 
 def main():
-    skipped = collections.Counter(); exp, pairs = expected(skipped)
+    skipped = collections.Counter(); exp, pairs, slaves = expected(skipped)
+    text_s = '{\n' + ',\n'.join('  "%s": %s' % (k, json.dumps(v, ensure_ascii=False)) for k, v in slaves.items()) + '\n}\n'
+    old_s = open(SLAVE_DB, encoding='utf-8', newline='').read() if os.path.exists(SLAVE_DB) else ''
     if '--skipped' in sys.argv:
         for (name, why), n in skipped.most_common(): print(n, name, why)
         return
@@ -268,8 +300,10 @@ def main():
     got = json.loads(new)
     assert {k: v['inflict'] for k, v in got.items() if 'inflict' in v} == exp
     if '--check' in sys.argv:
-        print('일치' if new == old else '다름'); sys.exit(new != old)
+        same = new == old and text_s == old_s
+        print('일치' if same else '다름'); sys.exit(not same)
     open(DB, 'w', encoding='utf-8', newline='').write(new)
+    open(SLAVE_DB, 'w', encoding='utf-8', newline='').write(text_s)
     print('몬스터 %d종, 기술 %d줄, 옮기지 않은 줄 %d, 게임 자체 기술 %d종' % (len(exp), sum(map(len, exp.values())), sum(skipped.values()), sum('ownSkill' in v for v in got.values())))
 
 

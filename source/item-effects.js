@@ -783,14 +783,14 @@ function elemMapValue(map, element) {
   return (map && map[element === '유령속성' ? '염속성' : element]) || 0;
 }
 // 원작 battle_calc_cardfix: 같은 종류끼리는 더하고, 종류가 다르면 곱한다.
-// 수련 피해(pre-re battle_addmastery): 방어를 뺀 뒤에 더해 방어와 스킬 배율을 받지 않는다
+// 수련과 기 구체(1개마다 3) 피해(pre-re battle_addmastery): 방어를 뺀 뒤에 더해 방어와 스킬 배율을 받지 않는다
 function ridesPeco(p) { return !!p.mount && (p.mount.type === '페코페코' || p.mount.type === '그란드 페코') || ((p.skills && p.skills['페코페코 기수']) || 0) > 0; }
 function masteryDamage(target, stats) {
-  var m = stats && stats.mastery; if (!m) return 0;
-  return m.atk + (target.race === '악마' || mobElem(target) === '불사속성' ? m.demon : 0) + (target.race === '동물' || target.race === '곤충' ? m.beast : 0);
+  var m = stats && stats.mastery, orbs = stats && stats.sphereAtk || 0; if (!m) return orbs;
+  return orbs + m.atk + (target.race === '악마' || mobElem(target) === '불사속성' ? m.demon : 0) + (target.race === '동물' || target.race === '곤충' ? m.beast : 0);
 }
-// 쉴드 부메랑·쉴드 체인·침투경·아수라 패황권은 수련 피해도, 제련·별의 조각 공격력도 받지 않는다
-function noMastery(stats) { return Object.assign({}, stats, { mastery: null, refineBonus: 0, starAtk: 0 }); }
+// 쉴드 부메랑·쉴드 체인·침투경·아수라 패황권은 수련·기 구체 피해도, 제련·별의 조각 공격력도 받지 않는다
+function noMastery(stats) { return Object.assign({}, stats, { mastery: null, sphereAtk: 0, refineBonus: 0, starAtk: 0 }); }
 // 제련과 별의 조각 공격력. 공격력 표시(weaponAtk)에는 들어 있지만 원작처럼 배율·방어를 거치지 않고 방어를 뺀 뒤에 더한다
 function afterDefAtk(stats) { return (stats && stats.refineBonus || 0) + (stats && stats.starAtk || 0); }
 // 치명타·아수라 패황권: 방어를 통째로 무시한다(몬스터가 방어를 90으로 올려도)
@@ -1106,10 +1106,85 @@ function mobWard(m, d, magic, far) {
   return mobBuff(m, 'mobBarrier') ? 1 : Math.max(1, d);
 }
 function mobGuards(m, random) { var g = mobBuff(m, 'mobGuard'); return !!g && (random || Math.random)() * 100 < g.v; }
-// 함정은 가장 먼저 다가오는 적 하나만 문다
-function ankleTarget(mobs) {
-  return mobs.filter(function (m) { return m.currentHp > 0 && (m.distance || 1) > 1 && !_mobHas(m, 'ankle'); })
-    .sort(function (a, b) { return a.distance - b.distance; })[0] || null;
+// ══ 헌터 함정(pre-re) ══ 나와 모든 적에게서 2칸 이상 떨어진 2~3칸 앞에 깔고, 적이 1칸 안으로 걸어 들어오면 터진다.
+// 길이 한 줄이라 함정끼리 겹칠 수 없어 한 번에 하나만 깔린다. life: 남아 있는 초. splash: 함정(around이면 밟은 적) 둘레 칸
+var TRAPS = {
+  '스키드 트랩': { life: [300, 240, 180, 120, 60] },
+  '랜드 마인': { life: [200, 160, 120, 80, 40], elem: '지속성', power: function (lv, s) { return lv * (s.dex + 75) * (100 + s.int) / 100; } },
+  '앵클 스네어': { life: [250, 200, 150, 100, 50] },
+  '쇼크웨이브 트랩': { life: [200, 160, 120, 80, 40], noMob: true },
+  '샌드맨': { life: [150, 120, 90, 60, 30], splash: 2, around: true },
+  '플래셔': { life: [150, 120, 90, 60, 30] },
+  '프리징 트랩': { life: [150, 120, 90, 60, 30], elem: '수속성', splash: 1, around: true },
+  '블래스트 마인': { life: [25, 20, 15, 10, 5], elem: '풍속성', splash: 1, power: function (lv, s) { return lv * (s.dex / 2 + 50) * (100 + s.int) / 100; } },
+  '클레이모어 트랩': { life: [20, 40, 60, 80, 100], elem: '화속성', splash: 2, power: function (lv, s) { return lv * (s.dex / 2 + 75) * (100 + s.int) / 100; } },
+  '토키 박스': { life: [600], noMob: true }
+};
+function trapCell(mobs) {
+  return [3, 2].find(function (c) { return mobs.every(function (m) { return !(m.currentHp > 0) || Math.abs((m.distance || 1) - c) > 1; }); }) || 0;
+}
+function trapBlock(name, mobs) {
+  if (TRAPS[name].noMob) return '몬스터에게는 효과가 없는 함정입니다.';
+  if (G.combatWorld && G.combatWorld.trap) return '이미 깔아 둔 함정이 있습니다.';
+  return trapCell(mobs) ? '' : '적이 가까워 깔 자리가 없습니다. 적과 2칸 이상 떨어져야 합니다.';
+}
+function setTrap(name, lv) {
+  var cell = trapCell(G.battles);
+  G.combatWorld = G.combatWorld || {};
+  G.combatWorld.trap = { name: name, lv: lv, cell: cell, until: Date.now() + TRAPS[name].life[lv - 1] * 1000 };
+  return { msg: '🪤 <b>[' + name + ' Lv.' + lv + ']</b> ' + cell + '칸 앞에 깔았습니다.', type: 'system' };
+}
+// 자동 사냥: 함정까지 걸어올 적이 있고 그 적에게 통할 때만 깐다
+function trapIdle(name, mobs) {
+  if (trapBlock(name, mobs)) return true;
+  var edge = trapCell(mobs) + 1, kind = TRAPS[name];
+  var m = mobs.filter(function (x) {
+    var ai = evaluateMonsterAi(x);
+    return x.currentHp > 0 && (x.distance || 1) > edge && (x.range || 1) <= edge && ai.canMove && ai.canCounterattack && mobCanApproach(x) && !mobHeldBy(x) && monsterAlert(x, ai);
+  }).sort(function (a, b) { return a.distance - b.distance; })[0];
+  if (!m) return true;
+  if (kind.elem) return !elemRate(DB.elementMatrix, kind.elem, mobElem(m), mobElemLv(m));
+  return name !== '앵클 스네어' && isBossType(m) || name === '플래셔' && _mobHas(m, 'blind');
+}
+// 적이 밟았다. 앵클 스네어 말고는 밟은 뒤 사라진다
+function springTrap(m) {
+  var trap = G.combatWorld.trap, name = trap.name, lv = trap.lv, kind = TRAPS[name], p = G.player, s = calcStats();
+  delete G.combatWorld.trap;
+  var center = kind.around ? m.distance : trap.cell, sum = 0, tail = '';
+  var hit = kind.splash ? G.battles.filter(function (x) { return x.currentHp > 0 && areaTarget(x) && Math.abs((x.distance || 1) - center) <= kind.splash; }) : [m];
+  log('🪤 <b>[' + name + ']</b> ' + m.name + '이(가) 함정을 밟았습니다!', 'system battle-event lg-detail');
+  if (name === '스키드 트랩') { var push = knockBack(m, 5 + lv); tail = push ? push + '칸 밀려났습니다.' : '밀려나지 않습니다.'; }
+  if (name === '앵클 스네어') {
+    var secs = applyMobStatus(m, 'ankle', { secs: 4 * lv, srcLv: p.baseLv, quiet: true });
+    if (secs && !isBossType(m)) m.distance = trap.cell;
+    tail = secs ? secs + '초 동안 발이 묶였습니다.' : '묶이지 않았습니다.';
+  }
+  var up = 1 + ((s.itemEffects && s.itemEffects.skill && s.itemEffects.skill.skillDmg || {})[name] || 0) / 100;
+  hit.forEach(function (x) {
+    var d = 0;
+    if (kind.power) d = mobWard(x, elemDmg(DB, kind.elem, x, Math.floor(kind.power(lv, s) * up)), false, true); // 회피와 방어력을 보지 않는다
+    if (name === '프리징 트랩') {                              // 무기 공격이라 빗나갈 수 있다. 화살과 카드 추가 피해는 없다
+      if (!skillHits(name, s, x, lv)) return;
+      d = elemDmg(DB, kind.elem, x, Math.floor(plainPhysicalDamage(skillAttack(p, s, x, DB, true), x, farShot(s), x.softDef, x.def, true) * up));
+    }
+    x.provoked = true;
+    if (d > 0) { x.currentHp -= d; sum += d; recordCombatEvent('damage_dealt', { target: x.name, amount: d, action: 'skill', skill: name }); }
+    if (x.currentHp <= 0) return;
+    if (name === '랜드 마인' && d) applyMobStatus(x, 'stun', { chance: 0.1, srcLv: p.baseLv, log: log });
+    if (name === '프리징 트랩' && d) applyMobStatus(x, 'freeze', { secs: 3 * lv, srcLv: p.baseLv, srcLuk: s.luk, log: log });
+    if (name === '샌드맨') applyMobStatus(x, 'sleep', { chance: (40 + 10 * lv) / 100, srcLv: p.baseLv, log: log });
+    if (name === '플래셔') applyMobStatus(x, 'blind', { srcLv: p.baseLv, log: log });
+  });
+  if (kind.elem) tail = hit.length + '마리에게 총 <span class="hl-dmg">' + sum + '</span> 피해!';
+  if (tail) log('🪤 <b>[' + name + ']</b> ' + tail, (kind.elem ? 'crit' : 'system') + ' battle-event lg-detail');
+}
+// 밟히지 않은 함정은 설치용 트랩 1개로 돌아온다. 블래스트 마인은 시간이 다 되면 그냥 사라진다
+function returnTrap(world, expired) {
+  var trap = world && world.trap; if (!trap) return false;
+  delete world.trap;
+  if (expired && trap.name === '블래스트 마인') return false;
+  var bag = G.player.inventory; bag['설치용 트랩'] = (bag['설치용 트랩'] || 0) + 1;
+  return true;
 }
 // 턴 언데드 즉사 확률(pre-re): 남은 HP가 적을수록 높고 70%를 넘지 않는다
 function turnUndeadChance(p, s, m, lv) {
@@ -1128,10 +1203,15 @@ function debuffIsIdle(name, m, mobs) {
   if (name === '썰렁한 농담') return mobs.every(function (x) { return isBossType(x) || x.element === '불사속성' || mobHeldBy(x); });
   if (name === '비명지르기') return mobs.every(function (x) { return isBossType(x) || _mobHas(x, 'stun'); });
   if (name === '나를 잊지 말아요') return mobs.every(monsterInRange);
-  if (name === '렉스 디비나') return _mobHas(m,'silence');
+  if (name === '렉스 디비나') return isBossType(m) || _mobHas(m,'silence');
   if (name === '스톤 커스') return !!mobHeldBy(m)||_mobHas(m,'stoneWait')||mobElem(m)==='불사속성';
-  if (name === '프로보크') return !(m.def>0||m.softDef>0);
-  if (name === '앵클 스네어') return !ankleTarget(mobs);
+  if (name === '프로보크') return isBossType(m) || m._provoked > 0 || !(m.def>0||m.softDef>0);
+  if (name === '시그넘 크루시스') return mobs.every(function (x) { return x._crucis || ['암속성','불사속성'].indexOf(x.element) === -1; });
+  if (name === '콰그마이어') return mobs.every(function (x) { return x.statusEffects && x.statusEffects.quagmire > 0; });
+  if (name === '스틸 코인') return isBossType(m) || !!m._coinStolen;
+  if (name === '팽 보이스') return isBossType(m) || (_mobHas(m, 'chaos') && _mobHas(m, 'bleeding'));
+  if (['랜드 프로텍터','몬스터 감정','디텍팅','리무브 트랩','스프링 트랩'].indexOf(name) !== -1) return true; // 자동으로 써서 얻는 것이 없다
+  if (TRAPS[name]) return trapIdle(name, mobs);
   if (name === '클로즈 컨파인') return (m.distance || 1) > 1 || _mobHas(m, 'confine');
   if (name === '매혹의 윙크') return CHARM_RACES.indexOf(m.race) === -1 || _mobHas(m, 'charm');
   if (name === '민첩성 감소') return _mobHas(m, 'decAgi');
@@ -1299,6 +1379,8 @@ function rollMobInflict(m, chase, random, ctx) {
     if (e.chase && e.reach && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
+    if (e.summon && !(ctx.mobs && (e.left == null || followersOf(m, ctx.mobs).length <= e.left))) continue; // 혼자 겨루는 계산에서는 부르지 않는다
+    if (e.recall && !(ctx.mobs && followersOf(m, ctx.mobs).some(function (x) { return (x.distance || 1) !== (m.distance || 1); }))) continue;
     if (e.buff && !e.ally && mobBuff(m, e.buff)) continue;
     if (e.ally && !(ally = (ctx.mobs || []).find(function (x) { return x !== m && x.currentHp > 0 && x.currentHp / (x.maxHp || x.hp || 1) * 100 <= e.ally; }))) continue;
     if (!(random() * 100 < e.rate)) continue;
@@ -1309,6 +1391,23 @@ function rollMobInflict(m, chase, random, ctx) {
   }
   return null;
 }
+// ── 부하 소환(원작 mob_summonslave) ──
+function followersOf(m, mobs) { return mobs.filter(function (x) { return x.isSlave && x.masterId === m.entityId && x.currentHp > 0; }); }
+// 목록을 차례로 돌며 n마리를 부른다. 종류보다 적게 부르면 아무 자리에서나 시작한다
+function summonIds(e, random) {
+  var k = e.n < e.summon.length ? Math.floor((random || Math.random)() * e.summon.length) : 0, out = [];
+  for (var i = 0; i < e.n; i++) out.push(e.summon[(k + i) % e.summon.length]);
+  return out;
+}
+// 만날 때 이미 거느린 부하: 나타날 때 부른 줄을 먼저, 그 뒤 평소에 모자라면 채우는 줄
+function openingFollowers(m, random) {
+  var out = [], rows = (m.inflict || []).filter(function (e) { return e.summon; });
+  rows.forEach(function (e) { if (e.when === 'spawn') out = out.concat(summonIds(e, random)); });
+  rows.forEach(function (e) { while (e.when === 'idle' && out.length <= e.left) out = out.concat(summonIds(e, random)); });
+  return out;
+}
+// 싸우는 동안 부하를 계속 새로 부르는 대장
+function keepsSummoning(m) { return (m.inflict || []).some(function (e) { return e.summon && e.left != null && !e.when && e.delay < 300; }); }
 // 보통 몬스터의 기술 알림은 전투 탭에만, 보스형은 요약에도 보인다
 function mobNoteClass(m) { return isBossType(m) ? 'warning' : 'system combat lg-detail'; }
 // 자폭: 내 몫의 경험치만 남는다. 원작은 스스로 입힌 피해도 나눠 때린 것으로 쳐서 몫에 25%를 얹고, 한 대도 못 때렸으면 아무것도 주지 않는다
@@ -1377,6 +1476,8 @@ function castMobSelf(m, e, log, random) {
     return 0;
   }
   random = random || Math.random;
+  if (e.summon) { spawnFollowers(m, summonIds(e, random), m.distance || 1, e.free); return 0; }
+  if (e.recall) { recallFollowers(m); return 0; }
   var who = e.ally && m._ally && m._ally.currentHp > 0 ? m._ally : m, tag = '<b>[' + m.name + '의 ' + e.skill + ']</b> ';
   if (e.buff) {
     var b = { v: e.v, until: (who._clock || 0) + e.secs * 1000 };
@@ -1660,7 +1761,7 @@ function grandCross(p,s,mobs,lv,DB,log){
   while(out.hits<GRAND_CROSS_HITS&&p.hp>0){
     out.hits++;
     for(const m of mobs){
-      if(m.currentHp<=0) continue;
+      if(m.currentHp<=0||!areaTarget(m)) continue;
       const d=grandCrossDamage(p,s,m,lv,skillElem(DB,'성속성',m),DB);
       m.currentHp-=d; out.dealt+=d;
       if(d>0&&(mobElem(m)==='불사속성'||m.race==='악마')) applyMobStatus(m,'blind',{srcLv:p.baseLv,log});
@@ -1752,33 +1853,155 @@ function skillWait(name,now=Date.now()){
 function waitLabel(ms){
   return (ms>=1000?Math.ceil(ms/1000):Math.ceil(ms/100)/10)+'초';
 }
-function startSkillWait(name,skill,s){
-  if(skill.cooldown==='ASPD'){
-    G.cooldowns[name]=Date.now()+s.aspdDelay;
+// 소닉 블로우와 애로우 발칸의 대기는 브라기의 시로 줄지 않는다. 장비의 대기 감소는 받는다
+function skillDelayCut(s,name){
+  return name==='소닉 블로우'||name==='애로우 발칸'?s.castParts?.delayItem||0:s.bragiDelayReduce||0;
+}
+// DEX를 무시하는 시전(noDex). noItem이면 장비의 단축도 무시한다
+function fixedCastRate(spell,name,s){
+  const {item=0,bragi=0,suffragium=0}=s.castParts||{}, own=s.itemEffects?.combat?.skillCast?.[name]||0;
+  return Math.max(0,1+own/100)*Math.max(0,1-(spell.noItem?0:item)-bragi)*Math.max(0,1-suffragium);
+}
+function startSkillWait(name,skill,s,lv=1){
+  if(G.battles?.length) G.actionUntil=Date.now()+(s.aspdDelay||500); // 사냥을 멈추고 연타해도 공격 간격보다 빨리 쓰지 못한다
+  const timing=skillTiming(name,lv,s);
+  if(timing){ // 전투 밖에서는 바로 나가고, 시전과 대기를 합친 만큼 그 스킬만 쉰다
+    const ms=Math.max(timing.cast+timing.delay,timing.wait||0);
+    if(ms>0) G.cooldowns[name]=Date.now()+ms;
     return;
   }
   if(!(skill.cooldown>0)) return;
   let delay=skill.cooldown;
-  if(isMagicJobCode(skill.job)) delay=Math.floor(delay*(1-skillCastReduction(s,name)*0.5));
-  if(s.bragiDelayReduce&&name!=='소닉 블로우') delay=Math.floor(delay*(1-s.bragiDelayReduce));
+  if(isMagicJobCode(skill.job)) delay=Math.floor(delay*(1-Math.max(0,skillCastReduction(s,name))*0.5));
+  delay=Math.floor(delay*(1-skillDelayCut(s,name)));
   if(delay>0) G.cooldowns[name]=Date.now()+delay;
 }
-const CANCEL_GROUNDS=['fireWall','safetyWall','sanctuary','pneuma'];
+// 사냥을 멈추면 적도 멈춘다. 그래서 전투 중에 멈춘 동안에는 전투와 무관한 스킬과 자신에게 거는 것(out · 버프)만 쓴다
+const PAUSED_OK=['응급치료','죽은척하기','몬스터 정보','몬스터 감정','아이템 감정','텔레포트','워프 포탈','화살 제조','체인지 카트','안식','콜 호문클루스','파머시','해독'];
+function pausedOk(name,skill){
+  if(SECOND_CASTS[name]) return !!SECOND_CASTS[name].out;
+  return skill.type!=='액티브'||!!skill.opensModal||/(제작|제조)$/.test(name)||PAUSED_OK.includes(name);
+}
+const CANCEL_GROUNDS=['fireWall','magnus','safetyWall','sanctuary','pneuma'];
+// 공격 마법(pre-re): pct = 1타 배율 %, hits = 모두 맞았을 때의 타수, rolls = 상태이상을 굴리는 횟수(운석·번개 줄기 수).
+// 마법 방어는 타격마다 뺀다. split: 대상 수로 나눈다. area: 노린 적 둘레 칸 수. all: 전투 중인 모두. 기준표: reference의 magic-skill.json
+const byLv=(list,lv)=>list[Math.min(lv,list.length)-1];
+const METEORS=[2,3,3,4,4,5,5,6,6,7];
+const GUST_HITS=10;
+const holyPrey=m=>mobElem(m)==='불사속성'||m.race==='악마';
+const SPELLS={
+  '네이팜 비트':{elem:'염속성',pct:lv=>70+10*lv,hits:()=>1,area:1,split:true},
+  '소울 스트라이크':{elem:'염속성',pct:(lv,m)=>100+(mobElem(m)==='불사속성'?5*lv:0),hits:lv=>Math.floor((lv+1)/2)},
+  '화이어 볼트':{elem:'화속성',pct:()=>100,hits:lv=>lv},
+  '콜드 볼트':{elem:'수속성',pct:()=>100,hits:lv=>lv},
+  '라이트닝 볼트':{elem:'풍속성',pct:()=>100,hits:lv=>lv},
+  '화이어 볼':{elem:'화속성',pct:lv=>70+10*lv,hits:()=>1,area:2,edge:75},
+  '프로스트 다이버':{elem:'수속성',pct:lv=>100+10*lv,hits:()=>1},
+  '썬더 스톰':{elem:'풍속성',pct:()=>80,hits:lv=>lv,all:true},
+  '어스 스파이크':{elem:'지속성',pct:()=>100,hits:lv=>lv},
+  '헤븐즈 드라이브':{elem:'지속성',pct:()=>100,hits:lv=>lv,all:true},
+  '프로스트 노바':{elem:'수속성',pct:lv=>Math.floor((100+10*lv)*2/3),hits:()=>1,all:true,skipFrozen:true},
+  '워터 볼':{elem:'수속성',pct:()=>100,hits:lv=>2*lv}, // 원작은 물 위에서만 쓴다. 물 지형이 없어 게임 값을 둔다
+  '사이트래셔':{elem:'화속성',pct:lv=>100+20*lv,hits:()=>1,all:true},
+  '유피텔 썬더':{elem:'풍속성',pct:()=>100,hits:lv=>2+lv},
+  '메테오 스톰':{elem:'화속성',pct:()=>100,hits:lv=>byLv(METEORS,lv)*Math.floor((lv+1)/2),rolls:lv=>byLv(METEORS,lv),all:true},
+  '스톰 가스트':{elem:'수속성',pct:lv=>100+40*lv,hits:(lv,m)=>isBossType(m)||mobElem(m)==='불사속성'?GUST_HITS:3,all:true,skipFrozen:true},
+  '로드 오브 버밀리온':{elem:'풍속성',pct:lv=>80+20*lv,hits:()=>4,rolls:()=>4,all:true},
+  '네이팜 발칸':{elem:'염속성',pct:()=>125,hits:lv=>lv,area:1,split:true},
+  '마그누스 엑소르시스무스':{elem:'성속성',pct:()=>130,hits:lv=>lv,all:true,only:holyPrey}
+};
+// pre-re skill_db의 TargetHidden 중 등록된 기술. 클로킹은 범위 공격에 맞는다.
+function reachesHidden(name){
+  return ['헤븐즈 드라이브','콰그마이어','그라비테이션 필드','디스펠'].includes(name);
+}
+function areaTarget(m){
+  return !m.conceal||m.conceal.skill==='클로킹';
+}
+function spellTargets(name,t){
+  const spell=SPELLS[name];
+  const list=spell.area?itemTargets(t,spell.area,t):spell.all?G.battles.filter(m=>m.currentHp>0):[t];
+  return list.filter(m=>(areaTarget(m)||reachesHidden(name))&&(!spell.only||spell.only(m))&&!(spell.skipFrozen&&mobHeldBy(m)==='freeze')); // 이미 언 적은 때리지 않는다
+}
+// 한 타의 피해. count: 피해를 나눠 받는 적의 수, t: 노린 적
+function spellHit(name,lv,m,s,DB,count,t,rate){
+  const spell=SPELLS[name];
+  let pct=spell.pct(lv,m);
+  if(spell.edge&&t&&Math.abs((m.distance||1)-(t.distance||1))===spell.area) pct=Math.floor(pct*spell.edge/100);
+  return magicDamage(Math.floor(Math.floor(s.matk/(spell.split?count:1))*pct/100),m,s,rate==null?skillElem(DB,spell.elem,m):rate);
+}
+// 피해를 주고 맞은 적마다 after(적, 피해)를 부른다
+function castSpell(name,s,t,lv,DB,after){
+  const targets=spellTargets(name,t), out={targets,hits:SPELLS[name].hits(lv,t),sum:0};
+  for(const m of targets){
+    const d=spellHit(name,lv,m,s,DB,targets.length,t)*SPELLS[name].hits(lv,m);
+    m.currentHp-=d; out.sum+=d;
+    if(d&&after) after(m,d);
+  }
+  return out;
+}
+// 운석이나 번개 줄기마다 따로 굴린다
+function spellStatus(name,lv,m,key,opt){
+  for(let n=SPELLS[name].rolls(lv);n>0;n--) if(applyMobStatus(m,key,opt)) return true;
+  return false;
+}
+// 스톰 가스트: 세 번째 타격부터 150% 확률로 얼고, 얼면 더 맞지 않는다. 얼지 않는 적은 끝까지 맞는다
+function stormGust(s,t,lv,DB,opt){
+  let sum=0;
+  for(const m of spellTargets('스톰 가스트',t)){
+    const d=spellHit('스톰 가스트',lv,m,s,DB,1,t);
+    for(let n=0;n<GUST_HITS&&d>0&&m.currentHp>0;n++){
+      m.currentHp-=d; sum+=d; m._gust=(m._gust||0)+1;
+      if(m._gust>=3&&applyMobStatus(m,'freeze',opt)){ m._gust=0; break; }
+    }
+  }
+  return sum;
+}
+// 자동 사냥의 비교값: 시전과 대기를 합친 시간 동안 1초에 깎는 HP(남은 HP까지만)
+function spellPace(name,lv,s,t,DB){
+  const spell=SPELLS[name], targets=spellTargets(name,t);
+  const hit=m=>spellHit(name,lv,m,s,DB,targets.length,t,elemRate(DB.elementMatrix,spell.elem,mobElem(m),mobElemLv(m)));
+  if(BOLT_ELEMENTS[name]&&targets.length) lv=Math.max(1,Math.min(lv,Math.ceil(t.currentHp/Math.max(1,hit(t)))));
+  const sum=targets.reduce((a,m)=>a+Math.min(m.currentHp,hit(m)*spell.hits(lv,m)),0);
+  const time=skillTiming(name,lv,s);
+  return sum/Math.max(s.aspdDelay||500,time.cast+time.delay);
+}
+// 등록한 다른 마법의 절반도 안 되는 속도면 지금은 쓰지 않는다(적 하나에 15초짜리 메테오를 외우지 않게)
+function spellTooSlow(name,lv,others,s,t,DB){
+  if(!SPELLS[name]) return false;
+  const pace=spellPace(name,lv,s,t,DB);
+  return !(pace>0)||others.some(([n,l])=>n!==name&&SPELLS[n]&&spellPace(n,l,s,t,DB)>pace*2);
+}
 const SECOND_CASTS={
   '스펠 브레이커':{cast:()=>700,delay:0},
-  '네이팜 발칸':{cast:()=>700,delay:0},
+  '네이팜 비트':{cast:()=>1000,delay:lv=>byLv([1000,1000,1000,900,900,800,800,700,600,500],lv)},
+  '소울 스트라이크':{cast:()=>500,delay:lv=>byLv([1200,1000,1400,1200,1600,1400,1800,1600,2000,1800],lv)},
+  '화이어 볼':{cast:lv=>lv<=5?1500:1000,delay:lv=>lv<=5?1500:1000},
+  '화이어 월':{cast:lv=>2150-150*lv,delay:0,self:true},
+  '프로스트 다이버':{cast:()=>800,delay:1500},
+  '썬더 스톰':{cast:lv=>1000*lv,delay:2000,self:true},
+  '어스 스파이크':{cast:lv=>700*lv,delay:lv=>800+200*lv},
+  '헤븐즈 드라이브':{cast:lv=>1000*lv,delay:1000,self:true},
+  '프로스트 노바':{cast:lv=>6000-500*Math.floor((lv-1)/2),delay:1000,self:true},
+  '워터 볼':{cast:lv=>1000*lv,delay:0},
+  '사이트래셔':{cast:()=>500,delay:2000,self:true},
+  '메테오 스톰':{cast:()=>15000,delay:lv=>1000*byLv(METEORS,lv),self:true},
+  '스톰 가스트':{cast:lv=>5000+1000*lv,delay:5000,self:true},
+  '로드 오브 버밀리온':{cast:lv=>15500-500*lv,delay:5000,self:true},
+  '마그누스 엑소르시스무스':{cast:()=>15000,delay:4000,self:true},
+  '네이팜 발칸':{cast:()=>1000,delay:1000},
   '매직 크래셔':{cast:()=>300,delay:300},
   '쉴드 체인':{cast:()=>1000,delay:1000},
-  '마법력 증폭':{cast:()=>750,delay:0},
-  '더블 캐스팅':{cast:()=>2000,delay:0,fixed:true},
+  '마법력 증폭':{cast:()=>700,delay:0,self:true,noDex:true,noItem:true},
+  '수프라기움':{cast:()=>0,delay:2000,out:true},
+  '더블 캐스팅':{cast:()=>2000,delay:0,self:true,noDex:true},
   '샤프 슈팅':{cast:()=>2000,delay:1500},
-  '애로우 발칸':{cast:lv=>1800+lv*200,delay:lv=>lv<=5?800:1000},
-  '아숨프티오':{cast:lv=>500+500*lv,delay:lv=>1000+lv*100},
-  '정신구 한꺼번에 모으기':{cast:()=>2000,delay:0},
-  '소울 브레이커':{cast:()=>500,delay:lv=>800+200*lv},
+  '애로우 발칸':{cast:lv=>1800+lv*200,delay:lv=>lv<=5?2800:3000},
+  '아숨프티오':{cast:lv=>500+500*lv,delay:lv=>1000+lv*100,self:true},
+  '정신구 한꺼번에 모으기':{cast:()=>2000,delay:0,self:true},
+  '소울 브레이커':{cast:()=>700,delay:lv=>800+200*lv},
   '애시드 데몬스트레이션':{cast:()=>1000,delay:1000},
-  '간반테인':{cast:()=>1000,delay:5000},
-  '그라비테이션 필드':{cast:()=>5000,delay:2000},
+  '간반테인':{cast:()=>3000,delay:5000},
+  '그라비테이션 필드':{cast:()=>5000,delay:lv=>4000+1000*lv},
   '뮤지컬 스트라이크':{cast:()=>1500,delay:0},
   '화살 감아 던지기':{cast:()=>1500,delay:0},
   '애시드 테러':{cast:()=>1000,delay:0},
@@ -1786,7 +2009,7 @@ const SECOND_CASTS={
   '스피어 마인':{cast:()=>2000,delay:500},
   '바이오 캐니벌라이즈':{cast:()=>2000,delay:500},
   '디스펠':{cast:()=>2000,delay:0},
-  '리저렉션 호문클루스':{cast:()=>2000,delay:0},
+  '리저렉션 호문클루스':{cast:()=>2000,delay:0,out:true},
   '유피텔 썬더':{cast:lv=>2000+500*lv,delay:0},
   '턴 언데드':{cast:()=>1000,delay:3000},
   '블리츠 비트':{cast:()=>1500,delay:1000},
@@ -1794,22 +2017,155 @@ const SECOND_CASTS={
   '썰렁한 농담':{cast:()=>0,delay:4000},
   '비명지르기':{cast:()=>0,delay:4000},
   '그랜드 크로스':{cast:()=>3000,delay:1500,self:true,defCut:33},
-  '베넘 스플래셔':{cast:()=>1000,delay:0,wait:lv=>7000+500*lv}
+  '베넘 스플래셔':{cast:()=>1000,delay:0,wait:lv=>7000+500*lv},
+  // out: 전투 밖에서도 쓴다
+  '세이프티 월':{cast:lv=>byLv([4000,3500,3500,2500,2000,1500,1000,1000,1000,1000],lv),delay:0,self:true,out:true},
+  '스톤 커스':{cast:()=>1000,delay:0},
+  '콰그마이어':{cast:()=>0,delay:1000},
+  '안젤루스':{cast:()=>500,delay:3500,self:true,out:true},
+  '마니피캇':{cast:()=>4000,delay:2000,self:true,out:true},
+  '볼링 배쉬':{cast:()=>700,delay:0},
+  '소닉 블로우':{cast:()=>0,delay:2000},
+  '아수라 패황권':{cast:lv=>byLv([4000,3500,3000,2500,2000],lv),delay:lv=>byLv([3000,2500,2000,1500,1000],lv)},
+  '매그넘 브레이크':{cast:()=>0,delay:2000},
+  '프로보크':{cast:()=>0,delay:0,wait:()=>1000},
+  '인듀어':{cast:()=>0,delay:0,out:true,wait:()=>10000},
+  '쉴드 부메랑':{cast:()=>0,delay:700},
+  '헌신':{cast:()=>3000,delay:0,self:true,out:true},
+  '디펜더':{cast:()=>0,delay:800,out:true},
+  '오토 스펠':{cast:()=>3000,delay:0,self:true,out:true},
+  '랜드 프로텍터':{cast:()=>5000,delay:0,self:true,out:true},
+  '타로카드 운명의 수레바퀴':{cast:()=>1000,delay:3000},
+  '힐':{cast:()=>0,delay:1000,out:true},
+  '민첩성 증가':{cast:()=>1000,delay:1000,self:true,out:true},
+  '기리에 엘레이손':{cast:()=>2000,delay:2000,self:true,out:true},
+  '축기':{cast:()=>1000,delay:0,self:true,out:true},
+  '흡기':{cast:()=>2000,delay:0,self:true,out:true},
+  '스틸 코인':{cast:()=>0,delay:500},
+  '풀 스트립':{cast:()=>0,delay:1000},
+  '창 부메랑':{cast:()=>0,delay:1000},
+  '브랜디쉬 스피어':{cast:()=>700,delay:0},
+  '차지 어택':{cast:()=>500,delay:0},
+  '신의 뜻':{cast:()=>3000,delay:0,self:true,out:true},
+  '에너지 코트':{cast:()=>5000,delay:0,self:true,out:true},
+  '프레임 런쳐':{cast:()=>3000,delay:0,self:true,out:true},
+  '프로스트 웨폰':{cast:()=>3000,delay:0,self:true,out:true},
+  '라이트닝 로더':{cast:()=>3000,delay:0,self:true,out:true},
+  '사이즈믹 웨폰':{cast:()=>3000,delay:0,self:true,out:true},
+  '볼케이노':{cast:()=>5000,delay:0,self:true,out:true},
+  '델쥬르':{cast:()=>5000,delay:0,self:true,out:true},
+  '바이어런스 게일':{cast:()=>5000,delay:0,self:true,out:true},
+  '아쿠아 베네딕타':{cast:()=>1000,delay:500,self:true,out:true},
+  '큐어':{cast:()=>0,delay:1000,out:true},
+  '민첩성 감소':{cast:()=>1000,delay:1000},
+  '시그넘 크루시스':{cast:()=>500,delay:2000,self:true},
+  '리커버리':{cast:()=>0,delay:2000,out:true},
+  '임포시티오 마누스':{cast:()=>0,delay:3000,out:true},
+  '아스페르시오':{cast:()=>0,delay:2000,out:true},
+  '생츄어리':{cast:()=>5000,delay:0,self:true,out:true},
+  '글로리아':{cast:()=>0,delay:2000,out:true},
+  '렉스 디비나':{cast:()=>0,delay:3000},
+  '렉스 에테르나':{cast:()=>0,delay:3000},
+  '세이프티 월 (프리스트)':{cast:lv=>byLv([4000,3500,3500,2500,2000,1500,1000,1000,1000,1000],lv),delay:0,self:true,out:true},
+  '침투경':{cast:()=>1000,delay:500},
+  '탄지신통':{cast:()=>1000,delay:500},
+  '금강불괴':{cast:()=>5000,delay:0,self:true,out:true},
+  '발경':{cast:()=>0,delay:2000},
+  '차지 애로우':{cast:()=>1500,delay:0},
+  '팽 보이스':{cast:()=>1000,delay:2000},
+  '매혹의 윙크':{cast:()=>1000,delay:2000},
+  '돌 줍기':{cast:()=>500,delay:0,self:true,out:true},
+  '스트립 헬름':{cast:()=>1000,delay:1000},
+  '무기 수리':{cast:()=>7500,delay:0,self:true,out:true},
+  '탐욕':{cast:()=>0,delay:1000,out:true},
+  '포션 피쳐':{cast:()=>0,delay:500,out:true},
+  '케미컬 프로텍션 헬름':{cast:()=>2000,delay:0,self:true,out:true},
+  '케미컬 프로텍션 쉴드':{cast:()=>2000,delay:0,self:true,out:true},
+  '케미컬 프로텍션 아머':{cast:()=>2000,delay:0,self:true,out:true},
+  '케미컬 프로텍션 웨폰':{cast:()=>2000,delay:0,self:true,out:true}
 };
 function castingStats(s,cast){
   const cut=cast&&SECOND_CASTS[cast.name]?.defCut;
   return cut?{...s,hardDef:s.hardDef-Math.trunc(s.hardDef*cut/100)}:s;
 }
-function skillTiming(name,lv,s){
+// 상황에 따라 달라지는 기본 시전(pre-re unit.cpp). t: 노린 적
+function baseCast(name,cast,lv,s,t){
+  if(name==='탄지신통') return cast*(1+Math.min(lv,s.castParts?.spheres||0));
+  if(name==='차지 어택') return cast*(1+Math.min(2,Math.trunc(((t?.distance||1)-1)/3)));
+  if(name==='아수라 패황권'&&t&&monkFollowUp(G.combatWorld,t)===name) return 0; // 맹룡과강에서 이어 쓰면 시전이 없다
+  return cast;
+}
+function skillTiming(name,lv,s,t){
   const spell=SECOND_CASTS[name];
   if(!spell&&!BOLT_ELEMENTS[name]) return null;
-  const cast=spell?spell.cast(lv):700*lv;
+  const cast=baseCast(name,spell?spell.cast(lv):700*lv,lv,s,t);
   const delay=spell?(typeof spell.delay==='function'?spell.delay(lv):spell.delay):800+200*lv;
   return {
-    cast:spell?.fixed?cast:Math.round(cast*(1-skillCastReduction(s,name))*(1+(s.slowCast||0)/100)),
-    delay:Math.max(0,Math.round(delay*(1-(s.bragiDelayReduce||0)))),
+    cast:Math.round(cast*(spell?.noDex?fixedCastRate(spell,name,s):1-skillCastReduction(s,name))*(1+(s.slowCast||0)/100)),
+    delay:Math.max(0,Math.round(delay*(1-skillDelayCut(s,name)))),
     ...(spell?.wait&&{wait:spell.wait(lv)})
   };
+}
+// 스킬 창에 보이는 지금 능력치의 시전과 대기
+function skillTimingText(name,lv,s){
+  const t=skillTiming(name,lv,s);
+  if(!t) return '';
+  const sec=ms=>Math.round(ms/100)/10+'초';
+  return [t.cast&&'시전 '+sec(t.cast),t.delay&&'대기 '+sec(t.delay),t.wait&&'재사용 '+sec(t.wait)].filter(Boolean).join(' · ');
+}
+// 물리 공격 스킬의 평타 대비 %(skill-ratio.json과 같다). all: 적 전체, elem: 무기 속성 대신 쓰는 속성.
+// 자동 사냥이 시전·대기가 있는 스킬을 쓸 만한지 비교할 때만 쓴다
+const STRIKES={
+  '배쉬':{pct:lv=>100+30*lv},
+  '볼링 배쉬':{pct:lv=>100+40*lv,all:true},
+  '매그넘 브레이크':{pct:(lv,m)=>100+((m.distance||1)>1?10:20)*lv,all:true,elem:'화속성'},
+  '소닉 블로우':{pct:lv=>300+50*lv},
+  '홀리 크로스':{pct:lv=>100+35*lv,elem:'성속성'},
+  '쉴드 차지':{pct:lv=>100+20*lv},
+  '더블 스트레이핑':{pct:lv=>180+20*lv},
+  '애로우 샤워':{pct:lv=>75+5*lv,all:true},
+  '매머나이트':{pct:lv=>100+50*lv},
+  '카트 레볼루션':{pct:()=>150,all:true},
+  '피어스':{pct:(lv,m)=>(100+10*lv)*({'소형':1,'대형':3}[m.size]||2)},
+  '스피어 스텝':{pct:lv=>100+20*lv},
+  '창 부메랑':{pct:lv=>100+50*lv},
+  '브랜디쉬 스피어':{pct:(lv,m)=>brandishRatio(lv,m.distance),all:true},
+  '차지 어택':{pct:(lv,m)=>100+100*Math.min(4,Math.max(0,Math.floor(((m.distance||1)-1)/3)))},
+  '차지 애로우':{pct:()=>150},
+  '팬타즈믹 애로우':{pct:()=>150},
+  '뮤지컬 스트라이크':{pct:lv=>60+40*lv},
+  '화살 감아 던지기':{pct:lv=>60+40*lv},
+  // 기 구체를 쓰는 공격은 다시 모으는 시간까지 센다. 침투경은 적의 방어력이 높을수록 세다
+  '침투경':{pct:(lv,m)=>(100+75*lv)*((m.def||0)+(m.softDef||0))/50,orbs:()=>1,elem:'무속성'},
+  '탄지신통':{pct:(lv,m,n)=>(100+50*lv)*n,orbs:(lv,have)=>Math.max(1,Math.min(lv,have))}
+};
+// 공격 한 번에 드는 행동 수(시전·대기 포함) 동안 행동마다 깎는 HP. 대기하는 동안에는 평타를 친다
+function strikePace(name,lv,hit,p,s,t,DB){
+  const k=STRIKES[name], aspd=s.aspdDelay||500, time=skillTiming(name,lv,s,t)||{cast:0,delay:0};
+  const orbs=k.orbs?k.orbs(lv,p.statusEffects?.spiritSphere||0):0;
+  const free=Math.max(0,Math.ceil(time.delay/aspd)-1), gather=orbs*(1+Math.ceil((skillTiming('축기',1,s)?.cast||0)/aspd));
+  const own=elemRate(DB.elementMatrix,p.weaponElement||'무속성',mobElem(t),mobElemLv(t))||1;
+  let sum=0;
+  for(const m of k.all?G.battles:[t]) if(m.currentHp>0&&areaTarget(m)){
+    const rate=k.elem?elemRate(DB.elementMatrix,k.elem,mobElem(m),mobElemLv(m))/own:1;
+    sum+=Math.min(m.currentHp,hit*rate*k.pct(lv,m,orbs)/100);
+  }
+  return (sum+Math.min(t.currentHp,hit)*free)/(1+Math.ceil(time.cast/aspd)+gather+free);
+}
+// 시전이나 대기가 있는 물리 스킬이 평타나 등록한 다른 공격보다 느리면 지금은 쓰지 않는다
+function strikeTooSlow(name,lv,others,p,s,t,DB){
+  const time=STRIKES[name]&&skillTiming(name,lv,s,t);
+  if(!time||!(time.cast||time.delay)) return false;
+  const zero=t._elemZero, hit=normalWeaponDamage(p,s,t,p.statusEffects||{},DB,false,()=>0.5).tot;
+  t._elemZero=zero;
+  if(!(hit>0)) return false;
+  const pace=strikePace(name,lv,hit,p,s,t,DB);
+  return pace<Math.min(t.currentHp,hit)||others.some(([n,l])=>n!==name&&STRIKES[n]&&strikePace(n,l,hit,p,s,t,DB)>pace*1.1);
+}
+// 불사속성에게 힐을 쓸 때보다 빠른 공격 마법이 있는가
+function healTooSlow(lv,others,p,s,t,DB){
+  const pace=Math.min(t.currentHp,healAmount(p,s,lv,false)/2*elemRate(DB.elementMatrix,'성속성',mobElem(t),mobElemLv(t)))/Math.max(s.aspdDelay||500,skillTiming('힐',lv,s).delay);
+  return others.some(([n,l])=>SPELLS[n]&&spellPace(n,l,s,t,DB)>pace);
 }
 // pct: 기본 명중률에 곱하는 보너스(스킬·무기 연구). 원작처럼 상한을 적용하기 전에 얹는다
 function physicalHitRate(hit,flee,...pct) {
@@ -1866,6 +2222,13 @@ function monsterAttackTime(m,ai,elapsed){
   const step=Math.round((ai.walkMs||1000)*slow*(mobBuff(m,'mobAgile')?0.5:mobBuff(m,'mobIncAgi')?0.75:1));
   const total=(m.walkElapsed||0)+elapsed;
   const cells=Math.min(m.distance-Math.max(1,m.range||1),Math.floor(total/step));
+  const edge=typeof G==='object'&&G.combatWorld?.trap&&G.battles.includes(m)?G.combatWorld.trap.cell+1:0;
+  if(edge&&m.distance>edge&&m.distance-cells<=edge){ // 함정까지 걸은 뒤 밟고, 남은 시간은 이어서 걷는다
+    m.walkElapsed=total-(m.distance-edge)*step;
+    m.distance=edge;
+    springTrap(m);
+    return m.currentHp>0&&!mobHeldBy(m)?monsterAttackTime(m,ai,0):0;
+  }
   m.distance-=cells;
   m.walkElapsed=total-cells*step;
   if(!monsterInRange(m)) return 0;
@@ -1935,23 +2298,6 @@ function hiddenStrike(p,s,t,reserve){
       &&(n==='기습'?itemTargets(t,1).length>0:(t.distance||1)<=lv+2);
   })||'';
 }
-// 교전의 거리축에서 캐릭터 앞 한 칸만 사용한다. 발동과 반환은 서로 배타적이다.
-function triggerSkidTrap(world,m){
-  const lv=world.skidTrap.lv, from=m.distance||1;
-  delete world.skidTrap;
-  const moved=knockBack(m,5+lv);
-  return moved?`${m.name} ${moved}칸 밀림 · 거리 ${from} → ${m.distance}`:`${m.name} 밀려나지 않음 · 함정 소모`;
-}
-function recoverSkidTrap(p,world){
-  delete world.skidTrap;
-  const key='설치용 트랩';
-  p.inventory[key]=(p.inventory[key]||0)+1;
-  return '스키드 트랩 회수 · 설치용 트랩 +1 (보유 '+p.inventory[key]+'개)';
-}
-function expireSkidTrap(p,world){
-  if(world?.skidTrap&&Date.now()>=world.skidTrap.until)
-    log('시간 만료 · '+recoverSkidTrap(p,world),'combat battle-event');
-}
 function rodDuration(lv){ return 200*(1+lv); }
 function incomingSpell(m){
   const c=m?._cast;
@@ -1991,6 +2337,13 @@ function breakSpell(p,t,lv){
   return {msg,type:'combat',interrupted:true};
 }
 function combatSkillBlock(name,skill,p,s,t){
+  if(['아이템 감정','체인지 카트','탐욕'].includes(name)) return skill.desc;
+  if(name==='노점 개설'&&getMap(G.currentMap)?.type!=='마을') return '마을에서만 노점을 열 수 있습니다.';
+  if(name==='워프 포탈'){
+    if(!p.savedMap||!isSafeMap(p.savedMap)) return '먼저 귀환 지점을 저장하세요.';
+    if(mapKey(G.currentMap)===mapKey(p.savedMap)) return '이미 귀환 지점에 있습니다.';
+    if(G.combatWorld?.cast||G.combatWorld?.delayMs) return '시전과 대기가 끝난 뒤 사용하세요.';
+  }
   if(name==='토키 박스') return '현재 사용할 수 없는 스킬입니다.';
   if(name==='사이트'&&p.statusEffects?.sight) return '사이트가 이미 켜져 있습니다.';
   if(name==='디텍팅'){
@@ -1998,7 +2351,7 @@ function combatSkillBlock(name,skill,p,s,t){
     const range=1+2*(p.skills[name]||1);
     if(!hiddenInRange(G.battles,range).length) return range+'칸 안에 숨은 적이 없습니다.';
   }
-  if(t?.conceal&&skill.type==='액티브'&&!['사이트','디텍팅','힐','응급치료','캐스트 캔슬','스키드 트랩','리무브 트랩','스프링 트랩','텔레포트','죽은척하기','해독','큐어','리커버리','클로킹','하이딩'].includes(name))
+  if(t?.conceal&&skill.type==='액티브'&&!reachesHidden(name)&&!['워프 포탈','사이트','디텍팅','힐','응급치료','캐스트 캔슬','스키드 트랩','리무브 트랩','스프링 트랩','텔레포트','죽은척하기','해독','큐어','리커버리','클로킹','하이딩'].includes(name))
     return '적이 숨어 있습니다. 은신을 먼저 해제하세요.';
   if(name==='캐스트 캔슬'&&!G.combatWorld?.cast) return '내가 시전 중인 주문이 없습니다.';
   if(name==='매직 로드'){
@@ -2006,12 +2359,8 @@ function combatSkillBlock(name,skill,p,s,t){
     if(G.combatWorld?.magicRod) return '이미 마법 흡수 대기 중입니다.';
   }
   if(name==='스펠 브레이커'&&!incomingSpell(t)) return '적이 시전 중인 마법이 없습니다.';
-  if(name==='스키드 트랩'){
-    if(!t) return '전투 중에만 설치할 수 있습니다.';
-    if(G.combatWorld?.skidTrap) return '이미 스키드 트랩이 대기 중입니다.';
-  }
   if(name==='리무브 트랩'||name==='스프링 트랩'){
-    if(!t||!G.combatWorld?.skidTrap) return '대기 중인 스키드 트랩이 없습니다.';
+    if(!t||!G.combatWorld?.trap) return '대기 중인 함정이 없습니다.';
     if(name==='스프링 트랩'&&!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
   }
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
@@ -2027,6 +2376,7 @@ function combatSkillBlock(name,skill,p,s,t){
   if(skill.instrumentShot&&!holdsInstrument(p)) return '악기나 채찍을 장착하세요.';
   if(skill.instrumentShot&&!currentArrow(p,DB)) return '화살이 1개 필요합니다.';
   if(skill.needsTarget&&!t) return '전투 중에만 사용할 수 있습니다.';
+  if(TRAPS[name]){ const reason=trapBlock(name,G.battles); if(reason) return reason; }
   if(name==='디스펠'){
     if(!removableBuffs(t).length) return '해제할 강화 효과가 없습니다.';
     if(!(p.inventory?.['옐로우 젬스톤']>0)) return '옐로우 젬스톤 1개가 필요합니다.';
@@ -2058,7 +2408,7 @@ function combatSkillBlock(name,skill,p,s,t){
   const bow=bowSkillBlock(skill,s);
   if(bow) return bow;
   if(skill.weaponOnly&&p.weaponType!==skill.weaponOnly) return skill.weaponOnly+' 전용 스킬입니다. 무기를 바꿔 주세요.';
-  if(!t&&(skill.weaponOnly||skill.bowShot||(SECOND_CASTS[name]&&name!=='리저렉션 호문클루스')||name==='해머폴')) return '전투 중에만 사용할 수 있습니다.';
+  if(!t&&(skill.weaponOnly||skill.bowShot||(SECOND_CASTS[name]&&!SECOND_CASTS[name].out)||name==='해머폴')) return '전투 중에만 사용할 수 있습니다.';
   if(name==='턴 언데드'&&mobElem(t)!=='불사속성') return '불사속성 적에게만 사용할 수 있습니다.';
   if(name==='블리츠 비트'&&!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
   if(name==='해머폴'&&!itemTargets(t,2,t).some(m=>!isBossType(m)&&!_mobHas(m,'stun'))) return '주변에 스턴을 걸 수 있는 적이 없습니다.';
@@ -2069,8 +2419,8 @@ function autoMagicEffective(name,t){
   const element=AUTO_MAGIC_ELEMENTS[name]||DB.skills[name]?.castElement;
   if(!element) return !t._immuneSkills?.[name];
   const hits=m=>m.currentHp>0&&elemRate(DB.elementMatrix,element,mobElem(m),mobElemLv(m))>0;
-  if(name==='화이어 볼') return G.battles.some(hits);
-  if(name==='네이팜 발칸') return itemTargets(t,1,t).some(hits);
+  const area=SPELLS[name]?.area;
+  if(area) return itemTargets(t,area,t).some(hits);
   return hits(t);
 }
 function autoSpellChoices(p,lv,target){
@@ -2114,6 +2464,7 @@ function meleeSkillHits(s,t,bonus=0){
 const SKILL_HIT_PCT={'배쉬':5,'피어스':5,'매그넘 브레이크':10};
 function skillHits(name,s,t,lv){ return meleeSkillHits(s,t,(SKILL_HIT_PCT[name]||0)*(lv||0)); }
 function landed(name,s,mobs,lv){
+  mobs=mobs.filter(areaTarget);
   const hit=mobs.filter(m=>m.currentHp>0&&skillHits(name,s,m,lv));
   hit.missed=mobs.filter(m=>m.currentHp>0).length-hit.length;
   return hit;
@@ -2221,7 +2572,7 @@ function applyCardSkillBonus(name,skill,hpBefore,stats,log,p,target,trace){
   const se=p?.statusEffects;
   if(se&&(se.ampMagic||se.lexAeterna)){
     const hit=hpBefore.find(([m,hp])=>m===target&&hp>m.currentHp)||hpBefore.find(([m,hp])=>hp>m.currentHp);
-    if(skill.usesMatk&&(hit||name==='화이어 월')) delete se.ampMagic;
+    if(skill.usesMatk&&(hit||name==='화이어 월'||name==='마그누스 엑소르시스무스')) delete se.ampMagic;
     if(hit&&se.lexAeterna){
       const [m,hp]=hit, extra=hp-m.currentHp, held=!(m._holdHp>m.currentHp);
       m.currentHp-=extra;
@@ -2265,7 +2616,7 @@ function resolveCardMagicDefense(damage,monster,stats,log,random,se){
 // 스킬 하나만 빨라지는 캐스팅(bCastrate,스킬): 전체 캐스팅 감소에 더한다
 function skillCastReduction(stats,name){
   var c=stats.itemEffects&&stats.itemEffects.combat, v=c&&c.skillCast&&c.skillCast[name]||0;
-  return Math.max(0,Math.min(1,(stats.castReduction||0)-v/100));
+  return 1-(1-(stats.castReduction||0))*Math.max(0,1+v/100);
 }
 // 맞았을 때 카드가 대신 써 주는 스킬 가운데 직업 스킬 목록에 없거나 몬스터 차례에 그대로 쓸 수 없는 것
 var CARD_SPELLS = {
@@ -2364,7 +2715,7 @@ function itemHitMsg(emoji,name,lv,d){ return !d?{sum:0,msg:emoji+' <b>['+name+' 
 // 거리 area 안의 살아 있는 적. center가 없으면 플레이어 둘레, 있으면 그 적 둘레
 function itemTargets(m,area,center){
   var all=(typeof G!=='undefined'&&G&&G.battles||[]).slice(); if(m&&all.indexOf(m)===-1) all.push(m);
-  return all.filter(function(x){ return x.currentHp>0&&(center?Math.abs((x.distance||1)-(center.distance||1)):(x.distance||1))<=area; });
+  return all.filter(function(x){ return x.currentHp>0&&areaTarget(x)&&(center?Math.abs((x.distance||1)-(center.distance||1)):(x.distance||1))<=area; });
 }
 function itemAreaHit(emoji,name,p,s,m,lv,DB,pct,area,center,elem){
   var hit=itemTargets(m,area,center); if(!hit.length) return null;
@@ -2543,7 +2894,7 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
 // 하이로조이스트 카드: 남은 HP 비율을 지킨 채 보스가 아닌 다른 몬스터가 된다(원작 mob_class_change)
 function transformMonster(t,DB,log,random){
   var mvp=typeof allMapMvpIds==='function'?allMapMvpIds():null;
-  var ids=Object.keys(DB.monsters||{}).filter(function(id){ var m=DB.monsters[id]; return !isBossType(m)&&!(m.slaves&&m.slaves.length)&&!(mvp&&mvp.has(id))&&m.name!==t.name; });
+  var ids=Object.keys(DB.monsters||{}).filter(function(id){ var m=DB.monsters[id]; return !isBossType(m)&&!(mvp&&mvp.has(id))&&m.name!==t.name; });
   if(!ids.length) return false;
   var id=ids[Math.floor(random()*ids.length)], next=DB.monsters[id], left=t.currentHp/(t.maxHp||t.hp||1), old=t.name;
   Object.keys(DB.monsters).forEach(function(k){ if(DB.monsters[k].name===old) Object.keys(DB.monsters[k]).forEach(function(x){ delete t[x]; }); });
@@ -2670,7 +3021,7 @@ function tickPlants(p,DB,log,random=Math.random){
     unit.wait+=1000;
     while(unit.wait>=plant.delay){
       unit.wait-=plant.delay;
-      const near=G.battles.filter(m=>m.currentHp>0&&(m.distance||1)<=plant.range);
+      const near=G.battles.filter(m=>!m.conceal&&m.currentHp>0&&(m.distance||1)<=plant.range);
       if(!near.length) continue;
       const m=near.reduce((a,b)=>b.currentHp<a.currentHp?b:a);
       m.provoked=true;

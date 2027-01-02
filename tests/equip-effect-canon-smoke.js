@@ -56,8 +56,8 @@ near(api.getCardExpMul(mob({ race: '드래곤' }), wear('드래곤킬러').s), 1
   assert.strictEqual(api.physicalCardDamage(1000, mob({ race: '드래곤' }), wear('드래곤슬레이어').s, 20, 0, true), 1150, '물리 스킬도 방어 무시 + 드래곤형 추가 피해 15%');
   assert.strictEqual(api.physicalCardDamage(1000, mob(), wear('드래곤슬레이어').s, 20, 0, true), 980); }
 assert.ok(wear('로드', 0, { int: 60 }).s.matk > wear('오키쉬 소드', 0, { int: 60 }).s.matk, 'MATK +15%');
-near(wear('무슬림남자모').s.castReduction - wear().s.castReduction, 0.05, '캐스팅 -5%');
-near(wear('오를레앙의 제복', 0, { dex: 60 }).s.castReduction - wear(null, 0, { dex: 60 }).s.castReduction, -0.15, '캐스팅 +15%');
+near(1 - wear('무슬림남자모').s.castReduction, (1 - wear().s.castReduction) * 0.95, '캐스팅 -5%');
+near(1 - wear('오를레앙의 제복', 0, { dex: 60 }).s.castReduction, (1 - wear(null, 0, { dex: 60 }).s.castReduction) * 1.15, '캐스팅 +15%');
 near(wear('스프린트 반지').s.bragiDelayReduce, -0.05, '후딜레이 +5%');
 assert.strictEqual(wear('황야의 무법자', 0, { agi: 70 }).s.itemEffects.combat.hit, 7);
 assert.strictEqual(wear('황야의 무법자', 0, { agi: 70 }).s.itemEffects.combat.aspdRatePct, 5);

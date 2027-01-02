@@ -75,7 +75,7 @@ const getSkillSpCost = makeGetSkillSpCost();
   const expectedCost = getSkillSpCost(50, s); // 40 (50*0.8)
   const logs = runUseSkill(DB, G, '테스트스킬');
   assert.strictEqual(100 - p.sp, expectedCost, 'F: useSkill 실제 차감액이 getSkillSpCost 계산값과 일치(P0-C2 단일 정본 경로 회귀 없음)');
-  assert.ok(logs.some(l => l.msg === '발동'), 'F: 스킬 효과 정상 실행');
+  assert.ok(logs.some(l => l.msg.includes('발동')), 'F: 스킬 효과 정상 실행');
   console.log('OK - F: getSkillSpCost 단일 정본 경로(8개 호출부 대표) 회귀 없음');
 }
 

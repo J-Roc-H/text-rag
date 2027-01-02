@@ -32,8 +32,8 @@ const assert=require('node:assert/strict');
    Object.assign(p,{baseExp:0,jobExp:0,totalKills:0,zeny:0,killCount:{},settings:{expRate:2,dropRate:1.5,cardRate:3},records:{totalExp:0,totalZeny:0,mapTime:{},playTime:0}});
    G.battles=Array.from({length:count},()=>createCombatMonster('1',DB.monsters['1'],{currentHp:1,hp:1,maxHp:1,distance:1,statusEffects:{},atkDelay:9999,inflict:[],zeny:[2,2],drops:{젤로피:70}}));
    ensureCombatRecord();
-   if(direct)useSkill(skill);
-   else processTurn();
+   if(direct){G.autoHunt=true;useSkill(skill);}
+   processTurn();
    const done=p.combatRecords.at(-1);
    if(G.battles.length||G.combatRecord||done.endReason!=='victory')throw Error('전투 종료 '+skill);
    return [p.baseExp,p.jobExp,p.zeny,p.inventory.젤로피,p.totalKills,done.summary.kills,done.summary.exp,done.summary.jexp,done.summary.zeny];

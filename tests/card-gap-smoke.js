@@ -45,7 +45,7 @@ const seq = a => { let i = 0; return () => a[Math.min(i++, a.length - 1)]; };
   assert.ok(t.softDef===100 && boss.mdef===80);
 }
 // 4. 캐스팅 한 스킬만
-{ const s = wear('임프 카드').s; assert.ok(Math.abs(F.skillCastReduction(s, '화이어 볼트') - s.castReduction - 0.25) < 1e-9); assert.strictEqual(F.skillCastReduction(s, '콜드 볼트'), s.castReduction); }
+{ const s = wear('임프 카드').s; assert.ok(Math.abs(F.skillCastReduction(s, '화이어 볼트') - (1 - (1 - s.castReduction) * 0.75)) < 1e-9); assert.strictEqual(F.skillCastReduction(s, '콜드 볼트'), s.castReduction); }
 // 5. 처치: 제니·묶음 드롭·상자
 {
   const z = wear('크램프 카드').s; assert.strictEqual(F.rollCardKillZeny(z, seq([0.0099, 0.999])), 500); assert.strictEqual(F.rollCardKillZeny(z, seq([0.0101, 0.5])), 0); assert.strictEqual(F.rollCardKillZeny(wear('포링 카드').s, () => 0), 0);

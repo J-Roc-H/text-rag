@@ -28,6 +28,7 @@ const assert=require('node:assert/strict');
    $('game-log').replaceChildren();renderHotbar();return m;
   }
   function hide(m){castMobSelf(m,spell('13',H),log);updateUI()}
+  function cast(name){G.autoHunt=true;useSkill(name);step();G.autoHunt=false}
   function step(){processTurn();clearTimeout(G.huntTimer);updateUI()}
   let m=setup();m.inflict=[{...spell('13',H),rate:100}];m.atkDelay=500;G.autoHunt=true;
   step();step();out.live=[m.conceal?.skill,info(),logs()];
@@ -37,24 +38,24 @@ const assert=require('node:assert/strict');
   p.equip={'투구_상단':'햇 [1] <마야 퍼플>'};updateUI();out.card=[info(),!!m.conceal,!!calcStats().itemEffects.combat.intravision];
   p.equip={};updateUI();out.off=info();useItem(box);updateUI();out.box=[info(),!!m.conceal,p.statusEffects.intravision?.turns];
   p.statusEffects.intravision.turns=1;p._lastStatusTickAt=Date.now()-1100;procPlayerStatusTick(p);updateUI();out.boxExpired=info();
-  useSkill(S);out.sight=[!!m.conceal,p.sp,p.statusEffects.sight?.turns];
+  cast(S);out.sight=[!!m.conceal,p.sp,p.statusEffects.sight?.turns];
   hide(m);step();out.pulse=!m.conceal;
   out.ranges=[];
   for(let lv=1;lv<=4;lv++){
-   m=setup(2+2*lv,lv);hide(m);useSkill(D);const outside=p.sp;
-   m.distance--;useSkill(D);out.ranges.push([outside,p.sp,!!m.conceal]);
+   m=setup(2+2*lv,lv);hide(m);cast(D);const outside=p.sp;
+   m.distance--;cast(D);out.ranges.push([outside,p.sp,!!m.conceal]);
   }
-  m=setup(2);hide(m);delete p.skills['팔콘 수련'];useSkill(D);out.noFalcon=[p.sp,!!m.conceal];
-  m=setup();hide(m);const other=monster('1',1);other.currentHp=1;m.currentHp=1;G.battles.push(other);
-  const random=Math.random;Math.random=()=>0.1;useSkill('배쉬');Math.random=random;
+  m=setup(2);hide(m);delete p.skills['팔콘 수련'];cast(D);out.noFalcon=[p.sp,!!m.conceal];
+  m=setup();m.currentHp=1;hide(m);const other=monster('1',1);other.currentHp=1;m.currentHp=1;G.battles.push(other);
+  const random=Math.random;Math.random=()=>0.1;cast('배쉬');Math.random=random;
   out.mixed=[G.battles.length,G.battles[0]===m,!!m.conceal,logs()];
   m=setup(5);hide(m);p.hotbar={q:{type:'skill',name:D}};G.autoHunt=true;step();out.auto=[p.sp,!!m.conceal,logs()];step();out.noRepeat=p.sp;
   m=setup();m.atkDelay=500;castMobSelf(m,spell('67','클로킹'),log);step();out.cloak=[!m.conceal,logs()];
-  m=setup(4);castMobSelf(m,spell('91','투명화'),log);useSkill(S);out.far=!!m.conceal;m.distance=3;step();out.near=!m.conceal;
+  m=setup(4);G.battles=[];useSkill(S);G.battles=[m];castMobSelf(m,spell('91','투명화'),log);out.far=!!m.conceal;m.distance=3;step();out.near=!m.conceal;
   m=setup(6);hide(m);p.equip={'투구_상단':'햇 [1] <마야 퍼플>'};G.autoHunt=true;updateUI();
   return out;
  });
- console.log(r.live,r.card,r.mixed,r.auto);
+ console.log(r.sight,r.far,r.near,r.ranges,r.live,r.card,r.mixed,r.auto);
  assert.equal(r.live[0],'하이딩');assert.doesNotMatch(r.live[1],/스모키|피해 계산|4000/);assert.match(r.live[1],/은신/);
  assert.ok(r.noAttack&&r.expired);assert.deepEqual(r.block.slice(0,2),[100,4000]);
  assert.ok(r.card[1]&&r.card[2]);assert.match(r.card[0],/스모키 2칸/);assert.doesNotMatch(r.card[0],/피해 계산/);

@@ -3,8 +3,8 @@
 const assert = require('assert'), fs = require('fs'), { html } = require('./_item-effect-harness');
 const M = Object.create(Math), G = { battles: [], player: null }, DB = { elementMatrix: {} };
 const F = new Function('Math', 'G', 'DB', 'log', fs.readFileSync('source/item-effects.js', 'utf8') +
-  '\nreturn { tickSongs, singDissonance, singLullaby, debuffIsIdle, mobCanCast, monsterAttackTime, applyMobStatus, skillTiming };')(M, G, DB, () => {});
-const make = n => { const i = html.indexOf('"' + n + '":{ rank'), j = html.indexOf('\n}}', i) + 3; return new Function('G', 'DB', 'log', 'singDissonance', 'singLullaby', 'return ({' + html.slice(i, j) + '})')(G, DB, () => {}, F.singDissonance, F.singLullaby)[n]; };
+  '\nreturn { areaTarget, tickSongs, singDissonance, singLullaby, debuffIsIdle, mobCanCast, monsterAttackTime, applyMobStatus, skillTiming };')(M, G, DB, () => {});
+const make = n => { const i = html.indexOf('"' + n + '":{ rank'), j = html.indexOf('\n}}', i) + 3; return new Function('G', 'DB', 'log', 'singDissonance', 'singLullaby', 'areaTarget', 'return ({' + html.slice(i, j) + '})')(G, DB, () => {}, F.singDissonance, F.singLullaby, F.areaTarget)[n]; };
 const mob = o => ({ name: '적', lv: 50, currentHp: 1e5, maxHp: 1e5, element: '무속성', elementLv: 1, def: 50, softDef: 50, flee: 50, mdef: 0, vit: 0, int: 0, luk: 0, distance: 9, range: 1, statusEffects: {}, ...o });
 const sing = (n, lv, mobs, pl, s) => { const p = G.player = { baseLv: 50, skills: {}, statusEffects: {}, ...pl }; G.battles = mobs; make(n).effect(p, { agi: 0, int: 0, luk: 0, ...s }, mobs[0], lv); return p; };
 // 시간을 1초씩 보내며 남은 시간도 줄인다(procPlayerStatusTick과 같은 차례)

@@ -63,6 +63,7 @@ INDEX_PATH = os.path.join(BASE, "index.html")
 # 블록ID -> 데이터 파일명
 BLOCKS = {
     "DB_MONSTERS": "db-monsters.json",
+    "DB_SLAVES": "db-slaves.json",
     "DB_MONSTER_AI_PROFILES": "db-monster-ai-profiles.json",
     "DB_MAPS": "db-maps.json",
     "DB_AIRSHIPS": "db-airships.json",

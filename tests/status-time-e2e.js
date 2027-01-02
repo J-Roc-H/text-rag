@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
    const times=[200,800,1600,2000].map(elapsed);
    const t=enemy();G.battles=[t];G.cooldowns={};G.combatWorld=null;
    p.statusEffects={};p.sp=100;p.skills={'마법력 증폭':1,'렉스 에테르나':1,'배쉬':1,'화이어 볼':1};
-   const cast=name=>{G.pendingManualOverride={type:'skill',name};processTurn();};
+   const cast=name=>{if(G.combatWorld)G.combatWorld.delayMs=0;G.pendingManualOverride={type:'skill',name};processTurn();for(let i=0;i<12&&G.combatWorld?.cast;i++)processTurn();}; // 앞 스킬의 대기는 지난 것으로 본다
    cast('마법력 증폭');
    for(let i=0;i<12&&G.combatWorld?.cast;i++)processTurn();
    cast('렉스 에테르나');
@@ -40,7 +40,7 @@ const assert=require('node:assert/strict');
    const before=t.currentHp;
    cast('배쉬');
    const physical=[!!p.statusEffects.ampMagic,!!p.statusEffects.lexAeterna,before-t.currentHp];
-   useSkill('화이어 볼');
+   cast('화이어 볼');
    const spent=!p.statusEffects.ampMagic;
    p.statusEffects={safetyWall:{count:1,turns:8}};
    t.atkDelay=1000;t.attackMs=999;

@@ -28,9 +28,12 @@ const assert=require('node:assert/strict');
  await page.selectOption('#craft-star','1');assert.match(await body(),/무지 강한 모험가의 파이어 레이피어/);assert.equal(await pct(),plain-40);
  for(const q of ['#craft-stone','#craft-star'])assert((await page.locator(q).boundingBox()).height>=40);await wide();
 
- // 결과와 대기 시간이 창 안에 보이고, 대기가 끝나면 단추가 살아난다
+ // 검 제작에는 고정 대기가 없다. 별도 대기가 있을 때의 표시와 해제도 확인한다.
  await page.evaluate(()=>{window.__r=Math.random;Math.random=()=>0;});await page.click('[data-craft="1"]');
  assert.match(await page.locator('#craft-result').innerText(),/무지 강한 모험가의 파이어 레이피어 1개 완성[\s\S]*강철 20/);
+ assert.equal(await page.evaluate(()=>skillWait('검 제작')),0);
+ assert(await page.locator('[data-craft="1"]').isEnabled());
+ await page.evaluate(()=>{G.cooldowns['검 제작']=Date.now()+5000;document.querySelector('#craft-star').dispatchEvent(new Event('change'));});
  assert.match(await page.locator('#craft-wait').innerText(),/다시 만들기까지 \d/);assert(await page.locator('[data-craft="1"]').isDisabled());
  let now=await inv();assert.deepEqual([now['강철'],now['황금의 망치'],now['프레임 하트'],now['별의 조각'],now['무지 강한 모험가의 파이어 레이피어']],[25,1,1,2,1]);
  await page.evaluate(()=>{G.cooldowns['검 제작']=Date.now()+300;});await page.waitForFunction(()=>!document.querySelector('[data-craft="1"]').disabled);
