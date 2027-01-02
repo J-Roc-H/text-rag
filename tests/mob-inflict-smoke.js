@@ -12,6 +12,15 @@ const DB = { statusEffects, elementMatrix, items: {}, skills: {} };
 let now = 1e6;
 const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInflict, rollMobInflict, tickPlayerBad, wakePlayer, playerHeldBy, clearPlayerBad, applyIncomingItemReduction, PLAYER_BAD_KEYS, PLAYER_MARKS, MOB_BUFF_DEF, advanceMobCast, rollOwnSkill, mobSkillHit, castMobSelf, mobEvents, mobReflectBack, mobBuff, mobWard, mobAtk, mobHit, mobFlee, mobAgi, mobDelayMul, mobHardDef, mobElem, mobElemLv, mobMagicDef, weaponRates, rollWeaponHit, removableBuffs, plainPhysicalDamage, magicDamage, healPowerMul, itemHealMul, skillTiming };')({ now: () => now });
 
+// 일반 몬스터와 소환 부하를 함께 센다.
+{
+  const slaves=JSON.parse(fs.readFileSync(path.join(root,'source/data/db-slaves.json'),'utf8'));
+  const rows=[...Object.values(monsters),...Object.values(slaves)].flatMap(m=>m.inflict||[]);
+  assert.deepStrictEqual(['환각','세이프티 월','인듀어'].map(k=>rows.filter(e=>e.skill===k).length),[23,18,14]);
+  assert.ok(rows.filter(e=>e.buff==='mobEndure').every(e=>e.motion>0&&e.secs===7+3*e.v));
+  assert.ok(rows.filter(e=>e.buff==='mobSafetyWall').every(e=>e.secs===(e.v-1)*5));
+  assert.ok(rows.filter(e=>e.se==='hallucination').every(e=>e.secs===30&&e.chance===20&&(!e.chase||e.reach===9)));
+}
 // 1. 자료: 생성 도구가 만든 값과 같다
 {
   const py = ['python3', 'python'].find(c => cp.spawnSync(c, ['--version']).status === 0);

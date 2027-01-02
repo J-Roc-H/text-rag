@@ -1080,6 +1080,7 @@ function mobAgi(m) { var b = mobBuff(m, 'mobIncAgi'); return Math.max(0, (m.agi 
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
 // 몬스터가 스스로 거는 강화(원작 NPC_* 등). m._buffs[이름] = {v:값, until:그 몬스터 시계(m._clock, 전투가 흐른 ms)}
 var MOB_BUFF_DEF = {
+  mobSafetyWall: ['세이프티 월','🛡️'], mobEndure: ['인듀어','💪'],
   mobPower: ['파워 업', '💢'], mobAgile: ['어질리티 업', '💨'], mobKeep: ['키핑', '🧱'], mobBarrier: ['배리어', '🔰'], mobDefender: ['디펜더', '🛡'],
   mobStoneSkin: ['스톤 스킨', '🗿'], mobGuard: ['오토 가드', '🛡️'], mobReflect: ['리플렉트 쉴드', '🔄'], mobAssumptio: ['아숨프티오', '🕊️'], mobPneuma: ['뉴마', '🌫️'],
   mobQuicken: ['투핸드 퀵큰', '⚡'], mobAdrenaline: ['아드레날린 러쉬', '⚡'], mobMaximize: ['맥시마이즈 파워', '🔥'], mobIncAgi: ['민첩성 증가', '💨'], mobElement: ['속성 변화', '🔮']
@@ -1100,6 +1101,14 @@ function mobWard(m, d, magic, far) {
   if (!magic && far) { if (mobBuff(m, 'mobPneuma')) return 0; if (mobBuff(m, 'mobDefender')) d = Math.floor(d / 8); }
   if (mobBuff(m, 'mobAssumptio')) d = Math.floor(d / 2);
   return mobBuff(m, 'mobBarrier') ? 1 : Math.max(1, d);
+}
+// 실제로 명중한 근접 공격에만 1회 소모. 예상 피해 계산에서는 호출하지 않는다.
+function blockMobMelee(m,far,write){
+  const wall=!far&&mobBuff(m,'mobSafetyWall');
+  if(!wall) return false;
+  if(--wall.v<=0) delete m._buffs.mobSafetyWall;
+  write('🛡️ <b>['+m.name+'의 세이프티 월]</b> 근접 공격 차단 · '+(wall.v?wall.v+'회 남음':'장벽 소멸'),'combat battle-event lg-detail');
+  return true;
 }
 function mobGuards(m, random) { var g = mobBuff(m, 'mobGuard'); return !!g && (random || Math.random)() * 100 < g.v; }
 // ══ 헌터 함정(pre-re) ══ 나와 모든 적에게서 2칸 이상 떨어진 2~3칸 앞에 깔고, 적이 1칸 안으로 걸어 들어오면 터진다.
@@ -1332,7 +1341,7 @@ function applyMobStatus(m, key, opt) {
 // ══ 몬스터가 플레이어에게 거는 상태이상 ══════════════════════════════════
 // 기술·확률·재사용 대기는 db-monsters.json의 inflict(tools/build_mob_skills.py가 원작 mob_skill_db에서 만든다).
 // 플레이어 상태는 p.statusEffects[키] = {turns:남은 초, max:건 초}이고, 실제 시간으로 1초씩 준다.
-var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos'];
+var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos', 'hallucination'];
 var PLAYER_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stone'];   // 공격·스킬·아이템·회피 모두 불가
 function playerBad(DB, k) { return (DB && DB.statusEffects && DB.statusEffects[k]) || { name: k, emoji: '⚠️' }; }
 function playerHeldBy(p) {
@@ -1379,6 +1388,7 @@ function rollMobInflict(m, chase, random, ctx) {
     if ((e.stop||e.relocate) && mobStopped(m)) continue;
     if (e.summon && !(ctx.mobs && (e.left == null || followersOf(m, ctx.mobs).length <= e.left))) continue; // 혼자 겨루는 계산에서는 부르지 않는다
     if (e.recall && !(ctx.mobs && followersOf(m, ctx.mobs).some(function (x) { return (x.distance || 1) !== (m.distance || 1); }))) continue;
+    if ((e.buff==='mobSafetyWall'&&mobBuff(m,'mobPneuma')) || (e.buff==='mobPneuma'&&mobBuff(m,'mobSafetyWall'))) continue;
     if (e.buff && !e.ally && mobBuff(m, e.buff)) continue;
     if (e.ally && !(ally = (ctx.mobs || []).find(function (x) { return x !== m && x.currentHp > 0 && x.currentHp / (x.maxHp || x.hp || 1) * 100 <= e.ally; }))) continue;
     if (!(random() * 100 < e.rate)) continue;
@@ -1503,6 +1513,11 @@ function castMobSelf(m, e, log, random) {
     var b = { v: e.v, until: (who._clock || 0) + e.secs * 1000 };
     if (e.buff === 'mobElement') b.lv = e.lv === 1 ? 1 + Math.floor(random() * 4) : Math.min(4, e.lv || 1);
     (who._buffs || (who._buffs = {}))[e.buff] = b;
+    if(e.buff==='mobSafetyWall'||e.buff==='mobEndure'){
+      const note=e.buff==='mobSafetyWall'?'근접 공격 '+b.v+'회 차단':'피격 경직 무시 · 마법 방어 +'+b.v;
+      log(MOB_BUFF_DEF[e.buff][1]+' '+tag+note+' · '+e.secs+'초','combat battle-event lg-detail');
+      return 0;
+    }
     log(MOB_BUFF_DEF[e.buff][1] + ' ' + tag + (e.buff === 'mobElement' ? e.v + '(으)로 바뀌었습니다!' : (who === m ? '' : who.name + ' ') + '강화! (' + e.secs + '초)'), mobNoteClass(m));
     return 0;
   }
@@ -1575,7 +1590,26 @@ function applyPlayerStatus(p, s, key, opt, DB) {
   log(tag + d.name + ' 상태에 걸렸습니다! (' + secs + '초)', 'warning');
   return secs;
 }
+// 환각 표시는 전투 난수와 피해 집계에 관여하지 않는다.
+function incomingNumber(p,d){
+  const actual='<span class="hl-dmg">'+d+'</span>';
+  if(!p.statusEffects?.hallucination||d<=0) return actual;
+  const [digit,value]=crypto.getRandomValues(new Uint32Array(2));
+  return '🌀 환각 '+(value%[10,100,1000,10000,32767][digit%5])+' · 실제 '+actual;
+}
 function castMobInflict(p, s, m, e, DB, log, random) {
+  if(e.se==='hallucination'){
+    const tag='🌀 <b>['+m.name+'의 환각]</b> ';
+    const se=p.statusEffects||(p.statusEffects={});
+    if(se.hallucination){log(tag+'이미 환각 상태입니다.','combat battle-event lg-detail');return 0;}
+    if(isStatusImmune(e.se,s)||(random||Math.random)()*100>=e.chance*statusResistMul(e.se,s)){
+      log(tag+'걸리지 않았습니다.','combat battle-event lg-detail');return 0;
+    }
+    if(!PLAYER_BAD_KEYS.some(k=>se[k])) p._badAt=Date.now();
+    se.hallucination={turns:e.secs,max:e.secs};
+    log(tag+e.secs+'초간 가짜 피해 숫자가 보입니다. 실제 피해는 그대로입니다.','warning battle-event');
+    return e.secs;
+  }
   if(e.stop){
     m._stopUntil=(m._clock||0)+e.stop*1000;
     log('⛓️ <b>['+m.name+'의 스톱]</b> '+e.stop+'초간 서로 이동 불가 · 공격 가능','warning battle-event');
@@ -1638,7 +1672,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
     keys.forEach(function (k) {
       if (--se[k].turns > 0) return;
       if (k === 'stoneWait') { se.stone = { turns: se[k].stone, max: se[k].stone }; log('🗿 <b>[석화]</b> 몸이 돌로 굳었습니다!', 'warning'); }
-      else log(playerBad(DB, k).emoji + ' <b>[' + playerBad(DB, k).name + ']</b> 상태가 풀렸습니다.', 'system');
+      else log(playerBad(DB, k).emoji + ' <b>[' + playerBad(DB, k).name + ']</b> 상태가 풀렸습니다.', k==='hallucination'?'system battle-event':'system');
       delete se[k];
     });
     keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
@@ -1747,7 +1781,7 @@ function mobMagicDef(m,s){
   const cut=s.itemEffects?.combat?.mdefIgnorePct;
   const ignore=Math.min(100,cut?.[isBossType(m)?'보스':'일반']||0);
   const held=_mobHas(m,'freeze')||_mobHas(m,'stoneCurse');
-  let hard=Math.floor((m.mdef||0)*(held?1.25:1));
+  let hard=Math.floor(((m.mdef||0)+(mobBuff(m,'mobEndure')?.v||0))*(held?1.25:1));
   hard-=Math.floor(hard*ignore/100);
   const skin=mobBuff(m,'mobStoneSkin');
   if(skin) hard-=Math.floor(hard*skin.v/100);
@@ -1847,7 +1881,12 @@ function physicalCardDamage(raw,target,stats,softDef,hardDef,allowRatio){
 // 그 추가 피해가 없는 계산: 평타(따로 얹는다)와 원작 IgnoreAtkCard 스킬(모래 뿌리기·베넘 스플래셔·베넘 나이프·발경·소울 브레이커)
 function plainPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio,cardMul=1){
   const d=cutPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio,cardMul);
-  return mobWard(target,d,false,stats&&(stats.longRange===undefined?stats.usesArrow:stats.longRange));
+  const far=stats&&(stats.longRange===undefined?stats.usesArrow:stats.longRange);
+  if(stats?.wallBlocks&&!far&&d>0){
+    if(stats.wallBlocks.has(target)) return 0;
+    if(blockMobMelee(target,false,stats.wallLog)){stats.wallBlocks.add(target);return 0;}
+  }
+  return mobWard(target,d,false,far);
 }
 function cutPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio,cardMul){
   // 방어를 뺀 값에 제련을 더해 최소 1로 맞추고, 그 뒤에 수련과 별의 조각을 더한다
@@ -2310,6 +2349,14 @@ function counterattackCount(mobs){
 // 호문쿨루스를 노리는 적은 주인을 에워싸지 않는다
 function mobsOnPlayer(p,mobs){ return typeof homunLooksAt==='function'?mobs.filter(m=>!homunLooksAt(p,m)):mobs; }
 // 사거리까지 이동한 시간을 빼고 남은 시간만 공격 시계에 넘긴다.
+function monsterChaseTime(m,elapsed,act,write){
+  if(!(act?.hit.get(m)>0)) return elapsed;
+  const endure=m.inflict?.find(e=>e.buff==='mobEndure');
+  if(!endure) return elapsed;
+  if(!mobBuff(m,'mobEndure')) return Math.max(0,elapsed-endure.motion);
+  write('💪 ['+m.name+'의 인듀어] 피격 경직 무시 · 추격 계속','combat battle-event lg-detail');
+  return elapsed;
+}
 function monsterAttackTime(m,ai,elapsed){
   if(monsterInRange(m)) return elapsed;
   if(!ai.canMove||!mobCanApproach(m)) return 0;
@@ -2325,6 +2372,7 @@ function monsterAttackTime(m,ai,elapsed){
     springTrap(m);
     return m.currentHp>0&&!mobHeldBy(m)?monsterAttackTime(m,ai,0):0;
   }
+  if(cells>0&&mobBuff(m,'mobSafetyWall')) delete m._buffs.mobSafetyWall;
   m.distance-=cells;
   m.walkElapsed=total-cells*step;
   if(!monsterInRange(m)) return 0;

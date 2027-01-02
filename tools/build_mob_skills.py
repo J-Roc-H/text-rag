@@ -85,7 +85,12 @@ SKILL.update({k: (ko, kind, None, mul) for k, (ko, kind, mul) in STRIKE.items()}
 pct5 = lambda lv: 20 * ((lv - 1) % 5 + 1)
 AUTO_GUARD = (5, 10, 14, 18, 21, 24, 26, 28, 29, 30)
 # 자신에게 거는 강화: (한글 이름, 강화 이름, 값 v)
+# pre-re/mob_db.yml DamageMotion(ms), 인듀어 사용 몬스터
+ENDURE_MOTION = {1060:192,1115:432,1243:192,1278:288,1306:192,1312:500,
+                 1381:192,1640:288,1646:288,1734:432,1775:420,2024:540}
 BUFF = {
+    'MG_SAFETYWALL': ('세이프티 월', 'mobSafetyWall', lambda lv: lv + 1),
+    'SM_ENDURE': ('인듀어', 'mobEndure', lambda lv: lv),
     'NPC_POWERUP': ('파워 업', 'mobPower', None), 'NPC_AGIUP': ('어질리티 업', 'mobAgile', None), 'NPC_KEEPING': ('키핑', 'mobKeep', None), 'NPC_BARRIER': ('배리어', 'mobBarrier', None),
     'NPC_DEFENDER': ('디펜더', 'mobDefender', None), 'NPC_STONESKIN': ('스톤 스킨', 'mobStoneSkin', pct5), 'CR_AUTOGUARD': ('오토 가드', 'mobGuard', lambda lv: AUTO_GUARD[lv - 1]),
     'CR_REFLECTSHIELD': ('리플렉트 쉴드', 'mobReflect', lambda lv: 10 + 3 * lv), 'HP_ASSUMPTIO': ('아숨프티오', 'mobAssumptio', None), 'AL_PNEUMA': ('뉴마', 'mobPneuma', lambda lv: None),
@@ -142,6 +147,7 @@ def effect(name, lv, d):
     if name in ('NPC_EMOTION','NPC_EMOTION_ON'):
         return dict(skill='감정 표현' if name=='NPC_EMOTION' else '감정 전환', kind='self')
     if name == 'MO_BODYRELOCATION': return dict(skill='궁신탄영', kind='self', relocate=True, reach=at(d['range'],lv))
+    if name == 'NPC_HALLUCINATION': return dict(skill='환각', kind='only', se='hallucination', chance=lv*20, secs=num(at(d['duration2'],lv)/1000))
     if name == 'NPC_STOP': return dict(skill='스톱', kind='only', stop=num(at(d['duration1'],lv)/1000))
     if name in ('TF_HIDING', 'AS_CLOAKING', 'NPC_INVISIBLE'):
         # 클로킹 duration1은 SP 소모 간격이다. 몬스터는 다음 공격 직전에 모습을 드러낸다.
@@ -276,6 +282,8 @@ def expected(skipped=None):
     for mid, p in ref['pairs'].items(): ORIG.setdefault(p[0], mid)
     for mid, (orig, _aegis, _basis) in ref['pairs'].items():
         rows = [e for e in (entry(r, ref['skills'], skipped) for r in ref['mobs'][str(orig)]) if e]
+        for e in rows:
+            if e.get('buff') == 'mobEndure': e['motion'] = ENDURE_MOTION[orig]
         if rows: out[mid] = rows
     return out, ref['pairs'], slave_db(slaves, ref, skipped)
 
@@ -289,6 +297,8 @@ def slave_db(src, ref, skipped):
         if m['boss']: r['bossType'] = '보스형'
         if m['copy']: r['copy'] = True                        # 소환판: 처치 기록과 의뢰에 들지 않는다
         rows = [e for e in (entry(x, ref['skills'], skipped) for x in ref['mobs'].get(i, [])) if e]
+        for e in rows:
+            if e.get('buff') == 'mobEndure': e['motion'] = ENDURE_MOTION[int(i)]
         if rows: r['inflict'] = rows
         r['drops'] = {n: 0.04 if n.endswith(' 카드') else rate for n, (_a, rate) in m['drops'].items()}
         out['s' + i] = r
