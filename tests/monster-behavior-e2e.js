@@ -46,6 +46,10 @@ const assert=require('node:assert/strict');
    const held=counterattackCount(G.battles);
    p.options.huntStyle='wait';
    reset([mob('1',1,500)]);
+   processTurn();processTurn();
+   const shortBow=[p.inventory.화살,$('game-log').innerText.includes('[접근]')];
+   p.skills['독수리의 눈']=3; // 대기 중 8칸에서 합류한 적에게도 즉시 발사
+   reset([mob('1',1,500)]);
    const counts=[];
    for(let i=0;i<2;i++){
     processTurn();
@@ -62,7 +66,7 @@ const assert=require('node:assert/strict');
    p.options.huntStyle='immediate';
    reset([mob('1',3),mob('46',5),mob('41',7)]);
    updateUI();
-   return {timing,first,group,held,counts,fallback};
+   return {shortBow,timing,first,group,held,counts,fallback};
   }finally{Math.random=random}
  });
  console.log(results);
@@ -72,6 +76,7 @@ const assert=require('node:assert/strict');
  assert.deepEqual(results.first,[true,'idle',7,'engaged',8,'idle',true,2]);
  assert.equal(results.group,3);
  assert.equal(results.held,2);
+ assert.deepEqual(results.shortBow,[99,true]);
  assert.deepEqual(results.counts,[[2,99],[3,98],[1,97]]);
  assert.equal(results.fallback,96);
  }finally{await browser.close()}

@@ -7389,6 +7389,8 @@ function updateActionStatus(stats){
     parts.push('<button class="as-alert hunt-analysis-btn" onclick="showHuntAnalysis()">최근 사냥 분석</button>');
   let kills=(G.huntSess&&G.huntSess.kills)||0;
   const world=G.combatWorld, cast=world?.cast;
+  const binder=G.battles.find(mobStopped);
+  if(binder) parts.push('스톱 · '+airshipEsc(binder.name)+' · 이동 제한 '+Math.ceil((binder._stopUntil-binder._clock)/1000)+'초');
   if(world?.magicRod) parts.push('매직 로드 · '+(world.magicRod.left/1000).toFixed(1)+'초');
   if(st==='hunt'&&(p.skills?.['스펠 브레이커']||p.skills?.['매직 로드'])){
     const caster=breakerTarget(G.battles,target,0);
@@ -9636,6 +9638,7 @@ function processTurn(){
       let pick = pickPlayerSkill(p, s);
       function approach(reach,freeLv=0){
         const old=t.distance||1;
+        if(old>reach&&G.battles.some(mobStopped)) return true;
         if(!approachFoe(combatWorld,t,reach,s.aspdDelay,freeLv)) return false;
         const action=freeLv?'프리 캐스트':'접근';
         const change=old===t.distance?(combatWorld.walkDelay?'피격 경직':'이동 중')+' · 거리 '+old+'칸':old+' → '+t.distance+'칸';
@@ -10157,6 +10160,11 @@ function processTurn(){
   for(const m of G.battles.slice()){ // 이번 차례에 불려 나온 부하는 다음 차례부터 움직인다
     if(m.currentHp<=0) continue; // 사망 몬스터 공격 차단
     m._clock=(m._clock||0)+s.aspdDelay; // 기술 대기와 강화 시간을 재는 이 몬스터의 시계. 방치 정산에서도 전투가 흐른 만큼 간다
+    if(m._stopUntil&&!mobStopped(m)){
+      delete m._stopUntil;
+      log('⛓️ ['+m.name+'의 스톱] 이동 제한 해제','system battle-event');
+    }
+    if(m._dropTargetHp!=null&&(m.provoked||m.currentHp<m._dropTargetHp)) delete m._dropTargetHp;
     const events=mobEvents(m,combatWorld);
     if(mobReflectBack(p,m,combatWorld.act,log)>0&&p.hp<=0){ dd=true; break; }
     if(tickMobStatus(m, log)) explodeVenom(p,s,m); // 독·출혈 피해와 상태이상 남은 시간
@@ -10250,7 +10258,7 @@ function processTurn(){
       if(m._cast){ mobCastNotice(m,log); break; } // 시전을 시작하면 남은 타격을 멈춘다
       if(inf&&absorbSpell(p,combatWorld,m,inf,castDone?impactMs:s.aspdDelay,log)) continue;
       if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); if(inf.conceal){sightPulse(p,m);break;} continue; }
-      if(inf?.kind==='only') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
+      if(inf?.kind==='only'&&!inf.stop) log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
       if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
       const canDodge=(!inf||inf.kind==='hit'&&!inf.sure)&&!playerHeldBy(p);

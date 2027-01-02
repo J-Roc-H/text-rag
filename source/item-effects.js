@@ -1367,7 +1367,7 @@ function rollMobInflict(m, chase, random, ctx) {
   random = random || Math.random; ctx = ctx || {};
   var now = m._clock || 0, cd = m._skillCd || (m._skillCd = {}), hp = m.currentHp / (m.maxHp || m.hp || 1) * 100, events = ctx.events;
   if (chase && !events) { if (m._chaseAt != null && now - m._chaseAt < 1000) return null; m._chaseAt = now; }
-  var calm = !m.provoked && hp >= 100 && m.inflict.some(function (e) { return e.angry; });
+  var calm = (m._emotionMode==null ? !m.provoked && hp >= 100 : !!(m._emotionMode & 0x800)) && m.inflict.some(function (e) { return e.angry; });
   for (var i = 0; i < m.inflict.length; i++) {
     var e = m.inflict[i], ally = null;
     if (!!e.chase !== !!chase || cd[e.skill] > now || !!e.angry !== calm) continue;
@@ -1375,6 +1375,8 @@ function rollMobInflict(m, chase, random, ctx) {
     if (e.chase && e.reach && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
+    if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
+    if ((e.stop||e.relocate) && mobStopped(m)) continue;
     if (e.summon && !(ctx.mobs && (e.left == null || followersOf(m, ctx.mobs).length <= e.left))) continue; // 혼자 겨루는 계산에서는 부르지 않는다
     if (e.recall && !(ctx.mobs && followersOf(m, ctx.mobs).some(function (x) { return (x.distance || 1) !== (m.distance || 1); }))) continue;
     if (e.buff && !e.ally && mobBuff(m, e.buff)) continue;
@@ -1466,6 +1468,28 @@ function sightPulse(p,m){
     log('👁️ [사이트] '+revealFoes([m],3),'combat battle-event lg-detail');
 }
 function castMobSelf(m, e, log, random) {
+  if(e.emote){
+    let note='';
+    if(e.mode){
+      // mob_skill_db: EMOTION은 모드 교체와 표적 초기화, EMOTION_ON은 추가.
+      m._emotionMode=e.addMode?(m._emotionMode||0)|e.mode:e.mode;
+      if(!e.addMode){
+        m.provoked=false;
+        m._dropTargetHp=m.currentHp;
+      }
+      note=m._emotionMode&4?' · 선공 전환':' · 추격 중단';
+      if(m._emotionMode&4) delete m._dropTargetHp;
+    }
+    log('💬 <b>['+m.name+']</b> '+e.emote+note,mobNoteClass(m));
+    return 0;
+  }
+  if(e.relocate){
+    const distance=m.distance||1;
+    if(mobStopped(m)||distance>e.reach||distance<=1) return 0;
+    m.distance=1; m.walkElapsed=0;
+    log('💨 <b>['+m.name+'의 궁신탄영]</b> 순식간에 접근 · '+distance+' → 1칸',mobNoteClass(m));
+    return 0;
+  }
   if(e.conceal){
     m.conceal={skill:e.skill,hp:m.currentHp,until:e.secs?(m._clock||0)+1000*e.secs:Infinity};
     log(`🌫️ [${m.name}의 ${e.skill}] 모습이 사라졌습니다.`,mobNoteClass(m));
@@ -1552,6 +1576,11 @@ function applyPlayerStatus(p, s, key, opt, DB) {
   return secs;
 }
 function castMobInflict(p, s, m, e, DB, log, random) {
+  if(e.stop){
+    m._stopUntil=(m._clock||0)+e.stop*1000;
+    log('⛓️ <b>['+m.name+'의 스톱]</b> '+e.stop+'초간 서로 이동 불가 · 공격 가능','warning battle-event');
+    return 0;
+  }
   random = random || Math.random;
   var se = p.statusEffects || (p.statusEffects = {});
   if (e.sp) p.sp = Math.max(0, p.sp - e.sp);
@@ -1683,7 +1712,12 @@ function mobFlee(m) { var v = Math.max(0, (m.flee || 0) - (m.agi || 0) + mobAgi(
 // 침묵·매혹: 스킬을 쓰지 못한다
 function mobCanCast(m) { return !_mobHas(m, 'silence') && !_mobHas(m, 'charm') && !(playerSong('lokiWail') && !isBossType(m)); }
 // 다가오기: 혼란이면 엉뚱한 곳으로 걸어 거리를 좁히지 못한다. 느려지는 것은 monsterAttackTime이 계산한다
+// 시전자에게만 보관한다. 시전자가 쓰러지거나 교전이 끝나면 함께 풀린다.
+function mobStopped(m){
+  return m.currentHp>0 && m._stopUntil>(m._clock||0);
+}
 function mobCanApproach(m) {
+  if(mobStopped(m)) return false;
   return !['iceWall', 'chaos', 'ankle', 'confine'].some(function (k) { return _mobHas(m, k); });
 }
 // 독: 물리 방어(곱·감산 둘 다) 25% 감소
@@ -2260,6 +2294,10 @@ function autoGuardBlocks(p,m,log){
   return true;
 }
 function monsterAlert(m,ai){
+  if(m._emotionMode!=null){
+    if(m._emotionMode&4) return true;
+    if(m._dropTargetHp!=null&&!m.provoked&&m.currentHp>=m._dropTargetHp) return false;
+  }
   return !ai.passive || m.provoked || m.isSlave || isBossType(m) || m.currentHp<(m.maxHp||m.hp||0);
 }
 function counterattackCount(mobs){

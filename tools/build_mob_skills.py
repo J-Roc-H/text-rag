@@ -113,7 +113,11 @@ HIT20 = {'NPC_%sATTACK' % k for k in ('GROUND', 'FIRE', 'WATER', 'WIND', 'POISON
 # 여러 번 나뉘어 들어오는 지면 마법은 한 번만 맞는 것으로 본다(원작은 걸어 나올 수 있다). 1초 안에 세 번 치는 기술은 세 번 다 맞는다
 WAVES = {'NPC_EARTHQUAKE': 3, 'NPC_GRANDDARKNESS': 3, 'CR_GRANDCROSS': 3}
 WATERBALLS = (1, 9, 9, 25)                                    # 몬스터는 물이 없어도 발밑 칸 수만큼 쏜다
-USED_ON = {'5': '배쉬', '18': '화이어 월', '42': '매머나이트', '46': '더블 스트레이핑', '52': '인베넘', '84': '유피텔 썬더', '89': '스톰 가스트'}
+# clif.hpp emotion_type · 전투 자료에 등장하는 감정만
+EMOTES = {0:'깜짝',1:'물음표',3:'두근두근',6:'짜증',7:'분노',9:'말줄임표',
+          15:'감사',16:'웃음',17:'미안',18:'미소',19:'식은땀',20:'긁적',23:'헉',
+          27:'출발',28:'울음',29:'킥킥',30:'뽀뽀',32:'흥'}
+USED_ON = {'28': '힐', '5': '배쉬', '18': '화이어 월', '42': '매머나이트', '46': '더블 스트레이핑', '52': '인베넘', '84': '유피텔 썬더', '89': '스톰 가스트'}
 
 
 def at(v, lv, d=0):
@@ -135,6 +139,10 @@ def hit_count(name, lv, d):
 
 def effect(name, lv, d):
     """기술 하나의 효과. 게임에 옮기지 않은 기술은 None"""
+    if name in ('NPC_EMOTION','NPC_EMOTION_ON'):
+        return dict(skill='감정 표현' if name=='NPC_EMOTION' else '감정 전환', kind='self')
+    if name == 'MO_BODYRELOCATION': return dict(skill='궁신탄영', kind='self', relocate=True, reach=at(d['range'],lv))
+    if name == 'NPC_STOP': return dict(skill='스톱', kind='only', stop=num(at(d['duration1'],lv)/1000))
     if name in ('TF_HIDING', 'AS_CLOAKING', 'NPC_INVISIBLE'):
         # 클로킹 duration1은 SP 소모 간격이다. 몬스터는 다음 공격 직전에 모습을 드러낸다.
         label = {'TF_HIDING': '하이딩', 'AS_CLOAKING': '클로킹', 'NPC_INVISIBLE': '투명화'}[name]
@@ -220,6 +228,13 @@ def entry(row, defs, skipped=None):
     rate = min(rate, 10000)
     if str(target).startswith('around'): return skip('대상')   # 밟아야 터지는 자리에 놓는 것
     when = {}
+    if name in ('NPC_EMOTION','NPC_EMOTION_ON'):
+        emote, mode = v1
+        e['emote'] = EMOTES[emote]
+        if mode:
+            e['mode'] = mode
+            if name == 'NPC_EMOTION_ON': e['addMode'] = True
+        if cond == 'slavele': when['left'] = int(cv); cond = 'always'
     if name in SUMMON:
         if not v1: return skip('부를 몬스터 없음')
         e['summon'] = [ORIG[i] for i in v1]; e.update({'free': True} if name == 'NPC_SUMMONMONSTER' else {})
