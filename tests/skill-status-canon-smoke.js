@@ -3,7 +3,7 @@
 const assert = require('assert'), fs = require('fs'), { html } = require('./_item-effect-harness');
 const src = fs.readFileSync('source/item-effects.js', 'utf8');
 const DB = { elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]), items: {}, skills: {} }, G = { battles: [], cooldowns: {}, combatTick: 7 };
-const F = new Function('G', 'DB', 'log', 'parseItem', 'renderMonsters', 'evaluateMonsterAi', src + '\nreturn { combatSkillBlock, hiddenStrike, make: code => eval("(" + code + ")") };')(G, DB, () => {}, () => null, () => {}, () => ({ canMove: true }));
+const F = new Function('G', 'DB', 'log', 'parseItem', 'renderMonsters', 'evaluateMonsterAi', 'josa', src + '\nreturn { combatSkillBlock, hiddenStrike, make: code => eval("(" + code + ")") };')(G, DB, () => {}, () => null, () => {}, () => ({ canMove: true }), () => '');
 function make(name) {
   const at = html.indexOf('"' + name + '":{ rank:'); assert(at >= 0, name);
   for (let e = html.indexOf('}}', at); ; e = html.indexOf('}}', e + 1)) { try { return F.make(html.slice(html.indexOf('{', at), e + 2)); } catch (err) { if (!(err instanceof SyntaxError)) throw err; } }
@@ -46,8 +46,8 @@ assert.match(block('베넘 스플래셔', P(), undefined), /전투 중/);
 assert.strictEqual(block('브랜디쉬 스피어', P({ weaponType: '창' }), mob(), { pecoRider: true }), ''); assert.match(block('브랜디쉬 스피어', P({ weaponType: '창' }), mob()), /페코페코/); assert.match(block('브랜디쉬 스피어', P({ weaponType: '검' }), mob(), { pecoRider: true }), /창/);
 // 하이딩: 이어서 쓸 공격이 있으면 전투에 남고, 그림투스를 써도 은신이 풀리지 않는다
 const hide = p => { const m = mob(); G.battles = [m]; DB.skills.하이딩.effect(p, {}, m, 1); return G.battles.length; };
-{ const p = P(); assert.strictEqual(hide(p), 1); assert.strictEqual(p.statusEffects.hiding.raidTick, 7); G.combatTick = 8;
-  DB.skills.그림투스.effect({ ...p, weaponElement: '무속성' }, { baseAtk: 100, weaponAtk: 0, itemEffects: null }, G.battles[0], 1); assert.strictEqual(p.statusEffects.hiding.raidTick, 8); }
+{ const p = P(); assert.strictEqual(hide(p), 1); assert.strictEqual(p.statusEffects.hiding.turns, 30);
+  DB.skills.그림투스.effect({ ...p, weaponElement: '무속성' }, { baseAtk: 100, weaponAtk: 0, itemEffects: null }, G.battles[0], 1); assert.ok(p.statusEffects.hiding); }
 assert.strictEqual(hide(P({ weaponType: '단검' })), 0, '카타르가 없으면 그냥 이탈'); assert.strictEqual(hide(P({ hotbar: {} })), 0); assert.strictEqual(hide(P({ skillToggles: { 그림투스: false } })), 0);
 G.battles = [mob()]; assert.strictEqual(F.hiddenStrike(P({ sp: 12 }), {}, G.battles[0], 10), '', '하이딩과 그림투스 SP를 함께 본다'); assert.strictEqual(F.hiddenStrike(P({ sp: 13 }), {}, G.battles[0], 10), '그림투스');
 console.log('OK - 스킬 상태이상 확률과 사용 조건 원작과 일치');

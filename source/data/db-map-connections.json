@@ -14,7 +14,9 @@
       "source": "한국 인벤 2009 지상편"
     },
     {"from":"tha_t12","to":"thana_boss","rule":"봉인을 풀면 12층 가운데 문이 열린다(파편 조건은 mapEntryLock)","source":"rAthena npc/quests/thana_quest.txt · 한국 인벤 타나토스 타워"},
-    {"from":"thana_boss","to":"tha_t12","rule":"13층에서 12층으로 내려가는 길","source":"rAthena npc/quests/thana_quest.txt"}
+    {"from":"thana_boss","to":"tha_t12","rule":"13층에서 12층으로 내려가는 길","source":"rAthena npc/quests/thana_quest.txt"},
+    {"from":"ice_dun03","to":"ice_boss","rule":"불길을 끄면 3층 한가운데에 크툴라낙스가 나온다(눈가루·비늘 조건은 mapEntryLock)","source":"rAthena npc/quests/quests_rachel.txt"},
+    {"from":"ice_boss","to":"ice_dun03","rule":"한가운데에서 물러나는 길","source":"rAthena npc/quests/quests_rachel.txt"}
   ],
   "replaceConnections": [],
   "deferred": [

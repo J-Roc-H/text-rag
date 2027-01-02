@@ -65,7 +65,7 @@ const assert=require('node:assert/strict');
   return {counts,before,after,expired,preview,normal,bash,magic,arrow,badge,broken,resisted,duration,loss,clear,log:logText()};
  });
  console.log(r);
- assert.deepEqual(r.counts,[16,13,13]);
+ assert.deepEqual(r.counts,[24,13,13]);
  assert.match(r.log,/환각.*상태가 풀렸습니다/);
  assert.deepEqual(r.after,[r.before[0]+1,500]);assert.equal(r.before[1],308);assert.equal(r.expired,r.before[0]);
  assert.equal(r.preview,11);assert.deepEqual(r.normal,[10,0]);assert.deepEqual(r.bash,[9,0]);

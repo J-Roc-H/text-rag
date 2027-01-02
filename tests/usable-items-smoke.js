@@ -36,6 +36,8 @@ for (const [k, v] of atk) {
   ctx.G._processingManualItem = true; const { left, p } = use(k, { statusEffects: { ampMagic: {} } });
   assert(left === 1 && p.sp === 0 && !p.statusEffects.ampMagic, k); assert.deepStrictEqual([calls, events], [[[v.useSkill[0], v.useSkill[1], '포링']], [['damage_dealt', 30]]], k);
 }
+// 먹으면 HP가 줄어드는 덜 익은 도토리: 쓰러질 만큼이면 먹지 않는다
+{ const r = use('덜 익은 도토리', { hp: 250 }); assert.deepStrictEqual([r.left, r.p.hp], [1, 150]); assert.deepStrictEqual([use('덜 익은 도토리', { hp: 100 }).left], [2]); }
 // 4. 쓸 데가 없는 것은 잡템으로 남는다
 for (const k of ['반혼부', '조직의단결력', '궁중의 조리기구', '마패', '오리데오콘 망치']) assert(items[k].type === '잡템' && !items[k]._stub, k);
 console.log(`OK - 소모품으로 바꾼 잡템, 공격 스크롤 ${atk.length}종`);

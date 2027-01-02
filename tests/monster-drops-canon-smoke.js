@@ -32,6 +32,6 @@ assert(!d(214)['무라사메'] && d(214)['신선초 카드'], '신선초'); asse
 // 3. 떨어지는 장비가 대여용 복제품(_C 등)이 아니다
 for (const m of Object.values(mons)) for (const k of Object.keys(m.drops)) if (equip[k]) assert(!/_[CIP]$/.test(equip[k].aegis), `${m.name} ${k} ${equip[k].aegis}`);
 assert.strictEqual(items['랜스'].atk, 185); assert(!items['랜스'].sizeAtk);
-// 4. 게임에 없어 못 떨어뜨리던 원작 드롭이 남아 있지 않다 (2027-01-01)
-assert.deepStrictEqual(ref.missing, {});
+// 4. 게임에 없어 못 떨어뜨리는 원작 드롭은 2027-01-02에 넣은 몬스터의 것뿐이다(아이템을 만들면 여기서 뺀다)
+assert.deepStrictEqual(ref.missing, {}); // 원작 드롭 가운데 게임에 없는 물건이 없다
 console.log(`OK - 원작 드롭 ${Object.keys(ref.pairs).length}종·${n}줄`);

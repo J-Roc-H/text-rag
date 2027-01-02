@@ -4,7 +4,7 @@ const assert = require('assert'), fs = require('fs'), { html } = require('./_ite
 const G = { combatWorld: null, cooldowns: {}, battles: [] };
 const F = new Function('G', 'const isMagicJobCode = () => false;' + fs.readFileSync('source/item-effects.js', 'utf8') + '\nreturn { areaTarget, skillTiming, startSkillWait, skillWait, debuffIsIdle, skillTimingText, SECOND_CASTS, BOLT_ELEMENTS, advanceMonkChain, STRIKES, strikeTooSlow };')(G);
 // 게임만의 대기(cooldown)는 효과가 게임식인 스킬에만 남는다
-const KEEP = '스트립 쉴드,스트립 아머,스트립 웨폰,백 스탭,워프 포탈,리저렉션,응급치료,죽은척하기,오토 카운터,애로우 리펠,텔레포트,스틸,하이딩,인티미데이트,아브라카다브라,성체강복,희생,진검백파도,궁신탄영,진기주입,백 슬라이딩,클로킹,클로즈 컨파인'.split(',');
+const KEEP = '스트립 쉴드,스트립 아머,스트립 웨폰,워프 포탈,리저렉션,응급치료,죽은척하기,애로우 리펠,텔레포트,인티미데이트,아브라카다브라,성체강복,희생,진검백파도,궁신탄영,진기주입,백 슬라이딩,클로즈 컨파인'.split(',');
 const defs = [...html.matchAll(/^ *,?\s*"([^"\n]+)":\s*\{ rank:\d, ?job:"\w+", ?type:"([^"]+)"([^\n]*)/gm)];
 assert.deepStrictEqual(defs.filter(m => /\bcooldown:/.test(m[3])).map(m => m[1]).sort(), KEEP.slice().sort());
 for (const n of KEEP) assert(!F.SECOND_CASTS[n], n + ': 시전표와 게임 대기를 함께 쓰지 않는다');
@@ -48,5 +48,5 @@ G.battles = []; G.actionUntil = 0; F.startSkillWait('배쉬', {}, { aspdDelay: 9
 assert(html.includes("if(name!=='캐스트 캔슬'&&!G.autoHunt&&G.battles.length&&G.actionUntil>Date.now()){"));
 assert(html.includes("if(!t && sk.type === '액티브' && !SECOND_CASTS[name]?.out){"), '힐은 전투 밖에서도 쓴다'); assert(F.SECOND_CASTS['힐'].out);
 assert(html.includes('if(strikeTooSlow(sn,slv,')); assert(html.includes('&& !healTooSlow(')); assert(html.includes("if(sn==='렉스 에테르나'&&allActSkills.some("));
-assert(html.includes("delete G.cooldowns?.['하이딩']")); assert(html.includes('!SECOND_CASTS[name]?.out')); assert(html.includes('startSkillWait(name,sk,s,slv);'));
+ assert(html.includes('!SECOND_CASTS[name]?.out')); assert(html.includes('startSkillWait(name,sk,s,slv);'));
 console.log('OK - 스킬 시전·대기 원작화와 남은 게임 대기', KEEP.length, '종');

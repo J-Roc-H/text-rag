@@ -6,7 +6,7 @@ const craft = JSON.parse(fs.readFileSync('source/data/db-arrow-craft.json', 'utf
 
 // 1. 원작 표와 같다. 게임에 없는 재료 2종과 슬롯 없는 장비판 2종만 빠진다
 const aegis = Object.fromEntries(Object.entries(items).filter(([, v]) => v.ammo).map(([k, v]) => [v._aegis, k]));
-const MISS = ['Wooden_Mail', 'Silver_Robe', 'Tail_Of_Steel_Scorpion', "Lucifer's_Lament"];
+const MISS = ['Wooden_Mail', 'Silver_Robe', "Lucifer's_Lament"];
 const canon = yml.slice(yml.indexOf('\nBody:')).split(/\n  - Source: /).slice(1).map(s => [s.split(/\r?\n/)[0].trim(), [...s.matchAll(/Item: (\S+)\s+Amount: (\d+)/g)].map(m => [aegis[m[1]], +m[2]])]);
 assert.strictEqual(canon.length, 136); assert(MISS.every(m => canon.some(c => c[0] === m)));
 const norm = l => l.map(x => JSON.stringify(x.slice().sort())).sort();

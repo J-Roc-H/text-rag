@@ -17,7 +17,7 @@ const boom = (lv, mobs, t) => { G.battles = mobs; const res = rolls([0.5], () =>
 // 1. 그림투스: 대상과 그 둘레 1칸. 나누지 않고 각각 같은 피해, 적마다 따로 빗나간다
 {
   const at = ds => ds.map(d => mob({ distance: d }));
-  let ms = at([5, 4, 6, 3, 7]), r = cast('그림투스', 5, ms, ms[0]); assert.deepStrictEqual(r.lost, [200, 200, 200, 0, 0]); assert.match(r.res.msg, /3마리/); assert.strictEqual(r.p.statusEffects.hiding.raidTick, 7);
+  let ms = at([5, 4, 6, 3, 7]), r = cast('그림투스', 5, ms, ms[0]); assert.deepStrictEqual(r.lost, [200, 200, 200, 0, 0]); assert.match(r.res.msg, /3마리/); assert.ok(r.p.statusEffects.hiding, '숨은 채 남는다');
   ms = at([5]); r = cast('그림투스', 5, ms, ms[0]); assert.deepStrictEqual(r.lost, [200]); assert.ok(!/마리/.test(r.res.msg));
   ms = [mob({ distance: 3, flee: 9999999 }), mob({ distance: 3 })]; r = cast('그림투스', 1, ms, ms[0]); assert.deepStrictEqual(r.lost, [0, 120]); assert.match(r.res.msg, /빗나감 1마리/);
   ms = [mob(), mob({ bossType: '보스형' })]; assert.deepStrictEqual(cast('그림투스', 5, ms, ms[0]).lost, [200, 200], '보스형도 휘말린다');

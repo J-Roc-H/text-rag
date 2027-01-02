@@ -28,7 +28,7 @@ console.log('OK - 장비', Object.keys(ref).length, '종 장착 계산 이상 �
 { const as = { hitStatus: 'seProc', hitSpell: 'autoSpell', bonusAtk: 'atk', bonusDef: 'def', bonusMatk: 'matk', perfectFlee: 'pd' };
   const skip = new Set('type emoji desc buy sell weight weightSrc slots atk def wType hands weaponLv reqLv upperJobs jobs _src _krPending _aegis _stub price jobs notWorking element cond'.split(' '));
   let n = 0;
-  Object.keys(ref).forEach(k => { const L = wear(k, 9, { agi: 70, jobLv: 40 }).s.itemEffects.ledger.filter(e => e.source.includes(k)).map(e => e.key);
+  Object.keys(ref).forEach(k => { const L = wear(k, 9, { agi: 70, jobLv: 40, skills: { '디바인 프로텍션': 10, '메이스 수련': 10 } }).s.itemEffects.ledger.filter(e => e.source.includes(k)).map(e => e.key);
     Object.keys(items[k]).filter(f => !skip.has(f)).forEach(f => { n++;
       const want = f === 'refineResist' ? ['statusResist'] : f === 'refineStat' || f === 'statPer' ? Object.keys(items[k][f]).map(x => as[x] || x) : f === 'calc' ? Object.keys(items[k][f]).map(x => as[x] || x.split('.')[0]) : [as[f] || f];
       want.forEach(w => assert.ok(L.includes(w), `${k}: ${f} 필드가 집계되지 않음`)); }); });
@@ -168,3 +168,28 @@ console.log('OK - 코마·자기 상태이상·일시 강화·스킬 연계');
 // 플레이어 레벨이 실제로 전달되는지: 없는 이름(p.lv)을 읽어 조용히 빠졌던 일의 재발 방지
 assert.ok(!/\bp\.lv\b/.test(src + html), 'p.lv는 없는 이름이다. p.baseLv를 쓴다');
 console.log('OK - 턴 언데드 보스 제외·플레이어 레벨 이름');
+
+// 배운 스킬 레벨로 세지는 장비와 나흐트지거·엘레멘탈 소드 (2027-01-02)
+{ const at = (k, sk, refine) => wear(k, refine, { skills: sk, baseLv: 90 }).s, n = k => items[k];
+  near(at('베테랑 액스', { '검 제작': 3, '창 제작': 3, '도끼 제작': 2 }).itemEffects.combat.atk, 20, '3레벨까지 배운 두 가지만 +10씩');
+  const ham = at('베테랑 햄머', { '디바인 프로텍션': 7, '메이스 수련': 4 }).itemEffects.combat; near(ham.healPower, 7, '힐 +7%'); near(ham.crit, 8, '크리티컬 +8');
+  assert.ok(!at('베테랑 햄머', {}).itemEffects.combat.healPower, '안 배우면 없음');
+  const dead = r => wear('고목나무 지팡이', r).s, base = wear(null).s;
+  near(dead(5).int - base.int, 4, '제련 5'); near(dead(8).int - base.int, 7, '제련 8: INT +4+3'); near(dead(5).maxHp - dead(6).maxHp, 200, '제련 6부터 최대 HP -200');
+  const whip = wear('당근채찍', 7).s.itemEffects.events.onHit.find(e => e.kind === 'autoSpell'); assert.deepStrictEqual([whip.skill, whip.lv, whip.rate], ['민첩성 증가', 7, 0.01]);
+  assert.ok(!wear('당근채찍').s.itemEffects.events.onHit.some(e => e.kind === 'autoSpell'), '제련하지 않으면 발동 없음');
+  for (const [k, el, sk, lv] of [['나흐트지거의 트윈엣지(B)', '수속성', '프로스트 다이버', 5], ['나흐트지거의 트윈엣지(R)', '화속성', '메테오 스톰', 3]]) {
+    assert.deepStrictEqual([n(k).element, n(k).grantSkill, n(k).slots], [el, { [sk]: lv }, 3]);
+    const { p, s } = wear(k); assert.ok(!s.itemEffects.combat.defIgnore);
+    api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0.06); assert.ok(!p.statusEffects.gearBuff, '5%를 넘으면 발동 안 함');
+    api.triggerWeaponCardHit(p, s, mob(), DB, log, true, '', () => 0.04); assert.strictEqual(p.statusEffects.gearBuff.turns, 5);
+    assert.strictEqual(runCalcStats(DB, { player: p }).itemEffects.combat.defIgnore, 'normal', '5초 동안 일반 몬스터 방어 무시'); }
+  // 자동 시전된 마법이 다음 마법을 부르고, 같은 연쇄는 한 번만 돈다
+  const seen = [], D = Object.assign({}, DB, { skills: Object.fromEntries(['콜드 볼트', '화이어 볼트', '라이트닝 볼트', '어스 스파이크'].map(x => [x, { effect: (a, b, m, lv) => { seen.push(x + lv); return { msg: x }; } }])) });
+  const e = wear('엘레멘탈 소드'), said = [];
+  api.triggerItemEffects('onHit', { player: e.p, target: mob(), stats: e.s, DB: D, damage: 10, log: m => said.push(m), random: () => 0.04 }, e.s.itemEffects.events.onHit);
+  assert.deepStrictEqual(seen, ['콜드 볼트3', '화이어 볼트3', '라이트닝 볼트3', '어스 스파이크3']); assert.ok(said.join().includes('어스 스파이크'));
+  seen.length = 0; api.triggerSkillCardUse(e.p, e.s, mob(), D, log, '라이트닝 볼트', {}, true, () => 0.9); assert.deepStrictEqual(seen, ['어스 스파이크3'], '직접 쓴 마법은 그 다음부터');
+  const dying = mob(), D2 = Object.assign({}, D, { skills: Object.assign({}, D.skills, { '화이어 볼트': { effect: () => { dying.currentHp = 0; return { msg: '' }; } } }) });
+  seen.length = 0; api.triggerSkillCardUse(e.p, e.s, dying, D2, log, '콜드 볼트', {}, true, () => 0); assert.deepStrictEqual(seen, [], '쓰러지면 연쇄가 멈춘다'); }
+console.log('OK - 배운 스킬 레벨·나흐트지거 쌍검·연쇄 시전');

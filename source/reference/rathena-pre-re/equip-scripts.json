@@ -5405,6 +5405,51 @@
       "id": 13169,
       "aegis": "Thunder_P_",
       "script": "bonus bSplashRange,1; bonus bHit,-5; bonus bAspdRate,20;"
+    },
+    "베테랑 소드": {
+      "id": 1188,
+      "aegis": "Veteran_Sword",
+      "script": "if (getskilllv(\"SM_BASH\") == 10) { bonus2 bSkillAtk,\"SM_BASH\",50; } if (getskilllv(\"KN_BOWLINGBASH\") == 10) { bonus2 bSkillAtk,\"KN_BOWLINGBASH\",50; } bonus bStr,1; bonus bDex,1;"
+    },
+    "베테랑 액스": {
+      "id": 1384,
+      "aegis": "Veteran_Axe",
+      "script": "if (getskilllv(\"BS_DAGGER\") == 3) { bonus bBaseAtk,10; } if (getskilllv(\"BS_SWORD\") == 3) { bonus bBaseAtk,10; } if (getskilllv(\"BS_TWOHANDSWORD\") == 3) { bonus bBaseAtk,10; } if (getskilllv(\"BS_KNUCKLE\") == 3) { bonus bBaseAtk,10; } if (getskilllv(\"BS_SPEAR\") == 3) { bonus bBaseAtk,10; } if (getskilllv(\"BS_AXE\") == 3) { bonus bBaseAtk,10; } if (getskilllv(\"BS_MACE\") == 3) { bonus bBaseAtk,10; } bonus bVit,2;"
+    },
+    "베테랑 햄머": {
+      "id": 1548,
+      "aegis": "Veteran_Hammer",
+      "script": "bonus bHealPower,getskilllv(\"AL_DP\"); bonus bCritical,getskilllv(\"PR_MACEMASTERY\")*2; bonus bInt,1; bonus bLuk,1;"
+    },
+    "고목나무 지팡이": {
+      "id": 1643,
+      "aegis": "Dead_Tree_Cane",
+      "script": "bonus bMatkRate,15; bonus bInt,4; .@r = getrefine(); if (.@r>5) { bonus bInt,.@r-5; bonus bMaxHP,-200; bonus bMaxSP,-100; }"
+    },
+    "당근채찍": {
+      "id": 1974,
+      "aegis": "Carrot_Whip",
+      "script": "if (getrefine()>0) bonus3 bAutoSpell,\"AL_INCAGI\",getrefine(),10;"
+    },
+    "사막의 황혼": {
+      "id": 13034,
+      "aegis": "Twilight_Desert",
+      "script": ""
+    },
+    "나흐트지거의 트윈엣지(B)": {
+      "id": 13412,
+      "aegis": "Twin_Edge_B",
+      "script": "bonus bAtkEle,Ele_Water; skill \"MG_FROSTDIVER\",5; autobonus \"{ bonus bIgnoreDefClass,Class_Normal; }\",50,5000;"
+    },
+    "나흐트지거의 트윈엣지(R)": {
+      "id": 13413,
+      "aegis": "Twin_Edge_R",
+      "script": "bonus bAtkEle,Ele_Fire; skill \"WZ_METEOR\",3; autobonus \"{ bonus bIgnoreDefClass,Class_Normal; }\",50,5000;"
+    },
+    "엘레멘탈 소드": {
+      "id": 13414,
+      "aegis": "Elemental_Sword",
+      "script": "bonus bStr,2; bonus bInt,4; bonus bDex,1; bonus bMatkRate,5; bonus2 bAddEle,Ele_Neutral,10; bonus3 bAutoSpell,\"MG_COLDBOLT\",3,50; bonus4 bAutoSpellOnSkill,\"MG_COLDBOLT\",\"MG_FIREBOLT\",3,1000; bonus4 bAutoSpellOnSkill,\"MG_FIREBOLT\",\"MG_LIGHTNINGBOLT\",3,1000; bonus4 bAutoSpellOnSkill,\"MG_LIGHTNINGBOLT\",\"WZ_EARTHSPIKE\",3,1000;"
     }
  }
 }

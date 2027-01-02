@@ -34,7 +34,7 @@
   "295": {"name": "발키리 란드그리스", "originalId": 1751, "status": "verified", "delayMs": 28800000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/odin.txt odin_tem03 Valkyrie Randgris"},
   "266": {"name": "아트로스", "originalId": 1785, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "원작 boss_monster는 라헬 필드 02·03·04(npc/pre-re/mobs/fields/rachel.txt, 4h·3h·5h)·베인스 필드 01·02(veins.txt, 3h·6h)로 맵마다 주기가 다름 — 게임 리젠 기록은 몬스터 하나에 한 값이라 정하지 않는다 (2026-12-12)"},
   "270": {"name": "그룸 언더 나이트", "originalId": 1768, "status": "verified", "delayMs": 18000000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ra_san.txt ra_san05 Gloom Under Night"},
-  "271": {"name": "크툴라낙스", "originalId": 1779, "status": "source-needed", "delayMs": null, "varianceMs": null, "note": "고정 revision에 boss_monster 스폰 없음"},
+  "271": {"name": "크툴라낙스", "originalId": 1779, "status": "verified", "delayMs": 7200000, "varianceMs": 0, "ref": "npc/quests/quests_rachel.txt ice_boss#on OnTimer7200000"},
   "274": {"name": "이프리트", "originalId": 1832, "status": "verified", "delayMs": 39600000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/thor_v.txt thor_v03 Ifrit"},
   "283": {"name": "베르제브브", "originalId": 1873, "status": "verified", "delayMs": 43200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/abbey.txt abbey03 Beelzebub", "note": "원작은 1873을 잡으면 1874로 다시 나타난다. 게임은 한 마리로 합쳐 드롭이 있는 1874의 자료를 쓴다"},
   "186": {"name": "원령무사", "originalId": 1492, "status": "verified", "delayMs": 5460000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ama_dun.txt ama_dun03 Samurai Specter"},
@@ -51,5 +51,7 @@
   "463": {"name": "하티", "originalId": 1252, "status": "verified", "delayMs": 7200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/fields/lutie.txt xmas_fild01 Garm"},
   "347": {"name": "텐드릴리온", "originalId": 1991, "status": "verified", "delayMs": 3600000, "varianceMs": 0, "ref": "npc/pre-re/mobs/fields/splendide.txt spl_fild03 Tendril Lion"},
   "541": {"name": "타니 아가씨", "originalId": 1688, "status": "verified", "delayMs": 25200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/ayo_dun.txt ayo_dun02 Lady Tanee"},
-  "250": {"name": "베스퍼", "originalId": 1685, "status": "verified", "delayMs": 7200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/juperos.txt jupe_core Vesper"}
+  "250": {"name": "베스퍼", "originalId": 1685, "status": "verified", "delayMs": 7200000, "varianceMs": 600000, "ref": "npc/pre-re/mobs/dungeons/juperos.txt jupe_core Vesper"},
+  "555": {"name": "나흐트지거", "originalId": 1956, "status": "verified", "delayMs": 604800000, "varianceMs": 0, "ref": "npc/instances/EndlessTower.txt 100층 · quest_db 60200 재입장 7일"},
+  "350": {"name": "니드호그의 그림자", "originalId": 2022, "status": "verified", "delayMs": 259200000, "varianceMs": 0, "ref": "npc/instances/NydhoggsNest.txt 2@nyd · quest_db 3135 재입장 3일"}
 }

@@ -67,20 +67,26 @@ SPAWN_FILES = ["npc/pre-re/mobs/fields/prontera.txt", "npc/pre-re/mobs/dungeons/
                # 아유타야 (2026-12-31) — 게임에 없던 원작 지역. 마을은 만들지 않고 로컬라이징 투어로 다리
                "npc/pre-re/mobs/fields/ayothaya.txt", "npc/pre-re/mobs/dungeons/ayo_dun.txt",
                # 유페로스 (2026-12-31) — 유노 필드 07의 동굴(jupe_cave)을 지나 1·2층, 코어. 관문 퍼즐 방(jupe_gate·area·ele)은 만들지 않는다
-               "npc/pre-re/mobs/dungeons/juperos.txt"]
+               "npc/pre-re/mobs/dungeons/juperos.txt",
+               # 길드 던전 두 곳과 난폭자의 상처 (2027-01-02) — 얻을 수 없던 장비의 원작 입수처. 공성전 · 길드 조건은 없다
+               "npc/pre-re/mobs/dungeons/gld_dunSE.txt", "npc/pre-re/mobs/dungeons/nyd_dun.txt"]
 
 # 끝없는 탑(2026-12-31): 출현 파일이 없고 인스턴스 스크립트가 층마다 부른다. 원작처럼 25층씩 한 맵(1@tower~4@tower)으로 모으고
 # 층 보스(MVP)는 일반 출현에서 뺀다. 5·6층 맵(100층 이후 연출)은 만들지 않는다
 TOWER_FILE = "npc/instances/EndlessTower.txt"
 TOWER_MVP = {"1038", "1039", "1046", "1059", "1086", "1087", "1112", "1147", "1150", "1157", "1159", "1190", "1272", "1312", "1418", "1492", "1511", "1630", "1658", "1751", "1785", "1832", "1871"}
 # 스크립트가 부르는 보스: 끝없는 탑 5층 황금도둑벌레, 차원 균열 1의 마왕 모로크(quests_morocc.txt 이벤트)
-SCRIPT_BOSS = {"1@tower": "1086", "moc_fild21": "1916"}
+# 끝없는 탑 100층 나흐트지거, 니드호그의 둥지 2층 니드호그의 그림자도 스크립트가 부른다
+SCRIPT_BOSS = {"1@tower": "1086", "moc_fild21": "1916", "4@tower": "1956", "2@nyd": "2022"}
+# 니드호그의 둥지(2027-01-02): 인스턴스 스크립트가 처음 까는 무리만 읽는다(지킴이 소환과 한 마리씩 되살리는 줄은 뺀다)
+NYD_FILE = "npc/instances/NydhoggsNest.txt"
+NYD_BLOCKS = {"1@nyd": "ins_nyd1_spawn_mobs", "2@nyd": "ins_nyd2_spawn_mobs"}
 
 PILOT = re.compile(r"^(prt_fild\d\d|prt_sewb\d|prt_maze0\d|iz_dun0\d|pay_fild\d\d|pay_dun0\d"
                    r"|treasure0\d|tur_dun0\d|moc_fild\d\d|anthell0\d|moc_pryd0\d|in_sphinx\d"
                    r"|gef_fild\d\d|gef_dun0\d|orcsdun0\d|mjolnir_\d\d|mjo_dun0\d"
                    r"|glast_01|gl_(?:cas0\d|church|chyard|dun0\d|in01|knt0\d|prison1?|sew0\d|step)|c_tower\d|alde_dun0\d|ein_dun0\d|nif_fild\d\d|cmd_fild\d\d|beach_dun\d?|um_fild\d\d|um_dun0\d|yuno_fild\d\d|ein_fild\d\d|lhz_dun0\d|tha_t\d\d|thana_step|mag_dun0\d|hu_fild\d\d|lhz_fild\d\d|abyss_0\d|odin_tem0\d|ra_fild\d\d|ice_dun0\d|ra_san0\d|ve_fild\d\d|thor_v0\d|gefenia0\d"
-                   r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower"
+                   r"|nameless_n|abbey0\d|gon_fild01|gon_dun0\d|mosk_fild02|mosk_dun0\d|man_fild0\d|[1-4]@tower|arug_dun01|schg_dun01|nyd_dun01|[12]@nyd"
                    r"|xmas_fild01|xmas_dun0\d|kh_dun0\d|ama_fild01|ama_dun0\d|lou_fild01|lou_dun0\d|spl_fild0\d|ayo_fild0\d|ayo_dun0\d|juperos_0[12]|jupe_core)$")
 
 
@@ -232,9 +238,17 @@ def group_of(map_id):
         return "유페로스", "유페로스 코어"
     if map_id.startswith("juperos"):
         return "유페로스", f"유페로스 {int(map_id[-2:])}층"
+    if map_id == "arug_dun01":
+        return "아루나펠츠 길드 던전", "아루나펠츠 길드 던전"
+    if map_id == "schg_dun01":
+        return "슈발츠발드 길드 던전", "슈발츠발드 길드 던전"
+    if map_id == "nyd_dun01":
+        return "니드호그의 둥지", "난폭자의 상처 1층"
+    if map_id.endswith("@nyd"):
+        return "니드호그의 둥지", f"니드호그의 둥지 {map_id[0]}층"
     if map_id.endswith("@tower"):
         n = int(map_id[0])
-        return "끝없는 탑", f"끝없는 탑 {n * 25 - 24}~{min(n * 25, 99)}층"
+        return "끝없는 탑", f"끝없는 탑 {n * 25 - 24}~{n * 25}층"
     raise ValueError(map_id)
 
 
@@ -291,14 +305,14 @@ SAME_MAP = {"moc_fild22b": "moc_fild22"}
 # (13층은 db-maps.json·db-map-connections.json이 소유하고 진행은 template.html의 BOSS_ROOMS가 맡는다)
 # 휘겔 퀘스트 맵(que_hugel, 오딘 신전 북쪽의 퀘스트 이동)도 잇지 않는다
 # 라헬 퀘스트 맵 — 얼음 동굴 4층(ice_dun04, 퀘스트로만 가는 방, 원작 pre-re 출현 없음)·성역 이미르 방(que_san04)
-EXCLUDE = {"mosk_que", "mosk_in", "manuk", "gef_dun03", "lhz_cube", "thana_boss", "que_hugel",
+EXCLUDE = {"mosk_que", "mosk_in", "manuk", "nyd_dun02", "gef_dun03", "lhz_cube", "thana_boss", "que_hugel",
            "ice_dun04", "que_san04",
            "splendide",  # 스플렌디드 마을(TextRag에 없음) — 필드 02에서 이세계 캠프로만 오간다
            "aru_gld"}  # 아루나펠츠 공성 영지(베인스 필드 02 출구, 2026-12-12) — TextRag에 공성전 없음
 # 출현에서 빼는 원작 몬스터: 모로크 파괴 이벤트의 「모로크의 현신」 네 형태(1918~1921). moc_fild20에 한 마리씩 있으나
 # Lv96~98 보스라 Lv3~24 사막의 자동사냥에 섞이면 안 되고, 원작 번호↔게임 형태(334~337) 대응 근거도 없다 — 사용자 결정 2026-12-11
-# 차원 균열(moc_fild21·22)에는 넣는다(2026-12-31): 1918은 종족이 천사인 유일한 형태라 334, 1919·1920은 원작 이름 그대로 401,
-# 1921은 게임에 남은 형태(337)로 대신한다(형태 짝은 불확실해 337의 수치는 그대로)
+# 차원 균열(moc_fild21·22)에는 넣는다(2026-12-31). 형태 짝은 한국 서버 몬스터 이름으로 정했다(2027-01-02):
+# 1918 발키리형=334, 1919 진흙=336, 1920 엑소시스트=401, 1921 유령=337. 인간형(335)은 원작에 짝이 없어 나오지 않는다
 EXCLUDE_MOBS = {("moc_fild20", x) for x in ("1918", "1919", "1920", "1921")}
 # 스크립트가 여럿 중 하나를 무작위로 부르는 MVP(출현 파일의 boss_monster 줄이 없다) — 맵의 mvpPool로 둔다(2026-12-12).
 # 생체연구소 3층: summon_boss_lt가 100~130분마다 rand(1646,1651) 하나를 소환, 죽으면 타이머 재시작(npc/pre-re/mobs/dungeons/lhz_dun.txt)
@@ -320,7 +334,11 @@ QUEST_WARP_SRC = {"npc/quests/the_sign_quest.txt": {"geffen"},
                   "npc/quests/quests_13_1.txt": {"moc_fild20", "moc_fild22b", "mid_camp"}}
 # 스크립트 변수로 이동해 자료에서 읽히지 않는 원작 길: 차원 균열의 시공의 틈(1 -> 2), 끝없는 탑 입구와 층 이동
 # 산타(알데바란 → 루티에 필드), 킬 하이르 공장 입구와 승강기, 아마쯔 성의 던전 입구도 스크립트 길이다
-EXTRA_EDGES = [("aldebaran", "xmas_fild01"), ("yuno_fild08", "kh_dun01"), ("kh_dun01", "kh_dun02"), ("kh_dun02", "kh_dun01"),
+# 길드 던전은 공성 영지(aru_gld·sch_gld)를 지나 들어간다 — 영지가 없어 그 바깥 출구(베인스 필드 02 · 유노)에 바로 잇는다
+# 난폭자의 상처 2층(nyd_dun02, 몬스터 없음)은 니드호그의 둥지로 가는 통로라 접는다(quests_13_2.txt, NydhoggsNest.txt)
+EXTRA_EDGES = [("ve_fild02", "arug_dun01"), ("arug_dun01", "ve_fild02"), ("yuno", "schg_dun01"), ("schg_dun01", "yuno"),
+               ("spl_fild01", "nyd_dun01"), ("nyd_dun01", "spl_fild01"), ("nyd_dun01", "1@nyd"), ("1@nyd", "nyd_dun01"), ("1@nyd", "2@nyd"), ("2@nyd", "1@nyd"),
+               ("aldebaran", "xmas_fild01"), ("yuno_fild08", "kh_dun01"), ("kh_dun01", "kh_dun02"), ("kh_dun02", "kh_dun01"),
                ("amatsu", "ama_dun01"), ("ama_dun01", "amatsu"),
                # 코어는 원작에 걸어 나오는 길이 없다. 갇히지 않게 2층으로 돌아오는 길을 둔다
                ("juperos_01", "juperos_02"), ("juperos_02", "juperos_01"), ("juperos_02", "jupe_core"), ("jupe_core", "juperos_02"),
@@ -370,7 +388,7 @@ def num(v):
 
 
 # 같은 원작 몬스터가 게임에 둘 이상일 때 원작 맵에 놓을 쪽
-SPAWN_PREFER = {"1919": "401", "1920": "401", "1921": "337"}
+SPAWN_PREFER = {"1919": "336", "1920": "401", "1921": "337"}
 
 
 def monster_index(vault_db):
@@ -461,7 +479,20 @@ def main():
         map_id = f"{(level - 1) // 25 + 1}@tower"
         g, disp = group_of(map_id)
         e = maps.setdefault(map_id, {"group": g, "displayName": disp, "spawns": {}, "mvp": None, "warps": set()})
-        tr = {**ro_to_tr, "1519": "253"}.get(m.group(2))  # 1519는 청이(1631)의 이벤트판
+        tr = {**ro_to_tr, "1519": "253", "1680": "379"}.get(m.group(2))  # 1519는 청이(1631), 1680은 힐윈드(1629)의 다른 판
+        if tr:
+            e["spawns"][tr] = e["spawns"].get(tr, 0) + int(m.group(3))
+        else:
+            unmapped.append(f"{map_id} {m.group(1)}({m.group(2)})x{m.group(3)}")
+    # 니드호그의 둥지: 처음 까는 무리는 마릿수가 30 이상인 줄뿐이다
+    for line in gh_text(NYD_FILE):
+        m = re.search(r'monster .*?"([^"]+)",(\d+),(\d+),instance_npcname\("(\w+)"\)', line)
+        map_id = next((k for k, v in NYD_BLOCKS.items() if m and v == m.group(4)), None)
+        if not map_id or int(m.group(3)) < 30:
+            continue
+        g, disp = group_of(map_id)
+        e = maps.setdefault(map_id, {"group": g, "displayName": disp, "spawns": {}, "mvp": None, "warps": set()})
+        tr = ro_to_tr.get(m.group(2))
         if tr:
             e["spawns"][tr] = e["spawns"].get(tr, 0) + int(m.group(3))
         else:
@@ -577,7 +608,7 @@ def main():
         print("  다리로 한 방향 출구:", " ".join(f"{a_}->{b_}" for a_, b_ in bridge_out))
 
     out = {
-        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower·lutie·xmas_dun·kh_dun·amatsu·ama_dun·louyang·lou_dun·splendide·ayothaya·ayo_dun) + npc/**/warps — 사실값만 추출",
+        "src": f"rathena {REV} npc/pre-re/mobs (prontera·prt_sew·prt_maze·iz_dun·payon·pay_dun·treasure·tur_dun·morocc·anthell·moc_pryd·in_sphinx·geffen·gef_dun·orcsdun·mjolnir·mjo_dun·glastheim·c_tower·alde_dun·ein_dun·niflheim·comodo·beach_dun·umbala·um_dun·yuno·einbroch·lhz_dun·tha_t·mag_dun·hugel·lighthalzen·abyss·odin·rachel·ice_dun·ra_san·veins·thor_v·gefenia·abbey·gonryun·moscovia·manuk·EndlessTower·lutie·xmas_dun·kh_dun·amatsu·ama_dun·louyang·lou_dun·splendide·ayothaya·ayo_dun·gld_dunSE·nyd_dun·NydhoggsNest) + npc/**/warps — 사실값만 추출",
         "maps": {k: {"group": v["group"], "displayName": v["displayName"],
                      "spawns": sorted(([int(t), c] for t, c in v["spawns"].items()), key=lambda x: -x[1]),
                      "mvp": int(v["mvp"]) if v["mvp"] else None,

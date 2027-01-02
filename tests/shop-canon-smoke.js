@@ -48,7 +48,7 @@ asked.length = 0; ctx.unequipItem('무기'); assert(!asked.length && p.inventory
 
 // 전승 직업 전용: 원작 표와 같고, 전승하지 않았거나 직업이 다르면 못 찬다. 이미 찬 것은 그대로
 assert.deepStrictEqual(Object.fromEntries(Object.entries(items).filter(([, v]) => v.upperJobs && v.type !== '소모품').map(([k, v]) => [k, v.upperJobs])), ref.upper);
-assert(Object.keys(ref.upper).length === 140 && Object.values(ref.upper).flat().every(c => codes[c] && /하이|로드나이트|팔라딘|프로페서|스나이퍼|클로운|집시|챔피언|어쌔신크로스|스토커|화이트스미스|크리에이터/.test(codes[c])));
+assert(Object.keys(ref.upper).length === 145 && Object.values(ref.upper).flat().every(c => codes[c] && /하이|로드나이트|팔라딘|프로페서|스나이퍼|클로운|집시|챔피언|어쌔신크로스|스토커|화이트스미스|크리에이터/.test(codes[c])));
 const wear = (job, k, lv) => { const q = P(lv || 99, { [k]: 1 }); q.job = job; ctx.equipItem(k); return Object.values(q.equip).includes(k); };
 assert.deepStrictEqual(['로그', '스토커', '로드나이트'].map(j => wear(j, '쉐도우 가드')), [false, true, false]); assert(/전승 직업 전용\(스토커\)/.test(logs.join()));
 assert.deepStrictEqual(['기사', '로드나이트', '하이위저드', '노비스 하이'].map(j => wear(j, '발키리투구')), [false, true, true, false]);
@@ -68,7 +68,7 @@ for (const [k, l] of Object.entries(ref.jobs)) if (l.length) assert(Object.value
 // 무기도 종류가 아니라 물건마다: 원작 표와 같고, 조건이 빠진 무기가 없다. 원작에 없는 고유 무기 9종만 예전 그대로
 const WJ = { ...ref.weaponJobs, ...ref.ownWeaponJobs }, arms = Object.entries(items).filter(([, v]) => v.type === '무기');
 assert.deepStrictEqual(Object.fromEntries(arms.filter(([, v]) => !v.upperJobs).map(([k, v]) => [k, v.jobs])), WJ);
-assert(arms.length === 320 && Object.keys(ref.ownWeaponJobs).length === 9 && Object.keys(ref.ownWeaponJobs).every(k => !ref.base[k]) && Object.keys(ref.weaponJobs).every(k => ref.base[k]));
+assert(arms.length === 329 && Object.keys(ref.ownWeaponJobs).length === 9 && Object.keys(ref.ownWeaponJobs).every(k => !ref.base[k]) && Object.keys(ref.weaponJobs).every(k => ref.base[k]));
 const before = vm.runInContext('JOB_BEFORE_REBIRTH', ctx);
 for (const [k, l] of Object.entries(WJ)) for (const [c, j] of Object.entries(codes)) assert.strictEqual(wear(j, k), l === 'all' || (l === 'noNovice' ? (before[c] || c) !== 'JOB_NOV' : l.includes(before[c] || c)), `${j} ${k}`);
 for (const [k, l] of Object.entries(ref.upper)) for (const [c, j] of Object.entries(codes)) assert.strictEqual(wear(j, k), l.includes(c), `${j} ${k}`);
@@ -92,3 +92,10 @@ assert.deepStrictEqual(['집중의 포션', '각성의 포션', '버서크 포�
 assert(html.includes("(it.reqLv||0)>p.baseLv") && !html.includes('Lv.40 이상만'));
 assert.deepStrictEqual([items['로자리'].slots, items['로자리'].mdef, items['로자리오'].slots, items['로자리오'].reqLv], [0, 5, 1, 90]);
 console.log(`OK - 가격·요구 레벨 ${Object.keys(ref.base).length}종, 상점 ${Object.keys(ref.shops).length + 1}곳 판매품 ${sold.size}종`);
+
+// 5. 원작 상점 물건 20종 (2027-01-02): 새 물건 18종이 어딘가에서 팔리고, 먹는 것은 원작만큼 회복하며, 조개껍질이 옛 이름 변환에 먹히지 않는다
+{ const added = '곡식,식용버섯,돋보기,푸른색 도자기,포링인형,꽃다발,부케,조개껍질,베넘 나이프,턱시도,빈 스크롤,노란 향신료,단맛 소스,담백한 소스,매운맛 소스,빨간 향신료,식용유,냄비,빵,어드밴쳐러 슈츠'.split(',');
+  assert.strictEqual(added.length, 20); for (const k of added) assert(sold.has(k), `팔지 않는다 ${k}`);
+  assert.deepStrictEqual(['곡식', '빵', '식용버섯'].map(k => [items[k].healMin, items[k].healMax]), [[60, 70], [50, 90], [20, 30]]);
+  const al = cut('const ITEM_KEY_ALIASES', '\n});'); for (const k of added) assert(!al.includes(`"${k}": "`), `옛 이름 변환 ${k}`);
+  const mobs = Object.values(data('data/db-monsters.json')); assert.deepStrictEqual(mobs.filter(m => m.drops && m.drops['조개껍질']).map(m => [m.name, m.drops['조개껍질'], m.drops['단단한 껍질']]), [['조개', 55, undefined], ['해달', 55, undefined]]); }

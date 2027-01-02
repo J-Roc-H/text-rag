@@ -112,11 +112,11 @@ function withStarter(ctx, p) {
   assert.deepStrictEqual(plain(p.inventory), { '꼭지': 1, '실크 리본': 1 });
 }
 { // 장신구: 맞는 펫만, 알에 넣어도 유지, 빼면 가방으로
-  const { ctx, p, c } = env({ [INC]: 2, '실크 리본': 1, '배낭': 1 });
+  const { ctx, p, c } = env({ [INC]: 2, '실크 리본': 1, '책가방': 1 });
   ctx.companionAddEgg(p, 'LUNATIC'); ctx.companionHatch(p, 0, 0);
   assert.strictEqual(ctx.companionEquipAccessory(p), true);
   assert.strictEqual(c.pet.equip, '실크 리본');
-  assert.strictEqual(p.inventory['배낭'], 1);
+  assert.strictEqual(p.inventory['책가방'], 1);
   assert.strictEqual(ctx.companionEquipAccessory(p), false, '두 번 끼우지 않음');
   ctx.companionReturnToEgg(p, 0); ctx.companionHatch(p, 0, 0);
   assert.strictEqual(c.pet.equip, '실크 리본');

@@ -616,13 +616,15 @@
   },
   "빵": {
     "type": "소모품",
-    "emoji": "🧪",
-    "desc": "원작 데이터(rAthena pre-re).",
-    "_aegis": "빵",
+    "emoji": "🍞",
+    "desc": "알맞게 구워진 빵. HP를 50~90 회복한다.",
+    "healMin": 50,
+    "healMax": 90,
     "buy": 150,
     "sell": 75,
     "weight": 2,
-    "weightSrc": "official"
+    "weightSrc": "official",
+    "_aegis": "Bread"
   },
   "햇": {
     "type": "투구_상단",
@@ -679,7 +681,6 @@
     "slots": 0,
     "weight": 70,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 36,
     "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
@@ -741,7 +742,6 @@
     "slots": 0,
     "weight": 150,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 70,
     "jobs": ["JOB_PRI", "JOB_MNK"]
   },
@@ -764,7 +764,6 @@
     "slots": 0,
     "weight": 40,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 36,
     "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_MG", "JOB_WIZ", "JOB_SGE", "JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
@@ -781,7 +780,6 @@
     "slots": 0,
     "weight": 55,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 55,
     "jobs": ["JOB_MG", "JOB_WIZ", "JOB_SGE"]
   },
@@ -798,7 +796,6 @@
     "slots": 2,
     "weight": 250,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 33,
     "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
@@ -832,7 +829,6 @@
     "slots": 1,
     "weight": 420,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 60,
     "upperJobs": ["JOB_HSWD", "JOB_LKN", "JOB_PAL"]
   },
@@ -864,7 +860,6 @@
     "slots": 2,
     "weight": 120,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 50,
     "upperJobs": ["JOB_HSWD", "JOB_LKN", "JOB_PAL"]
   },
@@ -888,7 +883,6 @@
     "slots": 0,
     "weight": 60,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 65,
     "jobs": []
   },
@@ -912,7 +906,6 @@
     "slots": 0,
     "weight": 150,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 55,
     "upperJobs": ["JOB_SIN"]
   },
@@ -962,7 +955,6 @@
     "slots": 0,
     "weight": 160,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 65,
     "jobs": ["JOB_ARC", "JOB_HNT", "JOB_BRD", "JOB_DNC", "JOB_ROG"]
   },
@@ -1070,7 +1062,6 @@
     "slots": 2,
     "weight": 150,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 50,
     "upperJobs": ["JOB_HSWD", "JOB_HMER", "JOB_LKN", "JOB_PAL", "JOB_WHS", "JOB_CRT"]
   },
@@ -1100,7 +1091,6 @@
     "slots": 1,
     "weight": 90,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 65,
     "upperJobs": ["JOB_HSWD", "JOB_LKN", "JOB_PAL"]
   },
@@ -1125,7 +1115,6 @@
     "slots": 0,
     "weight": 160,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 48,
     "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU"]
   },
@@ -1148,7 +1137,6 @@
     "slots": 2,
     "weight": 100,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 50,
     "upperJobs": ["JOB_HARC", "JOB_SNP", "JOB_MIN", "JOB_GYP"]
   },
@@ -1172,7 +1160,6 @@
     "slots": 0,
     "weight": 70,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 40,
     "jobs": ["JOB_SWD", "JOB_KNT", "JOB_CRU", "JOB_THF", "JOB_ASN", "JOB_ROG", "JOB_MER", "JOB_BSM", "JOB_ALC"]
   },
@@ -1200,7 +1187,6 @@
     "slots": 1,
     "weight": 50,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 50,
     "upperJobs": ["JOB_HACO", "JOB_HPR", "JOB_CHP"]
   },
@@ -1258,7 +1244,6 @@
     "slots": 0,
     "weight": 90,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 40,
     "jobs": ["JOB_ACO", "JOB_PRI", "JOB_MNK"]
   },
@@ -1282,7 +1267,6 @@
     "slots": 0,
     "weight": 100,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 24,
     "jobs": []
   },
@@ -1310,7 +1294,6 @@
     "slots": 0,
     "weight": 130,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 70,
     "jobs": []
   },
@@ -1334,7 +1317,6 @@
     "slots": 0,
     "weight": 120,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 55,
     "jobs": ["JOB_ASN"]
   },
@@ -1352,7 +1334,6 @@
     "slots": 2,
     "weight": 70,
     "weightSrc": "official",
-    "_krPending": true,
     "reqLv": 24,
     "jobs": []
   },
@@ -9626,15 +9607,6 @@
     "sell": 10,
     "reqLv": 45,
     "weight": 35,
-    "weightSrc": "csv"
-  },
-  "검은 고양이귀": {
-    "type": "잡템",
-    "emoji": "🐱",
-    "desc": "검은 고양이의 귀.",
-    "buy": 0,
-    "sell": 35,
-    "weight": 20,
     "weightSrc": "csv"
   },
   "고대여왕의 왕관": {
@@ -20832,15 +20804,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "벌레 껍질": {
-    "type": "잡템",
-    "emoji": "🐚",
-    "desc": "딱딱한 벌레 껍질.",
-    "buy": 0,
-    "sell": 4,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "뼈조각": {
     "type": "잡템",
     "emoji": "🦴",
@@ -20849,15 +20812,6 @@
     "sell": 116,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "오크의증표": {
-    "type": "잡템",
-    "emoji": "🪙",
-    "desc": "오크 전사의 증표.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "썩은 붕대": {
     "type": "잡템",
@@ -20868,24 +20822,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "망자의 유품": {
-    "type": "잡템",
-    "emoji": "👻",
-    "desc": "이름 모를 망자의 유품.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "물갈퀴": {
-    "type": "잡템",
-    "emoji": "🐸",
-    "desc": "물에 사는 생물의 발.",
-    "buy": 0,
-    "sell": 5,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "버섯 포자": {
     "type": "잡템",
     "emoji": "🍄",
@@ -20895,15 +20831,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "메뚜기뒷다리": {
-    "type": "잡템",
-    "emoji": "🦗",
-    "desc": "탄력 있는 메뚜기 다리.",
-    "buy": 0,
-    "sell": 5,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "매우 단단한 껍질": {
     "type": "잡템",
     "emoji": "🐚",
@@ -20912,24 +20839,6 @@
     "sell": 224,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "새알": {
-    "type": "잡템",
-    "emoji": "🥚",
-    "desc": "작고 둥근 알.",
-    "buy": 0,
-    "sell": 3,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "악어의가죽": {
-    "type": "잡템",
-    "emoji": "🦎",
-    "desc": "단단한 악어 가죽.",
-    "buy": 0,
-    "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "인어의 심장": {
     "type": "잡템",
@@ -21523,39 +21432,12 @@
     "weightSrc": "official",
     "_aegis": "Imma_Arrow_Container"
   },
-  "가고일의날개": {
-    "type": "잡템",
-    "emoji": "🪶",
-    "desc": "가고일의 단단한 날개.",
-    "buy": 0,
-    "sell": 45,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "가디언 부품": {
     "type": "잡템",
     "emoji": "⚙️",
     "desc": "골렘 수호자의 금속 부품.",
     "buy": 0,
     "sell": 120,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "가벼운옷": {
-    "type": "잡템",
-    "emoji": "👚",
-    "desc": "낡고 가벼운 천 조각.",
-    "buy": 0,
-    "sell": 5,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "갑옷조각": {
-    "type": "잡템",
-    "emoji": "🪨",
-    "desc": "깨진 갑옷의 파편.",
-    "buy": 0,
-    "sell": 12,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -21567,15 +21449,6 @@
     "sell": 500,
     "weight": 10,
     "weightSrc": "official"
-  },
-  "거대한잎사귀": {
-    "type": "잡템",
-    "emoji": "🌿",
-    "desc": "크고 두꺼운 식물 잎사귀.",
-    "buy": 0,
-    "sell": 8,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "거미줄": {
     "type": "잡템",
@@ -21604,33 +21477,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "검은 머리카락": {
-    "type": "잡템",
-    "emoji": "💇",
-    "desc": "기묘하게 검은 머리카락.",
-    "buy": 0,
-    "sell": 22,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "검은수정조각": {
-    "type": "잡템",
-    "emoji": "🖤",
-    "desc": "어둠의 기운이 깃든 수정 조각.",
-    "buy": 0,
-    "sell": 80,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "게집게발": {
-    "type": "잡템",
-    "emoji": "🦀",
-    "desc": "날카로운 게의 집게발.",
-    "buy": 0,
-    "sell": 14,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "고구마": {
     "type": "소모품",
     "emoji": "🍠",
@@ -21643,15 +21489,6 @@
     "weightSrc": "type",
     "_aegis": "Sweet_Potato"
   },
-  "고뇌의결정": {
-    "type": "잡템",
-    "emoji": "💎",
-    "desc": "고뇌의 감정이 결정화된 물질.",
-    "buy": 0,
-    "sell": 200,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "고목나무 가지": {
     "type": "소모품",
     "emoji": "🌿",
@@ -21663,15 +21500,6 @@
     "weightSrc": "official",
     "_aegis": "Branch_Of_Dead_Tree"
   },
-  "고양이의발자국": {
-    "type": "잡템",
-    "emoji": "🐾",
-    "desc": "고양이 발바닥 자국.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "고운 모래조각": {
     "type": "잡템",
     "emoji": "🏖️",
@@ -21681,24 +21509,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "고철 덩어리": {
-    "type": "잡템",
-    "emoji": "🔧",
-    "desc": "낡은 고철 덩어리.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "곰 발바닥": {
-    "type": "잡템",
-    "emoji": "🐾",
-    "desc": "크고 두꺼운 곰 발바닥.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "곰팡이 가루": {
     "type": "잡템",
     "emoji": "🍄",
@@ -21707,15 +21517,6 @@
     "sell": 233,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "구미호의꼬리": {
-    "type": "잡템",
-    "emoji": "🦊",
-    "desc": "구미호의 화려한 꼬리.",
-    "buy": 0,
-    "sell": 120,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "그레이트네이쳐": {
     "type": "무기",
@@ -21751,33 +21552,6 @@
     "weight": 10,
     "weightSrc": "csv"
   },
-  "길다란 혀": {
-    "type": "잡템",
-    "emoji": "👅",
-    "desc": "마을 생물의 길다란 혀.",
-    "buy": 0,
-    "sell": 8,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "까마귀의깃털": {
-    "type": "잡템",
-    "emoji": "🪶",
-    "desc": "검은 까마귀 깃털.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "끈적이는거미줄": {
-    "type": "잡템",
-    "emoji": "🕷️",
-    "desc": "강한 점착력의 거미줄.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "나무 조각": {
     "type": "잡템",
     "emoji": "🪵",
@@ -21787,24 +21561,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "나뭇가지": {
-    "type": "잡템",
-    "emoji": "🌿",
-    "desc": "가는 나뭇가지.",
-    "buy": 0,
-    "sell": 3,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "날카로운무기조각": {
-    "type": "잡템",
-    "emoji": "🗡️",
-    "desc": "무기의 날카로운 파편.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "날카로운 비늘": {
     "type": "잡템",
     "emoji": "🐍",
@@ -21813,15 +21569,6 @@
     "sell": 125,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "낡은갑옷조각": {
-    "type": "잡템",
-    "emoji": "🪨",
-    "desc": "오래된 갑옷의 조각.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "오래된 마법서": {
     "type": "잡템",
@@ -21840,33 +21587,6 @@
     "sell": 386,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "낡은 우산": {
-    "type": "잡템",
-    "emoji": "☂️",
-    "desc": "찢어진 낡은 우산.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "낡은 인형": {
-    "type": "잡템",
-    "emoji": "🪆",
-    "desc": "낡고 더러운 인형.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "낡은지팡이": {
-    "type": "잡템",
-    "emoji": "🪄",
-    "desc": "낡아서 쓸 수 없는 지팡이.",
-    "buy": 0,
-    "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "낡은 카드첩": {
     "type": "소모품",
@@ -21888,60 +21608,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "너구리나뭇잎": {
-    "type": "잡템",
-    "emoji": "🍃",
-    "desc": "너구리가 변신에 쓰는 나뭇잎.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "네펜데스의뿌리": {
-    "type": "잡템",
-    "emoji": "🌱",
-    "desc": "네펜데스 식물의 뿌리.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "눈꽃 결정": {
-    "type": "잡템",
-    "emoji": "❄️",
-    "desc": "아름다운 눈꽃 결정.",
-    "buy": 0,
-    "sell": 60,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "단단한나무껍질": {
-    "type": "잡템",
-    "emoji": "🪵",
-    "desc": "두꺼운 나무 껍질.",
-    "buy": 0,
-    "sell": 12,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "단단한뿔": {
-    "type": "잡템",
-    "emoji": "🦌",
-    "desc": "단단한 짐승의 뿔.",
-    "buy": 0,
-    "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "단단한 얼음": {
-    "type": "잡템",
-    "emoji": "🧊",
-    "desc": "녹지 않는 단단한 얼음.",
-    "buy": 0,
-    "sell": 40,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "단세포": {
     "type": "잡템",
     "emoji": "🦠",
@@ -21960,15 +21626,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "독설": {
-    "type": "잡템",
-    "emoji": "☠️",
-    "desc": "독을 품은 독사의 혀.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "돌조각": {
     "type": "잡템",
     "emoji": "🪨",
@@ -21977,24 +21634,6 @@
     "sell": 320,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "두꺼비의가죽": {
-    "type": "잡템",
-    "emoji": "🐸",
-    "desc": "울퉁불퉁한 두꺼비 가죽.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "딱딱한껍질": {
-    "type": "잡템",
-    "emoji": "🐚",
-    "desc": "딱딱한 갑각류 껍질.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "매우 단단한 복숭아": {
     "type": "잡템",
@@ -22035,15 +21674,6 @@
     "weightSrc": "type",
     "_aegis": "Royal_Jelly"
   },
-  "마검 타나토스의 파편": {
-    "type": "잡템",
-    "emoji": "💀",
-    "desc": "마검 타나토스의 파편.",
-    "buy": 0,
-    "sell": 5000,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "마왕의 눈물": {
     "type": "잡템",
     "emoji": "😈",
@@ -22062,75 +21692,12 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "망가진바늘": {
-    "type": "잡템",
-    "emoji": "🪡",
-    "desc": "부러진 바늘.",
-    "buy": 0,
-    "sell": 5,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "매그놀리아의건조피부": {
-    "type": "잡템",
-    "emoji": "🦎",
-    "desc": "매그놀리아의 마른 피부.",
-    "buy": 0,
-    "sell": 18,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "멧돼지 갈기털": {
-    "type": "잡템",
-    "emoji": "🐗",
-    "desc": "뻣뻣한 멧돼지 갈기털.",
-    "buy": 0,
-    "sell": 12,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "모로크의상처": {
     "type": "잡템",
     "emoji": "⚔️",
     "desc": "모로크 전투의 상처가 결정화된 것.",
     "buy": 0,
     "sell": 1000,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "무기질강화금속": {
-    "type": "재료",
-    "emoji": "🔩",
-    "desc": "무기 강화에 쓰이는 특수 금속.",
-    "buy": 0,
-    "sell": 800,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "무너진부적": {
-    "type": "잡템",
-    "emoji": "📿",
-    "desc": "효력이 사라진 부적.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "무당벌레의등껍질": {
-    "type": "잡템",
-    "emoji": "🐞",
-    "desc": "빨간 점박이 등껍질.",
-    "buy": 0,
-    "sell": 18,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "묵주": {
-    "type": "잡템",
-    "emoji": "📿",
-    "desc": "신성한 묵주.",
-    "buy": 0,
-    "sell": 40,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22155,24 +21722,6 @@
     "weightSrc": "type",
     "_aegis": "Banana"
   },
-  "바포메트의인형": {
-    "type": "잡템",
-    "emoji": "🐐",
-    "desc": "바포메트를 닮은 작은 인형.",
-    "buy": 0,
-    "sell": 300,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "뱀 머리카락": {
-    "type": "잡템",
-    "emoji": "🐍",
-    "desc": "메두사의 뱀 머리카락.",
-    "buy": 0,
-    "sell": 60,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "보물상자": {
     "type": "소모품",
     "emoji": "📦",
@@ -22192,33 +21741,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "부러진 검": {
-    "type": "잡템",
-    "emoji": "🗡️",
-    "desc": "날이 부러진 검.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "부리": {
-    "type": "잡템",
-    "emoji": "🐦",
-    "desc": "큰 새의 부리.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "부서진기계부품": {
-    "type": "잡템",
-    "emoji": "⚙️",
-    "desc": "망가진 기계 부품.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "깨진 방패 조각": {
     "type": "잡템",
     "emoji": "🛡️",
@@ -22228,32 +21750,15 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "붉은 꽃잎": {
-    "type": "잡템",
-    "emoji": "🌹",
-    "desc": "와일드로즈에서 떨어진 붉은 꽃잎.",
-    "buy": 0,
-    "sell": 12,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "불타는말굽": {
-    "type": "잡템",
-    "emoji": "🔥",
-    "desc": "화염에 달궈진 말굽.",
-    "buy": 0,
-    "sell": 80,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "브라디움": {
     "type": "재료",
     "emoji": "💠",
     "desc": "희귀한 광물. 최고급 제련 재료.",
     "buy": 0,
-    "sell": 8000,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 1000,
+    "weight": 15,
+    "weightSrc": "official",
+    "_aegis": "Bradium"
   },
   "브라디움원석": {
     "type": "재료",
@@ -22261,33 +21766,6 @@
     "desc": "브라디움의 원석 상태.",
     "buy": 0,
     "sell": 3000,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "비늘의줄기": {
-    "type": "잡템",
-    "emoji": "🐍",
-    "desc": "비늘 달린 식물의 줄기.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "비밀 문서": {
-    "type": "잡템",
-    "emoji": "📜",
-    "desc": "비밀이 적힌 문서.",
-    "buy": 0,
-    "sell": 100,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "비행선부품": {
-    "type": "잡템",
-    "emoji": "✈️",
-    "desc": "비행선에서 떨어진 부품.",
-    "buy": 0,
-    "sell": 120,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22328,15 +21806,6 @@
     "sell": 98,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "사악한눈물": {
-    "type": "잡템",
-    "emoji": "😈",
-    "desc": "사악한 존재의 눈물.",
-    "buy": 0,
-    "sell": 180,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "석탄": {
     "type": "잡템",
@@ -22387,39 +21856,12 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "소뿔": {
-    "type": "잡템",
-    "emoji": "🐂",
-    "desc": "단단한 소의 뿔.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "수정거울": {
-    "type": "잡템",
-    "emoji": "🪞",
-    "desc": "수정으로 만든 거울.",
-    "buy": 0,
-    "sell": 80,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "수호자의 증표": {
     "type": "잡템",
     "emoji": "🏅",
     "desc": "골렘 수호자의 증표.",
     "buy": 0,
     "sell": 150,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "슬픔의결정": {
-    "type": "잡템",
-    "emoji": "💧",
-    "desc": "슬픔이 결정화된 눈물.",
-    "buy": 0,
-    "sell": 200,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22432,33 +21874,6 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "시계태엽": {
-    "type": "잡템",
-    "emoji": "⚙️",
-    "desc": "시계 내부의 태엽.",
-    "buy": 0,
-    "sell": 35,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "시곗바늘": {
-    "type": "잡템",
-    "emoji": "⏰",
-    "desc": "시계의 바늘.",
-    "buy": 0,
-    "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "식초가든병": {
-    "type": "잡템",
-    "emoji": "🧴",
-    "desc": "식초가 담긴 병.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "신비한 룬 원석": {
     "type": "재료",
     "emoji": "🔮",
@@ -22468,39 +21883,12 @@
     "weight": 10,
     "weightSrc": "type"
   },
-  "신성한조각": {
-    "type": "잡템",
-    "emoji": "✝️",
-    "desc": "성스러운 빛이 깃든 조각.",
-    "buy": 0,
-    "sell": 300,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "심장의 파편": {
     "type": "잡템",
     "emoji": "💔",
     "desc": "심장의 파편.",
     "buy": 0,
     "sell": 400,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "싸구려인형": {
-    "type": "잡템",
-    "emoji": "🪆",
-    "desc": "조잡하게 만든 인형.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "썩은나무조각": {
-    "type": "잡템",
-    "emoji": "🪵",
-    "desc": "부패한 나무 조각.",
-    "buy": 0,
-    "sell": 5,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22522,15 +21910,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "아홉꼬리": {
-    "type": "잡템",
-    "emoji": "🦊",
-    "desc": "구미호의 꼬리 아홉 개.",
-    "buy": 0,
-    "sell": 300,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "얼음 결정": {
     "type": "잡템",
     "emoji": "❄️",
@@ -22548,42 +21927,6 @@
     "sell": 325,
     "weight": 20,
     "weightSrc": "official"
-  },
-  "엘리옷의가방": {
-    "type": "잡템",
-    "emoji": "🎒",
-    "desc": "엘리옷이 쓰던 낡은 가방.",
-    "buy": 0,
-    "sell": 200,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "여왕의날개": {
-    "type": "잡템",
-    "emoji": "👑",
-    "desc": "여왕 벌레의 날개.",
-    "buy": 0,
-    "sell": 250,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "연구실허가증": {
-    "type": "잡템",
-    "emoji": "📋",
-    "desc": "연구실 출입 허가증.",
-    "buy": 0,
-    "sell": 50,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "열쇠": {
-    "type": "잡템",
-    "emoji": "🗝️",
-    "desc": "어딘가의 열쇠.",
-    "buy": 0,
-    "sell": 30,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "오래된 보라색 상자": {
     "type": "소모품",
@@ -22618,24 +21961,6 @@
     "weightSrc": "official",
     "_aegis": "Old_Blue_Box"
   },
-  "오래된표창": {
-    "type": "잡템",
-    "emoji": "⭐",
-    "desc": "낡은 표창.",
-    "buy": 0,
-    "sell": 15,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "오래된화승총": {
-    "type": "잡템",
-    "emoji": "🔫",
-    "desc": "낡은 화승총.",
-    "buy": 0,
-    "sell": 80,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "오렌지": {
     "type": "소모품",
     "emoji": "🍊",
@@ -22655,33 +21980,6 @@
     "sell": 7000,
     "weight": 10,
     "weightSrc": "official"
-  },
-  "오크의용맹증표": {
-    "type": "잡템",
-    "emoji": "🪙",
-    "desc": "하이 오크의 용맹함의 증표.",
-    "buy": 0,
-    "sell": 100,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "오크의이빨": {
-    "type": "잡템",
-    "emoji": "🦷",
-    "desc": "오크의 날카로운 이빨.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "원숭이꼬리": {
-    "type": "잡템",
-    "emoji": "🐒",
-    "desc": "원숭이의 긴 꼬리.",
-    "buy": 0,
-    "sell": 18,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "이그드라실의 씨앗": {
     "type": "소모품",
@@ -22703,15 +22001,6 @@
     "weight": 10,
     "weightSrc": "official"
   },
-  "장미꽃": {
-    "type": "잡템",
-    "emoji": "🌹",
-    "desc": "붉은 장미꽃.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "저주받은 루비": {
     "type": "잡템",
     "emoji": "💎",
@@ -22730,48 +22019,12 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "절망의결정": {
-    "type": "잡템",
-    "emoji": "💎",
-    "desc": "절망이 결정화된 물질.",
-    "buy": 0,
-    "sell": 400,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "절망의정수": {
     "type": "잡템",
     "emoji": "💧",
     "desc": "절망의 에센스.",
     "buy": 0,
     "sell": 1000,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "종유석": {
-    "type": "잡템",
-    "emoji": "🗿",
-    "desc": "동굴에서 자란 종유석.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "죽은 자의 투구": {
-    "type": "잡템",
-    "emoji": "💀",
-    "desc": "죽은 자가 쓰던 투구.",
-    "buy": 0,
-    "sell": 50,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "증오의결정": {
-    "type": "잡템",
-    "emoji": "❤️",
-    "desc": "증오의 감정이 결정화된 것.",
-    "buy": 0,
-    "sell": 300,
     "weight": 10,
     "weightSrc": "type"
   },
@@ -22802,15 +22055,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "차디찬얼음": {
-    "type": "잡템",
-    "emoji": "🧊",
-    "desc": "얼어붙은 차가운 얼음.",
-    "buy": 0,
-    "sell": 35,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "천사의깃털": {
     "type": "잡템",
     "emoji": "🪶",
@@ -22828,24 +22072,6 @@
     "sell": 25,
     "weight": 15,
     "weightSrc": "official"
-  },
-  "철창열쇠": {
-    "type": "잡템",
-    "emoji": "🗝️",
-    "desc": "철창을 여는 열쇠.",
-    "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "초강력망치": {
-    "type": "잡템",
-    "emoji": "🔨",
-    "desc": "엄청 무거운 망치.",
-    "buy": 0,
-    "sell": 150,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "초록허브": {
     "type": "소모품",
@@ -22900,15 +22126,6 @@
     "weight": 2,
     "weightSrc": "official"
   },
-  "코르누스의 눈물": {
-    "type": "잡템",
-    "emoji": "💧",
-    "desc": "코르누스 신수의 눈물.",
-    "buy": 0,
-    "sell": 500,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "클로버": {
     "type": "잡템",
     "emoji": "🍀",
@@ -22918,15 +22135,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "키엘의인형": {
-    "type": "잡템",
-    "emoji": "🪆",
-    "desc": "키엘 박사의 인형.",
-    "buy": 0,
-    "sell": 300,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "통나무": {
     "type": "잡템",
     "emoji": "🪵",
@@ -22935,15 +22143,6 @@
     "sell": 125,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "투명한 껍질": {
-    "type": "잡템",
-    "emoji": "🫧",
-    "desc": "투명한 생물의 껍질.",
-    "buy": 0,
-    "sell": 25,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "투명한장갑": {
     "type": "잡템",
@@ -22979,9 +22178,10 @@
     "emoji": "🎁",
     "desc": "선물 포장지.",
     "buy": 0,
-    "sell": 5,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 0,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Packing_Paper"
   },
   "피빛의기사단징표": {
     "type": "잡템",
@@ -23012,50 +22212,15 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "헝겊 조각": {
-    "type": "잡템",
-    "emoji": "🧶",
-    "desc": "낡은 헝겊 조각.",
-    "buy": 0,
-    "sell": 3,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "호랑이발바닥": {
-    "type": "잡템",
-    "emoji": "🐯",
-    "desc": "호랑이의 발바닥.",
-    "buy": 0,
-    "sell": 60,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "화려한갈기": {
-    "type": "잡템",
-    "emoji": "🦁",
-    "desc": "화려하게 빛나는 갈기.",
-    "buy": 0,
-    "sell": 80,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "화약": {
     "type": "잡템",
     "emoji": "💥",
     "desc": "폭발성 화약.",
     "buy": 0,
-    "sell": 20,
-    "weight": 10,
-    "weightSrc": "type"
-  },
-  "화염의구슬": {
-    "type": "잡템",
-    "emoji": "🔥",
-    "desc": "화염 속성의 마력 구슬.",
-    "buy": 0,
-    "sell": 200,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 160,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Gunpowder"
   },
   "황금": {
     "type": "재료",
@@ -23065,17 +22230,6 @@
     "sell": 100000,
     "weight": 20,
     "weightSrc": "official"
-  },
-  "황금포션": {
-    "type": "소모품",
-    "emoji": "✨",
-    "desc": "HP와 SP를 모두 대량 회복한다.",
-    "heal": 3000,
-    "spHeal": 200,
-    "buy": 0,
-    "sell": 10000,
-    "weight": 7,
-    "weightSrc": "type"
   },
   "기름종이": {
     "type": "잡템",
@@ -23144,15 +22298,6 @@
     "weight": 30,
     "weightSrc": "official"
   },
-  "빈 두루마리": {
-    "type": "잡템",
-    "emoji": "📜",
-    "desc": "아무것도 적히지 않은 두루마리.",
-    "buy": 200,
-    "sell": 100,
-    "weight": 10,
-    "weightSrc": "type"
-  },
   "빛나는 목걸이": {
     "type": "Accessory",
     "emoji": "📿",
@@ -23170,18 +22315,20 @@
     "emoji": "❄️",
     "desc": "얼음 동굴에서 채집한 특수 눈 가루.",
     "buy": 0,
-    "sell": 40,
-    "weight": 10,
-    "weightSrc": "type"
+    "sell": 0,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Ice_Particle"
   },
   "폭죽": {
     "type": "잡템",
     "emoji": "🎆",
     "desc": "축제 분위기를 내는 폭죽.",
-    "buy": 200,
-    "sell": 100,
-    "weight": 10,
-    "weightSrc": "type"
+    "buy": 2,
+    "sell": 1,
+    "weight": 2,
+    "weightSrc": "official",
+    "_aegis": "Fire_Cracker"
   },
   "얼음 심장": {
     "type": "잡템",
@@ -23191,15 +22338,6 @@
     "sell": 303,
     "weight": 1,
     "weightSrc": "official"
-  },
-  "마스터 키": {
-    "type": "잡템",
-    "emoji": "🗝️",
-    "desc": "모든 문을 열 수 있는 만능 열쇠.",
-    "buy": 0,
-    "sell": 500,
-    "weight": 10,
-    "weightSrc": "type"
   },
   "파일 폴더": {
     "type": "잡템",
@@ -35349,16 +34487,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "명검": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "모래 덩어리": {
     "type": "잡템",
     "emoji": "🏖️",
@@ -36748,16 +35876,6 @@
     "weight": 1,
     "weightSrc": "official"
   },
-  "엘븐보우": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "엠펠리움": {
     "type": "잡템",
     "emoji": "❓",
@@ -36954,24 +36072,6 @@
     "desc": "요요 몬스터의 꼬리.",
     "buy": 0,
     "sell": 57,
-    "weight": 1,
-    "weightSrc": "official"
-  },
-  "용의비늘": {
-    "type": "잡템",
-    "emoji": "🐉",
-    "desc": "용 계열 몬스터의 단단한 비늘.",
-    "buy": 0,
-    "sell": 250,
-    "weight": 1,
-    "weightSrc": "official"
-  },
-  "용의이빨": {
-    "type": "잡템",
-    "emoji": "🐉",
-    "desc": "용 계열 몬스터의 날카로운 이빨.",
-    "buy": 0,
-    "sell": 242,
     "weight": 1,
     "weightSrc": "official"
   },
@@ -38028,16 +37128,6 @@
     "weightSrc": "official",
     "_stub": true
   },
-  "하늘색 보석": {
-    "type": "잡템",
-    "emoji": "❓",
-    "desc": "용도가 알려지지 않은 물건.",
-    "buy": 0,
-    "sell": 10,
-    "weight": 1,
-    "weightSrc": "stub",
-    "_stub": true
-  },
   "하얀가면": {
     "type": "잡템",
     "emoji": "🎭",
@@ -38681,8 +37771,9 @@
     "desc": "금속·속성석 제조에 쓰이는 휴대용 용광로. 1회 소비.",
     "buy": 150,
     "sell": 75,
-    "weight": 50,
-    "weightSrc": "estimate"
+    "weight": 20,
+    "weightSrc": "official",
+    "_aegis": "Portable_Furnace"
   },
   "강철의 망치": {
     "type": "잡템",
@@ -38690,8 +37781,9 @@
     "desc": "무기 레벨 1 제조에 쓰이는 망치. 1회 소비.",
     "buy": 1000,
     "sell": 500,
-    "weight": 50,
-    "weightSrc": "estimate"
+    "weight": 20,
+    "weightSrc": "official",
+    "_aegis": "Iron_Hammer"
   },
   "황금의 망치": {
     "type": "잡템",
@@ -38699,8 +37791,9 @@
     "desc": "무기 레벨 2 제조에 쓰이는 망치. 1회 소비.",
     "buy": 3000,
     "sell": 1500,
-    "weight": 50,
-    "weightSrc": "estimate"
+    "weight": 30,
+    "weightSrc": "official",
+    "_aegis": "Golden_Hammer"
   },
   "오리데오콘 망치": {
     "type": "잡템",
@@ -38717,8 +37810,9 @@
     "desc": "무기 제조 성공률을 보정하는 기본 모루. 소비되지 않으며 인벤토리 보유만으로 적용된다.",
     "buy": 30000,
     "sell": 15000,
-    "weight": 500,
-    "weightSrc": "estimate"
+    "weight": 50,
+    "weightSrc": "official",
+    "_aegis": "Anvil"
   },
   "오리데오콘 모루": {
     "type": "잡템",
@@ -38726,8 +37820,9 @@
     "desc": "무기 제조 성공률을 보정하는 상급 모루. 소비되지 않으며 인벤토리 보유만으로 적용된다.",
     "buy": 120000,
     "sell": 60000,
-    "weight": 500,
-    "weightSrc": "estimate"
+    "weight": 70,
+    "weightSrc": "official",
+    "_aegis": "Oridecon_Anvil"
   },
   "황금의 모루": {
     "type": "잡템",
@@ -38735,17 +37830,19 @@
     "desc": "무기 제조 성공률을 보정하는 최상급 모루. 소비되지 않으며 인벤토리 보유만으로 적용된다.",
     "buy": 300000,
     "sell": 150000,
-    "weight": 500,
-    "weightSrc": "estimate"
+    "weight": 90,
+    "weightSrc": "official",
+    "_aegis": "Golden_Anvil"
   },
   "엠펠리움 모루": {
     "type": "잡템",
     "emoji": "⚒️",
     "desc": "판매되지 않는 희귀 모루. 보유만으로 무기 제조 성공률을 보정한다.",
     "buy": 0,
-    "sell": 500,
-    "weight": 500,
-    "weightSrc": "estimate"
+    "sell": 300000,
+    "weight": 100,
+    "weightSrc": "official",
+    "_aegis": "Emperium_Anvil"
   },
 
   "엠브리오": {
@@ -38754,7 +37851,7 @@
     "desc": "생명의 씨앗으로 빚은 인공 생명의 배아. 콜 호문클루스로 호문쿨루스가 태어난다.",
     "buy": 10,
     "sell": 5,
-    "weight": 10,
+    "weight": 1,
     "weightSrc": "official",
     "_aegis": "Germination_Breed"
   },
@@ -38764,8 +37861,9 @@
     "desc": "엠브리오 제조에 쓰이는 유리관.",
     "buy": 5000,
     "sell": 2500,
-    "weight": 30,
-    "weightSrc": "estimate"
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Life_Force_Pot"
   },
   "이그드라실의 이슬": {
     "type": "잡템",
@@ -38773,8 +37871,9 @@
     "desc": "엠브리오 제조에 쓰이는 이그드라실의 이슬.",
     "buy": 20000,
     "sell": 10000,
-    "weight": 10,
-    "weightSrc": "estimate"
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Yggdrasilberry_Dew"
   },
   "생명의 씨앗": {
     "type": "잡템",
@@ -38782,8 +37881,9 @@
     "desc": "엠브리오 제조에 쓰이는 생명의 씨앗.",
     "buy": 60000,
     "sell": 30000,
-    "weight": 10,
-    "weightSrc": "estimate"
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Seed_Of_Life"
   },
 
   "로드": {
@@ -38941,7 +38041,7 @@
     "weightSrc": "official",
     "_aegis": "Vital_Flower_"
   },
-  "배낭": {
+  "책가방": {
     "type": "펫장신구",
     "emoji": "🎒",
     "desc": "포링·드롭프스·포포링 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
@@ -38949,10 +38049,9 @@
     "sell": 750,
     "weight": 0,
     "weightSrc": "official",
-    "_aegis": "Backpack",
-    "_krPending": true
+    "_aegis": "Backpack"
   },
-  "로커 안경": {
+  "메뚜기 안경": {
     "type": "펫장신구",
     "emoji": "🕶️",
     "desc": "로커 전용 펫 장신구. 겉모습만 바뀌고 능력치 효과는 없다.",
@@ -38960,8 +38059,7 @@
     "sell": 1000,
     "weight": 0,
     "weightSrc": "official",
-    "_aegis": "Rocker_Glasses",
-    "_krPending": true
+    "_aegis": "Rocker_Glasses"
   },
   "작은 알껍질": {
     "type": "펫장신구",
@@ -38971,8 +38069,7 @@
     "sell": 10,
     "weight": 0,
     "weightSrc": "official",
-    "_aegis": "Tiny_Egg_Shell",
-    "_krPending": true
+    "_aegis": "Tiny_Egg_Shell"
   },
   "초록색 레이스": {
     "type": "펫장신구",
@@ -41524,5 +40621,646 @@
     "sell": 10,
     "weight": 10,
     "weightSrc": "type"
+  },
+  "시든 꽃": {
+    "type": "잡템",
+    "emoji": "🥀",
+    "desc": "핀귀큘라 다크에게서 떨어진, 말라 버린 꽃.",
+    "buy": 0,
+    "sell": 445,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Withered_Flower"
+  },
+  "정령의 결정": {
+    "type": "잡템",
+    "emoji": "🔹",
+    "desc": "물의 정령이 남긴 맑은 결정.",
+    "buy": 0,
+    "sell": 525,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Crystal_Of_Soul_02"
+  },
+  "강철같은 전갈의 꼬리": {
+    "type": "잡템",
+    "emoji": "🦂",
+    "desc": "강철처럼 단단한 전갈의 꼬리.",
+    "buy": 0,
+    "sell": 274,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Tail_Of_Steel_Scorpion"
+  },
+  "덜 익은 도토리": {
+    "type": "소모품",
+    "emoji": "🌰",
+    "desc": "아직 떫은 도토리. 먹으면 배탈이 나 HP가 100 줄어든다.",
+    "hpCost": 100,
+    "buy": 0,
+    "sell": 0,
+    "weight": 0,
+    "weightSrc": "official",
+    "_aegis": "Unripe_Acorn"
+  },
+  "베테랑 소드": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "노련한 검사의 기술을 끌어내는 양손검. STR +1 / DEX +1 / 배쉬 Lv.10 이상 습득: 배쉬 피해 +50% / 볼링 배쉬 Lv.10 이상 습득: 볼링 배쉬 피해 +50%",
+    "str": 1,
+    "dex": 1,
+    "cond": [
+      {
+        "if": {
+          "skillMin": {
+            "배쉬": 10
+          }
+        },
+        "skillDmg": {
+          "배쉬": 50
+        }
+      },
+      {
+        "if": {
+          "skillMin": {
+            "볼링 배쉬": 10
+          }
+        },
+        "skillDmg": {
+          "볼링 배쉬": 50
+        }
+      }
+    ],
+    "buy": 10000,
+    "sell": 5000,
+    "atk": 180,
+    "wType": "양손검",
+    "weaponLv": 4,
+    "slots": 1,
+    "reqLv": 80,
+    "weight": 200,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU"
+    ]
+  },
+  "베테랑 액스": {
+    "type": "무기",
+    "emoji": "🪓",
+    "desc": "노련한 대장장이가 쓰던 묵직한 도끼. VIT +2 / 단검 제작 Lv.3 이상 습득: ATK +10 / 검 제작 Lv.3 이상 습득: ATK +10 / 양손검 제작 Lv.3 이상 습득: ATK +10 / 너클 제작 Lv.3 이상 습득: ATK +10 / 창 제작 Lv.3 이상 습득: ATK +10 / 도끼 제작 Lv.3 이상 습득: ATK +10 / 메이스 제작 Lv.3 이상 습득: ATK +10",
+    "vit": 2,
+    "cond": [
+      {
+        "if": {
+          "skillMin": {
+            "단검 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      },
+      {
+        "if": {
+          "skillMin": {
+            "검 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      },
+      {
+        "if": {
+          "skillMin": {
+            "양손검 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      },
+      {
+        "if": {
+          "skillMin": {
+            "너클 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      },
+      {
+        "if": {
+          "skillMin": {
+            "창 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      },
+      {
+        "if": {
+          "skillMin": {
+            "도끼 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      },
+      {
+        "if": {
+          "skillMin": {
+            "메이스 제작": 3
+          }
+        },
+        "bonusAtk": 10
+      }
+    ],
+    "buy": 10000,
+    "sell": 5000,
+    "atk": 250,
+    "wType": "도끼",
+    "hands": 2,
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 80,
+    "weight": 300,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_SWD",
+      "JOB_KNT",
+      "JOB_CRU",
+      "JOB_MER",
+      "JOB_BSM",
+      "JOB_ALC"
+    ]
+  },
+  "베테랑 햄머": {
+    "type": "무기",
+    "emoji": "🔨",
+    "desc": "노련한 성직자의 손에 익은 둔기. INT +1 / LUK +1 / 힐 회복량 +(디바인 프로텍션 레벨)% / 크리티컬 +(메이스 수련 레벨×2)",
+    "calc": {
+      "healPower": [
+        "skill",
+        "디바인 프로텍션"
+      ],
+      "crit": [
+        "*",
+        [
+          "skill",
+          "메이스 수련"
+        ],
+        2
+      ]
+    },
+    "int": 1,
+    "luk": 1,
+    "buy": 10000,
+    "sell": 5000,
+    "atk": 160,
+    "wType": "둔기",
+    "weaponLv": 3,
+    "slots": 2,
+    "reqLv": 80,
+    "weight": 180,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_ACO",
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "고목나무 지팡이": {
+    "type": "무기",
+    "emoji": "🪄",
+    "desc": "말라 죽은 나무로 깎은 지팡이. INT +4 / MATK +15% / 제련도 6이상: Max HP -200, Max SP -100, INT +(제련도-5)",
+    "matkPct": 15,
+    "int": 4,
+    "cond": [
+      {
+        "if": {
+          "refineMin": 6
+        },
+        "calc": {
+          "int": [
+            "-",
+            "refine",
+            5
+          ]
+        },
+        "maxHp": -200,
+        "maxSp": -100
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 100,
+    "wType": "지팡이",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 70,
+    "weight": 10,
+    "weightSrc": "official",
+    "jobs": [
+      "JOB_MG",
+      "JOB_WIZ",
+      "JOB_SGE",
+      "JOB_ACO",
+      "JOB_PRI",
+      "JOB_MNK"
+    ]
+  },
+  "당근채찍": {
+    "type": "무기",
+    "emoji": "🪢",
+    "desc": "당근 모양 손잡이가 달린 채찍. 제련도 1이상: 일반 공격 시 1% 확률로 민첩성 증가 Lv.(제련도) 자동 시전",
+    "cond": [
+      {
+        "if": {
+          "refineMin": 1
+        },
+        "hitSpell": [
+          {
+            "skill": "민첩성 증가",
+            "lv": 1,
+            "rate": 0.01,
+            "lvRefine": true
+          }
+        ]
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 185,
+    "wType": "채찍",
+    "weaponLv": 4,
+    "slots": 0,
+    "reqLv": 70,
+    "weight": 130,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_GYP"
+    ]
+  },
+  "사막의 황혼": {
+    "type": "무기",
+    "emoji": "🗡️",
+    "desc": "해 지는 사막의 빛을 담은 단검.",
+    "buy": 20,
+    "sell": 10,
+    "atk": 130,
+    "wType": "단검",
+    "weaponLv": 2,
+    "slots": 2,
+    "reqLv": 70,
+    "weight": 60,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_SIN"
+    ]
+  },
+  "나흐트지거의 트윈엣지(B)": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "나흐트지거가 쥐고 있던 푸른 쌍검의 한 자루. 무기 속성: 수속성 / 물리 공격 시 5% 확률로 5초 동안 일반 몬스터의 방어력 무시 / 프로스트 다이버 Lv.5 사용 가능",
+    "element": "수속성",
+    "grantSkill": {
+      "프로스트 다이버": 5
+    },
+    "autoBuff": [
+      {
+        "rate": 0.05,
+        "turns": 5,
+        "give": {
+          "defIgnore": "normal"
+        }
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 150,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 3,
+    "reqLv": 75,
+    "weight": 150,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
+  },
+  "나흐트지거의 트윈엣지(R)": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "나흐트지거가 쥐고 있던 붉은 쌍검의 한 자루. 무기 속성: 화속성 / 물리 공격 시 5% 확률로 5초 동안 일반 몬스터의 방어력 무시 / 메테오 스톰 Lv.3 사용 가능",
+    "element": "화속성",
+    "grantSkill": {
+      "메테오 스톰": 3
+    },
+    "autoBuff": [
+      {
+        "rate": 0.05,
+        "turns": 5,
+        "give": {
+          "defIgnore": "normal"
+        }
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 160,
+    "wType": "한손검",
+    "weaponLv": 4,
+    "slots": 3,
+    "reqLv": 75,
+    "weight": 150,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
+  },
+  "엘레멘탈 소드": {
+    "type": "무기",
+    "emoji": "⚔️",
+    "desc": "네 가지 속성의 마법이 차례로 깃든 검. STR +2 / INT +4 / DEX +1 / MATK +5% / 무속성 몬스터에게 주는 물리 피해 +10% / 콜드 볼트 명중 시 100% 확률로 화이어 볼트 Lv.3 자동 시전 / 화이어 볼트 명중 시 100% 확률로 라이트닝 볼트 Lv.3 자동 시전 / 라이트닝 볼트 명중 시 100% 확률로 어스 스파이크 Lv.3 자동 시전 / 일반 공격 시 5% 확률로 콜드 볼트 Lv.3 자동 시전",
+    "str": 2,
+    "int": 4,
+    "dex": 1,
+    "matkPct": 5,
+    "elemAtk": {
+      "무속성": 10
+    },
+    "hitSpell": [
+      {
+        "skill": "콜드 볼트",
+        "lv": 3,
+        "rate": 0.05
+      }
+    ],
+    "skillSpell": [
+      {
+        "on": "콜드 볼트",
+        "skill": "화이어 볼트",
+        "lv": 3,
+        "rate": 1.0
+      },
+      {
+        "on": "화이어 볼트",
+        "skill": "라이트닝 볼트",
+        "lv": 3,
+        "rate": 1.0
+      },
+      {
+        "on": "라이트닝 볼트",
+        "skill": "어스 스파이크",
+        "lv": 3,
+        "rate": 1.0
+      }
+    ],
+    "buy": 20,
+    "sell": 10,
+    "atk": 105,
+    "wType": "한손검",
+    "weaponLv": 3,
+    "slots": 3,
+    "reqLv": 70,
+    "weight": 120,
+    "weightSrc": "official",
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
+  },
+  "캐터필러 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "desc": "근접 물리로 식물형 처치 시 SP +5",
+    "killGain": [
+      {
+        "race": "식물",
+        "sp": 5
+      }
+    ],
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
+  },
+  "페이크 엔젤 카드": {
+    "type": "카드",
+    "emoji": "🃏",
+    "target": "무기",
+    "desc": "근접 물리로 천사형 처치 시 SP +5",
+    "killGain": [
+      {
+        "race": "천사",
+        "sp": 5
+      }
+    ],
+    "buy": 0,
+    "sell": 10,
+    "weight": 10,
+    "weightSrc": "type"
+  },
+  "곡식": {
+    "type": "소모품",
+    "emoji": "🌾",
+    "desc": "담백한 맛이 나는 곡식. HP를 60~70 회복한다.",
+    "healMin": 60,
+    "healMax": 70,
+    "buy": 200,
+    "sell": 100,
+    "weight": 2,
+    "weightSrc": "official",
+    "_aegis": "Grain"
+  },
+  "식용버섯": {
+    "type": "소모품",
+    "emoji": "🍄",
+    "desc": "구워 먹기도 하고 요리에 넣기도 하는 버섯. HP를 20~30 회복한다.",
+    "healMin": 20,
+    "healMax": 30,
+    "buy": 40,
+    "sell": 20,
+    "weight": 2,
+    "weightSrc": "official",
+    "_aegis": "Mushroom"
+  },
+  "돋보기": {
+    "type": "잡템",
+    "emoji": "🔍",
+    "desc": "물건을 감정하는 돋보기. 이 세계의 물건은 모두 감정된 채로 나와, 지금은 쓸 곳이 없다.",
+    "buy": 40,
+    "sell": 20,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Spectacles"
+  },
+  "푸른색 도자기": {
+    "type": "잡템",
+    "emoji": "🏺",
+    "desc": "은은한 푸른빛이 도는 도자기.",
+    "buy": 5000,
+    "sell": 2500,
+    "weight": 50,
+    "weightSrc": "official",
+    "_aegis": "Blue_Porcelain"
+  },
+  "포링인형": {
+    "type": "잡템",
+    "emoji": "🧸",
+    "desc": "포링을 본떠 만든 인형.",
+    "buy": 1800,
+    "sell": 900,
+    "weight": 10,
+    "weightSrc": "official",
+    "_aegis": "Poring_Doll"
+  },
+  "꽃다발": {
+    "type": "잡템",
+    "emoji": "💐",
+    "desc": "꽃을 모아 묶은 다발.",
+    "buy": 2000,
+    "sell": 1000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Bunch_Of_Flowers"
+  },
+  "부케": {
+    "type": "잡템",
+    "emoji": "💐",
+    "desc": "신부가 드는 작은 꽃다발.",
+    "buy": 12000,
+    "sell": 6000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Wedding_Bouquet"
+  },
+  "조개껍질": {
+    "type": "잡템",
+    "emoji": "🐚",
+    "desc": "바닷가 조개의 껍질을 말린 것.",
+    "buy": 56,
+    "sell": 28,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Clam_Shell"
+  },
+  "베넘 나이프": {
+    "type": "잡템",
+    "emoji": "🗡️",
+    "desc": "독을 바른 투척용 단검. 어쌔신의 「베넘 나이프」를 쓸 때마다 1개씩 든다.",
+    "buy": 50,
+    "sell": 25,
+    "weight": 0.5,
+    "weightSrc": "official",
+    "_aegis": "Venom_Knife"
+  },
+  "턱시도": {
+    "type": "잡템",
+    "emoji": "🤵",
+    "desc": "결혼식에 입는 남성용 정장.",
+    "buy": 43000,
+    "sell": 21500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Tuxedo"
+  },
+  "빈 스크롤": {
+    "type": "잡템",
+    "emoji": "📜",
+    "desc": "아무것도 쓰여 있지 않은 스크롤.",
+    "buy": 4000,
+    "sell": 2000,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Scroll"
+  },
+  "노란 향신료": {
+    "type": "잡템",
+    "emoji": "🟡",
+    "desc": "독특한 향이 나는 노란 가루.",
+    "buy": 1000,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Yellow_Spice"
+  },
+  "단맛 소스": {
+    "type": "잡템",
+    "emoji": "🍯",
+    "desc": "단맛이 강한 요리 소스.",
+    "buy": 700,
+    "sell": 350,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Sweet_Sauce"
+  },
+  "담백한 소스": {
+    "type": "잡템",
+    "emoji": "🥣",
+    "desc": "깔끔하고 담백한 요리 소스.",
+    "buy": 700,
+    "sell": 350,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Plain_Sauce"
+  },
+  "매운맛 소스": {
+    "type": "잡템",
+    "emoji": "🌶️",
+    "desc": "눈물이 날 만큼 매운 요리 소스.",
+    "buy": 700,
+    "sell": 350,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Hot_Sauce"
+  },
+  "빨간 향신료": {
+    "type": "잡템",
+    "emoji": "🔴",
+    "desc": "톡 쏘는 향이 나는 빨간 가루.",
+    "buy": 1000,
+    "sell": 500,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Red_Spice"
+  },
+  "식용유": {
+    "type": "잡템",
+    "emoji": "🫙",
+    "desc": "음식을 볶고 튀기는 데 쓰는 기름.",
+    "buy": 500,
+    "sell": 250,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Cooking_Oil"
+  },
+  "냄비": {
+    "type": "잡템",
+    "emoji": "🍲",
+    "desc": "음식을 끓이는 조리 도구.",
+    "buy": 200,
+    "sell": 100,
+    "weight": 1,
+    "weightSrc": "official",
+    "_aegis": "Pot"
   }
 }

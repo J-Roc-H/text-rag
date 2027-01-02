@@ -161,6 +161,7 @@ function isCardConditionMet(cond, p, refine) {
 function evalGearExpr(e, vars) {
   if (typeof e === 'number') return e;
   if (typeof e === 'string') return vars[e] || 0;
+  if (e[0] === 'skill') return Number((vars.skills || {})[e[1]]) || 0; // 배운 스킬 레벨
   var a = evalGearExpr(e[1], vars), b = evalGearExpr(e[2], vars);
   switch (e[0]) {
     case '+': return a + b; case '-': return a - b; case '*': return a * b;
@@ -413,7 +414,7 @@ function collectItemEffects(p, DB, parseItem, sets) {
       var wp = p.equip['무기'] && parseItem(p.equip['무기']);
       var slotRefine = function (slot) { var it = p.equip[slot] && parseItem(p.equip[slot]); return (it && it.refine) || 0; };
       var vars = { shieldRefine: slotRefine('방패'), garmentRefine: slotRefine('걸칠것'), headRefine: slotRefine('투구_상단'),
-        refine: refine || 0, weaponRefine: (wp && wp.refine) || 0, lv: Number(p.baseLv) || 1, jobLv: Number(p.jobLv) || 1 };
+        refine: refine || 0, weaponRefine: (wp && wp.refine) || 0, lv: Number(p.baseLv) || 1, jobLv: Number(p.jobLv) || 1, skills: p.skills };
       _ITEM_EFF_SIMPLE_STAT_KEYS.forEach(function (k) { vars[k] = Number(p[k]) || 1; });
       Object.keys(card.calc).forEach(function (path) {
         var n = evalGearExpr(card.calc[path], vars), at = path.split('.'), one = {};
@@ -1970,8 +1971,9 @@ function cutPhysicalDamage(raw,target,stats,softDef,hardDef,allowRatio,cardMul){
   return defendedDamage(raw,hardDef,(softDef||0)-refine)+extra;
 }
 // DB에 공격 간격이 없는 몬스터만 기존 레벨 근사식을 쓴다.
+function mobSwingDelay(m){ return (m.atkDelay>0?m.atkDelay:Math.max(400,1800-m.lv*14))*mobDelayMul(m); }
 function monsterSwings(m,clock,elapsed){
-  const delay=(m.atkDelay>0?m.atkDelay:Math.max(400,1800-m.lv*14))*mobDelayMul(m);
+  const delay=mobSwingDelay(m);
   const total=(clock.attackMs||0)+elapsed;
   clock.attackMs=total%delay;
   return Math.min(5,Math.floor(total/delay));
@@ -2177,6 +2179,7 @@ const SECOND_CASTS={
   '축기':{cast:()=>1000,delay:0,self:true,out:true},
   '흡기':{cast:()=>2000,delay:0,self:true,out:true},
   '스틸 코인':{cast:()=>0,delay:500},
+  '백 스탭':{cast:()=>0,delay:500},
   '풀 스트립':{cast:()=>0,delay:1000},
   '창 부메랑':{cast:()=>0,delay:1000},
   '브랜디쉬 스피어':{cast:()=>700,delay:0},
@@ -2498,14 +2501,15 @@ function acidTargetVit(t){
   return Math.max(0,Math.floor((t.vit||0)*(_mobHas(t,'fullStrip')?0.6:1)));
 }
 // 숨은 채 쓰는 공격. 핫바에 있고 지금 쓸 수 있는 것을 고른다(reserve: 하이딩에 먼저 들 SP)
-const HIDDEN_STRIKES=['기습','그림투스'];
+const HIDDEN_STRIKES=['백 스탭','기습','그림투스'];
 function hiddenStrike(p,s,t,reserve){
   const eff=getEffectiveSkills(p,s), bar=Object.values(p.hotbar||{});
-  return HIDDEN_STRIKES.find(n=>{
+  const order=itemTargets(t,1).length>2?['기습',...HIDDEN_STRIKES]:HIDDEN_STRIKES; // 적이 셋 이상 붙으면 광역인 기습이 낫다
+  return order.find(n=>{
     const lv=eff[n], sk=DB.skills[n];
     return lv&&p.skillToggles?.[n]!==false&&bar.some(slot=>slot?.type==='skill'&&slot.name===n)&&!skillWait(n)
       &&(!sk.weaponOnly||p.weaponType===sk.weaponOnly)&&p.sp>=reserve+skillSpCost(sk,lv,s)
-      &&(n==='기습'?itemTargets(t,1).length>0:(t.distance||1)<=lv+2);
+      &&(n==='백 스탭'?!detectsHidden(t):n==='기습'?itemTargets(t,1).length>0:(t.distance||1)<=lv+2);
   })||'';
 }
 function rodDuration(lv){ return 200*(1+lv); }
@@ -2545,6 +2549,91 @@ function breakSpell(p,t,lv){
     msg+=` · ${damage} 피해 · HP +${heal}`;
   }
   return {msg,type:'combat',interrupted:true};
+}
+// ── 하이딩 · 클로킹(pre-re): 보스형과 곤충 · 악마형은 숨은 모습을 알아챈다. 맞거나 공격하면 드러난다 ──
+function detectsHidden(m){ return isBossType(m)||['곤충','악마'].includes(m.race); }
+function isHidden(p){ return !!(p.statusEffects?.hiding||p.statusEffects?.cloaking); }
+function hiddenFrom(p,m){ return isHidden(p)&&!detectsHidden(m); }
+function revealPlayer(p){ if(p.statusEffects){ delete p.statusEffects.hiding; delete p.statusEffects.cloaking; } }
+// 숨은 채 쓸 수 있는 것은 숨은 공격과 숨기 자신뿐이다. 클로킹은 공격이 아닌 버프로는 풀리지 않는다
+function revealBySkill(p,name,skill){
+  if(name==='하이딩'||name==='클로킹'||HIDDEN_STRIKES.includes(name)||!isHidden(p)) return;
+  if(p.statusEffects.hiding||skill.type==='액티브') revealPlayer(p);
+}
+// 새 적을 만나러 걸었다: 하이딩은 터널 드라이브, 클로킹은 Lv.3이 있어야 숨은 채 걷는다
+function walkHidden(p){
+  const se=p.statusEffects||{};
+  if(se.hiding&&!p.skills?.['터널 드라이브']) delete se.hiding;
+  if(se.cloaking&&se.cloaking.lv<3) delete se.cloaking;
+}
+const CLOAK_MS=[500,1000,2000,3000,4000,5000,6000,7000,8000,9000]; // SP 1이 드는 간격
+function tickHidden(p,log){
+  const se=p.statusEffects||{}, h=se.hiding, c=se.cloaking; let cost=0;
+  if(h){ h.sec=(h.sec||0)+1; if(h.sec%(h.lv+3)===0) cost=1; }
+  else if(c){ c.ms=(c.ms||0)+1000; const gap=byLv(CLOAK_MS,c.lv); cost=Math.floor(c.ms/gap); c.ms%=gap; }
+  if(!cost) return;
+  if(p.sp<cost){ p.sp=0; revealPlayer(p); log('🌑 SP가 모자라 모습이 드러났습니다.','system battle-event'); }
+  else p.sp-=cost;
+}
+// 숨는다. 이어서 쓸 공격이 없으면 알아채지 못하는 적을 모두 따돌린다. 다시 쓰면 SP 없이 풀린다
+function hide(name,p,s,t,lv){
+  const se=p.statusEffects||(p.statusEffects={}), key=name==='하이딩'?'hiding':'cloaking', icon=key==='hiding'?'🌑':'👥';
+  if(se[key]){
+    delete se[key]; p.sp=Math.min(p.maxSp,p.sp+skillSpCost(DB.skills[name],lv,s));
+    return {msg:`${icon} <b>[${name}]</b> 숨기를 풀고 모습을 드러냈습니다.`,type:'system'};
+  }
+  revealPlayer(p);
+  se[key]=key==='hiding'?{turns:30*lv,lv}:{lv};
+  const strike=t?hiddenStrike(p,s,t,0):'';
+  if(strike&&(key==='hiding'||strike==='백 스탭')) return {msg:`${icon} ${name} · 다음 행동에 ${strike}${josa(strike,'을를')} 쓸 수 있습니다.`,type:'combat'};
+  const before=G.battles.length;
+  G.battles=G.battles.filter(detectsHidden);
+  const lost=before-G.battles.length;
+  return {msg:`${icon} <b>[${name} Lv.${lv}]</b> ${G.battles.length?G.battles[0].name+josa(G.battles[0].name,'이가')+' 숨은 모습을 알아챕니다.':lost?'모습을 숨겨 적을 따돌렸습니다.':'모습을 숨겼습니다.'}`,type:'system'};
+}
+// 백 스탭: 싸우는 적은 나를 보고 있다. 나를 못 보거나, 돌아설 수 없거나, 다른 상대를 보는 적의 뒤로만 돌아갈 수 있다
+function behindFoe(p,t){
+  return hiddenFrom(p,t)||!!mobHeldBy(t)||!monsterAlert(t,evaluateMonsterAi(t))||(typeof homunFaces==='function'&&homunFaces(p,t));
+}
+// ── 오토 카운터(pre-re): 짧은 반격 태세. at은 이번 차례가 시작된 뒤 적의 공격이 닿기까지의 ms ──
+function setStance(name,lv,ms,t){ if(G.combatWorld) G.combatWorld.stance={name,lv,left:ms,id:t.entityId}; }
+function tickStance(world,elapsed,log){
+  if(!world.stance||(world.stance.left-=elapsed)>0) return;
+  log(`[${world.stance.name}] 태세가 끝났습니다.`,'system combat lg-detail');
+  delete world.stance;
+}
+function counterReach(p){ return (p.weaponType==='창'?3:1)+1; }
+function counterReady(world,p,m,at){
+  return world?.stance?.name==='오토 카운터'&&m.entityId===world.stance.id&&at<=world.stance.left&&(m.distance||1)<=counterReach(p)&&!playerHeldBy(p);
+}
+// 평타를 막고 방어력을 무시하는 크리티컬로 한 번 되받아친다
+function counterStrike(world,p,s,m,DB,log){
+  const lv=world.stance.lv, before=m.currentHp;
+  delete world.stance;
+  const d=normalWeaponDamage(p,s,m,p.statusEffects||{},DB,true,Math.random).tot;
+  m.currentHp-=d;
+  log(`⚔️ <b>[오토 카운터 Lv.${lv}]</b> ${m.name}의 공격을 막고 반격! <span class="hl-dmg">${d}</span> 피해!`,'crit');
+  if(m.currentHp<before){
+    if(typeof recordCombatEvent==='function') recordCombatEvent('damage_dealt',{target:m.name,amount:before-m.currentHp,action:'skill',skill:'오토 카운터'});
+    triggerWeaponCardHit(p,s,m,DB,log,true,'오토 카운터');
+  }
+}
+// 자동 사냥: 때를 맞춰야 하는 스킬은 지금 통할 때만 고른다
+const STEAL_TRIES=3;
+function reactIdle(name,lv,p,s,t){
+  if(name==='하이딩'||name==='클로킹'){
+    if(isHidden(p)||G.battles.some(m=>m.currentHp>0&&detectsHidden(m))) return true;
+    if(name==='하이딩'&&hiddenStrike(p,s,t,skillSpCost(DB.skills[name],lv,s))) return false;
+    return p.hp>=p.maxHp*0.3; // 이어 쓸 공격이 없으면 위급할 때 따돌리는 데에만
+  }
+  if(name==='스틸') return !stealChance(s,t,lv)||(t._stealTries||0)>=STEAL_TRIES;
+  if(name==='오토 카운터'){
+    const ai=evaluateMonsterAi(t);
+    return !!G.combatWorld?.stance||!monsterInRange(t)||(t.distance||1)>counterReach(p)||!!t._cast||!!mobHeldBy(t)||t.statusEffects?.stoneWait>0
+      ||!ai.canCounterattack||!monsterAlert(t,ai)||(typeof homunFaces==='function'&&homunFaces(p,t))
+      ||mobSwingDelay(t)-(t.attackMs||0)>Math.min(400*lv,s.aspdDelay);
+  }
+  return false;
 }
 function combatSkillBlock(name,skill,p,s,t){
   if(['아이템 감정','체인지 카트','탐욕'].includes(name)) return skill.desc;
@@ -2591,6 +2680,9 @@ function combatSkillBlock(name,skill,p,s,t){
     if(!removableBuffs(t).length) return '해제할 강화 효과가 없습니다.';
     if(!(p.inventory?.['옐로우 젬스톤']>0)) return '옐로우 젬스톤 1개가 필요합니다.';
   }
+  if(name==='백 스탭'&&!behindFoe(p,t)) return '적의 등 뒤에서만 쓸 수 있습니다. 하이딩으로 숨거나, 나를 보지 않는 적을 노리세요.';
+  if(name==='스틸'&&(t.distance||1)>1) return '적이 1칸 안으로 접근해야 합니다.';
+  if(name==='오토 카운터'&&p.weaponType==='활') return '활로는 쓸 수 없습니다.';
   if(name==='기습'){
     if(!se.hiding) return '하이딩을 먼저 사용하세요.';
     if(!itemTargets(t,1).length) return '적이 1칸 안으로 접근해야 합니다.';
@@ -2605,7 +2697,6 @@ function combatSkillBlock(name,skill,p,s,t){
     if(t.currentHp>t.maxHp*3/4) return '적의 HP가 3/4 이하일 때만 사용할 수 있습니다.';
   }
   if(name==='브랜디쉬 스피어'&&!s.pecoRider) return '페코페코에 타야 합니다. 페코페코 기수를 먼저 배우세요.';
-  if(name==='하이딩'&&se.hiding) return '이미 숨어 있습니다.';
   if(name==='축기'&&spheres>=Math.min(5,getEffectiveSkills(p,s)[name]||1)) return '기 구체를 더 모을 수 없습니다.';
   if(name==='연환전신장'&&monkFollowUp(G.combatWorld,t)!==name) return '육합권이 발동한 직후 같은 적에게 사용하세요.';
   if(name==='맹룡과강'&&monkFollowUp(G.combatWorld,t)!==name) return '연환전신장 직후 같은 적에게 사용하세요.';
@@ -2949,7 +3040,18 @@ function armorChangeDamage(p,damage,isMagic){
   return Math.max(1,damage-Math.trunc(damage*(isMagic?a.magic:a.phys)/100));
 }
 // 장비·카드가 스스로 쓰는 스킬 한 번: 전용 스킬(CARD_SPELLS)이 먼저, 없으면 게임의 스킬
-function castItemSpell(evt,p,s,t,DB,random){
+// 자동 시전된 마법도 그 마법에 걸린 다음 시전(skillSpell)을 부른다. 같은 항목은 한 연쇄에서 한 번만(원작 skill_onskillusage의 lock).
+function castItemSpell(evt,p,s,t,DB,random,lock){
+  var r=castOneItemSpell(evt,p,s,t,DB,random), rnd=random||Math.random; if(!r) return r;
+  lock=(lock||[]).concat(evt);
+  (s&&s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
+    if(e.kind!=='skillSpell'||e.on!==evt.skill||lock.indexOf(e)>=0||(t&&t.currentHp<=0)||!(rnd()<e.rate)) return;
+    var n=castItemSpell(e,p,s,t,DB,random,lock);
+    if(n) r=Object.assign({},r,{msg:[r.msg,n.msg].filter(Boolean).join('<br>↳ ')});
+  });
+  return r;
+}
+function castOneItemSpell(evt,p,s,t,DB,random){
   var own=CARD_SPELLS[evt.skill], sk=own?{effect:function(a,b,c,lv){ return own(a,b,c,lv,DB,random); }}:DB&&DB.skills&&DB.skills[evt.skill];
   return sk&&sk.effect?sk.effect(p,s,t,cardSpellLevel(evt,p)):null;
 }

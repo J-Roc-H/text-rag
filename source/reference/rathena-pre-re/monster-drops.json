@@ -300,8 +300,8 @@
   "333": [1636, "HARWORD", "하워드 알트아이젠"],
   "334": [1918, "MOROCC_1", "모로크의 현신(천사형)"],
   "335": [1920, "MOROCC_3", "모로크의 현신(인간형)"],
-  "336": [1920, "MOROCC_3", "모로크의 현신(골렘형)"],
-  "337": [1920, "MOROCC_3", "모로크의 현신(물질형)"],
+  "336": [1919, "MOROCC_2", "모로크의 현신(골렘형)"],
+  "337": [1921, "MOROCC_4", "모로크의 현신(물질형)"],
   "338": [1916, "MOROCC", "마왕 모로크"],
   "339": [1917, "MOROCC_", "상처받은 모로크"],
   "341": [2024, "BRADIUM_GOLEM", "브라디움 골렘"],
@@ -485,7 +485,27 @@
   "546": [1670, "DIMIK_1", "디미크(바람)"],
   "547": [1671, "DIMIK_2", "디미크(물)"],
   "548": [1672, "DIMIK_3", "디미크(땅)"],
-  "549": [1673, "DIMIK_4", "디미크(불)"]
+  "549": [1673, "DIMIK_4", "디미크(불)"],
+  "550": [1305, "ANCIENT_WORM", "에인션트 웜"],
+  "551": [1309, "GAJOMART", "가조마르트"],
+  "552": [1371, "FAKE_ANGEL", "페이크 엔젤"],
+  "553": [1212, "IRON_FIST", "아이언 피스트"],
+  "554": [1300, "CATERPILLAR", "캐터필러"],
+  "555": [1956, "NAGHT_SIEGER", "나흐트지거"],
+  "556": [1975, "BEHOLDER_MASTER", "비홀더 마스터"],
+  "557": [1796, "AUNOE", "아우노에"],
+  "558": [1797, "FANAT", "파나트"],
+  "559": [1978, "HELL_APOCALIPS", "헬 아포칼립스"],
+  "560": [1979, "ZAKUDAM", "자쿠담"],
+  "561": [1976, "COBALT_MINERAL", "코발트 미네랄"],
+  "562": [1977, "HEAVY_METALING", "헤비메탈링"],
+  "563": [2017, "RATA", "라타"],
+  "564": [2018, "DUNEYRR", "두네이르"],
+  "565": [2019, "ANCIENT_TREE", "에인션트 트리"],
+  "566": [2020, "RHYNCHO", "링코"],
+  "567": [2021, "PHYLLA", "필라"],
+  "568": [2015, "PINGUICULA_D", "핀귀큘라 다크"],
+  "569": [2014, "DRACO_EGG", "드라코의 알"]
  },
  "drops": {
   "1": {
@@ -2969,7 +2989,7 @@
    "환약": ["Pill", 1.5],
    "조각 케이크": ["Piece_Of_Cake", 15.0],
    "우유": ["Milk", 15.0],
-   "빵": ["빵", 15.0]
+   "빵": ["Bread", 15.0]
   },
   "287": {
    "히나레의 잎사귀": ["Leaflet_Of_Hinal", 9.0],
@@ -3358,22 +3378,20 @@
    "블러디이터": ["Bloody_Eater", 0.15]
   },
   "336": {
-   "누더기 망토": ["Ragamuffin_Cape", 0.1],
+   "스킨 오브 벤투스": ["Skin_Of_Ventus", 0.03],
    "어둠의 결정체": ["Dark_Crystal", 10.0],
    "어둠의 파편": ["Dark_Debris", 30.0],
-   "에르늄": ["Elunium", 1.6],
-   "브리간": ["Brigan", 48.5],
-   "저주받은 손": ["Cursed_Hand", 0.03],
-   "블러디이터": ["Bloody_Eater", 0.15]
+   "오리데오콘": ["Oridecon", 1.6],
+   "사이파": ["Cyfar", 35.0],
+   "크로스쉴드": ["Cross_Shield", 0.15]
   },
   "337": {
-   "누더기 망토": ["Ragamuffin_Cape", 0.1],
+   "디아볼루스 링": ["Diabolus_Ring", 0.05],
    "어둠의 결정체": ["Dark_Crystal", 10.0],
    "어둠의 파편": ["Dark_Debris", 30.0],
-   "에르늄": ["Elunium", 1.6],
-   "브리간": ["Brigan", 48.5],
-   "저주받은 손": ["Cursed_Hand", 0.03],
-   "블러디이터": ["Bloody_Eater", 0.15]
+   "오리데오콘": ["Oridecon", 1.6],
+   "사이파": ["Cyfar", 35.0],
+   "구마의 성서": ["Exorcism_Bible", 0.2]
   },
   "338": {},
   "339": {
@@ -4125,7 +4143,7 @@
    "에스터 카드": ["Aster_Card", 0.01]
   },
   "437": {
-   "단단한 껍질": ["Clam_Shell", 55.0],
+   "조개껍질": ["Clam_Shell", 55.0],
    "조개살": ["Flesh_Of_Clam", 10.0],
    "돌": ["Stone", 5.0],
    "모래 조각": ["Grit", 10.0],
@@ -4797,7 +4815,7 @@
   "517": {
    "해달의 가죽": ["Sea_Otter_Leather", 43.65],
    "진주": ["Scarlet_Jewel", 1.5],
-   "단단한 껍질": ["Clam_Shell", 55.0],
+   "조개껍질": ["Clam_Shell", 55.0],
    "사드오닉스": ["Red_Jewel", 0.5],
    "사파이어": ["Blue_Jewel", 0.5],
    "유리구슬": ["Glass_Bead", 6.5],
@@ -5098,6 +5116,166 @@
    "오리데오콘": ["Oridecon", 0.1],
    "궁중의 조리기구": ["Imperial_Cooking_Kits", 0.5],
    "디미크 카드": ["Dimik_Card", 0.01]
+  },
+  "550": {
+   "짧은 다리": ["Short_Leg", 44.13],
+   "자르곤": ["Zargon", 25.0],
+   "부츠": ["Boots_", 0.09],
+   "명궁의 스카프": ["Bowman_Scarf", 0.05],
+   "둥근 껍질": ["Round_Shell", 6.8],
+   "끈적끈적한 액체": ["Sticky_Mucus", 35.0],
+   "브리간": ["Brigan", 25.0],
+   "에인션트 웜 카드": ["Ancient_Worm_Card", 0.01]
+  },
+  "551": {
+   "돌심장": ["Stone_Heart", 65.0],
+   "자르곤": ["Zargon", 23.0],
+   "노란허브": ["Yellow_Herb", 8.7],
+   "심지": ["Bomb_Wick", 0.08],
+   "불화살": ["Fire_Arrow", 100],
+   "마력의 서 제1권": ["Magic_Study_Vol1", 0.2],
+   "프레임 하트": ["Flame_Heart", 1.8],
+   "가조마르트 카드": ["Gajomart_Card", 0.01]
+  },
+  "552": {
+   "블루 젬스톤": ["Blue_Gemstone", 10.0],
+   "옐로우 젬스톤": ["Yellow_Gemstone", 10.0],
+   "레드 젬스톤": ["Red_Gemstone", 10.0],
+   "암수": ["Water_Of_Darkness", 10.0],
+   "당근채찍": ["Carrot_Whip", 0.2],
+   "페이크 엔젤 카드": ["Fake_Angel_Card", 0.01]
+  },
+  "553": {
+   "에르늄 원석": ["Elunium_Stone", 2.51],
+   "철광석": ["Iron_Ore", 7.5],
+   "강철": ["Steel", 1.8],
+   "철": ["Iron", 3.0],
+   "아이언 피스트 카드": ["Iron_Fist_Card", 0.01],
+   "강철같은 전갈의 꼬리": ["Tail_Of_Steel_Scorpion", 53.35]
+  },
+  "554": {
+   "부드러운 털": ["Feather", 30.0],
+   "브리간": ["Brigan", 53.35],
+   "별의 조각": ["Star_Crumb", 1.0],
+   "그레이트 네이쳐": ["Great_Nature", 0.5],
+   "파란포션": ["Blue_Potion", 0.12],
+   "노란허브": ["Yellow_Herb", 5.0],
+   "사막의 황혼": ["Twilight_Desert", 0.2],
+   "캐터필러 카드": ["Caterpillar_Card", 0.01]
+  },
+  "555": {
+   "나흐트지거의 불꽃망토": ["Flame_Manteau", 90.0],
+   "본헬름": ["Bone_Helm", 90.0],
+   "낡은 카드첩": ["Old_Card_Album", 90.0],
+   "폴드런": ["Pauldron", 90.0],
+   "터키석": ["Turquoise", 90.0],
+   "나흐트지거의 트윈엣지(B)": ["Twin_Edge_B", 90.0],
+   "나흐트지거의 트윈엣지(R)": ["Twin_Edge_R", 90.0]
+  },
+  "556": {
+   "가시열매": ["Prickly_Fruit", 30.0],
+   "안티 페인멘트": ["Anodyne", 1.0],
+   "러프 윈드": ["Rough_Wind", 1.0],
+   "에르늄": ["Elunium", 0.1],
+   "카멜레온 아머": ["Chameleon_Armor", 0.1],
+   "오래된 파란 상자": ["Old_Blue_Box", 0.02],
+   "리넨 글러브": ["Linen_Glove", 0.02]
+  },
+  "557": {
+   "하얀가면": ["White_Mask", 25.0],
+   "고급샌들": ["High_Fashion_Sandals", 0.02],
+   "핏빛의 룬": ["Bloody_Rune", 41.0],
+   "메모라이즈 북": ["Memorize_Book", 0.01],
+   "성스러운 화살통": ["Holy_Arrow_Quiver", 0.5],
+   "무시카": ["Musika", 0.05]
+  },
+  "558": {
+   "칸두라": ["Kandura", 0.1],
+   "고급샌들": ["High_Fashion_Sandals", 0.02],
+   "핏빛의 룬": ["Bloody_Rune", 40.0],
+   "메모라이즈 북": ["Memorize_Book", 0.01],
+   "성스러운 화살통": ["Holy_Arrow_Quiver", 0.5],
+   "하얀가면": ["White_Mask", 25.0]
+  },
+  "559": {
+   "깨진 금속 파편": ["Broken_Steel_Piece", 53.35],
+   "강철": ["Steel", 25.0],
+   "미지의 조각": ["Mystery_Piece", 24.0],
+   "톱니바퀴": ["Wheel", 22.0],
+   "망토": ["Manteau_", 0.2],
+   "에르늄": ["Elunium", 0.05],
+   "라이프링크": ["Life_Link", 0.01],
+   "카르도": ["Cardo", 0.01]
+  },
+  "560": {
+   "녹슬어버린 나사": ["Screw", 50.0],
+   "강철": ["Steel", 5.0],
+   "오리데오콘": ["Oridecon", 2.0],
+   "에르늄": ["Elunium", 2.0],
+   "게이트 키퍼": ["Gate_Keeper", 0.05],
+   "게이트 키퍼-DD": ["Gate_KeeperDD", 0.05],
+   "개량형 타이즈": ["Improved_Tights", 0.1]
+  },
+  "561": {
+   "수정의 조각": ["Fragment_Of_Crystal", 30.0],
+   "토파즈": ["Golden_Jewel", 5.0],
+   "오리데오콘": ["Oridecon", 0.8],
+   "엠베르타콘": ["Emveretarcon", 8.0],
+   "옐로우 젬스톤": ["Yellow_Gemstone", 1.0],
+   "황금": ["Gold", 0.02],
+   "엠펠리움": ["Emperium", 0.02],
+   "엘레멘탈 소드": ["Elemental_Sword", 0.05]
+  },
+  "562": {
+   "튜브": ["Tube", 40.0],
+   "철광석": ["Iron_Ore", 10.0],
+   "철": ["Iron", 5.0],
+   "라지 젤로피": ["Large_Jellopy", 10.0],
+   "녹슬어버린 나사": ["Screw", 2.0],
+   "추적자의 단검": ["Dagger_Of_Hunter", 0.05],
+   "쥬빌레": ["Jubilee", 50.0]
+  },
+  "563": {
+   "도토리": ["Acorn", 50.0],
+   "어둠의 조각": ["Piece_Of_Darkness", 5.0],
+   "덜 익은 도토리": ["Unripe_Acorn", 50.0],
+   "베테랑 햄머": ["Veteran_Hammer", 1.0]
+  },
+  "564": {
+   "당근": ["Carrot", 50.0],
+   "모피": ["Fur", 40.0],
+   "어둠의 조각": ["Piece_Of_Darkness", 5.0],
+   "눈구슬 반지": ["Eyes_Stone_Ring", 0.01],
+   "베테랑 소드": ["Veteran_Sword", 0.1],
+   "베테랑 액스": ["Veteran_Axe", 1.0]
+  },
+  "565": {
+   "질긴 나무덩쿨": ["Tough_Vines", 10.0],
+   "커다란 잎사귀": ["Great_Leaf", 10.0],
+   "통나무": ["Log", 50.0],
+   "생명나무 줄기 슈즈": ["Vital_Tree_Shoes", 0.3],
+   "고목나무 지팡이": ["Dead_Tree_Cane", 0.1]
+  },
+  "566": {
+   "형광색의 액체": ["Fluorescent_Liquid", 50.0],
+   "카르보딜": ["Karvodailnirol", 0.05],
+   "정령의 결정": ["Crystal_Of_Soul_01", 5.0]
+  },
+  "567": {
+   "형광색의 액체": ["Fluorescent_Liquid", 50.0],
+   "디트리민": ["Detrimindexta", 0.05],
+   "정령의 결정": ["Crystal_Of_Soul_02", 5.0]
+  },
+  "568": {
+   "날카로운 잎사귀": ["Sharp_Leaf", 50.0],
+   "커다란 잎사귀": ["Great_Leaf", 20.0],
+   "갈색뿌리": ["Browny_Root", 30.0],
+   "카르보딜": ["Karvodailnirol", 0.1],
+   "시든 꽃": ["Withered_Flower", 10.0]
+  },
+  "569": {
+   "달걀껍질 조각": ["Piece_Of_Egg_Shell", 50.0],
+   "장식용 알껍질": ["Egg_Shell", 0.2]
   }
  },
  "keep": {
