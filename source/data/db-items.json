@@ -21500,6 +21500,42 @@
     "weightSrc": "official",
     "_aegis": "Branch_Of_Dead_Tree"
   },
+  "피묻은 나무가지": {
+    "type": "소모품",
+    "emoji": "🩸",
+    "desc": "피로 계약을 맺은 오래된 나뭇가지. 필드나 던전에서 부러뜨리면 보스 한 마리가 나타난다. 매우 위험하다.",
+    "effect": "deadbranch",
+    "noBox": true,
+    "buy": 0,
+    "sell": 5000,
+    "weight": 20,
+    "weightSrc": "official",
+    "_aegis": "Bloody_Dead_Branch"
+  },
+  "포링상자": {
+    "type": "소모품",
+    "emoji": "🎀",
+    "desc": "포링 무늬가 찍힌 상자. 안에서 무언가 꿈틀거린다. 필드나 던전에서 열면 포링의 친구 한 마리가 튀어나온다.",
+    "effect": "deadbranch",
+    "noBox": true,
+    "buy": 0,
+    "sell": 5000,
+    "weight": 20,
+    "weightSrc": "official",
+    "_aegis": "Poring_Box"
+  },
+  "마력이 깃든 카드첩": {
+    "type": "소모품",
+    "emoji": "📕",
+    "desc": "강한 몬스터의 기운이 느껴지는 카드첩. 열면 31가지 카드 중 한 장이 나온다.",
+    "effect": "cardalbum",
+    "noBox": true,
+    "buy": 0,
+    "sell": 5000,
+    "weight": 5,
+    "weightSrc": "official",
+    "_aegis": "Magic_Card_Album"
+  },
   "고운 모래조각": {
     "type": "잡템",
     "emoji": "🏖️",
@@ -21931,7 +21967,7 @@
   "오래된 보라색 상자": {
     "type": "소모품",
     "emoji": "📦",
-    "desc": "열면 861가지 물건 중 하나가 나온다.",
+    "desc": "열면 862가지 물건 중 하나가 나온다.",
     "effect": "treasure",
     "buy": 0,
     "sell": 5000,
