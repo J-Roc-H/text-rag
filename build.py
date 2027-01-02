@@ -969,8 +969,35 @@ def audit_airships(spec, maps, npcs):
     return errors
 
 
+def headgear_catalog():
+    """240×480 착용 도트. 기본 아이템명.png 또는 기본 아이템명.m.png / .f.png."""
+    folder = os.path.join(BASE, "source", "headgear")
+    if not os.path.isdir(folder):
+        return "[]"
+    with open(os.path.join(BASE, "source", "data", "db-items.json"), encoding="utf-8-sig") as f:
+        items = json.load(f)
+    rows = []
+    for filename in sorted(os.listdir(folder)):
+        if not filename.endswith(".png"):
+            continue
+        name, sex = filename[:-4], ""
+        if name.endswith((".m", ".f")):
+            name, sex = name[:-2], name[-1]
+        slot = items.get(name, {}).get("type")
+        if slot not in ("투구_상단", "투구_중단", "투구_하단"):
+            raise ValueError(f"투구 DB 이름 확인: {filename}")
+        with open(os.path.join(folder, filename), "rb") as f:
+            data = f.read()
+        if (data[:8] != b"\x89PNG\r\n\x1a\n" or data[16:24] != b"\0\0\0\xf0\0\0\x01\xe0"
+                or (data[25:26] not in (b"\x04", b"\x06") and b"tRNS" not in data)):
+            raise ValueError(f"240×480 투명 PNG 필요: {filename}")
+        rows.append([name, slot, sex, base64.b64encode(data).decode("ascii")])
+    return json.dumps(rows, ensure_ascii=True).replace("<", "\\u003c")
+
+
 def main():
     template = open(TEMPLATE_PATH, encoding="utf-8-sig", newline=None).read()
+    template = template.replace("__HEADGEAR_CATALOG__", headgear_catalog(), 1)
     with open(os.path.join(BASE, "source", "novice-atlas.png"), "rb") as photo:
         template = template.replace("__NOVICE_SHEET__", base64.b64encode(photo.read()).decode("ascii"), 1)
     for marker, filename in (

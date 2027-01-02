@@ -95,7 +95,8 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 #hair-editor .barber-preview{display:grid;grid-template-columns:38% 62%;align-items:center}
 #hair-editor .face-controls{width:100%}
 #maker .face-preview{min-width:0}
-#maker #face-zoom{padding:2px 7px;font-size:12px;min-height:30px;margin-top:3px}
+#maker #headgear-toggle[hidden]{display:none}
+#maker #headgear-toggle,#maker #face-zoom{padding:2px 7px;font-size:12px;min-height:30px;margin-top:3px}
 #maker .face-preview.zoomed #maker-doll{width:100%;overflow:hidden;background:none;justify-content:center}
 #maker .zoomed #maker-doll>.novice-sprite,#maker .zoomed #maker-doll>.job-sprite{
   flex:none;transform-origin:50% 0;transform:scale(2.35) translateY(-3%)}
@@ -173,7 +174,26 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 
 .char-portrait{padding:8px;display:flex;flex-direction:column;align-items:center;border-bottom:1px solid var(--border);background:#f2f7fa;}
 .portrait-frame{width:60px;height:60px;border:2px solid var(--border-gold);background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:5px;border-radius:3px;}
-.char-name{font-size:14px;color:var(--gold-light);font-weight:700;}
+.char-name{font-size:14px;color:var(--gold-light);font-weight:700;overflow-wrap:anywhere;}
+#char-emoji.has-doll{position:relative;overflow:hidden;}
+#char-emoji.has-doll>*,#stats-face.has-doll>*,.mini-portrait>*{position:absolute;left:50%;transform:translateX(-50%);top:-12%;width:134%;height:268%;}
+#char-emoji.has-doll:has([data-gear]:not([data-gear=""]))>*,#stats-face.has-doll:has([data-gear]:not([data-gear=""]))>*,.mini-portrait:has([data-gear]:not([data-gear=""]))>*{top:0;width:112%;height:224%;}
+.mini-portrait{position:relative;display:block;overflow:hidden;flex:none;width:32px;height:32px;}
+.player-speaker{display:flex;align-items:center;justify-content:flex-end;gap:6px;overflow-wrap:anywhere;}
+.player-speaker .mini-portrait{width:28px;height:28px;}
+#rmg-slot{min-width:0;}
+#rmg-cmp{overflow-wrap:anywhere;}
+#rmg-cmp table{table-layout:fixed;}
+#rmg-cmp td:first-child{width:25%;}
+.stats-player{display:flex;align-items:center;gap:8px;}
+#stats-face{position:relative;overflow:hidden;flex:none;width:32px;height:32px;font-size:22px;text-align:center;}
+#stats-identity{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;color:var(--text);}
+.stats-player .pts-row{white-space:nowrap;}
+#jobtree-detail:has(.job-preview){display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:8px;overflow-wrap:anywhere;}
+.job-preview{width:48px;height:96px;}
+.job-detail-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;}
+.job-detail-title small{font-size:11px;font-weight:normal;color:var(--text-dim);}
+#eq-doll-fig.has-doll{width:84px;height:168px;}
 .char-job{font-size:11px;color:var(--text-dim);} .char-lv{font-size:12px;color:var(--gold);font-weight:600;}
 
 .bars-sec{padding:6px 8px;border-bottom:1px solid var(--border);background:#fff;}
@@ -838,6 +858,11 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   #left-panel .char-portrait{grid-column:1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px;padding:4px 10px;border-bottom:none;background:none;}
   #char-name.orc-face::before{content:'👹 ';}
   #left-panel .char-portrait > div:first-child{display:none !important;} /* 인라인 display 덮어씀 */
+  #left-panel .char-portrait{min-width:0;align-items:center;}
+  #left-panel .char-portrait:not(.compact):has(.has-doll)>div:first-child{display:block !important;flex:none;}
+  #left-panel #char-emoji.has-doll{width:22px;height:22px;border:0;margin:0;background:transparent;}
+  #left-panel #mount-overlay{font-size:11px !important;}
+  #char-detail #eq-doll-fig.has-doll{width:64px;height:128px;}
   #left-panel .zeny-row{grid-column:2;grid-row:1;border-bottom:none;background:none;padding:4px 10px;}
   #left-panel .bars-sec{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:0 10px 4px;border-bottom:none;background:none;}
   #left-panel .bar-row{margin-bottom:2px;}
@@ -73739,7 +73764,11 @@ body.work-mode p {
 <div class="cd-hdr"><div class="cd-tabs"><button class="cd-tab" data-cd="stats" onclick="openCharDetail('stats')">능력치</button><button class="cd-tab" data-cd="equip" onclick="openCharDetail('equip')">장비</button></div><button class="cd-close" onclick="closeCharDetail()" aria-label="닫기">✕</button></div>
 <div class="cd-body" id="cd-body">
 <div class="stats-sec">
-  <div class="pts-row" id="pts-row"></div>
+  <div class="stats-player">
+    <div id="stats-face" aria-hidden="true"></div>
+    <b id="stats-identity"></b>
+    <div class="pts-row" id="pts-row"></div>
+  </div>
   <div class="combat-sec-hdr">기본 능력치</div>
   <div class="stat-r"><span class="stat-lbl">STR</span><span class="stat-v" id="stat-str">1</span><span class="stat-bonus-detail" id="bonus-str"></span><span class="stat-cost" id="cost-str"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-str" onclick="addStat('str',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-str" onclick="askStatMax('str')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
   <div class="stat-r"><span class="stat-lbl">AGI</span><span class="stat-v" id="stat-agi">1</span><span class="stat-bonus-detail" id="bonus-agi"></span><span class="stat-cost" id="cost-agi"></span><div style="display:flex;gap:2px"><button class="stat-plus" id="plus-agi" onclick="addStat('agi',1)" style="display:inline-flex">+1</button><button class="stat-plusmax" id="plusmax-agi" onclick="askStatMax('agi')" style="display:inline-flex;background:#f0f5f9;border:1px solid var(--border-gold);color:var(--gold);cursor:pointer;align-items:center;justify-content:center;border-radius:2px;">최대</button></div></div>
@@ -76407,6 +76436,39 @@ function drawJobHead(ctx,sex,style,color,look,highNovice=false){
   ctx.drawImage(hairLayer(sex,style,color),0,0);
 }
 
+// 저장 데이터에는 원래 장비 키만 둔다. 화면에는 빌드한 목록의 숫자 인덱스만 전달한다.
+const headgearCatalog=[];
+const headgearIndex=new Map(headgearCatalog.map(([name,slot,sex],i)=>[name+'|'+sex,i]));
+const headgearSlots=['투구_하단','투구_중단','투구_상단'];
+const headgearImages=new Map();
+function headgearKey(equip,sex,previewJob){
+  if(!equip||!headgearIndex.size) return '';
+  const ids=[];
+  for(const slot of headgearSlots){
+    const key=equip[slot];
+    if(typeof key!=='string') continue;
+    const item=parseItem(key);
+    if(item?.base?.type!==slot) continue;
+    const id=headgearIndex.get(item.baseName+'|'+sex)??headgearIndex.get(item.baseName+'|');
+    if(id===undefined) continue;
+    if(previewJob && equipJobRule({job:previewJob},item.base)?.ok===false) continue;
+    ids.push(id);
+  }
+  return ids.join(',');
+}
+function drawHeadgear(ctx,ids){
+  if(!ids) return;
+  for(const id of ids.split(',')){
+    let image=headgearImages.get(id);
+    if(!image){
+      image=new Image();
+      headgearImages.set(id,image);
+      image.onload=()=>drawNovices(document);
+      image.src='data:image/png;base64,'+headgearCatalog[id][3];
+    }
+    if(image.naturalWidth) ctx.drawImage(image,0,0);
+  }
+}
 function drawNovices(root){
   if(headSheets.some(sheet=>!sheet.naturalWidth)) return;
   for(const canvas of root.querySelectorAll('canvas.novice-sprite')){
@@ -76423,7 +76485,8 @@ function drawNovices(root){
       layer.clearRect(0,0,240,480);
       layer.drawImage(jobBody(fit,sex),0,0);
       drawJobHead(ctx,sex,+style,+color,look,body.dataset.outfit==='노비스 하이');
-    }
+    }else continue;
+    drawHeadgear(ctx,canvas.dataset.gear);
   }
 }
 const spriteSheets=new Set(headSheets);
@@ -76436,11 +76499,11 @@ for(const sheet of spriteSheets) sheet.onload=()=>{
   if(faceSheets.includes(sheet)||sheet===noviceAtlas) drawFaceOptions();
   if(sheet===hairSheets.m||sheet===hairSheets.f) drawHairOptions();
 };
-function noviceSprite(sex,look={},job='노비스'){
+function noviceSprite(sex,look={},job='노비스',gear=''){
   const female=sex==='f';
   const style=Number.isInteger(look.style)&&noviceStyles[sex][look.style]?look.style:0;
   const color=Number.isInteger(look.color)&&noviceDyes[look.color]?look.color:0;
-  const head=`<canvas width="240" height="480" class="novice-sprite novice-${sex}" data-sex="${sex}" data-style="${style}" data-color="${color}" data-face="${faceChoice(look)}" data-nose="${look.nose===true}" data-mouth="${look.mouth===true}" role="img" aria-label="${female?'여자':'남자'} ${job} · ${faceNames[faceChoice(look)]} · ${noviceStyles[sex][style]} · ${noviceDyes[color][0]}"></canvas>`;
+  const head=`<canvas width="240" height="480" class="novice-sprite novice-${sex}" data-gear="${gear}" data-sex="${sex}" data-style="${style}" data-color="${color}" data-face="${faceChoice(look)}" data-nose="${look.nose===true}" data-mouth="${look.mouth===true}" role="img" aria-label="${female?'여자':'남자'} ${job} · ${faceNames[faceChoice(look)]} · ${noviceStyles[sex][style]} · ${noviceDyes[color][0]}"></canvas>`;
   const outfit=outfits.get(job);
   if(!outfit) return head;
   return `<i class="job-sprite"><canvas class="${outfit.css}" data-outfit="${job}" width="240" height="480" aria-hidden="true"></canvas>${head}</i>`;
@@ -76461,10 +76524,10 @@ function extraHairOutline(sex,style){
     : '<path d="M10 9L3 17L7 16L2 22L12 19H28L38 22L33 16L37 17L30 9Z"/>';
   return '';
 }
-function lobbyDoll(look={},job='노비스'){
+function lobbyDoll(look={},job='노비스',equip){
   const name=normalizeJob(job);
   if((name==='노비스'||outfits.has(name)) && (look?.sex==='m'||look?.sex==='f')){
-    return noviceSprite(look.sex,look,name);
+    return noviceSprite(look.sex,look,name,headgearKey(equip,look.sex));
   }
   const hair='rgb('+(noviceDyes[look?.color]?.[1]||noviceDyes[0][1]).join(',')+')';
   const style=Number(look?.style)||0;
@@ -76491,7 +76554,7 @@ function selectLobbySlot(i){
   lobbyIndex=i;
   const s=slots[i];
   Array.from($('slot-grid').children).forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
-  $('stage-doll').innerHTML=s?lobbyDoll(s.look,s.job):noviceSprite('m')+noviceSprite('f',{color:1});
+  $('stage-doll').innerHTML=s?lobbyDoll(s.look,s.job,s.equip):noviceSprite('m')+noviceSprite('f',{color:1});
   drawNovices($('stage-doll'));
   $('stage-name').textContent=s?s.name:'새 모험가';
   $('stage-info').textContent=s?`${s.job} · Lv.${s.baseLv} / Job ${s.jobLv} · ${s.zeny} z`:'노비스 · Lv.1';
@@ -76509,7 +76572,7 @@ function initLobby(){
   slots.forEach((s,i)=>{
     const b=document.createElement('button');
     b.className='char-slot'+(s?'':' empty');
-    b.innerHTML=`<small>0${i+1}</small><span>${s?lobbyDoll(s.look,s.job):'＋'}</span><strong></strong>`;
+    b.innerHTML=`<small>0${i+1}</small><span>${s?lobbyDoll(s.look,s.job,s.equip):'＋'}</span><strong></strong>`;
     b.querySelector('strong').textContent=s?s.name:'빈 슬롯';
     b.onclick=()=>selectLobbySlot(i);
     grid.appendChild(b);
@@ -76521,7 +76584,20 @@ function initLobby(){
 }
 
 const facePreview=`<div class="face-preview"><div id="maker-doll"></div>
-  <button id="face-zoom" aria-pressed="false">얼굴 확대</button></div>`;
+  <button id="face-zoom" aria-pressed="false">얼굴 확대</button>
+  <button id="headgear-toggle" hidden aria-pressed="true">투구 숨기기</button></div>`;
+function drawMakerDoll(look,job,equip){
+  const toggle=$('headgear-toggle'), doll=$('maker-doll');
+  toggle.hidden=!headgearKey(equip,look.sex);
+  const visible=toggle.getAttribute('aria-pressed')==='true';
+  toggle.textContent=visible?'투구 숨기기':'투구 보기';
+  toggle.onclick=()=>{
+    toggle.setAttribute('aria-pressed',String(!visible));
+    drawMakerDoll(look,job,equip);
+  };
+  doll.innerHTML=lobbyDoll(look,job,visible?equip:null);
+  drawNovices(doll);
+}
 const faceControls=`
   <div class="face-controls">
     <b id="face-label" aria-live="polite"></b>
@@ -76616,8 +76692,7 @@ function openBarber(){
       </div>
     </div></div>`,[{label:'취소',action:()=>{}},{label:'적용',cls:'ok',close:false,action:apply}]);
   function refresh(){
-    $('maker-doll').innerHTML=lobbyDoll(look,player.job);
-    drawNovices($('maker-doll'));
+    drawMakerDoll(look,player.job,player.equip);
     refreshFaceControls(look,refresh);
     const styles=noviceStyles[look.sex];
     $('hair-summary').textContent=player.job+' · '+styles[look.style]+' · '+noviceDyes[look.color][0];
@@ -76673,8 +76748,7 @@ function createCharacter(i){
       `<polygon points="${polygon(STAT_KEYS.map(k=>st[k]))}" fill="#53a9ff88" stroke="#2580ce" stroke-width="2"/>`;
   }
   function refreshMaker(){
-    $('maker-doll').innerHTML=lobbyDoll(look);
-    drawNovices($('maker-doll'));
+    drawMakerDoll(look,'노비스',starter.equip);
     refreshFaceControls(look,refreshMaker);
     for(const button of $('appearance').children){
       button.setAttribute('aria-pressed',button.dataset.sex===look.sex);
@@ -78272,7 +78346,11 @@ async function rmgPrepareImport(defaultSlot, text){
   if(!(slot >= 0)) slot = slots.findIndex(s => !s);
   if(!(slot >= 0)) slot = 0;
   let inGame = $('app').style.display === 'block';
-  let opts = slots.map((s, k) => `<option value="${k}" ${k===slot?'selected':''}>${k+1}번 — ${s ? `${s.name} (${s.job} Lv.${s.baseLv})` : '빈 슬롯'}${inGame && k===activeSlot ? ' · 플레이 중' : ''}</option>`).join('');
+  let opts = slots.map((s, k) => {
+    const label=s ? `${s.name} (${s.job} Lv.${s.baseLv})` : '빈 슬롯';
+    const playing=inGame && k===activeSlot ? ' · 플레이 중' : '';
+    return new Option(`${k+1}번${playing} — ${label}`,k,k===slot).outerHTML;
+  }).join('');
   let wh = _rmgPending.account && _rmgPending.account.warehouse;
   let whRow = wh ? `
       <label style="display:flex; gap:6px; align-items:flex-start; margin-top:8px; font-size:11px;">
@@ -78298,9 +78376,10 @@ function rmgRenderCompare(){
   let cell = (v, bold) => `<td style="padding:3px 6px; ${bold?'font-weight:bold;':''}">${v}</td>`;
   let row = (label, fa, fb) => `<tr><td style="padding:3px 6px; color:var(--text-dim);">${label}</td>${cell(fa(a), true)}${cell(b ? fb(b) : '—')}</tr>`;
   let saved = c => fmtSaveTime(c.lastSavedAt);
+  const safe=value=>{ const el=document.createElement('span'); el.textContent=value; return el.innerHTML; };
   let rows = [
-    row('이름', c => c.name, c => c.name),
-    row('직업', c => c.job, c => c.job),
+    row('이름', c => safe(c.name), c => safe(c.name)),
+    row('직업', c => safe(c.job), c => safe(c.job)),
     row('Base Lv', c => c.baseLv, c => c.baseLv),
     row('Job Lv', c => c.jobLv, c => c.jobLv),
     row('저장 시각', c => saved(c) === '기록 없음' ? fmtSaveTime(_rmgPending.createdAt) : saved(c), saved),
@@ -78309,7 +78388,7 @@ function rmgRenderCompare(){
   let warn = [];
   if(!b) warn.push('빈 슬롯에 새로 넣습니다.');
   else {
-    warn.push(`⚠ 이 슬롯의 <b>${b.name}</b> 데이터는 가져온 데이터로 <b>덮어써집니다</b>.`);
+    warn.push(`⚠ 이 슬롯의 <b>${safe(b.name)}</b> 데이터는 가져온 데이터로 <b>덮어써집니다</b>.`);
     if(b.name !== a.name) warn.push('⚠ 이름이 다른 캐릭터입니다.');
     if(a.lastSavedAt && b.lastSavedAt && Date.parse(a.lastSavedAt) < Date.parse(b.lastSavedAt)) warn.push('⚠ 가져올 데이터가 이 슬롯보다 <b>오래된 저장</b>입니다.');
   }
@@ -78318,6 +78397,9 @@ function rmgRenderCompare(){
       <tr style="background:rgba(0,0,0,.04);"><td></td>${cell('가져올 데이터', true)}${cell('현재 슬롯', true)}</tr>${rows}
     </table>
     <div style="margin-top:6px; font-size:11px; color:${b ? 'var(--red-light)' : 'var(--text-dim)'};">${warn.join('<br>')}</div>`;
+  const headers=box.querySelector('tr').cells;
+  appendMiniPortrait(headers[1],a);
+  appendMiniPortrait(headers[2],b);
 }
 
 function rmgApplyImport(){
@@ -79551,13 +79633,61 @@ function applyMapTint(){
   if(t) gl.setAttribute('data-tint',t); else gl.removeAttribute('data-tint');
 }
 
+// 휴대폰에서 이름·직업·레벨과 제니가 먼저 한 줄을 사용한다.
+function fitPlayerPortrait(){
+  const row=document.querySelector('#left-panel .char-portrait');
+  if(!row || !row.clientWidth) return;
+  const labels=['char-name','char-job','char-lv'].map(id=>$(id));
+  const needed=20+22+3*6+labels.reduce((n,el)=>n+el.scrollWidth,0);
+  row.classList.toggle('compact',row.clientWidth<needed);
+}
+if(typeof ResizeObserver!=='undefined'){
+  // 관찰 중에 얼굴을 숨기면 같은 행의 높이가 다시 바뀐다. 다음 프레임에서 적용한다.
+  const observer=new ResizeObserver(()=>requestAnimationFrame(fitPlayerPortrait));
+  for(const el of document.querySelectorAll('#left-panel .char-portrait,#char-name,#char-job,#char-lv')) observer.observe(el);
+}
+function appendMiniPortrait(host,character){
+  if(!host||!character?.look) return;
+  const sprite=playerSprite(normalizeJob(character.job),character.look,headgearKey(character.equip,character.look.sex));
+  if(!sprite) return;
+  const face=document.createElement('span');
+  face.className='mini-portrait';
+  face.setAttribute('aria-hidden','true');
+  face.innerHTML=sprite;
+  host.append(face);
+  drawNovices(face);
+}
+function playerSprite(job,look,gear=''){
+  if((look?.sex==='m'||look?.sex==='f') && (job==='노비스'||outfits.has(job)))
+    return noviceSprite(look.sex,look,job,gear);
+  return '';
+}
+function updatePlayerPortraits(p,orcFace){
+  const face=$('char-emoji'), doll=$('eq-doll-fig');
+  if(!face||!doll) return;
+  const job=normalizeJob(p.job), look=p.look;
+  const identity=$('stats-identity'), label=p.name+' · '+job;
+  if(identity && identity.textContent!==label) identity.textContent=label;
+  const gear=headgearKey(p.equip,look?.sex);
+  const key=JSON.stringify([job,orcFace,look,gear]);
+  if(face.dataset.appearance===key) return;
+  const sprite=orcFace?'':playerSprite(job,look,gear);
+  for(const el of [face,doll,$('stats-face')]){
+    if(!el) continue;
+    el.classList.toggle('has-doll',!!sprite);
+    if(sprite){
+      el.innerHTML=sprite;
+      drawNovices(el);
+    }else el.textContent=orcFace?'👹':DB.jobEmoji[JOB_NAME2CODE[job]]||'⚔️';
+  }
+  face.dataset.appearance=key;
+}
 function updateUI(){
   if(typeof airshipSync==='function' && airshipSync(Date.now(),{render:false})) renderMonsters();
   let p=G.player; if(!p)return; if(typeof syncBossRoom==='function') syncBossRoom(p); let s=calcStats(); p.maxHp=s.maxHp; p.maxSp=s.maxSp; p.hp=Math.min(p.hp,p.maxHp); p.sp=Math.min(p.sp,p.maxSp);
   if(G.silentMode) return; // [P0-02③] 무음 모드: 위 클램프는 계산 부작용이라 유지, DOM 갱신만 생략
   
   const orcFace=!!p.statusEffects?.orcish;
-  const portrait=orcFace?'👹':DB.jobEmoji[JOB_NAME2CODE[normalizeJob(p.job)]]||'⚔️';
   if($('char-name')){
     $('char-name').textContent=p.name;
     $('char-name').classList.toggle('orc-face',orcFace);
@@ -79571,9 +79701,8 @@ function updateUI(){
   if($('map-info-disp')){ let md=getMap(G.currentMap)||{}; $('map-info-disp').textContent=(huntLevelLabel(md)?huntLevelLabel(md)+' | ':'')+(md.type||''); }
   if($('map-name-disp')) $('map-name-disp').textContent='🗺 '+((typeof mapLabel==='function')?mapLabel(G.currentMap):G.currentMap)+((typeof getZoneSuffix==='function')?getZoneSuffix():''); // [2-9] 구역 표시
   applyMapTint(); // [스타일] 맵 분위기 틴트
-  if($('char-emoji')) $('char-emoji').textContent=portrait;
-  { let f=document.getElementById('eq-doll-fig'), j=document.getElementById('eq-doll-job'); // [P1-13 v1.2] 장비창 인형
-    if(f) f.textContent=portrait; if(j) j.textContent=`${p.job} · Lv.${p.baseLv}`; }
+  updatePlayerPortraits(p,orcFace);
+  if($('eq-doll-job')) $('eq-doll-job').textContent=`${p.job} · Lv.${p.baseLv}`;
   if($('zeny-disp')) $('zeny-disp').textContent=p.zeny.toLocaleString()+' z'; // [스타일] 천 단위 콤마
   
   // MaxHP/SP 장비/카드 보너스는 괄호로 표기 (예: 1520/1520 (+800))
@@ -90274,7 +90403,7 @@ function renderDialogNode() {
 
   let h = `<div style="display:flex; flex-direction:column; gap:10px; min-height:120px;">
     <div style="padding:12px 14px; ${bubbleStyle}">
-      <div style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
+      <div class="${isPlayer?'player-speaker':''}" style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
       <div style="font-size:12px; line-height:1.7;">${node.text || ''}</div>
     </div>`;
 
@@ -92537,7 +92666,7 @@ function renderJobDialogNode() {
 
   let h = `<div style="display:flex; flex-direction:column; gap:10px; min-height:120px;">
     <div style="padding:12px 14px; ${bubbleStyle}">
-      <div style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
+      <div class="${isPlayer?'player-speaker':''}" style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
       <div style="font-size:12px; line-height:1.7;">${node.text || ''}</div>
     </div>`;
 
@@ -92726,7 +92855,7 @@ function buildJobDialogHtml(node, p) {
     : `background:#fdfaf0; border:1px solid var(--border-gold); border-radius:10px 10px 10px 0; margin-right:40px;`;
   let nameStyle = isPlayer ? `color:var(--blue-light);` : `color:var(--gold-light);`;
   return `<div style="padding:12px 14px; ${bubbleStyle}">
-    <div style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
+    <div class="${isPlayer?'player-speaker':''}" style="font-size:11px; font-weight:bold; margin-bottom:5px; ${nameStyle}">${nameLabel}</div>
     <div style="font-size:12px; line-height:1.7;">${node.text || ''}</div>
   </div>`;
 }
@@ -93038,7 +93167,11 @@ function selectJobNode(code){
     el.style.transform = on ? 'scale(1.06)' : 'none';
   });
   let panel = document.getElementById('jobtree-detail');
-  if(panel) panel.innerHTML = buildJobDetail(code);
+  if(!panel) return;
+  const {look,equip}=G.player, job=DB.jobCode[code];
+  const sprite=playerSprite(job,look,headgearKey(equip,look?.sex,job));
+  panel.innerHTML=(sprite?'<div class="job-preview" aria-hidden="true">'+sprite+'</div>':'')+buildJobDetail(code);
+  if(sprite) drawNovices(panel);
 }
 
 function buildJobDetail(code){
@@ -93074,10 +93207,10 @@ function buildJobDetail(code){
   if(!q.reqJob && !isRb) cond.push('스킬 포인트 0');
 
   let h = `<div style="font-size:11px; line-height:1.7;">
-    <div style="font-weight:bold; font-size:13px; color:var(--gold-light); margin-bottom:6px;">
-      ${DB.jobEmoji[code]||''} ${name}
-      <span style="font-size:11px; font-weight:normal; color:var(--text-dim);">　${entry} → ${name}</span>
-      <span style="float:right; font-size:11px; color:${s.bd};">${s.tag||'아직 이릅니다'}</span>
+    <div class="job-detail-title" style="font-weight:bold; font-size:13px; color:var(--gold-light); margin-bottom:6px;">
+      <span>${DB.jobEmoji[code]||''} ${name}</span>
+      <small>${entry} → ${name}</small>
+      <span style="margin-left:auto; font-size:11px; color:var(--text); border-bottom:2px solid ${s.bd};">${s.tag||'아직 이릅니다'}</span>
     </div>`;
 
   h += row('조건', cond.length?cond.join(' · '):'없음');
@@ -93520,6 +93653,8 @@ function openModal(t,b,a){
   const revision=++modalRevision;
   $('modal-title').textContent=t;
   $('modal-body').innerHTML=b;
+  const speaker=$('modal-body').querySelector?.('.player-speaker');
+  if(speaker) appendMiniPortrait(speaker,G.player);
   let act=$('modal-actions');
   // 기존: act.innerHTML=''
   // 수정: 노드를 직접 제거해서 이벤트 리스너까지 완전히 정리
