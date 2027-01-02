@@ -28,6 +28,12 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
     const pick=F.rollMobInflict(m,false,()=>0,ctx);
     assert.strictEqual(pick||m._cast.e,e);
   }
+  assert.strictEqual(rows.filter(e=>e.escape).length,6);
+  for(const [id,hp] of [[204,0],[279,30],[283,1]]){
+    const run=monsters[id].inflict.filter(e=>e.escape);
+    assert.deepStrictEqual(run.map(e=>!!e.chase),[false,true]);
+    for(const e of run) assert.deepStrictEqual([e.escape,e.rate,e.delay,e.hp||null],[7,100,0,hp?[0,hp]:null]);
+  }
   const mirrors=rows.filter(e=>e.buff==='mobMirror');
   assert.deepStrictEqual(mirrors.map(e=>e.v).sort(),[20,20,20,20,60,60]);
   assert.ok(mirrors.every(e=>e.kind==='self'&&e.secs===30&&e.rate===100));
@@ -93,7 +99,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   list.forEach(m => m.inflict.forEach(e => {
     if(e.conceal){assert.equal(e.kind,'self');assert.equal(e.secs,e.skill==='클로킹'?undefined:30);return;}
     assert.ok(e.skill && ['hit', 'magic', 'misc', 'only', 'self'].includes(e.kind) && e.rate > 0 && e.rate <= 100 && e.delay >= 0 && !(e.cast <= 0), m.name);
-    if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.morph || e.potion, m.name + e.skill); return; }
+    if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.escape || e.morph || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
     if (e.kind === 'only') assert.ok(e.expel || e.hellPower || e.trap || e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);

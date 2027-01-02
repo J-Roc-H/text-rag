@@ -173,6 +173,7 @@ def effect(name, lv, d):
         e = {'skill': label, 'kind': 'self', 'conceal': True}
         if name != 'AS_CLOAKING': e['secs'] = num(at(d['duration1'], lv) / 1000)
         return e
+    if name == 'NPC_RUN': return dict(skill='도주', kind='self', escape=lv if lv > 1 else 7)
     if name == 'NPC_METAMORPHOSIS': return dict(skill='변신', kind='self', extra=lv-1)
     if name == 'NPC_MAGICMIRROR':
         return dict(skill='매직 미러', kind='self', buff='mobMirror', v=20*((lv-1)%5+1), secs=num(at(d['duration1'],lv)/1000))

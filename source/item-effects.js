@@ -1481,8 +1481,9 @@ function rollMobInflict(m, chase, random, ctx) {
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
     if (e.reach && (e.chase||e.ground||e.strip||e.web||e.undead||e.expel||e.hellPower||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
+    if (e.escape && (!ctx.mobs || !mobCanApproach(m) || !evaluateMonsterAi(m).canMove)) continue;
     if (e.morph && !ctx.mobs) continue; // 단일 상대 예상전에서는 독립 몬스터를 만들지 않는다
-    if (e.hp && (hp < e.hp[0] || (e.morph ? Math.floor(hp) : hp) > e.hp[1])) continue;
+    if (e.hp && (hp < e.hp[0] || (e.morph || e.escape ? Math.floor(hp) : hp) > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
     if ((e.stop||e.relocate) && mobStopped(m)) continue;
@@ -2761,6 +2762,7 @@ function autoGuardBlocks(p,m,log){
   return true;
 }
 function monsterAlert(m,ai){
+  if(m._escape||m._lostHp!=null&&!m.provoked&&m.currentHp>=m._lostHp) return false;
   if(ai.passive&&m._dropTargetHp!=null&&!m.provoked&&m.currentHp>=m._dropTargetHp) return false;
   if(m._emotionMode!=null){
     if(m._emotionMode&4) return true;
@@ -2786,12 +2788,41 @@ function monsterChaseTime(m,elapsed,act,write){
   write('💪 ['+m.name+'의 인듀어] 피격 경직 무시 · 추격 계속','combat battle-event lg-detail');
   return elapsed;
 }
+function monsterStepMs(m,ai){
+  const joint=mobJoint(m);
+  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'slowed')?0.5:_mobHas(m,'decAgi')?0.25:0,playerSong('dontForget')?.slow||0); // 민첩성 감소, 그림투스, 나를 잊지 말아요는 겹치지 않고 큰 것만
+  return Math.round((ai.walkMs||1000)*slow*(mobBuff(m,'mobAgile')?0.5:mobBuff(m,'mobIncAgi')?0.75:1));
+}
+// 도주는 교전을 지우지 않는다. 추격과 같은 속도로 걷고 새로 공격받을 때까지 대상을 놓는다.
+function escapeMonster(m,ai,s,world,write,skill){
+  if(skill){
+    m._escape={left:skill.escape,ms:0};
+    m._lostHp=m.currentHp;
+    m.provoked=false;
+    m.attackMs=m.walkElapsed=0;
+  }
+  const run=m._escape, old=m.distance||1, reach=s.attackRange||1;
+  const stopped=!ai.canMove||!mobCanApproach(m)||mobHeldBy(m)||m.statusEffects?.stoneWait;
+  const step=monsterStepMs(m,ai);
+  run.ms+=s.aspdDelay;
+  const moved=stopped?0:Math.min(run.left,Math.floor(run.ms/step));
+  run.left-=moved;
+  run.ms-=moved*step;
+  m.distance=old+moved;
+  if(moved&&mobBuff(m,'mobSafetyWall')) delete m._buffs.mobSafetyWall;
+  if(stopped||!run.left) delete m._escape;
+  m.aiState=m._escape?'escape':'idle';
+  if(world.entities[m.entityId]) world.entities[m.entityId].state=m.aiState;
+  const state=stopped?'도주 중단':m._escape?'도주 중':'도주 완료';
+  const note=m.distance>reach?'사거리 밖':'사거리 안';
+  const distance=moved?'거리 '+old+' → '+m.distance+'칸':(stopped?'이동 제한 · ':'')+'거리 '+old+'칸 유지';
+  write('💨 <b>['+m.name+' '+state+']</b> '+distance+' · 평타 '+note+' ('+reach+'칸)', 'warning battle-event');
+  recordCombatEvent('monster_escape',{entityId:m.entityId,monster:m.name,from:old,to:m.distance,remaining:stopped?0:run.left,stopped:!!stopped});
+}
 function monsterAttackTime(m,ai,elapsed){
   if(monsterInRange(m)) return elapsed;
   if(!ai.canMove||!mobCanApproach(m)) return 0;
-  const joint=mobJoint(m);
-  const slow=_mobHas(m,'curse')?4:1+Math.max((joint&JOINT.ankle?0.5:0)+(joint&JOINT.knee?0.3:0),_mobHas(m,'slowed')?0.5:_mobHas(m,'decAgi')?0.25:0,playerSong('dontForget')?.slow||0); // 민첩성 감소, 그림투스, 나를 잊지 말아요는 겹치지 않고 큰 것만
-  const step=Math.round((ai.walkMs||1000)*slow*(mobBuff(m,'mobAgile')?0.5:mobBuff(m,'mobIncAgi')?0.75:1));
+  const step=monsterStepMs(m,ai);
   const total=(m.walkElapsed||0)+elapsed;
   const cells=Math.min(m.distance-Math.max(1,m.range||1),Math.floor(total/step));
   const edge=typeof G==='object'&&G.combatWorld?.trap&&G.battles.includes(m)?G.combatWorld.trap.cell+1:0;

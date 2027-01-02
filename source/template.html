@@ -8610,6 +8610,7 @@ function renderMonsters(){
   if(!visible.length){ml.innerHTML=h;return;}
   const {chance}=weaponRates(stats,target);
   const aim=stats.usesArrow&&!stats.arrowName?'화살 없음':'평타 명중 '+chance+'%';
+  if(!stats.usesArrow&&(target._escape||target._lostHp!=null)) h+='<div class="target-line">거리 '+(target.distance||1)+'칸 · 내 평타 사거리 '+stats.attackRange+'칸</div>';
   if(stats.usesArrow) h+='<div class="target-line">거리 '+(target.distance||1)+'칸 · 내 활 사거리 '+stats.attackRange+'칸</div>';
   h+=`<div class="target-line"><div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span><span class="hit-name">${target.name} · </span>${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
   h+=matchupLine(G.player,stats,target);
@@ -10140,9 +10141,10 @@ function processTurn(){
           s=calcStats();
           if(t.distance!==old-moved) return true; // 밀려난 거리는 함정 발동 줄에 표시
         }
-        const action=freeLv?'프리 캐스트':'접근';
+        const pursuit=t._escape||t._lostHp!=null;
+        const action=freeLv?'프리 캐스트':pursuit?'추격':'접근';
         const change=old===t.distance?(combatWorld.walkDelay?'피격 경직':'이동 중')+' · 거리 '+old+'칸':old+' → '+t.distance+'칸';
-        log('👣 ['+action+'] '+t.name+' · '+change+' (사거리 '+reach+'칸)','combat battle-event lg-detail');
+        log('👣 ['+action+'] '+t.name+' · '+change+' (사거리 '+reach+'칸)',pursuit&&t.distance<=reach?'warning battle-event':'combat battle-event lg-detail');
         return true;
       }
       if(pick&&(DB.skills[pick].bowShot||pick==='블리츠 비트')&&approach(arrowReach(pick,effSkills['독수리의 눈']))){
@@ -10711,6 +10713,8 @@ function processTurn(){
     }
     sightPulse(p,m);
     if(mobBuff(m,'mobCounter')) continue;
+    if(m._lostHp!=null&&(m.provoked||m.currentHp<m._lostHp)) delete m._lostHp;
+    if(m._escape){escapeMonster(m,evaluateMonsterAi(m),s,combatWorld,log);continue;}
     if(hiddenFrom(p,m)&&!(typeof homunFaces==='function'&&homunFaces(p,m))){
       if(m._cast&&m._cast.e.kind!=='self') delete m._cast; // 노리던 상대가 사라졌다
       continue;
@@ -10796,7 +10800,8 @@ function processTurn(){
       log('🌫️ '+m.name+' 은신 해제 · 공격 시작','combat battle-event lg-detail');
     }
     if(mobSk?.conceal){castMobSelf(m,mobSk,log);sightPulse(p,m);continue;}
-    if(onHomun){ homunTake(p,m,attackCount,mobSk); continue; }
+    if(mobSk?.escape){escapeMonster(m,aiDecision,s,combatWorld,log,mobSk);continue;}
+    if(onHomun){ homunTake(p,m,attackCount,mobSk,Math.random,s); continue; }
     // Perfect Dodge: LUK/10 % 확률로 해당 몬스터의 모든 공격 회피
     if(attackCount > 0 && !mobSk && s.pd > 0 && !counterReady(combatWorld,p,m,swingAt(0)) && Math.random()*100 < s.pd){
       if(efficiency) efficiency.perfect+=attackCount;
@@ -10840,6 +10845,7 @@ function processTurn(){
         if(stripEquipment(p,s,m,inf,log)) s=castingStats(calcStats(),combatWorld.cast);
         continue;
       }
+      if(inf?.escape){escapeMonster(m,aiDecision,s,combatWorld,log,inf);break;}
       if(inf?.warp){withdrawMonster(m,inf);break;}
       if(!inf&&counterReady(combatWorld,p,m,swingAt(ac))){ counterStrike(combatWorld,p,s,m,DB,log); continue; }
       if(inf&&inf.kind==='self'){
