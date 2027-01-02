@@ -150,6 +150,11 @@ def effect(name, lv, d):
     # ganbantein.cpp는 splash 값을 bool로 받아 실제 반경은 1칸이다.
     if name == 'HW_GANBANTEIN': return dict(skill='간반테인', kind='self', ground='clear', radius=1)
     if name == 'SA_LANDPROTECTOR': return dict(skill='랜드 프로텍터', kind='self', ground='land', radius=3+(lv-1)//2, secs=num(at(d['duration1'],lv)/1000))
+    traps = {'HT_CLAYMORETRAP':'클레이모어 트랩', 'HT_FLASHER':'플래셔', 'HT_FREEZINGTRAP':'프리징 트랩',
+             'HT_SANDMAN':'샌드맨', 'HT_SHOCKWAVE':'쇼크웨이브 트랩', 'HT_SKIDTRAP':'스키드 트랩'}
+    if name in traps:
+        return dict(skill=traps[name], kind='only', trap=True, v=lv, reach=at(d['range'],lv),
+                    secs=num(at(d['duration1'],lv)/1000), statusSecs=num(at(d['duration2'],lv)/1000) if d['duration2'] else 0)
     if name == 'MG_SIGHT': return dict(skill='사이트', kind='self', buff='mobSight', v=at(d['splash'],lv), secs=num(at(d['duration1'],lv)/1000))
     if name == 'KN_AUTOCOUNTER': return dict(skill='오토 카운터', kind='self', buff='mobCounter', v=lv, secs=num(at(d['duration1'],lv)/1000))
     if name == 'PF_SPIDERWEB': return dict(skill='스파이더 웹', kind='only', web=True, groundCast='target', reach=at(d['range'],lv), secs=num(at(d['duration2'],lv)/1000))
@@ -245,7 +250,9 @@ def entry(row, defs, skipped=None):
     if e is None: return skip('기술')
     if not rate: return skip('확률 0')
     rate = min(rate, 10000)
-    if str(target).startswith('around'): return skip('대상')   # 밟아야 터지는 자리에 놓는 것
+    if str(target).startswith('around'):
+        if not e.get('trap'): return skip('대상')
+        e['around'] = int(target[6:])
     when = {}
     if name in ('NPC_EMOTION','NPC_EMOTION_ON'):
         emote, mode = v1

@@ -7604,6 +7604,10 @@ function updateActionStatus(stats){
     const caster=breakerTarget(G.battles,target,0);
     if(caster) parts.push(caster.name+' · '+caster._cast.e.skill+' 시전 '+(caster._cast.left/1000).toFixed(1)+'초');
   }
+  if(world?.enemyTraps?.length&&G.battles.length){
+    const t=world.enemyTraps[0], left=Math.ceil((t.until-Date.now())/1000);
+    if(left>0) parts.push('🪤 적 '+t.e.skill+' · '+t.cell+'칸 앞 · '+left+'초'+(world.enemyTraps.length>1?' 외 '+(world.enemyTraps.length-1)+'개':''));
+  }
   if(world?.trap&&G.battles.length){
     const left=Math.ceil((world.trap.until-Date.now())/1000);
     if(left>0) parts.push('🪤 '+world.trap.name+' 대기 · '+left+'초');
@@ -9807,6 +9811,7 @@ function processTurn(){
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
   const p=G.player;
   const bledOut=procPlayerStatusTick(p);
+  expireEnemyTraps(combatWorld,Date.now(),log);
   if(combatWorld.trap&&combatWorld.trap.until<=Date.now()) returnTrap(combatWorld,true);
   if(!bledOut){ tickGravity(combatWorld,Date.now()); tickDemonstration(combatWorld,p,Date.now(),DB,log); }
   for(const m of G.battles) sightPulse(p,m);
@@ -9889,6 +9894,13 @@ function processTurn(){
         }
         if(old>reach&&G.battles.some(mobStopped)) return true;
         if(!approachFoe(combatWorld,t,reach,s.aspdDelay,freeLv)) return false;
+        if(combatWorld.enemyTraps?.length&&old>t.distance){
+          const steps=old-t.distance;
+          t.distance=old;
+          const moved=walkEnemyTraps(combatWorld,p,s,steps,log,t);
+          s=calcStats();
+          if(t.distance!==old-moved) return true; // 밀려난 거리는 함정 발동 줄에 표시
+        }
         const action=freeLv?'프리 캐스트':'접근';
         const change=old===t.distance?(combatWorld.walkDelay?'피격 경직':'이동 중')+' · 거리 '+old+'칸':old+' → '+t.distance+'칸';
         log('👣 ['+action+'] '+t.name+' · '+change+' (사거리 '+reach+'칸)','combat battle-event lg-detail');
@@ -10411,7 +10423,7 @@ function processTurn(){
   if(_endTurnIfBattlesEmpty()) return;
   // ── 몬스터 턴 (runMonsterTurn — 슬라이스2 추출, 동작 불변) ──
   combatWorld.walkDelay=Math.max(0,(combatWorld.walkDelay||0)-s.aspdDelay);
-  let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));
+  let dd = bledOut || p.hp<=0 || runMonsterTurn(p, castingStats(s,combatWorld.cast));
   if(!dd&&!G.battles.length&&!p._cardWarp){
     finishCombatRecord('monster_teleport');
     updateUI(); if(G.autoHunt) scheduleTickAspd(600);
@@ -10560,6 +10572,14 @@ function processTurn(){
       }
       if(inf?.groundCast&&activeLand(combatWorld)&&(inf.groundCast!=='self'||(m.distance||1)<=combatWorld.land.radius)){
         log('🌐 ['+m.name+'의 '+inf.skill+'] 랜드 프로텍터에 차단','combat battle-event lg-detail');
+        continue;
+      }
+      if(inf?.trap){
+        placeEnemyTrap(combatWorld,m,inf,log);
+        walkEnemyTraps(combatWorld,p,s,0,log);
+        if(p.hp<=0){dd=true;break;}
+        s=castingStats(calcStats(),combatWorld.cast);
+        if(!monsterInRange(m)) break;
         continue;
       }
       if(inf?.strip){

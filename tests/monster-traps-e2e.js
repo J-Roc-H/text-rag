@@ -1,0 +1,103 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+ try{
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ page.setDefaultTimeout(30000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('https://**/*',r=>r.abort());
+ await page.goto(require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../index.html')).href);
+ await page.click('.char-slot');await page.click('#stage-go');await page.fill('#nn','시전시험');
+ await page.click('#modal-actions .ok');await page.waitForSelector('#app');
+ const r=await page.evaluate(()=>{
+  closeModal();G.currentMap='prt_fild08';
+  const p=G.player,orig=Math.random;
+  Math.random=()=>0.1;
+  Object.assign(p,{job:'검사',baseLv:85,jobLv:50,agi:40,dex:80,str:30,equip:{},inventory:{},skills:{},hotbar:{},statusEffects:{},options:{huntStyle:'immediate',hpPotPct:0,spPotPct:0}});
+  const s=calcStats();p.hp=p.maxHp=s.maxHp;p.sp=p.maxSp=s.maxSp;
+  const logText=()=>$('game-log').innerText;
+  const step=()=>{processTurn();clearTimeout(G.huntTimer);updateUI()};
+  function setup(id,d,select){
+   Object.assign(G,{autoHunt:true,combatWorld:null,combatRecord:null,skillTiers:null,cooldowns:{},pendingManualOverride:null});
+   const base=DB.monsters[id];
+   const m=createCombatMonster(id,base,{currentHp:90000,hp:90000,maxHp:90000,range:1,distance:d,provoked:true,atkDelay:500,hit:999,atk:10,statusEffects:{},inflict:base.inflict.filter(select).map(e=>({...e,rate:100}))});
+   G.battles=[m];ensureCombatRecord();ensureCombatWorld();return m;
+  }
+  setLogFilter('lf-battle',document.querySelector('[data-lf="lf-battle"]'));
+  $('game-log').replaceChildren();
+  Math.random=()=>0.01;
+  const spawn=(id,d,name)=>{
+    const m=setup(id,d,e=>e.trap&&e.skill===name);
+    m.range=14;m.attackMs=0;m.atkDelay=s.aspdDelay;
+    p.statusEffects={};p.hp=s.maxHp;p.sp=s.maxSp;
+    return m;
+  };
+  const mine=spawn('243',1,'클레이모어 트랩');
+  const before=p.hp;
+  step();
+  const fire=before-p.hp===Math.floor(5*(mine.dex/2+75)*(100+mine.int)/100);
+  const wave=spawn('243',1,'쇼크웨이브 트랩');
+  p.sp=10;step();
+  const shock=p.sp===0;
+  const sand=spawn('243',1,'샌드맨');
+  step();
+  const sleep=!!p.statusEffects.sleep;
+  sand.inflict=[];step();
+  const woke=!p.statusEffects.sleep;
+  const long=spawn('243',12,'샌드맨');
+  const range=!rollMobInflict(long,false,()=>0);
+  const skid=spawn('331',14,'스키드 트랩');
+  step();
+  const world=G.combatWorld, trap=world.enemyTraps[0];
+  const placed=trap.cell===skid.distance-2&&trap.cell>1;
+  const visible=document.body.innerText.includes('적 스키드 트랩');
+  const cell=trap.cell;
+  skid.distance--;const unchanged=trap.cell===cell;
+  skid.distance++;
+  skid.inflict=[];skid.atkDelay=60000;
+  const pushedTo=skid.distance-cell+1+10;
+  for(let i=0;i<5&&world.enemyTraps.length;i++) step();
+  const pushed=skid.distance===pushedTo&&!world.enemyTraps.length;
+  const blind=spawn('331',1,'플래셔');
+  step();
+  const flash=!!p.statusEffects.blind;
+  const ice=spawn('331',10,'프리징 트랩');
+  const w=G.combatWorld;
+  placeEnemyTrap(w,ice,ice.inflict[0],log,()=>0);
+  ice.inflict=[];ice.atkDelay=60000;ice.attackMs=0;
+  const hp=p.hp;
+  for(let i=0;i<5&&w.enemyTraps.length;i++) step();
+  const frozen=!!p.statusEffects.freeze&&ice.distance===3&&p.hp<hp;
+  const last=spawn('331',12,'플래셔');
+  const end=G.combatWorld,bag=JSON.stringify(p.inventory);
+  placeEnemyTrap(end,last,last.inflict[0],log,()=>0);
+  expireEnemyTraps(end,end.enemyTraps[0].until,log);
+  const expired=!end.enemyTraps.length&&bag===JSON.stringify(p.inventory);
+  placeEnemyTrap(end,last,last.inflict[0],log,()=>0);
+  Math.random=orig;G.autoHunt=false;updateUI();logJumpToBottom();
+  return {fire,shock,sleep,woke,range,placed,visible,unchanged,pushed,flash,frozen,expired,log:logText()};
+ });
+ console.log(r);
+ for(const [k,v] of Object.entries(r)) if(k!=='log') assert.equal(v,true,k);
+ assert.match(r.log,/스키드 트랩.*설치/);
+ assert.match(r.log,/스키드 트랩 발동.*10칸 밀려남/);
+ assert.match(r.log,/쇼크웨이브 트랩 발동.*80%/);
+ assert.deepEqual(errors,[]);
+ if(process.env.LOG_PROOF){await page.waitForSelector('.notif',{state:'detached'});await page.screenshot({path:process.env.LOG_PROOF+'/mob-traps.png'})}
+ const lethal=await page.evaluate(()=>{
+   const p=G.player,m=G.battles[0],w=G.combatWorld;
+   p.hp=1;p.statusEffects={};p._regenAt=Date.now();
+   w.enemyTraps=[];m.distance=5;m.atk=9000;m.hit=9999;
+   m.attackMs=0;m.inflict=[];
+   const ice=DB.monsters[331].inflict.find(e=>e.skill==='프리징 트랩');
+   placeEnemyTrap(w,m,ice,log,()=>0);
+   const orig=Math.random;Math.random=()=>0.01;
+   G.autoHunt=true;processTurn();clearTimeout(G.huntTimer);Math.random=orig;
+   return {dead:p.hp<=0||!!G.huntRest,hit:$('game-log').innerText.includes('프리징 트랩 발동')};
+ });
+ console.log(lethal);assert.ok(lethal.dead&&lethal.hit);
+ assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

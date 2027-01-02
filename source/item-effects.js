@@ -1127,6 +1127,101 @@ var TRAPS = {
   '클레이모어 트랩': { life: [20, 40, 60, 80, 100], elem: '화속성', splash: 2, power: function (lv, s) { return lv * (s.dex / 2 + 75) * (100 + s.int) / 100; } },
   '토키 박스': { life: [600], noMob: true }
 };
+// 적 함정은 플레이어를 원점으로 한 전투 거리 위에 둔다. 적이 걸어와도 위치는 그대로다.
+function expireEnemyTraps(world,now,write){
+  if(!world.enemyTraps) return;
+  world.enemyTraps=world.enemyTraps.filter(t=>{
+    if(t.until>now) return true;
+    write('🪤 ['+t.owner.name+'의 '+t.e.skill+'] 발동 없이 소멸','system battle-event');
+    return false;
+  });
+}
+function placeEnemyTrap(world,m,e,write,random=Math.random){
+  const traps=world.enemyTraps||(world.enemyTraps=[]);
+  const cells=e.around?Array.from({length:e.around*2+1},(_,i)=>(m.distance||1)-e.around+i):[0];
+  const free=cells.filter(c=>c>=0&&!traps.some(t=>Math.abs(c-t.cell)<=1));
+  const tag='🪤 ['+m.name+'의 '+e.skill+'] ';
+  if(!free.length){write(tag+'설치할 자리에 이미 함정이 있음','warning battle-event');return;}
+  const cell=free[Math.floor(random()*free.length)];
+  traps.push({owner:m,e,cell,until:Date.now()+e.secs*1000});
+  traps.sort((a,b)=>a.cell-b.cell);
+  write(tag+(cell?cell+'칸 앞':'내 발밑')+'에 설치 · '+(cell<=1?'발동 범위 안':e.secs+'초간 대기 · 1칸 이내 발동'),'warning battle-event');
+}
+function springEnemyTrap(world,p,s,t,write,random=Math.random){
+  const m=t.owner, e=t.e, name=e.skill, tag='🪤 <b>['+m.name+'의 '+name+' 발동]</b> ';
+  const note=msg=>write(tag+msg,'warning battle-event');
+  if(name==='스키드 트랩'){
+    const push=5+e.v;
+    for(const foe of G.battles) foe.distance=(foe.distance||1)+push;
+    for(const other of world.enemyTraps) other.cell+=push;
+    world.walkMs=0;
+    note(push+'칸 밀려남 · '+m.name+'까지 '+m.distance+'칸');
+    return;
+  }
+  if(name==='쇼크웨이브 트랩'){
+    const pct=15*e.v+5, before=p.sp;
+    p.sp=Math.max(0,p.sp-Math.max(1,Math.floor(s.maxSp*pct/100)));
+    note('최대 SP의 '+pct+'% 소모 · SP '+before+' → '+p.sp+' (−'+(before-p.sp)+')');
+    return;
+  }
+  const ice=name==='프리징 트랩', kind=TRAPS[name];
+  let detail='';
+  if(kind.elem){
+    if(ice&&!playerHeldBy(p)&&random()*100>=physicalHitRate(mobHit(m),combatFlee(s,counterattackCount(G.battles)))){
+      note('공격 회피 · 동빙 없음');return;
+    }
+    const raw=ice?Math.floor(mobAtk(m)*mobRoll(m,random)):Math.floor(kind.power(e.v,{dex:m.dex,int:mobInt(m)}));
+    const trace=incomingTrace(p,s,raw);
+    let d=ice?monsterBasicDamage(p,s,m,raw,trace):raw;
+    const se=p.statusEffects||{};
+    if(ice&&se.safetyWall){
+      if(--se.safetyWall.count<=0) delete se.safetyWall;
+      note('세이프티 월로 차단');return;
+    }
+    if(se.kyrie){
+      d-=Math.min(d,se.kyrie.absorbPerHit||0);
+      if(--se.kyrie.count<=0) delete se.kyrie;
+    }
+    if(!ice&&se.spiderWeb) d=burnWeb(p,d,write);
+    d=incomingDamage(d,{trace,attackerRace:m.race,attackerName:m.name,attackerSize:m.size,boss:isBossType(m),
+      ranged:(m.distance||1)>3,element:kind.elem,elementMatrix:DB.elementMatrix,kind:ice?'physical':'misc'},s);
+    if(ice) d=armorChangeDamage(p,d,false);
+    if(d>0&&se.assumptio) d=Math.max(1,Math.floor(d/2));
+    if(d>0&&se.lexDoom){d*=2;delete se.lexDoom;}
+    recordDefense(p,m,name,trace,d);
+    detail=kind.elem+' '+d+' 피해';
+    if(d>0){
+      p.hp-=d;
+      recordCombatEvent('damage_taken',{monster:m.name,amount:d,action:'skill',skill:name,magic:false});
+      wakePlayer(p,DB,write);revealPlayer(p);
+      playerHitMotion(world,p,s,m,write,recordCombatEvent);
+      if(ice) triggerCardHurt(p,s,m,DB,write,'physical');
+    }
+    if(!ice||!d||p.hp<=0){note(detail);return;}
+  }
+  const key=ice?'freeze':name==='샌드맨'?'sleep':'blind';
+  const secs=applyPlayerStatus(p,s,key,{srcLv:m.lv,srcLuk:m.luk,chance:key==='sleep'?40+10*e.v:100,secs:e.statusSecs,random},DB);
+  note((detail?detail+' · ':'')+playerBad(DB,key).name+(secs?' '+secs+'초':' 미적용 (저항·면역 또는 기존 상태)'));
+}
+// 한 번에 여러 칸을 걸을 때도 발동 경계를 건너뛰지 않는다.
+function walkEnemyTraps(world,p,s,steps,write,target){
+  const traps=world.enemyTraps;
+  if(!traps?.length) return steps;
+  let moved=0;
+  while(traps.length){
+    const delta=Math.min(steps-moved,Math.max(0,traps[0].cell-1));
+    for(const t of traps) t.cell-=delta;
+    if(target) target.distance-=delta;
+    moved+=delta;
+    if(traps[0].cell>1) break;
+    const trap=traps.shift();
+    springEnemyTrap(world,p,s,trap,write);
+    if(p.hp<=0||playerHeldBy(p)||trap.e.skill==='스키드 트랩') return moved;
+    s=calcStats();
+  }
+  if(target) target.distance-=steps-moved;
+  return steps;
+}
 function trapCell(mobs) {
   return [3, 2].find(function (c) { return mobs.every(function (m) { return !(m.currentHp > 0) || Math.abs((m.distance || 1) - c) > 1; }); }) || 0;
 }
@@ -1384,7 +1479,7 @@ function rollMobInflict(m, chase, random, ctx) {
     if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
-    if (e.reach && (e.chase||e.ground||e.strip||e.web) && (m.distance || 1) > e.reach) continue;
+    if (e.reach && (e.chase||e.ground||e.strip||e.web||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;

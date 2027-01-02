@@ -38,6 +38,10 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   assert.equal(counter.filter(e=>e.angry).length,1);
   assert.ok(webs.every(e=>e.reach===9&&e.secs===8&&e.delay===10));
   assert.equal(webs.filter(e=>e.chase).length,1);
+  const traps=rows.filter(e=>e.trap);
+  assert.equal(traps.length,6);
+  assert.equal(traps.filter(e=>e.around===2).length,3);
+  assert.ok(traps.every(e=>e.rate===5&&e.v===5&&e.reach===3&&e.delay===5&&e.secs>0));
   const taunts=rows.filter(e=>e.releaseTarget);
   assert.equal(taunts.length,7);
   assert.ok(taunts.every(e=>e.chase&&e.rate===2&&e.delay===5));
@@ -66,7 +70,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
     if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
-    if (e.kind === 'only') assert.ok(e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
+    if (e.kind === 'only') assert.ok(e.trap || e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
     if (e.kind === 'magic') assert.ok(e.mul > 0 || e.hpPct, m.name + e.skill);
     if (e.kind === 'misc') assert.ok(e.flat > 0 || e.boom, m.name + e.skill);
     if (!e.se && !e.oneOf) return;
@@ -249,7 +253,7 @@ assert.strictEqual(put('freeze', 100, 12, { itemEffects: { combat: { armorElemen
 // 7. 연결: 침묵·행동 불능·치료
 assert.ok(html.includes("if(!bledOut&&!manualOverride&&!playerHeldBy(p)&&autoPotion(s))"));
 assert.match(html,/if\(se\.silence\|\|se\.berserk\)\{[^}]*return null;/);
-assert.ok(html.includes("let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));") && html.includes('clearPlayerBad(p);'));
+assert.ok(html.includes("let dd = bledOut || p.hp<=0 || runMonsterTurn(p, castingStats(s,combatWorld.cast));") && html.includes('clearPlayerBad(p);'));
 assert.ok(!html.includes('"confusion"]') && !fs.readFileSync(path.join(root, 'source/data/db-items.json'), 'utf8').includes('"blind", "confusion"'));
 Object.keys(F.PLAYER_MARKS).forEach(k => assert.ok(new RegExp('\\n  ' + k + ': +\\{ emoji').test(html), k));
 F.PLAYER_BAD_KEYS.forEach(k => assert.ok(statusEffects[k] && new RegExp('\\n  ' + k + ': +\\{ emoji').test(html), k));
