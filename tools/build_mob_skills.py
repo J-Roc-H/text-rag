@@ -147,6 +147,9 @@ def effect(name, lv, d):
     if name in ('NPC_EMOTION','NPC_EMOTION_ON'):
         return dict(skill='감정 표현' if name=='NPC_EMOTION' else '감정 전환', kind='self')
     if name == 'MO_BODYRELOCATION': return dict(skill='궁신탄영', kind='self', relocate=True, reach=at(d['range'],lv))
+    # ganbantein.cpp는 splash 값을 bool로 받아 실제 반경은 1칸이다.
+    if name == 'HW_GANBANTEIN': return dict(skill='간반테인', kind='self', ground='clear', radius=1)
+    if name == 'SA_LANDPROTECTOR': return dict(skill='랜드 프로텍터', kind='self', ground='land', radius=3+(lv-1)//2, secs=num(at(d['duration1'],lv)/1000))
     if name == 'AL_TELEPORT': return dict(skill='텔레포테이션', kind='self', warp=True)
     if name == 'SA_REVERSEORCISH': return dict(skill='리버스 오키쉬', kind='only', se='orcish', secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_HALLUCINATION': return dict(skill='환각', kind='only', se='hallucination', chance=lv*20, secs=num(at(d['duration2'],lv)/1000))
@@ -249,6 +252,9 @@ def entry(row, defs, skipped=None):
         if cond == 'slavele': when['left'] = int(cv); cond = 'always'
         if cond == 'onspawn': when['when'] = 'spawn'; cond = 'always'
         elif state == 'idle': when['when'] = 'idle'
+    if name == 'SA_LANDPROTECTOR': e['reach'] = at(d['range'],lv)
+    if name in ('MG_FIREWALL','MG_SAFETYWALL','AL_PNEUMA','MG_THUNDERSTORM','AM_DEMONSTRATION','AS_VENOMDUST','NPC_EVILLAND','PR_SANCTUARY','WZ_FIREPILLAR','WZ_HEAVENDRIVE','WZ_METEOR','WZ_QUAGMIRE','WZ_STORMGUST','WZ_VERMILION'):
+        e['groundCast'] = 'self' if target == 'self' else 'target'
     if name == 'AL_TELEPORT' and state in ('idle','walk'): e['field'] = state
     if cond == 'myhpltmaxrate': when['hp'] = [0, int(cv)]
     elif cond == 'myhpinrate': when['hp'] = [int(cv), int(v1)]

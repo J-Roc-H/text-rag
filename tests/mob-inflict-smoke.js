@@ -21,6 +21,9 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   const field=rows.filter(e=>e.field);
   assert.deepStrictEqual(['idle','walk'].map(k=>field.filter(e=>e.field===k).length),[202,54]);
   assert.ok(field.every(e=>e.warp&&e.kind==='self'));
+  const grounds=rows.filter(e=>e.ground);
+  assert.deepStrictEqual(['clear','land'].map(k=>grounds.filter(e=>e.ground===k).length),[11,6]);
+  assert.deepStrictEqual([...new Set(grounds.filter(e=>e.ground==='land').map(e=>e.secs))].sort(),[165,255,345]);
   assert.equal(orcs.length,18);
   assert.ok(orcs.every(e=>e.secs===1200&&e.delay===30&&(!e.chase||e.reach===9)));
   assert.deepStrictEqual(['환각','세이프티 월','인듀어'].map(k=>rows.filter(e=>e.skill===k).length),[23,18,14]);
@@ -40,7 +43,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   list.forEach(m => m.inflict.forEach(e => {
     if(e.conceal){assert.equal(e.kind,'self');assert.equal(e.secs,e.skill==='클로킹'?undefined:30);return;}
     assert.ok(e.skill && ['hit', 'magic', 'misc', 'only', 'self'].includes(e.kind) && e.rate > 0 && e.rate <= 100 && e.delay >= 0 && !(e.cast <= 0), m.name);
-    if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
+    if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
     if (e.kind === 'only') assert.ok(e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);

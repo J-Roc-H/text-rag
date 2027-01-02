@@ -2100,6 +2100,7 @@ const DB_SKILLS = {
   "콰그마이어":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:5, spCost:(l)=>5*l, req:{"헤븐즈 드라이브":3}, emoji:"늪", desc:"늪을 생성하여 적 레벨 하락 (${8+slv*2}턴).", effect(p,s,t,slv){
   // [FIX 2-4] 원본 lv 저장 후 SE 타이머로 관리
   G.battles.forEach(m=>{
+    if(groundBlock('콰그마이어',m)) return;
     if(!m.statusEffects)m.statusEffects={};
     m._origLv=(m._origLv!=null?m._origLv:m.lv);
     m.lv=Math.max(1,m._origLv-slv*3);
@@ -2107,7 +2108,7 @@ const DB_SKILLS = {
   });
   return {msg:`늪 <b>[콰그마이어 Lv.${slv}]</b> 늪 생성! 적들의 레벨 하락! (${8+slv*2}턴)`, type:'system'};
 }},
-  "아이스 월":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:20, req:{"프로스트 다이버":1, "스톤 커스":1}, emoji:"🧊", desc:"거리가 있는 적 앞에 얼음벽을 세워 4+4×Lv초 동안 다가오지 못하게 함. 보스는 돌아서 온다.", effect(p,s,t,slv){ let n=raiseIceWall(G.battles,slv); return n?{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 얼음벽이 적 ${n}마리를 가로막습니다! (${4+4*slv}초)`, type:'system'}:{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 가로막을 적이 없습니다.`, type:'miss'}; }},
+  "아이스 월":{ rank:2, job:"JOB_WIZ", type:"액티브", maxLv:10, spCost:20, req:{"프로스트 다이버":1, "스톤 커스":1}, emoji:"🧊", desc:"거리가 있는 적 앞에 얼음벽을 세워 4+4×Lv초 동안 다가오지 못하게 함. 보스는 돌아서 온다.", effect(p,s,t,slv){ let n=raiseIceWall(G.battles.filter(m=>!groundBlock('아이스 월',m)),slv); return n?{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 얼음벽이 적 ${n}마리를 가로막습니다! (${4+4*slv}초)`, type:'system'}:{msg:`🧊 <b>[아이스 월 Lv.${slv}]</b> 가로막을 적이 없습니다.`, type:'miss'}; }},
   "프로스트 노바":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>47-2*l, req:{"아이스 월":1}, emoji:"❄️", desc:"수속성 폭발. MATK 73~133%, 38~83% 확률로 동빙.", effect(p,s,t,slv){ castSpell('프로스트 노바',s,t,slv,DB,m=>applyMobStatus(m,'freeze',{chance:0.33+slv*0.05,secs:slv*1.5,srcLv:p.baseLv,srcLuk:s.luk,log})); return {msg:`❄️ <b>[프로스트 노바 Lv.${slv}]</b> 냉기 폭발! 적 전체 피해!`, type:'crit'}; }},
   "워터 볼":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:5, spCost:(l)=>[15,20,20,25,25][Math.min(l,5)-1], req:{"콜드 볼트":1, "라이트닝 볼트":1}, emoji:"💧", desc:"수속성 단일 파괴 마법.", effect(p,s,t,slv){ const r=castSpell('워터 볼',s,t,slv,DB); return {boltHits:r.hits,msg:`💧 <b>[워터 볼 Lv.${slv}]</b> 물구슬 ${r.hits}연타! <span class="hl-dmg">${r.sum}</span> 피해!`, type:'crit'}; }},
   "사이트래셔":{ rank:2, job:"JOB_WIZ", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>33+2*l, req:{"사이트":1, "라이트닝 볼트":1}, emoji:"💥", desc:"화염구를 사방으로 날린다. MATK 120~300%.", effect(p,s,t,slv){ castSpell('사이트래셔',s,t,slv,DB); return {msg:`💥 <b>[사이트래셔 Lv.${slv}]</b> 화염구 방출! 적 전체 피해!`, type:'crit'}; }},
@@ -2129,11 +2130,7 @@ const DB_SKILLS = {
   "소울 드레인":{ rank:3, job:"JOB_HWZ", type:"패시브", maxLv:10, spCost:0, req:{"소울 스트라이크":7,"SP 회복력 향상":5}, emoji:"💎", desc:"최대 SP가 레벨당 2% 증가합니다. 단일 대상 마법으로 처치하면 적 레벨에 따라 SP를 회복합니다.", effect:null },
   "매직 크래셔":{ rank:3, job:"JOB_HWZ", type:"액티브", damageType:"physical", usesMatk:true, maxLv:1, spCost:8, req:{"SP 회복력 향상":1}, emoji:"🎇", desc:"마법력을 물리 타격으로 바꾼다.", effect(p,s,t,slv){ if(!skillHits('매직 크래셔',s,t,slv)) return missed('매직 크래셔'); let d=elemDmg(DB,"무속성",t,elemDmg(DB,p.weaponElement,t,physicalCardDamage(s.matk,t,farShot(s),t.softDef,t.def,true))); t.currentHp-=d; return {msg:`🎇 <b>[매직 크래셔]</b> 마법 구체가 물리적 타격을 입힙니다! <span class="hl-dmg">${d}</span> 피해!`, type:'combat'}; }},
   "마법력 증폭":{ rank:3, job:"JOB_HWZ", type:"버프", buffKey:"ampMagic", maxLv:10, spCost:(l)=>10+4*l, emoji:"✨", desc:"30초 이내 다음 공격 마법 1회 MATK 최대 50% 증폭.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.ampMagic={turns:30, count:1, matkBonus:slv*0.05}; return {msg:`✨ <b>[마법력 증폭 Lv.${slv}]</b> 다음 마법 MATK +${slv*5}% 증폭!`, type:'level-up'}; }},
-  "간반테인":{ rank:3, job:"JOB_HWZ", type:"액티브", gemAlways:true, maxLv:1, spCost:40, req:{"몬스터 정보":1,"아이스 월":1}, itemCost:{"옐로우 젬스톤":1,"블루 젬스톤":1}, emoji:"🪄", desc:"수동 전용. 블루·옐로우 젬스톤 각 1개로 화이어 월·마그누스 엑소르시스무스·세이프티 월·생츄어리·뉴마를 80% 확률로 해제합니다.", effect(p){
-    if(Math.random()>=0.8) return {msg:'간반테인 · 해제 실패',type:'miss'};
-    for(const key of CANCEL_GROUNDS) delete p.statusEffects[key];
-    return {msg:'🪄 간반테인 · 지면 마법 해제',type:'system'};
-  }},
+  "간반테인":{ rank:3, job:"JOB_HWZ", type:"액티브", gemAlways:true, maxLv:1, spCost:40, req:{"몬스터 정보":1,"아이스 월":1}, itemCost:{"옐로우 젬스톤":1,"블루 젬스톤":1}, emoji:"🪄", desc:"수동 전용. 80% 확률로 1칸 안의 지면 효과·함정·랜드 프로텍터를 해제합니다. 실패 시 젬스톤은 소모하지 않습니다.", keepCostOnMiss:1, effect(p){return playerGround(p,1,true);} },
   "그라비테이션 필드":{ rank:3, job:"JOB_HWZ", type:"액티브", maxLv:5, spCost:(l)=>20*l, req:{"콰그마이어":1,"매직 크래셔":1,"마법력 증폭":10}, itemCost:{"블루 젬스톤":1}, emoji:"🌌", desc:"블루 젬스톤 1개. 5~9초간 대상 주변 2칸에 매초 400~1200 고정 피해. 유지 중 다른 공격 불가. 일반 적의 공격속도를 낮춥니다.", effect(p,s,t,lv){
     G.combatWorld.gravity={center:t.distance||1,level:lv,left:lv+4,next:Date.now()+1000};
     return {msg:'🌌 그라비테이션 필드 · '+(lv+4)+'초 동안 유지',type:'combat'};
@@ -2298,12 +2295,7 @@ const DB_SKILLS = {
   p.statusEffects.autoSpell={turns:90+slv*30,rate:(5+2*slv)/100,lv:slv};
   return {msg:`✨ <b>[오토 스펠 Lv.${slv}]</b> 자동 마법 발동 확률 ${5+2*slv}%! (${90+slv*30}초)`, type:'level-up'};
 }},
-"랜드 프로텍터":{ rank:2, job:"JOB_SGE", type:"액티브", itemCost:{"블루 젬스톤":1,"옐로우 젬스톤":1}, maxLv:5, spCost:(l)=>[66,62,58,54,50][Math.min(l,5)-1], req:{"볼케이노":3,"델쥬르":3,"바이어런스 게일":3}, emoji:"🌐", desc:"지정 범위의 장판 마법 전부 무효화.", effect(p,s,t,slv){
-  if(p.statusEffects){
-    ["fireWall","magnus","autoSpell"].forEach(k=>{ if(p.statusEffects[k]) delete p.statusEffects[k]; });
-  }
-  return {msg:`🌐 <b>[랜드 프로텍터 Lv.${slv}]</b> 장판 마법 무효화!`, type:'system'};
-}},
+"랜드 프로텍터":{ rank:2, job:"JOB_SGE", type:"액티브", itemCost:{"블루 젬스톤":1,"옐로우 젬스톤":1}, maxLv:5, spCost:(l)=>[66,62,58,54,50][Math.min(l,5)-1], req:{"볼케이노":3,"델쥬르":3,"바이어런스 게일":3}, emoji:"🌐", desc:"3~5칸 안의 지면 마법을 지우고 165~345초 동안 차단합니다. 함정은 유지되며 기존 랜드 프로텍터와 겹치면 상쇄됩니다.", effect(p,s,t,slv){return playerGround(p,slv,false);}},
 
 // ══════════════════════════════════════════════
 // ── [Rank 1] 궁수 스킬 ──
@@ -3257,7 +3249,7 @@ const DB_SKILLS = {
   return {msg:`☠️ <b>[포이즌 리액트 Lv.${slv}]</b> 인베넘 반격 준비! 최대 ${count}회 (${turns}초)`, type:'level-up'};
 }}
 ,"베넘 더스트":{ rank:2, job:"JOB_ASN", type:"액티브", itemCost:{"레드 젬스톤":1}, maxLv:10, spCost:20, req:{"인챈트 포이즌":5}, emoji:"☠️", desc:"2×2 독 장판 설치.", effect(p,s,t,slv){
-  G.battles.filter(areaTarget).forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
+  G.battles.filter(m=>areaTarget(m)&&!groundBlock('베넘 더스트',m)).forEach(m=>applyMobStatus(m,'poison',{srcLv:p.baseLv,log}));
   return {msg:`☠️ <b>[베넘 더스트 Lv.${slv}]</b> 독 장판 생성!`, type:'system'};
 }}
 ,"베넘 스플래셔":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, itemCost:{"레드 젬스톤":1}, damageType:"physical", maxLv:10, spCost:(l)=>10+2*l, req:{"베넘 더스트":5,"포이즌 리액트":5}, emoji:"💀", desc:"HP가 3/4 이하인 적에게 독 폭탄을 달아 11~2초 뒤 터뜨림. 주변 2칸의 적도 같은 피해와 독을 받음. 터지기 전에 쓰러지면 폭발하지 않음. 보스형에게는 설치 불가. ATK 550~1000% + 포이즌 리액트 레벨당 20%p. 1초 시전, 재사용 대기 7.5~12초.", effect(p,s,t,slv){
@@ -7406,6 +7398,8 @@ function updateActionStatus(stats){
     const left=Math.ceil((world.trap.until-Date.now())/1000);
     if(left>0) parts.push('🪤 '+world.trap.name+' 대기 · '+left+'초');
   }
+  const land=activeLand(world);
+  if(land) parts.push('랜드 프로텍터 · '+land.radius+'칸 · '+Math.ceil((land.until-Date.now())/1000)+'초');
   if(st==='hunt'&&G.combatWorld?.gravity) parts.push('중력장 유지 · '+G.combatWorld.gravity.left+'초');
   if(st==='hunt'&&cast){
     const guard=castGuard(stats||calcStats(),cast.name);
@@ -9390,7 +9384,7 @@ function tickGravity(world,now){
   while(field.left&&field.next<=now){
     let sum=0;
     for(const m of G.battles){
-      if(m.currentHp<=0||Math.abs((m.distance||1)-field.center)>2) continue;
+      if(m.currentHp<=0||groundBlock('그라비테이션 필드',m)||Math.abs((m.distance||1)-field.center)>2) continue;
       const amount=200*(field.level+1);
       m.currentHp-=amount;
       sum+=amount;
@@ -9575,6 +9569,10 @@ function processTurn(){
   ensureCombatRecord(); G.combatTick=(G.combatTick||0)+1;
   let combatWorld=ensureCombatWorld(); combatWorld.tick=G.combatTick;
   combatWorld.skillHint=null; combatWorld.act=null;
+  if(combatWorld.land&&!activeLand(combatWorld)){
+    delete combatWorld.land;
+    log('🌐 [랜드 프로텍터] 종료 · 지면 마법 사용 가능','system battle-event');
+  }
   // 첫 행동 전의 대기·배회. 먼저 떠난 대상에게 화살·SP를 쓰지 않는다.
   for(const m of G.battles.slice()){
     if(!m._fieldSpawn||m.aiState!=='encounter'||m._fieldCheck!=null||!G.battles.includes(m)) continue;
@@ -9678,6 +9676,8 @@ function processTurn(){
           const elem=BOLT_ELEMENTS[pending.name]||spell.castElement;
           if(pending.enemyCast&&pending.enemyCast!==t._cast){
             log('스펠 브레이커 취소 · 대상 주문이 끝났습니다. SP 소모 없음.','system battle-event');
+          }else if(groundBlock(pending.name,t)){
+            log('['+pending.name+'] 시전 취소 · '+groundBlock(pending.name,t)+' · SP와 재료 소모 없음','system battle-event');
           }else if(!canUseSkillItemCost(p,spell)||combatSkillBlock(pending.name,spell,p,s,t)||(elem&&!elemRate(DB.elementMatrix,elem,mobElem(t),mobElemLv(t)))){
             log('시전 조건이 달라져 '+pending.name+' 시전을 취소했습니다. SP는 소모하지 않았습니다.','system battle-event');
           }else if(pending.auto&&pending.name==='그랜드 크로스'&&grandCrossRisky(p,s,pending.lv,DB)){
@@ -10273,7 +10273,7 @@ function processTurn(){
     }
     m.aiState='engaged'; if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='engaged';
     const field=combatWorld.gravity;
-    if(field&&!isBossType(m)&&Math.abs((m.distance||1)-field.center)<=2) attackTime*=1-field.level*0.05;
+    if(field&&!groundBlock('그라비테이션 필드',m)&&!isBossType(m)&&Math.abs((m.distance||1)-field.center)<=2) attackTime*=1-field.level*0.05;
     const attackCount=mobSk?1:monsterSwings(m,m,attackTime);
     if(attackCount&&m.conceal){
       delete m.conceal;
@@ -10294,6 +10294,15 @@ function processTurn(){
       let inf=mobSk||rollMobInflict(m,false,null,foes)||(m._cast||ac?null:rollOwnSkill(m)), took=0, byMagic=false;
       if(m._cast){ mobCastNotice(m,log); break; } // 시전을 시작하면 남은 타격을 멈춘다
       if(inf&&absorbSpell(p,combatWorld,m,inf,castDone?impactMs:s.aspdDelay,log)) continue;
+      if(inf?.ground){
+        const result=resolveGround(p,combatWorld,G.battles,inf);
+        log((inf.ground==='clear'?'🪄 ':'🌐 ')+'<b>['+m.name+'의 '+inf.skill+']</b> '+result.msg,'combat battle-event lg-detail');
+        continue;
+      }
+      if(inf?.groundCast&&activeLand(combatWorld)&&(inf.groundCast!=='self'||(m.distance||1)<=combatWorld.land.radius)){
+        log('🌐 ['+m.name+'의 '+inf.skill+'] 랜드 프로텍터에 차단','combat battle-event lg-detail');
+        continue;
+      }
       if(inf?.warp){withdrawMonster(m,inf);break;}
       if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); if(inf.conceal){sightPulse(p,m);break;} continue; }
       if(inf?.kind==='only'&&!inf.stop&&inf.se!=='hallucination'&&inf.se!=='orcish') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다

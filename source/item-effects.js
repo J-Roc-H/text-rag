@@ -1381,7 +1381,7 @@ function rollMobInflict(m, chase, random, ctx) {
     var e = m.inflict[i], ally = null;
     if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
-    if (e.chase && e.reach && (m.distance || 1) > e.reach) continue;
+    if (e.reach && (e.chase||e.ground) && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
@@ -2017,7 +2017,74 @@ function pausedOk(name,skill){
   if(SECOND_CASTS[name]) return !!SECOND_CASTS[name].out;
   return skill.type!=='액티브'||!!skill.opensModal||/(제작|제조)$/.test(name)||PAUSED_OK.includes(name);
 }
-const CANCEL_GROUNDS=['fireWall','magnus','safetyWall','sanctuary','pneuma'];
+const GROUND_EFFECTS={
+  fireWall:'화이어 월',magnus:'마그누스 엑소르시스무스',safetyWall:'세이프티 월',sanctuary:'생츄어리',
+  pneuma:'뉴마',volcano:'볼케이노',deluge:'델쥬르',violentGale:'바이어런스 게일',quagmire:'콰그마이어'
+};
+const TARGET_GROUNDS=new Set(['메테오 스톰','스톰 가스트','로드 오브 버밀리온','헤븐즈 드라이브','썬더 스톰','아이스 월','콰그마이어','그라비테이션 필드','데몬스트레이션','베넘 더스트']);
+function activeLand(world){
+  const field=world?.land;
+  return field&&field.until>Date.now()?field:null;
+}
+function groundBlock(name,t){
+  const land=typeof G==='object'&&activeLand(G.combatWorld);
+  if(!land) return '';
+  const self=Object.values(GROUND_EFFECTS).includes(name)&&name!=='콰그마이어'||name==='세이프티 월 (프리스트)';
+  if(!self&&(!TARGET_GROUNDS.has(name)||(t?.distance||1)>land.radius)) return '';
+  return '랜드 프로텍터 범위 안 · '+Math.ceil((land.until-Date.now())/1000)+'초 남음';
+}
+// 플레이어 위치가 0칸. 설치 지점을 보유한 효과는 해당 중심의 거리로 판정한다.
+function groundUnits(p,world,mobs,radius,dispel){
+  const units=[],se=p.statusEffects||{};
+  function add(obj,key,label,cell=0){
+    if(obj?.[key]&&cell<=radius) units.push({obj,key,label});
+  }
+  for(const [key,label] of Object.entries(GROUND_EFFECTS)) add(se,key,label);
+  add(world,'gravity','그라비테이션 필드',world?.gravity?.center);
+  add(world,'demonstration','데몬스트레이션',world?.demonstration?.center);
+  if(dispel){
+    add(world,'trap',world?.trap?.name,world?.trap?.cell);
+    if(activeLand(world)) add(world,'land','랜드 프로텍터');
+    if(typeof DB!=='undefined'){
+      const song=playingSong(p,DB);
+      if(song) add(se,DB.skills[song].buffKey,song);
+    }
+  }
+  for(const m of mobs||[]){
+    if(m.currentHp<=0||(m.distance||1)>radius) continue;
+    for(const key of ['mobSafetyWall','mobPneuma']){
+      if(mobBuff(m,key)) add(m._buffs,key,m.name+'의 '+MOB_BUFF_DEF[key][0]);
+    }
+    add(m.statusEffects,'iceWall','아이스 월');
+    if(m.statusEffects?.quagmire) units.push({obj:m.statusEffects,key:'quagmire',label:'콰그마이어',mob:m});
+  }
+  return units;
+}
+function resolveGround(p,world,mobs,e,random=Math.random){
+  const dispel=e.ground==='clear';
+  if(dispel&&random()>=0.8) return {msg:'해제 실패',type:'miss'};
+  const units=groundUnits(p,world,mobs,e.radius,dispel);
+  for(const {obj,key,mob} of units){
+    delete obj[key];
+    if(mob?._origLv!=null){mob.lv=mob._origLv;delete mob._origLv;}
+  }
+  const labels=[...new Set(units.map(x=>x.label))];
+  const cleared=labels.length?labels.join('·')+' 해제':'';
+  if(dispel) return {msg:cleared||'범위 안에 해제할 지면 효과 없음',type:'system'};
+  if(activeLand(world)){
+    delete world.land;
+    return {msg:'기존 랜드 프로텍터와 겹쳐 상쇄',type:'system'};
+  }
+  world.land={radius:e.radius,until:Date.now()+e.secs*1000};
+  return {msg:(cleared?cleared+' · ':'')+e.radius+'칸 이내 지면 마법 차단 · '+e.secs+'초',type:'system'};
+}
+function playerGround(p,lv,dispel){
+  const world=ensureCombatWorld();
+  const e=dispel?{ground:'clear',radius:1}:{ground:'land',radius:3+Math.floor((lv-1)/2),secs:120+45*lv};
+  const result=resolveGround(p,world,G.battles,e);
+  result.msg=(dispel?'🪄 [간반테인] ':'🌐 [랜드 프로텍터 Lv.'+lv+'] ')+result.msg;
+  return result;
+}
 // 공격 마법(pre-re): pct = 1타 배율 %, hits = 모두 맞았을 때의 타수, rolls = 상태이상을 굴리는 횟수(운석·번개 줄기 수).
 // 마법 방어는 타격마다 뺀다. split: 대상 수로 나눈다. area: 노린 적 둘레 칸 수. all: 전투 중인 모두. 기준표: reference의 magic-skill.json
 const byLv=(list,lv)=>list[Math.min(lv,list.length)-1];
@@ -2055,7 +2122,7 @@ function areaTarget(m){
 function spellTargets(name,t){
   const spell=SPELLS[name];
   const list=spell.area?itemTargets(t,spell.area,t):spell.all?G.battles.filter(m=>m.currentHp>0):[t];
-  return list.filter(m=>(areaTarget(m)||reachesHidden(name))&&(!spell.only||spell.only(m))&&!(spell.skipFrozen&&mobHeldBy(m)==='freeze')); // 이미 언 적은 때리지 않는다
+  return list.filter(m=>!groundBlock(name,m)&&(areaTarget(m)||reachesHidden(name))&&(!spell.only||spell.only(m))&&!(spell.skipFrozen&&mobHeldBy(m)==='freeze')); // 이미 언 적은 때리지 않는다
 }
 // 한 타의 피해. count: 피해를 나눠 받는 적의 수, t: 노린 적
 function spellHit(name,lv,m,s,DB,count,t,rate){
@@ -2578,7 +2645,9 @@ function combatSkillBlock(name,skill,p,s,t){
   if((name==='앵콜'||SONGS.includes(name))&&!holdsInstrument(p)) return '악기나 채찍을 장착하세요.';
   if(name==='앵콜'){ const reason=encoreBlock(p)||combatSkillBlock(p.lastSong.name,DB.skills[p.lastSong.name],p,s,t); if(reason) return reason; }
   if(name==='니벨룽겐의 반지'&&s.weaponLevel!==4) return '4레벨 무기를 들어야 효과가 있습니다.';
-  if(name==='간반테인'&&!CANCEL_GROUNDS.some(k=>se[k])) return '해제할 지면 마법이 없습니다.';
+  const protectedArea=groundBlock(name,t);
+  if(protectedArea) return protectedArea;
+  if(name==='간반테인'&&!groundUnits(p,G.combatWorld,G.battles,1,true).length) return '해제할 지면 마법이 없습니다.';
   if(name==='정신구 한꺼번에 모으기'&&spheres>=5) return '기 구체가 이미 5개입니다.';
   if(name==='오버 트러스트'&&se.maxThrust) return '맥시멈 오버 트러스트가 유지 중입니다.';
   if(name==='풀 스트립'&&t&&(isBossType(t)||_mobHas(t,'fullStrip'))) return '이미 장비가 해제됐거나 면역인 적입니다.';
@@ -3252,7 +3321,7 @@ function tickPlants(p,DB,log,random=Math.random){
 }
 // 데몬스트레이션: 3×3칸 불길. 무기 공격력의 화속성 피해이며 공격용 카드는 걸리지 않는다
 function demonstrationHit(p,s,lv,center,DB){
-  const hit=landed('데몬스트레이션',s,G.battles.filter(m=>Math.abs((m.distance||1)-center)<=1),lv);
+  const hit=landed('데몬스트레이션',s,G.battles.filter(m=>!groundBlock('데몬스트레이션',m)&&Math.abs((m.distance||1)-center)<=1),lv);
   let sum=0;
   for(const m of hit){
     const damage=elemDmg(DB,'화속성',m,plainPhysicalDamage(skillAttack(p,s,m,DB)*(100+20*lv)/100,m,farShot(s),m.softDef,m.def));
