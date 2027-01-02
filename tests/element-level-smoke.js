@@ -49,5 +49,5 @@ assert.deepStrictEqual(['위스퍼', '고스트링', '오크 로드', '심연의
 [['item-effects.js', src], ['template.html', html]].forEach(([n, s]) => assert.strictEqual(s.match(/elementMatrix\s*(\)|\|\|[^;]*)?\[/), null, n + ': 속성표는 elemRate로만 읽는다'));
 assert.ok(html.includes('!autoMagicEffective(sn,t)') && src.includes('!t._immuneSkills?.[name]'));
 assert.ok(src.includes('elemRate(DB.elementMatrix,element,mobElem(m),mobElemLv(m))'));
-assert.ok(/"네이팜 발칸":\{[^\n]*effect\([^\n]*\{[^}]*skillElem\(DB,['"]염속성['"]/.test(html) && /"소울 스트라이크":[^\n]*skillElem\(DB,"염속성"/.test(html));
+assert.ok(/'네이팜 발칸':\{elem:'염속성'/.test(src) && /'소울 스트라이크':\{elem:'염속성'/.test(src) && src.includes('skillElem(DB,spell.elem,m)'));
 console.log('ALL TESTS PASS - element-level-smoke');

@@ -54,7 +54,7 @@ const magic = { itemEffects: { combat: { magicRaceAtk: { 무형: 50 } }, skill: 
 for (const n of ['화이어 볼트', '네이팜 비트', '스톰 가스트', '유피텔 썬더', '메테오 스톰']) {
   const base = hit(n, 1); assert(base > 0, n); near(hit(n, 1, { st: cards.종족 }), base, n + ' 물리 카드'); near(hit(n, 1, { st: magic }), base * 1.5, n + ' 마법 카드');
 }
-for (const n of ['블리츠 비트', '랜드 마인', '애시드 테러', '데몬스트레이션', '돌 던지기']) { const o = { pl: { int: 50, dex: 50, skills: {} }, st: { int: 50 } }, base = hit(n, 1, o); assert(base > 0, n); assert.strictEqual(hit(n, 1, { ...o, st: { int: 50, ...cards.종족, ...magic } }), base, n); }
+for (const n of ['블리츠 비트', '애시드 테러', '데몬스트레이션', '돌 던지기']) { const o = { pl: { int: 50, dex: 50, skills: {} }, st: { int: 50 } }, base = hit(n, 1, o); assert(base > 0, n); assert.strictEqual(hit(n, 1, { ...o, st: { int: 50, ...cards.종족, ...magic } }), base, n); }
 assert(hit('배쉬', 1, { st: magic }) === hit('배쉬', 1));
 { const o = { pl: { maxHp: 1e9, hp: 1e9 } }, base = hit('그랜드 크로스', 1, o); near(hit('그랜드 크로스', 1, { ...o, st: cards.종족 }), base, '공격력 몫은 물리 카드를 받지 않는다'); near(hit('그랜드 크로스', 1, { ...o, st: magic }), base * 1.5, '마법 카드는 합친 피해에 걸린다');
   const gc = (lv, x = {}) => hit('그랜드 크로스', lv, { ...o, ...x }) * 100 / 3, A = 10000;

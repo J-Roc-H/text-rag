@@ -25,7 +25,7 @@ for (const [id, key] of Object.entries(KEYS)) {
 function world(inv) {
   const G = { currentMap: 'tha_t12', battles: [], autoHunt: true, player: { inventory: inv, killCount: {} } }, logs = [];
   const getMap = (m) => (m === 'tha_t12' ? { displayName: '타나토스 타워 12층' } : maps[m]);
-  const api = new Function('G', 'DB', 'logEvent', 'notify', 'toggleHunt', 'log', 'getMap', 'mapKey', 'mapLabel', 'updateUI', 'logSep', 'renderMonsters', 'ensureCombatRecord', 'createCombatMonster', 'josa', 'logMvpAppear', 'recordCombatEvent', 'spawnMvpSlaves', 'updateContextActions',
+  const api = new Function('G', 'DB', 'logEvent', 'notify', 'toggleHunt', 'log', 'getMap', 'mapKey', 'mapLabel', 'updateUI', 'logSep', 'renderMonsters', 'ensureCombatRecord', 'createCombatMonster', 'josa', 'logMvpAppear', 'recordCombatEvent', 'joinOpeningFollowers', 'updateContextActions',
     extractFunction(html, 'function summonedForm(m){') + '\n' + extractBetween(html, 'const BOSS_SIGHT_CHANCE', 'function spawnMonsters(){')
     + '\nreturn { bossRoomLock, openBossRoom, spawnBossRoom, noteBossRoomKill, noteBossDefeat, syncBossRoom };')(
     G, DB, () => {}, () => {}, () => { G.autoHunt = !G.autoHunt; }, (m) => logs.push(m), getMap, (m) => m, (m) => m, () => api.syncBossRoom(G.player), () => {}, () => {}, () => {},

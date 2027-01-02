@@ -135,7 +135,7 @@ function statsWithGrant(grantMap, learned) {
   const p = makePlayer('테스트무기 [1] <__soulgain>');
   p.sp = 50; p.maxSp = 100; p.skills = { '킬스킬': 1 };
   const t = { name: '테스트몬스터', emoji: '👻', race: '언데드', currentHp: 10, hp: 10, zeny: [0, 0] };
-  const G = { player: p, battles: [t], cooldowns: {}, autoHunt: false };
+  const G = { player: p, battles: [t], cooldowns: {}, autoHunt: true };
   const logs = runUseSkill(DB, G, '킬스킬');
   assert.strictEqual(p.sp, 50 - 5 + 15, 'D: 실제 useSkill() 처치 경로에서 soulgain SP 회복(-5 spCost +15 soulgain)');
   assert.ok(logs.some(l => l.msg.includes('소울게인')), 'D: 실제 실행 로그에 소울게인 표시');

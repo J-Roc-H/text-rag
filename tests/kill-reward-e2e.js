@@ -24,7 +24,7 @@ const assert=require('node:assert/strict');
    G.autoHunt=auto; G.currentMap='prt_fild08'; G.battles=hps.map(h=>mk(h)); G.combatWorld=null; G.combatRecord=null; G.cooldowns={}; G.pendingManualOverride=null;
    p.statusEffects={}; p.hp=p.maxHp=1e6; p.sp=500; p.totalKills=0; p.killCount={};
    const exp=p.records?.totalExp??0, zeny=p.records?.totalZeny??0, real=Math.random; Math.random=()=>0.3;
-   try{ if(!auto) useSkill(skill); else { if(skill) G.pendingManualOverride={type:'skill',name:skill}; let n=0; do processTurn(); while(G.combatWorld?.cast&&++n<50); } } finally { Math.random=real; }
+   try{ if(!auto){ G.autoHunt=true; useSkill(skill); processTurn(); } else { if(skill) G.pendingManualOverride={type:'skill',name:skill}; let n=0; do processTurn(); while(G.combatWorld?.cast&&++n<50); } } finally { Math.random=real; }
    return [p.totalKills,p.killCount['포링']||0,p.records.totalExp-exp,p.records.totalZeny-zeny,G.battles.length];
   };
   const r={

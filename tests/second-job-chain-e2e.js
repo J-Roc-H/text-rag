@@ -16,7 +16,7 @@ const assert=require('node:assert/strict');
   const p=G.player,rand=Math.random;
   Math.random=()=>0.2;
   function setup(job,weapon,name,lv,extra={}){
-   Object.assign(G,{autoHunt:false,battles:[],combatWorld:null,combatRecord:null,skillTiers:null,cooldowns:{},pendingManualOverride:null});
+   Object.assign(G,{autoHunt:false,battles:[],combatWorld:null,combatRecord:null,skillTiers:null,cooldowns:{},actionUntil:0,pendingManualOverride:null});
    Object.assign(p,{job,baseLv:70,jobLv:40,skills:{[name]:lv},equip:{무기:weapon},hotbar:{q:{type:'skill',name}},
     int:40,dex:40,agi:15,str:30,luk:30,vit:20,inventory:{화살:10},statusEffects:{},
     options:{huntStyle:'immediate',hpPotPct:0,spPotPct:0}});
@@ -45,13 +45,13 @@ const assert=require('node:assert/strict');
   step();
   r.changedTarget=p.sp;
   setup('몽크','메이스','축기',2);
-  useSkill('축기');G.cooldowns={};useSkill('축기');G.cooldowns={};useSkill('축기');
+  for(let i=0;i<3;i++){useSkill('축기');G.cooldowns={};G.actionUntil=0;}
   r.charge=[p.sp,p.statusEffects.spiritSphere];
   setup('몽크','메이스','폭기',5);
   p.statusEffects.spiritSphere=4;
   useSkill('폭기');
   r.low=[p.sp,p.statusEffects.spiritSphere];
-  p.statusEffects.spiritSphere=5;useSkill('폭기');
+  p.statusEffects.spiritSphere=5;G.actionUntil=0;useSkill('폭기');
   r.fury=[p.sp,p.statusEffects.spiritSphere??0,calcStats().spRegen];
   setup('크루세이더','블레이드','쉴드 차지',5);
   useSkill('쉴드 차지');step();r.noShield=p.sp;
@@ -68,12 +68,12 @@ const assert=require('node:assert/strict');
   p.inventory.염산병=1;cast();r.acid=[p.sp,p.inventory.염산병||0];
   setup('바드','바이올린','뮤지컬 스트라이크',5);
   p.inventory={};step();r.noArrow=p.sp;
-  p.inventory.화살=2;cast();r.song=[p.sp,p.inventory.화살];
+  p.inventory.화살=2;G.pendingManualOverride={type:'skill',name:'뮤지컬 스트라이크'};cast();r.song=[p.sp,p.inventory.화살];
   const enemy=setup('댄서','슈메티','비명지르기',5);
   step();r.dance=[p.sp,!!p.statusEffects.scream&&!enemy.statusEffects.stun];
   setup('세이지','스태프','오토 스펠',4);
   step();r.noSpell=p.sp;
-  p.skills['콜드 볼트']=7;step();step();
+  p.skills['콜드 볼트']=7;cast();step();
   r.spell=[p.sp,65-Math.floor(skillSpCost(DB.skills['콜드 볼트'],3,calcStats())*2/3),p.statusEffects.autoSpell.turns];
   const target=setup('세이지','스태프','디스펠',5);
   p.inventory['옐로우 젬스톤']=2;

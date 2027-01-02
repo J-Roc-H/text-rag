@@ -94,6 +94,24 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 | 짝 확인 | 한글화 표의 원작 ID와 공격력·방어력·무게·슬롯·레벨·가격 대조. `나간`·`날개 지팡이`·`불꽃의 기타`는 이름·공격력·가격으로 확인 |
 | 쓰는 곳 | `tools/build_equip_effects.py` -> `source/data/db-items.json`, `tests/equip-canon-audit-test.py`가 대조한다 |
 
+## magic-skill.json (2027-01-02 추가)
+
+공격 마법 21종의 배율 · 타수 · 시전 · 대기. 출처와 커밋은 파일 안 `_source` · `_commit`. 게임 값은 `source/item-effects.js`의 `SPELLS` · `SECOND_CASTS`이고 `tests/magic-skill-canon-smoke.js`가 대조한다.
+
+## cast-time.json (2027-01-02 추가)
+
+공격 마법이 아닌 스킬 가운데 `SECOND_CASTS`에 있는 90종의 시전 · 대기 · 그 스킬만의 재사용 대기(`cooldownMs`)와 DEX · 장비 · 상태를 무시하는 표시. `tests/cast-time-canon-smoke.js`가 대조한다. 효과가 아직 게임식이라 게임만의 대기(`cooldown:`)를 남긴 25종은 `tests/skill-wait-canon-smoke.js`의 `KEEP`에 있다.
+
+## mob-slaves.json (2027-01-02 추가)
+
+| 항목 | 값 |
+|---|---|
+| source | https://github.com/rathena/rathena `db/pre-re/mob_db.yml` |
+| commit | `e985006171d2eb320ee512a653f4c83aea3d81b6` |
+| 내용 | 다른 몬스터가 불러내지만 게임 도감에는 없는 몬스터의 능력치·드롭. 대부분 경험치와 드롭이 없는 소환판(`copy`). 기술은 mob-skills.json의 `mobs`에 같은 번호로 있다 |
+| 이름 | 같은 몬스터의 게임 이름. 한국 서버 이름을 확인하지 못한 것은 `namePending` |
+| 쓰는 곳 | `tools/build_mob_skills.py` -> `source/data/db-slaves.json`, `tests/follower-summon-canon-smoke.js`가 대조한다 |
+
 ## mob-skills.json (2026-12-31 추가, 2027-01-02 모든 기술로 넓힘)
 
 | 항목 | 값 |

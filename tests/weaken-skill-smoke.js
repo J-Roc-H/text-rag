@@ -6,23 +6,18 @@ const { html, extractFunction } = require('./_item-effect-harness');
 const src = fs.readFileSync(path.join(__dirname, '..', 'source', 'item-effects.js'), 'utf8').replace(/^\uFEFF/, '');
 const monsters = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'source', 'data', 'db-monsters.json'), 'utf8').replace(/^\uFEFF/, ''));
 const skill = (n) => { const i = html.indexOf(`"${n}":{ rank`); assert(i >= 0, n); return html.slice(i, html.indexOf('\n}}', i) + 3); };
-const NAMES = ['앵클 스네어', '클로즈 컨파인', '매혹의 윙크', '민첩성 감소', '스트립 헬름', '턴 언데드'];
+const NAMES = ['클로즈 컨파인', '매혹의 윙크', '민첩성 감소', '스트립 헬름', '턴 언데드'];
 let roll = 0, now = 1e6;
 const M = Object.assign(Object.create(Math), { random: () => roll }); ['floor', 'max', 'min', 'round', 'trunc', 'abs', 'pow'].forEach((k) => { M[k] = Math[k]; });
 const G = { battles: [] }, DB = { elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]) };
-const F = new Function('Math', 'G', 'DB', 'log', 'Date', src + '\nreturn { applyMobStatus, tickMobStatus, mobFlee, mobAgi, mobInt, mobCanCast, mobCanApproach, monsterAttackTime, mobMatk, ankleTarget, turnUndeadChance, debuffIsIdle, CHARM_RACES, _mobHas, skills: {' + NAMES.map(skill).join(',\n') + '} };')(M, G, DB, () => {}, { now: () => now });
+const F = new Function('Math', 'G', 'DB', 'log', 'Date', src + '\nreturn { applyMobStatus, tickMobStatus, mobFlee, mobAgi, mobInt, mobCanCast, mobCanApproach, monsterAttackTime, mobMatk, turnUndeadChance, debuffIsIdle, CHARM_RACES, _mobHas, skills: {' + NAMES.map(skill).join(',\n') + '} };')(M, G, DB, () => {}, { now: () => now });
 const mob = (o) => Object.assign({ name: '시험', lv: 50, hp: 1000, maxHp: 1000, currentHp: 1000, agi: 20, flee: 70, int: 50, dex: 50, luk: 10, vit: 10, mdef: 0, race: '인간형', element: '무속성', distance: 5, statusEffects: {} }, o);
 const P = () => ({ baseLv: 80, luk: 1, statusEffects: {} }), S = { int: 60, luk: 30, dex: 50, matk: 100 };
 const cast = (n, t, lv, r = 0, all) => { roll = r; G.battles = all || [t]; const p = P(), out = F.skills[n].effect(p, S, t, lv); return { p, t, out, se: t.statusEffects }; };
 const sec = (m, n) => { now += n * 1000; F.tickMobStatus(m, () => {}); };
 const near = (a, b) => assert(Math.abs(a - b) < 1e-9, a + ' ≠ ' + b);
 
-// 1. 앵클 스네어: 가장 가까이 다가온 적 하나만, 20초 × (1 - AGI/200), 보스형 1/5, 최소 30ms × (레벨+100)
-{ const a = mob({ distance: 1 }), b = mob({ distance: 3 }), c = mob({ distance: 5 }); cast('앵클 스네어', a, 5, 0, [a, c, b]);
-  assert.deepStrictEqual([a, b, c].map((m) => m.statusEffects.ankle || 0), [0, 18, 0]); assert(!F.mobCanApproach(b) && F.mobCanApproach(c));
-  sec(b, 5); sec(b, 5); assert.strictEqual(b.statusEffects.ankle, 8); sec(b, 5); sec(b, 5); assert(F.mobCanApproach(b), '풀리면 다시 다가온다'); }
-assert.strictEqual(cast('앵클 스네어', mob({ bossType: '보스형', agi: 0 }), 5).se.ankle, 5, '보스형 4초 → 최소 5.4초'); assert.strictEqual(cast('앵클 스네어', mob({ agi: 200 }), 5).se.ankle, 5);
-assert.strictEqual(cast('앵클 스네어', mob({ distance: 1 }), 5).out.type, 'miss');
+// 1. 앵클 스네어는 trap-canon-smoke.js
 // 2. 클로즈 컨파인: 붙은 적과 10초
 { const r = cast('클로즈 컨파인', mob({ distance: 1 }), 1); assert.strictEqual(r.se.confine, 10); assert.deepStrictEqual(r.p.statusEffects.confined, { turns: 10 }); const q = cast('클로즈 컨파인', mob(), 1); assert(!q.se.confine && !q.p.statusEffects.confined); }
 assert(html.includes('if(se.confined) skillFlee+=10;') && html.includes("_mobHas(m,'confine'))) delete p.statusEffects.confined"));
@@ -45,6 +40,6 @@ for (const n of ['클로즈 컨파인', '민첩성 감소', '스트립 헬름'])
 { const u = (hp, lv, s) => F.turnUndeadChance(P(), s || S, mob({ currentHp: hp }), lv); near(u(1000, 10), 0.37); near(u(500, 10), 0.47); near(u(1, 10), 0.57); near(u(1, 10, { int: 500, luk: 99 }), 0.7); near(u(1000, 1), 0.19); }
 { const t = mob({ element: '불사속성' }); cast('턴 언데드', t, 10, 0.36); assert.strictEqual(t.currentHp, 0); const q = mob({ element: '불사속성' }); cast('턴 언데드', q, 10, 0.38); assert(q.currentHp > 0 && q.currentHp < 1000); }
 // 7. 자동 사냥은 소용없는 약화 스킬을 고르지 않는다. 전투가 읽지 않는 옛 표시는 남지 않는다
-{ const t = mob({ race: '동물', distance: 1 }); for (const n of ['앵클 스네어', '매혹의 윙크', '턴 언데드']) assert(F.debuffIsIdle(n, t, [t]), n); for (const n of ['민첩성 감소', '스트립 헬름', '클로즈 컨파인', '배쉬']) assert(!F.debuffIsIdle(n, t, [t]), n); }
+{ const t = mob({ race: '동물', distance: 1 }); for (const n of ['매혹의 윙크', '턴 언데드']) assert(F.debuffIsIdle(n, t, [t]), n); for (const n of ['민첩성 감소', '스트립 헬름', '클로즈 컨파인', '배쉬']) assert(!F.debuffIsIdle(n, t, [t]), n); }
 assert.strictEqual(html.split('debuffIsIdle(sn,t,G.battles)').length - 1, 2, '공격과 강화 스킬을 고르는 두 곳'); assert(!/rooted|slowAgi/.test(html + src));
-console.log('OK - 약화 스킬 5종과 턴 언데드 확률');
+console.log('OK - 약화 스킬 4종과 턴 언데드 확률');

@@ -210,8 +210,9 @@ function runUseSkill(DB, G, name) {
     'queueManualCombatOverride', 'spawnDmg', 'gainBaseExp', 'getJobLvCap', 'addZoneKill', 'noteBossDefeat',
     'idleTrack', 'returnerMult', 'rollDrops', 'checkQuestKill', 'checkJobQuestKill',
     'logSep', 'updateUI', 'applyCardSkillBonus', 'applyCardKillGain', 'getCardExpMul', 'triggerSkillCardUse', 'playerHeldBy', 'isBerserk',
-    'const awardKillReward = () => {};\n' + consumeMatsSrc + '\n' + skillItemCostSrc + '\n' +
+    'const awardKillReward = () => {}, logSkillAction = (name, lv, r) => { if (r) log(r.msg, r.type); };\n' + consumeMatsSrc + '\n' + skillItemCostSrc + '\n' +
       html.slice(html.indexOf('const MAGIC_JOB_CODES ='),html.indexOf('function isMagicJobCode')) + extractFunction(html,'function isMagicJobCode(') + '\n' +
+      itemEffectsSrc.slice(itemEffectsSrc.indexOf('var TRAPS = {'),itemEffectsSrc.indexOf('// 턴 언데드 즉사 확률')) + '\n' +
       extractFunction(itemEffectsSrc, 'function skillCastReduction(') + '\n' + itemEffectsSrc.slice(itemEffectsSrc.indexOf('const CP_SLOTS=')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('function bowSkillBlock('),itemEffectsSrc.indexOf('function weaponSize(')) + '\n' +
@@ -231,6 +232,7 @@ function runUseSkill(DB, G, name) {
     new Function(itemEffectsSrc + '\nreturn playerHeldBy;')(),
     new Function(itemEffectsSrc + '\nreturn isBerserk;')()
   );
+  if (G.autoHunt === undefined) G.autoHunt = true; // 멈춘 전투에서는 공격 스킬을 쓸 수 없다
   useSkillFn(name);
   return logs;
 }

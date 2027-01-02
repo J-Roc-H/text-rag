@@ -19,8 +19,8 @@ const i = html.indexOf("const SKILL_GEMS="), j = html.indexOf('// [제조·파�
 const c0 = html.indexOf('function consumeMats(p, mats) {'), logs = [], G = {};
 const consume = html.slice(c0, html.indexOf('\n}', c0) + 2);
 let now = 1e6;
-const F = new Function('DB', 'G', 'log', 'Date', '_mobHas', 'removableBuffs', consume + '\n' + html.slice(i, j) + '\nreturn { skillItemCost, canUseSkillItemCost, commitSkillItemCost, refundSkillItemCost, isSkillMaterial, materialSkillIdle, noteSkillMaterial };')(
-  { skills }, G, m => logs.push(m), { now: () => now }, (m, k) => (m.statusEffects || {})[k] > 0, m => Object.keys(m.statusEffects || {}).filter(k => k === 'rage'));
+const F = new Function('DB', 'G', 'log', 'Date', '_mobHas', 'removableBuffs', 'holyPrey', consume + '\n' + html.slice(i, j) + '\nreturn { skillItemCost, canUseSkillItemCost, commitSkillItemCost, refundSkillItemCost, isSkillMaterial, materialSkillIdle, noteSkillMaterial };')(
+  { skills }, G, m => logs.push(m), { now: () => now }, (m, k) => (m.statusEffects || {})[k] > 0, m => Object.keys(m.statusEffects || {}).filter(k => k === 'rage'), m => m.element === '불사속성' || m.race === '악마');
 const no = { itemEffects: { combat: {} } }, gem = { itemEffects: { combat: { noGemstone: true } } };
 const P = inv => ({ inventory: inv, skills: {}, statusEffects: {} });
 { const p = P({ '블루 젬스톤': 2 }), sk = skills['마그누스 엑소르시스무스'];
@@ -35,7 +35,7 @@ assert.deepStrictEqual(F.skillItemCost({}, skills['랜드 프로텍터'], gem), 
 // 3. 자동 사냥: 효과가 남았거나 들을 적이 없으면 아끼고, 재료가 없으면 1분에 한 번만 알린다
 { const p = P({}), m = { element: '무속성', statusEffects: {} }, idle = (n, t = m) => F.materialSkillIdle(n, p, t, [t]);
   assert(!idle('세이프티 월') && !idle('볼케이노') && !idle('베넘 더스트') && !idle('스톤 커스')); p.statusEffects = { safetyWall: {}, volcano: {} }; assert(idle('세이프티 월 (프리스트)') && idle('볼케이노') && !idle('델쥬르'));
-  assert(idle('마그누스 엑소르시스무스') && !idle('마그누스 엑소르시스무스', { element: '불사속성' })); assert(idle('디스펠') && !idle('디스펠', { statusEffects: { rage: 1 } }));
+  assert(idle('마그누스 엑소르시스무스') && !idle('마그누스 엑소르시스무스', { element: '불사속성' }) && !idle('마그누스 엑소르시스무스', { race: '악마' })); p.statusEffects.magnus = {}; assert(idle('마그누스 엑소르시스무스', { element: '불사속성' }), '펼쳐진 동안은 다시 쓰지 않는다'); assert(idle('디스펠') && !idle('디스펠', { statusEffects: { rage: 1 } }));
   m.statusEffects = { poison: 5, stoneWait: 2 }; assert(idle('베넘 더스트') && idle('스톤 커스')); }
 F.noteSkillMaterial('생츄어리', skills['생츄어리'], P({}), no); F.noteSkillMaterial('생츄어리', skills['생츄어리'], P({}), no); assert.strictEqual(logs.length, 1); assert(logs[0].includes('블루 젬스톤 1개')); now += 61000; F.noteSkillMaterial('생츄어리', skills['생츄어리'], P({}), no); assert.strictEqual(logs.length, 2);
 assert(html.includes('debuffIsIdle(sn,t,G.battles)||materialSkillIdle(sn,p,t,G.battles)'));

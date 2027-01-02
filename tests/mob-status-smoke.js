@@ -135,7 +135,7 @@ Object.values(items).forEach(v => { if (v.hitEffect && F.MOB_STATUS_DEF[v.hitEff
   assert.ok(gust({ mdef: 30 }, 0.99).statusEffects.freeze > 0, '150%라 MDEF 30까지는 확정'); assert.ok(!gust({ mdef: 50 }, 0.76).statusEffects.freeze);
   assert.ok(!gust({ bossType: '보스형' }, 0).statusEffects.freeze);
   { const m = gust({}, 0), hp = m.currentHp; cast('스톰 가스트', m, 10); cast('프로스트 노바', m, 10); assert.strictEqual(m.currentHp, hp, '언 적은 때리지 않음'); assert.ok(m.statusEffects.freeze); }
-  const met = r => { const m = mob({ luk: 0 }); cast('메테오 스톰', m, 10, r); return m.statusEffects.stun || 0; };
+  const met = r => { const m = mob({ luk: 0, hp: 1e6, currentHp: 1e6 }); cast('메테오 스톰', m, 10, r); return m.statusEffects.stun || 0; };
   assert.strictEqual(met(0.29), 5); assert.strictEqual(met(0.31), 0);
 }
 assert.strictEqual(html.match(/elementMatrix\[[^\]]+\]\[[^\]]+\]\s*\|\|\s*100/), null, '0배 속성을 100%로 바꾸는 ||100 금지');

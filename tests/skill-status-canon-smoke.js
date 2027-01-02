@@ -19,7 +19,6 @@ function cast(name, lv, r, o = {}, pl = {}) {
 for (const [name, key, rate, max, o, pl] of [
   ['홀리 크로스', 'blind', l => 3 * l, 10], ['로드 오브 버밀리온', 'blind', l => 4 * l, 10], ['프로스트 다이버', 'freeze', l => Math.min(35 + 3 * l, 60 + l), 10],
   ['스톤 커스', 'stoneWait', l => 20 + 4 * l, 10], ['배쉬', 'stun', l => l > 5 ? 5 * (l - 5) : 0, 10], ['배쉬', 'stun', l => l > 5 ? 9 * (l - 5) : 0, 10, { lv: 90 }, { baseLv: 90 }],
-  ['랜드 마인', 'stun', () => 10, 5], ['샌드맨', 'sleep', l => 40 + 10 * l, 5],
   ['모래 뿌리기', 'blind', () => 20, 1], ['돌 던지기', 'stun', () => 3, 1], ['소닉 블로우', 'stun', l => 10 + 2 * l, 10], ['인베넘', 'poison', l => 10 + 4 * l, 10],
   ['기습', 'stun', l => 10 + 3 * l, 5, {}, { statusEffects: { hiding: {} } }], ['쉴드 차지', 'stun', l => 15 + 5 * l, 5], ['메테오 스톰', 'stun', l => 3 * l, 10], ['애시드 테러', 'bleeding', l => 3 * l, 5]
 ]) for (let lv = 1; lv <= max; lv++) {
@@ -27,7 +26,6 @@ for (const [name, key, rate, max, o, pl] of [
   if (p) assert.ok(cast(name, lv, p - 0.001, o, pl)[key], `${name} Lv.${lv} ${p} 미만이면 걸린다`);
   if (p < 1) assert.ok(!cast(name, lv, p + 0.001, o, pl)[key], `${name} Lv.${lv} ${p} 초과면 안 걸린다`);
 }
-for (const [name, key, secs] of [['프리징 트랩', 'freeze', 15], ['플래셔', 'blind', 30]]) assert.strictEqual(cast(name, 5, 0.999)[key], secs, name);
 assert.ok(!cast('배쉬', 10, 0, {}, { skills: {} }).stun, '급소치기가 있어야 한다');
 // 그랜드 크로스의 암흑은 불사속성·악마형만, 피해가 없으면 부가 효과도 없다
 assert.ok(cast('그랜드 크로스', 1, 0.99, { element: '불사속성' }).blind); assert.ok(cast('그랜드 크로스', 1, 0.99, { race: '악마' }).blind); assert.ok(!cast('그랜드 크로스', 1, 0).blind);

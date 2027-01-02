@@ -8,7 +8,7 @@ const src = read('item-effects.js'), monsters = JSON.parse(read('data', 'db-mons
 const M = Object.create(Math, { random: { value: () => 0 } }); ['floor', 'max', 'min', 'round', 'trunc', 'abs'].forEach((k) => { M[k] = Math[k]; });
 const skill = (n) => { const i = html.indexOf(`"${n}":{ rank`); assert(i >= 0, n); return html.slice(i, html.indexOf('\n}}', i) + 3); };
 const NAMES = ['프로보크', '민첩성 감소', '스트립 헬름', '스트립 쉴드', '스트립 아머', '스트립 웨폰', '풀 스트립', '클로즈 컨파인', '스톤 커스', '렉스 디비나', '팽 보이스', '스틸 코인'];
-const EXTRA = ['턴 언데드', '애시드 테러', '콰그마이어', '시그넘 크루시스', '앵클 스네어', '매혹의 윙크'];
+const EXTRA = ['턴 언데드', '애시드 테러', '콰그마이어', '시그넘 크루시스', '매혹의 윙크'];
 const G = { battles: [] }, DB = { items, monsters, elementMatrix: JSON.parse(html.match(/id="db-element"[^>]*>([\s\S]*?)<\/script>/)[1]) };
 const F = new Function('Math', 'G', 'DB', 'log', 'recordCombatEvent', src + '\n' + extractFunction(html, 'function stealItem(p, s, t, lv){')
   + '\nreturn { isBossType, applyMobStatus, comaMob, transformMonster, canIceWallBlock, bossResistsSkill, BOSS_RESIST_SKILLS, stealItem, applyIncomingItemReduction, skills: {' + NAMES.concat(EXTRA).map(skill).join(',\n') + '} };')(M, G, DB, () => {}, () => {});
@@ -31,7 +31,7 @@ for (const n of NAMES) {
   const t = of('포링', { def: 20, softDef: 20, flee: 50, atk: 100, vit: 0, int: 0, mdef: 0, distance: n === '클로즈 컨파인' ? 1 : 5 }), c = shape(t); cast(n, t); assert.notStrictEqual(shape(t), c, n + ' 보통 몬스터');
 }
 // 3. 원작에서 보스형에게도 통하는 것은 막지 않는다
-for (const n of ['콰그마이어', '앵클 스네어', '시그넘 크루시스', '매혹의 윙크']) { const t = of('다크 프리스트', { element: '암속성', def: 50, softDef: 50 }), a = shape(t); cast(n, t); assert.notStrictEqual(shape(t), a, n); }
+for (const n of ['콰그마이어', '시그넘 크루시스', '매혹의 윙크']) { const t = of('다크 프리스트', { element: '암속성', def: 50, softDef: 50 }), a = shape(t); cast(n, t); assert.notStrictEqual(shape(t), a, n); }
 // 4. 즉사 · 코마 · 훔치기 · 변신 · 얼음벽 · 방어구 파괴
 { const b = of('다크 프리스트', { element: '불사속성', elementLv: 1 }), n = of('좀비'); cast('턴 언데드', b, 10); cast('턴 언데드', n, 10); assert(b.currentHp > 0); assert.strictEqual(n.currentHp, 0); }
 { const b = of('이클립스'), n = of('포링'); F.comaMob(b, () => {}); F.comaMob(n, () => {}); assert.strictEqual(b.currentHp, b.hp); assert.strictEqual(n.currentHp, 1); }

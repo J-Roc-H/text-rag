@@ -100,7 +100,7 @@ function statsWithSpCostMul(mul) {
   const DB = makeDB({});
   const p = makePlayer(null); p.dex = 1;
   const s = runCalcStats(DB, { player: p });
-  assert.strictEqual(s.castReduction, Math.min(1.0, s.dex / 150), 'CAST A: 아이템 효과 없으면 순수 DEX 공식 그대로');
+  assert.ok(Math.abs(s.castReduction - s.dex / 150) < 1e-9, 'CAST A: 아이템 효과 없으면 순수 DEX 공식 그대로');
   console.log('OK - CAST A: 효과 없음, 기존 DEX 공식과 동일');
 }
 
@@ -110,8 +110,8 @@ function statsWithSpCostMul(mul) {
   const p = makePlayer('테스트무기 [1] <__cast>'); p.dex = 1;
   const s = runCalcStats(DB, { player: p });
   const before = runCalcStats(makeDB({}), { player: makePlayer('테스트무기') });
-  assert.strictEqual(s.castReduction, Math.min(1.0, before.castReduction + 0.2), 'CAST B: item castReduction(0.2)이 정확히 가산');
-  console.log('OK - CAST B: item castReduction 단독 정확히 가산');
+  assert.ok(Math.abs(1 - s.castReduction - (1 - before.castReduction) * 0.8) < 1e-9, 'CAST B: 남은 시전에 0.8을 곱한다');
+  console.log('OK - CAST B: item castReduction 단독');
 }
 
 // ── CAST C. DEX + item ──
@@ -119,8 +119,8 @@ function statsWithSpCostMul(mul) {
   const DB = makeDB({ '__cast 카드': { type: '카드', castReduction: 0.1 } });
   const p = makePlayer('테스트무기 [1] <__cast>'); p.dex = 60; // dex/150 = 0.4
   const s = runCalcStats(DB, { player: p });
-  assert.strictEqual(s.castReduction, Math.min(1.0, 60 / 150 + 0.1), 'CAST C: DEX(0.4) + item(0.1) = 0.5');
-  console.log('OK - CAST C: DEX + item castReduction 정확히 합산');
+  assert.ok(Math.abs(s.castReduction - (1 - 0.6 * 0.9)) < 1e-9, 'CAST C: DEX와 장비는 서로 곱한다');
+  console.log('OK - CAST C: DEX x item castReduction');
 }
 
 // ── CAST D. 버프(브라기) + item ──
@@ -130,10 +130,12 @@ function statsWithSpCostMul(mul) {
   p.statusEffects.bragi = { castReduce: 0.15, delayReduce: 0.05 };
   const s = runCalcStats(DB, { player: p });
   const baseDex = Math.min(1.0, p.dex / 150 /* + jobBonus 등은 dex=1 novice라 0 */);
-  // 실제 계산 순서: DEX -> item -> bragi -> suffragium, 각 단계 min(1,...) 클램프.
-  // 항이 전부 음수가 아니므로 최종값은 min(1, dexPart+item+bragi)와 같다.
-  assert.strictEqual(s.castReduction, Math.min(1.0, baseDex + 0.1 + 0.15), 'CAST D: DEX+item+bragi 합산(버프 기존 동작 유지)');
-  console.log('OK - CAST D: 버프(브라기) + item castReduction 기존 동작대로 합산');
+  // 원작 skill_castfix · skill_castfix_sc: DEX x (1 - 장비 - 브라기) x (1 - 수프라기움)
+  assert.ok(Math.abs(1 - s.castReduction - (1 - baseDex) * 0.75) < 1e-9, 'CAST D: 장비와 브라기만 서로 더한다');
+  p.statusEffects.suffragium = { castReduce: 0.45 };
+  assert.ok(Math.abs(1 - runCalcStats(DB, { player: p }).castReduction - (1 - baseDex) * 0.75 * 0.55) < 1e-9, 'CAST D: 수프라기움은 곱한다');
+  p.dex = 150; assert.strictEqual(runCalcStats(DB, { player: p }).instantCast, true, 'DEX 150 무캐스팅');
+  console.log('OK - CAST D: 버프와 장비의 시전 단축');
 }
 
 // ── CAST E. 상한: 과도한 item reduction도 기존 clamp(최대 1.0, instantCast) 규칙 유지 ──
