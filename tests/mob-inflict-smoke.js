@@ -31,6 +31,13 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
     assert.ok(skills.every(e=>e.reach===1&&e.secs===60+15*e.v));
     assert.deepStrictEqual(skills.map(e=>e.rate).sort(),part==='Full'?[15,20,20]:[5,5,5]);
   }
+  const sight=rows.filter(e=>e.buff==='mobSight'), counter=rows.filter(e=>e.buff==='mobCounter'), webs=rows.filter(e=>e.web);
+  assert.deepStrictEqual([sight.length,counter.length,webs.length],[2,4,3]);
+  assert.ok(sight.every(e=>e.chase&&e.secs===10&&e.v===3&&e.rate===20));
+  assert.ok(counter.every(e=>e.secs===2&&e.rate===5&&e.v===5));
+  assert.equal(counter.filter(e=>e.angry).length,1);
+  assert.ok(webs.every(e=>e.reach===9&&e.secs===8&&e.delay===10));
+  assert.equal(webs.filter(e=>e.chase).length,1);
   const taunts=rows.filter(e=>e.releaseTarget);
   assert.equal(taunts.length,7);
   assert.ok(taunts.every(e=>e.chase&&e.rate===2&&e.delay===5));
@@ -59,7 +66,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
     if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
-    if (e.kind === 'only') assert.ok(e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
+    if (e.kind === 'only') assert.ok(e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
     if (e.kind === 'magic') assert.ok(e.mul > 0 || e.hpPct, m.name + e.skill);
     if (e.kind === 'misc') assert.ok(e.flat > 0 || e.boom, m.name + e.skill);
     if (!e.se && !e.oneOf) return;

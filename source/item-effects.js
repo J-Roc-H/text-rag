@@ -1081,6 +1081,7 @@ function mobAgi(m) { var b = mobBuff(m, 'mobIncAgi'); return Math.max(0, (m.agi 
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
 // 몬스터가 스스로 거는 강화(원작 NPC_* 등). m._buffs[이름] = {v:값, until:그 몬스터 시계(m._clock, 전투가 흐른 ms)}
 var MOB_BUFF_DEF = {
+  mobSight:['사이트','👁️'], mobCounter:['오토 카운터','⚔️'],
   mobSafetyWall: ['세이프티 월','🛡️'], mobEndure: ['인듀어','💪'],
   mobPower: ['파워 업', '💢'], mobAgile: ['어질리티 업', '💨'], mobKeep: ['키핑', '🧱'], mobBarrier: ['배리어', '🔰'], mobDefender: ['디펜더', '🛡'],
   mobStoneSkin: ['스톤 스킨', '🗿'], mobGuard: ['오토 가드', '🛡️'], mobReflect: ['리플렉트 쉴드', '🔄'], mobAssumptio: ['아숨프티오', '🕊️'], mobPneuma: ['뉴마', '🌫️'],
@@ -1355,7 +1356,7 @@ var PLAYER_MARKS = { decAgi: '민첩성 감소', quagmire: '콰그마이어', pr
 var DISPEL_KEYS = ['blessing', 'agility', 'angelus', 'concentration', 'gloria', 'imposMannus', 'magnificat', 'aspdBuff', 'thQuicken', 'spearQuicken', 'explosion', 'doubleCast', 'loudBang', 'maximizePower', 'weaponPerfect', 'overThrust',
   'ampMagic', 'suffragium', 'aspersio', 'flameLauncher', 'frostWeapon', 'lightningLoader', 'seismicWeapon', 'enchantPoison', 'endure', 'autoGuard', 'kyrie', 'devotion', 'defender', 'reflectShield',
   'diamondBody', 'energyCoat', 'poisonReact', 'slowPoison', 'assumptio', 'trueSight', 'windWalk', 'decAgi', 'quagmire', 'provoked', 'lexDoom'];
-function clearPlayerBad(p) { var se = p.statusEffects; if (se) PLAYER_BAD_KEYS.concat(STRIP_PARTS.map(part=>'strip'+part),Object.keys(PLAYER_MARKS)).forEach(function (k) { delete se[k]; }); }
+function clearPlayerBad(p) { var se = p.statusEffects; if (se) PLAYER_BAD_KEYS.concat('spiderWeb',STRIP_PARTS.map(part=>'strip'+part),Object.keys(PLAYER_MARKS)).forEach(function (k) { delete se[k]; }); }
 function applyPlayerMark(p, s, m, e, log, random) {
   var se = p.statusEffects, c = e.chance, secs = e.secs;
   if (e.mark === 'decAgi') { c += Math.floor(((m.lv || 1) + mobInt(m)) / 5); c -= c * Math.min(100, s.hardMDef || 0) / 100; secs -= secs * Math.min(100, s.hardMDef || 0) / 100; }
@@ -1383,7 +1384,7 @@ function rollMobInflict(m, chase, random, ctx) {
     if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
-    if (e.reach && (e.chase||e.ground||e.strip) && (m.distance || 1) > e.reach) continue;
+    if (e.reach && (e.chase||e.ground||e.strip||e.web) && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
@@ -1475,7 +1476,17 @@ function revealFoes(mobs,range){
   for(const m of found) delete m.conceal;
   return found.length?found.map(m=>m.name).join(', ')+' 은신 해제':'범위 안에 숨은 적 없음';
 }
+function mobCounterReady(p,m){
+  return mobBuff(m,'mobCounter')&&!mobHeldBy(m)&&!m.statusEffects?.stoneWait&&
+    (m.distance||1)<=(m.range||1)+1&&!(typeof homunFaces==='function'&&homunFaces(p,m));
+}
 function sightPulse(p,m){
+  const sight=mobBuff(m,'mobSight');
+  if(sight&&m.currentHp>0&&(m.distance||1)<=sight.v&&isHidden(p)){
+    const name=p.statusEffects.hiding?'하이딩':'클로킹';
+    revealPlayer(p);
+    log('👁️ ['+m.name+'의 사이트] '+name+' 해제 · '+(m.distance||1)+'칸 거리에서 발각','warning battle-event');
+  }
   if(p.statusEffects?.sight&&m.conceal&&(m.distance||1)<=3)
     log('👁️ [사이트] '+revealFoes([m],3),'combat battle-event lg-detail');
 }
@@ -1523,6 +1534,11 @@ function castMobSelf(m, e, log, random) {
     var b = { v: e.v, until: (who._clock || 0) + e.secs * 1000 };
     if (e.buff === 'mobElement') b.lv = e.lv === 1 ? 1 + Math.floor(random() * 4) : Math.min(4, e.lv || 1);
     (who._buffs || (who._buffs = {}))[e.buff] = b;
+    if(e.buff==='mobSight'||e.buff==='mobCounter'){
+      const note=e.buff==='mobSight'?e.v+'칸 안의 은신 감지':((m.range||1)+1)+'칸 안에서 평타 1회 차단 후 반격';
+      log(MOB_BUFF_DEF[e.buff][1]+' '+tag+e.secs+'초간 '+note,'warning battle-event');
+      return 0;
+    }
     if(e.buff==='mobSafetyWall'||e.buff==='mobEndure'){
       const note=e.buff==='mobSafetyWall'?'근접 공격 '+b.v+'회 차단':'피격 경직 무시 · 마법 방어 +'+b.v;
       log(MOB_BUFF_DEF[e.buff][1]+' '+tag+note+' · '+e.secs+'초','combat battle-event lg-detail');
@@ -1694,7 +1710,30 @@ function stripEquipment(p,s,m,e,write,random=Math.random){
   note(names+' <span style="white-space:nowrap">가방으로 이동</span> · '+Math.round(ms/1000)+'초간 '+parts+' 착용 불가 · '+odds);
   return true;
 }
+// 거미줄은 겹마다 독립적으로 만료된다. 불에 닿으면 먼저 끝날 한 겹만 태운다.
+function updateWeb(se,layers){
+  if(!layers.length){delete se.spiderWeb;return;}
+  layers.sort((a,b)=>a-b);
+  se.spiderWeb={layers,until:layers[layers.length-1]};
+}
+function burnWeb(p,damage,log){
+  const se=p.statusEffects;
+  if(!se?.spiderWeb||damage<=0) return damage;
+  const left=se.spiderWeb.layers.slice(1);
+  updateWeb(se,left);
+  log('🔥 [스파이더 웹] 화속성 피해 2배 · '+damage+' → '+damage*2+' · '+(left.length?left.length+'겹 남음':'이동 제한 해제'),'warning battle-event');
+  return damage*2;
+}
 function castMobInflict(p, s, m, e, DB, log, random) {
+  if(e.web){
+    const se=p.statusEffects||(p.statusEffects={}), layers=se.spiderWeb?.layers||[];
+    const tag='🕸️ <b>['+m.name+'의 스파이더 웹]</b> ';
+    if(layers.length>=3){log(tag+'이미 3겹 · 추가 효과 없음','warning battle-event');return;}
+    const secs=e.secs*(layers.length===1?2:1);
+    updateWeb(se,[...layers,Date.now()+secs*1000]);
+    log(tag+se.spiderWeb.layers.length+'겹 · '+Math.ceil((se.spiderWeb.until-Date.now())/1000)+'초간 이동 불가 · 회피 50% 감소 · 화속성 피해 2배','warning battle-event');
+    return;
+  }
   if(e.se==='orcish'){
     const effects=p.statusEffects||(p.statusEffects={});
     if(!PLAYER_BAD_KEYS.some(k=>effects[k])) p._badAt=Date.now();
@@ -1754,6 +1793,11 @@ function wakePlayer(p, DB, log) {
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
 function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   var se = p.statusEffects || {};
+  if(se.spiderWeb&&se.spiderWeb.layers[0]<=now){
+    const left=se.spiderWeb.layers.filter(end=>end>now);
+    updateWeb(se,left);
+    log('🕸️ [스파이더 웹] '+(left.length?left.length+'겹 남음':'이동·회피 회복 · 화속성 약점 종료'),'system battle-event');
+  }
   const expired=new Map();
   for(const part of STRIP_PARTS){
     const k='strip'+part, effect=se[k];

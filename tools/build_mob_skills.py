@@ -150,6 +150,9 @@ def effect(name, lv, d):
     # ganbantein.cpp는 splash 값을 bool로 받아 실제 반경은 1칸이다.
     if name == 'HW_GANBANTEIN': return dict(skill='간반테인', kind='self', ground='clear', radius=1)
     if name == 'SA_LANDPROTECTOR': return dict(skill='랜드 프로텍터', kind='self', ground='land', radius=3+(lv-1)//2, secs=num(at(d['duration1'],lv)/1000))
+    if name == 'MG_SIGHT': return dict(skill='사이트', kind='self', buff='mobSight', v=at(d['splash'],lv), secs=num(at(d['duration1'],lv)/1000))
+    if name == 'KN_AUTOCOUNTER': return dict(skill='오토 카운터', kind='self', buff='mobCounter', v=lv, secs=num(at(d['duration1'],lv)/1000))
+    if name == 'PF_SPIDERWEB': return dict(skill='스파이더 웹', kind='only', web=True, groundCast='target', reach=at(d['range'],lv), secs=num(at(d['duration2'],lv)/1000))
     if name == 'NPC_PROVOCATION': return dict(skill='도발', kind='self', releaseTarget=True)
     if name in ('RG_STRIPARMOR', 'RG_STRIPWEAPON', 'ST_FULLSTRIP'):
         skill, part = {'RG_STRIPARMOR': ('스트립 아머', 'Armor'), 'RG_STRIPWEAPON': ('스트립 웨폰', 'Weapon'),
