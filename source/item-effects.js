@@ -1913,7 +1913,32 @@ function hiddenStrike(p,s,t,reserve){
       &&(n==='기습'?itemTargets(t,1).length>0:(t.distance||1)<=lv+2);
   })||'';
 }
+// 교전의 거리축에서 캐릭터 앞 한 칸만 사용한다. 발동과 반환은 서로 배타적이다.
+function triggerSkidTrap(world,m){
+  const lv=world.skidTrap.lv, from=m.distance||1;
+  delete world.skidTrap;
+  const moved=knockBack(m,5+lv);
+  return moved?`${m.name} ${moved}칸 밀림 · 거리 ${from} → ${m.distance}`:`${m.name} 밀려나지 않음 · 함정 소모`;
+}
+function recoverSkidTrap(p,world){
+  delete world.skidTrap;
+  const key='설치용 트랩';
+  p.inventory[key]=(p.inventory[key]||0)+1;
+  return '스키드 트랩 회수 · 설치용 트랩 +1 (보유 '+p.inventory[key]+'개)';
+}
+function expireSkidTrap(p,world){
+  if(world?.skidTrap&&Date.now()>=world.skidTrap.until)
+    log('시간 만료 · '+recoverSkidTrap(p,world),'combat battle-event');
+}
 function combatSkillBlock(name,skill,p,s,t){
+  if(name==='스키드 트랩'){
+    if(!t) return '전투 중에만 설치할 수 있습니다.';
+    if(G.combatWorld?.skidTrap) return '이미 스키드 트랩이 대기 중입니다.';
+  }
+  if(name==='리무브 트랩'||name==='스프링 트랩'){
+    if(!t||!G.combatWorld?.skidTrap) return '대기 중인 스키드 트랩이 없습니다.';
+    if(name==='스프링 트랩'&&!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
+  }
   const se=p.statusEffects||{}, spheres=se.spiritSphere||0;
   if(skill.shieldOnly&&!p.equip?.['방패']) return '방패를 장착하세요.';
   if((name==='앵콜'||SONGS.includes(name))&&!holdsInstrument(p)) return '악기나 채찍을 장착하세요.';

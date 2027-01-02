@@ -3073,9 +3073,13 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 헌터 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"스키드 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", itemCost:{"설치용 트랩":1}, maxLv:5, spCost:(l)=>10, cooldown:3000, emoji:"🪤", desc:"밀어내기 함정 설치.", effect(p,s,t,slv){
-  G.battles.forEach(m=>{ m.flee=Math.max(0,(m.flee||0)-slv*10); });
-  return {msg:`🪤 <b>[스키드 트랩 Lv.${slv}]</b> 함정 폭발! 적 밀려남!`, type:'system'};
+,"스키드 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", itemCost:{"설치용 트랩":1}, maxLv:5, spCost:(l)=>10, cooldown:3000, emoji:"🪤", desc:"앞 1칸에 하나만 설치. 먼저 닿은 적을 6~10칸 밀어냅니다. 미발동 시 만료·교전 종료 때 돌려받습니다.", effect(p,s,t,slv){
+  ensureCombatRecord();
+  const world=ensureCombatWorld(), seconds=360-60*slv;
+  world.skidTrap={lv:slv,until:Date.now()+seconds*1000};
+  const first=G.battles.find(m=>m.currentHp>0&&(m.distance||1)<=1);
+  const detail=first?triggerSkidTrap(world,first):`앞 1칸에 설치 · ${seconds}초 대기`;
+  return {msg:`🪤 <b>[스키드 트랩 Lv.${slv}]</b> ${detail}`, type:'combat'};
 }}
 ,"앵클 스네어":{ rank:2, job:"JOB_HNT", type:"액티브", itemCost:{"설치용 트랩":1}, maxLv:5, spCost:(l)=>12, cooldown:3000, req:{"스키드 트랩":1}, emoji:"🪤", desc:"가장 먼저 다가오는 적 하나의 발을 묶는다. 4×Lv초(AGI가 높으면 짧고 보스형은 1/5). 이미 붙은 적의 공격은 막지 못한다.", effect(p,s,t,slv){
   let m=ankleTarget(G.battles), secs=m?applyMobStatus(m,'ankle',{secs:slv*4,srcLv:p.baseLv,quiet:true}):0;
@@ -3128,11 +3132,12 @@ const DB_SKILLS = {
   });
   return {msg:`💣 <b>[랜드 마인 Lv.${slv}]</b> 지속성 폭발! 스턴 확률!`, type:'crit'};
 }}
-,"리무브 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:1, spCost:5, cooldown:1000, req:{"랜드 마인":1}, emoji:"🔧", desc:"내가 설치한 함정 회수.", effect(p,s,t,slv){
-  return {msg:`🔧 <b>[리무브 트랩]</b> 함정 회수 완료.`, type:'system'};
+,"리무브 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:1, spCost:5, cooldown:1000, req:{"랜드 마인":1}, emoji:"🔧", desc:"발동 전인 스키드 트랩을 회수해 설치용 트랩 1개를 돌려받습니다.", effect(p,s,t,slv){
+  return {msg:'🔧 <b>[리무브 트랩]</b> '+recoverSkidTrap(p,G.combatWorld),type:'combat'};
 }}
-,"스프링 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:2000, req:{"리무브 트랩":1}, emoji:"🦅", desc:"팔콘으로 함정 제거.", effect(p,s,t,slv){
-  return {msg:`🦅 <b>[스프링 트랩 Lv.${slv}]</b> 팔콘이 함정을 제거했습니다!`, type:'system'};
+,"스프링 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:2000, req:{"리무브 트랩":1}, emoji:"🦅", desc:"팔콘으로 대기 중인 스키드 트랩을 파괴합니다. 재료는 돌아오지 않습니다.", effect(p,s,t,slv){
+  delete G.combatWorld.skidTrap;
+  return {msg:'🦅 <b>[스프링 트랩]</b> 팔콘이 스키드 트랩 파괴 · 재료 반환 없음',type:'combat'};
 }}
 ,"스틸 크로우":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:10, spCost:0, req:{"블리츠 비트":5}, emoji:"🦅", desc:"팔콘 타격당 피해가 레벨마다 6 증가합니다.", effect:null }
 ,"팬타즈믹 애로우":{ rank:2, job:"JOB_HNT", type:"액티브", bowShot:true, freeShot:true, damageType:"physical", maxLv:1, spCost:10, cooldown:4000, emoji:"✨", desc:"화살 소모 없는 마법 화살. 3셀 넉백.", effect(p,s,t,slv){
@@ -3501,6 +3506,7 @@ function recordCombatEvent(type,detail){
 }
 function finishCombatRecord(reason){
   let rec=G.combatRecord; if(!rec) return;
+  if(G.combatWorld?.skidTrap) log('교전 종료 · '+recoverSkidTrap(G.player,G.combatWorld),'combat battle-event');
   rec.endedTick=G.combatTick||0; rec.endReason=reason||'complete';
   recordCombatEvent('combat_end',{reason:rec.endReason});
   let p=G.player; if(p){
@@ -3750,6 +3756,11 @@ function saveLocal(requireWrite=false){
   else delete G.player.offlineHunt;
   loadSlots();
   slots[activeSlot] = JSON.parse(JSON.stringify(G.player));
+  // 저장본은 교전을 복원하지 않는다. 대기 중인 함정은 저장본에만 돌려놓는다.
+  if(G.combatWorld?.skidTrap){
+    const inv=slots[activeSlot].inventory;
+    inv['설치용 트랩']=(inv['설치용 트랩']||0)+1;
+  }
   slots[activeSlot].savedMap = isSafeMap(G.currentMap) && !(getMap(G.currentMap)||{}).noSavePoint ? mapKey(G.currentMap) : (G.player.savedMap||'프론테라');
   const written=saveSlots();
   setSaveState(written ? 'saved' : 'fail');
@@ -5443,6 +5454,7 @@ function loadCharacter(i){
   G.huntRest=null;G.huntStopHome=null;
   if(p.hp<=0){p.hp=p.maxHp;p.sp=p.maxSp;}
   G.pendingBossEncounter=null;
+  if(G.combatWorld?.skidTrap) delete G.combatWorld.skidTrap;
   G.player = p; G.huntSess = null; G.bossRoomIn = null; G.currentMap = p.savedMap||"prt_fild08"; G.battles=[]; G.autoHunt=false; clearTimeout(G.huntTimer);
   const airshipRestored=typeof airshipRestore==='function' && airshipRestore();
   G.vendingSlots = []; G.lastVendingCheck = 0; // [P1-16] 이전 캐릭터의 노점이 새 캐릭터로 새지 않게(재고는 위 로드에서 환급됨)
@@ -7418,6 +7430,10 @@ function updateActionStatus(stats){
     parts.push('<button class="as-alert hunt-analysis-btn" onclick="showHuntAnalysis()">최근 사냥 분석</button>');
   let kills=(G.huntSess&&G.huntSess.kills)||0;
   const world=G.combatWorld, cast=world?.cast;
+  if(world?.skidTrap&&G.battles.length){
+    const left=Math.ceil((world.skidTrap.until-Date.now())/1000);
+    if(left>0) parts.push('🪤 스키드 트랩 대기 · '+left+'초');
+  }
   if(st==='hunt'&&G.combatWorld?.gravity) parts.push('중력장 유지 · '+G.combatWorld.gravity.left+'초');
   if(st==='hunt'&&cast) parts.push(`<b>${cast.name} 시전 중 · ${(cast.left/1000).toFixed(1)}초</b>`);
   else if(st==='hunt'&&world?.delayMs>0) parts.push(`스킬 대기 ${(world.delayMs/1000).toFixed(1)}초`);
@@ -9541,6 +9557,7 @@ function processTurn(){
   if(!G.battles.length)return;
   ensureCombatRecord(); G.combatTick=(G.combatTick||0)+1;
   let combatWorld=ensureCombatWorld(); combatWorld.tick=G.combatTick;
+  expireSkidTrap(G.player,combatWorld);
   combatWorld.skillHint=null; combatWorld.act=null;
   let manualOverride=G.pendingManualOverride||null; G.pendingManualOverride=null;
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
@@ -10114,6 +10131,10 @@ function processTurn(){
       if(m._cast){ mobCastNotice(m,log); continue; }
       if(!mobSk){
         attackTime=monsterAttackTime(m,aiDecision,s.aspdDelay);
+        if(combatWorld.skidTrap&&m.distance<=1){
+          log('🪤 <b>[스키드 트랩]</b> '+triggerSkidTrap(combatWorld,m),'combat battle-event lg-detail');
+          if(!monsterInRange(m)) continue;
+        }
         if(!monsterInRange(m)){
           m.aiState=aiDecision.canMove?'chase':'idle';
           if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state=m.aiState;
@@ -12703,6 +12724,7 @@ function useSkill(name){
 
   // 전투 중 필요 여부 체크 (죽은척하기는 전투 중에만, 공격 스킬은 전투 중에만)
   if(G.combatWorld?.gravity){ log('중력장을 유지하는 동안에는 다른 스킬을 쓸 수 없습니다.','warning'); return; }
+  expireSkidTrap(p,G.combatWorld);
   const blocked=combatSkillBlock(name,sk,p,s,G.battles[0]);
   if(blocked){
     log('['+name+'] '+blocked,'warning'); closeModal(); return;
@@ -15078,6 +15100,7 @@ function huntSpawnPool(md){
   return pool?.length?pool:md.monsters;
 }
 function spawnMonsters(){
+  if(!G.battles.length&&G.combatWorld?.skidTrap) finishCombatRecord('complete');
   let md=getMap(G.currentMap); if(!md||md.safe){ log('몬스터가 없습니다.','system'); if(G.autoHunt)toggleHunt(); return; }
   let p = G.player;
   autoRepairGear(p,log);
@@ -20302,7 +20325,7 @@ function drawJobTreeLines(kind){
 // ══════════════════════════════════════════════════
 const HOTBAR_KEYS = ['q','w','e','r','a','s','d','f','z','x','c','v'];
 
-const MANUAL_SKILLS=new Set(['죽은척하기','몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
+const MANUAL_SKILLS=new Set(['리무브 트랩','스프링 트랩','죽은척하기','몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
         '파머시','화살 제조','단검 제작','검 제작','양손검 제작','도끼 제작','너클 제작','메이스 제작','창 제작',
         '철 제조','속성석 제조','강철 제조','노점 개설',
         '포션 피쳐','콜 호문클루스','안식','리저렉션 호문클루스']);
