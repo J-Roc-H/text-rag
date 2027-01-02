@@ -173,6 +173,11 @@ def effect(name, lv, d):
         e = {'skill': label, 'kind': 'self', 'conceal': True}
         if name != 'AS_CLOAKING': e['secs'] = num(at(d['duration1'], lv) / 1000)
         return e
+    if name == 'NPC_EXPULSION':
+        return dict(skill='강제 추방', kind='only', expel=True, reach=abs(at(d['range'],lv)))
+    if name == 'NPC_HELLPOWER':
+        return dict(skill='헬 파워', kind='only', hellPower=True, reach=abs(at(d['range'],lv)),
+                    chance=20*lv, secs=num(at(d['duration2'],lv)/1000))
     if name == 'NPC_ATTRICHANGE':
         return dict(skill='속성 변화', kind='self', buff='mobElement', v='무작위', lv=lv, secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_CHANGEUNDEAD':

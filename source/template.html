@@ -7736,6 +7736,12 @@ function updateActionStatus(stats){
     parts.push('<button class="as-alert hunt-analysis-btn" onclick="showHuntAnalysis()">최근 사냥 분석</button>');
   let kills=(G.huntSess&&G.huntSess.kills)||0;
   const world=G.combatWorld, cast=world?.cast;
+  const seal=hellPowerLeft(p);
+  if(p.statusEffects?.hellPower&&!G.autoHunt){
+    expireHellPower(p,Date.now(),log);
+    renderStatusHUD();
+  }
+  if(seal) parts.push('🔥 헬 파워 · 부활 봉인 '+seal+'초');
   const binder=G.battles.find(mobStopped);
   if(binder) parts.push('스톱 · '+airshipEsc(binder.name)+' · 이동 제한 '+Math.ceil((binder._stopUntil-binder._clock)/1000)+'초');
   if(world?.magicRod) parts.push('매직 로드 · '+(world.magicRod.left/1000).toFixed(1)+'초');
@@ -9030,7 +9036,7 @@ function startRegenTimer(){
   regenTimer=setInterval(()=>{
     if(!G.player||G.battles.length>0||G.huntRest||(document.hidden&&G.autoHunt))return;
     let p=G.player;
-    const hadBad=PLAYER_BAD_KEYS.some(k=>p.statusEffects?.[k]);
+    const hadBad=!!p.statusEffects?.hellPower||PLAYER_BAD_KEYS.some(k=>p.statusEffects?.[k]);
     tickPlayerBad(p,DB,log,false);
     if(procNaturalRegen(p,calcStats(),true)||hadBad) updateUI();
   },1000);
@@ -9531,6 +9537,7 @@ const BUFF_DEFS = {
   // ─── 회복/특수 버프 ───
   sanctuary:     { emoji:'💚', name:'생츄어리',         cat:'positive', desc:'매초 HP 회복' },
   redemptio:     { emoji:'💛', name:'리뎀프티오',       cat:'positive', desc:'부활 준비 상태' },
+  hellPower:     { emoji:'🔥', name:'헬 파워', cat:'negative', desc:'리저렉션 봉인 · 사망해도 지속 · 희생은 발동 가능' },
   resurrectBuff: { emoji:'💛', name:'부활 준비',        cat:'positive', desc:'다음에 쓰러지면 제자리에서 한 번 부활' },
   richManKim:    { emoji:'💰', name:'김서방 돈벌었네',   cat:'positive', desc:'처치 경험치 증가(보스형 제외)' },
   volcano:       { emoji:'🌋', name:'불카노',           cat:'positive', desc:'화속성 공격력 강화 지형' },
@@ -9592,15 +9599,18 @@ function renderStatusHUD(){
   keys.forEach(k => {
     let val = se[k];
     if(!val) return;
-    const def=BUFF_DEFS[k]||DB.statusEffects[k]||{};
+    const sealed=k==='resurrectBuff'&&hellPowerLeft(p)>0;
+    const def=sealed
+      ?{emoji:'🔒',name:'부활 준비 보류',cat:'neutral',desc:'헬 파워가 끝나면 준비한 리저렉션이 다시 활성화됩니다.'}
+      :BUFF_DEFS[k]||DB.statusEffects[k]||{};
     const stripped=k.startsWith('strip');
     const emoji=def.emoji||'✦', name=(stripped&&val.skill)||def.name||k;
-    const seconds=stripped||k==='spiderWeb'?Math.max(0,Math.ceil((val.until-Date.now())/1000)):val.turns, count=val.count;
+    const seconds=stripped||k==='spiderWeb'||k==='hellPower'?Math.max(0,Math.ceil((val.until-Date.now())/1000)):val.turns, count=val.count;
     const sphere=k==='spiritSphere';
-    const remaining=stripped&&seconds>=60?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+    const remaining=(stripped||k==='hellPower')&&seconds>=60?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
       :k==='orcish'&&seconds>=60?Math.ceil(seconds/60)+'분':seconds!=null?seconds+'초':'∞';
-    const short=val.short?val.short:sphere?'×'+val:count!=null?count+'회':remaining;
-    const details=k==='spiderWeb'?val.layers.length+'겹 · '+seconds+'초':val.details?val.details:sphere?val+'개':[
+    const short=sealed?'보류':val.short?val.short:sphere?'×'+val:count!=null?count+'회':remaining;
+    const details=sealed?'':k==='spiderWeb'?val.layers.length+'겹 · '+seconds+'초':val.details?val.details:sphere?val+'개':[
       count!=null?count+'회':'',seconds!=null?seconds+'초':''
     ].filter(Boolean).join(' · ');
     const warning=seconds!=null&&seconds<=5?' expiring':'';
@@ -10721,6 +10731,15 @@ function processTurn(){
         log('🌐 ['+m.name+'의 '+inf.skill+'] 랜드 프로텍터에 차단','combat battle-event lg-detail');
         continue;
       }
+      if(inf?.expel){
+        if(getMap(G.currentMap)?.noTeleport){
+          log('🌀 ['+m.name+'의 강제 추방] 순간이동 금지 구역이라 실패','warning battle-event');
+          continue;
+        }
+        combatWorld.expelledBy=m.name;
+        recordCombatEvent('expulsion',{monster:m.name,skill:inf.skill,map:G.currentMap});
+        return false;
+      }
       if(inf?.trap){
         placeEnemyTrap(combatWorld,m,inf,log);
         walkEnemyTraps(combatWorld,p,s,0,log);
@@ -10741,7 +10760,7 @@ function processTurn(){
         if(inf.buff==='mobCounter') break;
         continue;
       }
-      if(inf?.kind==='only'&&!inf.web&&!inf.stop&&inf.se!=='hallucination'&&inf.se!=='orcish') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
+      if(inf?.kind==='only'&&!inf.hellPower&&!inf.web&&!inf.stop&&inf.se!=='hallucination'&&inf.se!=='orcish') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
       if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
       if(inf&&inf.kind==='only'){
         castMobInflict(p,s,m,inf,DB,log);
@@ -10861,11 +10880,19 @@ function processTurn(){
   return dd;
   }
   // 안토니오 카드: 맞은 뒤 텔레포트. 이번 차례에 쓰러뜨린 몬스터의 보상은 먼저 챙긴다
-  if(p._cardWarp){
+  if(p._cardWarp||combatWorld.expelledBy){
     delete p._cardWarp;
     if(!dd){
       for(let dead of G.battles.slice()) if(dead.currentHp<=0){ log(`✅ ${dead.emoji||''}${dead.name} 처치!`,'combat lg-detail reward-part'); awardKillReward(p,dead,set,s); }
-      G.battles=[]; finishCombatRecord('teleport'); log('✨ <b>[텔레포트]</b> 다른 곳으로 순간이동했습니다!','system battle-event');
+      G.battles=[];
+      if(combatWorld.expelledBy){
+        G.pendingManualOverride=null;
+        finishCombatRecord('expulsion');
+        log('🌀 ['+combatWorld.expelledBy+'의 강제 추방] '+mapLabel(G.currentMap)+' 안에서 순간이동 · 교전 종료 · 사망 손실 없음','warning battle-event');
+      }else{
+        finishCombatRecord('teleport');
+        log('✨ <b>[텔레포트]</b> 다른 곳으로 순간이동했습니다!','system battle-event');
+      }
       updateUI(); if(G.autoHunt) scheduleTickAspd(600); return;
     }
   }
@@ -10877,7 +10904,7 @@ function processTurn(){
   else if(G.autoHunt) scheduleTickAspd();
 }
 function playerDown(p,s){
-    clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 쓰러지면 상태이상이 모두 풀린다
+    clearPlayerBad(p); if(p.statusEffects) delete p.statusEffects.asuraAfter; // 헬 파워는 사망 후에도 유지
     if(p.statusEffects) delete p.statusEffects.berserk;
     let fullRevive=!!(s.itemEffects&&s.itemEffects.combat.fullRevive); // 오시리스 카드
     // 희생: 사망 직전 HP 1 생존
@@ -10889,7 +10916,7 @@ function playerDown(p,s){
       log('✨ <b>[희생 발동]</b> 치명상을 버텼습니다. HP 1로 전투를 이어갑니다.','level-up battle-event');
     }
     // 리저렉션: 현재 위치에서 자동 부활
-    else if(p.statusEffects&&p.statusEffects.resurrectBuff){
+    else if(p.statusEffects?.resurrectBuff&&!hellPowerLeft(p)){
       const revHp=Math.min(1,p.statusEffects.resurrectBuff.hp);
       delete p.statusEffects.resurrectBuff;
       const spBefore=p.sp;
@@ -10902,6 +10929,11 @@ function playerDown(p,s){
       updateUI(); if(G.autoHunt) scheduleTickAspd(600);
     }
     else {
+      const left=hellPowerLeft(p);
+      if(left&&p.statusEffects?.resurrectBuff){
+        recordCombatEvent('revive_blocked',{skill:'리저렉션',cause:'헬 파워',seconds:left});
+        log('🔥 [헬 파워] 리저렉션 차단 · 마을 귀환 · 부활 준비 유지 ('+left+'초 후 활성화)','warning battle-event');
+      }
       logCombatDeath(p,applyDeathLoss(p,G.silentSummary));
       if(p.statusEffects) delete p.statusEffects.bioCannon;
       G.battles=[]; finishCombatRecord('death'); p.hp=0;

@@ -1479,7 +1479,7 @@ function rollMobInflict(m, chase, random, ctx) {
     if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
-    if (e.reach && (e.chase||e.ground||e.strip||e.web||e.undead||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
+    if (e.reach && (e.chase||e.ground||e.strip||e.web||e.undead||e.expel||e.hellPower||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
@@ -1829,7 +1829,28 @@ function burnWeb(p,damage,log){
   log('🔥 [스파이더 웹] 화속성 피해 2배 · '+damage+' → '+damage*2+' · '+(left.length?left.length+'겹 남음':'이동 제한 해제'),'warning battle-event');
   return damage*2;
 }
+// 헬 파워는 사망·디스펠 후에도 지속한다. 부활 준비와 별도로 실제 만료 시각을 보관한다.
+function expireHellPower(p,now,write){
+  const se=p.statusEffects;
+  if(!se?.hellPower||se.hellPower.until>now) return;
+  delete se.hellPower;
+  write('✨ [헬 파워] 봉인 해제 · '+(se.resurrectBuff?'준비한 리저렉션이 다시 활성화됩니다.':'리저렉션 사용 가능'),'system battle-event');
+}
+function hellPowerLeft(p,now=Date.now()){
+  return Math.max(0,Math.ceil(((p.statusEffects?.hellPower?.until||0)-now)/1000));
+}
 function castMobInflict(p, s, m, e, DB, log, random) {
+  if(e.hellPower){
+    const tag='🔥 ['+m.name+'의 헬 파워] ';
+    if((random||Math.random)()*100>=e.chance){
+      log(tag+'부활 봉인 실패 · 성공률 '+e.chance+'%','warning battle-event');
+      return 0;
+    }
+    const se=p.statusEffects||(p.statusEffects={});
+    se.hellPower={until:Date.now()+e.secs*1000};
+    log(tag+e.secs+'초간 리저렉션 봉인 · 사망 후에도 지속 · 성공률 '+e.chance+'%','warning battle-event');
+    return e.secs;
+  }
   if(e.undead){
     const tag='☠️ ['+m.name+'의 '+e.skill+'] ';
     if((random||Math.random)()*100>=e.chance){
@@ -1912,6 +1933,7 @@ function wakePlayer(p, DB, log) {
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
 function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   var se = p.statusEffects || {};
+  expireHellPower(p,now,log);
   if(se.spiderWeb&&se.spiderWeb.layers[0]<=now){
     const left=se.spiderWeb.layers.filter(end=>end>now);
     updateWeb(se,left);
@@ -2918,6 +2940,7 @@ function reactIdle(name,lv,p,s,t){
   return false;
 }
 function combatSkillBlock(name,skill,p,s,t){
+  if(name==='리저렉션'&&hellPowerLeft(p)) return '헬 파워로 부활 봉인 · '+hellPowerLeft(p)+'초 남음';
   if(s?.undeadArmor&&((name==='힐'&&(!t||mobElem(t)!=='불사속성'))||name==='생츄어리'||name==='아스페르시오'))
     return '불사속성이라 자신에게 효과가 없습니다.';
   if(['아이템 감정','체인지 카트','탐욕'].includes(name)) return skill.desc;

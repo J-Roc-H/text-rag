@@ -48,6 +48,12 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   assert.ok(randomElem.every(e=>e.secs===1800&&e.lv===1));
   assert.deepStrictEqual(undead.map(e=>e.chance).sort(),[10,10,10,20,20,50]);
   assert.ok(undead.every(e=>e.kind==='hit'&&e.hitPct===20&&e.elem==='불사속성'&&e.secs===60&&e.reach===2));
+  const expel=rows.filter(e=>e.expel), hell=rows.filter(e=>e.hellPower);
+  assert.deepStrictEqual([expel.length,hell.length],[4,4]);
+  assert.deepStrictEqual(expel.map(e=>e.rate).sort((a,b)=>a-b),[0.5,1,10,10]);
+  assert.ok(expel.every(e=>e.cast===1&&e.reach===7));
+  assert.ok(hell.every(e=>e.cast===0.8&&e.reach===7&&e.rate===100&&e.hp[1]===60&&e.delay===35&&e.chance===20&&e.secs===180));
+  assert.equal(hell.filter(e=>e.chase).length,2);
   const taunts=rows.filter(e=>e.releaseTarget);
   assert.equal(taunts.length,7);
   assert.ok(taunts.every(e=>e.chase&&e.rate===2&&e.delay===5));
@@ -76,7 +82,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
     if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
-    if (e.kind === 'only') assert.ok(e.trap || e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
+    if (e.kind === 'only') assert.ok(e.expel || e.hellPower || e.trap || e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
     if (e.kind === 'magic') assert.ok(e.mul > 0 || e.hpPct, m.name + e.skill);
     if (e.kind === 'misc') assert.ok(e.flat > 0 || e.boom, m.name + e.skill);
     if (!e.se && !e.oneOf) return;
