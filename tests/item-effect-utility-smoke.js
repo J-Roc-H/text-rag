@@ -61,7 +61,7 @@ function statsWithGrant(grantMap, learned) {
   pEquipped.sp = 50; pEquipped.maxSp = 50; pEquipped.skills = {};
   const gEquipped = { player: pEquipped, battles: [], cooldowns: {}, autoHunt: false };
   const logsEquipped = runUseSkill(DB, gEquipped, '테스트스킬');
-  assert.ok(logsEquipped.some(l => l.msg === '발동'), 'D: grantSkill만으로도 실제 useSkill() 사용 가능');
+  assert.ok(logsEquipped.some(l => l.msg.includes('[테스트스킬]') && l.msg.includes('발동')), 'D: grantSkill만으로도 실제 useSkill() 사용 가능');
   assert.strictEqual('테스트스킬' in pEquipped.skills, false, 'D: p.skills(영구 데이터)에는 전혀 흔적이 남지 않음');
 
   // 해제 상태: 같은 스킬을 쓰려 하면 즉시 거부

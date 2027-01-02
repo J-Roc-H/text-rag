@@ -341,7 +341,7 @@ function homunTurn(p, elapsed, random) {
   random = random || Math.random;
   const now = Date.now();
   homunPass(p, now);
-  const aim = combatTarget(), pick = () => (aim && aim.currentHp > 0 ? aim : G.battles.filter((m) => m.currentHp > 0).sort((a, b) => (a.distance || 1) - (b.distance || 1))[0]);
+  const aim = combatTarget(), pick = () => (aim && !aim.conceal && aim.currentHp > 0 ? aim : G.battles.filter((m) => !m.conceal && m.currentHp > 0).sort((a, b) => (a.distance || 1) - (b.distance || 1))[0]);
   if (!pick()) return;
   homunSupport(p, h, random);
   const w = G.combatWorld.homun || (G.combatWorld.homun = { pos: 0, wait: 0 }), st = homunStats(h, now), sum = { hits: 0, miss: 0, damage: 0, skills: {} };

@@ -216,7 +216,9 @@ function runUseSkill(DB, G, name) {
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('const BOLT_ELEMENTS='),itemEffectsSrc.indexOf('function physicalHitRate(')) + '\n' +
       itemEffectsSrc.slice(itemEffectsSrc.indexOf('function bowSkillBlock('),itemEffectsSrc.indexOf('function weaponSize(')) + '\n' +
       'let activeSkillMatchup=null; const lastSkillMatchup=new WeakMap(); const airshipEsc=String;' +
-      extractFunction(html,'function runSkillEffect(') + extractFunction(html,'function trackSkillMatchup(') +
+      html.slice(html.indexOf('const LOG_DETAIL_CLASSES='),html.indexOf('function logKillSummary(')) +
+      extractFunction(html,'function recordCombatEvent(') +
+      extractFunction(html,'function combatTarget(') + extractFunction(html,'function runSkillEffect(') + extractFunction(html,'function trackSkillMatchup(') +
       extractFunction(html,'function signedBonus(') +
       useSkillSrc + '\nreturn useSkill;'
   );

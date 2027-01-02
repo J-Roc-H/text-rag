@@ -131,7 +131,7 @@ BOOL = {'bNoSizeFix': 'noSizePenalty', 'bNoGemStone': 'noGemstone', 'bUnbreakabl
 UNBREAK_KO = {'unbreakWeapon': '무기가', 'unbreakArmor': '갑옷이', 'unbreakHelm': '투구가', 'unbreakShield': '방패가', 'unbreakGarment': '걸칠것이', 'unbreakShoes': '신발이'}
 NOT_KO = {
  'bSpeedRate': '이동 속도 증가', 'bNoWalkDelay': '피격 경직 없음', 'bNoCastCancel': '캐스팅 중단 없음',
- 'bIntravision': '숨은 몬스터 감지', 'bBreakWeaponRate': '무기 파괴',
+ 'bBreakWeaponRate': '무기 파괴',
  'bBreakArmorRate': '방어구 파괴', 'bSPVanishRate': '적 SP 감소', 'bClassChange': '몬스터 변환', 'bComaClass': '즉사(코마)', 'bHealPower': '힐 효율 증가',
  'bGetZenyNum': '처치 시 제니 획득', 'bIgnoreMdefClassRate': 'MDEF 무시', 'bAddItemGroupHealRate': '음식 회복량 증가', 'bAddItemHealRate': '음식 회복량 증가',
  'bAddMonsterDropItemGroup': '처치 시 무작위 아이템 획득', 'bAddDamageClass': '특정 몬스터 추가 피해', 'bAddDefMonster': '특정 몬스터 피해 변화',
@@ -479,6 +479,7 @@ def _card(f, b, a, no):
     elif b == 'bAddMonsterDropItemGroup' and len(a) == 2 and n == 10000: f.setdefault('killGroup', []).append({'group': DROP_GROUP[a[0]]})
     elif b == 'bGetZenyNum': f.setdefault('killZeny', []).append({'max': int(a[0]), 'rate': n})
     elif b == 'bClassChange': f['classChange'] = n / 10000
+    elif b == 'bIntravision': f['intravision'] = True
     elif b == 'bRestartFullRecover': f['fullRevive'] = True
     elif b == 'bSkillAtk' and (a[0] in SKILL_ID or a[0] == 'MG_FIREWALL'): _add(f, 'skillDmg', SKILL[SKILL_ID.get(a[0], a[0])], n)
     elif b == 'bCastrate' and a[0] == 'HW_MAGICPOWER': no('마법력 증폭 캐스팅 시간 감소(이 게임은 캐스팅 없이 바로 쓴다)')
@@ -782,6 +783,7 @@ def describe(f):
     o += _grp(f.get('skillCast', {}), lambda n, v: f'{n} 캐스팅 {_sg(v)}%')
     if 'perfectHitPct' in f: o.append(f"일반 공격이 {f['perfectHitPct']}% 확률로 반드시 명중")
     if 'classChange' in f: o.append(f"물리 공격 시 {_pc(f['classChange'])} 확률로 보스가 아닌 몬스터를 다른 몬스터로 바꿈")
+    if f.get('intravision'): o.append('숨은 몬스터의 위치를 봅니다. 은신 해제는 별도입니다.')
     if f.get('fullRevive'): o.append('쓰러졌다가 일어날 때 HP·SP 완전 회복')
     if 'physDmgReduce' in f: o.append(f"받는 물리 피해 {_sg(-f['physDmgReduce'])}%")
     if 'weaponElement' in f: o.append(f"무기를 {f['weaponElement']}으로 변경")

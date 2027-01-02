@@ -2076,7 +2076,10 @@ const DB_SKILLS = {
   "네이팜 비트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>[9,9,9,12,12,12,15,15,15,18][Math.min(l,10)-1], cooldown:1000, emoji:"💥", desc:"염속성 마법 데미지.", effect(p,s,t,slv){ let el=skillElem(DB,"염속성",t); let d=magicDamage(s.matk*(0.8+slv*0.1),t,s,el); t.currentHp-=d; return {msg:`💥 <b>[네이팜 비트 Lv.${slv}]</b> <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "소울 스트라이크":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>[18,14,24,20,30,26,36,32,42,38][Math.min(l,10)-1], cooldown:1500, req:{"네이팜 비트":4}, emoji:"💀", desc:"염속성 연타. 불사형에게 추가 피해.", effect(p,s,t,slv){ let hits=Math.floor(1+slv/2); let el=skillElem(DB,"염속성",t)*(mobElem(t)==='불사속성'?1.5:1.0); let d=magicDamage(s.matk*(0.5+slv*0.1),t,s,el)*hits; t.currentHp-=d; return {msg:`💀 <b>[소울 스트라이크 Lv.${slv}]</b> 영혼 충격 ${hits}연타! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "세이프티 월":{ rank:1, job:"JOB_MG", type:"액티브", itemCost:{"블루 젬스톤":1}, maxLv:10, spCost:(l)=>[30,30,30,35,35,35,40,40,40,40][Math.min(l,10)-1], cooldown:5000, req:{"소울 스트라이크":5, "네이팜 비트":7}, emoji:"🛡️", desc:"물리 공격을 방어하는 빛의 장벽.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects.safetyWall={count:2+slv, turns:5+slv*5}; return {msg:`🛡️ <b>[세이프티 월 Lv.${slv}]</b> 방어막 생성! ${2+slv}회 물리 공격 차단.`, type:'level-up'}; }},
-  "사이트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:1, spCost:10, cooldown:5000, emoji:"👁️", desc:"주변을 밝힌다.", effect(p,s,t,slv){ return {msg:`👁️ <b>[사이트]</b> 빛의 구체 생성.`, type:'system'}; }},
+  "사이트":{ rank:1, job:"JOB_MG", type:"액티브", maxLv:1, spCost:10, emoji:"👁️", desc:"10초 동안 주변 3칸의 은신을 해제합니다.", effect(p,s,t,slv){
+    (p.statusEffects??={}).sight={turns:10};
+    return {msg:'👁️ <b>[사이트]</b> 주변 3칸 · 10초 유지 · '+revealFoes(G.battles,3),type:'combat'};
+  }},
   "화이어 볼트":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:(l)=>10+(l*2), cooldown:2000, emoji:"🔥", desc:"화속성 마법. 레벨당 1타, 기본 시전 0.7초씩 증가. 시전 뒤 0.8초 + 레벨당 0.2초 동안 평타만 사용.", effect(p,s,t,slv){ let hits=slv*(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate?2:1); let el=skillElem(DB,"화속성",t); let d=magicDamage(s.matk,t,s,el)*hits; t.currentHp-=d; return {boltHits:hits,msg:`🔥 <b>[화이어 볼트 Lv.${slv}]</b> 불꽃 ${hits}회 작렬! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'}; }},
   "화이어 볼":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:25, cooldown:2000, req:{"화이어 볼트":4}, emoji:"☄️", desc:"화속성 광역 마법.", effect(p,s,t,slv){ G.battles.forEach(m=>{ let el=skillElem(DB,"화속성",m); let d=magicDamage(s.matk*(70+slv*10)/100,m,s,el); m.currentHp-=d; }); return {msg:`☄️ <b>[화이어 볼 Lv.${slv}]</b> 화염 폭발! 적 전체 피해!`, type:'crit'}; }},
   "화이어 월":{ rank:1, job:"JOB_MG", type:"액티브", usesMatk:true, maxLv:10, spCost:40, cooldown:15000, req:{"화이어 볼":5}, emoji:"🌋", desc:"불의 장벽을 세운다.", effect(p,s,t,slv){ if(!p.statusEffects)p.statusEffects={}; p.statusEffects['fireWall']={turns:2+Math.floor(slv/3), matk:s.matk*(0.5+slv*0.1)}; return {msg:`🌋 <b>[화이어 월 Lv.${slv}]</b> 불의 장벽이 솟구쳤습니다!`, type:'system'}; }},
@@ -3102,8 +3105,9 @@ const DB_SKILLS = {
   return {msg:`📦 <b>[토키 박스]</b> 함정 설치 완료!`, type:'system'};
 }}
 ,"팔콘 수련":{ rank:2, job:"JOB_HNT", type:"패시브", maxLv:1, spCost:0, req:{"비스트 베인":1}, emoji:"🦅", desc:"수련하면 팔콘이 동행하며 팔콘 스킬을 사용할 수 있습니다.", effect:null }
-,"디텍팅":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:4, spCost:(l)=>8, cooldown:3000, req:{"팔콘 수련":1}, emoji:"🦅", desc:"팔콘으로 은신 탐지.", effect(p,s,t,slv){
-  return {msg:`🦅 <b>[디텍팅 Lv.${slv}]</b> 팔콘 은신 탐지!`, type:'system'};
+,"디텍팅":{ rank:2, job:"JOB_HNT", type:"액티브", maxLv:4, spCost:(l)=>8, req:{"팔콘 수련":1}, emoji:"🦅", desc:"팔콘이 3·5·7·9칸 안의 은신을 즉시 해제합니다.", effect(p,s,t,slv){
+  const range=1+2*slv;
+  return {msg:`🦅 <b>[디텍팅 Lv.${slv}]</b> ${range}칸 탐색 · ${revealFoes(G.battles,range)}`,type:'combat'};
 }}
 ,"프리징 트랩":{ rank:2, job:"JOB_HNT", type:"액티브", itemCost:{"설치용 트랩":1}, maxLv:5, spCost:10, cooldown:4000, req:{"플래셔":1}, emoji:"🧊", desc:"수속성 피해 + 빙결 3~15초 함정.", effect(p,s,t,slv){
   G.battles.forEach(m=>{
@@ -6950,6 +6954,7 @@ function _fxLess(n){ return _fxPct(-n); } // 감소율 표시: 30 -> -30%, -20 -
 function _fxProb(r){ return Math.round((r||0)*1000)/10+'%'; }
 function _fxPct(n){ return (n>0?'+':'') + n + '%'; }
 var EFFECT_LEDGER_FORMATTERS = {
+  intravision:{group:'기능',fmt:()=>['은신한 적의 위치 감지 · 공격하려면 해제 필요']},
   atkPct:        { group:'공격', fmt:function(v){ return ['전체 공격력 '+_fxPct(v)]; } },
   raceAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
   elemAtk:       { group:'공격', fmt:function(v){ return Object.keys(v).map(function(k){ return k+' 대상 피해 '+_fxPct(v[k]); }); } },
@@ -7376,7 +7381,7 @@ function getUiState(){
 // 로그가 지나가거나 적 목록을 접어도 위험과 선택지는 주행동 바로 위에 유지한다.
 function combatDanger(p,s){
   if(!p||p.hp<=0||!p.maxHp||!G.battles.some(m=>m.currentHp>0))return '';
-  const foes=mobsOnPlayer(p,G.battles),count=counterattackCount(foes); // 호문쿨루스가 맡은 적은 뺀다
+  const foes=mobsOnPlayer(p,G.battles).filter(m=>!m.conceal),count=counterattackCount(foes); // 호문쿨루스가 맡은 적은 뺀다
   const low=p.hp<=p.maxHp*0.3;
   let worst=null,damage=0;
   for(const m of foes){
@@ -7437,7 +7442,7 @@ function updateActionStatus(stats){
   let st=getUiState(), parts=[], spot=companionGatherSpot(G.currentMap);
   const target=G.battles.length?combatTarget():null;
   const expanded=$('main-area')?.classList.contains('log-expanded');
-  let tgt=expanded&&target?`${target.isMvp?'👑 ':''}${target.name}${G.battles.length>1?` 외 ${G.battles.length-1}`:''}`:'';
+  let tgt=expanded&&target&&!target.conceal?`${target.isMvp?'👑 ':''}${target.name}${G.battles.length>1?` 외 ${G.battles.length-1}`:''}`:'';
   if(!G.autoHunt&&p.options?.showHuntAnalysis!==false&&p.records?.lastMatchup&&st!=='airship'&&!spot)
     parts.push('<button class="as-alert hunt-analysis-btn" onclick="showHuntAnalysis()">최근 사냥 분석</button>');
   let kills=(G.huntSess&&G.huntSess.kills)||0;
@@ -7688,9 +7693,10 @@ function toggleBossFocus(){
   updateActionStatus();
 }
 function combatTarget(){
-  const focused=G.battles.find(m=>m.isMvp&&m.focused&&m.currentHp>0);
-  if(focused) return focused;
-  return G.battles.reduce((a,b)=>b.currentHp<a.currentHp?b:a);
+  const active=G.battles.filter(m=>!m.conceal&&m.currentHp>0);
+  // 전원 은신해도 탐지와 몬스터 차례는 진행한다. 직접 공격은 별도로 차단한다.
+  if(!active.length) return G.battles[0];
+  return active.find(m=>m.isMvp&&m.focused)||active.reduce((a,b)=>b.currentHp<a.currentHp?b:a);
 }
 // 전투 대상의 속성 무효 표시와 실제 장비를 건드리지 않는 평타 미리보기.
 function basicPreview(p,s,monster,defense){
@@ -7777,7 +7783,7 @@ function damageDetails(monster){
   return html+'<small>열었을 때의 평타 기준입니다. 스킬·발동 효과·추가타는 제외합니다.</small></div>';
 }
 function showHitDetails(){
-  if(!G.battles.length) return;
+  if(!G.battles.length||combatTarget().conceal) return;
   openModal('피해 계산',damageDetails(combatTarget()),[{label:'확인',cls:'ok',action:()=>{}}]);
 }
 // 대상별 보너스의 출처는 장착 효과 원장, 조건 판정은 실제 평타 계산을 사용한다.
@@ -8163,20 +8169,31 @@ function renderMonsters(){
   if(!G.battles.length){ml.innerHTML='<div class="no-target">현재 전투 없음</div>';return;}
   const stats=calcStats();
   const target=combatTarget();
+  const see=stats.itemEffects?.combat.intravision||G.player.statusEffects?.intravision;
+  const hidden=G.battles.filter(m=>m.conceal);
+  const visible=G.battles.filter(m=>!m.conceal);
+  let h='';
+  if(hidden.length){
+    const info=see?hidden.map(m=>airshipEsc(m.name)+' '+(m.distance||1)+'칸').join(', '):hidden.length+'마리';
+    const mode=see?'위치 감지':'은신';
+    const hint=target.conceal?' · 은신 해제 전 공격 불가':'';
+    h+='<div class="target-line">🌫️ '+mode+' · '+info+hint+'</div>';
+  }
+  if(!visible.length){ml.innerHTML=h;return;}
   const {chance}=weaponRates(stats,target);
   const aim=stats.usesArrow&&!stats.arrowName?'화살 없음':'평타 명중 '+chance+'%';
-  let h=`<div class="target-line"><div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span><span class="hit-name">${target.name} · </span>${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
+  h+=`<div class="target-line"><div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span><span class="hit-name">${target.name} · </span>${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
   h+=matchupLine(G.player,stats,target);
   const last=lastSkillMatchup.get(target);
   if(last) h+='<div class="matchup">직전 스킬 · '+airshipEsc(last)+'</div>';
   h+='</div>';
-  const boss=G.battles.find(m=>m.isMvp&&m.currentHp>0&&m.slaves?.length);
+  const boss=visible.find(m=>m.isMvp&&m.currentHp>0&&m.slaves?.length);
   if(boss){
     const count=bossFollowers(boss).length;
     const wave=boss._slaveWaveAt&&!count?' · 재소환 '+Math.max(0,Math.ceil((boss._slaveWaveAt-Date.now())/1000))+'초':'';
     h+=`<div class="boss-focus"><span>부하 ${count}마리${wave}</span><button type="button" aria-pressed="${!!boss.focused}" onclick="toggleBossFocus()">${boss.focused?'MVP 집중 해제':'MVP 집중 공격'}</button></div>`;
   }
-  G.battles.forEach((m,i)=>{
+  visible.forEach((m,i)=>{
     let pct=Math.max(0,(m.currentHp/m.hp)*100);
     // [UI-⑥] 메타라인: Lv·속성·크기·종족 / 거리 칩 / MVP 연출
     let eStr=m.element||'무속성';
@@ -8189,7 +8206,7 @@ function renderMonsters(){
     h+=`<div class="mon-card${m===target?' active':''}${m.isMvp?' mvp':''}${i>=3?' mon-extra':''}"><div class="mon-emoji">${m.emoji}</div><div class="mon-info"><div class="mon-name">${m.name}${m.isMvp||m.bossType?` <span class="mvp-badge">👑${m.isMvp?'MVP':m.bossType}</span>`:''}${mobStatusBadges(m)}</div>${dist}<div class="mon-meta">${meta}</div><div class="mon-hp-track"><div class="mon-hp-fill" style="width:${pct}%"></div></div><div class="mon-hp-txt">${m.currentHp}/${m.hp}</div></div></div>`;
   });
   // [P1-13] 모바일 상황 카드는 CSS로 최대 3마리 — 나머지는 한 줄로 요약
-  if(G.battles.length>3) h+=`<div class="mon-more">외 ${G.battles.length-3}마리</div>`;
+  if(visible.length>3) h+=`<div class="mon-more">외 ${visible.length-3}마리</div>`;
   ml.innerHTML=h;
 }
 
@@ -8952,7 +8969,7 @@ function pbPickUser(mapData){
 }
 function pbSay(uname, msg){ log(`💬 <b>${uname}</b>: "${msg}"`, 'narrate chat chat-say'); }
 function pbCurMon(){
-  if(G.battles.length) return G.battles[0].name;
+  if(G.battles.length) return G.battles.find(m=>!m.conceal)?.name||null;
   let md = getMap(G.currentMap); let ids = md && md.monsters;
   let m = ids && ids.length ? DB.monsters[pbPick(ids)] : null;
   return m ? m.name : null;
@@ -9073,6 +9090,8 @@ function huntTick(){
 }
 // ── 버프/디버프 HUD 렌더러 ──────────────────────────────
 const BUFF_DEFS = {
+  sight:{emoji:'👁️',name:'사이트',cat:'positive',desc:'주변 3칸 은신 해제'},
+  intravision:{emoji:'📦',name:'햇빛의 상자',cat:'positive',desc:'은신한 적의 위치 감지'},
   gearBuff:      { emoji:'💪', name:'장비 강화',        cat:'positive', desc:'장비가 잠시 힘을 더함' },
   // ─── 스탯 버프 ───
   blessing:      { emoji:'🌟', name:'블레싱',          cat:'positive', desc:'STR·INT·DEX 대폭 상승' },
@@ -9581,6 +9600,7 @@ function processTurn(){
   const p=G.player;
   const bledOut=procPlayerStatusTick(p);
   if(!bledOut){ tickGravity(combatWorld,Date.now()); tickDemonstration(combatWorld,p,Date.now(),DB,log); }
+  for(const m of G.battles) sightPulse(p,m);
   let s=calcStats(), t=combatTarget();
   if(!bledOut) procNaturalRegen(p,s);
   if(!bledOut&&!manualOverride&&!playerHeldBy(p)&&autoPotion(s)) s=calcStats();
@@ -9590,9 +9610,9 @@ function processTurn(){
   const casting=combatWorld.cast;
   if(casting){
     const target=G.battles.find(m=>m.entityId===casting.id&&m.currentHp>0)||(SECOND_CASTS[casting.name]?.self&&t.currentHp>0?t:null);
-    if(!target||manualOverride||sk||se.silence||se.berserk){
+    if(!target||target.conceal||manualOverride||sk||se.silence||se.berserk){
       combatWorld.cast=null;
-      const reason=!target?'대상 사라짐':manualOverride?'다음 행동 지정':se.silence?'침묵':se.berserk?'버서크':'행동 불가';
+      const reason=!target?'대상 사라짐':target.conceal?'대상 은신':manualOverride?'다음 행동 지정':se.silence?'침묵':se.berserk?'버서크':'행동 불가';
       log(`[${casting.name}] 시전이 취소되었습니다. · ${reason}`,'system battle-event');
     }else{
       t=target;
@@ -9735,7 +9755,7 @@ function processTurn(){
         let h=[],m=[],l=[];
         allActSkills.forEach(sn=>{
           let rank=(DB.skills[sn]&&DB.skills[sn].rank)||0;
-          if(sn==='응급치료'||sn==='힐'||sn==='스펠 브레이커'||sn==='매직 로드'||cures[sn]) return;
+          if(sn==='사이트'||sn==='디텍팅'||sn==='응급치료'||sn==='힐'||sn==='스펠 브레이커'||sn==='매직 로드'||cures[sn]) return;
           if(rank>=3)      h.push(sn);  // high: 최상위 광역 (메테오/스톰가스트/로버/그라비)
           else if(rank===2) m.push(sn);  // mid:  중위 공격 (유피텔/사이트래셔/프로스트노바 등)
           else if(rank===1) l.push(sn);  // low:  하위 보조/단일 (볼트류/어스스파이크/콰그마이어)
@@ -9771,6 +9791,8 @@ function processTurn(){
         if(report&&reason) explain(name,reason);
         return !reason;
       }
+      if(allActSkills.includes('사이트')&&hiddenInRange(G.battles,3).length&&affordable('사이트',1,true)) return '사이트';
+      if(allActSkills.includes('디텍팅')&&G.battles.some(m=>m.conceal)&&affordable('디텍팅',effSkills['디텍팅'],true)) return '디텍팅';
       if(allActSkills.includes('스펠 브레이커')){
         const caster=breakerTarget(G.battles,t,breakerMs);
         if(caster){
@@ -9910,6 +9932,7 @@ function processTurn(){
       }
 
       // 육합권은 평타를 대체한다. 후속기는 명중한 대상에게 다음 한 행동만 허용한다.
+      if(!pick&&t.conceal) sUsed=true;
       if(!pick&&!sUsed&&!manualOverride&&effSkills['육합권']&&p.skillToggles?.['육합권']!==false&&
          !se.berserk&&!s.usesArrow&&Math.random()*100<30-effSkills['육합권']) pick='육합권';
       if(skipped&&!pick&&!sUsed&&!manualOverride){
@@ -10009,7 +10032,7 @@ function processTurn(){
               let _li=G.battles.indexOf(t); if(_li!==-1) G.battles.splice(_li,1);
               log(`🏃 공격이 통하지 않는 ${t.emoji}${t.name}에게서 물러났습니다. 속성 화살·속성 부여·속성 마법이 필요합니다.`,'warning');
               if(!G.battles.length){ finishCombatRecord('immune'); updateUI(); if(G.autoHunt) scheduleTickAspd(600); return; }
-              t=G.battles[0];
+              t=combatTarget();
             }
           } else {
           poisonReactSpend(p,s,t,log);
@@ -10138,6 +10161,12 @@ function processTurn(){
     if(m.currentHp<=0) continue;
     // 차단된 적이 주문을 외우던 시간을 평타 대기에도 더하지 않는다.
     if(combatWorld.act?.interrupted===m) continue;
+    if(m.conceal){
+      if(m._clock>=m.conceal.until||m.currentHp<m.conceal.hp){
+        log('🌫️ '+m.name+' 은신 해제 · '+(m.currentHp<m.conceal.hp?'피격':'시간 만료'),'combat battle-event lg-detail');
+        delete m.conceal;
+      }else if(m.conceal.skill==='하이딩') continue;
+    }
     if(p.statusEffects?.hiding?.raidTick!=null&&p.statusEffects.hiding.raidTick===G.combatTick&&
        !isBossType(m)&&!['곤충','악마'].includes(m.race)) continue;
     let aiDecision=evaluateMonsterAi(m);
@@ -10182,6 +10211,7 @@ function processTurn(){
       if(m._cast){ mobCastNotice(m,log); continue; }
       if(!mobSk){
         attackTime=monsterAttackTime(m,aiDecision,s.aspdDelay);
+        sightPulse(p,m);
         if(combatWorld.skidTrap&&m.distance<=1){
           log('🪤 <b>[스키드 트랩]</b> '+triggerSkidTrap(combatWorld,m),'combat battle-event lg-detail');
           if(!monsterInRange(m)) continue;
@@ -10202,6 +10232,11 @@ function processTurn(){
     const field=combatWorld.gravity;
     if(field&&!isBossType(m)&&Math.abs((m.distance||1)-field.center)<=2) attackTime*=1-field.level*0.05;
     const attackCount=mobSk?1:monsterSwings(m,m,attackTime);
+    if(attackCount&&m.conceal){
+      delete m.conceal;
+      log('🌫️ '+m.name+' 은신 해제 · 공격 시작','combat battle-event lg-detail');
+    }
+    if(mobSk?.conceal){castMobSelf(m,mobSk,log);sightPulse(p,m);continue;}
     if(onHomun){ homunTake(p,m,attackCount,mobSk); continue; }
     // Perfect Dodge: LUK/10 % 확률로 해당 몬스터의 모든 공격 회피
     if(attackCount > 0 && !mobSk && s.pd > 0 && Math.random()*100 < s.pd){
@@ -10216,7 +10251,7 @@ function processTurn(){
       let inf=mobSk||rollMobInflict(m,false,null,foes)||(m._cast||ac?null:rollOwnSkill(m)), took=0, byMagic=false;
       if(m._cast){ mobCastNotice(m,log); break; } // 시전을 시작하면 남은 타격을 멈춘다
       if(inf&&absorbSpell(p,combatWorld,m,inf,castDone?impactMs:s.aspdDelay,log)) continue;
-      if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); continue; }
+      if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); if(inf.conceal){sightPulse(p,m);break;} continue; }
       if(inf?.kind==='only') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
       if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
@@ -10490,6 +10525,7 @@ function useItem(n,auto=false){
   if(it.type==='소모품'){
     let jr=equipJobRule(p,it); if(jr&&!jr.ok){ if(!auto) log(`⚠️ <b>${n}</b> — ${jr.label}`,'warning'); return false; }
     // 공격 스크롤: 사냥 중 다음 행동으로만 쓴다(처치·보상은 processTurn이 이어서 처리)
+    if(it.useOnEnemy&&G.battles.length&&combatTarget().conceal){log('적이 숨어 있어 스크롤을 쓰지 않았습니다.','warning');return false;}
     if(it.useOnEnemy&&!(G._processingManualItem&&G.battles.length)){ if(!auto) log(`⚠️ <b>${n}</b> — 사냥 중 몬스터와 싸울 때만 쓸 수 있습니다.`,'warning'); return false; }
     if(it.effect==='revive'&&p.statusEffects&&p.statusEffects.resurrectBuff){ if(!auto) log(`⚠️ <b>${n}</b> — 이미 부활이 준비되어 있습니다.`,'warning'); return false; }
   }
@@ -12047,7 +12083,7 @@ function renderEquipmentCompareHtml(candidateKey, it, opt={}){
     : cmp.weaponRemoved ? `<div class="eqcmp-note">⚔️ 방패를 차면 양손무기(${cmp.weaponRemoved}) 자동 해제됨</div>` : '';
 
   let hitNote='';
-  if(G.battles?.length){
+  if(G.battles?.length&&!combatTarget().conceal){
     const target=combatTarget();
     const change=previewDiff(basicPreview(G.player,cmp.currentStats,target),basicPreview(cmp.candidatePlayer,cmp.candidateStats,target));
     if(change) hitNote='<div class="eqcmp-note">'+airshipEsc(target.name)+' 기준 · 장착 전 → 후<br>'+change+'</div>';
@@ -12777,7 +12813,8 @@ function useSkill(name){
   // 전투 중 필요 여부 체크 (죽은척하기는 전투 중에만, 공격 스킬은 전투 중에만)
   if(G.combatWorld?.gravity){ log('중력장을 유지하는 동안에는 다른 스킬을 쓸 수 없습니다.','warning'); return; }
   expireSkidTrap(p,G.combatWorld);
-  const blocked=combatSkillBlock(name,sk,p,s,G.battles[0]);
+  const target=combatTarget()||null;
+  const blocked=combatSkillBlock(name,sk,p,s,target);
   if(blocked){
     log('['+name+'] '+blocked,'warning'); closeModal(); return;
   }
@@ -12830,7 +12867,7 @@ function useSkill(name){
   // SP와 재사용 시간은 자동 사용과 같은 기준을 쓴다.
   p.sp -= cost;
   startSkillWait(name,sk,s);
-  let t = G.battles.length > 0 ? G.battles[0] : null;
+  let t = target;
   // 공격 대상이 필요한 스킬인데 전투 중이 아니면 취소 후 SP/쿨 복구
   if(!t && sk.type === '액티브'){
     let effectStr = sk.effect ? sk.effect.toString() : '';
@@ -12864,7 +12901,7 @@ function useSkill(name){
 
   // 몬스터 처치 판정 (전투 후처리)
   if(t && t.currentHp <= 0){
-    G.battles.shift(); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`, 'combat lg-detail reward-part');
+    G.battles.splice(G.battles.indexOf(t),1); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`, 'combat lg-detail reward-part');
     // P0-C4: soulgain 직접 재파싱(카드 DB 재조회) 제거 -- s.itemEffects.events.onKill만 소비.
     // 기존 동작 그대로 useSkill()의 수동 처치 경로에만 적용(범위 확대 없음, patch notes 참조).
     triggerItemEffects('onKill', { player:p, target:t, stats:s, log:log }, (s.itemEffects&&s.itemEffects.events.onKill)||[]);
@@ -20377,7 +20414,7 @@ function drawJobTreeLines(kind){
 // ══════════════════════════════════════════════════
 const HOTBAR_KEYS = ['q','w','e','r','a','s','d','f','z','x','c','v'];
 
-const MANUAL_SKILLS=new Set(['리무브 트랩','스프링 트랩','죽은척하기','몬스터 정보','간반테인','아쿠아 베네딕타','사이트','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
+const MANUAL_SKILLS=new Set(['리무브 트랩','스프링 트랩','죽은척하기','몬스터 정보','간반테인','아쿠아 베네딕타','캐스트 캔슬','아이템 감정','체인지 카트','무기 수리','탐욕',
         '파머시','화살 제조','단검 제작','검 제작','양손검 제작','도끼 제작','너클 제작','메이스 제작','창 제작',
         '철 제조','속성석 제조','강철 제조','노점 개설',
         '포션 피쳐','콜 호문클루스','안식','리저렉션 호문클루스']);

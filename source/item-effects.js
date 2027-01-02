@@ -276,6 +276,10 @@ function collectItemEffects(p, DB, parseItem, sets) {
       fx.combat[key] = (fx.combat[key] || []).concat(it[key]);
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: key, value: it[key], active: true });
     });
+    if (it.intravision) {
+      fx.combat.intravision=true;
+      ledger({source,sourceType,type:'combat',key:'intravision',value:true,active:true});
+    }
     if (it.fullRevive) { // 오시리스 카드 (rAthena bRestartFullRecover)
       fx.combat.fullRevive = true;
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: 'fullRevive', value: true, active: true });
@@ -1283,7 +1287,7 @@ function applyPlayerMark(p, s, m, e, log, random) {
 // chase=true는 거리가 있을 때(원작: 1초에 한 번만 검사). 시전이 필요한 기술은 m._cast에 걸어 두고 null을 돌려준다.
 // ctx: { events:맞은 뒤에만 쓰는 기술의 계기 목록, mobs:동료, foes:나를 노리는 상대 수 }
 function rollMobInflict(m, chase, random, ctx) {
-  if (!m.inflict || !m.inflict.length || m._cast || !mobCanCast(m)) return null;
+  if (m.conceal || !m.inflict || !m.inflict.length || m._cast || !mobCanCast(m)) return null;
   random = random || Math.random; ctx = ctx || {};
   var now = m._clock || 0, cd = m._skillCd || (m._skillCd = {}), hp = m.currentHp / (m.maxHp || m.hp || 1) * 100, events = ctx.events;
   if (chase && !events) { if (m._chaseAt != null && now - m._chaseAt < 1000) return null; m._chaseAt = now; }
@@ -1354,7 +1358,24 @@ function mobSkillHit(m, e, def, hp, random) {
 var MOB_ELEMENTS = ['무속성', '수속성', '지속성', '화속성', '풍속성', '독속성', '성속성', '암속성', '염속성', '불사속성'];
 function mobSkillElem(e, random) { return e.elem === '무작위' ? MOB_ELEMENTS[Math.floor((random || Math.random)() * MOB_ELEMENTS.length)] : e.elem || '무속성'; }
 // 몬스터의 강화와 회복. 동료를 돕는 기술은 rollMobInflict가 찾아 둔 m._ally에게 쓴다
+function hiddenInRange(mobs,range){
+  return mobs.filter(m=>m.currentHp>0&&m.conceal&&(m.distance||1)<=range);
+}
+function revealFoes(mobs,range){
+  const found=hiddenInRange(mobs,range);
+  for(const m of found) delete m.conceal;
+  return found.length?found.map(m=>m.name).join(', ')+' 은신 해제':'범위 안에 숨은 적 없음';
+}
+function sightPulse(p,m){
+  if(p.statusEffects?.sight&&m.conceal&&(m.distance||1)<=3)
+    log('👁️ [사이트] '+revealFoes([m],3),'combat battle-event lg-detail');
+}
 function castMobSelf(m, e, log, random) {
+  if(e.conceal){
+    m.conceal={skill:e.skill,hp:m.currentHp,until:e.secs?(m._clock||0)+1000*e.secs:Infinity};
+    log(`🌫️ [${m.name}의 ${e.skill}] 모습이 사라졌습니다.`,mobNoteClass(m));
+    return 0;
+  }
   random = random || Math.random;
   var who = e.ally && m._ally && m._ally.currentHp > 0 ? m._ally : m, tag = '<b>[' + m.name + '의 ' + e.skill + ']</b> ';
   if (e.buff) {
@@ -1970,6 +1991,15 @@ function breakSpell(p,t,lv){
   return {msg,type:'combat',interrupted:true};
 }
 function combatSkillBlock(name,skill,p,s,t){
+  if(name==='토키 박스') return '현재 사용할 수 없는 스킬입니다.';
+  if(name==='사이트'&&p.statusEffects?.sight) return '사이트가 이미 켜져 있습니다.';
+  if(name==='디텍팅'){
+    if(!p.skills?.['팔콘 수련']) return '팔콘 수련을 먼저 배우세요.';
+    const range=1+2*(p.skills[name]||1);
+    if(!hiddenInRange(G.battles,range).length) return range+'칸 안에 숨은 적이 없습니다.';
+  }
+  if(t?.conceal&&skill.type==='액티브'&&!['사이트','디텍팅','힐','응급치료','캐스트 캔슬','스키드 트랩','리무브 트랩','스프링 트랩','텔레포트','죽은척하기','해독','큐어','리커버리','클로킹','하이딩'].includes(name))
+    return '적이 숨어 있습니다. 은신을 먼저 해제하세요.';
   if(name==='캐스트 캔슬'&&!G.combatWorld?.cast) return '내가 시전 중인 주문이 없습니다.';
   if(name==='매직 로드'){
     if(!t) return '전투 중에만 마법을 받을 수 있습니다.';

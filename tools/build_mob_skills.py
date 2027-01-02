@@ -130,6 +130,12 @@ def hit_count(name, lv, d):
 
 def effect(name, lv, d):
     """기술 하나의 효과. 게임에 옮기지 않은 기술은 None"""
+    if name in ('TF_HIDING', 'AS_CLOAKING', 'NPC_INVISIBLE'):
+        # 클로킹 duration1은 SP 소모 간격이다. 몬스터는 다음 공격 직전에 모습을 드러낸다.
+        label = {'TF_HIDING': '하이딩', 'AS_CLOAKING': '클로킹', 'NPC_INVISIBLE': '투명화'}[name]
+        e = {'skill': label, 'kind': 'self', 'conceal': True}
+        if name != 'AS_CLOAKING': e['secs'] = num(at(d['duration1'], lv) / 1000)
+        return e
     if name in BUFF:
         ko, key, v = BUFF[name]; secs = at(d['duration1'], lv) / 1000
         if key == 'mobPneuma': secs = 10
