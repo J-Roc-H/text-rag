@@ -21,10 +21,16 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   const field=rows.filter(e=>e.field);
   assert.deepStrictEqual(['idle','walk'].map(k=>field.filter(e=>e.field===k).length),[200,54]);
   assert.ok(field.every(e=>e.warp&&e.kind==='self'));
-  const strip=rows.filter(e=>e.stripArmor);
+  const strip=rows.filter(e=>e.strip==="Armor");
   assert.equal(strip.length,8);
   assert.equal(strip.filter(e=>e.chase).length,1);
-  assert.ok(strip.every(e=>e.reach===1&&e.secs===60+15*e.stripArmor));
+  assert.ok(strip.every(e=>e.reach===1&&e.secs===60+15*e.v));
+  for(const part of ['Full','Weapon']){
+    const skills=rows.filter(e=>e.strip===part);
+    assert.equal(skills.length,3);
+    assert.ok(skills.every(e=>e.reach===1&&e.secs===60+15*e.v));
+    assert.deepStrictEqual(skills.map(e=>e.rate).sort(),part==='Full'?[15,20,20]:[5,5,5]);
+  }
   const taunts=rows.filter(e=>e.releaseTarget);
   assert.equal(taunts.length,7);
   assert.ok(taunts.every(e=>e.chase&&e.rate===2&&e.delay===5));
@@ -53,7 +59,7 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
     if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
-    if (e.kind === 'only') assert.ok(e.stripArmor || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
+    if (e.kind === 'only') assert.ok(e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);
     if (e.kind === 'magic') assert.ok(e.mul > 0 || e.hpPct, m.name + e.skill);
     if (e.kind === 'misc') assert.ok(e.flat > 0 || e.boom, m.name + e.skill);
     if (!e.se && !e.oneOf) return;

@@ -1230,6 +1230,7 @@ body.work-mode p {
   #buff-hud{right:4px;max-height:45vh;flex-wrap:wrap-reverse;width:38px;}
   #buff-hud .buff-icon{flex:none;}
   body:has(#buff-hud:not(:empty)) #notif-area{right:50px;}
+  body:has(#buff-hud:not(:empty)) #game-log{padding-right:50px;}
   #buff-hud:has([aria-expanded="true"]) .buff-icon{background-color:var(--bg-panel);}
   .buff-icon{width:38px;height:38px;}
   .buff-icon .buff-label{right:42px;max-width:calc(100vw - 96px);}
@@ -3396,25 +3397,25 @@ const DB_SKILLS = {
   if(sp) p.sp+=gain; else p.hp+=gain;
   return {msg:`🧪 <b>[포션 피쳐 Lv.${slv}]</b> ${item} 투척! ${sp?'SP':'HP'} +${gain}!`, type:'heal'};
 }}
-,"케미컬 프로텍션 헬름":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpHelm", maxLv:5, spCost:25, req:{"파머시":2}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 상단 투구를 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
+,"케미컬 프로텍션 헬름":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpHelm", maxLv:5, spCost:25, req:{"파머시":2}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 상단 투구 파괴와 강제 해제를 막습니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpHelm={turns:slv*120};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 헬름 Lv.${slv}]</b> 상단 투구 파괴 방지! (${slv*120}초)`, type:'level-up'};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 헬름 Lv.${slv}]</b> 상단 투구 파괴·강제 해제 방지! (${slv*120}초)`, type:'level-up'};
 }}
-,"케미컬 프로텍션 쉴드":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpShield", maxLv:5, spCost:25, req:{"케미컬 프로텍션 헬름":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 방패를 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
+,"케미컬 프로텍션 쉴드":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpShield", maxLv:5, spCost:25, req:{"케미컬 프로텍션 헬름":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 방패 파괴와 강제 해제를 막습니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpShield={turns:slv*120};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 쉴드 Lv.${slv}]</b> 방패 파괴 방지! (${slv*120}초)`, type:'level-up'};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 쉴드 Lv.${slv}]</b> 방패 파괴·강제 해제 방지! (${slv*120}초)`, type:'level-up'};
 }}
 ,"케미컬 프로텍션 아머":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpArmor", maxLv:5, spCost:25, req:{"케미컬 프로텍션 쉴드":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 갑옷 파괴와 강제 해제를 막습니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpArmor={turns:slv*120};
   return {msg:`🛡️ <b>[케미컬 프로텍션 아머 Lv.${slv}]</b> 갑옷 파괴·강제 해제 방지! (${slv*120}초)`, type:'level-up'};
 }}
-,"케미컬 프로텍션 웨폰":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpWeapon", maxLv:5, spCost:30, req:{"케미컬 프로텍션 아머":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 착용한 무기를 부서지지 않게 합니다. 레벨당 120초.", effect(p,s,t,slv){
+,"케미컬 프로텍션 웨폰":{ rank:2, job:"JOB_ALC", type:"버프", buffKey:"cpWeapon", maxLv:5, spCost:30, req:{"케미컬 프로텍션 아머":3}, itemCost:{"코팅약":1}, emoji:"🛡️", desc:"코팅약 1개로 무기 파괴와 강제 해제를 막습니다. 레벨당 120초.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
   p.statusEffects.cpWeapon={turns:slv*120};
-  return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴 방지! (${slv*120}초)`, type:'level-up'};
+  return {msg:`🛡️ <b>[케미컬 프로텍션 웨폰 Lv.${slv}]</b> 무기 파괴·강제 해제 방지! (${slv*120}초)`, type:'level-up'};
 }}
 ,"생명 윤리":{ rank:2, job:"JOB_ALC", type:"패시브", maxLv:1, spCost:0, emoji:"🧬", desc:"호문쿨루스를 다루는 데 필요한 지식입니다. 안식을 배울 수 있습니다.", effect:null }
 ,"안식":{ rank:2, job:"JOB_ALC", type:"액티브", maxLv:1, spCost:50, req:{"생명 윤리":1}, emoji:"😴", desc:"호문쿨루스를 쉬게 합니다. 호문쿨루스의 HP가 80% 이상일 때만 쓸 수 있고, 쉬는 동안 배고픔이 멈춥니다.", effect(p){ return homunRest(p); }}
@@ -9388,11 +9389,14 @@ const BUFF_DEFS = {
   volcano:       { emoji:'🌋', name:'불카노',           cat:'positive', desc:'화속성 공격력 강화 지형' },
   deluge:        { emoji:'🌊', name:'델루지',           cat:'positive', desc:'수속성 공격력 강화 지형' },
   violentGale:   { emoji:'🌪️', name:'바이올런트 게일', cat:'positive', desc:'풍속성 공격력 강화 지형' },
-  cpHelm:        { emoji:'⛑️', name:'CP 헬름',         cat:'positive', desc:'상단 투구가 부서지지 않음' },
-  cpShield:      { emoji:'🛡️', name:'CP 쉴드',        cat:'positive', desc:'방패가 부서지지 않음' },
+  cpHelm:        { emoji:'⛑️', name:'CP 헬름',         cat:'positive', desc:'상단 투구 파괴와 강제 해제 방지' },
+  cpShield:      { emoji:'🛡️', name:'CP 쉴드',        cat:'positive', desc:'방패 파괴와 강제 해제 방지' },
   cpArmor:       { emoji:'🛡️', name:'CP 아머',        cat:'positive', desc:'갑옷 파괴와 강제 해제 방지' },
+  stripWeapon: { emoji:'⚔️', name:'스트립 웨폰', cat:'negative', desc:'무기 착용 불가 · 끝나면 가방에서 다시 착용' },
+  stripHelm: { emoji:'⛑️', name:'스트립 헬름', cat:'negative', desc:'상단 투구 착용 불가 · 끝나면 가방에서 다시 착용' },
+  stripShield: { emoji:'🛡️', name:'스트립 쉴드', cat:'negative', desc:'방패 착용 불가 · 끝나면 가방에서 다시 착용' },
   stripArmor:    { emoji:'🧥', name:'스트립 아머',     cat:'negative', desc:'갑옷 착용 불가 · 끝나면 가방에서 다시 착용' },
-  cpWeapon:      { emoji:'⚔️', name:'CP 웨폰',        cat:'positive', desc:'무기가 부서지지 않음' },
+  cpWeapon:      { emoji:'⚔️', name:'CP 웨폰',        cat:'positive', desc:'무기 파괴와 강제 해제 방지' },
   homunculus:    { emoji:'🧬', name:'호문쿨루스',       cat:'positive', desc:'곁에서 함께 싸웁니다' },
   bioCannon:     { emoji:'🌿', name:'바이오 캐니벌',    cat:'positive', desc:'식물 자동 공격 중' },
   spiritSphere:  { emoji:'🔵', name:'기 구체',          cat:'positive', desc:'기 구체 보유 중' },
@@ -9441,10 +9445,11 @@ function renderStatusHUD(){
     let val = se[k];
     if(!val) return;
     const def=BUFF_DEFS[k]||DB.statusEffects[k]||{};
-    const emoji=def.emoji||'✦', name=def.name||k;
-    const seconds=k==='stripArmor'?Math.max(0,Math.ceil((val.until-Date.now())/1000)):val.turns, count=val.count;
+    const stripped=k.startsWith('strip');
+    const emoji=def.emoji||'✦', name=(stripped&&val.skill)||def.name||k;
+    const seconds=stripped?Math.max(0,Math.ceil((val.until-Date.now())/1000)):val.turns, count=val.count;
     const sphere=k==='spiritSphere';
-    const remaining=k==='stripArmor'&&seconds>=60?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+    const remaining=stripped&&seconds>=60?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
       :k==='orcish'&&seconds>=60?Math.ceil(seconds/60)+'분':seconds!=null?seconds+'초':'∞';
     const short=val.short?val.short:sphere?'×'+val:count!=null?count+'회':remaining;
     const details=val.details?val.details:sphere?val+'개':[
@@ -10490,7 +10495,7 @@ function processTurn(){
       log(`🗿 <b>[${m.emoji||''}${m.name}]</b> 몸이 굳어 가 공격하지 못합니다. (${m.statusEffects.stoneWait}초 뒤 석화)`,'system combat lg-detail');
       continue;
     }
-    if(!near&&!mobSk&&m.inflict?.some(e=>e.chase&&e.stripArmor))
+    if(!near&&!mobSk&&m.inflict?.some(e=>e.chase&&e.strip))
       mobSk=rollMobInflict(m,true,null,{...foes,arriving:true});
     if(mobSk?.releaseTarget){
       castMobSelf(m,mobSk,log);
@@ -10530,8 +10535,8 @@ function processTurn(){
         log('🌐 ['+m.name+'의 '+inf.skill+'] 랜드 프로텍터에 차단','combat battle-event lg-detail');
         continue;
       }
-      if(inf?.stripArmor){
-        if(stripArmor(p,s,m,inf,log)) s=castingStats(calcStats(),combatWorld.cast);
+      if(inf?.strip){
+        if(stripEquipment(p,s,m,inf,log)) s=castingStats(calcStats(),combatWorld.cast);
         continue;
       }
       if(inf?.warp){withdrawMonster(m,inf);break;}
@@ -10977,12 +10982,17 @@ function equipJobRule(p, i){
   }
   return { ok: set.includes(mine), label };
 }
+function stripRestriction(p,slot){
+  const part={무기:'Weapon',방패:'Shield',갑옷:'Armor',투구_상단:'Helm'}[slot];
+  const effect=part&&p.statusEffects?.['strip'+part];
+  if(!effect||effect.until<=Date.now()) return null;
+  const left=Math.ceil((effect.until-Date.now())/1000);
+  return (effect.skill||'스트립 아머')+' · '+(slot==='투구_상단'?'상단 투구':slot)+' 착용 불가 · '+left+'초 남음';
+}
 function resolveEquipSlot(p, i, preferred){
   if(!i) return { slot: null, blocked: false, reason: null };
-  if(i.type==='갑옷'&&p.statusEffects?.stripArmor?.until>Date.now()){
-    const left=Math.ceil((p.statusEffects.stripArmor.until-Date.now())/1000);
-    return {slot:i.type,blocked:true,reason:'스트립 아머 · 갑옷 착용 불가 · '+left+'초 남음'};
-  }
+  const restriction=stripRestriction(p,i.type);
+  if(restriction) return {slot:i.type,blocked:true,reason:restriction};
   const jobRule = equipJobRule(p, i);
   if(jobRule && !jobRule.ok)
     return { slot: i.type, blocked: true, reason: `<b>${jobRule.label}</b> 장비라 <b>${p.job||'현재 직업'}</b>은(는) 장착할 수 없습니다.` };
@@ -11032,7 +11042,8 @@ function confirmBlockedOff(keys){
 /** 장비 장착 조건(요구 레벨·직업) 표시. 안 맞으면 빨갛게 */
 function equipReqHtml(it, onlyUnmet){
   let p=G.player, a=[]; if(!it) return '';
-  if(it.type==='갑옷'&&p.statusEffects?.stripArmor?.until>Date.now()) a.push([resolveEquipSlot(p,it).reason,false,'착용 제한']);
+  const restriction=stripRestriction(p,it.type);
+  if(restriction) a.push([restriction,false,'착용 제한']);
   if(it.reqLv>1) a.push([`요구 레벨 ${it.reqLv}`,(p.baseLv||1)>=it.reqLv,'부족']);
   let jr=equipJobRule(p,it); if(jr) a.push([jr.label,jr.ok,'장착 불가']);
   if(onlyUnmet) a=a.filter(x=>!x[1]);

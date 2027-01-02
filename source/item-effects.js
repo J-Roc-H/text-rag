@@ -1355,7 +1355,7 @@ var PLAYER_MARKS = { decAgi: '민첩성 감소', quagmire: '콰그마이어', pr
 var DISPEL_KEYS = ['blessing', 'agility', 'angelus', 'concentration', 'gloria', 'imposMannus', 'magnificat', 'aspdBuff', 'thQuicken', 'spearQuicken', 'explosion', 'doubleCast', 'loudBang', 'maximizePower', 'weaponPerfect', 'overThrust',
   'ampMagic', 'suffragium', 'aspersio', 'flameLauncher', 'frostWeapon', 'lightningLoader', 'seismicWeapon', 'enchantPoison', 'endure', 'autoGuard', 'kyrie', 'devotion', 'defender', 'reflectShield',
   'diamondBody', 'energyCoat', 'poisonReact', 'slowPoison', 'assumptio', 'trueSight', 'windWalk', 'decAgi', 'quagmire', 'provoked', 'lexDoom'];
-function clearPlayerBad(p) { var se = p.statusEffects; if (se) PLAYER_BAD_KEYS.concat('stripArmor',Object.keys(PLAYER_MARKS)).forEach(function (k) { delete se[k]; }); }
+function clearPlayerBad(p) { var se = p.statusEffects; if (se) PLAYER_BAD_KEYS.concat(STRIP_PARTS.map(part=>'strip'+part),Object.keys(PLAYER_MARKS)).forEach(function (k) { delete se[k]; }); }
 function applyPlayerMark(p, s, m, e, log, random) {
   var se = p.statusEffects, c = e.chance, secs = e.secs;
   if (e.mark === 'decAgi') { c += Math.floor(((m.lv || 1) + mobInt(m)) / 5); c -= c * Math.min(100, s.hardMDef || 0) / 100; secs -= secs * Math.min(100, s.hardMDef || 0) / 100; }
@@ -1382,8 +1382,8 @@ function rollMobInflict(m, chase, random, ctx) {
     var e = m.inflict[i], ally = null;
     if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
-    if (!!ctx.arriving !== !!(e.stripArmor&&e.chase)) continue;
-    if (e.reach && (e.chase||e.ground||e.stripArmor) && (m.distance || 1) > e.reach) continue;
+    if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
+    if (e.reach && (e.chase||e.ground||e.strip) && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
@@ -1664,22 +1664,34 @@ function incomingNumber(p,d){
   const [digit,value]=crypto.getRandomValues(new Uint32Array(2));
   return '🌀 환각 '+(value%[10,100,1000,10000,32767][digit%5])+' · 실제 '+actual;
 }
-function stripArmor(p,s,m,e,write,random=Math.random){
-  const key=p.equip?.갑옷, se=p.statusEffects||(p.statusEffects={});
-  const note=msg=>write('🧥 <b>['+m.name+'의 스트립 아머]</b> '+msg,'warning battle-event');
-  if(!key){note('착용한 갑옷이 없어 효과 없음');return false;}
-  if(se.cpArmor||s.itemEffects?.combat?.unstripArmor){
-    note(se.cpArmor?'케미컬 프로텍션 아머로 차단':'갑옷 해제 면역');return false;
+const STRIP_PARTS=['Weapon','Shield','Armor','Helm'];
+function stripEquipment(p,s,m,e,write,random=Math.random){
+  const se=p.statusEffects||(p.statusEffects={}), full=e.strip==='Full';
+  const icon=full?'🎒':e.strip==='Weapon'?'⚔️':'🧥';
+  const note=msg=>write(icon+' <b>['+m.name+'의 '+e.skill+']</b> '+msg,'warning battle-event');
+  const targets=[], protectedParts=[];
+  for(const part of full?STRIP_PARTS:[e.strip]){
+    const cp='cp'+part, [slot,label]=CP_SLOTS[cp], key=p.equip?.[slot];
+    if(!key) continue;
+    if(se[cp]) protectedParts.push(full?label+' 코팅 유지':(part==='Weapon'?'케미컬 프로텍션 웨폰으로 차단':'케미컬 프로텍션 아머로 차단'));
+    else if(s.itemEffects?.combat?.['unstrip'+part]) protectedParts.push(label+' 해제 면역');
+    else targets.push({part,slot,label,key});
   }
-  const diff=(m.dex||0)-(s.dex||0), lv=e.stripArmor;
-  const rate=Math.max(0,Math.min(1000,50*(lv+1)+2*diff));
-  const odds='성공률 '+rate/10+'%';
+  if(!targets.length){note(protectedParts.join(' · ')||'해제할 장비가 없어 효과 없음');return false;}
+  // 풀 스트립은 모든 대상 부위에 한 번만 판정한다.
+  const diff=(m.dex||0)-(s.dex||0), lv=e.v;
+  const rate=Math.min(1000,full?50+20*lv+2*Math.max(0,diff):Math.max(0,50*(lv+1)+2*diff));
+  const odds=['성공률 '+rate/10+'%',...protectedParts].join(' · ');
   if(random()*1000>=rate){note('해제 실패 · '+odds);return false;}
-  const ms=e.secs*1000+Math.max(1,lv+500*diff);
-  returnGearToBag(p,key);
-  delete p.equip.갑옷;
-  se.stripArmor={until:Date.now()+ms};
-  note(gearName(key)+' <span style="white-space:nowrap">가방으로 이동</span> · '+Math.round(ms/1000)+'초간 갑옷 착용 불가 · '+odds);
+  const ms=e.secs*1000+Math.max(1,lv+500*diff), until=Date.now()+ms;
+  for(const {part,slot,key} of targets){
+    returnGearToBag(p,key);
+    delete p.equip[slot];
+    se['strip'+part]={until,skill:e.skill};
+  }
+  const names=targets.map(t=>gearName(t.key)).join(', ');
+  const parts=targets.map(t=>t.label).join('·');
+  note(names+' <span style="white-space:nowrap">가방으로 이동</span> · '+Math.round(ms/1000)+'초간 '+parts+' 착용 불가 · '+odds);
   return true;
 }
 function castMobInflict(p, s, m, e, DB, log, random) {
@@ -1742,10 +1754,17 @@ function wakePlayer(p, DB, log) {
 // 실제 1초마다 지속 피해와 남은 시간을 처리한다. 출혈로 쓰러지면 true(전투 중에만).
 function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
   var se = p.statusEffects || {};
-  if(se.stripArmor&&se.stripArmor.until<=now){
-    delete se.stripArmor;
-    log('🧥 [스트립 아머] 종료 · 가방에서 다시 착용 가능','system battle-event');
+  const expired=new Map();
+  for(const part of STRIP_PARTS){
+    const k='strip'+part, effect=se[k];
+    if(!effect||effect.until>now) continue;
+    const name=effect.skill||'스트립 아머';
+    if(!expired.has(name)) expired.set(name,[]);
+    expired.get(name).push(CP_SLOTS['cp'+part][1]);
+    delete se[k];
   }
+  for(const [name,parts] of expired)
+    log('🎒 ['+name+'] 종료 · 가방에서 다시 착용 가능 ('+parts.join('·')+')','system battle-event');
   var keys = PLAYER_BAD_KEYS.filter(function (k) { return se[k]; });
   if (!keys.length || !p._badAt || p._badAt > now) { p._badAt = now; if (!keys.length) return false; }
   var n = Math.floor((now - p._badAt) / 1000); if (n < 1) return false;

@@ -151,7 +151,10 @@ def effect(name, lv, d):
     if name == 'HW_GANBANTEIN': return dict(skill='간반테인', kind='self', ground='clear', radius=1)
     if name == 'SA_LANDPROTECTOR': return dict(skill='랜드 프로텍터', kind='self', ground='land', radius=3+(lv-1)//2, secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_PROVOCATION': return dict(skill='도발', kind='self', releaseTarget=True)
-    if name == 'RG_STRIPARMOR': return dict(skill='스트립 아머', kind='only', stripArmor=lv, secs=num(at(d['duration1'],lv)/1000), reach=1)
+    if name in ('RG_STRIPARMOR', 'RG_STRIPWEAPON', 'ST_FULLSTRIP'):
+        skill, part = {'RG_STRIPARMOR': ('스트립 아머', 'Armor'), 'RG_STRIPWEAPON': ('스트립 웨폰', 'Weapon'),
+                       'ST_FULLSTRIP': ('풀 스트립', 'Full')}[name]
+        return dict(skill=skill, kind='only', strip=part, v=lv, secs=num(at(d['duration1'],lv)/1000), reach=at(d['range'],lv))
     if name == 'AL_TELEPORT': return dict(skill='텔레포테이션', kind='self', warp=True)
     if name == 'SA_REVERSEORCISH': return dict(skill='리버스 오키쉬', kind='only', se='orcish', secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_HALLUCINATION': return dict(skill='환각', kind='only', se='hallucination', chance=lv*20, secs=num(at(d['duration2'],lv)/1000))

@@ -37,12 +37,12 @@ const assert=require('node:assert/strict');
   const key='+4 메일 [1] <소드피쉬>';
   p.equip.갑옷=key;
   const oldDef=calcStats().hardDef;
-  const m=setup('562',1,e=>e.stripArmor);
+  const m=setup('562',1,e=>e.strip==='Armor');
   const e=m.inflict[0];
   p.statusEffects.cpArmor={turns:120};
-  const covered=!stripArmor(p,s,m,e,log,()=>0)&&p.equip.갑옷===key;
+  const covered=!stripEquipment(p,s,m,e,log,()=>0)&&p.equip.갑옷===key;
   delete p.statusEffects.cpArmor;
-  const fail=!stripArmor(p,{dex:77},m,e,log,()=>0.2)&&p.equip.갑옷===key;
+  const fail=!stripEquipment(p,{dex:77},m,e,log,()=>0.2)&&p.equip.갑옷===key;
   Math.random=()=>0.01;
   step();
   const until=p.statusEffects.stripArmor?.until;
@@ -54,15 +54,45 @@ const assert=require('node:assert/strict');
   const expired=!p.statusEffects.stripArmor&&!resolveEquipSlot(p,parseItem(key).base).blocked;
   equipItem(key);closeModal();
   const restored=p.equip.갑옷===key&&!p.inventory[key]&&calcStats().hardDef===oldDef;
-  const sk=setup('292',2,x=>x.stripArmor&&x.chase);
+  const sk=setup('292',2,x=>x.strip==='Armor'&&x.chase);
   const tooFar=!rollMobInflict(sk,true,()=>0,{arriving:true});
   sk.distance=1;
   const arrival=rollMobInflict(sk,true,()=>0,{arriving:true});
   const start=Date.now();
-  const success=stripArmor(p,{dex:80},sk,arrival,log,()=>0.219);
+  const success=stripEquipment(p,{dex:80},sk,arrival,log,()=>0.219);
   const ms=p.statusEffects.stripArmor?.until-start;
+  tickPlayerBad(p,DB,log,true,orig,start+120000);
+  const weapon='+4 나이프 [3] <고렘>';
+  Object.assign(p,{inventory:{},equip:{무기:weapon,갑옷:key,방패:'버클러',투구_상단:'캡'}});
+  const metal=setup('301',1,x=>x.strip==='Weapon');
+  const w=metal.inflict[0];
+  p.statusEffects.cpWeapon={turns:120};
+  const safe=!stripEquipment(p,s,metal,w,log,()=>0)&&p.equip.무기===weapon;
+  delete p.statusEffects.cpWeapon;
+  step();
+  const weaponOnly=p.inventory[weapon]===1&&p.equip.방패==='버클러'&&p.equip.갑옷===key&&
+    resolveEquipSlot(p,parseItem(weapon).base).blocked&&!stripRestriction(p,'방패');
+  tickPlayerBad(p,DB,log,true,orig,p.statusEffects.stripWeapon.until);
+  equipItem(weapon);closeModal();
+  const weaponBack=p.equip.무기===weapon&&!p.inventory[weapon];
+  const moon=setup('199',1,x=>x.strip==='Full'),full=moon.inflict[0];
+  const highDex={dex:moon.dex+100};
+  const resisted=!stripEquipment(p,highDex,moon,full,log,()=>0.15)&&Object.keys(p.equip).length===4;
+  let rolls=0;
+  const all=stripEquipment(p,highDex,moon,full,log,()=>{rolls++;return 0.149})&&rolls===1&&
+    ['무기','방패','갑옷','투구_상단'].every(k=>!p.equip[k]&&stripRestriction(p,k))&&
+    !stripRestriction(p,'투구_중단')&&!stripRestriction(p,'투구_하단')&&
+    [weapon,key,'버클러','캡'].every(k=>p.inventory[k]===1);
+  tickPlayerBad(p,DB,log,true,orig,p.statusEffects.stripWeapon.until);
+  for(const item of [weapon,key,'버클러','캡']){equipItem(item);closeModal()}
+  p.statusEffects.cpShield={turns:120};
+  p.statusEffects.cpArmor={turns:120};
+  step();
+  const mixed=p.equip.방패==='버클러'&&p.equip.갑옷===key&&!p.equip.무기&&!p.equip.투구_상단&&
+    !stripRestriction(p,'갑옷')&&!stripRestriction(p,'방패')&&
+    p.statusEffects.stripWeapon.until===p.statusEffects.stripHelm.until;
   Math.random=orig;G.autoHunt=false;updateUI();logJumpToBottom();
-  return {lost,same,back,covered,fail,bag,blocked,kept,expired,restored,tooFar,success,ms,log:logText()};
+  return {lost,same,back,covered,fail,bag,blocked,kept,expired,restored,tooFar,success,ms,safe,weaponOnly,weaponBack,resisted,all,mixed,log:logText()};
  });
  console.log(r);
  assert.ok(r.lost&&r.same&&r.back);
@@ -71,6 +101,15 @@ const assert=require('node:assert/strict');
  assert.match(r.log,/스포아의 도발.*추격 중단/);
  assert.match(r.log,/스트립 아머.*케미컬 프로텍션 아머로 차단/);
  assert.match(r.log,/스케골트.*성공률 22%/);
+ assert.ok(r.safe&&r.weaponOnly&&r.weaponBack&&r.resisted&&r.all&&r.mixed);
+ assert.match(r.log,/월야화의 풀 스트립.*성공률 15%/);
+ assert.match(r.log,/월야화의 풀 스트립.*방패 코팅 유지.*갑옷 코팅 유지/);
+ assert.match(r.log,/케미컬 프로텍션 웨폰으로 차단/);
+ assert.ok(await page.evaluate(()=>{
+   const area=document.getElementById('game-log');
+   const right=area.getBoundingClientRect().right-parseFloat(getComputedStyle(area).paddingRight);
+   return [...document.querySelectorAll('#buff-hud .buff-icon')].every(el=>el.getBoundingClientRect().left>=right);
+ }));
  assert.deepEqual(errors,[]);
  if(process.env.LOG_PROOF){await page.waitForSelector('.notif',{state:'detached'});await page.screenshot({path:process.env.LOG_PROOF+'/mob-strip.png'})}
  }finally{await browser.close()}
