@@ -150,6 +150,8 @@ def effect(name, lv, d):
     # ganbantein.cpp는 splash 값을 bool로 받아 실제 반경은 1칸이다.
     if name == 'HW_GANBANTEIN': return dict(skill='간반테인', kind='self', ground='clear', radius=1)
     if name == 'SA_LANDPROTECTOR': return dict(skill='랜드 프로텍터', kind='self', ground='land', radius=3+(lv-1)//2, secs=num(at(d['duration1'],lv)/1000))
+    if name == 'NPC_PROVOCATION': return dict(skill='도발', kind='self', releaseTarget=True)
+    if name == 'RG_STRIPARMOR': return dict(skill='스트립 아머', kind='only', stripArmor=lv, secs=num(at(d['duration1'],lv)/1000), reach=1)
     if name == 'AL_TELEPORT': return dict(skill='텔레포테이션', kind='self', warp=True)
     if name == 'SA_REVERSEORCISH': return dict(skill='리버스 오키쉬', kind='only', se='orcish', secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_HALLUCINATION': return dict(skill='환각', kind='only', se='hallucination', chance=lv*20, secs=num(at(d['duration2'],lv)/1000))
@@ -270,7 +272,7 @@ def entry(row, defs, skipped=None):
     if chase and e['kind'] != 'self':
         reach = max(abs(at(d['range'], lv)), at(d['splash'], lv) if d['target'] == 'Self' else 0)
         if name == 'NPC_WIDESOULDRAIN': reach = at(d['splash'], lv)
-        if reach < 2: return skip('붙어야 쓰는 기술')
+        if reach < 2 and name != 'RG_STRIPARMOR': return skip('붙어야 쓰는 기술')
         when['chase'] = True; when['reach'] = reach
     elif chase: when['chase'] = True
     if state in ('angry', 'follow'): when['angry'] = True
