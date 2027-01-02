@@ -74,6 +74,9 @@ GEAR_SPELL = {'NPC_CRITICALWOUND': '치명적인 상처', 'LK_JOINTBEAT': '조�
               'NPC_WIDEBLEEDING': '와이드 블리딩', 'NPC_DARKSTRIKE': '다크 스트라이크', 'NPC_MAGICMIRROR': '매직 미러', 'NPC_STONESKIN': '스톤 스킨',
               'NPC_ANTIMAGIC': '안티 매직', 'NPC_HELLJUDGEMENT': '헬 저지먼트', 'NPC_WIDECURSE': '와이드 커스',
               'NPC_DRAGONFEAR': '드래곤 피어'}
+# 배운 레벨을 조건이나 계산식에 쓰는 스킬(베테랑 액스 · 베테랑 햄머)
+LEARNED = {'BS_DAGGER': '단검 제작', 'BS_SWORD': '검 제작', 'BS_TWOHANDSWORD': '양손검 제작', 'BS_KNUCKLE': '너클 제작', 'BS_SPEAR': '창 제작',
+           'BS_AXE': '도끼 제작', 'BS_MACE': '메이스 제작', 'AL_DP': '디바인 프로텍션', 'PR_MACEMASTERY': '메이스 수련'}
 GEAR_SPELL_NO = {'NPC_CRITICALWOUND': '치명적인 상처의 회복량 감소(회복하는 몬스터가 없음)', 'NPC_PULSESTRIKE': '넉백'}   # 피해는 들어가지만 뺀 부분
 HEAL_SKILL = {'AL_HEAL': '힐', 'PR_SANCTUARY': '생츄어리', 'AM_POTIONPITCHER': '포션 피쳐'}
 GEAR_MOB = {'2047': '나가', '1188': '본건'}   # 원작 몬스터 번호 -> 게임 몬스터 이름
@@ -216,7 +219,7 @@ def _gear_cond(c):
     if m: return {'lvMax' if m[1] == 'BaseLevel' else 'jobLvMax': int(m[2]) - 1}
     m = re.fullmatch(r'getskilllv\("(\w+)"\)\s*(==|<|>)\s*(\d+)', c)
     if m:
-        ko, n = GEAR_SKILL.get(m[1]) or SKILL.get(m[1]), int(m[3])
+        ko, n = GEAR_SKILL.get(m[1]) or SKILL.get(m[1]) or LEARNED.get(m[1]), int(m[3])
         if not ko: return 'never'
         return {'skillBelow': {ko: n}} if m[2] == '<' else {'skillMin': {ko: n + (m[2] == '>')}}
     m = re.fullmatch(r'gettime\(DT_MONTH\)\s*==\s*SEPTEMBER\s*&&\s*gettime\(DT_DAYOFMONTH\)>=(\d+)\s*&&\s*gettime\(DT_DAYOFMONTH\)<=(\d+)', c)
@@ -249,6 +252,7 @@ def _expr(x):
         if isinstance(n, ast.Name) and n.id in names: return n.id
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return ['-', 0, go(n.operand)]
         if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return [_OPS[type(n.op)], go(n.left), go(n.right)]
+        if isinstance(n, ast.Call) and getattr(n.func, 'id', '') == 'getskilllv' and n.args[0].value in LEARNED: return ['skill', LEARNED[n.args[0].value]]
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'min' and len(n.args) == 2: return ['min', go(n.args[0]), go(n.args[1])]
         if isinstance(n, ast.Compare) and len(n.ops) == 1 and type(n.ops[0]) in _OPS: return ['>', go(n.left), go(n.comparators[0])]
         raise ValueError
@@ -342,7 +346,8 @@ def _gear(f, kind, b, a, no):
         f.setdefault('calc', {})[path] = e; return True
     if b == 'bAllStats' and n is None: return all([calc(k, a[0]) for k in ('str', 'agi', 'vit', 'int', 'dex', 'luk')])
     race = lambda x: strip(x)[:1].upper() + strip(x)[1:]
-    if b == 'bAtkEle': f['element'] = ELE[strip(a[0])]
+    if b == 'bAutoSpell' and a[0] == 'AL_INCAGI' and a[1] == 'getrefine()': f.setdefault('hitSpell', []).append({'skill': '민첩성 증가', 'lv': 1, 'rate': int(a[2]) / 1000, 'lvRefine': True})
+    elif b == 'bAtkEle': f['element'] = ELE[strip(a[0])]
     elif b in ('bAutoSpell', 'bAutoSpellWhenHit') and a[0] in GEAR_SPELL:
         lv = _num(a[1]); e = _spell_rate({'skill': GEAR_SPELL[a[0]], 'lv': int(lv or 1)}, a[2])
         if lv is None:
@@ -436,6 +441,7 @@ def _gear(f, kind, b, a, no):
     elif b == 'bNoRegen': f.setdefault('noRegen', []).append({1: 'hp', 2: 'sp'}[n])
     elif b in ('bMagicHPGainValue', 'bMagicSPGainValue'): f.setdefault('killGain', []).append({b[6:8].lower(): n, 'by': 'magic'})
     elif b == 'bHealPower' and n is not None: f['healPower'] = n
+    elif b == 'bHealPower' and a[0].startswith('getskilllv'): return calc('healPower', a[0])
     elif b == 'bHealPower' and a[0] == '(getrefine()*3/2)': f.setdefault('refineStat', {})['healPower'] = 1.5
     elif b == 'bDelayRate' and n is not None: f['delayReduction'] = -n / 100
     elif b == 'bFlee' and a[0] == '-(readparam(bAgi)+BaseLevel)': f.setdefault('statPer', {})['flee'] = {'from': ['agi', 'lv'], 'per': -1}
@@ -542,6 +548,7 @@ def convert(script, items=None, gear=False, card=False):
         m = re.match(r'(bonus[2-5]?|skill|autobonus[23]?)\s+(.*)$', re.sub(r'^Skill\b', 'skill', s) if gear else s, re.S)
         if not m: no('특수 효과'); continue
         kind, a = m[1], _args(m[2])
+        if gear and kind == 'autobonus' and len(a) == 3: a.append('BF_WEAPON')   # 붙이지 않으면 물리 공격
         if gear and kind.startswith('autobonus'):
             body = a[0].replace('\\"', '"').strip().strip('{}').strip(); f2, l2 = convert(body, items, True, card)
             rf = re.fullmatch(r'(\d+)\+\(getrefine\(\)\*(\d+)\)', a[1])   # 익시온의 날개: 제련도에 따라 오르는 확률
@@ -704,6 +711,7 @@ VAR_KO = {'shieldRefine': '방패 제련도', 'garmentRefine': '걸칠것 제련
 
 def _say(e, top=True):
     if isinstance(e, (int, str)): return VAR_KO.get(e) or (f'순수 {e.upper()}' if isinstance(e, str) else str(e))
+    if e[0] == 'skill': return f'{e[1]} 레벨'
     op, a, b = e
     if op == '-' and a == 0: return '-' + _say(b, False)
     if op == '>': return f'{_say(a, False)} {b + 1} 이상이면'
@@ -717,6 +725,7 @@ def _calc_ko(k, e):
     if sub: return {'raceAtk': f'{_rn(sub)} 몬스터에게 주는 물리 피해 +({v})%', 'raceDmgReduce': f'{_rn(sub)}에게 받는 피해 -({v})%',
                     'sizeDmgReduce': f'{sub}에게 받는 피해 -({v})%', 'skillDmg': f'{sub} 피해 +({v})%', 'mdefIgnorePct': f'{sub} 몬스터의 마법 방어 ({v})% 무시'}[k]
     if k == 'castReduction': return f'변동 캐스팅 -({v})%'
+    if k == 'healPower': return f'힐 회복량 +({v})%'
     if k == 'delayReduction': return f'스킬 후딜레이 -({v})%'
     if k == 'meleeReflectPct': return f'근접 물리 피해의 ({v})% 반사'
     if isinstance(e, list) and e[0] == '-' and e[1] == 0: return f'{STAT_KO[k]} {v}'

@@ -66,6 +66,19 @@ const full = (n) => Object.fromEntries(Object.values(KEYS).map((k) => [k, n]));
   assert(r.p.bossRoomRun); assert.strictEqual(r.enter(), '');
 }
 
+// 2-1. 얼음 동굴 한가운데: 눈가루나 비늘 하나로 불길을 끄면 지킴이 없이 바로 크툴라낙스, 두 시간 뒤 다시
+{
+  const visit = (w) => { const l = w.api.bossRoomLock('ice_boss', w.p); if (l) return l.msg; w.api.openBossRoom('ice_boss', w.p); w.G.currentMap = 'ice_boss'; w.api.syncBossRoom(w.p); return ''; };
+  const none = world({}); assert(visit(none).includes('냉동 눈가루') && !none.p.bossRoomRun);
+  const w = world({ '냉동 눈가루': 2, '얼음 비늘': 1 }); assert.strictEqual(visit(w), '');
+  assert.deepStrictEqual(w.p.inventory, { '냉동 눈가루': 1, '얼음 비늘': 1 }, '하나만 쓴다');
+  w.api.spawnBossRoom(w.p, 'ice_boss', 5); const b = w.kill(); assert(b.isMvp && b.name === '크툴라낙스'); assert(!w.p.bossRoomRun);
+  w.api.spawnBossRoom(w.p, 'ice_boss', 5); assert.strictEqual(w.G.currentMap, 'ice_dun03');
+  assert(/불길이 아직/.test(visit(w)), '두 시간 동안 다시 열 수 없다');
+  const s = world({ '얼음 비늘': 1 }); assert.strictEqual(visit(s), ''); assert.deepStrictEqual(s.p.inventory, {});
+  s.G.currentMap = 'ice_dun03'; s.api.syncBossRoom(s.p); assert(!s.p.bossRoomRun, '물러나면 불길이 되살아난다');
+}
+
 // 3. 보스형 구분은 원작 표시와 같고, 업적은 그 표시로 센다
 const got = Object.fromEntries(Object.entries(monsters).filter(([, m]) => m.bossType).map(([id, m]) => [id, m.bossType]));
 assert.deepStrictEqual(got, cls);

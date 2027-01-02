@@ -2151,9 +2151,9 @@ const DB_SKILLS = {
   hit.forEach(m=>{ let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*40)/100,m,s,m.softDef,m.def,true)); m.currentHp-=d; });
     return {msg:`🎳 <b>[볼링 배쉬 Lv.${slv}]</b> 연쇄 충돌! 적 전체 피해!${missTail(hit)}`, type:'crit'};
   }},
-"오토 카운터":{ rank:1, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:5, spCost:(l)=>3, cooldown:2500, req:{"양손검 수련":1}, emoji:"⚔️", desc:"방어력을 무시하는 확정 크리티컬 반격. ATK 100%.", effect(p,s,t,slv){
-    let d=normalWeaponDamage(p,s,t,p.statusEffects||{},DB,true,Math.random).tot;
-    t.currentHp-=d; return {msg:`⚔️ <b>[오토 카운터 Lv.${slv}]</b> 크리티컬 반격! <span class="hl-dmg">${d}</span>!`, type:'crit'};
+"오토 카운터":{ rank:1, job:"JOB_KNT", type:"액티브", needsTarget:true, damageType:"physical", maxLv:5, spCost:(l)=>3, req:{"양손검 수련":1}, emoji:"⚔️", desc:"레벨당 0.4초 동안 반격 태세. 그동안 노리는 적이 앞에서 평타를 치면 막아 내고, 방어력을 무시하는 크리티컬로 ATK 100% 반격합니다. 기술은 막지 못하고, 태세 중에는 움직이지 않습니다. 활 사용 불가.", effect(p,s,t,slv){
+    setStance('오토 카운터',slv,400*slv,t);
+    return {msg:`⚔️ <b>[오토 카운터 Lv.${slv}]</b> ${(0.4*slv).toFixed(1)}초 동안 반격 태세!`, type:'system'};
   }},
 "소닉 블로우":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, weaponOnly:"카타르", spCost:(l)=>14+2*l, req:{"카타르 수련":4}, emoji:"🌀", desc:"카타르 전용. 8연타 합계 ATK 350~800%, 스턴 기본 확률 12~30%.", effect(p,s,t,slv){
     const accel=p.skills?.['소닉 가속']>0;
@@ -2484,22 +2484,14 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 "더블 어택":{ rank:1, job:"JOB_THF", type:"패시브", maxLv:10, spCost:0, emoji:"⚔️", desc:"단검 장착 시 기본 공격이 확률로 2연타.", effect:null },
 "회피율 증가":{ rank:1, job:"JOB_THF", type:"패시브", maxLv:10, spCost:0, emoji:"💨", desc:"기본 회피율(FLEE) 영구 증가.", effect:null },
-"스틸":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:10, spCost:(l)=>10, cooldown:3000, emoji:"🤏", desc:"몬스터가 떨어뜨리는 아이템 하나를 훔침. 성공률은 아이템마다의 드롭 확률 × (DEX 차이÷2 + 레벨당 6 + 4)%. 카드는 훔칠 수 없고, 보스·부하·행동 불능인 적·이미 훔친 적에게는 통하지 않음.", effect(p,s,t,slv){
+"스틸":{ rank:1, job:"JOB_THF", type:"액티브", needsTarget:true, maxLv:10, spCost:(l)=>10, emoji:"🤏", desc:"1칸 안의 몬스터가 떨어뜨리는 아이템 하나를 훔침. 성공률은 아이템마다의 드롭 확률 × (DEX 차이÷2 + 레벨당 6 + 4)%. 카드는 훔칠 수 없고, 보스·부하·행동 불능인 적·이미 훔친 적에게는 통하지 않음.", effect(p,s,t,slv){
   if(t._stolen) return {msg:`🤏 <b>[스틸 Lv.${slv}]</b> 이미 훔친 몬스터입니다.`, type:'miss'};
+  t._stealTries=(t._stealTries||0)+1;
   let item=stealItem(p,s,t,slv);
   return item ? {msg:`🤏 <b>[스틸 Lv.${slv}]</b> [${item}] 획득!`, type:'level-up'} : {msg:`🤏 <b>[스틸 Lv.${slv}]</b> 실패.`, type:'miss'};
 }},
-"하이딩":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:10, spCost:(l)=>10, cooldown:5000, req:{"스틸":5}, emoji:"🌑", desc:"전투에서 이탈합니다. 핫바에 기습이나 그림투스가 있고 바로 쓸 수 있으면 적 곁에 숨습니다.", effect(p,s,t,slv){
-  if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.hiding={turns:5+slv*3};
-  const strike=t&&hiddenStrike(p,s,t,0);
-  if(strike){
-    p.statusEffects.hiding.raidTick=G.combatTick; delete G.cooldowns?.['하이딩']; // 대기는 전투에서 빠져나갈 때만
-    return {msg:'🌑 하이딩 · 다음 행동에 '+(strike==='기습'?'기습을':'그림투스를')+' 쓸 수 있습니다.',type:'combat'};
-  }
-  G.battles=[];
-  if(typeof renderMonsters==='function') renderMonsters();
-  return {msg:`🌑 <b>[하이딩 Lv.${slv}]</b> 은신! 전투 이탈.`, type:'system'};
+"하이딩":{ rank:1, job:"JOB_THF", type:"액티브", maxLv:10, spCost:(l)=>10, req:{"스틸":5}, emoji:"🌑", desc:"레벨당 30초 동안 숨어 적을 따돌립니다. (레벨+3)초마다 SP 1 소모, 다시 쓰면 풀림. 보스형과 곤충·악마형은 알아챕니다. 핫바에 백 스탭·기습·그림투스가 있고 바로 쓸 수 있으면 적 곁에 숨습니다.", effect(p,s,t,slv){
+  return hide('하이딩',p,s,t,slv);
 }},
 "인베넘":{ rank:1, job:"JOB_THF", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12, emoji:"☠️", desc:"독속성 물리 피해 및 독 부여.", effect(p,s,t,slv){
   if(!skillHits('인베넘',s,t,slv)) return missed('인베넘');
@@ -2519,7 +2511,6 @@ const DB_SKILLS = {
 "카타르 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:10, spCost:0, emoji:"🗡️", desc:"카타르 피해 +3×Lv. 방어를 뺀 뒤 더함.", effect:null },
 "양손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, emoji:"🗡️", desc:"현재 효과 미적용 · 쌍수 장착 시 양손 데미지 페널티 복구.", effect:null },
 "그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적과 그 주변 1칸을 공격하고 1초 동안 이동 속도를 늦춤(보스형 제외). ATK 120~200%.", effect(p,s,t,slv){
-  if(p.statusEffects?.hiding) p.statusEffects.hiding.raidTick=G.combatTick; // 숨은 채로 공격한다
   const hit=landed('그림투스',s,itemTargets(t,1,t),slv);
   if(!hit.length) return missed('그림투스',hit.missed);
   let sum=0;
@@ -2546,7 +2537,8 @@ const DB_SKILLS = {
   p.zeny=(p.zeny||0)+amount;
   return {msg:`💰 <b>[스틸 코인 Lv.${slv}]</b> ${amount} 제니 획득!`, type:'level-up'};
 }},
-"백 스탭":{ rank:2, job:"JOB_ROG", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>16, cooldown:3000, req:{"스틸 코인":4}, emoji:"🗡️", desc:"적의 등을 찔러 ATK 340~700% 피해. 활을 들면 220~400%.", effect(p,s,t,slv){
+"백 스탭":{ rank:2, job:"JOB_ROG", type:"액티브", needsTarget:true, damageType:"physical", maxLv:10, spCost:(l)=>16, req:{"스틸 코인":4}, emoji:"🗡️", desc:"적의 등 뒤에서만 쓸 수 있습니다: 하이딩으로 숨었을 때, 적이 나를 눈치채지 못했거나 움직이지 못할 때, 호문클루스와 싸울 때. 반드시 맞고 ATK 340~700% 피해. 활을 들면 220~400%.", effect(p,s,t,slv){
+  revealPlayer(p);
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(p.weaponType==='활'?200+slv*20:300+slv*40)/100,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`🗡️ <b>[백 스탭 Lv.${slv}]</b> 등 찌르기! <span class="hl-dmg">${d}</span> 피해!`, type:'crit'};
@@ -3229,13 +3221,8 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 ,"오른손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, emoji:"🗡️", desc:"현재 효과 미적용 · 쌍검 시 오른손 피해 패널티 회복 (+90%까지). 다음 스킬의 선행 조건에는 반영됩니다.", effect:null }
 ,"왼손 수련":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:5, spCost:0, req:{"오른손 수련":2}, emoji:"🗡️", desc:"현재 효과 미적용 · 쌍검 시 왼손 피해 패널티 회복 (+80%까지).", effect:null }
-,"클로킹":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:15, cooldown:5000, req:{"하이딩":2}, emoji:"👥", desc:"이동 가능한 은신 (Lv3 이상 벽 불필요).", effect(p,s,t,slv){
-  if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.cloaking={turns:10+slv*5};
-  p.statusEffects.hiding={turns:10+slv*5};
-  G.battles=[];
-  if(typeof renderMonsters==='function')renderMonsters();
-  return {msg:`👥 <b>[클로킹 Lv.${slv}]</b> 이동 은신! 전투 이탈.`, type:'system'};
+,"클로킹":{ rank:2, job:"JOB_ASN", type:"액티브", maxLv:10, spCost:15, req:{"하이딩":2}, emoji:"👥", desc:"풀 때까지 숨어 적을 따돌립니다. 0.5~9초마다 SP 1 소모, 공격하거나 맞으면 풀림. Lv3부터는 숨은 채 다음 적에게 다가갑니다. 보스형과 곤충·악마형은 알아챕니다.", effect(p,s,t,slv){
+  return hide('클로킹',p,s,t,slv);
 }}
 ,"인챈트 포이즌":{ rank:2, job:"JOB_ASN", type:"버프", buffKey:"enchantPoison", maxLv:10, spCost:20, req:{"인베넘":1}, emoji:"☠️", desc:"무기에 독속성 부여. 물리 공격에 독 3~7.5%.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -3258,7 +3245,7 @@ const DB_SKILLS = {
   return {msg:`💣 <b>[베넘 스플래셔 Lv.${slv}]</b> ${t.emoji||''}${t.name}에게 독 폭탄을 달았습니다! (${secs}초 뒤 폭발)`, type:'system'};
 }}
 ,"소닉 가속":{ rank:2, job:"JOB_ASN", type:"패시브", maxLv:1, spCost:0, emoji:"⚡", desc:"소닉 블로우의 명중률을 1.5배, 피해를 1.1배로 높입니다.", effect:null }
-,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:15, emoji:"🗡️", desc:"장착한 베넘 나이프 투척. ATK 100% + 독 부여.", effect(p,s,t,slv){
+,"베넘 나이프":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:1, spCost:15, itemCost:{"베넘 나이프":1}, emoji:"🗡️", desc:"베넘 나이프 1개를 던집니다. ATK 100% + 독 부여.", effect(p,s,t,slv){
   if(!skillHits('베넘 나이프',s,t,slv)) return missed('베넘 나이프');
   let d=elemDmg(DB,"무속성",t,plainPhysicalDamage(skillAttack(p,s,t,DB),t,s,t.softDef,t.def,true));
   t.currentHp-=d;
@@ -3269,7 +3256,7 @@ const DB_SKILLS = {
 // ══════════════════════════════════════════════
 // ── [Rank 2] 로그 추가 스킬 ──
 // ══════════════════════════════════════════════
-,"터널 드라이브":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:5, spCost:0, req:{"하이딩":1}, emoji:"🌑", desc:"현재 효과 미적용 · 하이딩 상태에서 이동 가능. 다음 스킬의 선행 조건에는 반영됩니다.", effect:null }
+,"터널 드라이브":{ rank:2, job:"JOB_ROG", type:"패시브", maxLv:5, spCost:0, req:{"하이딩":1}, emoji:"🌑", desc:"하이딩 상태에서 이동 가능.", effect:null }
 ,"스트립 헬름":{ rank:2, job:"JOB_ROG", type:"액티브", maxLv:5, spCost:(l)=>10+l*2, req:{"스틸 코인":3}, emoji:"👑", desc:"적의 투구를 벗겨 INT를 40% 낮춘다(마법 공격이 약해지고 수면·암흑·혼란에 잘 걸린다). 성공률 5×(Lv+1)% + DEX 차이×0.2%. 보스형에게는 통하지 않는다.", effect(p,s,t,slv){
   if(isBossType(t)) return bossResistMsg('👑','스트립 헬름',slv);
   if(debuffIsIdle('스트립 헬름',t,[])) return {msg:`👑 <b>[스트립 헬름 Lv.${slv}]</b> 이미 벗겨져 있습니다.`, type:'miss'};
@@ -3468,7 +3455,10 @@ function getMonsterAiProfile(sourceId){
   return Object.assign(base,raw,{source:Object.assign({},base.source,raw.source||{}),behaviors:Object.assign({},raw.behaviors||{})});
 }
 function ensureCombatWorld(){
-  if(!G.combatWorld) G.combatWorld={schemaVersion:1,tick:0,nextEntitySeq:0,entities:{},groundDrops:[]};
+  if(!G.combatWorld){
+    G.combatWorld={schemaVersion:1,tick:0,nextEntitySeq:0,entities:{},groundDrops:[]};
+    if(G.player) walkHidden(G.player);
+  }
   let w=G.combatWorld, active={};
   (G.battles||[]).forEach(m=>{
     if(!m.entityId) m.entityId=`mob-${++w.nextEntitySeq}`;
@@ -4720,13 +4710,13 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "냉정한마음": "냉정한 마음", "들소의뿔": "들소의 뿔", 
   "호버링부스터": "호버링 부스터", 
   "배리어생성기": "배리어 생성기", "광학미채발생기": "광학 미채 발생기", 
-  "벌레껍질": "벌레 껍질", "망자의유품": "망자의 유품", "거북이등껍질": "거북이 등껍질", "검은머리카락": "검은 머리카락",
-  "고운모래": "고운 모래조각", "고철덩어리": "고철 덩어리", "곰발바닥": "곰 발바닥", "곰팡이가루": "곰팡이 가루",
-  "길다란혀": "길다란 혀", "낡은우산": "낡은 우산", "눈꽃결정": "눈꽃 결정", "단단한얼음": "단단한 얼음",
-  "딱딱한복숭아": "매우 단단한 복숭아", "마왕의눈물": "마왕의 눈물", "멧돼지갈기털": "멧돼지 갈기털", "뱀머리카락": "뱀 머리카락",
-  "부러진검": "부러진 검", "붉은꽃잎": "붉은 꽃잎", "사마귀의팔": "사마귀의 팔", "수호자의증표": "수호자의 증표",
+  "벌레껍질": "벌레의 등껍질", "망자의유품": "죽은자의 유품", "거북이등껍질": "거북이 등껍질", "검은머리카락": "선물상자",
+  "고운모래": "고운 모래조각", "고철덩어리": "선물상자", "곰발바닥": "곰의 발바닥", "곰팡이가루": "곰팡이 가루",
+  "길다란혀": "길고 가느다란 혀", "낡은우산": "선물상자", "눈꽃결정": "선물상자", "단단한얼음": "선물상자",
+  "딱딱한복숭아": "매우 단단한 복숭아", "마왕의눈물": "마왕의 눈물", "멧돼지갈기털": "멧돼지의 갈기털", "뱀머리카락": "선물상자",
+  "부러진검": "깨진 검", "붉은꽃잎": "선물상자", "사마귀의팔": "사마귀의 팔", "수호자의증표": "수호자의 증표",
   "썩은비늘": "썩어버린 비늘", "전갈의꼬리": "전갈의 꼬리", "죽은자의유품": "죽은자의 유품", "지렁이껍질": "지렁이의 가죽",
-  "진흙덩어리": "진흙 덩어리", "헝겊조각": "헝겊 조각", "토끼머리띠": "토끼 머리띠", "빨강마법사의모자": "빨간색 마법사의 모자",
+  "진흙덩어리": "진흙 덩어리", "헝겊조각": "선물상자", "토끼머리띠": "토끼 머리띠", "빨강마법사의모자": "빨간색 마법사의 모자",
   "흰색마법사의모자": "흰색 마법사의 모자", "파랑마법사의모자": "파란색 마법사의 모자", "노랑마법사의모자": "노란색 마법사의 모자", "일본포링케이크모자": "일본 포링 케이크 모자",
   "일본양갈래산타모자": "일본 양갈래 산타 모자", "한국포링케이크모자": "한국 포링 케이크 모자", "사랑의병아리모자": "사랑의 병아리 모자", "명사수의사과": "명사수의 사과",
   "로드서클릿": "로드 서클릿", "진화된용의해골": "진화된 용의 해골", "오크히어로투구": "오크 히어로 투구", "미스릴마법망토": "미스릴 마법망토",
@@ -4931,10 +4921,10 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "무낙 인형": "무낙인형", "바다 마녀의 발": "바다마녀의 발", "바포메트 인형": "바포메트인형", "박쥐 우리": "박쥐우리",
   "빨간 허브": "빨간허브", "스포아 인형": "스포아인형", "아이스크림": "아이스 크림", "아이스팔시온": "아이스 팔시온",
   "얼음 조각": "얼음조각", "질긴 비늘줄기": "질긴 비늘 줄기", "촌촌 인형": "촌촌인형", "하얀 가면": "하얀가면",
-  "빈 포션병": "빈포션병", "빈 시험관": "빈시험관", "슬림 포션 제조 메뉴얼": "슬림포션 제조 메뉴얼", "검은고양이귀": "검은 고양이귀",
-  "그림자화살통": "그림자 화살통", "낡은인형": "낡은 인형", "비밀문서": "비밀 문서", "시간의결정": "시간의 결정",
-  "신비한룬원석": "신비한 룬 원석", "얼음결정": "얼음 결정", "죽은자의투구": "죽은 자의 투구", "코르누스의눈물": "코르누스의 눈물",
-  "투명한껍질": "투명한 껍질", "모로크의 피부 조각": "모로크의 피부조각", "식인 식물병": "식인식물병", "레지스트 파이어 포션": "레지스트 파이어포션",
+  "빈 포션병": "빈포션병", "빈 시험관": "빈시험관", "슬림 포션 제조 메뉴얼": "슬림포션 제조 메뉴얼", "검은고양이귀": "선물상자",
+  "그림자화살통": "그림자 화살통", "낡은인형": "선물상자", "비밀문서": "선물상자", "시간의결정": "시간의 결정",
+  "신비한룬원석": "신비한 룬 원석", "얼음결정": "얼음 결정", "죽은자의투구": "선물상자", "코르누스의눈물": "선물상자",
+  "투명한껍질": "선물상자", "모로크의 피부 조각": "모로크의 피부조각", "식인 식물병": "식인식물병", "레지스트 파이어 포션": "레지스트 파이어포션",
   "레지스트 콜드 포션": "레지스트 콜드포션", "레지스트 썬더 포션": "레지스트 썬더포션", "레지스트 어스 포션": "레지스트 어스포션",
   // 잡템으로 들어 있던 원작 무기를 장비로 고치며 한국 서버 이름으로 바꿈 (2027-01-01, 사용자 확정)
   "파이어 브랜드": "화이어 브랜드", "아틀라스 웨폰": "아트로스의 흉기", "엄마의 식칼": "식칼", "어쌔신 대거": "어새신대거",
@@ -5004,7 +4994,7 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "요리책06": "6레벨 요리책", "요리책07": "7레벨 요리책", "요리책08": "8레벨 요리책", "요리책09": "9레벨 요리책",
   "요요의 꼬리": "원숭이의 꼬리", "원숭이의 발톱": "원숭이의 손톱", "유령 스크롤 LV3": "소울 스트라이크 3레벨", "유령 스크롤 LV5": "소울 스트라이크 5레벨",
   "일그러진 초상화": "일그러진 자화상", "임페리얼 요리도구": "궁중의 조리기구", "전갈의 집게": "전갈의 집게발", "정제된 브라디움": "정제한 브라디움",
-  "조개껍질": "단단한 껍질", "조사관 증명서": "마패", "주빌리": "쥬빌레", "쥐의 마법서": "찢어진 마법서",
+  "조사관 증명서": "마패", "주빌리": "쥬빌레", "쥐의 마법서": "찢어진 마법서",
   "쥐의 발톱": "큰쥐의 발톱", "쥐의 스크롤": "찢어진 스크롤", "지느러미": "등 지느러미", "지하실 열쇠": "시계탑지하의 열쇠",
   "질긴 덩굴": "질긴 나무덩쿨", "차가운 마그마": "굳어버린 용암", "처녀의 치마": "처녀의 옷자락", "카르보데일니롤": "카르보딜",
   "카프라의 전설01": "세기말 카프라전설 1권", "코걸이": "쇠코뚜레", "코볼트의 머리카락": "코볼트의 털", "크리스탈 거울": "수정으로 만든 거울",
@@ -5043,11 +5033,36 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "벌의뒷침": "벌의 뒷침", "성냥개비": "성냥", "스켈레톤의 뼈": "뼈조각", "오리데콘 해머": "오리데오콘 망치",
   "이빨": "제노크의 이빨", "짐승의 가죽": "동물의 가죽", "동물의가죽": "동물의 가죽", "타오르는 마음": "불타는 심장",
   "불타는심장": "불타는 심장", "Treasure Box": "보물상자(잡템)", "Pocket Watch": "회중시계(잡템)", "빨간 머플러": "붉은색 머플러",
+  // 얻을 길이 없던 옛 이름 잡템을 같은 원작 물건으로 합침 (2027-01-02, 사용자 승인)
+  "거대한잎사귀": "커다란 잎사귀", "검은수정조각": "검은 수정의 조각", "게집게발": "집게발", "곰 발바닥": "곰의 발바닥",
+  "구미호의꼬리": "여우의 꼬리", "아홉꼬리": "여우의 꼬리", "길다란 혀": "길고 가느다란 혀", "끈적이는거미줄": "거미줄",
+  "갑옷조각": "깨진 갑옷조각", "낡은갑옷조각": "깨진 갑옷조각", "너구리나뭇잎": "너구리의 나뭇잎", "망가진바늘": "부러진 바늘",
+  "메뚜기뒷다리": "메뚜기의 뒷다리", "멧돼지 갈기털": "멧돼지의 갈기털", "물갈퀴": "끈적이는 물갈퀴", "바포메트의인형": "바포메트인형",
+  "부러진 검": "깨진 검", "불타는말굽": "불타는 말발굽", "비늘의줄기": "비늘로된 줄기", "수정거울": "수정으로 만든 거울",
+  "시곗바늘": "시계바늘", "오래된표창": "낡은 수리검", "오크의용맹증표": "오크용자의 증표", "오크의이빨": "오크의 송곳니",
+  "오크의증표": "오크전사의 증표", "용의비늘": "드래곤의 비늘", "용의이빨": "드래곤의 이빨", "원숭이꼬리": "원숭이의 꼬리",
+  "호랑이발바닥": "호랑이의 발바닥", "고뇌의결정": "고뇌의 파편", "슬픔의결정": "슬픔의 파편", "증오의결정": "증오의 파편",
+  "절망의결정": "절망의 파편", "망자의 유품": "죽은자의 유품", "부리": "새의 부리", "벌레 껍질": "벌레의 등껍질",
+  "하늘색 보석": "아쿠아마린", "빈 두루마리": "빈 스크롤",
+  "배낭": "책가방", "로커 안경": "메뚜기 안경",
 });
+// 얻을 길도 쓸 곳도 없어 지운 물건 61종. 갖고 있던 것은 같은 개수의 선물상자가 된다 (2027-01-02, 사용자 결정)
+const REMOVED_ITEMS = new Set([
+  "검은 고양이귀", "새알", "악어의가죽", "가고일의날개", "가벼운옷", "검은 머리카락", "고양이의발자국",
+  "고철 덩어리", "까마귀의깃털", "나뭇가지", "날카로운무기조각", "낡은 우산", "낡은 인형", "낡은지팡이",
+  "네펜데스의뿌리", "눈꽃 결정", "단단한나무껍질", "단단한뿔", "단단한 얼음", "독설", "두꺼비의가죽",
+  "딱딱한껍질", "마검 타나토스의 파편", "매그놀리아의건조피부", "무기질강화금속", "무너진부적", "무당벌레의등껍질", "묵주",
+  "뱀 머리카락", "부서진기계부품", "붉은 꽃잎", "비밀 문서", "비행선부품", "사악한눈물", "소뿔",
+  "시계태엽", "식초가든병", "신성한조각", "싸구려인형", "썩은나무조각", "엘리옷의가방", "여왕의날개",
+  "연구실허가증", "열쇠", "오래된화승총", "장미꽃", "종유석", "죽은 자의 투구", "차디찬얼음",
+  "철창열쇠", "초강력망치", "코르누스의 눈물", "키엘의인형", "투명한 껍질", "헝겊 조각", "화려한갈기",
+  "화염의구슬", "황금포션", "마스터 키", "명검", "엘븐보우",
+]);
 function canonicalItemName(baseName){
   // 2027-01-01에 잠깐 쓰인 「매우 강한」 제작 무기 → 「무지 강한」
   const strong=/^((?:매우){1,3}) 강한 /.exec(baseName), renamed=strong&&'무지'.repeat(strong[1].length/2)+baseName.slice(strong[1].length);
   if(renamed&&DB.items[renamed]) return renamed;
+  if(REMOVED_ITEMS.has(baseName)) return '선물상자';
   const mapped = ITEM_KEY_ALIASES[baseName];
   if(mapped) return mapped;
   if(baseName.endsWith('_') && DB.items[baseName.slice(0,-1)]) return baseName.slice(0,-1);
@@ -5297,6 +5312,10 @@ function normalizeSave(p){
   }
   if(p.combatRecords.length>COMBAT_RECORD_LIMIT) p.combatRecords=p.combatRecords.slice(-COMBAT_RECORD_LIMIT);
 
+  // 지운 물건의 판매 방침·잠금·단축키는 선물상자로 물려주지 않는다(상자가 저절로 팔리지 않게)
+  const removed=k=>migrateItemKey(k)==='선물상자' && !['선물상자','선물 상자'].includes(k);
+  [p.bagPolicy,p.sellLocked].forEach(o=>{ if(o && typeof o==='object') Object.keys(o).forEach(k=>{ if(removed(k)) delete o[k]; }); });
+  Object.keys(p.hotbar).forEach(k=>{ const s=p.hotbar[k]; if(s && s.type==='item' && removed(s.name)) delete p.hotbar[k]; });
   releaseEtcGear(p);
   migrateItemLedger(p.inventory);
   migrateItemLedger(p.cardCodex, false);
@@ -9190,8 +9209,8 @@ const BUFF_DEFS = {
   bioCannon:     { emoji:'🌿', name:'바이오 캐니벌',    cat:'positive', desc:'식물 자동 공격 중' },
   spiritSphere:  { emoji:'🔵', name:'기 구체',          cat:'positive', desc:'기 구체 보유 중' },
   // ─── 중립 ───
-  hiding:        { emoji:'🌑', name:'하이딩',           cat:'neutral',  desc:'은신 상태 (곤충/악마 발각)' },
-  cloaking:      { emoji:'👤', name:'클로킹',           cat:'neutral',  desc:'은신 (이동 중 투명)' },
+  hiding:        { emoji:'🌑', name:'하이딩',           cat:'neutral',  desc:'숨어 있음. 보스·곤충·악마는 알아챔' },
+  cloaking:      { emoji:'👤', name:'클로킹',           cat:'neutral',  desc:'숨은 채 이동. 보스·곤충·악마는 알아챔' },
   fireWall:      { emoji:'🌋', name:'화이어 월',        cat:'neutral',  desc:'불의 장벽 활성화' },
   magnus:        { emoji:'☩', name:'마그누스 엑소르시스무스', cat:'neutral', desc:'3초마다 불사속성·악마형에게 성속성 피해' },
   // ─── 부정 디버프 ───
@@ -9406,6 +9425,7 @@ function procPlayerStatusTick(p){
     const tickAt=p._lastStatusTickAt-(seconds-i-1)*1000;
     if(tickAt>=(p._badAt||0)&&tickPlayerBad(p,DB,log,true,Math.random,tickAt,logBleedDamage)) return true;
     tickBerserk(p,log);
+    tickHidden(p,log);
     const se=p.statusEffects||{};
     G._drainSec=((G._drainSec||0)+1)%10;
     applySelfDrain(p,calcStats(),G._drainSec,log);
@@ -9555,7 +9575,7 @@ function logCombatDeath(p,loss){
   const boss=G.battles.find(m=>m.isMvp);
   if(boss){
     const charges=getBossRecord(p,boss.sourceId)?.charges||0;
-    const retry=getMap(G.currentMap)?.bossRoom?'봉인 파편을 다시 모아야 합니다.':
+    const retry=getMap(G.currentMap)?.bossRoom?BOSS_ROOMS[mapKey(G.currentMap)].retry:
       charges?'재도전 가능 · 기척 '+charges+'회 남음':
       normalizeBossMode(p.options?.bossMode)==='조우하지않음'?'전투 설정에서 기척 기록을 켜세요.':'이 지역에서 자동사냥으로 기척을 다시 모으세요.';
     line+='<br>'+boss.name+' · '+retry;
@@ -9638,6 +9658,10 @@ function processTurn(){
       } else log(`⚠ 지정한 아이템 [${manualOverride.name}]을 사용할 수 없어 이번 행동을 소비했습니다.`,'warning');
     }
     if(gathering) skipAttack=true;
+    if(combatWorld.stance){ // 반격 태세 중에는 때리지도 움직이지도 않는다
+      skipAttack=true;
+      if(manualOverride?.type==='skill') log('오토 카운터 태세 중에는 다른 스킬을 쓸 수 없습니다.','warning');
+    }
 
     // 공격을 스킵하지 않는 경우에만 스킬 및 평타 시전
     if (!skipAttack) {
@@ -9691,6 +9715,7 @@ function processTurn(){
       }else if(pick){
         const timing=skillTiming(pick,chosenLv||effSkills[pick],s,t);
         if(timing?.cast){
+          revealBySkill(p,pick,DB.skills[pick]);
           delete se.suffragium; // 시전 시간에 이미 반영했다
           const lv=chosenLv||effSkills[pick];
           log(`⏳ <b>[${pick} Lv.${lv}]</b> 시전 시작 · ${(timing.cast/1000).toFixed(1)}초`,'combat battle-event lg-detail');
@@ -9829,7 +9854,8 @@ function processTurn(){
       }
       const follow=monkFollowUp(combatWorld,t);
       if(follow&&allActSkills.includes(follow)&&affordable(follow)) return follow;
-      if(se.hiding) for(const name of HIDDEN_STRIKES) if(allActSkills.includes(name)&&affordable(name)) return name;
+      const strike=isHidden(p)&&hiddenStrike(p,s,t,0);
+      if(strike&&affordable(strike)) return strike;
       // 불사속성 공격에는 한 번 더 자가 회복할 SP를 남긴다.
       if(threshold>0 && p.hp>=p.maxHp*threshold/100 && allActSkills.includes('힐')
           && mobElem(t)==='불사속성' && affordable('힐')
@@ -9845,14 +9871,13 @@ function processTurn(){
           let idx=(ptr+i)%arr.length;
           let sn=arr[idx];
           let slv=effSkills[sn]||0; if(!slv) continue;
-          if(sn==='하이딩'&&HIDDEN_STRIKES.some(n=>allActSkills.includes(n))&&!hiddenStrike(p,s,t,skillSpCost(DB.skills[sn],slv,s))) continue;
+          if(reactIdle(sn,slv,p,s,t)) continue;
           if(sn==='축기'&&allActSkills.includes('정신구 한꺼번에 모으기')&&affordable('정신구 한꺼번에 모으기')) continue;
           if(sn==='흡기'&&(p.sp>p.maxSp*0.25||se.explosion||allActSkills.includes('축기'))) continue;
           if(sn==='진기주입'&&p.hp>=p.maxHp&&p.sp>=p.maxSp) continue;
           if(sn==='아이스 월'&&!G.battles.some(canIceWallBlock)) continue;
           if((sn==='세이프티 월'||sn==='세이프티 월 (프리스트)')&&se.safetyWall) continue;
           if(sn==='화이어 월'&&se.fireWall) continue;
-          if(sn==='스틸'&&!stealChance(s,t,slv)) continue;
           if(sn==='그랜드 크로스'&&grandCrossRisky(p,s,slv,DB)) continue;
           if(bossResistsSkill(sn,t)){explain(sn,'보스에게 통하지 않음');continue;}
           if(debuffIsIdle(sn,t,G.battles)||materialSkillIdle(sn,p,t,G.battles)) continue;
@@ -9973,6 +9998,7 @@ function processTurn(){
         let _battleHpBefore=G.battles.map(_m=>[_m,_m.currentHp]);
         t._elemZero=false;
         const trace=G.silentMode?null:new Map();
+        revealBySkill(p,pick,skObj);
         delete se.suffragium; // 시전 없는 스킬을 써도 사라진다
         let res = runSkillEffect(skObj,p,s,selfHeal?null:t,slv,trace);
         const fell=p.hp<=0; // 처치 회복·레벨업으로 HP가 차도 이미 쓰러진 것이다
@@ -10038,7 +10064,7 @@ function processTurn(){
       }
       // ── [ 플레이어: 평타 및 크리티컬 처리 ] ──
       if(!sUsed){
-        if(p.statusEffects?.hiding?.raidTick!=null) delete p.statusEffects.hiding; // 평타를 치면 모습이 드러난다
+        revealPlayer(p); // 평타를 치면 모습이 드러난다
         if(s.arrowName) spendArrow(p); // 빗나감과 속성 무효도 한 발 소모
         t.provoked=true; // 빗나가도 공격을 받은 비선공 몬스터는 반격한다.
         const rates=weaponRates(s,t), outcome=rollWeaponHit(rates);
@@ -10182,6 +10208,7 @@ function processTurn(){
     delete combatWorld.magicRod;
     if(!rod.absorbed) log('[매직 로드] 대기 종료 · 흡수한 마법 없음','combat battle-event lg-detail');
   }
+  tickStance(combatWorld,s.aspdDelay,log);
 
   // 몬스터별 공격 간격과 이번 교전에서 남은 시간을 사용한다.
   function runMonsterTurn(p, s){
@@ -10206,8 +10233,10 @@ function processTurn(){
         delete m.conceal;
       }else if(m.conceal.skill==='하이딩') continue;
     }
-    if(p.statusEffects?.hiding?.raidTick!=null&&p.statusEffects.hiding.raidTick===G.combatTick&&
-       !isBossType(m)&&!['곤충','악마'].includes(m.race)) continue;
+    if(hiddenFrom(p,m)&&!(typeof homunFaces==='function'&&homunFaces(p,m))){
+      if(m._cast&&m._cast.e.kind!=='self') delete m._cast; // 노리던 상대가 사라졌다
+      continue;
+    }
     let aiDecision=evaluateMonsterAi(m);
     const fieldMove=mobFieldAction(m,aiDecision,combatWorld.act,log);
     if(fieldMove==='busy') continue;
@@ -10272,6 +10301,7 @@ function processTurn(){
       continue;
     }
     m.aiState='engaged'; if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='engaged';
+    const walked=s.aspdDelay-attackTime, swung=m.attackMs||0, gap=mobSwingDelay(m), swingAt=n=>walked+(n+1)*gap-swung;
     const field=combatWorld.gravity;
     if(field&&!groundBlock('그라비테이션 필드',m)&&!isBossType(m)&&Math.abs((m.distance||1)-field.center)<=2) attackTime*=1-field.level*0.05;
     const attackCount=mobSk?1:monsterSwings(m,m,attackTime);
@@ -10282,7 +10312,7 @@ function processTurn(){
     if(mobSk?.conceal){castMobSelf(m,mobSk,log);sightPulse(p,m);continue;}
     if(onHomun){ homunTake(p,m,attackCount,mobSk); continue; }
     // Perfect Dodge: LUK/10 % 확률로 해당 몬스터의 모든 공격 회피
-    if(attackCount > 0 && !mobSk && s.pd > 0 && Math.random()*100 < s.pd){
+    if(attackCount > 0 && !mobSk && s.pd > 0 && !counterReady(combatWorld,p,m,swingAt(0)) && Math.random()*100 < s.pd){
       if(efficiency) efficiency.perfect+=attackCount;
       log(`✨ <b>[완전 회피]</b> ${m.name}의 공격을 모두 흘려냈습니다! (PD ${s.pd}%)`,'miss'); continue;
     }
@@ -10304,6 +10334,7 @@ function processTurn(){
         continue;
       }
       if(inf?.warp){withdrawMonster(m,inf);break;}
+      if(!inf&&counterReady(combatWorld,p,m,swingAt(ac))){ counterStrike(combatWorld,p,s,m,DB,log); continue; }
       if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); if(inf.conceal){sightPulse(p,m);break;} continue; }
       if(inf?.kind==='only'&&!inf.stop&&inf.se!=='hallucination'&&inf.se!=='orcish') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
       if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
@@ -10398,7 +10429,7 @@ function processTurn(){
           log(`🩸 <b>[피격]</b> ${m.name}${josa(m.name,'이가')} ${p.name}${josa(p.name,'을를')} 공격! ${incomingNumber(p,mdg)} 피해.${atkTag}`,'dmg-recv',false,{target:m,amount:mdg,incoming:true});
           poisonReactCounter(p,s,m,DB,log,mdg);
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
-        if(took>0){ wakePlayer(p,DB,log);
+        if(took>0){ wakePlayer(p,DB,log); revealPlayer(p);
           playerHitMotion(combatWorld,p,s,m,log,recordCombatEvent);
           if(!byMagic&&m._weaponBreaker?.until>(m._clock||0)) breakGear(p,s,'무기',m._weaponBreaker.chance,log);
           if(inf&&p.hp>0) castMobInflict(p,s,m,inf,DB,log); }
@@ -10601,8 +10632,10 @@ function useItem(n,auto=false){
     if(!auto) log(n+' · 이미 가득 차서 사용하지 않았습니다.','system');
     return false;
   }
+  if(it.hpCost&&p.hp<=it.hpCost){ if(!auto) log(`⚠️ <b>${n}</b> — HP가 ${it.hpCost}보다 많을 때만 쓸 수 있습니다.`,'warning'); return false; }
   p.inventory[n]--; if(p.inventory[n]<=0)delete p.inventory[n];
   if(!p.statusEffects)p.statusEffects={};
+  if(it.hpCost){ p.hp-=it.hpCost; log(`${it.emoji} <b>${n}</b> HP -${it.hpCost}`,'dmg-recv'); }
   let hpHeal=(it.healMin!=null&&it.healMax!=null)
     ? it.healMin+Math.floor(Math.random()*(it.healMax-it.healMin+1))
     : it.heal||(it.effect==='hp'?it.value:0)||0;
@@ -12694,7 +12727,7 @@ function showMapModal(){
     }
     const spot=companionGatherSpot(n);
     const report=spot?null:companionJudgeMap(stats,n);
-    const hint=spot?'약초 채집':m.bossRoom?(bossRoomRun(G.player,mapKey(n))?'봉인 해제 진행 중 · 이어서 도전':'파편 4종 소모 · 퇴장하거나 쓰러지면 다시 모아야 합니다.'):m.safe?'안전 지역':report?huntMapHint(report,stats):m.type;
+    const hint=spot?'약초 채집':m.bossRoom?(bossRoomRun(G.player,mapKey(n))?'봉인 해제 진행 중 · 이어서 도전':BOSS_ROOMS[mapKey(n)].hint):m.safe?'안전 지역':report?huntMapHint(report,stats):m.type;
     const canStart=report && !G.autoHunt && !G.battles.length && G.player.hp>0;
     h+=`<div style="${row};display:flex;align-items:center;gap:6px;flex-wrap:wrap">
       <button type="button" onclick="tryMove('${n}')" style="flex:1;min-width:0;text-align:left;background:transparent;border:0;color:var(--text);font:inherit;cursor:pointer;padding:0;min-height:44px">
@@ -12962,6 +12995,7 @@ function useSkill(name){
   const bodyCost=skillBodyCost(p, sk, slv), usedMats=commitSkillItemCost(p, sk, s);
   let cardHpBefore=G.battles.map(m=>[m,m.currentHp]);
   const trace=new Map();
+  revealBySkill(p,name,sk);
   delete p.statusEffects?.suffragium;
   let result = runSkillEffect(sk,p,s,t,slv,trace);
   const fell=p.hp<=0;
@@ -15234,37 +15268,46 @@ function noteBossDefeat(mon){
 // 열쇠·마력석 퍼즐과 파티 조건은 뺐다(사용자 확정). 열어 둔 봉인(p.bossRoomRun)은 보스를 잡거나, 13층을 떠나거나, 쓰러지면 닫힌다.
 // 새로고침으로 밀려난 것은 떠난 것으로 치지 않는다(G.bossRoomIn은 저장하지 않는다) — 파편 없이 이어서 들어갈 수 있다.
 const BOSS_ROOMS = Object.freeze({
-  thana_boss: { gate:'tha_t12', boss:323, guards:[320,319,321,322], keys:['고뇌의 파편','슬픔의 파편','절망의 파편','증오의 파편'] }
+  thana_boss: { gate:'tha_t12', boss:323, guards:[320,319,321,322], keys:['고뇌의 파편','슬픔의 파편','절망의 파편','증오의 파편'],
+    hint:'파편 4종 소모 · 퇴장하거나 쓰러지면 다시 모아야 합니다.', retry:'봉인 파편을 다시 모아야 합니다.',
+    asleep:'봉인이 아직 잠들어 있습니다.', open:'을 봉인에 끼웠습니다. 13층으로 가는 문이 열립니다.', closed:'봉인이 다시 닫혔습니다. 도전하려면 파편을 새로 모아야 합니다.', out:'봉인이 닫히며' },
+  // 얼음 동굴 3층 한가운데(2027-01-02). 원작(npc/quests/quests_rachel.txt Blazing Fire#ice1~4)은 불길 넷을 눈가루나 비늘로 하나씩 꺼야 나온다.
+  // 여럿이 하나씩 끄는 구조라 혼자 하는 게임에서는 하나만 쓴다(any). 잡은 뒤 불길은 2시간 뒤에 되살아난다
+  ice_boss: { gate:'ice_dun03', boss:271, guards:[], any:['냉동 눈가루','얼음 비늘'],
+    hint:'냉동 눈가루나 얼음 비늘 1개 소모 · 퇴장하거나 쓰러지면 다시 필요합니다.', retry:'냉동 눈가루나 얼음 비늘이 다시 필요합니다.',
+    asleep:'토르의 불길이 아직 되살아나지 않았습니다.', open:'로 토르의 불길을 껐습니다. 동굴 깊은 곳이 얼어붙기 시작합니다.', closed:'토르의 불길이 다시 타오릅니다. 도전하려면 냉동 눈가루나 얼음 비늘이 필요합니다.', out:'냉기가 걷히며' }
 });
 function bossRoomRun(p, mapId){ let r=p&&p.bossRoomRun; return r&&r.map===mapId&&Array.isArray(r.left) ? r : null; }
 // 봉인이 닫혀 있어 들어갈 수 없으면 {msg}, 아니면 null
 function bossRoomLock(mapId, p){
   let room=BOSS_ROOMS[mapId]; if(!room||bossRoomRun(p,mapId)) return null;
   let boss=DB.monsters[room.boss], r=getBossRecord(p,String(room.boss));
-  if(!isBossAlive(p,String(room.boss),Date.now())) return { msg:`⚠️ 봉인이 아직 잠들어 있습니다. <b>${boss.name}</b>${josa(boss.name,'은는')} 약 ${Math.max(1,Math.ceil((r.respawnAt-Date.now())/60000))}분 뒤에 다시 깨울 수 있습니다.` };
+  if(!isBossAlive(p,String(room.boss),Date.now())) return { msg:`⚠️ ${room.asleep} <b>${boss.name}</b>${josa(boss.name,'은는')} 약 ${Math.max(1,Math.ceil((r.respawnAt-Date.now())/60000))}분 뒤에 다시 깨울 수 있습니다.` };
+  if(room.any) return room.any.some(k=>p&&p.inventory&&p.inventory[k]>0) ? null : { msg:`⚠️ 꺼지지 않는 불길이 길을 막고 있습니다. <b>${room.any.join('</b>나 <b>')}</b>이 있어야 끌 수 있습니다 (라헬의 「얼음 목걸이」 의뢰 보상)` };
   let lack=room.keys.filter(k=>!(p&&p.inventory&&p.inventory[k]>0));
   return lack.length ? { msg:`⚠️ 네 개의 봉인이 길을 막고 있습니다. 모자란 파편: <b>${lack.join(', ')}</b> (5~11층의 타나토스 중보스가 떨어뜨립니다)` } : null;
 }
 function openBossRoom(mapId, p){
   let room=BOSS_ROOMS[mapId]; if(!room||bossRoomRun(p,mapId)) return;
-  room.keys.forEach(k=>{ p.inventory[k]--; if(p.inventory[k]<=0) delete p.inventory[k]; });
+  let used=room.any?[room.any.find(k=>p.inventory[k]>0)]:room.keys; if(!used[0]) return;
+  used.forEach(k=>{ p.inventory[k]--; if(p.inventory[k]<=0) delete p.inventory[k]; });
   p.bossRoomRun={ map:mapId, left:room.guards.slice() };
-  log(`🔮 <b>${room.keys.join(' · ')}</b>을 봉인에 끼웠습니다. 13층으로 가는 문이 열립니다.`,'location');
+  log(`🔮 <b>${used.join(' · ')}</b>${room.open}`,'location');
 }
 // 화면을 고칠 때마다 불린다 — 걷기·날개·사망 등 어떤 길로 나가도 여기 한 곳에서 봉인을 닫는다
 function syncBossRoom(p){
   let here=mapKey(G.currentMap);
   if(BOSS_ROOMS[here]){ G.bossRoomIn=here; return; }
   if(!G.bossRoomIn) return;
-  let run=bossRoomRun(p,G.bossRoomIn); G.bossRoomIn=null;
+  let run=bossRoomRun(p,G.bossRoomIn), room=BOSS_ROOMS[G.bossRoomIn]; G.bossRoomIn=null;
   if(!run) return;
-  delete p.bossRoomRun; log('🔮 봉인이 다시 닫혔습니다. 도전하려면 파편을 새로 모아야 합니다.','warning');
+  delete p.bossRoomRun; log(`🔮 ${room.closed}`,'warning');
 }
 function spawnBossRoom(p, mapId, initDist){
   let room=BOSS_ROOMS[mapId], run=bossRoomRun(p,mapId);
   if(!run){ // 봉인이 닫혔다(보스를 잡은 뒤) → 원작처럼 앞 층으로
     if(G.autoHunt) toggleHunt();
-    G.currentMap=mapKey(room.gate); log(`🌀 봉인이 닫히며 <b>${mapLabel(room.gate)}</b>으로 밀려났습니다.`,'location'); updateUI(); return;
+    G.currentMap=mapKey(room.gate); log(`🌀 ${room.out} <b>${mapLabel(room.gate)}</b>으로 밀려났습니다.`,'location'); updateUI(); return;
   }
   if(!run.left.length){ spawnBossEncounter(String(room.boss), initDist); return; }
   let id=run.left[0], m=summonedForm(DB.monsters[id]);
@@ -17218,11 +17261,11 @@ const TUTORIAL_QUESTS = {
     targets: [
       { item: "러프 윈드", count: 5 },
       { item: "해머",      count: 1 },
-      { item: "빈 두루마리", count: 1 }
+      { item: "빈 스크롤", count: 1 }
     ],
-    reward: { items: { "빛나는 목걸이": 1, "냉동 눈가루": 1 } },
+    reward: { items: { "빛나는 목걸이": 1, "냉동 눈가루": 4 } }, // 원작 보상 4개(quests_rachel.txt Ice_Particle)
     dialog: [
-      { speaker:"우르스티아", text:"얼음 동굴에 갇힌 마헤오를 구하려면 얼음 벽을 부수는 도구가 필요합니다. 러프 윈드 5개, 해머 1개, 빈 두루마리 1개를 가져다 주세요!" },
+      { speaker:"우르스티아", text:"얼음 동굴에 갇힌 마헤오를 구하려면 얼음 벽을 부수는 도구가 필요합니다. 러프 윈드 5개, 해머 1개, 빈 스크롤 1개를 가져다 주세요!" },
       { speaker:"player", choices:[
         { label:"재료를 모아 오겠습니다!", next:"accept" },
         { label:"나중에요.", next:"later" }
@@ -18201,13 +18244,13 @@ const JOB_QUESTS = {
       {
         id: "gather_proof",
         type: "gather",
-        target: "오크의증표",
+        target: "오크전사의 증표",
         count: 5,
-        desc: "오크의 증표 5개 수집",
+        desc: "오크전사의 증표 5개 수집",
         dialog_start: [
-          { speaker:"기사단장 허먼", text:"오크 던전을 탐색하여 오크의 증표 5개를 가져오라. 적진 깊숙이 파고드는 담대함이 기사에게는 필요하다." }
+          { speaker:"기사단장 허먼", text:"오크 던전을 탐색하여 오크전사의 증표 5개를 가져오라. 적진 깊숙이 파고드는 담대함이 기사에게는 필요하다." }
         ],
-        dialog_progress: "오크의 증표가 {cur}개 있습니다. {remain}개 더 필요합니다.",
+        dialog_progress: "오크전사의 증표가 {cur}개 있습니다. {remain}개 더 필요합니다.",
         dialog_complete: [
           { speaker:"기사단장 허먼", text:"잘 해냈군. 이제 마지막 시험이다. 기사의 정신을 시험하겠다." }
         ]
@@ -19181,10 +19224,10 @@ const JOB_QUESTS = {
         dialog_complete:[{ speaker:"대장장이 조합장", text:"강적을 두려워하지 않는군. 두 번째 시험이다." }]
       },
       {
-        id:"gather_ore", type:"gather", target:"오크의증표", count:5,
-        desc:"오크의 증표 5개 수집",
-        dialog_start:[{ speaker:"대장장이 조합장", text:"오크 워리어에서 오크의 증표를 5개 가져오라. 재료를 직접 구하는 것이 진정한 대장장이의 자세다." }],
-        dialog_progress:"오크의 증표가 {cur}개 있습니다. {remain}개 더 필요합니다.",
+        id:"gather_ore", type:"gather", target:"오크전사의 증표", count:5,
+        desc:"오크전사의 증표 5개 수집",
+        dialog_start:[{ speaker:"대장장이 조합장", text:"오크 워리어에서 오크전사의 증표를 5개 가져오라. 재료를 직접 구하는 것이 진정한 대장장이의 자세다." }],
+        dialog_progress:"오크전사의 증표가 {cur}개 있습니다. {remain}개 더 필요합니다.",
         dialog_complete:[{ speaker:"대장장이 조합장", text:"재료 수집까지 완료했군. 마지막 시험이다." }]
       },
       {

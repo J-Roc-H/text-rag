@@ -12,7 +12,7 @@ for (const m of html.matchAll(/^ *,?\s*"([^"\n]+)":\s*\{ rank:\d, ?job:"\w+", ?t
   skills[m[1]] = { itemCost: got[m[1]], gemAlways: /gemAlways:true/.test(m[2]), keepCostOnMiss: Number((m[2].match(/keepCostOnMiss:(\d+)/) || [])[1]) || 0 };
 }
 assert.deepStrictEqual(got, Object.fromEntries(Object.keys(got).map(k => [k, ref.skills[k] && ref.skills[k][1]])));
-assert.deepStrictEqual(Object.keys(got).sort(), Object.keys(ref.skills).sort()); assert.strictEqual(Object.keys(got).length, 43);
+assert.deepStrictEqual(Object.keys(got).sort(), Object.keys(ref.skills).sort()); assert.strictEqual(Object.keys(got).length, 44);
 for (const c of Object.values(got)) for (const k of Object.keys(c)) assert(items[k], '없는 아이템 ' + k);
 // 2. 소모·부족·젬스톤 소모 없음·실패 때 돌려받기
 const i = html.indexOf("const SKILL_GEMS="), j = html.indexOf('// [제조·파머시 통합 v0.2] 포션 피쳐 — 시전', i); assert(i > 0 && j > i);

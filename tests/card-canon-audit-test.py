@@ -6,7 +6,7 @@ import build_card_effects as b, card_script as cs
 
 items, ref, plan = b.plan()
 cards = {k: v for k, v in items.items() if v.get('type') == '카드'}
-assert len(ref) == 450, len(ref)  # 같은 카드 두 이름 43장을 합침(2026-12-31)
+assert len(ref) == 452, len(ref)  # 같은 카드 두 이름 43장을 합침(2026-12-31)
 diff = [k for k, (f, left) in plan.items() if b.current(items[k]) != f or items[k].get('notWorking', []) != left]
 assert not diff, ('원작과 다름', diff[:10])
 print('OK - 카드', len(plan), '장의 효과가 원작 Script 변환 결과와 일치')

@@ -21,8 +21,8 @@ for (const [id, row] of Object.entries(ref.stats)) {
 assert.deepStrictEqual(diff, [], '원작과 다른 능력치');
 assert(Object.keys(ref.stats).length >= 460);
 
-// 기준표가 없는 것은 원작 형태를 가릴 수 없는 모로크 현신 셋뿐(천사형=1918, 모로크 인카네이션=1920)
-assert.deepStrictEqual(Object.keys(pairs).filter(id => !ref.stats[id]).sort(), ['335', '336', '337']);
+// 기준표가 없는 것은 원작에 짝이 없는 현신(인간형)뿐(천사형=1918, 골렘형=1919, 모로크 인카네이션=1920, 물질형=1921)
+assert.deepStrictEqual(Object.keys(pairs).filter(id => !ref.stats[id]).sort(), ['335']);
 
 // 지도에 나오는 몬스터는 모두 종족이 있다(종족 추가 피해·저항이 걸리도록)
 const races = '무형 언데드 동물 식물 곤충 어류 악마 인간형 천사 드래곤'.split(' ');

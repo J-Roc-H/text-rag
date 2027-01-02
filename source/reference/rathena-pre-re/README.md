@@ -100,7 +100,7 @@ Type, srcFile}` 4개 필드만 추출해 29KB로 축소했다.
 
 ## cast-time.json (2027-01-02 추가)
 
-공격 마법이 아닌 스킬 가운데 `SECOND_CASTS`에 있는 90종의 시전 · 대기 · 그 스킬만의 재사용 대기(`cooldownMs`)와 DEX · 장비 · 상태를 무시하는 표시. `tests/cast-time-canon-smoke.js`가 대조한다. 효과가 아직 게임식이라 게임만의 대기(`cooldown:`)를 남긴 25종은 `tests/skill-wait-canon-smoke.js`의 `KEEP`에 있다.
+공격 마법이 아닌 스킬 가운데 `SECOND_CASTS`에 있는 91종의 시전 · 대기 · 그 스킬만의 재사용 대기(`cooldownMs`)와 DEX · 장비 · 상태를 무시하는 표시. `tests/cast-time-canon-smoke.js`가 대조한다. 효과가 아직 게임식이라 게임만의 대기(`cooldown:`)를 남긴 20종은 `tests/skill-wait-canon-smoke.js`의 `KEEP`에 있다.
 
 ## mob-slaves.json (2027-01-02 추가)
 

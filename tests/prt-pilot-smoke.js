@@ -33,8 +33,9 @@ const pilotIds = Object.keys(DB.prtPilot.maps);
 // + 생체연구소 3 + 타나토스 타워 12 + 마그마 던전 2·휘겔 필드 7·리히타르젠 필드 3
 // + 어비스 호수 3·오딘 신전 3 + 라헬 필드 13·얼음 동굴 3·아루나펠츠 신전 성역 5 + 베인스 필드 7·토르 화산 3 + 게페니아 4
 // + 옛 지역 6곳 21: 차원 균열 2·이름없는 섬 4·쿤룬 4·모스코비아 4·마누크 필드 3·끝없는 탑 4
-// + 옛 지역 5곳 16: 루티에 3·킬 하이르 2·아마쯔 4·용지성 4·스플렌디드 필드 3 + 아유타야 4 + 유페로스 3)
-assert.strictEqual(pilotIds.length, 287);
+// + 옛 지역 5곳 16: 루티에 3·킬 하이르 2·아마쯔 4·용지성 4·스플렌디드 필드 3 + 아유타야 4 + 유페로스 3
+// + 길드 던전 2(아루나펠츠·슈발츠발드) + 니드호그의 둥지 3)
+assert.strictEqual(pilotIds.length, 292);
 pilotIds.forEach((id) => {
   const m = api.getMap(id);
   assert(m && m.kind === 'map' && m.mapId === id, id);
@@ -200,8 +201,8 @@ for (const [a, b] of [['ve_fild07', 'nameless_n'], ['nameless_n', 'abbey01'], ['
 assert(!linked('ve_fild03', 'nameless_n'), '이름없는 섬 뱃길은 원작대로 베인스 필드 07');
 assert(linked('moc_fild22', '이세계 캠프(아쉬바쿰)') && linked('이세계 캠프(아쉬바쿰)', 'moc_fild20') && !linked('moc_fild20', '이세계 캠프(아쉬바쿰)'),
   '이세계 캠프는 차원 균열을 지나 들어가고 사막으로 나온다');
-assert.deepStrictEqual(['abbey02', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fild03', 'moc_fild22', '1@tower'].map((k) => api.getMap(k).hasMvp),
-  [282, 283, 396, 290, 538, 339, 399], '보스는 원작 자리에 하나씩');
+assert.deepStrictEqual(['abbey02', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fild03', 'moc_fild22', '1@tower', '4@tower', '2@nyd'].map((k) => api.getMap(k).hasMvp),
+  [282, 283, 396, 290, 538, 339, 399, 555, 350], '보스는 원작 자리에 하나씩');
 {
   // 일반 출현에 원작 MVP가 섞이지 않는다(옛 지역은 흑사왕·앨리스 자리에 보스가 일반 출현이었다)
   const mvps = new Set(Object.keys(D('db-mvp-respawn.json')).map(Number));
@@ -210,9 +211,9 @@ assert.deepStrictEqual(['abbey02', 'abbey03', 'gon_dun03', 'mosk_dun03', 'man_fi
   // 출현지를 잃는 몬스터가 없게 옮긴 네 종
   const home = (mid) => Object.values(DB.maps).some((m) => (m.monsters || []).includes(mid));
   assert.strictEqual(api.getMap('moc_fild21').hasMvp, 338, '마왕 모로크는 원작 이벤트 자리(차원 균열 1)의 보스');
-  assert(api.getMap('moc_fild22').monsters.includes(337));
-  // 옛 배치로 남은 지역에도 보스가 일반 출현하지 않는다
-  Object.entries(DB.maps).forEach(([k, m]) => (m.monsters || []).forEach((x) => assert(DB.monsters[x].hp < 500000, `${k}: ${DB.monsters[x].name}`)));
+  assert([336, 337, 401].every((m) => api.getMap('moc_fild22').monsters.includes(m)), '차원 균열 2의 현신 세 형태');
+  // 옛 배치로 남은 지역에도 보스가 일반 출현하지 않는다(보스 방은 따로)
+  Object.entries(DB.maps).forEach(([k, m]) => m.bossRoom || (m.monsters || []).forEach((x) => assert(DB.monsters[x].hp < 500000, `${k}: ${DB.monsters[x].name}`)));
   [254, 427, 296].forEach((m) => assert(home(m), `${m} 출현지 없음`));
 }
 // 게페니아(2026-12-12): 게펜 분수 → 1~4층 무작위(원작 스크립트) = 게펜 ↔ 네 층 모두, 층끼리 1↔2·4, 2↔3, 3↔4

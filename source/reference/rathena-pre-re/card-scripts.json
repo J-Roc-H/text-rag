@@ -1804,6 +1804,14 @@
   "더 페이퍼 카드": {
    "aegis": "The_Paper_Card",
    "script": "bonus bCritAtkRate,20; bonus bSPDrainValue,-1;"
+  },
+  "캐터필러 카드": {
+   "aegis": "Caterpillar_Card",
+   "script": "bonus2 bSPGainRace,RC_Plant,5;"
+  },
+  "페이크 엔젤 카드": {
+   "aegis": "Fake_Angel_Card",
+   "script": "bonus2 bSPGainRace,RC_Angel,5;"
   }
  }
 }
