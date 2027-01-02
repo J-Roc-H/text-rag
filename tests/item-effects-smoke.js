@@ -315,7 +315,11 @@ function makeCountingRandom(fn) {
   assert.ok(logs.some(m => m.includes('SP 흡수')), 'P0-C1 C: SP 흡수 로그 존재(원본 문구 유지)');
 
   p.sp = 95; // 상한 클램프 확인
-  const ctx2 = { player: p, target: { currentHp: 1000 }, damage: 200, log: () => {}, random: makeQueueRandom([0.05]) };
+  const gains=[];
+  const ctx2 = { ...ctx, record:(type,e)=>gains.push([type,e.source,e.sp]), random:makeQueueRandom([0.05,0.05]) };
+  triggerItemEffects('onHit', ctx2, events);
+  assert.deepStrictEqual(gains,[['recovery','드라큐라 카드',5]]);
+  assert.match(logs.at(-1),/SP 흡수 \+5/);
   triggerItemEffects('onHit', ctx2, events);
   assert.strictEqual(p.sp, 100, 'P0-C1 C: SP는 maxSp를 넘지 않음(Math.min 클램프 유지)');
   console.log('OK - P0-C1 C: lifesteal 실제 실행기에서 SP 변화/상한/로그 정확');

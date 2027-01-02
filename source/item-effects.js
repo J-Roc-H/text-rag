@@ -898,29 +898,20 @@ function _triggerOnHitEvent(context, evt, log, random) {
       applyMobStatus(t, evt.se, { chance: evt.chance, secs: evt.turns, srcLv: p.baseLv, srcLuk: context.stats && context.stats.luk, log: log, random: random });
       break;
     case 'lifesteal':
-      // 원본 가드(chance&&spRate)는 이미 collectCardEffectObject가 이벤트를 만들 때
-      // 확인했으므로, 이벤트가 존재하면 항상 random() 1회 호출.
-      if (random() < evt.chance) {
-        var spGain = Math.floor(context.damage * evt.spRate);
-        p.sp = Math.min(p.maxSp, p.sp + spGain);
-        log('🃏 <b>[' + evt.source + ']</b> SP 흡수 <span class="hl-dmg">+' + spGain + '</span>', 'system');
-      }
-      break;
     case 'hpDrain':
-      // 원본: c.hpDrain이 존재하면(=이벤트 존재) 항상 random() 1회 호출.
-      if (random() < evt.rate && !isBerserk(p)) {
-        var h = Math.floor(context.damage * evt.pct);
-        p.hp = Math.min(p.maxHp, p.hp + h);
-        if (h > 0) log('🩸 <b>[흡혈]</b> HP <span style="color:#27ae60">+' + h + '</span>', 'heal');
+    case 'spDrain': {
+      const hp=evt.kind==='hpDrain', card=evt.kind==='lifesteal';
+      if(random()>=(card?evt.chance:evt.rate)||(hp&&isBerserk(p))) break;
+      const key=hp?'hp':'sp', cap=hp?p.maxHp:p.maxSp;
+      const gain=Math.min(cap-p[key],Math.floor(context.damage*(card?evt.spRate:evt.pct)));
+      if(gain>0){
+        p[key]+=gain;
+        const source=evt.source||(hp?'흡혈':'SP 흡수');
+        log('🃏 <b>['+source+']</b> '+(hp?'흡혈 · HP':'SP 흡수')+' +'+gain,'heal battle-event');
+        if(context.record) context.record('recovery',{kind:'gear',source,[key]:gain});
       }
       break;
-    case 'spDrain':
-      if (random() < evt.rate) {
-        var sp2 = Math.floor(context.damage * evt.pct);
-        p.sp = Math.min(p.maxSp, p.sp + sp2);
-        if (sp2 > 0) log('💜 <b>[SP흡수]</b> SP <span style="color:#3498db">+' + sp2 + '</span>', 'system');
-      }
-      break;
+    }
     case 'inflict':
       // 원본은 stun/confusion/random_debuff 각각 자기 하위 필드가 있을 때만 random()을
       // 부른다(세 필드가 모두 있으면 최대 3~4회 호출) -- 하위 필드 존재 여부로 개별 가드.
@@ -2470,7 +2461,10 @@ function landed(name,s,mobs,lv){
   return hit;
 }
 function missTail(hit){ return hit.missed?' (빗나감 '+hit.missed+'마리)':''; }
-function missed(name){ return {msg:'💨 <b>['+name+']</b> 빗나갔습니다.',type:'miss'}; }
+function missed(name,missCount=1){
+  if(!missCount) return {msg:'['+name+'] 범위 안에 공격할 적이 없습니다.',type:'miss'};
+  return {msg:'💨 <b>['+name+']</b> 빗나갔습니다.',type:'miss',missed:true,missCount};
+}
 function falconAttack(p,s,t,lv,passive,DB){
   const hits=passive?Math.min(lv,1+Math.floor((p.jobLv||1)/10)):lv;
   const targets=itemTargets(t,1,t);

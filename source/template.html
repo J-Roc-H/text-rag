@@ -2149,7 +2149,7 @@ const DB_SKILLS = {
   }},
 "볼링 배쉬":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", maxLv:10, spCost:(l)=>12+l, req:{"양손검 수련":5,"배쉬":10,"투핸드 퀵큰":10,"오토 카운터":5,"매그넘 브레이크":3}, emoji:"🎳", desc:"적 전체에 ATK 140~500% 피해.", effect(p,s,t,slv){
     const hit=landed('볼링 배쉬',s,G.battles,slv);
-  if(!hit.length) return missed('볼링 배쉬');
+  if(!hit.length) return missed('볼링 배쉬',hit.missed);
   hit.forEach(m=>{ let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*40)/100,m,s,m.softDef,m.def,true)); m.currentHp-=d; });
     return {msg:`🎳 <b>[볼링 배쉬 Lv.${slv}]</b> 연쇄 충돌! 적 전체 피해!${missTail(hit)}`, type:'crit'};
   }},
@@ -2159,7 +2159,7 @@ const DB_SKILLS = {
   }},
 "소닉 블로우":{ rank:2, job:"JOB_ASN", type:"액티브", damageType:"physical", maxLv:10, weaponOnly:"카타르", spCost:(l)=>14+2*l, req:{"카타르 수련":4}, emoji:"🌀", desc:"카타르 전용. 8연타 합계 ATK 350~800%, 스턴 기본 확률 12~30%.", effect(p,s,t,slv){
     const accel=p.skills?.['소닉 가속']>0;
-    if(!meleeSkillHits(s,t,accel?50:0)) return {msg:'소닉 블로우가 빗나갔습니다.',type:'miss'};
+    if(!meleeSkillHits(s,t,accel?50:0)) return {msg:'소닉 블로우가 빗나갔습니다.',type:'miss',missed:true};
     const hits=8;
     const d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(300+50*slv)*(accel?110:100)/10000,t,s,t.softDef,t.def,true));
     t.currentHp-=d;
@@ -2175,7 +2175,7 @@ const DB_SKILLS = {
     return {msg:`⚡ <b>[아드레날린 러쉬 Lv.${slv}]</b> 공격속도 ${Math.floor((0.1+slv*0.05)*100)}% 상승!`, type:'level-up'};
   }},
 "육합권":{ rank:1, job:"JOB_MNK", type:"패시브", damageType:"physical", maxLv:10, spCost:0, req:{"철사장":5}, emoji:"👊", desc:"평타 대신 29~20% 확률로 3연타. 합계 ATK 120~300%. 명중 직후 연환전신장으로 연결.", effect(p,s,t,slv){
-    if(!meleeSkillHits(s,t)) return {msg:'육합권이 빗나갔습니다.',type:'miss'};
+    if(!meleeSkillHits(s,t)) return {msg:'육합권이 빗나갔습니다.',type:'miss',missed:true};
     const d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(100+20*slv)/100,t,s,t.softDef,t.def,true));
     t.currentHp-=d; return {msg:`👊 <b>[육합권 Lv.${slv}]</b> 3연타! <span class="hl-dmg">${d}</span>!`, type:'crit'};
   }},
@@ -2196,7 +2196,7 @@ const DB_SKILLS = {
 ,"HP 회복력 향상":{ rank:1, job:"JOB_SWD", type:"패시브", maxLv:10, spCost:0, emoji:"❤️", desc:"10초마다 레벨당 HP 5와 최대 HP의 0.2%를 추가 회복합니다. HP 포션 회복량도 레벨당 10% 증가합니다.", effect:null },
 "매그넘 브레이크":{ rank:1, job:"JOB_SWD", type:"액티브", hpCost:(l)=>[20,20,19,19,18,18,17,17,16,16][Math.min(l,10)-1], damageType:"physical", maxLv:10, spCost:(l)=>30, req:{"배쉬":5}, emoji:"🔥", desc:"주변 적에게 화속성 물리 피해. 명중률이 레벨당 10% 늘어난다. 붙은 적은 ATK 120~300%, 떨어진 적은 110~200%.", effect(p,s,t,slv){
   const hit=landed('매그넘 브레이크',s,G.battles,slv);
-  if(!hit.length) return missed('매그넘 브레이크');
+  if(!hit.length) return missed('매그넘 브레이크',hit.missed);
   hit.forEach(m=>{
     let el=skillElem(DB,"화속성",m);
     let d=el>0?Math.max(1,Math.floor(physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*((m.distance||1)>1?10:20))/100,m,s,m.softDef,m.def,true)*el)):0;
@@ -2317,7 +2317,7 @@ const DB_SKILLS = {
 }},
 "애로우 샤워":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:10, spCost:(l)=>15, req:{"더블 스트레이핑":5}, emoji:"🌧️", desc:"활과 화살 1개로 적 전체에 ATK 80~125% 피해를 줍니다.", effect(p,s,t,slv){
   const hit=landed('애로우 샤워',s,G.battles,slv);
-  if(!hit.length) return missed('애로우 샤워');
+  if(!hit.length) return missed('애로우 샤워',hit.missed);
   hit.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(75+slv*5)/100,m,farShot(s),m.softDef,m.def,true));
     m.currentHp-=d;
@@ -2474,13 +2474,13 @@ const DB_SKILLS = {
   return {msg:`💙 <b>[흡기 Lv.${slv}]</b> 기 구체 ${orbs}개 흡수! SP +${recover}!`, type:'heal'};
 }},
 "연환전신장":{ rank:2, job:"JOB_MNK", type:"액티브", needsTarget:true, damageType:"physical", maxLv:5, spCost:(l)=>[11,12,13,14,15][Math.min(l,5)-1], req:{"육합권":5}, emoji:"👊", desc:"육합권 직후 같은 적에게 4연타. 합계 ATK 200~400%.", effect(p,s,t,slv){
-  if(!meleeSkillHits(s,t)) return {msg:'연환전신장이 빗나갔습니다.',type:'miss'};
+  if(!meleeSkillHits(s,t)) return {msg:'연환전신장이 빗나갔습니다.',type:'miss',missed:true};
   const d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(150+50*Math.min(5,slv))/100,t,s,t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:`👊 <b>[연환전신장 Lv.${slv}]</b> 4연타! <span class="hl-dmg">${d}</span>!`, type:'crit'};
 }},
 "맹룡과강":{ rank:2, job:"JOB_MNK", type:"액티브", needsTarget:true, damageType:"physical", sphereCost:1, maxLv:5, spCost:(l)=>[11,12,13,14,15][Math.min(l,5)-1], req:{"연환전신장":5}, emoji:"🐉", desc:"연환전신장 직후 기 구체 1개를 써서 ATK 300~540% 피해.", effect(p,s,t,slv){
-  if(!meleeSkillHits(s,t)) return {msg:'맹룡과강이 빗나갔습니다.',type:'miss'};
+  if(!meleeSkillHits(s,t)) return {msg:'맹룡과강이 빗나갔습니다.',type:'miss',missed:true};
   const d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(240+60*Math.min(5,slv))/100,t,{...s,sphereAtk:Math.max(0,(s.sphereAtk||0)-3)},t.softDef,t.def,true));
   t.currentHp-=d;
   return {msg:'🐉 <b>[맹룡과강]</b> 기 구체 1개 소모 · '+d+' 피해',type:'crit'};
@@ -2528,7 +2528,7 @@ const DB_SKILLS = {
 "그림투스":{ rank:2, job:"JOB_ASN", type:"액티브", needsTarget:true, damageType:"physical", weaponOnly:"카타르", maxLv:5, spCost:(l)=>3, req:{"소닉 블로우":5,"클로킹":2}, emoji:"🌑", desc:"카타르 전용. 하이딩을 유지한 채 3~7칸 안의 적과 그 주변 1칸을 공격하고 1초 동안 이동 속도를 늦춤(보스형 제외). ATK 120~200%.", effect(p,s,t,slv){
   if(p.statusEffects?.hiding) p.statusEffects.hiding.raidTick=G.combatTick; // 숨은 채로 공격한다
   const hit=landed('그림투스',s,itemTargets(t,1,t),slv);
-  if(!hit.length) return missed('그림투스');
+  if(!hit.length) return missed('그림투스',hit.missed);
   let sum=0;
   for(const m of hit){
     const d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+slv*20)/100,m,farShot(s,slv>1),m.softDef,m.def,true));
@@ -2562,7 +2562,7 @@ const DB_SKILLS = {
   delete p.statusEffects.hiding;
   const lv=Math.min(5,slv);
   const hit=landed('기습',s,itemTargets(t,1),slv);
-  if(!hit.length) return missed('기습');
+  if(!hit.length) return missed('기습',hit.missed);
   let sum=0;
   for(const m of hit){
     const d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(100+40*lv)/100,m,s,m.softDef,m.def,true));
@@ -2662,7 +2662,7 @@ const DB_SKILLS = {
   const hit=meleeSkillHits({...s,hit:s.hit+20},t);
   const damage=elemDmg(DB,'무속성',t,hit?physicalCardDamage(atk*(100+30*lv)/100,t,noMastery(farShot(s)),t.softDef,t.def,false):refine)*5;
   t.currentHp-=damage;
-  return {msg:'🛡️ 쉴드 체인 · '+(hit?'5연타':'빗나감')+' · '+damage+' 피해',type:hit?'combat':'miss'};
+  return {msg:'🛡️ 쉴드 체인 · '+(hit?'5연타':'빗나감')+' · '+damage+' 피해',type:hit?'combat':'miss',missed:!hit};
 }}
 ,"더블 캐스팅":{ rank:3, job:"JOB_PRF", type:"버프", buffKey:"doubleCast", maxLv:5, spCost:l=>35+5*l, req:{"오토 스펠":1}, emoji:"🔮", desc:"90초간 화이어·콜드·라이트닝 볼트가 40~80% 확률로 한 번 더 발동합니다. 추가 SP 소모 없음.", effect(p,s,t,lv){
   p.statusEffects.doubleCast={turns:90,rate:(30+10*lv)/100};
@@ -2755,7 +2755,7 @@ const DB_SKILLS = {
 }}
 ,"브랜디쉬 스피어":{ rank:2, job:"JOB_KNT", type:"액티브", damageType:"physical", weaponOnly:"창", maxLv:10, spCost:12, req:{"스피어 스텝":3,"페코페코 기수":1}, emoji:"🔱", desc:"창 전용. 페코페코를 탄 채 휘두르기. 앞쪽 적에게 ATK 120~562%, 멀수록 약해진다.", effect(p,s,t,slv){
   const hit=landed('브랜디쉬 스피어',s,G.battles,slv);
-  if(!hit.length) return missed('브랜디쉬 스피어');
+  if(!hit.length) return missed('브랜디쉬 스피어',hit.missed);
   hit.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*brandishRatio(slv,m.distance)/100,m,s,m.softDef,m.def,true));
     m.currentHp-=d;
@@ -3015,7 +3015,7 @@ const DB_SKILLS = {
 ,"진검백파도":{ rank:2, job:"JOB_MNK", type:"액티브", sphereCost:1, damageType:"physical", maxLv:5, spCost:(l)=>10, cooldown:2500, req:{"이화접목":5}, emoji:"🌊", desc:"연속 파장 공격. 광역 물리 피해.", effect(p,s,t,slv){
   let hits=2+slv;
   const hit=landed('진검백파도',s,G.battles,slv);
-  if(!hit.length) return missed('진검백파도');
+  if(!hit.length) return missed('진검백파도',hit.missed);
   hit.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*(0.8+slv*0.1),m,s,m.softDef,m.def,true))*hits;
     m.currentHp-=d;
@@ -3043,7 +3043,7 @@ const DB_SKILLS = {
 }}
 ,"발경":{ rank:2, job:"JOB_MNK", type:"액티브", hpCost:10, damageType:"physical", maxLv:1, spCost:20, emoji:"👊", desc:"기를 모아 적을 가격. 주변 적 넉백.", effect(p,s,t,slv){
   const hit=landed('발경',s,G.battles,slv);
-  if(!hit.length) return missed('발경');
+  if(!hit.length) return missed('발경',hit.missed);
   hit.forEach(m=>{
     let d=elemDmg(DB,p.weaponElement,m,plainPhysicalDamage(skillAttack(p,s,m,DB)*3,m,s,m.softDef,m.def,true));
     m.currentHp-=d;
@@ -3318,7 +3318,7 @@ const DB_SKILLS = {
 ,"카트 레볼루션":{ rank:1, job:"JOB_MER", type:"액티브", damageType:"physical", maxLv:1, spCost:12, emoji:"💥", desc:"카트로 적을 타격. ATK 150% + 카트 중량 보정.", effect(p,s,t,slv){
   let d=0;
   const hit=landed('카트 레볼루션',s,G.battles,slv);
-  if(!hit.length) return missed('카트 레볼루션');
+  if(!hit.length) return missed('카트 레볼루션',hit.missed);
   hit.forEach(m=>{ let v=elemDmg(DB,"무속성",m,elemDmg(DB,p.weaponElement,m,physicalCardDamage(skillAttack(p,s,m,DB)*1.5,m,s,m.softDef,m.def,true))); m.currentHp-=v; if(m===t||!d)d=v; });
   return {msg:`💥 <b>[카트 레볼루션]</b> 카트 돌진! 적 전체 <span class="hl-dmg">${d}</span>!${missTail(hit)}`, type:'crit'};
 }}
@@ -3432,6 +3432,7 @@ function ensureCombatRecord(){
   return G.combatRecord;
 }
 function recordCombatEvent(type,detail){
+  if((type==='skill_used'||type==='recovery')&&G.autoHunt&&!G.silentMode&&G.huntSess&&G.player?.records) trackBattleEvent(type,detail);
   let rec=G.combatRecord; if(!rec) return;
   let event=Object.assign({tick:G.combatTick||0,type},detail||{});
   if(type==='damage_taken'&&G.player?.hp<=0){
@@ -7821,15 +7822,7 @@ function trackSkillMatchup(name,before,trace,p,s,result,level){
     if(extra) text.push('장비 '+(extra>0?'+':'')+extra+' 포함');
     lastSkillMatchup.set(m,text.join(' · '));
     if(!G.autoHunt||!G.huntSess||!p.records) continue;
-    if(!rec){
-      const list=currentHuntAnalysis(p).skills??=[];
-      rec=list.find(x=>x.name===name);
-      if(!rec){
-        rec={name,casts:0,targets:0,damage:0,extra:0,elements:[],sizes:[],sources:[]};
-        list.push(rec);
-      }
-      rec.casts++;
-    }
+    rec??=huntSkillRow(currentHuntAnalysis(p),name);
     if(damage) rec.targets++;
     rec.damage+=damage;
     rec.extra+=extra;
@@ -7920,6 +7913,35 @@ function defenseSummary(d){
     '<details class="defense-details"><summary>방어 내역 · '+d.start.toLocaleString()+' → '+d.end.toLocaleString()+'</summary>'+
     defenseRows(d.rows)+'<h4>마지막 공격 · '+airshipEsc(last.monster+'의 '+last.attack)+'</h4>'+
     defenseRows(last.steps)+'<small>공격 피해 '+last.start+' → 받은 피해 '+last.end+' · 단계별 소수점은 표시할 때만 버립니다.</small></details>';
+}
+function huntSkillRow(analysis,name){
+  const list=analysis.skills??=[];
+  let row=list.find(x=>x.name===name);
+  if(!row){
+    row={name,casts:0,misses:0,sp:0,targets:0,damage:0,extra:0,elements:[],sizes:[],sources:[]};
+    list.push(row);
+  }
+  return row;
+}
+function trackBattleEvent(type,event){
+  const a=currentHuntAnalysis(G.player);
+  if(type==='skill_used'){
+    // 한 번의 사용은 대상 수나 뒤늦게 터진 피해와 별도로 센다.
+    const row=huntSkillRow(a,event.skill);
+    row.casts++;
+    row.sp+=event.sp||0;
+    if(event.missed) row.misses++;
+    return;
+  }
+  const rows=a.recovery??=[];
+  let row=rows.find(x=>x.kind===event.kind&&x.source===event.source);
+  if(!row){
+    row={kind:event.kind,source:event.source,count:0,hp:0,sp:0};
+    rows.push(row);
+  }
+  row.count++;
+  row.hp+=event.hp||0;
+  row.sp+=event.sp||0;
 }
 function currentHuntAnalysis(p){
   const a=G.huntSess.analysis??={map:G.currentMap,hits:0,immune:0,elements:[],sizes:[],effects:[]};
@@ -8083,7 +8105,7 @@ function huntEfficiencyHtml(e){
     '<small>평타 간격은 짧을수록 빠릅니다. 예상은 공격속도 기준이고, 실전은 두 평타 사이의 스킬과 행동 불가 시간도 포함합니다. 사냥 중지와 다음 출현 대기는 뺍니다.</small></details>';
 }
 function huntAnalysisHtml(a){
-  if(!a.hits&&!a.skills?.length&&!a.defense&&!a.efficiency) return '<div class="hit-info hunt-analysis">'+airshipEsc(mapLabel(a.map))+' · 기록된 공격이 없습니다.</div>';
+  if(!a.hits&&!a.skills?.length&&!a.defense&&!a.efficiency&&!a.recovery?.length) return '<div class="hit-info hunt-analysis">'+airshipEsc(mapLabel(a.map))+' · 기록된 공격이 없습니다.</div>';
   const row=(name,text)=>'<div class="hit-line"><span>'+airshipEsc(name)+'</span><b>'+text+'</b></div>';
   const rates=list=>list.map(x=>row(x.name,[x.up&&'유리 '+x.up+'회',x.down&&'불리 '+x.down+'회',x.even&&'보통 '+x.even+'회',x.immune&&'무효 '+x.immune+'회'].filter(Boolean).join(' · '))).join('');
   return '<div class="hit-info hunt-analysis"><b>'+airshipEsc(mapLabel(a.map))+(a.hits&&!a.efficiency?' · 평타 명중 '+a.hits+'회':'')+'</b>'+
@@ -8091,14 +8113,20 @@ function huntAnalysisHtml(a){
     '<details class="hunt-session" name="hunt-analysis-view" open><summary>이번 사냥 전체</summary>'+
     huntEfficiencyHtml(a.efficiency)+
     defenseSummary(a.defense)+
+    (a.recovery?.length?'<h4>회복과 생존</h4>'+a.recovery.map(x=>{
+      const amount=[x.hp&&'HP +'+x.hp.toLocaleString(),x.sp&&'SP +'+x.sp.toLocaleString()].filter(Boolean).join(' · ');
+      const text=x.kind==='survive'?'HP 1로 생존':x.kind==='revive'?'부활 · '+amount:x.kind==='enemy'?'적 회복 · '+(amount||'HP +0'):amount;
+      return row(x.source+' · '+x.count+'회',text);
+    }).join(''):'')+
     (a.effects.length?'<h4>평타 카드·장비 보너스</h4>'+a.effects.map(x=>row(x.name,x.hits?x.targets+'마리 · '+x.hits+'회 적용':'적용 대상 없음')).join(''):'')+
     (a.elements.length?'<h4>평타 속성 상성</h4>'+rates(a.elements):'')+
     (a.sizes.length?'<h4>무기와 상대 크기</h4>'+rates(a.sizes):'')+
     (a.skills||[]).map(x=>'<h4>'+airshipEsc(x.name)+' · '+x.casts+'회 사용</h4>'+
-      row('피해를 준 대상 · 누적 '+x.targets+'마리',x.damage.toLocaleString()+' 피해')+
+      (x.sp!=null?row(x.misses?'빗나감 '+x.misses+'회':'스킬 비용','총 SP '+x.sp.toLocaleString()+' 소모'):'')+
+      (x.targets?row('피해를 준 대상 · 누적 '+x.targets+'마리',x.damage.toLocaleString()+' 피해'):'')+
       rates(x.elements)+rates(x.sizes)+
       (x.extra?row(x.sources.join(' · ')||'장비 효과',(x.extra>0?'+':'')+x.extra.toLocaleString()+' 피해 포함'):'')).join('')+
-    '<small>온라인 사냥 기준 · 광역은 대상별로 집계합니다. 상성 집계에서 빗나감·추가타·지속 피해는 제외합니다.</small>'+
+    '<small>온라인 사냥 기준 · 광역은 한 번 사용해도 피해 대상은 따로 셉니다. 전부 빗나간 사용만 빗나감으로 셉니다. 상성 집계에서 빗나감·추가타·지속 피해는 제외합니다.</small>'+
     (a.immune?'<small>속성 무효 '+a.immune+'회는 장비 보너스와 크기 집계에서 제외했습니다.</small>':'')+'</details></div>';
 }
 function showHuntAnalysis(){
@@ -8396,9 +8424,13 @@ function isBattleDetail(c){
   return LOG_DETAIL_CLASSES.includes(c) && (G.autoHunt||(G.battles||[]).length>0) && !(G.battles||[]).some(m=>m.isMvp);
 }
 function logSkillAction(name,lv,result,cost,target,autoBuff=false){
-  recordCombatEvent('skill_used',{skill:name,level:lv,target:target?.name||null,sp:cost+(result?.cancelLoss||0)});
+  recordCombatEvent('skill_used',{skill:name,level:lv,target:target?.name||null,sp:cost+(result?.cancelLoss||0),missed:!!result?.missed});
   if(G.silentMode)return;
-  const msg=result?.msg||('['+name+' Lv.'+lv+'] 사용');
+  let msg=result?.msg||('['+name+' Lv.'+lv+'] 사용');
+  if(result?.missed&&target){
+    const who=result.missCount>1?'적 '+result.missCount+'마리 모두':airshipEsc(target.name);
+    msg='💨 <b>['+name+' Lv.'+lv+']</b> '+who+'에게 빗나갔습니다.';
+  }
   let kind=autoBuff?'system combat':result?.type||'combat';
   if(isBattleDetail(autoBuff?'combat':kind))kind+=' lg-detail';
   const sp=cost>0?' <span class="ks-num">[-'+cost+'&nbsp;SP]</span>':'';
@@ -9982,7 +10014,7 @@ function processTurn(){
           // 카드 프록: HP흡수 / SP흡수 / 상태이상 / 오토스펠 (P0-C1: s.itemEffects.events 소비로 통합 -- 카드 DB 직접 재파싱 없음)
           { let _p=G.player;
             let _legacyEvents=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='hpDrain'||e.kind==='spDrain'||e.kind==='inflict'||e.kind==='autoSpell');
-            triggerItemEffects('onHit', { player:_p, target:t, stats:s, DB:DB, damage:dmg, isCrit:isC, log:log }, _legacyEvents);
+            triggerItemEffects('onHit', { player:_p, target:t, stats:s, DB:DB, damage:dmg, isCrit:isC, log:log, record:recordCombatEvent }, _legacyEvents);
           }
           triggerWeaponCardHit(p,s,t,DB,log,false);
           // There are no tile coordinates: distance is the existing combat position.
@@ -10016,7 +10048,7 @@ function processTurn(){
           // s.itemEffects.events.onHit만 쓴다 -- 카드 DB 직접 재파싱 없음(구 v9.04 블록 제거).
           if(t.currentHp > 0 && p.equip){
             let _procEvents=(s.itemEffects&&s.itemEffects.events.onHit||[]).filter(e=>e.kind==='raceBonus'||e.kind==='seProc'||e.kind==='lifesteal');
-            let _ctx = { player:p, target:t, stats:s, DB:DB, damage:dmg, isCrit:isC, log:log };
+            let _ctx = { player:p, target:t, stats:s, DB:DB, damage:dmg, isCrit:isC, log:log, record:recordCombatEvent };
             triggerItemEffects('onHit', _ctx, _procEvents);
             dmg = _ctx.damage;
           }
@@ -10241,9 +10273,15 @@ function processTurn(){
           recordDefense(p,m,skName,defense,mdg);
           p.hp -= mdg; took=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill',skill:skName,magic:isSkillMagic});
-          log(`💥 <b>[${m.name}의 ${skName}]</b>${inf.hits>1?' '+inf.hits+'연타!':''} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
+          let drainNote='';
+          if(inf.drain&&!inf.boom&&mdg>0){
+            const hp=Math.max(0,Math.min(mdg,(m.maxHp||m.hp)-m.currentHp));
+            m.currentHp+=hp;
+            drainNote=` · <span style="white-space:nowrap">${m.name} HP +${hp.toLocaleString()}</span>`+(hp?'':' (이미 최대)');
+            recordCombatEvent('recovery',{kind:'enemy',source:m.name+'의 '+skName,hp});
+          }
+          log(`💥 <b>[${m.name}의 ${skName}]</b>${inf.hits>1?' '+inf.hits+'연타!':''} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!${drainNote}`,'dmg-recv'); skillUsed = true;
           if(inf.boom){ mobBoom(m); log(`💣 ${m.name}${josa(m.name,'이가')} 터져 사라졌습니다.`,'system battle-event'); }
-          else if(inf.drain&&mdg>0) m.currentHp=Math.min(m.maxHp||m.hp,m.currentHp+mdg);
           if(isHit&&!inf.boom){
             reflectShieldBack(p,m,mdg,log,far);
             poisonReactCounter(p,s,m,DB,log,mdg);
@@ -10313,15 +10351,20 @@ function playerDown(p,s){
       delete p.statusEffects.redemptio;
       p.hp=1;
       updateUI(); if(G.autoHunt) scheduleTickAspd();
-      log('✨ <b>[희생]</b> 기적적으로 HP 1로 생존했습니다!','level-up');
+      recordCombatEvent('recovery',{kind:'survive',source:'희생',hp:1});
+      log('✨ <b>[희생 발동]</b> 치명상을 버텼습니다. HP 1로 전투를 이어갑니다.','level-up battle-event');
     }
     // 리저렉션: 현재 위치에서 자동 부활
     else if(p.statusEffects&&p.statusEffects.resurrectBuff){
-      let revHp=Math.min(1,p.statusEffects.resurrectBuff.hp);
+      const revHp=Math.min(1,p.statusEffects.resurrectBuff.hp);
       delete p.statusEffects.resurrectBuff;
-      G.battles=[]; finishCombatRecord('resurrect'); p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
-      if(fullRevive){ revHp=1; p.hp=p.maxHp; p.sp=p.maxSp; }
-      log(`💫 <b>[리저렉션]</b> 현재 위치에서 HP ${Math.floor(revHp*100)}%로 부활했습니다!`,'level-up');
+      const spBefore=p.sp;
+      p.hp=Math.max(1,Math.floor(p.maxHp*revHp));
+      if(fullRevive){ p.hp=p.maxHp; p.sp=p.maxSp; }
+      const source=fullRevive?'리저렉션 · 오시리스 카드':'리저렉션';
+      recordCombatEvent('recovery',{kind:'revive',source,hp:p.hp,sp:p.sp-spBefore});
+      G.battles=[]; finishCombatRecord('resurrect');
+      log(`💫 <b>[${source} 발동]</b> 제자리 부활 · HP ${p.hp}/${p.maxHp}${fullRevive?' · SP '+p.sp+'/'+p.maxSp:''}`,'level-up battle-event');
       updateUI(); if(G.autoHunt) scheduleTickAspd(600);
     }
     else {
