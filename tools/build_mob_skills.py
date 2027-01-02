@@ -249,6 +249,7 @@ def entry(row, defs, skipped=None):
         if cond == 'slavele': when['left'] = int(cv); cond = 'always'
         if cond == 'onspawn': when['when'] = 'spawn'; cond = 'always'
         elif state == 'idle': when['when'] = 'idle'
+    if name == 'AL_TELEPORT' and state in ('idle','walk'): e['field'] = state
     if cond == 'myhpltmaxrate': when['hp'] = [0, int(cv)]
     elif cond == 'myhpinrate': when['hp'] = [int(cv), int(v1)]
     elif cond == 'friendhpltmaxrate': when['ally'] = int(cv)

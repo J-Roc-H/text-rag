@@ -9371,7 +9371,7 @@ function procAggressiveSpawn(p,world){
   if(!gathering&&Math.random()>=0.20) return false;
   const id=pickSpawnMonster(map,huntSpawnPool(map)), mob=DB.monsters[id];
   if(!mob) return false;
-  G.battles.push(createCombatMonster(id,mob,{currentHp:mob.hp,maxHp:mob.hp,statusEffects:{},distance:getInitialDistance(p)}));
+  G.battles.push(fieldMonster(id,mob,{currentHp:mob.hp,maxHp:mob.hp,statusEffects:{},distance:getInitialDistance(p)}));
   joinOpeningFollowers(G.battles.at(-1),G.battles.at(-1).distance);
   ensureCombatWorld();
   p.seenCount=p.seenCount||{};
@@ -9575,6 +9575,17 @@ function processTurn(){
   ensureCombatRecord(); G.combatTick=(G.combatTick||0)+1;
   let combatWorld=ensureCombatWorld(); combatWorld.tick=G.combatTick;
   combatWorld.skillHint=null; combatWorld.act=null;
+  // 첫 행동 전의 대기·배회. 먼저 떠난 대상에게 화살·SP를 쓰지 않는다.
+  for(const m of G.battles.slice()){
+    if(!m._fieldSpawn||m.aiState!=='encounter'||m._fieldCheck!=null||!G.battles.includes(m)) continue;
+    const move=mobFieldAction(m,evaluateMonsterAi(m),null,log);
+    if(move?.warp) withdrawMonster(m,move);
+  }
+  if(!G.battles.length){
+    finishCombatRecord('monster_teleport');
+    updateUI(); if(G.autoHunt) scheduleTickAspd(600);
+    return;
+  }
   let manualOverride=G.pendingManualOverride||null; G.pendingManualOverride=null;
   recordCombatEvent('player_decision',{source:manualOverride?'manual_override':'automatic',actionType:manualOverride&&manualOverride.type||null,name:manualOverride&&manualOverride.name||null});
   const p=G.player;
@@ -10198,6 +10209,9 @@ function processTurn(){
     if(p.statusEffects?.hiding?.raidTick!=null&&p.statusEffects.hiding.raidTick===G.combatTick&&
        !isBossType(m)&&!['곤충','악마'].includes(m.race)) continue;
     let aiDecision=evaluateMonsterAi(m);
+    const fieldMove=mobFieldAction(m,aiDecision,combatWorld.act,log);
+    if(fieldMove==='busy') continue;
+    if(fieldMove?.warp){withdrawMonster(m,fieldMove);continue;}
     if(!monsterAlert(m,aiDecision)&&aiDecision.canCounterattack){
       m.aiState='idle';
       if(combatWorld.entities[m.entityId]) combatWorld.entities[m.entityId].state='idle';
@@ -10232,9 +10246,9 @@ function processTurn(){
     const onHomun=typeof homunFaces==='function'&&homunFaces(p,m);
     const near=monsterInRange(m)||(onHomun&&homunNear(m));
     const foes={mobs:G.battles,foes:typeof homunActive==='function'&&homunActive(p)?2:1};
-    if(!mobSk&&mobTrappedHit(m,aiDecision,combatWorld.act)){
+    if(!mobSk&&!m._trappedField&&m.inflict?.some(e=>!e.field&&e.when==='rude')&&mobTrappedHit(m,aiDecision,combatWorld.act)){
       // 근접 교전에서 밀려난 직후에는 직전 공격 상태의 반응도 검사한다.
-      const chase=!m._trappedFromAttack||m.inflict.some(e=>e.chase&&e.when==='rude');
+      const chase=!m._trappedFromAttack||m.inflict.some(e=>!e.field&&e.chase&&e.when==='rude');
       mobSk=rollMobInflict(m,chase,null,{...foes,events:['rude']});
     }
     if(!mobSk&&events.length) mobSk=rollMobInflict(m,!near,null,{...foes,events});
@@ -14941,8 +14955,10 @@ function recallFollowers(boss){
 function withdrawMonster(m,skill){
   const i=G.battles.indexOf(m);
   if(i<0) return;
+  rememberWarpedMonster(m,skill);
+  const state=skill.field==='walk'?'배회 중 ':skill.field==='idle'?'대기 중 ':'';
   const reason=skill.when==='rude'?'접근과 반격이 막혀 ':skill.when==='화이어 월'?'화이어 월에 맞아 ':skill.hp?'HP '+skill.hp[1]+'% 이하에서 ':'';
-  log('✨ <b>['+m.name+'의 '+skill.skill+']</b> '+reason+'다른 곳으로 이동 · 처치 보상 없음','combat battle-event lg-detail');
+  log('✨ <b>['+m.name+'의 '+skill.skill+']</b> '+state+reason+'다른 곳으로 이동 · 처치 보상 없음','combat battle-event lg-detail');
   recordCombatEvent('monster_teleport',{entityId:m.entityId,monster:m.name,skill:skill.skill});
   G.battles.splice(i,1);
   dismissBossFollowers(m);
@@ -15106,7 +15122,34 @@ function moveZone(dir){
 // (db-mvp-respawn.json, rAthena pre-re boss_monster) 동안 목격되지 않고, 지나면 다시 목격 확률을 굴린다.
 // 보스 우선 탐사: 이긴 적 있는 보스가 리젠되면 그 맵의 다음 출현이 보스다(리젠당 1회).
 // 기록은 p.discoveries['boss:<id>'] — 범용 발견 기록(type별 확장 예정).
-const BOSS_SIGHT_CHANCE = 0.01;          // 출현 1회당 — 구 '일반 조우' MVP 난입 확률 그대로
+const BOSS_SIGHT_CHANCE = 0.01; // 출현 1회당 보스 기척 확률
+// 같은 플레이 세션의 자연 출현만 연결한다. 소환·가지·부하는 별개다.
+const warpedByPlayer=new WeakMap();
+function warpKey(m){
+  return JSON.stringify([mapKey(G.currentMap),G.zoneIdx||0,m.sourceId,m.roomGuard?'guard':m.isMvp?'boss':'normal']);
+}
+function rememberWarpedMonster(m,skill){
+  if(!m._fieldSpawn||m.isSlave||m.currentHp<=0) return;
+  let pool=warpedByPlayer.get(G.player);
+  if(!pool){pool=new Map();warpedByPlayer.set(G.player,pool);}
+  const key=warpKey(m), queue=pool.get(key)||[];
+  queue.push({hp:m.currentHp,ready:Date.now()+skill.delay*1000});
+  pool.set(key,queue);
+}
+function fieldMonster(id,base,extra){
+  const m=createCombatMonster(id,base,extra);
+  m._fieldSpawn=true;
+  const pool=warpedByPlayer.get(G.player);
+  if(!pool?.size) return m;
+  const key=warpKey(m), queue=pool.get(key);
+  if(!queue?.length) return m;
+  const prior=queue.shift();
+  if(!queue.length) pool.delete(key);
+  m.currentHp=Math.min(m.maxHp,prior.hp);
+  m._skillCd={'텔레포테이션':Math.max(0,prior.ready-Date.now())};
+  log('🔎 [재조우] 순간이동한 '+m.name+' · HP '+m.currentHp+' / '+m.maxHp,'combat battle-event lg-detail');
+  return m;
+}
 const BOSS_CHARGE_CAP = 3;
 const MVP_RESPAWN_DEFAULT_MS = 7200000;  // source-needed 보스용 게임 기본값(원작 근거 아님)
 const BOSS_MODE_ALIASES = Object.freeze({ 'normal':'기척기록', '보스만사냥':'보스우선탐사' });
@@ -15216,7 +15259,7 @@ function spawnBossRoom(p, mapId, initDist){
   }
   if(!run.left.length){ spawnBossEncounter(String(room.boss), initDist); return; }
   let id=run.left[0], m=summonedForm(DB.monsters[id]);
-  G.battles.push(createCombatMonster(id,m,{currentHp:m.hp,maxHp:m.hp,statusEffects:{},distance:initDist,roomGuard:true}));
+  G.battles.push(fieldMonster(id,m,{currentHp:m.hp,maxHp:m.hp,statusEffects:{},distance:initDist,roomGuard:true}));
   if(!p.seenCount) p.seenCount={}; p.seenCount[m.name]=(p.seenCount[m.name]||0)+1;
   logSep(); log(`🔮 봉인에서 <b>${m.emoji}${m.name}</b>${josa(m.name,'이가')} 깨어났다! (남은 봉인 ${run.left.length})`,'warning');
   ensureCombatRecord(); renderMonsters();
@@ -15232,7 +15275,7 @@ function noteBossRoomKill(mon){
 function spawnBossEncounter(gid, initDist){
   let p = G.player, mvpMon = DB.monsters[String(gid)]; if(!mvpMon) return false;
   G.pendingBossEncounter=null;
-  G.battles.push(createCombatMonster(gid,mvpMon,{currentHp:mvpMon.hp,maxHp:mvpMon.hp,statusEffects:{},distance:initDist,isMvp:true}));
+  G.battles.push(fieldMonster(gid,mvpMon,{currentHp:mvpMon.hp,maxHp:mvpMon.hp,statusEffects:{},distance:initDist,isMvp:true}));
   if(!p.seenCount) p.seenCount = {};
   p.seenCount[mvpMon.name] = (p.seenCount[mvpMon.name]||0) + 1;
   const boss=G.battles.at(-1);
@@ -15343,7 +15386,7 @@ function spawnMonsters(){
       let id=pickSpawnMonster(md,_pool);
       let m=DB.monsters[id];
       if(m){
-        G.battles.push(createCombatMonster(id,m,{currentHp:m.hp,maxHp:m.hp,statusEffects:{},distance:initDist}));
+        G.battles.push(fieldMonster(id,m,{currentHp:m.hp,maxHp:m.hp,statusEffects:{},distance:initDist}));
         nm.push(m.emoji+m.name);
         p.seenCount[m.name] = (p.seenCount[m.name]||0) + 1;
       }

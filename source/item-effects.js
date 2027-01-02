@@ -1379,7 +1379,7 @@ function rollMobInflict(m, chase, random, ctx) {
   var calm = (m._emotionMode==null ? !m.provoked && hp >= 100 : !!(m._emotionMode & 0x800)) && m.inflict.some(function (e) { return e.angry; });
   for (var i = 0; i < m.inflict.length; i++) {
     var e = m.inflict[i], ally = null;
-    if (!!e.chase !== !!chase || cd[e.skill] > now || !!e.angry !== calm) continue;
+    if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (e.chase && e.reach && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
@@ -1529,6 +1529,53 @@ function castMobSelf(m, e, log, random) {
   return amount;
 }
 // 맞은 뒤나 시전을 시작할 때만 쓰는 기술의 계기. act는 이번 차례 내 행동 {name, far, hit:Map(몬스터→피해)}
+function mobFieldAction(m,ai,act,write,random=Math.random){
+  if(m._cast?.e.field){
+    const done=advanceMobCast(m,m._clock-m._fieldCastAt,write);
+    m._fieldCastAt=m._clock;
+    return done;
+  }
+  if(m._cast||mobHeldBy(m)||m.statusEffects?.stoneWait||!m.inflict?.some(e=>e.field)) return null;
+  const hit=act?.hit.get(m)>0;
+  const blocked=!monsterInRange(m)&&(!ai.canMove||!mobCanApproach(m));
+  if(hit&&blocked){
+    if(!m._trappedHits){
+      const state=m._fieldState;
+      const has=k=>m.inflict.some(e=>e.when==='rude'&&e.field===k);
+      m._trappedField=state&&has(state)?state:has(undefined)?null:'idle';
+    }
+    if(!m._trappedField) return null; // 교전 반응은 몬스터 공격 차례에서 한 번만 판정
+    if(!mobTrappedHit(m,ai,act)) return null;
+    return rollMobInflict(m,false,random,{field:m._trappedField,events:['rude']});
+  }
+  if(hit&&!blocked){m._trappedHits=0;delete m._trappedField;}
+  // 전투 상대가 없는 동안에만 배회한다. 원본의 2차원 경로 대신 현재 거리 축을 쓴다.
+  const waiting=!ai.canCounterattack||!monsterAlert(m,ai);
+  if(hit||(!waiting&&(m.aiState!=='encounter'||m.provoked))){
+    delete m._fieldState; delete m._walkAt;
+    return null;
+  }
+  const now=m._clock||0;
+  if(m._fieldCheck>now) return null;
+  m._fieldCheck=now+1000;
+  // 처음 발견한 순간에는 이미 걷고 있을 수 있다. 평균 4칸 이동과 대기 시간으로 구간을 고른다.
+  const first=m._walkAt==null;
+  if(first){
+    const pause=4000+Math.floor(random()*1000);
+    const travel=4*(ai.walkMs||1000);
+    m._walkAt=now+(random()*(pause+travel)<travel?0:pause);
+  }
+  const walk=(waiting||first)&&ai.canMove&&mobCanApproach(m)&&now>=m._walkAt;
+  if(walk){
+    const cells=1+Math.floor(random()*7);
+    if(!first) m.distance=Math.max(1,Math.min(18,(m.distance||1)+(random()<0.5?-cells:cells)));
+    m._walkAt=now+cells*(ai.walkMs||1000)+4000+Math.floor(random()*1000);
+  }
+  m._fieldState=walk?'walk':'idle';
+  const skill=rollMobInflict(m,false,random,{field:m._fieldState});
+  if(m._cast){m._fieldCastAt=now;mobCastNotice(m,write);return 'busy';}
+  return skill;
+}
 // 접근과 반격이 모두 불가능한 채 두 번 맞은 경우만 판정한다.
 function mobTrappedHit(m,ai,act){
   if(!(act?.hit.get(m)>0)||!m.inflict?.some(e=>e.when==='rude')) return false;

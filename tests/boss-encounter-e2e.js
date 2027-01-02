@@ -61,8 +61,10 @@ const assert=require('node:assert/strict');
    r.noSteal=bossFollowers(boss).every(m=>m.isSlave&&m.masterId===boss.entityId&&stealChance({dex:999},m,10)===0);
    G.battles.splice(G.battles.indexOf(other),1);
    boss.currentHp=1;
+   Math.random=()=>0.1; // 마야가 5%로 순간이동하지 않는 처치 경로. 이탈은 monster-field-warp에서 별도 검증
    const kills=p.totalKills||0;
    processTurn();clearTimeout(G.huntTimer);updateUI();
+   Math.random=()=>0;
    r.victory=[G.battles.length,(p.totalKills||0)-kills,getBossRecord(p,197).defeats,p.combatRecords.at(-1)?.summary.kills,$('ctx-boss').textContent];
    const rec=getBossRecord(p,197);
    rec.respawnAt=Date.now()-1;updateBossAction(p);
