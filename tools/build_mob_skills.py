@@ -173,6 +173,7 @@ def effect(name, lv, d):
         e = {'skill': label, 'kind': 'self', 'conceal': True}
         if name != 'AS_CLOAKING': e['secs'] = num(at(d['duration1'], lv) / 1000)
         return e
+    if name == 'NPC_METAMORPHOSIS': return dict(skill='변신', kind='self', extra=lv-1)
     if name == 'NPC_MAGICMIRROR':
         return dict(skill='매직 미러', kind='self', buff='mobMirror', v=20*((lv-1)%5+1), secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_EXPULSION':
@@ -274,6 +275,8 @@ def entry(row, defs, skipped=None):
             e['mode'] = mode
             if name == 'NPC_EMOTION_ON': e['addMode'] = True
         if cond == 'slavele': when['left'] = int(cv); cond = 'always'
+    if name == 'NPC_METAMORPHOSIS':
+        e['morph'] = [ORIG[i] for i in v1]
     if name in SUMMON:
         if not v1: return skip('부를 몬스터 없음')
         e['summon'] = [ORIG[i] for i in v1]; e.update({'free': True} if name == 'NPC_SUMMONMONSTER' else {})

@@ -381,7 +381,7 @@ function homunTake(p, m, count, mobSkill, random) {
   for (let i = 0; i < count && h.hp > 0 && m.currentHp > 0; i++) {
     const inf = mobSkill || rollMobInflict(m, false, random, { mobs: G.battles, foes: 2 }) || (m._cast || i ? null : rollOwnSkill(m, random));
     if (m._cast) break;
-    if (inf && inf.kind === 'self') { castMobSelf(m, inf, homunLog, random); helped = true; continue; }
+    if (inf && inf.kind === 'self') { castMobSelf(m, inf, homunLog, random); helped = true; if (inf.morph) break; continue; }
     if (inf && (inf.kind === 'only' || inf.fail && random() * 100 < inf.fail)) continue;
     if ((!inf || inf.kind === 'hit' && !inf.sure) && random() * 100 >= (inf && inf.hitPct ? physicalHitRate(mobHit(m), flee, inf.hitPct) : rate)) continue;
     const damage = inf ? mobSkillHit(m, inf, def, h.hp, random).dealt : defendedDamage(mobAtk(m) * mobRoll(m, random), def.hard, def.soft);

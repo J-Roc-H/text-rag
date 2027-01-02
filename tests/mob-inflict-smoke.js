@@ -18,6 +18,16 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   const rows=[...Object.values(monsters),...Object.values(slaves)].flatMap(m=>m.inflict||[]);
   const warp=rows.filter(e=>e.warp&&!e.field), orcs=rows.filter(e=>e.se==='orcish');
   assert.deepStrictEqual([warp.length,warp.filter(e=>e.when==='rude').length,warp.filter(e=>e.when==='화이어 월').length,warp.filter(e=>e.hp).length],[20,9,2,4]);
+  for(const [id,targets,extra,rate,hp] of [[168,['515','165'],1,5,10],[515,['165'],0,10,30],[165,['515'],0,10,30],[251,['251'],1,0.5,null]]){
+    const e=monsters[id].inflict.find(x=>x.morph);
+    assert.deepStrictEqual([e.morph,e.extra,e.rate,e.delay,e.cast||0],[targets,extra,rate,hp?60:5,hp?0:5]);
+    const m={inflict:[e],currentHp:hp?(hp+1)*10:900,maxHp:1000}, ctx={mobs:[m]};
+    if(hp){assert.strictEqual(F.rollMobInflict(m,false,()=>0,ctx),null);m.currentHp--;}
+    assert.strictEqual(F.rollMobInflict(m,false,()=>rate/100,ctx),null);
+    assert.ok(!m._cast);
+    const pick=F.rollMobInflict(m,false,()=>0,ctx);
+    assert.strictEqual(pick||m._cast.e,e);
+  }
   const mirrors=rows.filter(e=>e.buff==='mobMirror');
   assert.deepStrictEqual(mirrors.map(e=>e.v).sort(),[20,20,20,20,60,60]);
   assert.ok(mirrors.every(e=>e.kind==='self'&&e.secs===30&&e.rate===100));
@@ -77,13 +87,13 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   const r = cp.spawnSync(py, ['-X', 'utf8', path.join(root, 'tools/build_mob_skills.py'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, 'db-monsters의 inflict가 원작 기준 자료와 다름: ' + r.stdout + r.stderr);
   const slaves = JSON.parse(fs.readFileSync(path.join(root, 'source/data/db-slaves.json'), 'utf8'));
-  const list = Object.values(monsters).filter(m => m.inflict); assert.strictEqual(list.length, 484); assert.strictEqual(Object.values(monsters).filter(m => m.ownSkill).length, 13); assert.ok(!list.some(m => m.ownSkill)); list.forEach(m => m.inflict.filter(e => e.skill === '스파이럴 피어스').forEach(e => assert.deepStrictEqual([e.mul, e.hits, e.noDef], [1, 5, true], '배율은 플레이어 무기 무게에만 붙는다')));
+  const list = Object.values(monsters).filter(m => m.inflict); assert.strictEqual(list.length, 485); assert.strictEqual(Object.values(monsters).filter(m => m.ownSkill).length, 13); assert.ok(!list.some(m => m.ownSkill)); list.forEach(m => m.inflict.filter(e => e.skill === '스파이럴 피어스').forEach(e => assert.deepStrictEqual([e.mul, e.hits, e.noDef], [1, 5, true], '배율은 플레이어 무기 무게에만 붙는다')));
   const hidden=list.flatMap(m=>m.inflict.filter(e=>e.conceal));
   assert.deepStrictEqual(['하이딩','클로킹','투명화'].map(n=>hidden.filter(e=>e.skill===n).length),[11,23,8]);
   list.forEach(m => m.inflict.forEach(e => {
     if(e.conceal){assert.equal(e.kind,'self');assert.equal(e.secs,e.skill==='클로킹'?undefined:30);return;}
     assert.ok(e.skill && ['hit', 'magic', 'misc', 'only', 'self'].includes(e.kind) && e.rate > 0 && e.rate <= 100 && e.delay >= 0 && !(e.cast <= 0), m.name);
-    if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.potion, m.name + e.skill); return; }
+    if (e.kind === 'self') { assert.ok(e.buff ? F.MOB_BUFF_DEF[e.buff] && e.secs > 0 : e.summon ? e.n > 0 && e.summon.every(id => monsters[id] || slaves[id]) : e.releaseTarget || e.ground || e.warp || e.emote || e.relocate || e.recall || e.heal || e.healPct || e.morph || e.potion, m.name + e.skill); return; }
     if (e.break) assert.ok(['무기', '갑옷', '방패', '투구'].includes(e.break) && e.breakChance > 0 && e.breakChance <= 15, m.name);
     if (e.mark) assert.ok(F.PLAYER_MARKS[e.mark] && e.secs > 0 && e.chance > 0, m.name + e.skill);
     if (e.kind === 'only') assert.ok(e.expel || e.hellPower || e.trap || e.web || e.strip || e.stop || e.se || e.oneOf || e.mark || e.coma || e.dispel || e.spPct || e.breaker, m.name + e.skill);

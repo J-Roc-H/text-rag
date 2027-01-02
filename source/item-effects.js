@@ -1481,7 +1481,8 @@ function rollMobInflict(m, chase, random, ctx) {
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
     if (e.reach && (e.chase||e.ground||e.strip||e.web||e.undead||e.expel||e.hellPower||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
-    if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
+    if (e.morph && !ctx.mobs) continue; // 단일 상대 예상전에서는 독립 몬스터를 만들지 않는다
+    if (e.hp && (hp < e.hp[0] || (e.morph ? Math.floor(hp) : hp) > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
     if ((e.stop||e.relocate) && mobStopped(m)) continue;
@@ -1525,7 +1526,7 @@ function mobBoom(m) {
 }
 function mobCastNotice(m, log) {
   var e = m._cast.e;
-  log('🌀 <b>[' + (m.emoji || '') + m.name + ']</b> ' + e.skill + ' 시전 중! (' + e.cast + '초' + (e.cut ? ' · 때리면 끊김' : '') + ')', mobNoteClass(m));
+  log('🌀 <b>[' + (m.emoji || '') + m.name + ']</b> ' + e.skill + ' 시전 중! (' + e.cast + '초' + (e.cut ? ' · 때리면 끊김' : '') + ')', e.morph?'warning battle-event':mobNoteClass(m));
 }
 // 시전이 흐른다. 아직이면 'busy', 끝났으면 그 기술, 끊겼거나 시전 중이 아니면 null. 끊기는 기술은 피해를 받으면 멈춘다
 function advanceMobCast(m, elapsed, log) {
@@ -1587,6 +1588,7 @@ function sightPulse(p,m){
     log('👁️ [사이트] '+revealFoes([m],3),'combat battle-event lg-detail');
 }
 function castMobSelf(m, e, log, random) {
+  if(e.morph){ morphMonster(m,e,log,random||Math.random); return 0; }
   if(e.releaseTarget){
     m.provoked=false;
     m._dropTargetHp=m.currentHp;

@@ -10845,7 +10845,7 @@ function processTurn(){
       if(inf&&inf.kind==='self'){
         castMobSelf(m,inf,log);
         if(inf.conceal||inf.buff==='mobSight'){sightPulse(p,m);break;}
-        if(inf.buff==='mobCounter') break;
+        if(inf.morph||inf.buff==='mobCounter') break;
         continue;
       }
       if(inf?.kind==='only'&&!inf.hellPower&&!inf.web&&!inf.stop&&inf.se!=='hallucination'&&inf.se!=='orcish') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
@@ -15516,8 +15516,33 @@ function bossFollowers(boss){
   return followersOf(boss,G.battles);
 }
 function followerBase(id){ return DB.monsters[id]||DB.slaves[id]; }
+// 변신 본체와 추가 개체는 각각 뽑는다. 같은 종류로 변신하면 본체의 HP와 대기 시간은 그대로다.
+function morphMonster(m,e,write,random){
+  const pick=()=>e.morph[Math.floor(random()*e.morph.length)];
+  const id=pick(), next=followerBase(id), old=m.name, from=m.sourceId;
+  const hp=m.currentHp, max=m.maxHp||m.hp, extra=Array.from({length:e.extra},pick);
+  if(extra.length) spawnFollowers(m,extra,m.distance||1,true,false,true);
+  const changed=id!==String(from);
+  if(changed){
+    const slow=m.statusEffects?.quagmire&&m._origLv!=null?m._origLv-m.lv:0;
+    for(const key of Object.keys(followerBase(from))) delete m[key];
+    for(const key of ['_cast','_ally','_skillCd','_immuneSkills','_chaseAt','_origLv','_elemZero']) delete m[key];
+    Object.assign(m,next,{sourceId:id,currentHp:next.hp,maxHp:next.hp,attackMs:0,walkElapsed:0,provoked:false,aiState:'idle'});
+    if(slow){m._origLv=m.lv; m.lv=Math.max(1,m.lv-slow);}
+    if(m._holdHp!=null) m._holdHp=m.currentHp;
+    lastSkillMatchup.delete(m);
+    const entity=ensureCombatWorld().entities[m.entityId];
+    entity.sourceId=id;
+    entity.profile=getMonsterAiProfile(id);
+  }
+  recordCombatEvent('monster_morph',{entityId:m.entityId,from,sourceId:id,monster:m.name,hpBefore:hp,hpAfter:m.currentHp,extra});
+  const body=changed?old+' → '+m.name+' · HP '+hp+'/'+max+' → '+m.currentHp+'/'+m.maxHp:
+    old+' 본체 HP '+hp+'/'+max+' 유지';
+  const joined=extra.map(k=>' · '+followerBase(k).name+' 1마리 추가 등장').join('');
+  write('🎭 <b>['+(changed?'변신':'분열')+']</b> '+body+joined,'warning battle-event');
+}
 // free: 주인 없는 몬스터로 나와 대장이 쓰러져도 남는다
-function spawnFollowers(boss,ids,distance,free,opening){
+function spawnFollowers(boss,ids,distance,free,opening,quiet=false){
   ensureCombatWorld();
   const names={}, walkMs=evaluateMonsterAi(boss).walkMs;
   for(const id of ids){
@@ -15529,7 +15554,7 @@ function spawnFollowers(boss,ids,distance,free,opening){
   }
   ensureCombatWorld();
   const list=Object.entries(names).map(([n,c])=>n+(c>1?' ×'+c:'')).join(', ');
-  if(list) log('👥 <b>'+boss.name+'</b>'+(opening?'의 부하':josa(boss.name,'이가')+' 불러냈다!')+' · '+list,opening||isBossType(boss)?'warning':'system combat lg-detail');
+  if(list&&!quiet) log('👥 <b>'+boss.name+'</b>'+(opening?'의 부하':josa(boss.name,'이가')+' 불러냈다!')+' · '+list,opening||isBossType(boss)?'warning':'system combat lg-detail');
 }
 // 만날 때 이미 거느린 부하. 계속 새로 부르는 대장은 부하부터 잡으면 끝이 없어 대장을 먼저 노린다
 function joinOpeningFollowers(boss,distance){
