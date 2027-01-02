@@ -1002,6 +1002,7 @@ def main():
         template = template.replace("__NOVICE_SHEET__", base64.b64encode(photo.read()).decode("ascii"), 1)
     for marker, filename in (
         ("__FACE_BASE__", "novice-face.png"),
+        ("__APPEARANCE_DOTS__", "appearance-dots.png"),
         ("__FACE_OPTIONS__", "novice-face-options.png"),
         ("__HAIR_MALE__", "novice-hair-male.png"),
         ("__HAIR_FEMALE__", "novice-hair-female.png"),

@@ -78,22 +78,15 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
 #hair-editor .choices{display:grid;grid-template-columns:repeat(3,1fr)}
 #hair-editor #dye-options{grid-template-columns:repeat(4,1fr)}
 #hair-editor button{padding:5px 2px}
-#hair-editor #style-options button{display:flex;align-items:center;justify-content:center;gap:3px;padding:2px 0;font-size:12px;white-space:nowrap}
-#style-options canvas{width:36px;height:27px}
-@media(max-width:350px){#style-options canvas{width:28px;height:21px}}
+#hair-editor #style-options{grid-template-columns:repeat(3,minmax(0,1fr));max-height:clamp(106px,22dvh,222px);overflow-y:auto;overscroll-behavior:contain;scroll-padding:3px}
+#hair-editor #style-options button{display:flex;align-items:center;justify-content:center;gap:3px;padding:2px;min-width:0;font-size:12px;line-height:1.3}
+#style-options span{overflow-wrap:anywhere}
+#style-options canvas{flex:none;width:35px;height:42px}
+@media(max-width:370px){#style-options canvas{width:26px;height:32px}}
 #hair-editor i.swatch{display:block;margin:0 auto 3px;width:20px;height:20px;border-radius:50%;border:1px solid #0002}
-#hair-summary{display:block;margin:8px 0 14px}
-#maker .face-controls{max-width:194px;margin:6px auto}
-#maker .face-options,#maker .face-parts{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
-#maker .face-options button{padding:0;display:grid;place-items:center}
-#maker .face-options canvas{display:block;width:100%;max-width:42px}
-#maker .face-parts{grid-template-columns:1fr 1fr;margin-top:4px}
-#maker .face-parts button{padding:3px 0}
-#maker .face-parts button:before{content:'○ ';font-weight:bold}
-#maker .face-parts button[aria-pressed=true]:before{content:'✓ '}
-#maker .face-controls b{display:block;font-size:12px;margin-bottom:4px}
-#hair-editor .barber-preview{display:grid;grid-template-columns:38% 62%;align-items:center}
-#hair-editor .face-controls{width:100%}
+#hair-summary{display:block;word-break:keep-all;overflow-wrap:anywhere}
+#hair-editor .barber-preview{display:grid;grid-template-columns:44% 56%;align-items:center}
+#hair-editor #appearance{grid-template-columns:repeat(2,minmax(0,1fr))}
 #maker .face-preview{min-width:0}
 #maker #headgear-toggle[hidden]{display:none}
 #maker #headgear-toggle,#maker #face-zoom{padding:2px 7px;font-size:12px;min-height:30px;margin-top:3px}
@@ -107,13 +100,16 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
   #maker .face-preview #maker-doll{max-width:100%}
 }
 @media(max-width:570px){
-  #maker .face-controls{max-width:180px}
   #hair-editor #maker-doll{max-width:100%}
 }
 #maker-doll{margin:auto}
 .maker-grid{display:grid;grid-template-columns:1fr 300px;align-items:center;gap:4px;margin:12px 0}
-#maker .hair-row{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;max-width:194px;margin:6px auto;background:#80aadd19;border-radius:8px}
+#maker .hair-row{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;max-width:194px;margin:6px auto;background:#80aadd19;border-radius:8px}
 #maker .hair-row button{font:20px/1 sans-serif;padding:0}
+#maker .style-picker{position:relative;display:flex;align-items:center;justify-content:center;min-height:32px;line-height:1.2;overflow-wrap:anywhere}
+#maker .style-picker:after{content:'▾';margin-left:3px}
+#maker .style-picker:focus-within{outline:2px solid #3388d6;border-radius:4px}
+#style-select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 #hair-color i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid #0003}
 #stat-controls{width:min(100%,300px);aspect-ratio:1.04;position:relative;margin:auto}
 #radar{width:100%;height:100%;display:block}
@@ -129,11 +125,14 @@ body{background:var(--bg-deep);color:var(--text);font-family:'Noto Sans KR',sans
   .modal-box:has(#maker) .modal-actions{padding:4px}
   #maker #stat-controls{max-width:clamp(210px,calc(100dvh - 505px),260px)}
   #maker #maker-doll:has(.novice-sprite){height:clamp(120px,calc(100dvh - 580px),172px)}
-  #maker .face-controls{margin:3px auto}
   #maker{line-height:1.45}
   #maker .maker-person #appearance{margin:2px auto}
   #maker .hair-row,#maker #appearance{margin:3px auto}
   #maker .maker-grid{margin:4px 0;gap:2px}
+  #hair-editor #maker-doll:has(.novice-sprite){height:clamp(110px,calc(100dvh - 460px),172px)}
+  #hair-editor #hair-summary,#hair-editor .choices{margin:4px auto}
+  #hair-editor #dye-options button{padding:3px 0}
+  #hair-editor i.swatch{height:16px;width:16px}
 }
 #maker .stat-arrow:hover:not(:disabled),#maker .stat-arrow:focus-visible{background:#71b2ec30}
 #maker .stat-arrow:disabled i{background:#a1b3c4}
@@ -3822,7 +3821,26 @@ const noviceStyles={
   m:['뾰족머리','가르마','올림머리','상투','사자머리','울프컷','반올백','댄디컷','쉼표머리'],
   f:['단발','숏컷','양갈래','만두머리','옆묶음','땋은머리','귀밑 보브','바깥뻗침','긴 생머리']
 };
-const faceNames=['기본','순한 눈','나른한 눈'];
+// 기존 저장 번호 0~8은 유지한다. 도트 시트는 얼굴 한 행 다음에 남성, 여성 순서.
+const dotStyles={
+  m:["내린 앞머리","사선 내림","짧은 겹머리","중앙 가르마","긴 가르마","두 겹 숏컷"],
+  f:["기본 레이어","옆가르마 단발","사선 단발","사선 앞머리","긴 옆가닥","일자 단발","짧은 일자","긴 옆머리","가운데 가르마","안말림 장발","양갈래 가르마","어깨 긴머리","갈래 앞머리","둥근 묶음","두 가닥 숏컷","둥근 단발","물결 단발","두 겹 옆머리","겹가닥 옆넘김","양옆 컬","물결 긴머리"]
+};
+const dotStart={m:noviceStyles.m.length,f:noviceStyles.f.length};
+for(const sex of ['m','f']) noviceStyles[sex].push(...dotStyles[sex]);
+// 저장 인덱스는 그대로 두고 확정한 정면만 노출한다. 첫 항목은 성별별 기본값.
+const approvedStyles={
+  m:[9,10,11,12,13,14], // 1, 2, 5, 11, 14, 17
+  f:[9,11,12,13,14,15,16,17,18,19,20,21,23,24,26,27,28,29] // 기본본과 확정 17종
+};
+function activeStyles(sex){return approvedStyles[sex];}
+function activeStyle(sex,style){
+  const ids=activeStyles(sex);
+  return ids.includes(style)?style:ids[0];
+}
+const faceNames=['기본','순한 눈','나른한 눈',,'공용']; // 3은 삭제된 웃는 눈
+const appearanceDots=new Image();
+appearanceDots.src='data:image/png;base64,__APPEARANCE_DOTS__';
 const faceSheets=['__FACE_BASE__','__FACE_OPTIONS__'].map(data=>{
   const sheet=new Image();
   sheet.src='data:image/png;base64,'+data;
@@ -3835,7 +3853,7 @@ const noviceFrames=new Map();
 const hairSheets={m:new Image(),f:new Image()};
 hairSheets.m.src='data:image/png;base64,__HAIR_MALE__';
 hairSheets.f.src='data:image/png;base64,__HAIR_FEMALE__';
-const headSheets=[noviceAtlas,...faceSheets,...Object.values(hairSheets)];
+const headSheets=[noviceAtlas,...faceSheets,...Object.values(hairSheets),appearanceDots];
 
 const baseFaces=new Map();
 const hairPieces=new Map();
@@ -3889,6 +3907,16 @@ function baldFrame(sex,look={}){
   ctx.drawImage(noviceBody(sex),0,0);
   ctx.imageSmoothingQuality='high';
   const top=female?35:42, x=female?1027:190;
+  if(face===4){
+    const y=female?-14:-7;
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(appearanceDots,0,0,52,56,14,y,208,224);
+    ctx.fillStyle='#c0785e';
+    if(look.nose===true) ctx.fillRect(118,y+144,4,4);
+    if(look.mouth===true) ctx.fillRect(114,y+152,12,4);
+    baseFaces.set(key,frame);
+    return frame;
+  }
   if(face===1 || face===2){
     ctx.drawImage(faceSheets[1],female?698:115,face===1?60:666,440,490,64,top,112,122);
   }else{
@@ -3924,7 +3952,45 @@ const hairFrames={
   ]
 };
 
+// 한 행은 52×72의 뒷머리, 이마 그림자, 앞머리. 피부와 그림자는 염색하지 않는다.
+function dotHair(sex,style,color){
+  const key=sex+style+':'+color;
+  if(hairPieces.has(key)) return hairPieces.get(key);
+  const row=1+(sex==='f'?dotStyles.m.length:0)+style-dotStart[sex];
+  const native=sex==='f'&&style===dotStart.f+1?2:1;
+  const y=sex==='f'?-14:-7;
+  const layers=[0,1,2].map(column=>{
+    const tile=document.createElement('canvas');
+    tile.width=52;tile.height=72;
+    const ctx=tile.getContext('2d');
+    ctx.drawImage(appearanceDots,column*52,row*72,52,72,0,0,52,72);
+    if(column!==1 && color!==native){
+      const pixels=ctx.getImageData(0,0,52,72), data=pixels.data;
+      const dye=noviceDyes[color][1];
+      for(let i=0;i<data.length;i+=4){
+        if(!data[i+3]) continue;
+        const t=(data[i+1]-(native===2?112:179))/120;
+        for(let c=0;c<3;c++){
+          data[i+c]=dye[c]+t*(t<0?dye[c]*.85:255-dye[c]);
+        }
+      }
+      ctx.putImageData(pixels,0,0);
+    }
+    return tile;
+  });
+  const paint=(ctx,column)=>{
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(layers[column],14,y,208,288);
+  };
+  const preview=spriteCanvas(288);
+  const ctx=preview.getContext('2d');
+  paint(ctx,0);paint(ctx,2);
+  const piece={paint,preview};
+  hairPieces.set(key,piece);
+  return piece;
+}
 function hairLayer(sex,style,color){
+  if(style>=dotStart[sex]) return dotHair(sex,style,color).preview;
   const key=sex+style+':'+color;
   if(hairPieces.has(key)) return hairPieces.get(key);
   const tile=document.createElement('canvas');
@@ -3972,8 +4038,11 @@ function noviceFrame(sex,style,color,look={}){
   if(noviceFrames.has(cacheKey)) return noviceFrames.get(cacheKey);
   const frame=spriteCanvas();
   const ctx=frame.getContext('2d');
+  const dots=style>=dotStart[sex]?dotHair(sex,style,color):null;
+  if(dots) dots.paint(ctx,0);
   ctx.drawImage(baldFrame(sex,look),0,0);
-  ctx.drawImage(hairLayer(sex,style,color),0,0);
+  if(dots){dots.paint(ctx,1);dots.paint(ctx,2);}
+  else ctx.drawImage(hairLayer(sex,style,color),0,0);
   if(noviceFrames.size>=48) noviceFrames.delete(noviceFrames.keys().next().value);
   noviceFrames.set(cacheKey,frame);
   return frame;
@@ -4172,14 +4241,23 @@ function jobBody(fit,sex){
  return body;
 }
 
-function drawJobHead(ctx,sex,style,color,look,highNovice=false){
+function drawJobHead(ctx,sex,style,color,look,body){
+  const highNovice=body.dataset.outfit==='노비스 하이';
+  const dots=style>=dotStart[sex]?dotHair(sex,style,color):null;
+  if(dots){
+    dots.paint(ctx,0);
+    ctx.globalCompositeOperation='destination-out';
+    ctx.drawImage(body,0,0);
+    ctx.globalCompositeOperation='source-over';
+  }
   // 같은 노비스 몸판은 수평으로 나눠 턱에 반투명 이음새가 생기지 않게 한다.
   const chin=sex==='f'?153:158;
   ctx.save();
   ctx.clip(new Path2D(highNovice?'M0 0H240V160H0Z':`M0 0H240V142H149L132 ${chin}H108L91 142H0Z`));
   ctx.drawImage(baldFrame(sex,look),0,0);
   ctx.restore();
-  ctx.drawImage(hairLayer(sex,style,color),0,0);
+  if(dots){dots.paint(ctx,1);dots.paint(ctx,2);}
+  else ctx.drawImage(hairLayer(sex,style,color),0,0);
 }
 
 // 저장 데이터에는 원래 장비 키만 둔다. 화면에는 빌드한 목록의 숫자 인덱스만 전달한다.
@@ -4230,7 +4308,7 @@ function drawNovices(root){
       const layer=body.getContext('2d');
       layer.clearRect(0,0,240,480);
       layer.drawImage(jobBody(fit,sex),0,0);
-      drawJobHead(ctx,sex,+style,+color,look,body.dataset.outfit==='노비스 하이');
+      drawJobHead(ctx,sex,+style,+color,look,body);
     }else continue;
     drawHeadgear(ctx,canvas.dataset.gear);
   }
@@ -4242,14 +4320,15 @@ for(const {m,f} of outfits.values()){
 }
 for(const sheet of spriteSheets) sheet.onload=()=>{
   drawNovices(document);
-  if(faceSheets.includes(sheet)||sheet===noviceAtlas) drawFaceOptions();
-  if(sheet===hairSheets.m||sheet===hairSheets.f) drawHairOptions();
+  if(headSheets.includes(sheet)&&headSheets.every(s=>s.naturalWidth)){
+    drawHairOptions();
+  }
 };
 function noviceSprite(sex,look={},job='노비스',gear=''){
   const female=sex==='f';
-  const style=Number.isInteger(look.style)&&noviceStyles[sex][look.style]?look.style:0;
+  const style=activeStyle(sex,look.style);
   const color=Number.isInteger(look.color)&&noviceDyes[look.color]?look.color:0;
-  const head=`<canvas width="240" height="480" class="novice-sprite novice-${sex}" data-gear="${gear}" data-sex="${sex}" data-style="${style}" data-color="${color}" data-face="${faceChoice(look)}" data-nose="${look.nose===true}" data-mouth="${look.mouth===true}" role="img" aria-label="${female?'여자':'남자'} ${job} · ${faceNames[faceChoice(look)]} · ${noviceStyles[sex][style]} · ${noviceDyes[color][0]}"></canvas>`;
+  const head=`<canvas width="240" height="480" class="novice-sprite novice-${sex}" data-gear="${gear}" data-sex="${sex}" data-style="${style}" data-color="${color}" data-face="4" data-nose="false" data-mouth="false" role="img" aria-label="${female?'여자':'남자'} ${job} · ${faceNames[4]} · ${noviceStyles[sex][style]} · ${noviceDyes[color][0]}"></canvas>`;
   const outfit=outfits.get(job);
   if(!outfit) return head;
   return `<i class="job-sprite"><canvas class="${outfit.css}" data-outfit="${job}" width="240" height="480" aria-hidden="true"></canvas>${head}</i>`;
@@ -4344,58 +4423,42 @@ function drawMakerDoll(look,job,equip){
   doll.innerHTML=lobbyDoll(look,job,visible?equip:null);
   drawNovices(doll);
 }
-const faceControls=`
-  <div class="face-controls">
-    <b id="face-label" aria-live="polite"></b>
-    <div class="face-options" role="group" aria-label="얼굴 선택">
-      ${faceNames.map((name,i)=>`<button data-face-id="${i}" aria-label="${name}" title="${name}"><canvas width="128" height="128"></canvas></button>`).join('')}
-    </div>
-    <div class="face-parts">
-      <button data-part="nose">코 표시</button><button data-part="mouth">입 표시</button>
-    </div>
-  </div>`;
-
-function drawFaceOptions(){
-  if(!noviceAtlas.naturalWidth||faceSheets.some(s=>!s.naturalWidth)) return;
-  for(const canvas of document.querySelectorAll('.face-options canvas')){
-    const {gender,nose,mouth}=canvas.dataset;
-    if(!gender) continue;
-    const ctx=canvas.getContext('2d');
-    ctx.clearRect(0,0,128,128);
-    const look={face:+canvas.parentElement.dataset.faceId,nose:nose==='true',mouth:mouth==='true'};
-    ctx.drawImage(baldFrame(gender,look),56,gender==='f'?30:37,128,128,0,0,128,128);
-  }
-}
-
-function refreshFaceControls(look,refresh){
+function bindFaceZoom(){
   const zoom=$('face-zoom');
   zoom.onclick=()=>{
     const active=zoom.parentElement.classList.toggle('zoomed');
     zoom.setAttribute('aria-pressed',active);
     zoom.textContent=active?'전신 보기':'얼굴 확대';
   };
-  $('face-label').textContent='얼굴 · '+faceNames[faceChoice(look)];
-  for(const button of document.querySelectorAll('.face-options button')){
-    const id=+button.dataset.faceId;
-    button.setAttribute('aria-pressed',faceChoice(look)===id);
-    button.onclick=()=>{look.face=id;refresh();};
-    Object.assign(button.firstElementChild.dataset,{gender:look.sex,nose:look.nose===true,mouth:look.mouth===true});
-  }
-  for(const button of document.querySelectorAll('.face-parts button')){
-    const key=button.dataset.part;
-    button.setAttribute('aria-pressed',look[key]===true);
-    button.onclick=()=>{look[key]=look[key]!==true;refresh();};
-  }
-  drawFaceOptions();
 }
 
+// 긴 머리와 숏컷을 같은 칸에 맞춰 미리 볼 때 투명한 여백을 제외한다.
+const hairBounds=new Map();
 function drawHairOptions(){
-  document.querySelectorAll('#style-options canvas').forEach((canvas,index)=>{
+  if(!headSheets.every(s=>s.naturalWidth)) return;
+  document.querySelectorAll('#style-options canvas').forEach(canvas=>{
     const {gender,color}=canvas.dataset;
-    if(!hairSheets[gender]?.naturalWidth) return;
+    const index=activeStyle(gender,+canvas.parentElement.dataset.styleId);
     const ctx=canvas.getContext('2d');
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(hairLayer(gender,index,+color),0,0,canvas.width,canvas.height);
+    const layer=hairLayer(gender,index,+color);
+    const key=gender+index;
+    if(!hairBounds.has(key)){
+      const {width,height}=layer;
+      const pixels=layer.getContext('2d').getImageData(0,0,width,height).data;
+      let x0=width,y0=height,x1=0,y1=0;
+      for(let i=3;i<pixels.length;i+=4){
+        if(!pixels[i]) continue;
+        const x=(i>>2)%width,y=Math.floor((i>>2)/width);
+        x0=Math.min(x,x0); y0=Math.min(y,y0);
+        x1=Math.max(x,x1); y1=Math.max(y,y1);
+      }
+      if(x1<x0) return;
+      hairBounds.set(key,[x0,y0,x1-x0+1,y1-y0+1]);
+    }
+    const [x,y,w,h]=hairBounds.get(key);
+    const scale=Math.min(canvas.width/w,canvas.height/h);
+    ctx.drawImage(layer,x,y,w,h,(canvas.width-w*scale)/2,(canvas.height-h*scale)/2,w*scale,h*scale);
   });
 }
 
@@ -4404,11 +4467,12 @@ function openBarber(){
   const here=()=>player && player===G.player && activeSlot>=0 &&
     $('app').style.display==='block' && G.currentMap===DB.npcs['이발사'].map;
   if(!here()) return;
-  const look={...player.look};
-  if(look.face!==undefined) look.face=faceChoice(look);
+  const look={...player.look,face:4};
+  delete look.nose;
+  delete look.mouth;
   const chooseSex=look.sex!=='m' && look.sex!=='f';
   if(chooseSex) look.sex='m';
-  if(!Number.isInteger(look.style)||!noviceStyles[look.sex][look.style]) look.style=0;
+  look.style=activeStyle(look.sex,look.style);
   if(!Number.isInteger(look.color)||!noviceDyes[look.color]) look.color=0;
 
   function apply(){
@@ -4423,38 +4487,50 @@ function openBarber(){
       return;
     }
     closeModal();
-    notify('머리와 얼굴을 저장했습니다.','green');
+    notify('머리 모양과 색을 저장했습니다.','green');
   }
-  openModal('이발사 · 머리와 얼굴',`
+  openModal('이발사 · 머리 모양과 색',`
     <div id="maker"><div id="hair-editor">
-      <div class="barber-preview">${facePreview}${faceControls}</div>
-      <b id="hair-summary" aria-live="polite"></b>
-      ${chooseSex?'<div id="appearance" class="choices" role="group" aria-label="기본 외형"><button>남자</button><button>여자</button></div>':''}
-      <div id="style-options" class="choices" role="group" aria-label="머리 모양">
-        ${noviceStyles[look.sex].map(()=>'<button><canvas width="72" height="54" aria-hidden="true"></canvas><span></span></button>').join('')}
-      </div>
+      <div class="barber-preview">${facePreview}<div>
+        <b id="hair-summary" aria-live="polite"></b>
+        ${chooseSex?'<div id="appearance" class="choices" role="group" aria-label="기본 외형"><button>남자</button><button>여자</button></div>':''}
+      </div></div>
+      <div id="style-options" class="choices" role="group" aria-label="머리 모양"></div>
       <div id="dye-options" class="choices" role="group" aria-label="머리색">
         ${noviceDyes.map(([name,rgb])=>`<button><i class="swatch" style="background:rgb(${rgb.join(',')})"></i>${name}</button>`).join('')}
       </div>
     </div></div>`,[{label:'취소',action:()=>{}},{label:'적용',cls:'ok',close:false,action:apply}]);
+  bindFaceZoom();
   function refresh(){
     drawMakerDoll(look,player.job,player.equip);
-    refreshFaceControls(look,refresh);
     const styles=noviceStyles[look.sex];
+    const options=$('style-options');
+    const rebuild=options.dataset.sex!==look.sex;
+    if(rebuild){
+      options.dataset.sex=look.sex;
+      options.innerHTML=activeStyles(look.sex).map(index=>`<button data-style-id="${index}"><canvas width="72" height="86" aria-hidden="true"></canvas><span>${styles[index]}</span></button>`).join('');
+    }
     $('hair-summary').textContent=player.job+' · '+styles[look.style]+' · '+noviceDyes[look.color][0];
     for(const [id,key] of [['appearance','sex'],['style-options','style'],['dye-options','color']]){
       if(!$(id)) continue;
       Array.from($(id).children).forEach((button,n)=>{
-        const value=key==='sex'?['m','f'][n]:n;
+        const value=key==='sex'?['m','f'][n]:key==='style'?+button.dataset.styleId:n;
         if(key==='style'){
-          button.lastElementChild.textContent=styles[n];
           Object.assign(button.firstElementChild.dataset,{gender:look.sex,color:look.color});
         }
         button.setAttribute('aria-pressed',look[key]===value);
-        button.onclick=()=>{ look[key]=value; refresh(); };
+        button.onclick=()=>{
+          look[key]=value;
+          look.style=activeStyle(look.sex,look.style);
+          refresh();
+        };
       });
     }
     drawHairOptions();
+    if(rebuild){
+      const selected=options.querySelector('[aria-pressed=true]');
+      options.scrollTop=selected.getBoundingClientRect().top-options.getBoundingClientRect().top+options.scrollTop;
+    }
   }
   refresh();
 }
@@ -4472,8 +4548,8 @@ function createCharacter(i){
     for(const key of STAT_KEYS) st[key]=initial;
   }
   resetStats();
-  const look={style:0,color:0,sex:'m'};
-  let dyed=false;
+  const lastStyle={m:activeStyles('m')[0],f:activeStyles('f')[0]};
+  const look={style:lastStyle.m,color:1,sex:'m',face:4};
   const labels={str:'힘',agi:'민첩',vit:'체력',int:'지능',dex:'명중',luk:'행운'};
   const hp=()=>50+st.vit*3;
   const sp=()=>30+st.int*4;
@@ -4495,11 +4571,16 @@ function createCharacter(i){
   }
   function refreshMaker(){
     drawMakerDoll(look,'노비스',starter.equip);
-    refreshFaceControls(look,refreshMaker);
     for(const button of $('appearance').children){
       button.setAttribute('aria-pressed',button.dataset.sex===look.sex);
     }
     $('hair-style').textContent=noviceStyles[look.sex][look.style];
+    const select=$('style-select');
+    if(select.dataset.sex!==look.sex){
+      select.dataset.sex=look.sex;
+      select.replaceChildren(...activeStyles(look.sex).map(index=>new Option(noviceStyles[look.sex][index],index)));
+    }
+    select.value=look.style;
     const [name,rgb]=noviceDyes[look.color];
     $('hair-color').innerHTML=`<i style="background:rgb(${rgb.join(',')})"></i>${name}`;
   }
@@ -4511,9 +4592,8 @@ function createCharacter(i){
           <div class="choices" id="appearance" role="group" aria-label="노비스 외형">
             <button data-sex="m">남자</button><button data-sex="f">여자</button>
           </div>
-          <div class="hair-row"><button aria-label="이전 머리 모양" id="prev-style">‹</button><b id="hair-style"></b><button aria-label="다음 머리 모양" id="next-style">›</button></div>
+          <div class="hair-row"><button aria-label="이전 머리 모양" id="prev-style">‹</button><label class="style-picker"><b id="hair-style"></b><select id="style-select" aria-label="머리 모양 선택"></select></label><button aria-label="다음 머리 모양" id="next-style">›</button></div>
           <div class="hair-row"><button aria-label="이전 머리색" id="prev-color">‹</button><b id="hair-color"></b><button aria-label="다음 머리색" id="next-color">›</button></div>
-          ${faceControls}
         </div></div>
         <div id="stat-controls" role="group" aria-label="초기 능력치">
           <svg viewBox="0 0 300 288" id="radar" aria-hidden="true"></svg>
@@ -4555,21 +4635,26 @@ function createCharacter(i){
     initLobby();
     loadCharacter(i); // 만들면 바로 시작
   }}]);
+  bindFaceZoom();
   for(const button of $('appearance').children){
     button.onclick=()=>{
+      lastStyle[look.sex]=look.style;
       look.sex=button.dataset.sex;
-      if(!dyed) look.color=look.sex==='f'?1:0;
+      look.style=activeStyle(look.sex,lastStyle[look.sex]);
       refreshMaker();
     };
   }
+  $('style-select').onchange=()=>{
+    look.style=activeStyle(look.sex,+$('style-select').value);
+    refreshMaker();
+  };
   for(const [direction,step] of [['prev',-1],['next',1]]){
     $(direction+'-style').onclick=()=>{
-      const count=noviceStyles[look.sex].length;
-      look.style=(look.style+step+count)%count;
+      const styles=activeStyles(look.sex);
+      look.style=styles[(styles.indexOf(look.style)+step+styles.length)%styles.length];
       refreshMaker();
     };
     $(direction+'-color').onclick=()=>{
-      dyed=true;
       look.color=(look.color+step+noviceDyes.length)%noviceDyes.length;
       refreshMaker();
     };
