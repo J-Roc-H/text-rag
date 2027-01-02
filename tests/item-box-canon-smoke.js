@@ -4,12 +4,13 @@ const assert = require('assert'), fs = require('fs'), path = require('path'), vm
 const read = f => fs.readFileSync(path.join(__dirname, '..', 'source', f), 'utf8'), data = f => JSON.parse(read(f));
 const items = data('data/db-items.json'), boxes = data('data/db-boxes.json'), all = data('reference/rathena-pre-re/item-boxes.json'), ref = all.boxes, monsters = data('data/db-monsters.json'), html = read('template.html');
 const near = (a, b) => assert(Math.abs(a - b) < 1e-9, `${a} ${b}`), total = o => Object.values(o).reduce((a, b) => a + b, 0);
-assert.deepStrictEqual(Object.entries(ref).map(([k, v]) => [k, v.group, v.list.length]), [['선물상자', 'GIFTBOX', 70], ['오래된 파란 상자', 'BLUEBOX', 1022], ['오래된 보라색 상자', 'VIOLETBOX', 923], ['오래된 빨간 상자', 'REDBOX', 14], ['낡은 카드첩', 'CARDALBUM', 362]]);
+assert.deepStrictEqual(Object.entries(ref).map(([k, v]) => [k, v.group, v.list.length]), [['선물상자', 'GIFTBOX', 70], ['오래된 파란 상자', 'BLUEBOX', 1022], ['오래된 보라색 상자', 'VIOLETBOX', 923], ['오래된 빨간 상자', 'REDBOX', 14], ['낡은 카드첩', 'CARDALBUM', 362], ['마력이 깃든 카드첩', 'MAGICCARDALBUM', 31]]);
 for (const [name, { list }] of Object.entries(ref)) {
   const sum = {}; for (const [, , rate, k] of list) if (k) sum[k] = (sum[k] || 0) + rate;
-  assert.deepStrictEqual(boxes[name], sum, name); assert.strictEqual(items[name].effect, name === '낡은 카드첩' ? 'cardalbum' : 'treasure');
+  for (const [k, v] of Object.entries(all.added[name] || {})) sum[k] = (sum[k] || 0) + v; // 원작에 없는 입수처
+  assert.deepStrictEqual({ ...boxes[name] }, sum, name); assert.strictEqual(items[name].effect, /카드첩$/.test(name) ? 'cardalbum' : 'treasure');
   for (const k of Object.keys(sum)) assert(items[k], `${name} ${k}`);
-  const all = list.reduce((a, x) => a + x[2], 0); assert(total(sum) / all > 0.9, name);
+  const whole = list.reduce((a, x) => a + x[2], 0); assert(total(sum) / whole > 0.9, name);
   assert(items[name].desc.includes(`${Object.keys(sum).length}가지`), name);
 }
 const cut = n => { const i = html.indexOf(`function ${n}(`); return html.slice(i, html.indexOf('\n}', i) + 2); };
@@ -33,6 +34,25 @@ for (const k of ['바포메트 카드', '오시리스 카드', '엔젤링 카드
   for (const k of Object.keys(sum)) assert(monsters[k], k);
   const use = html.slice(html.indexOf("it.effect==='deadbranch'"), html.indexOf("it.effect==='quiver'"));
   assert(/pickBoxItem\(DB\.boxes\[n\]\)/.test(use) && !/G\.battles=\[\]/.test(use) && /isMvp:false/.test(use), '싸우던 몬스터가 사라지면 안 된다');
+}
+// 피묻은 나무가지·포링상자: 원작 목록, 게임 고유 보물상자에서 1%·3%
+{
+  for (const [n, size] of [['피묻은 나무가지', 43], ['포링상자', 12]]) {
+    const sum = {}; for (const [, , rate, k] of all.summons[n]) if (k) sum[k] = (sum[k] || 0) + rate;
+    assert.deepStrictEqual(boxes[n], sum); assert.strictEqual(Object.keys(sum).length, size); assert.strictEqual(items[n].effect, 'deadbranch');
+    for (const k of Object.keys(sum)) assert(monsters[k], k);
+  }
+  for (const k of Object.keys(boxes['피묻은 나무가지'])) assert(monsters[k].bossType, monsters[k].name);
+  for (const k of ['피묻은 나무가지', '포링상자', '마력이 깃든 카드첩']) assert(items[k].noBox, k);
+  const at = v => { ctx.G.player.inventory = {}; const old = ctx.Math.random; ctx.Math.random = () => v; ctx.open('보물상자'); ctx.Math.random = old; return Object.keys(ctx.G.player.inventory)[0]; };
+  assert.deepStrictEqual([at(0), at(.0099), at(.0101), at(.0399)], ['피묻은 나무가지', '피묻은 나무가지', '포링상자', '포링상자']);
+  assert(!['피묻은 나무가지', '포링상자'].includes(at(.0401)));
+}
+// 가지류 금지: 마을과 원작이 막은 사냥터
+{
+  const maps = data('data/db-prt-pilot.json').maps, set = vm.runInNewContext(html.match(/const NO_BRANCH_MAPS = (new Set\([^;]*\));/)[1] + ';');
+  assert.deepStrictEqual([...set].sort(), all.noBranch.filter(k => maps[k] && !maps[k].safe).sort());
+  assert(html.includes('curMap&&(curMap.safe||NO_BRANCH_MAPS.has(curMap.mapId))'));
 }
 // 잡템 설명
 for (const [k, v] of Object.entries(items)) { assert(v.desc && v.desc.trim() && !/알려지지 않은 물건/.test(v.desc), k); assert(v.emoji && v.emoji !== '❓', k); assert(!v._stub, k); }

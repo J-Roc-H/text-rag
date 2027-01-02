@@ -11002,7 +11002,7 @@ function checkVending(){
 }
 
 const TREASURE_WEIGHTS = {
-  '보물상자':      { 소모품:5,  잡템:5,  장비:60, 카드:30, 장비maxSell:null,  장비maxLv:null },
+  '보물상자':      { 소모품:5,  잡템:5,  장비:60, 카드:30, 장비maxSell:null,  장비maxLv:null, 추가:{'피묻은 나무가지':1, '포링상자':3} }, // 추가: 먼저 따로 뽑는 확률(%)
 };
 const EQUIP_TYPES = new Set(['무기','갑옷','방패','걸칠것','신발','투구_상단','투구_중단','투구_하단','Accessory']);
 
@@ -11011,6 +11011,8 @@ function giveBoxItem(name, picked){
   p.inventory[key]=(p.inventory[key]||0)+1;
   log(`🎁 <b>${name}</b>에서 <b>${it.emoji||''}${key}</b>${josa(picked,'을를')} 얻었다!`,'loot');
 }
+// 원작이 가지류(고목나무 가지·피묻은 나무가지·포링상자)를 막은 사냥터(rAthena npc/mapflag/nobranch.txt). 마을은 safe로 막는다
+const NO_BRANCH_MAPS = new Set(['1@tower','2@tower','3@tower','4@tower','1@nyd','2@nyd','man_fild01','man_fild02']);
 // 원작 상자 네 종은 원작 목록의 비중대로 하나를 뽑는다(source/data/db-boxes.json)
 function pickBoxItem(list, rnd=Math.random){
   const rows=Object.entries(list); let r=rnd()*rows.reduce((a,x)=>a+x[1],0);
@@ -11019,6 +11021,8 @@ function pickBoxItem(list, rnd=Math.random){
 function openTreasureBox(name) {
   if(DB.boxes[name]) return giveBoxItem(name, pickBoxItem(DB.boxes[name]));
   let w = TREASURE_WEIGHTS[name]; if(!w) return;
+  let roll=Math.random()*100;
+  for(const k in w.추가) if((roll-=w.추가[k])<0) return giveBoxItem(name, k);
   // 카테고리 가중치 랜덤 선택
   let cats = ['소모품','잡템','장비','카드'];
   let wts = [w.소모품, w.잡템, w.장비, w.카드];
@@ -11161,19 +11165,19 @@ function useItem(n,auto=false){
   else if(it.effect==='cardalbum') giveBoxItem(n, pickBoxItem(DB.boxes[n]));
   else if(it.effect==='deadbranch'){
     let curMap=getMap(G.currentMap);
-    if(curMap&&curMap.safe){
+    if(curMap&&(curMap.safe||NO_BRANCH_MAPS.has(curMap.mapId))){
       p.inventory[n]=(p.inventory[n]||0)+1;
-      log(`🌿 마을에서는 고목나무 가지를 사용할 수 없다.`,'warning');
+      log(`🌿 ${curMap.safe?'마을':'이곳'}에서는 ${n}${josa(n,'을를')} 사용할 수 없다.`,'warning');
       updateUI(); return false;
     }
     let mid=pickBoxItem(DB.boxes[n]); // 원작 목록과 비중
     let mon=DB.monsters[mid];
     let initDist=getInitialDistance?getInitialDistance(p):10;
     G.battles=G.battles.filter(m=>m.currentHp>0); // 싸우던 몬스터는 그대로 두고 한 마리가 더 나온다
-    G.battles.push(createCombatMonster(mid,mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:false})); // 목록에 보스는 없다. 지도 보스로 쓰는 아울 바론 등도 보스 처치로 세지 않는다
+    G.battles.push(createCombatMonster(mid,mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:false})); // 불러낸 보스는 지도 보스의 재등장·처치 기록과 따로 센다
     joinOpeningFollowers(G.battles.at(-1),initDist); ensureCombatWorld();
     p.seenCount=p.seenCount||{}; p.seenCount[mon.name]=(p.seenCount[mon.name]||0)+1;
-    log(`🌿 <b>고목나무 가지</b>를 부러뜨리자 <b>${mon.emoji}${mon.name}</b>${josa(mon.name,'이가')} 나타났다!`,'warning');
+    log(`${it.emoji} <b>${n}</b>${josa(n,'을를')} ${n==='포링상자'?'열자':'부러뜨리자'} <b>${mon.emoji}${mon.name}</b>${josa(mon.name,'이가')} 나타났다!`,'warning');
     renderMonsters();
   }
   else if(it.effect==='quiver'){
