@@ -5,7 +5,7 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
 (async()=>{
   const srv=http.createServer((q,r)=>{r.setHeader('content-type','text/html; charset=utf-8');r.end(html);});
   await new Promise(r=>srv.listen(0,'127.0.0.1',r));
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});
   try{
     const page=await browser.newPage({viewport:{width:375,height:812}}),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -54,14 +54,15 @@ const html=fs.readFileSync(path.resolve(__dirname,'..','index.html'));
       while((G.player.totalKills||0)-k0<30&&n++<6000){ if(!G.battles.length)spawnMonsters();else processTurn(); clearTimeout(G.huntTimer); }
       const vis=()=>[...document.querySelectorAll('#game-log .le')].filter(e=>e.offsetHeight>0).map(e=>({c:e.className,t:e.textContent}));
       const out={kills:G.player.totalKills-k0,all:vis()};
-      for(const k of ['lf-battle','lf-loot','lf-sys']){document.querySelector(`[data-lf="${k}"]`).click();out[k]=vis();}
-      document.querySelector('[data-lf=""]').click(); return out;});
+      for(const k of ['lf-summary','lf-battle','lf-loot','lf-sys']){document.querySelector(`[data-lf="${k}"]`).click();out[k]=vis();}
+      document.querySelector('[data-lf="lf-summary"]').click(); return out;});
     assert(logs.kills>=30); await shot('5-log');
     assert.equal(logs.all.filter(x=>x.c.includes('kill-sum')).length,logs.kills);
-    assert(!logs.all.some(x=>/lg-detail/.test(x.c)));
-    console.log(`처치 ${logs.kills}: 요약 ${logs.all.length}줄, 전투 ${logs['lf-battle'].length}줄, 보상 ${logs['lf-loot'].length}줄`);
-    console.log(logs.all.filter(x=>!x.c.includes('kill-sum')).map(x=>x.c+' | '+x.t).slice(0,25).join('\n'));
-    assert(logs.all.length<=logs.kills*2.5);
+    assert(logs.all.some(x=>/dmg-dealt|crit/.test(x.c)));
+    assert(!logs['lf-summary'].some(x=>/lg-detail/.test(x.c)));
+    console.log(`처치 ${logs.kills}: 요약 ${logs['lf-summary'].length}줄, 전투 ${logs['lf-battle'].length}줄, 보상 ${logs['lf-loot'].length}줄`);
+    console.log(logs['lf-summary'].filter(x=>!x.c.includes('kill-sum')).map(x=>x.c+' | '+x.t).slice(0,25).join('\n'));
+    assert(logs['lf-summary'].length<=logs.kills*2.5);
     assert(logs['lf-battle'].some(x=>/dmg-dealt|crit/.test(x.c))&&logs['lf-battle'].some(x=>/처치!/.test(x.t)));
     assert(logs['lf-sys'].some(x=>/EXP \+/.test(x.t)));
     assert(!logs['lf-battle'].some(x=>x.c.includes('kill-sum')));

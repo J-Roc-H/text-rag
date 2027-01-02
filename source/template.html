@@ -287,13 +287,15 @@ html[data-theme="dark"] .zone-chip .zc-bar{background:#2d3e50;}
 .lf-chip{font-size:12px;color:var(--text-dim);border:1px solid var(--border);border-radius:8px;padding:1px 8px;cursor:pointer;user-select:none;transition:all .12s;}
 .lf-chip:hover{border-color:var(--blue-light);color:var(--blue-light);}
 .lf-chip.active{background:var(--blue-light);border-color:var(--blue-light);color:#fff;font-weight:600;}
-#game-log.lf-battle .le:not(.combat):not(.dmg-dealt):not(.dmg-recv):not(.crit):not(.miss):not(.heal):not(.warning):not(.summary):not(.sep){display:none;}
+#game-log.lf-battle .le:not(.combat):not(.battle-event):not(.loot):not(.dmg-dealt):not(.dmg-recv):not(.crit):not(.miss):not(.heal):not(.warning):not(.summary):not(.sep){display:none;}
 #game-log.lf-loot .le:not(.loot):not(.gold):not(.level-up):not(.summary):not(.sep){display:none;}
 #game-log.lf-sys .le:not(.system):not(.quest):not(.npc):not(.location):not(.narrate):not(.summary):not(.sep){display:none;}
 /* [채팅 탭] 지나가는 유저 줄은 시스템·보상 필터에서 빼고 채팅 탭으로 모은다 */
 #game-log.lf-sys .le.chat,#game-log.lf-loot .le.chat{display:none;}
 /* [요약 탭] 한 대 한 대의 공방은 전투 탭에서 본다. 요약 탭에는 처치 한 줄과 사건만 남긴다 */
-#game-log:not(.lf-battle):not(.lf-loot):not(.lf-sys) .le.lg-detail{display:none;}
+#game-log.lf-summary .le.lg-detail{display:none;}
+/* 전체에서는 한 처치의 보상을 한 줄에 합치고 공방은 모두 보인다. */
+#game-log:not(.lf-battle):not(.lf-loot):not(.lf-sys) .le.reward-part{display:none;}
 #game-log.lf-battle .le.kill-sum,#game-log.lf-loot .le.kill-sum,#game-log.lf-sys .le.kill-sum{display:none;}
 .le.kill-sum{color:var(--text);}
 .le.kill-sum .ks-num{color:var(--text-dim);font-size:12px;}
@@ -814,7 +816,7 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   #notif-area{top:216px;right:8px;align-items:flex-end;} /* HP·제니·적 정보를 가리지 않게 로그 위쪽에 */
   .title-map{font-size:15px;}
   #log-filter{padding:4px 6px;gap:3px;overflow-x:auto;scrollbar-width:none;}
-  .lf-chip{min-height:36px;padding:1px 7px;white-space:nowrap;flex:0 0 auto;}
+  .lf-chip{min-height:36px;padding:1px 3px;white-space:nowrap;flex:1 0 auto;text-align:center;}
   .m-btn{min-height:44px;min-width:56px;font-size:14px;}
   .stat-plus{width:44px;height:40px;}
   .stat-r{min-height:30px;}
@@ -1400,7 +1402,7 @@ body.work-mode p {
   </div><div class="char-name" id="char-name">모험가</div><div class="char-job" id="char-job">노비스</div><div class="char-lv" id="char-lv">Base.1</div></div><div class="bars-sec"><div class="bar-row"><div class="bar-lbl"><span>HP</span><span id="hp-text">50/50</span></div><div class="bar-track"><div class="bar-fill hp-bar" id="hp-bar" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>SP</span><span id="sp-text">50/50</span></div><div class="bar-track"><div class="bar-fill sp-bar" id="sp-bar" style="width:100%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>EXP</span><span id="exp-text">0%</span></div><div class="bar-track"><div class="bar-fill exp-bar" id="exp-bar" style="width:0%"></div></div></div><div class="bar-row"><div class="bar-lbl"><span>JEXP</span><span id="jexp-text">0%</span></div><div class="bar-track"><div class="bar-fill job-bar" id="jexp-bar" style="width:0%"></div></div></div></div><div class="zeny-row"><span class="label">💰 제니</span><span class="zeny-val" id="zeny-disp">500 z</span></div><div id="vending-badge" onclick="showVendingStatus()" style="display:none;padding:3px 8px;border-bottom:1px solid var(--border);font-size:11px;color:var(--gold-light);font-weight:bold;cursor:pointer;background:#fff7e6;"></div><div class="status-row" id="status-row"></div>
 <div class="char-detail-btns"><button class="cd-open-btn" onclick="openCharDetail('stats')">📊 능력치<span class="pts-badge" id="pts-badge" style="display:none"></span></button><button class="cd-open-btn" onclick="openCharDetail('equip')">🛡 장비</button></div>
 </div>
-<div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">📜 요약</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">⚔ 전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">🎁 보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">📋 시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">💬 채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
+<div id="main-area"><div class="map-hdr"><span class="map-name-disp" id="map-name-disp">🗺 프론테라 평원</span><span id="zone-hud"></span><span class="map-info-disp" id="map-info-disp"></span></div><div id="log-filter"><button class="lf-chip active" data-lf="" onclick="setLogFilter('',this)">전체</button><button class="lf-chip" data-lf="lf-summary" onclick="setLogFilter('lf-summary',this)">요약</button><button class="lf-chip" data-lf="lf-battle" onclick="setLogFilter('lf-battle',this)">전투</button><button class="lf-chip" data-lf="lf-loot" onclick="setLogFilter('lf-loot',this)">보상</button><button class="lf-chip" data-lf="lf-sys" onclick="setLogFilter('lf-sys',this)">시스템</button><button class="lf-chip" data-lf="lf-chat" onclick="setLogFilter('lf-chat',this)">채팅<i class="tab-badge" id="chat-badge" style="display:none"></i></button><button class="lf-chip log-expand-btn" id="log-expand-btn" onclick="toggleLogExpand()" title="로그 확대">⤢</button></div><div id="log-scope" hidden style="padding:4px 8px;font-size:12px">요약에서는 일반 전투의 공격·스킬·피격·회복을 숨겨요. ‘전체’에서 다시 볼 수 있어요.</div><div id="log-viewport"><div id="game-log" onscroll="logOnScroll()"></div><button id="log-jump-btn" class="log-jump-btn" style="display:none;" onclick="logJumpToBottom()"></button></div><div id="chat-log" style="display:none"><div class="chat-empty">아직 지나간 모험가가 없습니다.<br>필드에서 자동사냥 중에 다른 모험가를 만날 수 있어요.</div></div>
 <!-- [P1-13] 현재 행동 상태 + 주행동 (자동사냥은 여기로 이동, id 유지) -->
 <div id="action-bar"><div id="combat-danger" hidden>
   <div id="danger-reason" role="status"></div>
@@ -3728,7 +3730,7 @@ function castPotionPitcher(level){
   startSkillWait('포션 피쳐',sk,s);
   p.inventory[item]--; if(p.inventory[item] <= 0) delete p.inventory[item];
   let result = sk.effect(p, s, null, level);
-  if(result) log(result.msg, result.type || 'heal');
+  logSkillAction('포션 피쳐',level,result,cost,null);
   updateUI(); closeModal();
 }
 
@@ -6044,7 +6046,7 @@ function rollDrops(p, mon, opts, stats){
       // got = 처치 보상에서 부른 경우. 흔한 전리품은 처치 요약 한 줄에 합치고, 희귀·카드는 따로 돋보이게 둔다
       let rare = !!opts.got && (isCard || baseRate <= AWAY_RARE_DROP_PCT);
       if(opts.got) opts.got.push({name, rare});
-      log(`${rare&&!isCard?'💎':'🎁'} ${name} 획득!`, !opts.got ? 'loot' : rare ? 'loot rare-loot' : 'loot lg-detail');
+      log(`${rare&&!isCard?'💎':'🎁'} ${name} 획득!`, !opts.got ? 'loot' : rare ? 'loot rare-loot' : 'loot lg-detail reward-part');
       if(isCard) pbReact('card', k);
     }
   });
@@ -7812,7 +7814,7 @@ function explodeVenom(p,s,t){
   trackSkillMatchup(name,before,trace,p,s,res,lv);
   if(before.some(([m,hp])=>m.currentHp<hp)) triggerWeaponCardHit(p,s,t,DB,log,true,name);
   for(const [m,hp] of before) if(hp>m.currentHp) recordCombatEvent('damage_dealt',{target:m.name,amount:hp-m.currentHp,action:'skill',skill:name});
-  log(res.msg,res.type);
+  log(res.msg,res.type+' battle-event lg-detail');
 }
 function tallyMatchup(list,name,rate){
   let row=list.find(x=>x.name===name);
@@ -8399,6 +8401,15 @@ const LOG_MAX=200; // 공방 기록과 그 밖의 기록을 따로 센다 — �
 function isBattleDetail(c){
   return LOG_DETAIL_CLASSES.includes(c) && (G.autoHunt||(G.battles||[]).length>0) && !(G.battles||[]).some(m=>m.isMvp);
 }
+function logSkillAction(name,lv,result,cost,target,autoBuff=false){
+  recordCombatEvent('skill_used',{skill:name,level:lv,target:target?.name||null,sp:cost});
+  if(G.silentMode)return;
+  const msg=result?.msg||('['+name+' Lv.'+lv+'] 사용');
+  let kind=autoBuff?'system combat':result?.type||'combat';
+  if(isBattleDetail(autoBuff?'combat':kind))kind+=' lg-detail';
+  const sp=cost>0?' <span class="ks-num">[-'+cost+'&nbsp;SP]</span>':'';
+  log((msg.includes(name)?'':'<b>['+name+']</b> ')+msg+sp,kind+' battle-event');
+}
 function logKillSummary(mon, exp, jexp, z, got){
   if(G.silentMode) return;
   let cnt={}; (got||[]).filter(x=>!x.rare).forEach(x=>{ cnt[x.name]=(cnt[x.name]||0)+1; });
@@ -8419,6 +8430,7 @@ function appendAttackRow(gl,t,c,hit){
   if(!run.details){
     run.details=document.createElement('details');
     run.details.className='attack-run';
+    run.details.open=true;
     run.title=document.createElement('summary');
     const first=document.createElement('div');
     first.append(...last.childNodes);
@@ -8436,7 +8448,7 @@ function appendAttackRow(gl,t,c,hit){
 }
 function appendLogRow(gl,t,c,isImportant,hit){
   if(hit&&!isImportant&&c.includes('lg-detail')) return appendAttackRow(gl,t,c,hit);
-  const canGroup=!isImportant && typeof t==='string' && ['dmg-dealt','dmg-recv','miss','combat'].includes(c.split(' ')[0]) && !t.startsWith('✅');
+  const canGroup=!isImportant && !c.includes('battle-event') && typeof t==='string' && ['dmg-dealt','dmg-recv','miss','combat'].includes(c.split(' ')[0]) && !t.startsWith('✅');
   const last=gl.lastElementChild;
   if(canGroup && last && last.className==='le '+c && last._combatText===t){
     if(!last._repeatBadge){
@@ -8482,7 +8494,7 @@ function log(t,c='narrate',important,hit){
   }
   if(G.stealthOn&&!c.startsWith('sep')&&typeof stealthSetLog==='function')stealthSetLog(t); /* [3-10] 위장 상태바 로그 */
 }
-function logSep(detail){log('──────────────',detail?'sep lg-detail':'sep');}
+function logSep(detail){log('──────────────',detail?'sep lg-detail reward-part':'sep');}
 
 /** [세계경험 개편 3단계] 여러 줄을 하나의 "사건 블록"으로 묶어 출력 — 지역 진입·MVP·
  *  카드 등 잠시 멈춰 읽어야 하는 사건 공용. cls는 기존 로그 필터/색 클래스(location·
@@ -8542,7 +8554,7 @@ function enterMap(nm){
 // ── [UI-①] 로그 채널 필터 ──
 function setLogFilter(cls,el){
   let gl=$('game-log'); if(!gl)return;
-  gl.classList.remove('lf-battle','lf-loot','lf-sys');
+  gl.classList.remove('lf-summary','lf-battle','lf-loot','lf-sys');
   // [채팅 탭] 지나가는 유저 공간 — 전투 로그 200줄 한도에 밀려나지 않게 별도 버퍼(#chat-log)를 보여준다
   let cl=document.getElementById('chat-log'), isChat=cls==='lf-chat';
   // [세계경험 개편 1단계] game-log가 #log-viewport로 감싸이면서 표시 전환은 래퍼 단위로 —
@@ -8550,6 +8562,7 @@ function setLogFilter(cls,el){
   document.getElementById('log-viewport').style.display=isChat?'none':'';
   if(cl){ cl.style.display=isChat?'':'none'; if(isChat){ G.chatUnread=0; updateChatBadge(); cl.scrollTop=cl.scrollHeight; } }
   if(cls&&!isChat)gl.classList.add(cls);
+  $('log-scope').hidden=cls!=='lf-summary';
   document.querySelectorAll('.lf-chip').forEach(c=>c.classList.remove('active'));
   if(el)el.classList.add('active');
   logResetState();
@@ -9295,7 +9308,7 @@ function procNaturalRegen(p,s,resting=false){
   const hp=recover('hp',p.maxHp,s.hpRegen,6000,s.hpExtraRegen);
   const sp=recover('sp',p.maxSp,s.spRegen,p.statusEffects?.magnificat?4000:8000,s.spExtraRegen);
   if(!hp&&!sp) return false;
-  log('🌿 <b>['+(resting?'자동 휴식':'자연회복')+']</b> '+[hp?'HP +'+hp:'',sp?'SP +'+sp:''].filter(Boolean).join(' · '),resting?'heal':'system lg-detail');
+  log('🌿 <b>['+(resting?'자동 휴식':'자연회복')+']</b> '+[hp?'HP +'+hp:'',sp?'SP +'+sp:''].filter(Boolean).join(' · '),resting?'heal':'system battle-event lg-detail');
   return true;
 }
 // 몰이는 교전 시작 때만 한 행동에 한 마리씩 더 찾는다. 보스전·빈 구역에서는 바로 공격한다.
@@ -9383,7 +9396,7 @@ function procPlayerStatusTick(p){
     if(se.maximizePower){
       const cost=se.maximizePower.spDrainPerTurn||2;
       if(p.sp>=cost) p.sp-=cost;
-      else{delete se.maximizePower;log('🔥 SP 부족으로 맥시마이즈 파워가 풀렸습니다.','system');}
+      else{delete se.maximizePower;log('🔥 SP 부족으로 맥시마이즈 파워가 풀렸습니다.','system battle-event');}
     }
     for(const [key,effect] of Object.entries(se)){
       if(!effect||typeof effect!=='object'||PLAYER_BAD_KEYS.includes(key)) continue;
@@ -9391,7 +9404,7 @@ function procPlayerStatusTick(p){
       if(!(effect.turns<=0||effect.count<=0)) continue;
       delete se[key];
       const def=BUFF_DEFS[key];
-      log((def?.emoji||'✦')+' ['+(def?.name||key)+'] 효과가 끝났습니다.',G.autoHunt?'system combat lg-detail':'system');
+      log((def?.emoji||'✦')+' ['+(def?.name||key)+'] 효과가 끝났습니다.',G.autoHunt?'system combat lg-detail':'system battle-event');
     }
   }
   return tickPlayerBad(p,DB,log,true,Math.random,now,logBleedDamage);
@@ -9435,11 +9448,11 @@ function awardKillReward(p, mon, set, stats, deferLevel=false){
   const full=monsterExp(p,mon,set,stats);
   const {exp,jexp}=typeof homunShareExp==='function'?homunShareExp(p,mon,full.exp,full.jexp):full; // 호문쿨루스 몫
   p.records.totalExp+=exp;
-  log(`✨ EXP +${exp} JEXP +${jexp}`, 'system lg-detail');
+  log(`✨ EXP +${exp} JEXP +${jexp}`, 'system loot lg-detail reward-part');
   const [low,high]=mon.zeny||[0,0];
   const z=low+Math.floor(Math.random()*(high-low+1));
   p.zeny+=z; p.records.totalZeny+=z;
-  log(`💰 +${z}z`, 'system lg-detail');
+  log(`💰 +${z}z`, 'system loot lg-detail reward-part');
   const got=[];
   const totalZeny=z+rollDrops(p,mon,{got},stats);
   recordCombatEvent('reward',{monster:mon.name,exp,jexp,zeny:totalZeny});
@@ -9545,7 +9558,8 @@ function processTurn(){
     const target=G.battles.find(m=>m.entityId===casting.id&&m.currentHp>0)||(SECOND_CASTS[casting.name]?.self&&t.currentHp>0?t:null);
     if(!target||manualOverride||sk||se.silence||se.berserk){
       combatWorld.cast=null;
-      log(`[${casting.name}] 시전이 취소되었습니다.`,'system');
+      const reason=!target?'대상 사라짐':manualOverride?'다음 행동 지정':se.silence?'침묵':se.berserk?'버서크':'행동 불가';
+      log(`[${casting.name}] 시전이 취소되었습니다. · ${reason}`,'system battle-event');
     }else{
       t=target;
       casting.left=Math.max(0,casting.left-s.aspdDelay);
@@ -9606,9 +9620,9 @@ function processTurn(){
           const spell=DB.skills[pending.name];
           const elem=BOLT_ELEMENTS[pending.name]||spell.castElement;
           if(!canUseSkillItemCost(p,spell)||combatSkillBlock(pending.name,spell,p,s,t)||(elem&&!elemRate(DB.elementMatrix,elem,mobElem(t),mobElemLv(t)))){
-            log('시전 조건이 달라져 '+pending.name+' 시전을 취소했습니다. SP는 소모하지 않았습니다.','system');
+            log('시전 조건이 달라져 '+pending.name+' 시전을 취소했습니다. SP는 소모하지 않았습니다.','system battle-event');
           }else if(pending.auto&&pending.name==='그랜드 크로스'&&grandCrossRisky(p,s,pending.lv,DB)){
-            log('시전하는 동안 HP가 줄어 그랜드 크로스를 취소했습니다. SP는 소모하지 않았습니다.','system');
+            log('시전하는 동안 HP가 줄어 그랜드 크로스를 취소했습니다. SP는 소모하지 않았습니다.','system battle-event');
           }else if(effSkills[pending.name]>=pending.lv&&p.sp>=skillSpCost(spell,pending.lv,s)){
             pick=pending.name;
             chosenLv=pending.lv;
@@ -9619,6 +9633,7 @@ function processTurn(){
         const timing=skillTiming(pick,chosenLv||effSkills[pick],s);
         if(timing?.cast){
           combatWorld.cast={name:pick,id:t.entityId,lv:chosenLv||effSkills[pick],left:timing.cast,auto:!manualOverride};
+          log(`⏳ <b>[${pick} Lv.${combatWorld.cast.lv}]</b> 시전 시작 · ${(timing.cast/1000).toFixed(1)}초`,'combat battle-event lg-detail');
           sUsed=true; pick=null;
         }
       }
@@ -9837,7 +9852,11 @@ function processTurn(){
       // 육합권은 평타를 대체한다. 후속기는 명중한 대상에게 다음 한 행동만 허용한다.
       if(!pick&&!sUsed&&!manualOverride&&effSkills['육합권']&&p.skillToggles?.['육합권']!==false&&
          !se.berserk&&!s.usesArrow&&Math.random()*100<30-effSkills['육합권']) pick='육합권';
-      if(skipped&&!pick&&!sUsed&&!manualOverride) combatWorld.skillHint={id:t.entityId,text:skipped};
+      if(skipped&&!pick&&!sUsed&&!manualOverride){
+        combatWorld.skillHint={id:t.entityId,text:skipped};
+        if(combatWorld.lastSkip!==skipped) log('스킬 보류 · '+skipped,'system battle-event lg-detail');
+      }
+      combatWorld.lastSkip=combatWorld.skillHint?.text;
       combatWorld.chain=null;
       if(pick){
         const slv=chosenLv||effSkills[pick], skObj=DB.skills[pick];
@@ -9866,13 +9885,9 @@ function processTurn(){
         triggerSkillCardUse(p,s,t,DB,log,pick,skObj,_battleHpBefore.some(e=>e[0].currentHp<e[1]));
         if(skObj.damageType==='physical' && _battleHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true,pick);
         _battleHpBefore.forEach(_entry=>{let _m=_entry[0],_before=_entry[1];if(_before>_m.currentHp)recordCombatEvent('damage_dealt',{target:_m.name,amount:_before-_m.currentHp,action:'skill',skill:pick});});
-        if(res){
-          let spStr = cost > 0 ? ` <span style="font-size:11px;color:#3498db;opacity:0.85;">[-${cost} SP]</span>` : '';
-          const autoBuff=!manualOverride&&skObj.type==='버프'&&skObj.buffKey&&se[skObj.buffKey];
-          log(res.msg + spStr, autoBuff?'system combat lg-detail':res.type || 'combat');
-          sUsed = true;
-        }
-        if(manualOverride&&manualOverride.type==='skill'){sUsed=true;recordCombatEvent('skill_used',{skill:pick,target:t&&t.name||null});}
+        const autoBuff=!manualOverride&&skObj.type==='버프'&&skObj.buffKey&&se[skObj.buffKey];
+        logSkillAction(pick,slv,res,cost,selfHeal?null:t,autoBuff);
+        sUsed=true;
         if(skObj.bowShot&&!skObj.freeShot){
           spendArrow(p);
           for(const [mob,hp] of _battleHpBefore) if(mob.currentHp<hp) arrowOnHit(p,s,mob,DB,log);
@@ -9884,7 +9899,7 @@ function processTurn(){
         }
         // 스킬로 몬스터를 처치했을 경우 즉시 처리
         if(t && t.currentHp <= 0){
-          {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(true); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat lg-detail');
+          {let _ki=G.battles.indexOf(t);if(_ki!==-1)G.battles.splice(_ki,1);} logSep(true); log(`✅ ${t.emoji}${t.name} 처치! (스킬)`, 'combat lg-detail reward-part');
           applyCardKillGain(p, t, s, log, skObj.damageType==='physical'?'':'magic');
           awardKillReward(p, t, set, s);
           if(!fell&&_endTurnIfBattlesEmpty()) return;
@@ -9893,7 +9908,7 @@ function processTurn(){
         for(const _am of G.battles.slice().reverse()){
           if(_am===t||_am.currentHp>0) continue;
           G.battles.splice(G.battles.indexOf(_am),1); logSep(true);
-          log(`✅ ${_am.emoji}${_am.name} 처치! (광역)`,'combat lg-detail');
+          log(`✅ ${_am.emoji}${_am.name} 처치! (광역)`,'combat lg-detail reward-part');
           awardKillReward(p,_am,set,s,true);
         }
         // AOE 사망 후 레벨업/잡레벨 체크
@@ -10028,7 +10043,7 @@ function processTurn(){
   // ── [ 몬스터 처치 및 보상 획득 로직 ] ──
   // 스킬로 잡은 대상은 위에서 보상을 받고 이미 목록에서 빠졌다
   if(t.currentHp<=0&&G.battles.includes(t)){
-    G.battles.splice(G.battles.indexOf(t),1); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`,'combat lg-detail');
+    G.battles.splice(G.battles.indexOf(t),1); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`,'combat lg-detail reward-part');
     awardKillReward(p, t, set, s);
     if(_endTurnIfBattlesEmpty()) return;
   }
@@ -10038,7 +10053,7 @@ function processTurn(){
   for(let dead of G.battles.slice()){
     if(dead.currentHp>0) continue;
     G.battles.splice(G.battles.indexOf(dead),1);
-    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail');
+    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail reward-part');
     awardKillReward(p,dead,set,s);
   }
   if(_endTurnIfBattlesEmpty()) return;
@@ -10162,8 +10177,8 @@ function processTurn(){
           }
           defense?.step('방어 스킬',mdg);
           // 방어 SE 적용
-          if(!isSkillMagic&&pneumaBlocks(p,{range:far?9:1})){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
-          else if(p.statusEffects&&p.statusEffects.safetyWall&&isHit&&!far){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
+          if(!isSkillMagic&&pneumaBlocks(p,{range:far?9:1})){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system battle-event');mdg=0;}
+          else if(p.statusEffects&&p.statusEffects.safetyWall&&isHit&&!far){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system battle-event');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
           defense?.step('뉴마·세이프티 월',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
           defense?.step('기리에',mdg);
@@ -10181,7 +10196,7 @@ function processTurn(){
           p.hp -= mdg; took=mdg;
           if(mdg>0) recordCombatEvent('damage_taken',{monster:m.name,amount:mdg,action:'skill',skill:skName,magic:isSkillMagic});
           log(`💥 <b>[${m.name}의 ${skName}]</b>${inf.hits>1?' '+inf.hits+'연타!':''} <span class="hl-dmg">${mdg}</span>의 피해를 입었습니다!`,'dmg-recv'); skillUsed = true;
-          if(inf.boom){ mobBoom(m); log(`💣 ${m.name}${josa(m.name,'이가')} 터져 사라졌습니다.`,'system'); }
+          if(inf.boom){ mobBoom(m); log(`💣 ${m.name}${josa(m.name,'이가')} 터져 사라졌습니다.`,'system battle-event'); }
           else if(inf.drain&&mdg>0) m.currentHp=Math.min(m.maxHp||m.hp,m.currentHp+mdg);
           if(isHit&&!inf.boom){
             reflectShieldBack(p,m,mdg,log,far);
@@ -10199,8 +10214,8 @@ function processTurn(){
           let mdg=monsterBasicDamage(p,s,m,mraw,defense);
           defense?.step('방어 스킬',mdg);
           // 방어 SE: safetyWall / kyrie / diamondBody / defender
-          if(pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system');mdg=0;}
-          else if(p.statusEffects&&p.statusEffects.safetyWall){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
+          if(pneumaBlocks(p,m)){log('💨 <b>[뉴마]</b> 원거리 공격 차단!','system battle-event');mdg=0;}
+          else if(p.statusEffects&&p.statusEffects.safetyWall){let sw=p.statusEffects.safetyWall;sw.count--;log(`🛡️ <b>[세이프티 월]</b> 공격 차단! (${sw.count}회 남음)`,'system battle-event');if(sw.count<=0)delete p.statusEffects.safetyWall;mdg=0;}
           defense?.step('뉴마·세이프티 월',mdg);
           if(mdg>0&&p.statusEffects&&p.statusEffects.kyrie){let ky=p.statusEffects.kyrie;let abs=Math.min(mdg,ky.absorbPerHit||0);mdg-=abs;ky.count--;log(`✨ <b>[기리에]</b> ${abs} 흡수! (${ky.count}회 남음)`,'heal');if(ky.count<=0)delete p.statusEffects.kyrie;}
           defense?.step('기리에',mdg);
@@ -10231,8 +10246,8 @@ function processTurn(){
   if(p._cardWarp){
     delete p._cardWarp;
     if(!dd){
-      for(let dead of G.battles.slice()) if(dead.currentHp<=0){ log(`✅ ${dead.emoji||''}${dead.name} 처치!`,'combat lg-detail'); awardKillReward(p,dead,set,s); }
-      G.battles=[]; finishCombatRecord('teleport'); log('✨ <b>[텔레포트]</b> 다른 곳으로 순간이동했습니다!','system');
+      for(let dead of G.battles.slice()) if(dead.currentHp<=0){ log(`✅ ${dead.emoji||''}${dead.name} 처치!`,'combat lg-detail reward-part'); awardKillReward(p,dead,set,s); }
+      G.battles=[]; finishCombatRecord('teleport'); log('✨ <b>[텔레포트]</b> 다른 곳으로 순간이동했습니다!','system battle-event');
       updateUI(); if(G.autoHunt) scheduleTickAspd(600); return;
     }
   }
@@ -12770,11 +12785,12 @@ function useSkill(name){
   triggerSkillCardUse(p,s,t,DB,log,name,sk,cardHpBefore.some(e=>e[0].currentHp<e[1]));
   if(sk.damageType==='physical' && cardHpBefore.some(e=>e[0].currentHp<e[1])) triggerWeaponCardHit(p,s,t,DB,log,true,name);
 
-  if(result){ log(result.msg, result.type || 'combat'); spawnDmg(name, 'enemy'); }
+  logSkillAction(name,slv,result,cost,t);
+  if(result) spawnDmg(name, 'enemy');
 
   // 몬스터 처치 판정 (전투 후처리)
   if(t && t.currentHp <= 0){
-    G.battles.shift(); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`, 'combat lg-detail');
+    G.battles.shift(); logSep(true); log(`✅ ${t.emoji}${t.name} 처치!`, 'combat lg-detail reward-part');
     // P0-C4: soulgain 직접 재파싱(카드 DB 재조회) 제거 -- s.itemEffects.events.onKill만 소비.
     // 기존 동작 그대로 useSkill()의 수동 처치 경로에만 적용(범위 확대 없음, patch notes 참조).
     triggerItemEffects('onKill', { player:p, target:t, stats:s, log:log }, (s.itemEffects&&s.itemEffects.events.onKill)||[]);
@@ -12784,7 +12800,7 @@ function useSkill(name){
   for(let dead of G.battles.slice()){
     if(dead.currentHp>0) continue;
     G.battles.splice(G.battles.indexOf(dead),1);
-    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail');
+    log(`✅ ${dead.emoji||''}${dead.name} 처치! (광역)`,'combat lg-detail reward-part');
     awardKillReward(p,dead,p.settings||{expRate:1,dropRate:1,cardRate:1},s);
   }
   if(G.combatRecord&&!G.battles.length&&cardHpBefore.some(([mob,hp])=>hp>0&&mob.currentHp<=0))
