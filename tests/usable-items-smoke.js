@@ -11,6 +11,7 @@ const ctx = { DB: { items, skills, jobCode: codes }, G: { battles: [], itemCoold
   calcStats: () => ({ luk: 1, matk: 10 }), itemHealMul: () => 1, playerHeldBy: () => null, isBerserk: () => false, queueManualCombatOverride: () => false, josa: () => '', BUFF_DEFS: {}, combatTarget: () => ctx.G.battles[0],
   recordCombatEvent: (t, d) => events.push([t, d.amount]), applyPlayerStatus: (p, s, k, o) => { p.statusEffects[k] = { secs: o.secs }; }, Math, Object, Date };
 vm.createContext(ctx);
+vm.runInContext(extractFunction(require('fs').readFileSync(require.resolve('../source/item-effects.js'),'utf8'),'function castWithMirror('),ctx);
 const cut = (a, b) => html.slice(html.indexOf(a), html.indexOf(b, html.indexOf(a)));
 vm.runInContext(cut('const AUTO_HP_POTS=', 'function autoPotion(') + cut('const JOB_BEFORE_REBIRTH', 'function resolveEquipSlot') + extractFunction(html, 'function useItem(n,auto=false){'), ctx);
 const use = (k, over) => { ctx.G.itemCooldowns = {}; logs.length = calls.length = events.length = 0; const p = ctx.G.player = Object.assign({ job: '노비스', baseLv: 50, hp: 1, sp: 0, maxHp: 1000, maxSp: 500, skills: {}, statusEffects: {}, inventory: { [k]: 2 } }, over); const ok = ctx.useItem(k); return { p, ok, left: p.inventory[k] }; };

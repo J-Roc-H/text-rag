@@ -933,7 +933,7 @@ function _triggerOnHitEvent(context, evt, log, random) {
       // 원본: c.autoSpell이 존재하면 항상 random() 1회 호출(rate는 ||0 폴백).
       if (random() < (evt.rate || 0)) {
         var r = castItemSpell(evt, p, context.stats, t, context.DB, random);
-        if (r) log('✨ <b>[오토스펠]</b> ' + r.msg, 'crit');
+        if (r) log('✨ <b>[오토스펠]</b> ' + r.msg, r.reflected?'warning battle-event':'crit');
       }
       break;
     default:
@@ -1081,6 +1081,7 @@ function mobAgi(m) { var b = mobBuff(m, 'mobIncAgi'); return Math.max(0, (m.agi 
 function mobInt(m) { return Math.floor((m.int || 0) * (_mobHas(m, 'fullStrip') || _mobHas(m, 'stripHelm') ? 0.6 : 1)); }
 // 몬스터가 스스로 거는 강화(원작 NPC_* 등). m._buffs[이름] = {v:값, until:그 몬스터 시계(m._clock, 전투가 흐른 ms)}
 var MOB_BUFF_DEF = {
+  mobMirror: ['매직 미러', '🪞'],
   mobSight:['사이트','👁️'], mobCounter:['오토 카운터','⚔️'],
   mobSafetyWall: ['세이프티 월','🛡️'], mobEndure: ['인듀어','💪'],
   mobPower: ['파워 업', '💢'], mobAgile: ['어질리티 업', '💨'], mobKeep: ['키핑', '🧱'], mobBarrier: ['배리어', '🔰'], mobDefender: ['디펜더', '🛡'],
@@ -1639,6 +1640,10 @@ function castMobSelf(m, e, log, random) {
       return 0;
     }
     (who._buffs || (who._buffs = {}))[e.buff] = b;
+    if(e.buff==='mobMirror'){
+      log('🪞 ['+who.name+' · 매직 미러] '+e.secs+'초간 마법을 '+e.v+'% 확률로 반사','warning battle-event');
+      return 0;
+    }
     if(e.buff==='mobSight'||e.buff==='mobCounter'){
       const note=e.buff==='mobSight'?e.v+'칸 안의 은신 감지':((m.range||1)+1)+'칸 안에서 평타 1회 차단 후 반격';
       log(MOB_BUFF_DEF[e.buff][1]+' '+tag+e.secs+'초간 '+note,'warning battle-event');
@@ -2130,9 +2135,11 @@ function grandCross(p,s,mobs,lv,DB,log){
     for(const m of mobs){
       if(m.currentHp<=0||!areaTarget(m)) continue;
       const d=grandCrossDamage(p,s,m,lv,skillElem(DB,'성속성',m),DB);
+      if(reflectSpell(s,m,'그랜드 크로스',d)) continue;
       m.currentHp-=d; out.dealt+=d;
       if(d>0&&(mobElem(m)==='불사속성'||m.race==='악마')) applyMobStatus(m,'blind',{srcLv:p.baseLv,log});
     }
+    if(p.hp<=0) break;
     const d=grandCrossSelfDamage(p,s,lv,DB);
     p.hp-=d; out.hurt+=d;
     if(d>0&&typeof recordCombatEvent==='function') recordCombatEvent('damage_taken',{skill:'그랜드 크로스',amount:d,action:'skill',magic:true});
@@ -2370,10 +2377,56 @@ function spellHit(name,lv,m,s,DB,count,t,rate){
   return magicDamage(Math.floor(Math.floor(s.matk/(spell.split?count:1))*pct/100),m,s,rate==null?skillElem(DB,spell.elem,m):rate);
 }
 // 피해를 주고 맞은 적마다 after(적, 피해)를 부른다
+// 반사 판정은 실제 주문에만 적용한다. 자동 사냥의 예상 피해 계산은 HP와 난수를 건드리지 않는다.
+function castBolt(name,p,s,t,lv,DB){
+  const one=magicDamage(s.matk,t,s,skillElem(DB,BOLT_ELEMENTS[name],t))*lv;
+  if(reflectSpell(s,t,name,one)) return {hits:0,d:0};
+  let hits=lv,d=one;
+  if(p.statusEffects?.doubleCast&&Math.random()<p.statusEffects.doubleCast.rate&&!reflectSpell(s,t,name,one)){
+    hits+=lv; d+=one;
+  }
+  t.currentHp-=d;
+  return {hits,d};
+}
+function reflectFieldSpell(p,m,name,d,log){
+  if(!mobBuff(m,'mobMirror')) return false;
+  const mirror={p,notes:[],random:Math.random};
+  if(!reflectSpell({mirror},m,name,d)) return false;
+  log('🪞 <b>['+name+']</b> '+mirror.notes[0],'warning battle-event');
+  return true;
+}
+function castWithMirror(skill,p,s,t,lv,random){
+  const mobs=typeof G==='object'&&G.battles||[];
+  if(!t?._buffs?.mobMirror&&!mobs.some(m=>m._buffs?.mobMirror))
+    return skill.effect(p,s,t,lv);
+  const mirror={p,random:random||Math.random,notes:[]};
+  const before=mobs.map(m=>[m,m.currentHp]);
+  const result=skill.effect(p,{...s,mirror},t,lv);
+  if(!mirror.notes.length) return result;
+  const dealt=before.reduce((sum,[m,hp])=>sum+Math.max(0,hp-m.currentHp),0);
+  if(skill.usesMatk&&p.statusEffects) delete p.statusEffects.ampMagic;
+  return {...result,reflected:true,boltHits:0,sum:dealt,type:'warning',
+    msg:'🪞 <b>['+mirror.name+' Lv.'+lv+']</b> '+mirror.notes.join(' · ')+(dealt?' · 적에게 총 '+dealt+' 피해':' · 적 피해 없음')};
+}
+function reflectSpell(s,m,name,d){
+  const mirror=s.mirror, buff=mirror&&d>0&&mobBuff(m,'mobMirror');
+  if(!buff||mirror.random()*100>=buff.v) return false;
+  const {p,notes}=mirror;
+  const pct=s.itemEffects?.skill?.skillDmg?.[name]||0;
+  const amount=d+Math.floor(d*pct/100);
+  mirror.name=name;
+  notes.push(m.name+' · 매직 미러('+buff.v+'%) 발동 → 내가 받은 피해 '+amount+(pct?' (장비 '+(pct>0?'+':'')+pct+'% · '+(d===amount?'피해 변동 없음':d+' → '+amount)+')':''));
+  if(p.hp>0){
+    p.hp=Math.max(0,p.hp-amount);
+    if(typeof recordCombatEvent==='function') recordCombatEvent('damage_taken',{monster:m.name,amount,action:'skill',skill:'매직 미러 ('+name+')',magic:true});
+  }
+  return true;
+}
 function castSpell(name,s,t,lv,DB,after){
   const targets=spellTargets(name,t), out={targets,hits:SPELLS[name].hits(lv,t),sum:0};
   for(const m of targets){
     const d=spellHit(name,lv,m,s,DB,targets.length,t)*SPELLS[name].hits(lv,m);
+    if(reflectSpell(s,m,name,d)) continue;
     m.currentHp-=d; out.sum+=d;
     if(d&&after) after(m,d);
   }
@@ -2390,6 +2443,7 @@ function stormGust(s,t,lv,DB,opt){
   for(const m of spellTargets('스톰 가스트',t)){
     const d=spellHit('스톰 가스트',lv,m,s,DB,1,t);
     for(let n=0;n<GUST_HITS&&d>0&&m.currentHp>0;n++){
+      if(reflectSpell(s,m,'스톰 가스트',d)) continue;
       m.currentHp-=d; sum+=d; m._gust=(m._gust||0)+1;
       if(m._gust>=3&&applyMobStatus(m,'freeze',opt)){ m._gust=0; break; }
     }
@@ -3303,6 +3357,7 @@ var CARD_SPELLS = {
   },
   '다크 스트라이크': function(p,s,m,lv,DB){ // 암속성 마법 100%씩 (Lv+1)/2번
     var el=skillElem(DB,'암속성',m), d=magicDamage(s.matk,m,s,el)*Math.floor((lv+1)/2);
+    if(reflectSpell(s,m,'다크 스트라이크',d)) return {};
     m.currentHp-=d; return itemHitMsg('🌑','다크 스트라이크',lv,d);
   },
   // Lv6~10은 Lv1~5의 효과가 2초 동안만 간다
@@ -3356,13 +3411,13 @@ function castItemSpell(evt,p,s,t,DB,random,lock){
   (s&&s.itemEffects&&s.itemEffects.events.onHit||[]).forEach(function(e){
     if(e.kind!=='skillSpell'||e.on!==evt.skill||lock.indexOf(e)>=0||(t&&t.currentHp<=0)||!(rnd()<e.rate)) return;
     var n=castItemSpell(e,p,s,t,DB,random,lock);
-    if(n) r=Object.assign({},r,{msg:[r.msg,n.msg].filter(Boolean).join('<br>↳ ')});
+    if(n) r=Object.assign({},r,{reflected:r.reflected||n.reflected,msg:[r.msg,n.msg].filter(Boolean).join('<br>↳ ')});
   });
   return r;
 }
 function castOneItemSpell(evt,p,s,t,DB,random){
   var own=CARD_SPELLS[evt.skill], sk=own?{effect:function(a,b,c,lv){ return own(a,b,c,lv,DB,random); }}:DB&&DB.skills&&DB.skills[evt.skill];
-  return sk&&sk.effect?sk.effect(p,s,t,cardSpellLevel(evt,p)):null;
+  return sk&&sk.effect?castWithMirror(sk,p,s,t,cardSpellLevel(evt,p),random):null;
 }
 // 과자주머니: [이름, 비중] 목록에서 n번 뽑는다
 function rollBoxPool(pool,n,random){
@@ -3409,7 +3464,7 @@ function triggerCardHurt(p,s,m,DB,log,damage,kind,random){
     } else if(evt.kind==='hurtSpell'&&(evt.by==='all'||(evt.by||'physical')===kind)){
       if(random()<evt.rate){
         var r=castItemSpell(evt,p,s,m,DB,random);
-        if(r) log('✨ <b>['+evt.source+']</b> '+r.msg,'crit');
+        if(r) log('✨ <b>['+evt.source+']</b> '+r.msg,r.reflected?'warning battle-event':'crit');
       }
     }
   });
@@ -3488,7 +3543,7 @@ function triggerSkillCardUse(p,s,t,DB,log,name,skill,dealt,random){
     if(!(random()<e.rate)) return;
     if(e.kind==='skillGain'){ p.sp=Math.min(p.maxSp,p.sp+e.sp); log('💜 <b>['+e.source+']</b> SP +'+e.sp,'heal'); return; }
     var r=castItemSpell(e,p,s,t,DB,random);
-    if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
+    if(r) log('✨ <b>['+e.source+']</b> '+r.msg,r.reflected?'warning battle-event':'crit');
   });
 }
 function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
@@ -3502,7 +3557,7 @@ function triggerWeaponCardHit(p,s,t,DB,log,includeAutoSpell,skillName,random){
       if(e.kind==='skillStatus') applyMobStatus(t,e.se,{chance:e.chance,secs:e.turns,srcLv:p.baseLv,srcLuk:s.luk,log:log,random:random});
       else if(e.kind==='skillSpell'&&random()<e.rate){
         var r=castItemSpell(e,p,s,t,DB,random);
-        if(r) log('✨ <b>['+e.source+']</b> '+r.msg,'crit');
+        if(r) log('✨ <b>['+e.source+']</b> '+r.msg,r.reflected?'warning battle-event':'crit');
       }
     }
   });

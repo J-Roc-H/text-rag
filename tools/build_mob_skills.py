@@ -173,6 +173,8 @@ def effect(name, lv, d):
         e = {'skill': label, 'kind': 'self', 'conceal': True}
         if name != 'AS_CLOAKING': e['secs'] = num(at(d['duration1'], lv) / 1000)
         return e
+    if name == 'NPC_MAGICMIRROR':
+        return dict(skill='매직 미러', kind='self', buff='mobMirror', v=20*((lv-1)%5+1), secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_EXPULSION':
         return dict(skill='강제 추방', kind='only', expel=True, reach=abs(at(d['range'],lv)))
     if name == 'NPC_HELLPOWER':

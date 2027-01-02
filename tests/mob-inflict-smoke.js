@@ -18,6 +18,10 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   const rows=[...Object.values(monsters),...Object.values(slaves)].flatMap(m=>m.inflict||[]);
   const warp=rows.filter(e=>e.warp&&!e.field), orcs=rows.filter(e=>e.se==='orcish');
   assert.deepStrictEqual([warp.length,warp.filter(e=>e.when==='rude').length,warp.filter(e=>e.when==='화이어 월').length,warp.filter(e=>e.hp).length],[20,9,2,4]);
+  const mirrors=rows.filter(e=>e.buff==='mobMirror');
+  assert.deepStrictEqual(mirrors.map(e=>e.v).sort(),[20,20,20,20,60,60]);
+  assert.ok(mirrors.every(e=>e.kind==='self'&&e.secs===30&&e.rate===100));
+  assert.strictEqual(mirrors.filter(e=>e.chase).length,3);
   const field=rows.filter(e=>e.field);
   assert.deepStrictEqual(['idle','walk'].map(k=>field.filter(e=>e.field===k).length),[200,54]);
   assert.ok(field.every(e=>e.warp&&e.kind==='self'));

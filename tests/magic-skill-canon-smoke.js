@@ -39,7 +39,7 @@ assert.strictEqual(run('스톰 가스트', 10, mob({ element: '불사속성' }))
 { const m = mob(), seq = [0.9, 0.9, 0.9, 0.1]; Object.defineProperty(M, 'random', { configurable: true, value: () => seq.length ? seq.shift() : 0.9 }); run('메테오 스톰', 10, m); assert.ok(m.statusEffects.stun > 0, '네 번째 운석'); assert.strictEqual(seq.length, 0); Object.defineProperty(M, 'random', { configurable: true, value: () => roll }); }
 // 화이어 월 · 마그누스: 펼쳐 두고 시간마다
 for (let lv = 1; lv <= 10; lv++) { const { p } = run('화이어 월', lv, mob()); assert.deepStrictEqual(p.statusEffects.fireWall, { turns: ref['화이어 월'].durationMs[lv - 1] / 1000, matk: 500 }); }
-{ const tick = new Function('G', 'calcStats', 'log', 'SPELLS', 'spellTargets', 'spellHit', 'DB', html.slice(html.indexOf('function tickMagnus(){'), html.indexOf('// 직업 계보 매핑')) + '\nreturn tickMagnus;')(G, () => S({ matk: 1 }), () => {}, A.SPELLS, A.spellTargets, A.spellHit, DB);
+{ const tick = new Function('G', 'calcStats', 'log', 'SPELLS', 'spellTargets', 'spellHit', 'DB', 'reflectFieldSpell', html.slice(html.indexOf('function tickMagnus(){'), html.indexOf('// 직업 계보 매핑')) + '\nreturn tickMagnus;')(G, () => S({ matk: 1 }), () => {}, A.SPELLS, A.spellTargets, A.spellHit, DB, A.ev('reflectFieldSpell'));
   for (const lv of [1, 2, 5, 10]) { const mobs = [mob({ race: '악마' }), mob({ element: '불사속성' }), mob({ element: '암속성' })], { p, dealt } = run('마그누스 엑소르시스무스', lv, mobs); assert.ok(dealt[0] === 1300 * lv && dealt[1] > dealt[0] && dealt[2] === 0, '불사속성과 악마형만');
     for (const f = p.statusEffects.magnus; f.turns > 0; f.turns--) if (++f.sec % 3 === 0 && f.turns > 1) tick();
     assert.strictEqual(1e9 - mobs[0].currentHp, 1300 * lv * ticks(ref['마그누스 엑소르시스무스'], lv - 1), '차례 수 Lv.' + lv); }
