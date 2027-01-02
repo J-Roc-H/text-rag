@@ -33,7 +33,7 @@ async function checkJob(job,npc,answer,bodyClass,shots){
       await page.reload();
       await page.waitForSelector('.char-slot .'+bodyClass);
       await page.locator('.char-slot:not(.empty)').last().click();
-      await page.evaluate(([job,sex])=>Promise.all([skinSheet.decode(),noviceAtlas.decode(),outfits.get(job)[sex].sheet.decode()]),[job,sex]);
+      await page.evaluate(([job,sex])=>Promise.all([...headSheets.map(s=>s.decode()),outfits.get(job)[sex].sheet.decode()]),[job,sex]);
       assert.equal(await page.locator('#stage-doll .novice-'+sex).count(),1);
       assert.equal(await page.locator('#stage-doll .'+bodyClass).count(),1);
       assert.deepEqual(await page.evaluate(()=>slots[lobbyIndex].look),look);

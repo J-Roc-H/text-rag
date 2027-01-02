@@ -24,7 +24,7 @@ const {pathToFileURL}=require('node:url');
     await page.click('#next-color');
     assert.equal(await page.innerText('#hair-style'),'숏컷');
     assert.equal(await page.innerText('#hair-color'),'밤색');
-    await page.evaluate(()=>Promise.all([noviceAtlas.decode(),skinSheet.decode()]));
+    await page.evaluate(()=>Promise.all([noviceAtlas.decode(),...faceSheets.map(s=>s.decode())]));
     const result=await page.evaluate(()=>{
       const heads=new Set();
       const bodies=new Set();
@@ -44,7 +44,7 @@ const {pathToFileURL}=require('node:url');
       }
       return [heads.size,bodies.size];
     });
-    assert.deepEqual(result,[96,2]);
+    assert.deepEqual(result,[144,2]);
     assert.equal(await page.locator('#presets, #stat-controls input').count(),0);
     for(const [a,b] of [['str','int'],['agi','dex'],['vit','luk']]){
       const arrow=key=>page.locator('#raise-'+key);

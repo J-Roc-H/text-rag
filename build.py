@@ -972,13 +972,16 @@ def main():
     template = open(TEMPLATE_PATH, encoding="utf-8-sig", newline=None).read()
     with open(os.path.join(BASE, "source", "novice-atlas.png"), "rb") as photo:
         template = template.replace("__NOVICE_SHEET__", base64.b64encode(photo.read()).decode("ascii"), 1)
-    with open(os.path.join(BASE, "source", "novice-skin.png"), "rb") as skin:
-        template = template.replace("__NOVICE_SKIN__", base64.b64encode(skin.read()).decode("ascii"), 1)
     for marker, filename in (
+        ("__FACE_BASE__", "novice-face.png"),
+        ("__FACE_OPTIONS__", "novice-face-options.png"),
+        ("__HAIR_MALE__", "novice-hair-male.png"),
+        ("__HAIR_FEMALE__", "novice-hair-female.png"),
         ("__SWORDMAN_SHEET__", "swordman-sheet.png"),
         ("__MAGE_MALE__", "mage-front.png"),
         ("__MAGE_FEMALE__", "mage-female-fit.png"),
-        ("__THIEF_SHEET__", "thief-idle.png"),
+        ("__THIEF_MALE__", "thief-male.png"),
+        ("__THIEF_FEMALE__", "thief-female.png"),
         ("__ACOLYTE_SHEET__", "acolyte-pixel.png"),
         ("__MERCHANT_SHEET__", "merchant-idle.png"),
         ("__ARCHER_MALE__", "archer-idle.png"),
@@ -994,6 +997,18 @@ def main():
         ("__BLACKSMITH_FEMALE__", "blacksmith-female.png"),
         ("__HUNTER_MALE__", "hunter-male.png"),
         ("__HUNTER_FEMALE__", "hunter-female.png"),
+        ("__CRUSADER_MALE__", "crusader-male.png"),
+        ("__CRUSADER_FEMALE__", "crusader-female.png"),
+        ("__SAGE_MALE__", "sage-male.png"),
+        ("__SAGE_FEMALE__", "sage-female.png"),
+        ("__ROGUE_MALE__", "rogue-male.png"),
+        ("__ROGUE_FEMALE__", "rogue-female.png"),
+        ("__ALCHEMIST_MALE__", "alchemist-male.png"),
+        ("__ALCHEMIST_FEMALE__", "alchemist-female.png"),
+        ("__MONK_MALE__", "monk-male.png"),
+        ("__MONK_FEMALE__", "monk-female.png"),
+        ("__BARD_BODY__", "bard.png"),
+        ("__DANCER_BODY__", "dancer.png"),
     ):
         with open(os.path.join(BASE, "source", filename), "rb") as sheet:
             template = template.replace(marker, base64.b64encode(sheet.read()).decode("ascii"), 1)
