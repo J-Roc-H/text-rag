@@ -22,9 +22,9 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await page.locator('#maker-doll .novice-f').count(),1);
     await page.click('#next-style');
     await page.click('#next-color');
-    assert.equal(await page.innerText('#hair-style'),'숏컷');
+    assert.equal(await page.innerText('#hair-style'),'사선 단발');
     assert.equal(await page.innerText('#hair-color'),'밤색');
-    await page.evaluate(()=>Promise.all([noviceAtlas.decode(),...faceSheets.map(s=>s.decode())]));
+    await page.evaluate(()=>Promise.all(headSheets.map(s=>s.decode())));
     const result=await page.evaluate(()=>{
       const heads=new Set();
       const bodies=new Set();
@@ -38,13 +38,13 @@ const {pathToFileURL}=require('node:url');
               return bytes.reduce((hash,v)=>Math.imul(hash^v,16777619),2166136261);
             }
             heads.add(signature(0,174));
-            bodies.add(signature(190,290));
+            bodies.add(signature(288,192));
           }
         }
       }
       return [heads.size,bodies.size];
     });
-    assert.deepEqual(result,[144,2]);
+    assert.deepEqual(result,[(15+30)*8,2]);
     assert.equal(await page.locator('#presets, #stat-controls input').count(),0);
     for(const [a,b] of [['str','int'],['agi','dex'],['vit','luk']]){
       const arrow=key=>page.locator('#raise-'+key);
@@ -64,7 +64,7 @@ const {pathToFileURL}=require('node:url');
     await page.reload();
     await page.waitForSelector('.char-slot');
     assert.equal(await page.innerText('#stage-name'),'밤하늘');
-    assert.deepEqual(await page.evaluate(()=>[slots[2].look,slots[2].agi,slots[2].dex,slots[2].statPoints]),[{style:1,color:2,sex:'f'},3,9,0]);
+    assert.deepEqual(await page.evaluate(()=>[slots[2].look,slots[2].agi,slots[2].dex,slots[2].statPoints]),[{style:11,color:2,sex:'f',face:4},3,9,0]);
     assert.equal(await page.locator('#stage-doll .novice-f').count(),1);
     assert.equal(await page.locator('.char-slot .novice-f').count(),1);
     await page.click('#stage-go');

@@ -18,14 +18,13 @@ const {pathToFileURL}=require('node:url');
     const barber=async()=>{
       await page.click('#ctx-npc');
       await page.locator('.ai-scene-name').filter({hasText:'이발사'}).click();
-      await page.getByText('머리와 얼굴을 바꾼다').click();
+      await page.getByText('머리 모양과 색을 바꾼다').click();
     };
     await page.click('#stage-go');
     await page.click('#appearance button[data-sex="f"]');
-    assert.equal(await page.locator('[data-face-id]').count(),3);
+    assert.equal(await page.locator('[data-face-id],[data-part]').count(),0);
+    assert.equal(await page.locator('#style-select option').count(),18);
     await page.click('#prev-style');
-    await page.click('[data-face-id="2"]');
-    await page.click('[data-part="nose"]');
     await page.evaluate(()=>Promise.all(headSheets.map(s=>s.decode())));
     await page.click('#face-zoom');
     assert.equal(await page.innerText('#face-zoom'),'전신 보기');
@@ -35,21 +34,19 @@ const {pathToFileURL}=require('node:url');
         await page.screenshot({path:process.env.HAIR_CAPTURE.replace('.png','-maker-'+width+'.png')});
       }
     }
-    assert.equal(await page.innerText('#hair-style'),'긴 생머리');
+    assert.equal(await page.innerText('#hair-style'),'물결 긴머리');
     await apply();
     await page.reload();
     await page.waitForSelector('.char-slot');
     assert.equal(await page.locator('#stage-tools').getByText('머리 변경').count(),0);
-    assert.deepEqual((await saved()).look,{sex:'f',style:8,color:1,face:2,nose:true});
+    assert.deepEqual((await saved()).look,{sex:'f',style:29,color:1,face:4});
     await page.click('#stage-go');
     await page.evaluate(()=>{ closeModal(); openBarber(); });
     assert.equal(await page.locator('#hair-editor').count(),0);
     await page.evaluate(()=>{G.currentMap='리히타르젠';updateUI();});
     await barber();
     const before=await saved();
-    await page.click('[data-face-id="0"]');
-    await page.click('[data-part="mouth"]');
-    await page.click('#style-options button:nth-child(8)');
+    await page.click('[data-style-id="12"]');
     await page.click('#dye-options button:last-child');
     await page.click('#modal-actions button:first-child');
     assert.deepEqual((await saved()).look,before.look);
@@ -62,13 +59,10 @@ const {pathToFileURL}=require('node:url');
     assert.deepEqual(await page.evaluate(()=>G.player.look),before.look);
     await page.evaluate(()=>{G.currentMap='리히타르젠';});
     await barber();
-    await page.click('#style-options button:nth-child(8)');
+    await page.click('[data-style-id="12"]');
     await page.click('#dye-options button:last-child');
-    await page.click('[data-face-id="1"]');
-    await page.click('[data-part="nose"]');
-    await page.click('[data-part="mouth"]');
     await apply();
-    const look={sex:'f',style:7,color:7,face:1,nose:false,mouth:true};
+    const look={sex:'f',style:12,color:7,face:4};
     assert.deepEqual((await saved()).look,look);
     assert.equal((await saved()).zeny,before.zeny);
     await page.reload();
@@ -84,17 +78,15 @@ const {pathToFileURL}=require('node:url');
     await barber();
     await page.evaluate(()=>Promise.all([...spriteSheets].map(s=>s.decode())));
     await page.click('#dye-options button:nth-child(6)');
-    assert.equal(await page.innerText('#hair-summary'),'헌터 · 바깥뻗침 · 보라');
-    assert.equal(await page.innerText('#face-label'),'얼굴 · 순한 눈');
-    assert.equal(await page.getAttribute('[data-part="mouth"]','aria-pressed'),'true');
-    assert.equal(await page.getAttribute('[data-part="nose"]','aria-pressed'),'false');
+    assert.equal(await page.innerText('#hair-summary'),'헌터 · 사선 앞머리 · 보라');
+    assert.equal(await page.locator('[data-face-id],[data-part]').count(),0);
     await page.click('#face-zoom');
     if(process.env.HAIR_CAPTURE) await page.screenshot({path:process.env.HAIR_CAPTURE});
     await page.setViewportSize({width:320,height:568});
     await page.click('#style-options button:last-child');
-    assert.equal(await page.locator('#style-options canvas').count(),9);
+    assert.equal(await page.locator('#style-options canvas').count(),18);
     assert(await page.evaluate(()=>[...document.querySelectorAll('#style-options button')].every(b=>b.scrollWidth<=b.clientWidth)));
-    assert.equal(await page.innerText('#hair-summary'),'헌터 · 긴 생머리 · 보라');
+    assert.equal(await page.innerText('#hair-summary'),'헌터 · 물결 긴머리 · 보라');
     assert(await page.evaluate(()=>['#hair-editor','#dye-options button:last-child','#modal-actions .ok'].every(selector=>{
       const r=document.querySelector(selector).getBoundingClientRect();
       return r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight;
@@ -107,12 +99,13 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await page.locator('.char-slot [data-color="5"]').count(),1);
     await page.evaluate(()=>Promise.all([...spriteSheets].map(s=>s.decode())));
     if(process.env.HAIR_CAPTURE){
-      await page.setViewportSize({width:1350,height:600});
+      await page.setViewportSize({width:1350,height:900});
       await page.evaluate(()=>{
         const grid=document.createElement('div');
         grid.id='proof';
         grid.style='position:fixed;inset:0;z-index:999999;background:#edf5fc;display:grid;grid-template-columns:repeat(9,1fr);text-align:center;color:#203449;font:bold 17px sans-serif';
-        for(const sex of ['m','f']) noviceStyles[sex].forEach((label,style)=>{
+        for(const sex of ['m','f']) activeStyles(sex).forEach(style=>{
+          const label=noviceStyles[sex][style];
           grid.innerHTML+='<div><div style="height:258px">'+lobbyDoll({sex,style,color:sex==='m'?0:5},'헌터')+'</div>'+label+'</div>';
         });
         document.body.append(grid);
@@ -142,19 +135,20 @@ const {pathToFileURL}=require('node:url');
         }
       });
       await page.locator('#proof').screenshot({path:process.env.HAIR_CAPTURE.replace('.png','-faces.png')});
-      await page.setViewportSize({width:1296,height:560});
+      await page.setViewportSize({width:1296,height:760});
       await page.evaluate(()=>{
         const grid=document.getElementById('proof');
         grid.replaceChildren();
         grid.style.gridTemplateColumns='repeat(9,1fr)';
-        grid.style.gridTemplateRows='repeat(3,1fr)';
-        for(const sex of ['m','f']) noviceStyles[sex].forEach((label,style)=>{
+        grid.style.gridTemplateRows='repeat(4,1fr)';
+        for(const sex of ['m','f']) activeStyles(sex).forEach(style=>{
+          const label=noviceStyles[sex][style];
           const box=document.createElement('div');
           const canvas=document.createElement('canvas');
           canvas.width=144;canvas.height=144;
           const ctx=canvas.getContext('2d');
           ctx.imageSmoothingEnabled=false;
-          ctx.drawImage(noviceFrame(sex,style,sex==='m'?0:5,{nose:true,mouth:true}),0,0,240,210,0,9,144,126);
+          ctx.drawImage(noviceFrame(sex,style,sex==='m'?0:5,{face:4}),0,0,240,210,0,9,144,126);
           box.append(canvas,document.createElement('br'),label);
           grid.append(box);
         });
@@ -167,7 +161,7 @@ const {pathToFileURL}=require('node:url');
           canvas.width=144;canvas.height=144;
           const ctx=canvas.getContext('2d');
           ctx.imageSmoothingEnabled=false;
-          ctx.drawImage(noviceFrame('f',4,color,{face:1}),0,0,240,210,0,9,144,126);
+          ctx.drawImage(noviceFrame('f',9,color,{face:4}),0,0,240,210,0,9,144,126);
           box.append(canvas,document.createElement('br'),label);
           grid.append(box);
         });
@@ -181,7 +175,7 @@ const {pathToFileURL}=require('node:url');
         const retired={sex,face:3,nose:true,mouth:false,style:8,color:7};
         if(lobbyDoll(retired)!==lobbyDoll({...retired,face:0})) throw Error('이전 얼굴 호환');
         const variants=new Set();
-        for(let face=0;face<3;face++){
+        for(const face of [0,1,2,4]){
           const plain=pixels(baldFrame(sex,{face}));
           const nose=pixels(baldFrame(sex,{face,nose:true}));
           const mouth=pixels(baldFrame(sex,{face,mouth:true}));
@@ -196,11 +190,11 @@ const {pathToFileURL}=require('node:url');
             variants.add(hash);
           }
         }
-        if(variants.size!==12) throw Error('얼굴 변형 누락 '+sex);
+        if(variants.size!==16) throw Error('얼굴 변형 누락 '+sex);
         const reference=spriteCanvas();
         reference.getContext('2d').drawImage(baldFrame(sex),0,0);
         const face=pixels(reference);
-        for(let style=0;style<noviceStyles[sex].length;style++) for(let color=0;color<noviceDyes.length;color++){
+        for(let style=0;style<dotStart[sex];style++) for(let color=0;color<noviceDyes.length;color++){
           const hair=pixels(hairLayer(sex,style,color));
           const result=pixels(noviceFrame(sex,style,color));
           for(let i=0;i<face.length;i++){
@@ -219,8 +213,8 @@ const {pathToFileURL}=require('node:url');
       let count=0;
       for(const job of ['노비스',...outfits.keys()]) for(const sex of ['m','f']){
         const heads=new Set(), bodies=new Set();
-        for(let style=0;style<noviceStyles[sex].length;style++) for(let color=0;color<8;color++){
-          root.innerHTML=lobbyDoll({sex,style,color},job);
+        for(const style of activeStyles(sex)) for(let color=0;color<8;color++){
+          root.innerHTML=lobbyDoll({sex,style,color,face:style>=dotStart[sex]?4:0},job);
           drawNovices(root);
           const canvas=root.querySelector('.novice-sprite');
           const pixels=canvas.getContext('2d').getImageData(0,0,240,178).data;
@@ -228,19 +222,20 @@ const {pathToFileURL}=require('node:url');
           for(const pixel of new Uint32Array(pixels.buffer)) hash=Math.imul(hash^pixel,16777619);
           heads.add(hash);
           const body=root.querySelector('[data-outfit]')||canvas;
-          const bytes=body.getContext('2d').getImageData(0,190,240,290).data;
+          const top=body===canvas?288:190;
+          const bytes=body.getContext('2d').getImageData(0,top,240,480-top).data;
           hash=0;
           for(const pixel of new Uint32Array(bytes.buffer)) hash=Math.imul(hash^pixel,16777619);
           bodies.add(hash);
           count++;
         }
-        if(heads.size!==72||bodies.size!==1) throw Error(job+sex);
+        if(heads.size!==activeStyles(sex).length*8||bodies.size!==1) throw Error(job+sex+' '+heads.size+' '+bodies.size);
       }
       delete slots[0].look;
       saveSlots();
       initLobby();
       return [count,slots[0].job];
-    }),[40*2*9*8,'헌터']);
+    }),[40*(6+18)*8,'헌터']);
     assert.equal(await page.evaluate(()=>{
       let checked=0;
       for(const [job,base] of rebirthOutfits) for(const sex of ['m','f']){
@@ -276,9 +271,9 @@ const {pathToFileURL}=require('node:url');
         return wrap.querySelector('[data-outfit]')?.dataset.outfit===job &&
           outfits.get(job)[sex].sheet.naturalWidth===240;
       },[sex,job]));
-      const count=await page.evaluate(([sex,job])=>new Set(noviceStyles[sex].map((_,style)=>
+      const count=await page.evaluate(([sex,job])=>new Set(activeStyles(sex).map(style=>
         lobbyDoll({sex,style,color:7},job))).size,[sex,job]);
-      assert.equal(count,9);
+      assert.equal(count,sex==='m'?6:18);
     }
     assert.deepEqual(errors,[]);
     console.log('PASS hair');
