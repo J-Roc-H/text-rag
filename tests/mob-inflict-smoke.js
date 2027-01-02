@@ -39,9 +39,15 @@ const F = new Function('Date', src + '\nreturn { applyPlayerStatus, castMobInfli
   assert.ok(webs.every(e=>e.reach===9&&e.secs===8&&e.delay===10));
   assert.equal(webs.filter(e=>e.chase).length,1);
   const traps=rows.filter(e=>e.trap);
+  assert.equal(statusEffects.changeUndead.duration,60);
   assert.equal(traps.length,6);
   assert.equal(traps.filter(e=>e.around===2).length,3);
   assert.ok(traps.every(e=>e.rate===5&&e.v===5&&e.reach===3&&e.delay===5&&e.secs>0));
+  const randomElem=rows.filter(e=>e.buff==='mobElement'&&e.v==='무작위'), undead=rows.filter(e=>e.undead);
+  assert.deepStrictEqual([randomElem.length,undead.length],[4,6]);
+  assert.ok(randomElem.every(e=>e.secs===1800&&e.lv===1));
+  assert.deepStrictEqual(undead.map(e=>e.chance).sort(),[10,10,10,20,20,50]);
+  assert.ok(undead.every(e=>e.kind==='hit'&&e.hitPct===20&&e.elem==='불사속성'&&e.secs===60&&e.reach===2));
   const taunts=rows.filter(e=>e.releaseTarget);
   assert.equal(taunts.length,7);
   assert.ok(taunts.every(e=>e.chase&&e.rate===2&&e.delay===5));

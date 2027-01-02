@@ -2,7 +2,7 @@
 // 시전·대기가 없던 스킬의 원작화와 게임만의 재사용 대기(2027-01-02)
 const assert = require('assert'), fs = require('fs'), { html } = require('./_item-effect-harness');
 const G = { combatWorld: null, cooldowns: {}, battles: [] };
-const F = new Function('G', 'const isMagicJobCode = () => false;' + fs.readFileSync('source/item-effects.js', 'utf8') + '\nreturn { areaTarget, skillTiming, startSkillWait, skillWait, debuffIsIdle, skillTimingText, SECOND_CASTS, BOLT_ELEMENTS, advanceMonkChain, STRIKES, strikeTooSlow };')(G);
+const F = new Function('G', 'const isMagicJobCode = () => false;' + fs.readFileSync('source/item-effects.js', 'utf8') + '\nreturn { mobElem, areaTarget, skillTiming, startSkillWait, skillWait, debuffIsIdle, skillTimingText, SECOND_CASTS, BOLT_ELEMENTS, advanceMonkChain, STRIKES, strikeTooSlow };')(G);
 // 게임만의 대기(cooldown)는 효과가 게임식인 스킬에만 남는다
 const KEEP = '스트립 쉴드,스트립 아머,스트립 웨폰,워프 포탈,리저렉션,응급치료,죽은척하기,애로우 리펠,텔레포트,인티미데이트,아브라카다브라,성체강복,희생,진검백파도,궁신탄영,진기주입,백 슬라이딩,클로즈 컨파인'.split(',');
 const defs = [...html.matchAll(/^ *,?\s*"([^"\n]+)":\s*\{ rank:\d, ?job:"\w+", ?type:"([^"]+)"([^\n]*)/gm)];
@@ -35,9 +35,11 @@ for (const n of ['랜드 프로텍터', '몬스터 감정', '디텍팅', '리무
 const ratio = JSON.parse(fs.readFileSync('source/reference/rathena-pre-re/skill-ratio.json', 'utf8')).skills;
 for (const [n, k] of Object.entries(F.STRIKES)) if (!k.orbs) { if (!ratio[n]) { assert(['화살 감아 던지기'].includes(n), n); continue; } ratio[n][1].forEach((v, i) => assert.strictEqual(k.pct(i + 1, { size: '중형', distance: 1 }), v, n + ' Lv.' + (i + 1))); }
 // 프로보크와 시그넘 크루시스는 겹쳐 쌓이지 않는다
-const make = n => { const m = defs.find(d => d[1] === n); let i = html.indexOf('{', m.index), d = 0, q = null; const a = i; for (; ; i++) { const c = html[i]; if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; } if (`"'\``.includes(c)) { q = c; continue; } if (c === '{') d++; else if (c === '}' && !--d) break; } return new Function('G', 'isBossType', 'bossResistMsg', 'areaTarget', 'return ' + html.slice(a, i + 1))(G, () => false, () => null, F.areaTarget); };
+const make = n => { const m = defs.find(d => d[1] === n); let i = html.indexOf('{', m.index), d = 0, q = null; const a = i; for (; ; i++) { const c = html[i]; if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; } if (`"'\``.includes(c)) { q = c; continue; } if (c === '{') d++; else if (c === '}' && !--d) break; } return new Function('G', 'isBossType', 'bossResistMsg', 'areaTarget', 'mobElem', 'return ' + html.slice(a, i + 1))(G, () => false, () => null, F.areaTarget, F.mobElem); };
 { const k = make('프로보크'), m = mob({ def: 100, softDef: 100 }); k.effect({}, {}, m, 5); k.effect({}, {}, m, 5); assert.deepStrictEqual([m.def, m.softDef], [85, 75]); k.effect({}, {}, m, 10); assert.deepStrictEqual([m.def, m.softDef], [70, 50]); }
 { const k = make('시그넘 크루시스'), m = mob({ def: 100, softDef: 100, element: '불사속성' }); G.battles = [m]; k.effect({}, {}, m, 5); k.effect({}, {}, m, 5); assert.deepStrictEqual([m.def, m.softDef], [85, 75]); k.effect({}, {}, m, 10); assert.deepStrictEqual([m.def, m.softDef], [70, 50]); }
+{ const k=make('시그넘 크루시스'), m=mob({def:100,softDef:100,element:'화속성',_buffs:{mobElement:{v:'불사속성',lv:1,until:1000}}});
+  G.battles=[m]; k.effect({}, {}, m, 5); assert.deepStrictEqual([m.def,m.softDef],[85,75]); }
 // 시전이나 대기가 생긴 버프의 지속 시간(pre-re Duration1)
 const DUR = { 안젤루스: [lv => 30 * lv, 'angelus'], 마니피캇: [lv => 15 + 15 * lv, 'magnificat'], '민첩성 증가': [lv => 40 + 20 * lv, 'agility'], '에너지 코트': [() => 300, 'energyCoat'], 볼케이노: [lv => 60 * lv, 'volcano'], 델쥬르: [lv => 60 * lv, 'deluge'], '바이어런스 게일': [lv => 60 * lv, 'violentGale'], '임포시티오 마누스': [() => 60, 'imposMannus'], 아스페르시오: [lv => 30 + 30 * lv, 'aspersio'], 글로리아: [lv => 5 + 5 * lv, 'gloria'], '프레임 런쳐': [lv => lv < 5 ? 1200 : 1800, 'flameLauncher'], '프로스트 웨폰': [lv => lv < 5 ? 1200 : 1800, 'frostWeapon'], '라이트닝 로더': [lv => lv < 5 ? 1200 : 1800, 'lightningLoader'], '사이즈믹 웨폰': [lv => lv < 5 ? 1200 : 1800, 'seismicWeapon'] };
 for (const [n, [f, key]] of Object.entries(DUR)) { const k = make(n); for (let lv = 1; lv <= k.maxLv; lv++) { const p = { statusEffects: {} }; k.effect(p, {}, null, lv); assert.strictEqual(p.statusEffects[key].turns, f(lv), n + ' Lv.' + lv); } }

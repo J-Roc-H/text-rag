@@ -173,11 +173,17 @@ def effect(name, lv, d):
         e = {'skill': label, 'kind': 'self', 'conceal': True}
         if name != 'AS_CLOAKING': e['secs'] = num(at(d['duration1'], lv) / 1000)
         return e
+    if name == 'NPC_ATTRICHANGE':
+        return dict(skill='속성 변화', kind='self', buff='mobElement', v='무작위', lv=lv, secs=num(at(d['duration1'],lv)/1000))
+    if name == 'NPC_CHANGEUNDEAD':
+        return dict(skill='불사 속성 전환', kind='hit', elem='불사속성', mul=1, hitPct=20,
+                    undead=True, reach=abs(at(d['range'],lv)), chance=10*lv, secs=num(at(d['duration2'],lv)/1000))
     if name in BUFF:
         ko, key, v = BUFF[name]; secs = at(d['duration1'], lv) / 1000
         if key == 'mobPneuma': secs = 10
         if key == 'mobMaximize': secs = 30 * lv               # 원작은 켜 두는 기술이라 시간이 없다
         e = {'skill': ko, 'kind': 'self', 'buff': key, 'secs': num(secs)}
+        if key == 'mobElement': e['lv'] = lv
         if v and v(lv) is not None: e['v'] = v(lv)
         return e
     if name == 'AL_HEAL': return {'skill': '힐', 'kind': 'self', 'heal': lv}

@@ -1302,13 +1302,13 @@ function stealChance(s,t,lv){
 function debuffIsIdle(name, m, mobs) {
   if (name === '막춤') return true;   // 몬스터에게는 효과가 없다
   if (name === '자장가' || name === '울부짖는 로키') return mobs.every(isBossType);
-  if (name === '썰렁한 농담') return mobs.every(function (x) { return isBossType(x) || x.element === '불사속성' || mobHeldBy(x); });
+  if (name === '썰렁한 농담') return mobs.every(function (x) { return isBossType(x) || mobElem(x) === '불사속성' || mobHeldBy(x); });
   if (name === '비명지르기') return mobs.every(function (x) { return isBossType(x) || _mobHas(x, 'stun'); });
   if (name === '나를 잊지 말아요') return mobs.every(monsterInRange);
   if (name === '렉스 디비나') return isBossType(m) || _mobHas(m,'silence');
   if (name === '스톤 커스') return !!mobHeldBy(m)||_mobHas(m,'stoneWait')||mobElem(m)==='불사속성';
   if (name === '프로보크') return isBossType(m) || m._provoked > 0 || !(m.def>0||m.softDef>0);
-  if (name === '시그넘 크루시스') return mobs.every(function (x) { return x._crucis || ['암속성','불사속성'].indexOf(x.element) === -1; });
+  if (name === '시그넘 크루시스') return mobs.every(function (x) { return x._crucis || ['암속성','불사속성'].indexOf(mobElem(x)) === -1; });
   if (name === '콰그마이어') return mobs.every(function (x) { return x.statusEffects && x.statusEffects.quagmire > 0; });
   if (name === '스틸 코인') return isBossType(m) || !!m._coinStolen;
   if (name === '팽 보이스') return isBossType(m) || (_mobHas(m, 'chaos') && _mobHas(m, 'bleeding'));
@@ -1404,7 +1404,7 @@ function applyMobStatus(m, key, opt) {
     ms = Math.max(ms - ms * mobAgi(m) / 200, 30 * (srcLv + 100));
   }
   else if (key === 'freeze' || key === 'stoneCurse') {
-    if (m.element === '불사속성') { if (full && !opt.quiet) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
+    if (mobElem(m) === '불사속성') { if (full && !opt.quiet) log(tag + ' — 불사속성에게는 통하지 않습니다.', 'miss'); return 0; }
     scDef = (m.mdef || 0) * 100;
     if (key === 'freeze') tickDef2 = -(opt.srcLuk || 0) * 10;  // 시전자 LUK만큼 오래 언다
     else { tickDef = 0; tickDef2 = 0; }
@@ -1438,7 +1438,7 @@ function applyMobStatus(m, key, opt) {
 // ══ 몬스터가 플레이어에게 거는 상태이상 ══════════════════════════════════
 // 기술·확률·재사용 대기는 db-monsters.json의 inflict(tools/build_mob_skills.py가 원작 mob_skill_db에서 만든다).
 // 플레이어 상태는 p.statusEffects[키] = {turns:남은 초, max:건 초}이고, 실제 시간으로 1초씩 준다.
-var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos', 'hallucination', 'orcish'];
+var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos', 'hallucination', 'orcish', 'changeUndead'];
 var PLAYER_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stone'];   // 공격·스킬·아이템·회피 모두 불가
 function playerBad(DB, k) { return (DB && DB.statusEffects && DB.statusEffects[k]) || { name: k, emoji: '⚠️' }; }
 function playerHeldBy(p) {
@@ -1479,7 +1479,7 @@ function rollMobInflict(m, chase, random, ctx) {
     if (e.field !== ctx.field || !!e.chase !== !!chase || cd[e.skill] > now || (!ctx.field && !!e.angry !== calm)) continue;
     if (events ? !e.when || events.indexOf(e.when) === -1 : e.when) continue;
     if (!!ctx.arriving !== !!(e.strip&&e.chase)) continue;
-    if (e.reach && (e.chase||e.ground||e.strip||e.web||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
+    if (e.reach && (e.chase||e.ground||e.strip||e.web||e.undead||(e.trap&&!e.around)) && (m.distance || 1) > e.reach) continue;
     if (e.hp && (hp < e.hp[0] || hp > e.hp[1])) continue;
     if (e.crowd && !((ctx.foes || 1) >= e.crowd)) continue;
     if (e.emote && e.left!=null && (!ctx.mobs || followersOf(m,ctx.mobs).length>e.left)) continue;
@@ -1627,7 +1627,17 @@ function castMobSelf(m, e, log, random) {
   var who = e.ally && m._ally && m._ally.currentHp > 0 ? m._ally : m, tag = '<b>[' + m.name + '의 ' + e.skill + ']</b> ';
   if (e.buff) {
     var b = { v: e.v, until: (who._clock || 0) + e.secs * 1000 };
-    if (e.buff === 'mobElement') b.lv = e.lv === 1 ? 1 + Math.floor(random() * 4) : Math.min(4, e.lv || 1);
+    if(e.buff==='mobElement'){
+      const old=mobElem(who)||'무속성', before=mobElemLv(who);
+      b.v=e.v==='무작위'?MOB_ELEMENTS[Math.floor(random()*MOB_ELEMENTS.length)]:e.v;
+      b.lv=e.lv===1?1+Math.floor(random()*4):Math.min(4,e.lv||1);
+      (who._buffs||(who._buffs={})).mobElement=b;
+      const weapon=typeof G==='object'&&G?.player?.weaponElement||'무속성';
+      const rate=(elem,lv)=>Math.round(100*elemRate(DB.elementMatrix,weapon,elem,lv))+'%';
+      const matchup=typeof DB==='object'?' · '+weapon+' 평타 배율 '+rate(old,before)+' → '+rate(b.v,b.lv):'';
+      log('🔄 '+tag+old+' Lv.'+before+' → '+b.v+' Lv.'+b.lv+matchup,'warning battle-event');
+      return 0;
+    }
     (who._buffs || (who._buffs = {}))[e.buff] = b;
     if(e.buff==='mobSight'||e.buff==='mobCounter'){
       const note=e.buff==='mobSight'?e.v+'칸 안의 은신 감지':((m.range||1)+1)+'칸 안에서 평타 1회 차단 후 반격';
@@ -1639,7 +1649,7 @@ function castMobSelf(m, e, log, random) {
       log(MOB_BUFF_DEF[e.buff][1]+' '+tag+note+' · '+e.secs+'초','combat battle-event lg-detail');
       return 0;
     }
-    log(MOB_BUFF_DEF[e.buff][1] + ' ' + tag + (e.buff === 'mobElement' ? e.v + '(으)로 바뀌었습니다!' : (who === m ? '' : who.name + ' ') + '강화! (' + e.secs + '초)'), mobNoteClass(m));
+    log(MOB_BUFF_DEF[e.buff][1] + ' ' + tag + (who === m ? '' : who.name + ' ') + '강화! (' + e.secs + '초)', mobNoteClass(m));
     return 0;
   }
   var max = who.maxHp || who.hp, amount = e.healPct ? max * e.healPct / 100 : e.potion ? (100 + Math.floor(random() * 400)) * (100 + 10 * e.potion) / 100
@@ -1731,7 +1741,7 @@ function applyPlayerStatus(p, s, key, opt, DB) {
   if (key !== 'stone' && key !== 'chaos' && key !== 'bleeding' && se[key]) return 0;            // 걸려 있는 동안은 다시 걸리지 않는다
   if (key === 'freeze' && (se.stone || se.stoneWait || se.stun || se.sleep)) return 0;
   if (key === 'stone' && (se.freeze || se.stun || se.sleep)) return 0;
-  if ((key === 'freeze' || key === 'stone') && (s.itemEffects && s.itemEffects.combat.armorElement) === '불사속성') return 0;
+  if ((key === 'freeze' || key === 'stone') && (s.statusElement || s.buffElement || s.itemEffects?.combat?.armorElement) === '불사속성') return 0;
   if (isStatusImmune(key, s)) { log(tag + '면역!', 'system'); return 0; }
   var vit = s.vit || 0, int = s.int || 0, luk = s.luk || 0, str = s.str || 0, srcLv = opt.srcLv || 1, ms = opt.secs * 1000;
   var scDef = vit * 100, scDef2 = luk * 10 + ((p.baseLv || 1) - srcLv) * 10, tickDef = null, tickDef2 = luk * 10;
@@ -1820,6 +1830,20 @@ function burnWeb(p,damage,log){
   return damage*2;
 }
 function castMobInflict(p, s, m, e, DB, log, random) {
+  if(e.undead){
+    const tag='☠️ ['+m.name+'의 '+e.skill+'] ';
+    if((random||Math.random)()*100>=e.chance){
+      log(tag+'속성 전환 실패 · 성공률 '+e.chance+'%','warning battle-event');
+      return 0;
+    }
+    const effects=p.statusEffects||(p.statusEffects={});
+    if(!PLAYER_BAD_KEYS.some(k=>effects[k])) p._badAt=Date.now();
+    const before=s.statusElement||s.buffElement||s.itemEffects?.combat?.armorElement||'무속성';
+    effects.changeUndead={turns:e.secs,max:e.secs};
+    const note=effects.holyArmor?'성속성 스크롤 우선 · 종료 후 불사 적용':before+' → 불사속성 Lv.1 · 자기 힐·생츄어리 회복 불가';
+    log(tag+note+' · '+e.secs+'초 · 성공률 '+e.chance+'%','warning battle-event');
+    return e.secs;
+  }
   if(e.web){
     const se=p.statusEffects||(p.statusEffects={}), layers=se.spiderWeb?.layers||[];
     const tag='🕸️ <b>['+m.name+'의 스파이더 웹]</b> ';
@@ -1927,6 +1951,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
     keys.forEach(function (k) {
       if (--se[k].turns > 0) return;
       if (k === 'stoneWait') { se.stone = { turns: se[k].stone, max: se[k].stone }; log('🗿 <b>[석화]</b> 몸이 돌로 굳었습니다!', 'warning'); }
+      else if(k==='changeUndead') log('✨ [불사 속성 전환] 종료 · 현재 장비와 강화 효과에 따라 방어 속성 적용','system battle-event');
       else if(k==='orcish') log('✨ [리버스 오키쉬] 원래 얼굴로 돌아왔습니다.','system battle-event');
       else log(playerBad(DB, k).emoji + ' <b>[' + playerBad(DB, k).name + ']</b> 상태가 풀렸습니다.', k==='hallucination'?'system battle-event':'system');
       delete se[k];
@@ -2105,7 +2130,7 @@ function monsterBasicDamage(p,s,m,raw,trace){
   const devotion=p.statusEffects?.devotion;
   if(devotion) damage=Math.max(1,Math.floor(damage*(1-devotion.dmgReduce)));
   const lv=p.skills?.['디바인 프로텍션']||0;
-  if(lv>0&&(m.element==='암속성'||m.element==='불사속성'))
+  if(lv>0&&['암속성','불사속성'].includes(mobElem(m)))
     damage=Math.max(1,Math.floor(damage*(1-lv*0.03)));
   return damage;
 }
@@ -2893,6 +2918,8 @@ function reactIdle(name,lv,p,s,t){
   return false;
 }
 function combatSkillBlock(name,skill,p,s,t){
+  if(s?.undeadArmor&&((name==='힐'&&(!t||mobElem(t)!=='불사속성'))||name==='생츄어리'||name==='아스페르시오'))
+    return '불사속성이라 자신에게 효과가 없습니다.';
   if(['아이템 감정','체인지 카트','탐욕'].includes(name)) return skill.desc;
   if(name==='노점 개설'&&getMap(G.currentMap)?.type!=='마을') return '마을에서만 노점을 열 수 있습니다.';
   if(name==='워프 포탈'){
