@@ -803,6 +803,7 @@ html[data-theme="dark"] .mon-card.mvp{background:#262114;} /* [스타일] 플랫
   /* 캐릭터 요약 스트립: 이름·직업·Lv | 제니 / HP·SP·EXP·JEXP 2열 */
   #left-panel{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr auto;border-right:none;border-bottom:1px solid var(--border-gold);overflow:visible;}
   #left-panel .char-portrait{grid-column:1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px;padding:4px 10px;border-bottom:none;background:none;}
+  #char-name.orc-face::before{content:'👹 ';}
   #left-panel .char-portrait > div:first-child{display:none !important;} /* 인라인 display 덮어씀 */
   #left-panel .zeny-row{grid-column:2;grid-row:1;border-bottom:none;background:none;padding:4px 10px;}
   #left-panel .bars-sec{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:0 10px 4px;border-bottom:none;background:none;}
@@ -1277,7 +1278,7 @@ body.work-mode p {
 "활":{"소형":100,"중형":100,"대형":75},
 "풍마수리검":{"소형":100,"중형":75,"대형":50},
 "총기":{"소형":100,"중형":100,"대형":100}}</script>
-<script id="db-status"     type="application/json">{"poison":{"name":"독","emoji":"☠","duration":10,"cssClass":"status-poison","desc":"HP가 25%까지 매초 감소, 자연회복 정지, VIT 방어력 25% 감소"},"stun":{"name":"스턴","emoji":"💫","duration":5,"cssClass":"status-stun","desc":"공격·스킬·아이템·회피 불가"},"freeze":{"name":"빙결","emoji":"🥶","duration":10,"cssClass":"status-freeze","desc":"행동 불능(맞으면 풀림), 몸이 수속성 1레벨, 방어력 절반, 마법방어력 25% 증가"},"stone":{"name":"석화","emoji":"🗿","duration":10,"cssClass":"status-stone","desc":"행동 불능(맞으면 풀림), 5초마다 HP 1% 감소, 몸이 지속성 1레벨, 방어력 절반, 마법방어력 25% 증가"},"stoneWait":{"name":"석화 진행","emoji":"🗿","duration":5,"cssClass":"status-stone","desc":"공격·스킬 불가, 시간이 끝나면 석화"},"curse":{"name":"저주","emoji":"👻","duration":10,"cssClass":"status-curse","desc":"물리 공격력 25% 감소, LUK 0"},"blind":{"name":"암흑","emoji":"🕶️","duration":10,"cssClass":"status-blind","desc":"명중률·회피율 25% 감소"},"silence":{"name":"침묵","emoji":"🤐","duration":10,"cssClass":"status-silence","desc":"스킬 사용 불가(평타만)"},"sleep":{"name":"수면","emoji":"💤","duration":10,"cssClass":"status-sleep","desc":"행동 불능(맞으면 풀림)"},"bleeding":{"name":"출혈","emoji":"🩸","duration":10,"cssClass":"status-bleeding","desc":"자연회복 정지, 10초마다 HP 200~799 감소(쓰러질 수 있음)"},"hallucination":{"name":"환각","emoji":"🌀","duration":30,"cssClass":"status-chaos","desc":"피해 숫자가 왜곡됩니다. 실제 피해량은 변하지 않습니다."},"chaos":{"name":"혼란","emoji":"🌀","duration":10,"cssClass":"status-chaos","desc":"방향 감각 상실(자동 전투에는 영향 없음)"}}</script>
+<script id="db-status"     type="application/json">{"poison":{"name":"독","emoji":"☠","duration":10,"cssClass":"status-poison","desc":"HP가 25%까지 매초 감소, 자연회복 정지, VIT 방어력 25% 감소"},"stun":{"name":"스턴","emoji":"💫","duration":5,"cssClass":"status-stun","desc":"공격·스킬·아이템·회피 불가"},"freeze":{"name":"빙결","emoji":"🥶","duration":10,"cssClass":"status-freeze","desc":"행동 불능(맞으면 풀림), 몸이 수속성 1레벨, 방어력 절반, 마법방어력 25% 증가"},"stone":{"name":"석화","emoji":"🗿","duration":10,"cssClass":"status-stone","desc":"행동 불능(맞으면 풀림), 5초마다 HP 1% 감소, 몸이 지속성 1레벨, 방어력 절반, 마법방어력 25% 증가"},"stoneWait":{"name":"석화 진행","emoji":"🗿","duration":5,"cssClass":"status-stone","desc":"공격·스킬 불가, 시간이 끝나면 석화"},"curse":{"name":"저주","emoji":"👻","duration":10,"cssClass":"status-curse","desc":"물리 공격력 25% 감소, LUK 0"},"blind":{"name":"암흑","emoji":"🕶️","duration":10,"cssClass":"status-blind","desc":"명중률·회피율 25% 감소"},"silence":{"name":"침묵","emoji":"🤐","duration":10,"cssClass":"status-silence","desc":"스킬 사용 불가(평타만)"},"sleep":{"name":"수면","emoji":"💤","duration":10,"cssClass":"status-sleep","desc":"행동 불능(맞으면 풀림)"},"bleeding":{"name":"출혈","emoji":"🩸","duration":10,"cssClass":"status-bleeding","desc":"자연회복 정지, 10초마다 HP 200~799 감소(쓰러질 수 있음)"},"orcish":{"name":"오크 얼굴","emoji":"👹","duration":1200,"cssClass":"status-chaos","desc":"얼굴만 변합니다. 능력치 변화 없음."},"hallucination":{"name":"환각","emoji":"🌀","duration":30,"cssClass":"status-chaos","desc":"피해 숫자가 왜곡됩니다. 실제 피해량은 변하지 않습니다."},"chaos":{"name":"혼란","emoji":"🌀","duration":10,"cssClass":"status-chaos","desc":"방향 감각 상실(자동 전투에는 영향 없음)"}}</script>
 <script id="db-exp"        type="application/json">[0,9,16,25,36,77,112,153,200,253,320,385,490,585,700,830,970,1120,1260,1420,1620,1860,1990,2240,2504,2950,3426,3934,4474,6889,7995,9174,10425,11748,13967,15775,17678,19677,21773,30543,34212,38065,42102,46323,53026,58419,64041,69892,75973,102468,115254,128692,142784,157528,178184,196300,215198,234879,255341,330188,365914,403224,442116,482590,536948,585191,635278,687211,740988,925400,1473746,1594058,1718928,1848355,1982340,2230113,2386162,2547417,2713878,3206160,3681024,4022472,4377024,4744680,5125440,5767272,6204000,6655464,7121664,7602600,9738720,11649960,13643520,18339300,23836800,35658000,48687000,58135000,99999998,99999999]</script>
 <script id="db-exp-high"   type="application/json">[0,10,18,28,40,85,123,168,220,278,400,481,613,731,875,1038,1213,1400,1575,1775,2268,2604,2786,3136,3506,4130,4796,5508,6264,9645,12392,14220,16159,18209,21649,24451,27401,30499,33748,47342,58160,64711,71573,78749,90144,99312,108870,118816,129154,174196,213220,238080,264150,291427,329640,363155,398116,434526,472381,610848,731828,806448,884232,965180,1073896,1170382,1270556,1374422,1481976,1850800,3389616,3666333,3953534,4251217,4559382,5129260,5488173,5859059,6241919,7374168,9570662,10458427,11380262,12336168,13326144,14994907,16130400,17304206,18516326,19766760,29216160,34949880,40930560,55017900,71510400,106974000,146061000,174405000,343210000,99999999]</script>
 <script id="db-job-exp"    type="application/json">{"nov":[0,10,18,28,40,91,151,205,268,340,999999999],"job1":[0,30,43,58,76,116,180,220,272,336,520,604,699,802,948,1125,1668,1937,2226,3040,3988,5564,6272,7021,9114,11473,15290,16891,18570,23229,28359,36478,39716,43088,52417,62495,78160,84175,90404,107611,125915,153941,191781,204351,248352,286212,386371,409795,482092,509596,999999999],"job2":[0,144,184,284,348,603,887,1096,1598,2540,3676,4290,4946,6679,9492,12770,14344,16005,20642,27434,35108,38577,42206,52708,66971,82688,89544,96669,117821,144921,174201,186677,199584,238617,286366,337147,358435,380376,447685,526989,610246,644736,793535,921810,1106758,1260955,1487304,1557657,1990632,2083386,999999999],"hnov":[0,11,20,31,44,100,166,226,295,374,999999999],"hjob1":[0,60,86,116,152,232,360,440,544,672,1040,1208,1398,1604,1896,2250,3336,3874,4452,6080,7976,11128,12544,14042,18228,28683,38225,42228,46425,58073,70898,91195,99290,107720,131043,156238,195400,210438,226010,269028,314788,384853,479453,510878,620880,715530,965928,1024488,1205230,1273990,999999999],"trans":[0,288,368,568,696,1206,1774,2192,3196,5080,7352,8580,9892,13358,18984,31925,35860,40013,51605,68585,87770,96443,105515,131770,167428,206720,223860,241673,294553,362303,479053,513362,548856,656197,787507,927154,985696,1046034,1231134,1449220,1678177,1773024,2182221,2534978,3043585,3782865,4461912,4672971,5971896,6250158,6875174,7562691,8318960,9150856,10065942,11877812,14015818,16538665,19515624,23028437,28094693,34275525,41816141,51015692,62239144,79666104,101972614,130524946,167071930,213852071,999999999]}</script>
@@ -7089,7 +7090,12 @@ function updateUI(){
   let p=G.player; if(!p)return; if(typeof syncBossRoom==='function') syncBossRoom(p); let s=calcStats(); p.maxHp=s.maxHp; p.maxSp=s.maxSp; p.hp=Math.min(p.hp,p.maxHp); p.sp=Math.min(p.sp,p.maxSp);
   if(G.silentMode) return; // [P0-02③] 무음 모드: 위 클램프는 계산 부작용이라 유지, DOM 갱신만 생략
   
-  if($('char-name')) $('char-name').textContent=p.name; 
+  const orcFace=!!p.statusEffects?.orcish;
+  const portrait=orcFace?'👹':DB.jobEmoji[JOB_NAME2CODE[normalizeJob(p.job)]]||'⚔️';
+  if($('char-name')){
+    $('char-name').textContent=p.name;
+    $('char-name').classList.toggle('orc-face',orcFace);
+  }
   if($('char-job')) {
     // 전승은 1회 한정이므로 횟수 표기 없이 칭호만 붙인다
     $('char-job').textContent = (p.rebirth ? '[전승] ' : '') + p.job;
@@ -7099,9 +7105,9 @@ function updateUI(){
   if($('map-info-disp')){ let md=getMap(G.currentMap)||{}; $('map-info-disp').textContent=(huntLevelLabel(md)?huntLevelLabel(md)+' | ':'')+(md.type||''); }
   if($('map-name-disp')) $('map-name-disp').textContent='🗺 '+((typeof mapLabel==='function')?mapLabel(G.currentMap):G.currentMap)+((typeof getZoneSuffix==='function')?getZoneSuffix():''); // [2-9] 구역 표시
   applyMapTint(); // [스타일] 맵 분위기 틴트
-  if($('char-emoji')) $('char-emoji').textContent=DB.jobEmoji[JOB_NAME2CODE[normalizeJob(p.job)]]||'⚔️'; 
+  if($('char-emoji')) $('char-emoji').textContent=portrait;
   { let f=document.getElementById('eq-doll-fig'), j=document.getElementById('eq-doll-job'); // [P1-13 v1.2] 장비창 인형
-    if(f) f.textContent=DB.jobEmoji[JOB_NAME2CODE[normalizeJob(p.job)]]||'⚔️'; if(j) j.textContent=`${p.job} · Lv.${p.baseLv}`; }
+    if(f) f.textContent=portrait; if(j) j.textContent=`${p.job} · Lv.${p.baseLv}`; }
   if($('zeny-disp')) $('zeny-disp').textContent=p.zeny.toLocaleString()+' z'; // [스타일] 천 단위 콤마
   
   // MaxHP/SP 장비/카드 보너스는 괄호로 표기 (예: 1520/1520 (+800))
@@ -9205,6 +9211,7 @@ const BUFF_DEFS = {
   silence:       { emoji:'🤐', name:'침묵',             cat:'negative', desc:'스킬 사용 불가' },
   sleep:         { emoji:'💤', name:'수면',             cat:'negative', desc:'행동 불능 (피격 시 해제)' },
   bleeding:      { emoji:'🩸', name:'출혈',             cat:'negative', desc:'자연회복 정지 · 10초마다 HP 200~799 감소' },
+  orcish: { emoji:'👹', name:'오크 얼굴', cat:'negative', desc:'리버스 오키쉬 · 능력치 변화 없음' },
   hallucination: { emoji:'🌀', name:'환각', cat:'negative', desc:'가짜 피해 숫자 표시 · 실제 피해는 그대로' },
   chaos:         { emoji:'🌀', name:'혼란',             cat:'negative', desc:'방향 감각 상실' },
   decAgi:        { emoji:'🐢', name:'민첩성 감소',      cat:'negative', desc:'AGI 감소' },
@@ -9236,7 +9243,7 @@ function renderStatusHUD(){
     const emoji=def.emoji||'✦', name=def.name||k;
     const seconds=val.turns, count=val.count;
     const sphere=k==='spiritSphere';
-    const short=val.short?val.short:sphere?'×'+val:count!=null?count+'회':seconds!=null?seconds+'초':'∞';
+    const short=val.short?val.short:sphere?'×'+val:count!=null?count+'회':k==='orcish'&&seconds>=60?Math.ceil(seconds/60)+'분':seconds!=null?seconds+'초':'∞';
     const details=val.details?val.details:sphere?val+'개':[
       count!=null?count+'회':'',seconds!=null?seconds+'초':''
     ].filter(Boolean).join(' · ');
@@ -10154,6 +10161,11 @@ function processTurn(){
   // ── 몬스터 턴 (runMonsterTurn — 슬라이스2 추출, 동작 불변) ──
   combatWorld.walkDelay=Math.max(0,(combatWorld.walkDelay||0)-s.aspdDelay);
   let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));
+  if(!dd&&!G.battles.length&&!p._cardWarp){
+    finishCombatRecord('monster_teleport');
+    updateUI(); if(G.autoHunt) scheduleTickAspd(600);
+    return;
+  }
   const rod=combatWorld.magicRod;
   if(rod&&(rod.left-=s.aspdDelay)<=0){
     delete combatWorld.magicRod;
@@ -10164,7 +10176,7 @@ function processTurn(){
   function runMonsterTurn(p, s){
   const fl=combatFlee(s,counterattackCount(mobsOnPlayer(p,G.battles))); let dd=false;
   for(const m of G.battles.slice()){ // 이번 차례에 불려 나온 부하는 다음 차례부터 움직인다
-    if(m.currentHp<=0) continue; // 사망 몬스터 공격 차단
+    if(m.currentHp<=0||!G.battles.includes(m)) continue; // 이미 철수한 부하도 건너뛴다
     m._clock=(m._clock||0)+s.aspdDelay; // 기술 대기와 강화 시간을 재는 이 몬스터의 시계. 방치 정산에서도 전투가 흐른 만큼 간다
     if(m._stopUntil&&!mobStopped(m)){
       delete m._stopUntil;
@@ -10220,6 +10232,11 @@ function processTurn(){
     const onHomun=typeof homunFaces==='function'&&homunFaces(p,m);
     const near=monsterInRange(m)||(onHomun&&homunNear(m));
     const foes={mobs:G.battles,foes:typeof homunActive==='function'&&homunActive(p)?2:1};
+    if(!mobSk&&mobTrappedHit(m,aiDecision,combatWorld.act)){
+      // 근접 교전에서 밀려난 직후에는 직전 공격 상태의 반응도 검사한다.
+      const chase=!m._trappedFromAttack||m.inflict.some(e=>e.chase&&e.when==='rude');
+      mobSk=rollMobInflict(m,chase,null,{...foes,events:['rude']});
+    }
     if(!mobSk&&events.length) mobSk=rollMobInflict(m,!near,null,{...foes,events});
     if(m._cast){ mobCastNotice(m,log); continue; }
     if(!near){
@@ -10263,8 +10280,9 @@ function processTurn(){
       let inf=mobSk||rollMobInflict(m,false,null,foes)||(m._cast||ac?null:rollOwnSkill(m)), took=0, byMagic=false;
       if(m._cast){ mobCastNotice(m,log); break; } // 시전을 시작하면 남은 타격을 멈춘다
       if(inf&&absorbSpell(p,combatWorld,m,inf,castDone?impactMs:s.aspdDelay,log)) continue;
+      if(inf?.warp){withdrawMonster(m,inf);break;}
       if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); if(inf.conceal){sightPulse(p,m);break;} continue; }
-      if(inf?.kind==='only'&&!inf.stop&&inf.se!=='hallucination') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
+      if(inf?.kind==='only'&&!inf.stop&&inf.se!=='hallucination'&&inf.se!=='orcish') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
       if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
       if(inf&&inf.kind==='only'){ castMobInflict(p,s,m,inf,DB,log); continue; } // 피해 없이 상태이상만 건다
       const canDodge=(!inf||inf.kind==='hit'&&!inf.sure)&&!playerHeldBy(p);
@@ -13814,7 +13832,7 @@ function showEditModal(){
     {label:'─ 속성 부여',    keys:['aspersio','flameLauncher','frostWeapon','lightningLoader','seismicWeapon']},
     {label:'─ 방어 버프',    keys:['endure','autoGuard','kyrie','safetyWall','devotion','defender','reflectShield','diamondBody','siegfried','godsBless','energyCoat','shrink','poisonReact','slowPoison']},
     {label:'─ 특수/회복',    keys:['sanctuary','richManKim','redemptio','resurrectBuff','spiritSphere','hiding','cloaking','cpHelm','cpShield','cpArmor','cpWeapon']},
-    {label:'─ 디버프',       keys:['poison','stun','freeze','stone','curse','blind','silence','sleep','bleeding','chaos','hallucination','confined']},
+    {label:'─ 디버프',       keys:['poison','stun','freeze','stone','curse','blind','silence','sleep','bleeding','chaos','hallucination','orcish','confined']},
   ];
   const _bOpts = _bGroups.map(g =>
     `<optgroup label="${g.label}">${g.keys.filter(k=>BUFF_DEFS[k]).map(k=>`<option value="${k}">${BUFF_DEFS[k].emoji} ${BUFF_DEFS[k].name}</option>`).join('')}</optgroup>`
@@ -14919,6 +14937,21 @@ function joinOpeningFollowers(boss,distance){
 function recallFollowers(boss){
   for(const m of bossFollowers(boss)) m.distance=boss.distance;
   log('👥 <b>'+boss.name+'</b>'+josa(boss.name,'이가')+' 부하를 곁으로 불러 모았습니다.',mobNoteClass(boss));
+}
+function withdrawMonster(m,skill){
+  const i=G.battles.indexOf(m);
+  if(i<0) return;
+  const reason=skill.when==='rude'?'접근과 반격이 막혀 ':skill.when==='화이어 월'?'화이어 월에 맞아 ':skill.hp?'HP '+skill.hp[1]+'% 이하에서 ':'';
+  log('✨ <b>['+m.name+'의 '+skill.skill+']</b> '+reason+'다른 곳으로 이동 · 처치 보상 없음','combat battle-event lg-detail');
+  recordCombatEvent('monster_teleport',{entityId:m.entityId,monster:m.name,skill:skill.skill});
+  G.battles.splice(i,1);
+  dismissBossFollowers(m);
+  const cast=G.combatWorld?.cast;
+  if(cast&&!SECOND_CASTS[cast.name]?.self&&!G.battles.some(x=>x.entityId===cast.id)){
+    log('['+cast.name+'] 시전 취소 · 대상 이탈','system battle-event');
+    G.combatWorld.cast=null;
+  }
+  if(G.battles.length) ensureCombatWorld();
 }
 function dismissBossFollowers(boss){
   const alive=bossFollowers(boss);
@@ -16083,7 +16116,7 @@ function showCombatSim() {
       }).join('');
 
       // 종합 판정
-      const deathPct = 100 - parseFloat(killRate);
+      const deathPct = r.deaths / r.total * 100;
       const hpNum    = parseFloat(avgHp);
       let verdict, vColor;
       if (deathPct > 10 || hpNum > 70)      { verdict = '❌ 위험 — 사냥터 변경 권장';       vColor = '#b71c1c'; }
@@ -16095,6 +16128,7 @@ function showCombatSim() {
         <b>📊 ${r.total}회 시뮬레이션 결과 — ${r.monName}</b>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;margin:8px 0;">
           <div>✅ 처치 성공 <b>${r.kills}회 (${killRate}%)</b></div>
+          ${r.escapes?'<div>✨ 몬스터 순간이동 '+r.escapes+'회</div>':''}
           <div>💀 사망 <b style="color:${r.deaths>0?'#c62828':'var(--text-dim)'};">${r.deaths}회 (${deathPct.toFixed(1)}%)</b></div>
           <div>⏱ 평균 소요 <b>${avgTurns}턴</b></div>
           <div>💚 평균 HP 소모 <b>${avgHp}%</b></div>
@@ -16209,7 +16243,7 @@ function showCombatSim() {
     const sL    = calcStats();
     const rates=weaponRates(sL,monBase);
     const critical=normalWeaponDamage(p,sL,monBase,p.statusEffects||{},DB,true).tot;
-    let res = { total:simN, kills:0, deaths:0, killTurns:0, totalHpSpent:0,
+    let res = { total:simN, kills:0, deaths:0, escapes:0, killTurns:0, totalHpSpent:0,
                 buckets:[0,0,0,0], monName:`${monBase.emoji||''}${monBase.name}` };
 
     for (let sim = 0; sim < simN; sim++) {
@@ -16220,7 +16254,8 @@ function showCombatSim() {
       let turns = 0;
       let dead = false;
 
-      while (mHp > 0 && !dead && turns < 300) {
+      let escaped=false;
+      while (mHp > 0 && !dead && !escaped && turns < 300) {
         turns++;
         // 플레이어 평타
         const outcome=approachFoe(attackClock,attackClock,sL.attackRange,sL.aspdDelay)?'miss':rollWeaponHit(rates);
@@ -16244,6 +16279,7 @@ function showCombatSim() {
         for (let ac = 0; ac < (cast&&cast!=='busy'?1:atkCount); ac++) {
           const e=cast&&cast!=='busy'?cast:rollMobInflict(foe,false)||(foe._cast||ac?null:rollOwnSkill(foe));
           if(foe._cast) break;
+          if(e?.warp){escaped=true;break;}
           if(e&&e.kind==='self'){ castMobSelf(foe,e,()=>{}); mHp=foe.currentHp; continue; }
           if(e&&(e.kind==='only'||e.fail&&Math.random()*100<e.fail)) continue;
           if((!e||e.kind==='hit'&&!e.sure)&&Math.random()*100>=(e?.hitPct?physicalHitRate(mobHit(foe),sL.flee,e.hitPct):mhRate)) continue;
@@ -16256,6 +16292,7 @@ function showCombatSim() {
 
       const hpSpent = (sL.maxHp - Math.max(0, plHp)) / sL.maxHp * 100;
       res.totalHpSpent += hpSpent;
+      if(escaped){res.escapes++;continue;}
       if (dead || turns >= 300) {
         res.deaths++;
       } else {

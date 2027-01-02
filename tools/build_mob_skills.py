@@ -147,6 +147,8 @@ def effect(name, lv, d):
     if name in ('NPC_EMOTION','NPC_EMOTION_ON'):
         return dict(skill='감정 표현' if name=='NPC_EMOTION' else '감정 전환', kind='self')
     if name == 'MO_BODYRELOCATION': return dict(skill='궁신탄영', kind='self', relocate=True, reach=at(d['range'],lv))
+    if name == 'AL_TELEPORT': return dict(skill='텔레포테이션', kind='self', warp=True)
+    if name == 'SA_REVERSEORCISH': return dict(skill='리버스 오키쉬', kind='only', se='orcish', secs=num(at(d['duration1'],lv)/1000))
     if name == 'NPC_HALLUCINATION': return dict(skill='환각', kind='only', se='hallucination', chance=lv*20, secs=num(at(d['duration2'],lv)/1000))
     if name == 'NPC_STOP': return dict(skill='스톱', kind='only', stop=num(at(d['duration1'],lv)/1000))
     if name in ('TF_HIDING', 'AS_CLOAKING', 'NPC_INVISIBLE'):
@@ -251,6 +253,7 @@ def entry(row, defs, skipped=None):
     elif cond == 'myhpinrate': when['hp'] = [int(cv), int(v1)]
     elif cond == 'friendhpltmaxrate': when['ally'] = int(cv)
     elif cond == 'attackpcge': when['crowd'] = int(cv)
+    elif cond == 'rudeattacked' and name == 'AL_TELEPORT': when['when'] = 'rude'
     elif cond == 'longrangeattacked': when['when'] = 'far'
     elif cond == 'casttargeted': when['when'] = 'cast'
     elif cond == 'skillused' and cv in USED_ON: when['when'] = USED_ON[cv]

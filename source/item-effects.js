@@ -1341,7 +1341,7 @@ function applyMobStatus(m, key, opt) {
 // ══ 몬스터가 플레이어에게 거는 상태이상 ══════════════════════════════════
 // 기술·확률·재사용 대기는 db-monsters.json의 inflict(tools/build_mob_skills.py가 원작 mob_skill_db에서 만든다).
 // 플레이어 상태는 p.statusEffects[키] = {turns:남은 초, max:건 초}이고, 실제 시간으로 1초씩 준다.
-var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos', 'hallucination'];
+var PLAYER_BAD_KEYS = ['poison', 'stun', 'freeze', 'stone', 'stoneWait', 'curse', 'blind', 'silence', 'sleep', 'bleeding', 'chaos', 'hallucination', 'orcish'];
 var PLAYER_HOLD_KEYS = ['stun', 'sleep', 'freeze', 'stone'];   // 공격·스킬·아이템·회피 모두 불가
 function playerBad(DB, k) { return (DB && DB.statusEffects && DB.statusEffects[k]) || { name: k, emoji: '⚠️' }; }
 function playerHeldBy(p) {
@@ -1529,6 +1529,16 @@ function castMobSelf(m, e, log, random) {
   return amount;
 }
 // 맞은 뒤나 시전을 시작할 때만 쓰는 기술의 계기. act는 이번 차례 내 행동 {name, far, hit:Map(몬스터→피해)}
+// 접근과 반격이 모두 불가능한 채 두 번 맞은 경우만 판정한다.
+function mobTrappedHit(m,ai,act){
+  if(!(act?.hit.get(m)>0)||!m.inflict?.some(e=>e.when==='rude')) return false;
+  if(monsterInRange(m)||(ai.canMove&&mobCanApproach(m))){m._trappedHits=0;return false;}
+  if(!m._trappedHits) m._trappedFromAttack=m.aiState==='engaged';
+  m._trappedHits=(m._trappedHits||0)+1;
+  if(m._trappedHits<2) return false;
+  m._trappedHits=0;
+  return true;
+}
 function mobEvents(m, world) {
   var act = world && world.act, cast = world && world.cast, out = [];
   if (act && act.hit.get(m) > 0) { if (act.name) out.push(act.name); if (act.far) out.push('far'); }
@@ -1598,6 +1608,14 @@ function incomingNumber(p,d){
   return '🌀 환각 '+(value%[10,100,1000,10000,32767][digit%5])+' · 실제 '+actual;
 }
 function castMobInflict(p, s, m, e, DB, log, random) {
+  if(e.se==='orcish'){
+    const effects=p.statusEffects||(p.statusEffects={});
+    if(!PLAYER_BAD_KEYS.some(k=>effects[k])) p._badAt=Date.now();
+    const refresh=!!effects.orcish;
+    effects.orcish={turns:e.secs,max:e.secs};
+    log('👹 <b>['+m.name+'의 리버스 오키쉬]</b> '+(refresh?'오크 얼굴 지속시간 갱신':'오크 얼굴로 변신')+' · '+e.secs/60+'분 · 능력치 변화 없음','warning battle-event');
+    return e.secs;
+  }
   if(e.se==='hallucination'){
     const tag='🌀 <b>['+m.name+'의 환각]</b> ';
     const se=p.statusEffects||(p.statusEffects={});
@@ -1672,6 +1690,7 @@ function tickPlayerBad(p, DB, log, inBattle, random, now=Date.now(), onBleed) {
     keys.forEach(function (k) {
       if (--se[k].turns > 0) return;
       if (k === 'stoneWait') { se.stone = { turns: se[k].stone, max: se[k].stone }; log('🗿 <b>[석화]</b> 몸이 돌로 굳었습니다!', 'warning'); }
+      else if(k==='orcish') log('✨ [리버스 오키쉬] 원래 얼굴로 돌아왔습니다.','system battle-event');
       else log(playerBad(DB, k).emoji + ' <b>[' + playerBad(DB, k).name + ']</b> 상태가 풀렸습니다.', k==='hallucination'?'system battle-event':'system');
       delete se[k];
     });
