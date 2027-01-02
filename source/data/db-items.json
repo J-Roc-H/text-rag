@@ -14790,11 +14790,9 @@
   "오를레앙의 제복": {
     "type": "갑옷",
     "emoji": "🧥",
-    "desc": "오를레앙 가문의 제복. 변동 캐스팅 +15% ※ 아직 작동 안 함: 캐스팅 중단 없음",
+    "desc": "오를레앙 가문의 제복. 변동 캐스팅 +15% / 피격 시 시전 중단 방지",
     "castReduction": -0.15,
-    "notWorking": [
-      "캐스팅 중단 없음"
-    ],
+    "noCastCancel": true,
     "def": 2,
     "slots": 1,
     "buy": 20,
@@ -14802,7 +14800,27 @@
     "reqLv": 55,
     "weight": 30,
     "weightSrc": "csv",
-    "upperJobs": ["JOB_HSWD", "JOB_HMG", "JOB_HARC", "JOB_HACO", "JOB_HTHF", "JOB_HMER", "JOB_LKN", "JOB_PAL", "JOB_HWZ", "JOB_PRF", "JOB_SNP", "JOB_MIN", "JOB_GYP", "JOB_HPR", "JOB_CHP", "JOB_SIN", "JOB_STK", "JOB_WHS", "JOB_CRT"]
+    "upperJobs": [
+      "JOB_HSWD",
+      "JOB_HMG",
+      "JOB_HARC",
+      "JOB_HACO",
+      "JOB_HTHF",
+      "JOB_HMER",
+      "JOB_LKN",
+      "JOB_PAL",
+      "JOB_HWZ",
+      "JOB_PRF",
+      "JOB_SNP",
+      "JOB_MIN",
+      "JOB_GYP",
+      "JOB_HPR",
+      "JOB_CHP",
+      "JOB_SIN",
+      "JOB_STK",
+      "JOB_WHS",
+      "JOB_CRT"
+    ]
   },
   "디바인 클로스": {
     "type": "갑옷",
@@ -15499,7 +15517,7 @@
   "아후라 마즈다": {
     "type": "방패",
     "emoji": "☀️",
-    "desc": "신화 속 최강의 방패. 모든 능력치 +50 / MDEF +99 / Max HP +200% / 스킬에 젬스톤을 쓰지 않음 / 방패가 부서지지 않음 / 인간형에게 받는 피해 -95% / 근접 물리 피해의 100% 반사 / 몬스터 정보 Lv.1 사용 가능 / 풀 스트립 Lv.5 사용 가능 / 마법력 증폭 Lv.10 사용 가능 ※ 아직 작동 안 함: 풀 케미컬 프로텍션 스킬 사용, 이동 속도 증가, 피격 경직 없음",
+    "desc": "신화 속 최강의 방패. 모든 능력치 +50 / MDEF +99 / Max HP +200% / 스킬에 젬스톤을 쓰지 않음 / 방패가 부서지지 않음 / 피격 경직 없음 / 인간형에게 받는 피해 -95% / 근접 물리 피해의 100% 반사 / 몬스터 정보 Lv.1 사용 가능 / 풀 스트립 Lv.5 사용 가능 / 마법력 증폭 Lv.10 사용 가능 ※ 아직 작동 안 함: 풀 케미컬 프로텍션 스킬 사용, 이동 속도 증가",
     "str": 50,
     "agi": 50,
     "vit": 50,
@@ -15519,10 +15537,10 @@
     },
     "maxHpPct": 200,
     "noGemstone": true,
+    "noWalkDelay": true,
     "notWorking": [
       "풀 케미컬 프로텍션 스킬 사용",
-      "이동 속도 증가",
-      "피격 경직 없음"
+      "이동 속도 증가"
     ],
     "def": 100,
     "slots": 0,
@@ -18169,21 +18187,19 @@
   "올인원 반지": {
     "type": "Accessory",
     "emoji": "💍",
-    "desc": "모든 것을 담은 반지. 모든 능력치 +1 / 변동 캐스팅 +10% / 힐 Lv.1 사용 가능 / 텔레포트 Lv.1 사용 가능 ※ 아직 작동 안 함: 캐스팅 중단 없음",
+    "desc": "모든 것을 담은 반지. 모든 능력치 +1 / 변동 캐스팅 +10% / 피격 시 시전 중단 방지 / 힐 Lv.1 사용 가능 / 텔레포트 Lv.1 사용 가능",
     "str": 1,
     "agi": 1,
     "vit": 1,
     "int": 1,
     "dex": 1,
     "luk": 1,
+    "noCastCancel": true,
     "castReduction": -0.1,
     "grantSkill": {
       "힐": 1,
       "텔레포트": 1
     },
-    "notWorking": [
-      "캐스팅 중단 없음"
-    ],
     "def": 0,
     "slots": 0,
     "buy": 20,
@@ -26581,11 +26597,9 @@
     "emoji": "🃏",
     "target": "신발",
     "prefix": "베어러즈",
-    "desc": "Max HP -25% ※ 아직 작동 안 함: 피격 경직 없음",
+    "desc": "Max HP -25% / 피격 경직 없음",
     "maxHpPct": -25,
-    "notWorking": [
-      "피격 경직 없음"
-    ],
+    "noWalkDelay": true,
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -28175,14 +28189,12 @@
     "emoji": "🃏",
     "target": "Accessory",
     "prefix": "스펠 플로우",
-    "desc": "변동 캐스팅 +30% / 화이어 월 피해 +5% ※ 아직 작동 안 함: 캐스팅 중단 없음",
+    "desc": "변동 캐스팅 +30% / 피격 시 시전 중단 방지 / 화이어 월 피해 +5%",
     "castReduction": -0.3,
+    "noCastCancel": true,
     "skillDmg": {
       "화이어 월": 5
     },
-    "notWorking": [
-      "캐스팅 중단 없음"
-    ],
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -31142,11 +31154,9 @@
     "emoji": "🃏",
     "target": "Accessory",
     "suffix": "언더 어 캐스트",
-    "desc": "변동 캐스팅 +25% ※ 아직 작동 안 함: 캐스팅 중단 없음",
+    "desc": "변동 캐스팅 +25% / 피격 시 시전 중단 방지",
+    "noCastCancel": true,
     "castReduction": -0.25,
-    "notWorking": [
-      "캐스팅 중단 없음"
-    ],
     "buy": 0,
     "sell": 10,
     "weight": 10,
@@ -40899,11 +40909,11 @@
   "풍마수리검 명정": {
     "type": "무기",
     "emoji": "✴️",
-    "desc": "고요한 마음으로 던지는 풍마수리검. 무기가 부서지지 않음 ※ 아직 작동 안 함: 풍마수리검 던지기 피해 증가, 캐스팅 중단 없음",
+    "desc": "고요한 마음으로 던지는 풍마수리검. 무기가 부서지지 않음 / 피격 시 시전 중단 방지 ※ 아직 작동 안 함: 풍마수리검 던지기 피해 증가",
     "unbreakWeapon": true,
+    "noCastCancel": true,
     "notWorking": [
-      "풍마수리검 던지기 피해 증가",
-      "캐스팅 중단 없음"
+      "풍마수리검 던지기 피해 증가"
     ],
     "buy": 20,
     "sell": 10,

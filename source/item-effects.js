@@ -276,6 +276,11 @@ function collectItemEffects(p, DB, parseItem, sets) {
       fx.combat[key] = (fx.combat[key] || []).concat(it[key]);
       ledger({ source: source, sourceType: sourceType, type: 'combat', key: key, value: it[key], active: true });
     });
+    for (const key of ['noCastCancel','noWalkDelay']) {
+      if (!it[key]) continue;
+      fx.combat[key]=true;
+      ledger({source,sourceType,type:'combat',key,value:true,active:true});
+    }
     if (it.intravision) {
       fx.combat.intravision=true;
       ledger({source,sourceType,type:'combat',key:'intravision',value:true,active:true});
@@ -2163,6 +2168,68 @@ function physicalHitRate(hit,flee,...pct) {
   return Math.max(5,Math.min(100,pct.reduce((rate,v)=>rate+Math.trunc(rate*(v||0)/100),80+(hit||0)-(flee||0))));
 }
 // 세 번째 적부터 기본·장비 회피만 10%씩 감소. 직접 더하는 스킬은 보호한다.
+// pre-re skill_db CastCancel:false 중 시전 시간이 있는 등록 스킬
+const CAST_THROUGH_HIT=new Set(['볼링 배쉬','브랜디쉬 스피어','차지 애로우','그랜드 크로스','축기','침투경','탄지신통','금강불괴','스트립 헬름']);
+function castGuard(s,name){
+  if(CAST_THROUGH_HIT.has(name)) return '스킬 자체 보호';
+  if(!s.itemEffects?.combat?.noCastCancel) return '';
+  return s.itemEffects.ledger?.find(x=>x.active&&x.key==='noCastCancel')?.source||'장비';
+}
+function playerHitMotion(world,p,s,m,log,record){
+  const c=world.cast;
+  if(c){
+    const guard=castGuard(s,c.name);
+    if(!guard){
+      world.cast=null;
+      record('cast_interrupted',{skill:c.name,monster:m.name,sp:0});
+      log('💥 <b>['+c.name+']</b> '+m.name+' 피격으로 시전 중단 · SP 소모 없음','system battle-event');
+    }else if(!c.guardShown){
+      c.guardShown=true;
+      log('🛡️ ['+guard+'] 피격에도 '+c.name+' 시전 유지','combat battle-event lg-detail');
+    }
+  }
+  if(s.itemEffects?.combat?.noWalkDelay) return;
+  const endure=p.statusEffects?.endure;
+  if(endure){
+    endure.count=(endure.count??7)-1;
+    if(!endure.count){
+      delete p.statusEffects.endure;
+      log('🔷 [인듀어] 7회 피격으로 경직 방지 종료','system battle-event');
+    }
+    return;
+  }
+  // 피격 경직은 이동에만 적용. 다음 피격은 남은 경직을 갱신한다.
+  world.walkDelay=Math.max(400,Math.min(800,800-4*(s.agi||0)));
+}
+function weaponReach(p,eye=p.skills?.['독수리의 눈']||0){
+  if(p.weaponType==='활') return (p.equip?.['무기']?.startsWith('리피팅 크로스 보우')?9:5)+eye;
+  return p.weaponType==='창'?3:1;
+}
+function arrowReach(name,eye=0){
+  if(name==='블리츠 비트') return 5+eye;
+  if(name==='샤프 슈팅'||name==='애로우 리펠') return 9;
+  return 9+eye;
+}
+// 한 축의 교전 거리. 고른 적에게 접근하며 실제로 걷는 동안은 공격하지 않는다.
+function approachFoe(world,m,reach,ms,freeLv=0){
+  const old=m.distance||1;
+  if(old<=reach) return false;
+  const step=freeLv?Math.floor(150*(175-5*freeLv)/100):150;
+  const credit=world.walkTarget===m.entityId?world.walkMs||0:0;
+  const elapsed=credit+Math.max(0,ms-(world.walkDelay||0));
+  world.walkTarget=m.entityId;
+  m.distance=Math.max(reach,old-Math.floor(elapsed/step));
+  world.walkMs=m.distance===reach?0:elapsed%step;
+  return true;
+}
+function freeCastAttack(c,lv,ms){
+  // pre-re status.cpp의 공격 간격 보정. 시전 시계는 평타와 따로 흐른다.
+  const interval=ms+Math.floor((2000-ms)*(50-5*lv)/100);
+  c.attackMs=(c.attackMs||0)+ms;
+  if(c.attackMs<interval) return false;
+  c.attackMs-=interval;
+  return true;
+}
 function monsterInRange(m){
   return (m.distance||1)<=Math.max(1,m.range||1);
 }

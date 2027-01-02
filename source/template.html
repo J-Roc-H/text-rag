@@ -2213,10 +2213,10 @@ const DB_SKILLS = {
   t.softDef = Math.max(0, t.softDef - more*5);
   return {msg:`😤 <b>[프로보크 Lv.${slv}]</b> 도발! 적 DEF -${slv*3}, SoftDEF -${slv*5}!`, type:'system'};
 }},
-"인듀어":{ rank:1, job:"JOB_SWD", type:"버프", buffKey:"endure", maxLv:10, spCost:(l)=>10, req:{"프로보크":5}, emoji:"🛡️", desc:"일정 시간 동안 경직 무시 및 MDEF 상승.", effect(p,s,t,slv){
+"인듀어":{ rank:1, job:"JOB_SWD", type:"버프", buffKey:"endure", maxLv:10, spCost:(l)=>10, req:{"프로보크":5}, emoji:"🛡️", desc:"10~37초 동안 최대 7회 피격 경직 방지. MDEF +Lv. 시전 중단은 막지 않습니다.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
-  p.statusEffects.endure={turns:10+slv*5, mdef:slv*3};
-  return {msg:`🛡️ <b>[인듀어 Lv.${slv}]</b> 경직 무시! MDEF +${slv*3} (${10+slv*5}턴)`, type:'level-up'};
+  p.statusEffects.endure={turns:7+slv*3, mdef:slv, count:7};
+  return {msg:`🛡️ <b>[인듀어 Lv.${slv}]</b> 피격 경직 7회 방지 · MDEF +${slv} (${7+slv*3}초)`, type:'level-up'};
 }},
 
 // ══════════════════════════════════════════════
@@ -2282,7 +2282,7 @@ const DB_SKILLS = {
   p.sp-=loss;
   return {msg:`❌ [캐스트 캔슬] ${c.name} 시전 취소 · 주문 SP -${loss} · 취소 비용`,type:'combat',cancelLoss:loss};
 }},
-"프리 캐스트":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, req:{"캐스트 캔슬":1}, emoji:"🏃", desc:"현재 효과 미적용 · 캐스팅 중 이동·물리 공격 가능. 다음 스킬의 선행 조건에는 반영됩니다.", effect:null },
+"프리 캐스트":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, req:{"캐스트 캔슬":1}, emoji:"🏃", desc:"주문 시전 중 적에게 접근하고 평타를 칩니다. 레벨이 높을수록 빨라집니다. 피격 시 시전은 끊길 수 있습니다.", effect:null },
 "매직 로드":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:2, req:{"어드밴스드 북":4}, emoji:"🔵", desc:"0.4~1.2초 동안 자신에게 오는 단일 대상 마법을 막고 주문 SP의 20~100%를 흡수합니다.", effect(p,s,t,slv){
   ensureCombatRecord();
   const left=rodDuration(slv);
@@ -2308,7 +2308,7 @@ const DB_SKILLS = {
 // ── [Rank 1] 궁수 스킬 ──
 // ══════════════════════════════════════════════
 "올빼미의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, emoji:"🦉", desc:"레벨마다 DEX +1. 활 공격력과 명중이 함께 오릅니다.", effect:null },
-"독수리의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, req:{"올빼미의 눈":3}, emoji:"🦅", desc:"명중 +Lv.", effect:null },
+"독수리의 눈":{ rank:1, job:"JOB_ARC", type:"패시브", maxLv:10, spCost:0, req:{"올빼미의 눈":3}, emoji:"🦅", desc:"레벨당 명중 +1, 활 평타와 더블 스트레이핑·애로우 샤워·차지 애로우·블리츠 비트·팬타즈믹 애로우의 사거리 +1칸.", effect:null },
 "더블 스트레이핑":{ rank:1, job:"JOB_ARC", type:"액티브", bowShot:true, damageType:"physical", maxLv:10, spCost:(l)=>12, emoji:"🏹", desc:"활과 화살 1개로 두 번 타격합니다. 한 타당 ATK 100~190%.", effect(p,s,t,slv){
   if(!skillHits('더블 스트레이핑',s,t,slv)) return missed('더블 스트레이핑');
   let d=elemDmg(DB,p.weaponElement,t,physicalCardDamage(skillAttack(p,s,t,DB)*(90+slv*10)/100,t,farShot(s),t.softDef,t.def,true))*2;
@@ -6331,7 +6331,8 @@ function calcStats(playerOverride){
   const agiCut=(se.decAgi?.v||0)+(se.quagmire?.v||0), dexCut=se.quagmire?.v||0; // 몬스터가 건 민첩성 감소·콰그마이어
   if(se.agility)       { bonus.agi+=(se.agility.agi||0); bonus.aspd+=(se.agility.aspd||0); }
   if(se.angelus)       { bonus.def+=(se.angelus.def||0); }
-  if(se.endure)        { bonus.mdef+=(se.endure.mdef||0); }
+  if(fx.combat.noWalkDelay) bonus.mdef++;
+  else if(se.endure) bonus.mdef+=(se.endure.mdef||0);
   if(se.gloria)        { bonus.luk+=(se.gloria.luk||0); }
   if(se.concentration) { bonus.agi+=(se.concentration.agi||0); bonus.dex+=(se.concentration.dex||0); }
   if(se.warDrum)       { bonus.def+=(se.warDrum.def||0); }
@@ -6725,6 +6726,7 @@ function calcStats(playerOverride){
     // 소지/무게
     maxWeight, carriedWeight, weightRatio, weightNoRegen, weightNoAutoSkill,
     // 무기 특성
+    attackRange:weaponReach(p,passive['독수리의 눈']||0),
     mastery, sphereAtk:(se.spiritSphere||0)*3, isRangedWeapon, usesArrow, arrowName, arrowAtk, weaponElementOnly, doubleAtkRate, daggerDoubleLv:p.weaponType==='단검'?daLv:0, pecoRider,
     // 호환성
     matk:totalMAtk, atk:baseAtk, softDef, mdef:hardMDef,
@@ -7397,7 +7399,12 @@ function updateActionStatus(stats){
     if(left>0) parts.push('🪤 '+world.trap.name+' 대기 · '+left+'초');
   }
   if(st==='hunt'&&G.combatWorld?.gravity) parts.push('중력장 유지 · '+G.combatWorld.gravity.left+'초');
-  if(st==='hunt'&&cast) parts.push(`<b>${cast.name} 시전 중 · ${(cast.left/1000).toFixed(1)}초</b>`);
+  if(st==='hunt'&&cast){
+    const guard=castGuard(stats||calcStats(),cast.name);
+    parts.push(`<b>${cast.name} 시전 중 · ${(cast.left/1000).toFixed(1)}초</b>`);
+    parts.push(guard?'피격 보호 · '+airshipEsc(guard):'피격 시 중단');
+    if(getEffectiveSkills(p,stats||calcStats())['프리 캐스트']) parts.push('프리 캐스트 · 이동·평타 가능');
+  }
   else if(st==='hunt'&&world?.delayMs>0) parts.push(`스킬 대기 ${(world.delayMs/1000).toFixed(1)}초`);
   const hint=world?.skillHint;
   if(st==='hunt'&&hint&&target?.entityId===hint.id)
@@ -8153,6 +8160,7 @@ function renderMonsters(){
   if(!visible.length){ml.innerHTML=h;return;}
   const {chance}=weaponRates(stats,target);
   const aim=stats.usesArrow&&!stats.arrowName?'화살 없음':'평타 명중 '+chance+'%';
+  if(stats.usesArrow) h+='<div class="target-line">거리 '+(target.distance||1)+'칸 · 내 활 사거리 '+stats.attackRange+'칸</div>';
   h+=`<div class="target-line"><div class="hit-link"><button type="button" onclick="showHitDetails()">피해 계산</button><span><span class="hit-name">${target.name} · </span>${[target.race,target.size,aim].filter(Boolean).join(' · ')}</span></div>`;
   h+=matchupLine(G.player,stats,target);
   const last=lastSkillMatchup.get(target);
@@ -8173,7 +8181,7 @@ function renderMonsters(){
     let meta=`Lv.${m.lv||'?'} · ${eIco}${eStr.replace('속성','')}${m.elementLv||''} · ${(m.size||'?')} · ${m.race||'?'}`;
     const ai=evaluateMonsterAi(m), cells=m.distance||1;
     const waiting=!ai.canCounterattack||!monsterAlert(m,ai)||mobHeldBy(m)||m.statusEffects?.stoneWait>0;
-    const state=waiting?'대기':!monsterInRange(m)?(ai.canMove&&mobCanApproach(m)?'접근':'정지'):cells>1?'사거리 안':'';
+    const state=waiting?'대기':!monsterInRange(m)?(ai.canMove&&mobCanApproach(m)?'접근':'정지'):cells>1?'적 공격 가능':'';
     const dist=state?'<span class="mon-dist">'+state+(cells>1?' '+cells+'칸':'')+'</span>':'';
     h+=`<div class="mon-card${m===target?' active':''}${m.isMvp?' mvp':''}${i>=3?' mon-extra':''}"><div class="mon-emoji">${m.emoji}</div><div class="mon-info"><div class="mon-name">${m.name}${m.isMvp||m.bossType?` <span class="mvp-badge">👑${m.isMvp?'MVP':m.bossType}</span>`:''}${mobStatusBadges(m)}</div>${dist}<div class="mon-meta">${meta}</div><div class="mon-hp-track"><div class="mon-hp-fill" style="width:${pct}%"></div></div><div class="mon-hp-txt">${m.currentHp}/${m.hp}</div></div></div>`;
   });
@@ -9626,6 +9634,18 @@ function processTurn(){
       const pending=combatWorld.cast;
       const breakerMs=skillTiming('스펠 브레이커',1,s).cast;
       let pick = pickPlayerSkill(p, s);
+      function approach(reach,freeLv=0){
+        const old=t.distance||1;
+        if(!approachFoe(combatWorld,t,reach,s.aspdDelay,freeLv)) return false;
+        const action=freeLv?'프리 캐스트':'접근';
+        const change=old===t.distance?(combatWorld.walkDelay?'피격 경직':'이동 중')+' · 거리 '+old+'칸':old+' → '+t.distance+'칸';
+        log('👣 ['+action+'] '+t.name+' · '+change+' (사거리 '+reach+'칸)','combat battle-event lg-detail');
+        return true;
+      }
+      if(pick&&(DB.skills[pick].bowShot||pick==='블리츠 비트')&&approach(arrowReach(pick,effSkills['독수리의 눈']))){
+        if(manualOverride) G.pendingManualOverride=manualOverride;
+        pick=null; sUsed=true;
+      }
       if(pending){
         sUsed=true;
         if(!pending.left){
@@ -9976,6 +9996,13 @@ function processTurn(){
         if(_endTurnIfBattlesEmpty()) return;
       }
 
+      const freeLv=effSkills['프리 캐스트']||0;
+      const free=freeLv&&pending?.left>0&&combatWorld.cast===pending&&!t.conceal;
+      if(free&&!approach(s.attackRange,freeLv)&&freeCastAttack(pending,freeLv,s.aspdDelay)){
+        sUsed=false;
+        log('🏃 [프리 캐스트] '+pending.name+' 시전 중 평타','combat battle-event lg-detail');
+      }
+      if(!sUsed&&!free&&approach(s.attackRange)) sUsed=true;
       if(s.arrowName) G.lastArrowWarning=0;
       if(!sUsed&&s.usesArrow&&!s.arrowName){
         const now=Date.now();
@@ -10116,6 +10143,7 @@ function processTurn(){
   }
   if(_endTurnIfBattlesEmpty()) return;
   // ── 몬스터 턴 (runMonsterTurn — 슬라이스2 추출, 동작 불변) ──
+  combatWorld.walkDelay=Math.max(0,(combatWorld.walkDelay||0)-s.aspdDelay);
   let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));
   const rod=combatWorld.magicRod;
   if(rod&&(rod.left-=s.aspdDelay)<=0){
@@ -10316,6 +10344,7 @@ function processTurn(){
           poisonReactCounter(p,s,m,DB,log,mdg);
           triggerCardHurt(p, s, m, DB, log, mdg, 'physical'); }
         if(took>0){ wakePlayer(p,DB,log);
+          playerHitMotion(combatWorld,p,s,m,log,recordCombatEvent);
           if(!byMagic&&m._weaponBreaker?.until>(m._clock||0)) breakGear(p,s,'무기',m._weaponBreaker.chance,log);
           if(inf&&p.hp>0) castMobInflict(p,s,m,inf,DB,log); }
         if(p.hp<=0){dd=true;break;} 
@@ -16142,7 +16171,7 @@ function showCombatSim() {
       </table>
     </div>
     <div style="margin-top:6px;font-size:11px;color:var(--text-dim);">
-      💡 크기·속성 보정 반영 &nbsp;|&nbsp; 버팀타수 = 내 HP ÷ 몬스터 평균피해 &nbsp;|&nbsp; 스킬·포션 미반영 순수 평타 기준
+      💡 크기·속성 보정 반영 &nbsp;|&nbsp; 버팀타수 = 내 HP ÷ 몬스터 평균피해 &nbsp;|&nbsp; 평타 기준 · 스킬·포션·피격 경직 제외
     </div>`;
   }
 
@@ -16180,7 +16209,7 @@ function showCombatSim() {
       while (mHp > 0 && !dead && turns < 300) {
         turns++;
         // 플레이어 평타
-        const outcome=rollWeaponHit(rates);
+        const outcome=approachFoe(attackClock,attackClock,sL.attackRange,sL.aspdDelay)?'miss':rollWeaponHit(rates);
         if(outcome!=='miss'){
           const isC=outcome==='crit';
           let dmg=isC?critical:normalWeaponDamage(p,sL,monBase,p.statusEffects||{},DB,false,Math.random).tot;
