@@ -2275,19 +2275,22 @@ const DB_SKILLS = {
 // ── [Rank 2] 세이지 스킬 ──
 // ══════════════════════════════════════════════
 "어드밴스드 북":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, emoji:"📗", desc:"책 피해 +3×Lv, 책 공격속도 +0.5×Lv%.", effect:null },
-"캐스트 캔슬":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:2, cooldown:500, req:{"어드밴스드 북":2}, emoji:"❌", desc:"자신의 캐스팅을 즉시 취소. SP 페널티 없음.", effect(p,s,t,slv){
-  return {msg:`❌ <b>[캐스트 캔슬]</b> 캐스팅 취소.`, type:'system'};
+"캐스트 캔슬":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:2, req:{"어드밴스드 북":2}, emoji:"❌", desc:"시전 중인 내 주문을 취소합니다. 주문 SP의 90~10%와 취소 비용을 소모합니다.", effect(p,s,t,slv){
+  const c=G.combatWorld.cast;
+  G.combatWorld.cast=null;
+  const loss=Math.min(p.sp,Math.floor(skillSpCost(DB.skills[c.name],c.lv,s)*(11-2*slv)/10));
+  p.sp-=loss;
+  return {msg:`❌ [캐스트 캔슬] ${c.name} 시전 취소 · 주문 SP -${loss} · 취소 비용`,type:'combat',cancelLoss:loss};
 }},
 "프리 캐스트":{ rank:2, job:"JOB_SGE", type:"패시브", maxLv:10, spCost:0, req:{"캐스트 캔슬":1}, emoji:"🏃", desc:"캐스팅 중 이동·물리 공격 가능.", effect:null },
-"매직 로드":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:2, cooldown:1000, req:{"어드밴스드 북":4}, emoji:"🔵", desc:"날아오는 타겟팅 마법을 흡수해 SP로 변환.", effect(p,s,t,slv){
-  let recover=slv*15;
-  p.sp=Math.min(p.maxSp,p.sp+recover);
-  return {msg:`🔵 <b>[매직 로드 Lv.${slv}]</b> 마법 흡수! SP +${recover}`, type:'heal'};
+"매직 로드":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:2, req:{"어드밴스드 북":4}, emoji:"🔵", desc:"0.4~1.2초 동안 자신에게 오는 단일 대상 마법을 막고 주문 SP의 20~100%를 흡수합니다.", effect(p,s,t,slv){
+  ensureCombatRecord();
+  const left=rodDuration(slv);
+  ensureCombatWorld().magicRod={lv:slv,left,absorbed:0};
+  return {msg:`🔵 [매직 로드 Lv.${slv}] 단일 마법 흡수 대기 · ${left/1000}초`,type:'combat'};
 }},
-"스펠 브레이커":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:(l)=>10, cooldown:2000, req:{"매직 로드":1}, emoji:"💥", desc:"적의 캐스팅 강제 중단. 적 SP 흡수.", effect(p,s,t,slv){
-  let steal=Math.floor((t.hp||100)*0.05*slv);
-  p.sp=Math.min(p.maxSp,p.sp+steal);
-  return {msg:`💥 <b>[스펠 브레이커 Lv.${slv}]</b> 주문 차단! SP +${steal} 흡수!`, type:'system'};
+"스펠 브레이커":{ rank:2, job:"JOB_SGE", type:"액티브", maxLv:5, spCost:10, req:{"매직 로드":1}, emoji:"💥", desc:"시전 중인 적 마법을 차단해 주문 SP의 0~100%를 흡수합니다. 보스 성공률 10%. 5레벨은 적 최대 HP의 2% 피해·1% 회복.", effect(p,s,t,slv){
+  return breakSpell(p,t,slv);
 }},
 "오토 스펠":{ rank:2, job:"JOB_SGE", type:"버프", buffKey:"autoSpell", maxLv:10, spCost:(l)=>35, cooldown:8000, req:{"프리 캐스트":4}, emoji:"✨", desc:"평타 명중 시 배운 마법을 7~25% 확률로 시전합니다. 해당 마법 SP의 2/3 소모.", effect(p,s,t,slv){
   if(!p.statusEffects)p.statusEffects={};
@@ -3563,7 +3566,16 @@ function registerLegacyAutoPickup(mon,item){
 }
 function queueManualCombatOverride(type,name){
   if(!G.autoHunt||!G.battles.length) return false;
-  G.pendingManualOverride={type,name};
+  // 캐스트 캔슬은 다음 턴 예약이 내 시전을 지우기 전에 즉시 검증한다.
+  if(type==='skill'&&name==='캐스트 캔슬') return false;
+  if(type==='skill'&&(name==='매직 로드'||name==='스펠 브레이커')&&G.combatWorld?.cast){
+    log('먼저 내 주문을 마치거나 캐스트 캔슬로 취소하세요.','warning'); return true;
+  }
+  if(type==='skill'&&name==='스펠 브레이커'){
+    const mob=breakerTarget(G.battles,combatTarget(),0);
+    if(!mob){log('[스펠 브레이커] 적이 시전 중인 마법이 없습니다.','warning'); return true;}
+    G.pendingManualOverride={type,name,enemyCast:mob._cast};
+  }else G.pendingManualOverride={type,name};
   ensureCombatRecord();
   recordCombatEvent('manual_override',{actionType:type,name:String(name||'')});
   if(typeof closeModal==='function') closeModal();
@@ -7430,6 +7442,11 @@ function updateActionStatus(stats){
     parts.push('<button class="as-alert hunt-analysis-btn" onclick="showHuntAnalysis()">최근 사냥 분석</button>');
   let kills=(G.huntSess&&G.huntSess.kills)||0;
   const world=G.combatWorld, cast=world?.cast;
+  if(world?.magicRod) parts.push('매직 로드 · '+(world.magicRod.left/1000).toFixed(1)+'초');
+  if(st==='hunt'&&(p.skills?.['스펠 브레이커']||p.skills?.['매직 로드'])){
+    const caster=breakerTarget(G.battles,target,0);
+    if(caster) parts.push(caster.name+' · '+caster._cast.e.skill+' 시전 '+(caster._cast.left/1000).toFixed(1)+'초');
+  }
   if(world?.skidTrap&&G.battles.length){
     const left=Math.ceil((world.skidTrap.until-Date.now())/1000);
     if(left>0) parts.push('🪤 스키드 트랩 대기 · '+left+'초');
@@ -8418,7 +8435,7 @@ function isBattleDetail(c){
   return LOG_DETAIL_CLASSES.includes(c) && (G.autoHunt||(G.battles||[]).length>0) && !(G.battles||[]).some(m=>m.isMvp);
 }
 function logSkillAction(name,lv,result,cost,target,autoBuff=false){
-  recordCombatEvent('skill_used',{skill:name,level:lv,target:target?.name||null,sp:cost});
+  recordCombatEvent('skill_used',{skill:name,level:lv,target:target?.name||null,sp:cost+(result?.cancelLoss||0)});
   if(G.silentMode)return;
   const msg=result?.msg||('['+name+' Lv.'+lv+'] 사용');
   let kind=autoBuff?'system combat':result?.type||'combat';
@@ -9629,6 +9646,7 @@ function processTurn(){
       let effSkills = getEffectiveSkills(p, s);
       // ── 스킬 선택 (pickPlayerSkill — 슬라이스3 추출, 동작 불변) ──
       const pending=combatWorld.cast;
+      const breakerMs=skillTiming('스펠 브레이커',1,s).cast;
       let pick = pickPlayerSkill(p, s);
       if(pending){
         sUsed=true;
@@ -9636,7 +9654,9 @@ function processTurn(){
           combatWorld.cast=null;
           const spell=DB.skills[pending.name];
           const elem=BOLT_ELEMENTS[pending.name]||spell.castElement;
-          if(!canUseSkillItemCost(p,spell)||combatSkillBlock(pending.name,spell,p,s,t)||(elem&&!elemRate(DB.elementMatrix,elem,mobElem(t),mobElemLv(t)))){
+          if(pending.enemyCast&&pending.enemyCast!==t._cast){
+            log('스펠 브레이커 취소 · 대상 주문이 끝났습니다. SP 소모 없음.','system battle-event');
+          }else if(!canUseSkillItemCost(p,spell)||combatSkillBlock(pending.name,spell,p,s,t)||(elem&&!elemRate(DB.elementMatrix,elem,mobElem(t),mobElemLv(t)))){
             log('시전 조건이 달라져 '+pending.name+' 시전을 취소했습니다. SP는 소모하지 않았습니다.','system battle-event');
           }else if(pending.auto&&pending.name==='그랜드 크로스'&&grandCrossRisky(p,s,pending.lv,DB)){
             log('시전하는 동안 HP가 줄어 그랜드 크로스를 취소했습니다. SP는 소모하지 않았습니다.','system battle-event');
@@ -9649,9 +9669,15 @@ function processTurn(){
       }else if(pick){
         const timing=skillTiming(pick,chosenLv||effSkills[pick],s);
         if(timing?.cast){
-          combatWorld.cast={name:pick,id:t.entityId,lv:chosenLv||effSkills[pick],left:timing.cast,auto:!manualOverride};
-          log(`⏳ <b>[${pick} Lv.${combatWorld.cast.lv}]</b> 시전 시작 · ${(timing.cast/1000).toFixed(1)}초`,'combat battle-event lg-detail');
-          sUsed=true; pick=null;
+          const lv=chosenLv||effSkills[pick];
+          log(`⏳ <b>[${pick} Lv.${lv}]</b> 시전 시작 · ${(timing.cast/1000).toFixed(1)}초`,'combat battle-event lg-detail');
+          // 차단 주문과 몬스터 주문은 같은 시간 구간에서 진행한다.
+          const counter=pick==='스펠 브레이커';
+          const left=timing.cast-(counter?s.aspdDelay:0);
+          if(left>0){
+            combatWorld.cast={name:pick,id:t.entityId,lv,left,auto:!manualOverride,enemyCast:counter?t._cast:null};
+            sUsed=true; pick=null;
+          }
         }
       }
       if(manualOverride?.type==='skill'&&!pick) sUsed=true;
@@ -9670,7 +9696,12 @@ function processTurn(){
         else if(se.silence||se.berserk) reason='침묵 또는 버서크 상태입니다.';
         else if(se.diamondBody) reason='금강불괴 중에는 스킬을 쓸 수 없습니다.';
         else if(wait) reason='재사용까지 '+waitLabel(wait)+' 남았습니다.';
-        else reason=blockReason(name,lv);
+        else if(name==='스펠 브레이커'){
+          const mob=G.battles.find(m=>incomingSpell(m)&&m._cast===manualOverride.enemyCast);
+          if(!mob) reason='지정한 주문이 끝났습니다.';
+          else if(mob._cast.left<=breakerMs) reason='차단하기 전에 적의 시전이 끝납니다.';
+          else {t=mob; reason=blockReason(name,lv);}
+        }else reason=blockReason(name,lv);
         if(!reason) return name;
         log('['+name+'] '+reason,'warning');
         return null;
@@ -9704,7 +9735,7 @@ function processTurn(){
         let h=[],m=[],l=[];
         allActSkills.forEach(sn=>{
           let rank=(DB.skills[sn]&&DB.skills[sn].rank)||0;
-          if(sn==='응급치료'||sn==='힐'||cures[sn]) return;
+          if(sn==='응급치료'||sn==='힐'||sn==='스펠 브레이커'||sn==='매직 로드'||cures[sn]) return;
           if(rank>=3)      h.push(sn);  // high: 최상위 광역 (메테오/스톰가스트/로버/그라비)
           else if(rank===2) m.push(sn);  // mid:  중위 공격 (유피텔/사이트래셔/프로스트노바 등)
           else if(rank===1) l.push(sn);  // low:  하위 보조/단일 (볼트류/어스스파이크/콰그마이어)
@@ -9740,6 +9771,18 @@ function processTurn(){
         if(report&&reason) explain(name,reason);
         return !reason;
       }
+      if(allActSkills.includes('스펠 브레이커')){
+        const caster=breakerTarget(G.battles,t,breakerMs);
+        if(caster){
+          const original=t; t=caster;
+          if(affordable('스펠 브레이커',effSkills['스펠 브레이커'],true)) return '스펠 브레이커';
+          t=original;
+        }
+      }
+      if(allActSkills.includes('매직 로드')&&!combatWorld.magicRod&&G.battles.some(m=>{
+        const c=incomingSpell(m);
+        return c?.e.singleMagic&&c.left<=Math.min(s.aspdDelay,rodDuration(effSkills['매직 로드']));
+      })&&affordable('매직 로드',effSkills['매직 로드'],true)) return '매직 로드';
       if(effSkills['리저렉션 호문클루스']&&homunWantsRevive(p)&&affordable('리저렉션 호문클루스')) return '리저렉션 호문클루스';
       const threshold=p.options.healHpPct??60;
       if(threshold>0 && p.hp<p.maxHp*threshold/100){
@@ -9893,7 +9936,7 @@ function processTurn(){
         const fell=p.hp<=0; // 처치 회복·레벨업으로 HP가 차도 이미 쓰러진 것이다
         refundSkillItemCost(p, skObj, slv, res, usedMats);
         paySkillBody(p, bodyCost);
-        combatWorld.act={name:pick,physical:skObj.damageType==='physical',far:skObj.damageType==='physical'&&(s.usesArrow||!!skObj.instrumentShot||(t.distance||1)>3),hit:new Map(_battleHpBefore.map(([m,hp])=>[m,hp-m.currentHp]))};
+        combatWorld.act={name:pick,interrupted:res?.interrupted?t:null,physical:skObj.damageType==='physical',far:skObj.damageType==='physical'&&(s.usesArrow||!!skObj.instrumentShot||(t.distance||1)>3),hit:new Map(_battleHpBefore.map(([m,hp])=>[m,hp-m.currentHp]))};
         advanceMonkChain(combatWorld,t,pick,_battleHpBefore.some(([mob,hp])=>mob===t&&hp>mob.currentHp));
         if(skObj.instrumentShot) spendArrow(p);
         if(t._elemZero&&_battleHpBefore.every(_e=>_e[0].currentHp>=_e[1])) noteImmune(t,pick);
@@ -10076,6 +10119,11 @@ function processTurn(){
   if(_endTurnIfBattlesEmpty()) return;
   // ── 몬스터 턴 (runMonsterTurn — 슬라이스2 추출, 동작 불변) ──
   let dd = bledOut || runMonsterTurn(p, castingStats(s,combatWorld.cast));
+  const rod=combatWorld.magicRod;
+  if(rod&&(rod.left-=s.aspdDelay)<=0){
+    delete combatWorld.magicRod;
+    if(!rod.absorbed) log('[매직 로드] 대기 종료 · 흡수한 마법 없음','combat battle-event lg-detail');
+  }
 
   // 몬스터별 공격 간격과 이번 교전에서 남은 시간을 사용한다.
   function runMonsterTurn(p, s){
@@ -10088,6 +10136,8 @@ function processTurn(){
     if(mobReflectBack(p,m,combatWorld.act,log)>0&&p.hp<=0){ dd=true; break; }
     if(tickMobStatus(m, log)) explodeVenom(p,s,m); // 독·출혈 피해와 상태이상 남은 시간
     if(m.currentHp<=0) continue;
+    // 차단된 적이 주문을 외우던 시간을 평타 대기에도 더하지 않는다.
+    if(combatWorld.act?.interrupted===m) continue;
     if(p.statusEffects?.hiding?.raidTick!=null&&p.statusEffects.hiding.raidTick===G.combatTick&&
        !isBossType(m)&&!['곤충','악마'].includes(m.race)) continue;
     let aiDecision=evaluateMonsterAi(m);
@@ -10104,6 +10154,7 @@ function processTurn(){
     }
     // [몬스터 SE] 스턴·수면·동빙·석화 → 행동 불가 (남은 시간은 tickMobStatus가 센다)
     let heldBy=mobHeldBy(m);
+    const impactMs=m._cast?.left||0;
     const castDone=advanceMobCast(m,s.aspdDelay,log);
     if(heldBy){
       log(`${MOB_STATUS_DEF[heldBy].emoji} <b>[${m.emoji||''}${m.name}]</b> ${MOB_STATUS_DEF[heldBy].name} 상태! (${m.statusEffects[heldBy]}초 남음)`,'system combat lg-detail');
@@ -10164,6 +10215,7 @@ function processTurn(){
       if(m.currentHp<=0) break; // 반사·피격 발동으로 쓰러진 몬스터는 이어 때리지 않는다
       let inf=mobSk||rollMobInflict(m,false,null,foes)||(m._cast||ac?null:rollOwnSkill(m)), took=0, byMagic=false;
       if(m._cast){ mobCastNotice(m,log); break; } // 시전을 시작하면 남은 타격을 멈춘다
+      if(inf&&absorbSpell(p,combatWorld,m,inf,castDone?impactMs:s.aspdDelay,log)) continue;
       if(inf&&inf.kind==='self'){ castMobSelf(m,inf,log); continue; }
       if(inf?.kind==='only') log(`🌑 <b>[${m.name}의 ${inf.skill}]</b>`,mobNoteClass(m)); // 피해를 주는 기술은 피해 줄에 이름이 나온다
       if(inf?.fail&&Math.random()*100<inf.fail){ log(`🌀 <b>[${m.name}의 ${inf.skill}]</b> 빗나갔습니다.`,'miss'); continue; } // 다크 브레스는 절반이 헛나간다
@@ -12729,7 +12781,7 @@ function useSkill(name){
   if(blocked){
     log('['+name+'] '+blocked,'warning'); closeModal(); return;
   }
-  if(!G.autoHunt&&G.battles.length&&(G.combatWorld?.cast||G.combatWorld?.delayMs||skillTiming(name,slv,s))){
+  if(name!=='캐스트 캔슬'&&!G.autoHunt&&G.battles.length&&(G.combatWorld?.cast||G.combatWorld?.delayMs||skillTiming(name,slv,s))){
     log('자동사냥을 재개한 뒤 스킬을 지정하세요. 일시정지 중에는 시전과 대기 시간이 멈춥니다.','warning');
     closeModal(); return;
   }

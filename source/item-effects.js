@@ -1744,6 +1744,7 @@ function startSkillWait(name,skill,s){
 }
 const CANCEL_GROUNDS=['fireWall','safetyWall','sanctuary','pneuma'];
 const SECOND_CASTS={
+  '스펠 브레이커':{cast:()=>700,delay:0},
   '네이팜 발칸':{cast:()=>700,delay:0},
   '매직 크래셔':{cast:()=>300,delay:300},
   '쉴드 체인':{cast:()=>1000,delay:1000},
@@ -1930,7 +1931,51 @@ function expireSkidTrap(p,world){
   if(world?.skidTrap&&Date.now()>=world.skidTrap.until)
     log('시간 만료 · '+recoverSkidTrap(p,world),'combat battle-event');
 }
+function rodDuration(lv){ return 200*(1+lv); }
+function incomingSpell(m){
+  const c=m?._cast;
+  return m?.currentHp>0&&c?.left>0&&c.e.kind==='magic'&&!(c.e.cut&&m.currentHp<c.hp)&&
+    !mobHeldBy(m)&&mobCanCast(m)&&!m.statusEffects?.stoneWait?c:null;
+}
+function breakerTarget(mobs,preferred,ms){
+  const ready=m=>incomingSpell(m)?.left>ms;
+  return ready(preferred)?preferred:mobs.find(ready);
+}
+function absorbSpell(p,world,m,e,elapsed,log){
+  const rod=world?.magicRod;
+  if(!rod||!e.singleMagic||e.kind!=='magic'||elapsed>rod.left) return false;
+  const gain=Math.min(Math.max(0,p.maxSp-p.sp),Math.floor((e.spellSp||0)*rod.lv/5));
+  p.sp+=gain;
+  rod.absorbed++;
+  log(`🔵 <b>[매직 로드]</b> ${m.name}의 ${e.skill} 흡수 · 피해 0 · SP +${gain}`,'heal battle-event lg-detail');
+  return true;
+}
+function breakSpell(p,t,lv){
+  const c=incomingSpell(t);
+  if(!c) return {msg:'차단할 주문이 없습니다.',type:'warning'};
+  const label=`[스펠 브레이커 Lv.${lv}] ${t.name}의 ${c.e.skill}`;
+  if(isBossType(t)&&Math.random()>=0.1) return {msg:label+' · 차단 실패 (보스 저항)',type:'miss'};
+  delete t._cast;
+  (t._skillCd??={})[c.e.skill]=(t._clock||0)+(c.e.delay||0)*1000;
+  const gain=Math.min(Math.max(0,p.maxSp-p.sp),Math.floor((c.e.spellSp||0)*(lv-1)/4));
+  p.sp+=gain;
+  let msg=label+' 차단 · SP +'+gain;
+  if(lv===5){
+    const hp=t.maxHp||t.hp;
+    const damage=Math.min(t.currentHp,Math.floor(hp/50));
+    const heal=Math.min(Math.max(0,p.maxHp-p.hp),Math.floor(hp/100));
+    t.currentHp-=damage; p.hp+=heal;
+    msg+=` · ${damage} 피해 · HP +${heal}`;
+  }
+  return {msg,type:'combat',interrupted:true};
+}
 function combatSkillBlock(name,skill,p,s,t){
+  if(name==='캐스트 캔슬'&&!G.combatWorld?.cast) return '내가 시전 중인 주문이 없습니다.';
+  if(name==='매직 로드'){
+    if(!t) return '전투 중에만 마법을 받을 수 있습니다.';
+    if(G.combatWorld?.magicRod) return '이미 마법 흡수 대기 중입니다.';
+  }
+  if(name==='스펠 브레이커'&&!incomingSpell(t)) return '적이 시전 중인 마법이 없습니다.';
   if(name==='스키드 트랩'){
     if(!t) return '전투 중에만 설치할 수 있습니다.';
     if(G.combatWorld?.skidTrap) return '이미 스키드 트랩이 대기 중입니다.';

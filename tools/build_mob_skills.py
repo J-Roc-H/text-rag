@@ -22,6 +22,8 @@ import collections, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, 'source', 'reference', 'rathena-pre-re', 'mob-skills.json')
 DB = os.path.join(ROOT, 'source', 'data', 'db-monsters.json')
+with open(os.path.join(os.path.dirname(REF), 'skill-sp.json'), encoding='utf-8') as f:
+    SPELL_SP = dict(json.load(f)['skills'].values())
 SE = {'Stun': 'stun', 'Curse': 'curse', 'Blind': 'blind', 'Poison': 'poison', 'Silence': 'silence', 'Sleep': 'sleep',
       'StoneWait': 'stone', 'Bleeding': 'bleeding', 'Freeze': 'freeze', 'Confusion': 'chaos'}
 ELEM = {'Water': '수속성', 'Fire': '화속성', 'Wind': '풍속성', 'Earth': '지속성', 'Dark': '암속성', 'Holy': '성속성', 'Ghost': '염속성',
@@ -225,6 +227,11 @@ def entry(row, defs, skipped=None):
     e['rate'] = num(rate / 100); e['delay'] = num(delay / 1000)
     if cast: e['cast'] = num(cast / 1000)
     if cast and cut: e['cut'] = True
+    # 세이지 대응용. 별도 비용이 없는 몬스터 전용 주문은 회복 SP를 만들지 않는다.
+    if e['kind'] == 'magic':
+        e['spellSp'] = at(SPELL_SP.get(name), lv)
+        if d['target'] == 'Attack' and not at(d['splash'], lv):
+            e['singleMagic'] = True
     e.update(when)
     return e
 
