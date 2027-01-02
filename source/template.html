@@ -1393,6 +1393,7 @@ body.work-mode p {
 <script id="db-production" type="application/json">{{__DATA_DB_PRODUCTION__}}</script>
 <script id="db-forge" type="application/json">{{__DATA_DB_FORGE__}}</script>
 <script id="db-arrow-craft" type="application/json">{{__DATA_DB_ARROW_CRAFT__}}</script>
+<script id="db-boxes" type="application/json">{{__DATA_DB_BOXES__}}</script>
 <!-- [길드·상점 분리 v0.1] 상점 품목 목록 정본 (NPC의 shopId가 참조) -->
 <script id="db-shops" type="application/json">{{__DATA_DB_SHOPS__}}</script>
 <!-- [보스 기척] MVP 원작 리젠 주기 (rAthena pre-re boss_monster) -->
@@ -1997,6 +1998,7 @@ function loadDB(){
   DB.combos       = (j('db-combos').combos) || [];
   DB.production   = j('db-production');
   DB.arrowCraft   = j('db-arrow-craft');
+  DB.boxes        = j('db-boxes');
   DB.forge        = j('db-forge');
   installForgedWeapons(DB);
   DB.shops        = j('db-shops');
@@ -5157,7 +5159,7 @@ const ITEM_KEY_ALIASES = Object.freeze({
   "낡은 강철판": "낡은 철판", "낡은 곡괭이": "오래된 곡괭이", "낡은 조개껍질": "게등껍질", "낡은 페이지": "낡은 책장",
   "낡은 흰 천": "낡아빠진 흰 옷", "냉기 스크롤 LV1": "프로스트 다이버 1레벨", "냉기 스크롤 LV5": "콜드 볼트 5레벨", "노래하는 식물": "노래하는 풀",
   "누더기 옷": "너덜너덜한 옷", "다크 크리스탈 조각": "검은 수정의 조각", "단단한 나뭇가지": "튼튼한 나뭇가지", "달걀": "알",
-  "당귀": "댕기머리", "대나무 바구니": "소쿠리", "대장장이의 망치": "장인의 망치", "대지 스크롤 LV5": "어스 스파이크 5레벨",
+  "당귀": "댕기머리", "대나무 바구니": "소쿠리", "장인의 망치": "대장장이의 망치", "대지 스크롤 LV5": "어스 스파이크 5레벨",
   "데트리민덱스타": "디트리민", "독가스": "유독가스", "독두꺼비의 가죽": "독두꺼비의 껍질", "돌이 된 심장": "돌심장",
   "동물의 피": "가축의 피", "둥근 조개껍질": "둥근 껍질", "듈라한 아머": "듀라한의 갑옷조각", "듈라한의 투구": "듀라한의 투구",
   "드래곤 플라이의 날개": "잠자리의 날개", "드래곤볼(레드)": "홍색의 보주", "드래곤의 가죽": "드래곤의 껍질", "드래곤의 갈기": "용의 갈기",
@@ -10798,16 +10800,22 @@ function checkVending(){
 }
 
 const TREASURE_WEIGHTS = {
-  '선물상자':      { 소모품:50, 잡템:35, 장비:13, 카드:2,  장비maxSell:10000, 장비maxLv:2 },
-  '오래된 파란 상자': { 소모품:35, 잡템:30, 장비:30, 카드:5,  장비maxSell:5000,  장비maxLv:1 },
-  '오래된 보라색 상자': { 소모품:20, 잡템:15, 장비:50, 카드:15, 장비maxSell:30000, 장비maxLv:3 },
-  '오래된 빨간 상자': { 소모품:10, 잡템:5,  장비:60, 카드:25, 장비maxSell:null,  장비maxLv:null },
   '보물상자':      { 소모품:5,  잡템:5,  장비:60, 카드:30, 장비maxSell:null,  장비maxLv:null },
 };
 const EQUIP_TYPES = new Set(['무기','갑옷','방패','걸칠것','신발','투구_상단','투구_중단','투구_하단','Accessory']);
 
+function giveBoxItem(name, picked){
+  const p=G.player, it=DB.items[picked], key=it.slots>0?`${picked} [${it.slots}]`:picked;
+  p.inventory[key]=(p.inventory[key]||0)+1;
+  log(`🎁 <b>${name}</b>에서 <b>${it.emoji||''}${key}</b>${josa(picked,'을를')} 얻었다!`,'loot');
+}
+// 원작 상자 네 종은 원작 목록의 비중대로 하나를 뽑는다(source/data/db-boxes.json)
+function pickBoxItem(list, rnd=Math.random){
+  const rows=Object.entries(list); let r=rnd()*rows.reduce((a,x)=>a+x[1],0);
+  return (rows.find(x=>(r-=x[1])<0)||rows[rows.length-1])[0];
+}
 function openTreasureBox(name) {
-  let p = G.player;
+  if(DB.boxes[name]) return giveBoxItem(name, pickBoxItem(DB.boxes[name]));
   let w = TREASURE_WEIGHTS[name]; if(!w) return;
   // 카테고리 가중치 랜덤 선택
   let cats = ['소모품','잡템','장비','카드'];
@@ -10833,9 +10841,7 @@ function openTreasureBox(name) {
   });
   if(!pool.length){ log(`📦 상자가 텅 비어있다...`,'warning'); return; }
   let picked = pool[Math.floor(Math.random()*pool.length)];
-  let it = DB.items[picked];
-  p.inventory[picked]=(p.inventory[picked]||0)+1;
-  log(`🎁 <b>${name}</b>에서 <b>${it.emoji||''}${picked}</b>${josa(picked,'을를')} 얻었다!`,'loot');
+  giveBoxItem(name, picked);
 }
 
 /** 지금 쏘는 화살을 1개 쓴다. 다 떨어지면 다음에 쏠 화살을 알린다 */
@@ -10950,16 +10956,7 @@ function useItem(n,auto=false){
   else if(it.effect==='treasure'){
     openTreasureBox(n);
   }
-  else if(it.effect==='cardalbum'){
-    let pool=Object.keys(DB.items).filter(k=>DB.items[k].type==='카드');
-    if(!pool.length){log(`📖 카드 데이터 없음`,'warning');}
-    else{
-      let picked=pool[Math.floor(Math.random()*pool.length)];
-      let ci=DB.items[picked];
-      p.inventory[picked]=(p.inventory[picked]||0)+1;
-      log(`📖 <b>낡은 카드첩</b>에서 <b>${ci.emoji||'🃏'}${picked}</b>${josa(picked,'을를')} 얻었다!`,'loot');
-    }
-  }
+  else if(it.effect==='cardalbum') giveBoxItem(n, pickBoxItem(DB.boxes[n]));
   else if(it.effect==='deadbranch'){
     let curMap=getMap(G.currentMap);
     if(curMap&&curMap.safe){
@@ -10967,16 +10964,13 @@ function useItem(n,auto=false){
       log(`🌿 마을에서는 고목나무 가지를 사용할 수 없다.`,'warning');
       updateUI(); return false;
     }
-    let allIds=Object.keys(DB.monsters);
-    let mid=allIds[Math.floor(Math.random()*allIds.length)];
+    let mid=pickBoxItem(DB.boxes[n]); // 원작 목록과 비중
     let mon=DB.monsters[mid];
     let initDist=getInitialDistance?getInitialDistance(p):10;
-    G.battles=[];
-    // [FIX 1-6] hasMvp 맵 목록 기준 MVP ID Set으로 판정
-    const _mvpIds=allMapMvpIds();
-    let isMvp=_mvpIds.has(mid);
-    G.battles.push(createCombatMonster(mid,mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:isMvp}));
-    joinOpeningFollowers(G.battles.at(-1),initDist);
+    G.battles=G.battles.filter(m=>m.currentHp>0); // 싸우던 몬스터는 그대로 두고 한 마리가 더 나온다
+    G.battles.push(createCombatMonster(mid,mon,{currentHp:mon.hp,maxHp:mon.hp,statusEffects:{},distance:initDist,isMvp:false})); // 목록에 보스는 없다. 지도 보스로 쓰는 아울 바론 등도 보스 처치로 세지 않는다
+    joinOpeningFollowers(G.battles.at(-1),initDist); ensureCombatWorld();
+    p.seenCount=p.seenCount||{}; p.seenCount[mon.name]=(p.seenCount[mon.name]||0)+1;
     log(`🌿 <b>고목나무 가지</b>를 부러뜨리자 <b>${mon.emoji}${mon.name}</b>${josa(mon.name,'이가')} 나타났다!`,'warning');
     renderMonsters();
   }
@@ -19499,7 +19493,7 @@ const JOB_QUESTS = {
           ]
         }],
         dialog_correct:[{ speaker:"대장장이 조합장", text:"바로 그것이야! 블랙스미스는 단순한 전사가 아니라 세상을 강하게 만드는 자다. 이제 그대는 블랙스미스다!" }],
-        dialog_wrong:[{ speaker:"대장장이 조합장", text:"장인의 망치가 무엇을 위해 쓰이는지 다시 생각해보게.", retry:true }]
+        dialog_wrong:[{ speaker:"대장장이 조합장", text:"대장장이의 망치가 무엇을 위해 쓰이는지 다시 생각해보게.", retry:true }]
       },
       {
         id:"complete", type:"reward",
